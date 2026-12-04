@@ -243,3 +243,30 @@ when it is.
 - `thermolab.paths.Path.is_closed` and `join` (`src/thermolab/paths.py` lines 140–141, 197–198): use `np.isclose` with
   default `atol = 1e-8`, so at module 05's own microscopic scale ($N = 1000$, $P \approx 4.14 \times 10^{-15}\,\text{Pa}$),
   `is_closed` returns `True` for open isochores and `join` silently accepts disconnected paths.
+
+## Module 08: multiplicity
+
+- Verify, check 3 (English lines 313–314, Hebrew lines 308–309): claims that at $N = 4000$ the Gaussian approximation
+  to $\Omega(N, n)/2^N$ agrees with the exact combinatorial value to better than $1\%$ across $n \in [1700, 2300]$.
+  Because $\sigma = \sqrt{4000}/2 \approx 31.62$, $n = 1700$ lies $9.49\sigma$ from the peak, where the quartic term
+  $-4(n - N/2)^4/(3N^3) \approx -0.169$ makes the Gaussian overestimate the exact probability by $17.2\%$
+  ($3.611 \times 10^{-22}$ vs. $3.080 \times 10^{-22}$). Pointwise relative error stays under $1\%$ only inside
+  $|n - 2000| \le 158$ (within $\pm 5.0\sigma$, e.g. $0.78\%$ at $n = 1850$); across $[1700, 2300]$ it is the error
+  *relative to the peak height* that stays below $10^{-4}$ ($6.25 \times 10^{-5}$).
+- Derive, Counting the multiplicity (English lines 184–185, Hebrew lines 178–179): describes $n = 0$ as "(every object
+  in the first state)", contradicting the definition of $n$ as the number of objects in the first state (line 143).
+  $n = 0$ has zero objects in the first state (every object in the second state); $n = N$ has every object in the first.
+- Explain it in your own words, item 3 (English lines 398–399, Hebrew lines 386–387): asks students to justify the
+  answer "using the additivity of $\Omega$ for independent subsystems." Multiplicity is *multiplicative*
+  ($\Omega_{AB} = \Omega_A \Omega_B$); it is the entropy $S = k_B \ln \Omega$ that is additive.
+- Advanced, Full Stirling series (English line 435, Hebrew line 426): writes "The series does not converge as
+  $N \to \infty$ for fixed number of terms." That reverses the definition of an asymptotic series: for a *fixed*
+  number of terms $K$, the error vanishes as $N \to \infty$; the series diverges when taking $K \to \infty$ at *fixed* $N$.
+- Derive, Extensivity numerical observation (English line 298, Hebrew line 294): cites $\tfrac{1}{2}\ln(\pi N)$ as the
+  correction in $S(2N, N) - 2S(N, N/2)$, omitting $-\ln 2$: $\ln\Omega(2N, N) - 2\ln\Omega(N, N/2) =
+  \tfrac{1}{2}\ln(\pi N / 4) + O(1/N)$ ($2.530$ exact at $N = 200$, vs. $\tfrac{1}{2}\ln(200\pi/4) = 2.528$ and
+  $\tfrac{1}{2}\ln(200\pi) = 3.222$). An imprecision; the port quotes the exact $\tfrac{1}{2}\ln(\pi N / 4)$.
+- Verify, epistemic label (English line 337, Hebrew line 331): "A caution about what the simulation proves" is
+  labelled `open-question`, though it states the scope of simulation evidence rather than an open physics question
+  (same mislabelling as in modules 01 and 03).
+

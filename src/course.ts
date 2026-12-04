@@ -374,7 +374,61 @@ export const chapters: Chapter[] = [
   },
   planned(6, 'thermodynamics', 'Thermodynamic processes', 'תהליכים תרמודינמיים'),
   planned(7, 'thermodynamics', 'The second law and heat engines', 'החוק השני ומנועי חום'),
-  planned(8, 'statistical', 'Entropy and multiplicity', 'אנטרופיה וריבוי מצבים'),
+  {
+    n: 8,
+    part: 'statistical',
+    title: { en: 'Entropy and multiplicity', he: 'אנטרופיה וריבוי מצבים' },
+    lessons: [
+      {
+        id: '8.1',
+        title: { en: 'Nothing forbids the corner: entropy and multiplicity', he: 'שום דבר אינו אוסר את הפינה: אנטרופיה וריבוי מצבים' },
+        objectives: [
+          {
+            id: 'OBJ-8.1-1',
+            text: {
+              en: 'Explain why an isolated system\'s drift toward equilibrium is a statement about counting microstates, not a mechanical law, and why time-reversible dynamics is fully consistent with it.',
+              he: 'להסביר מדוע הנטייה של מערכת מבודדת לכיוון שיווי משקל היא טענה על ספירת מיקרו-מצבים, ולא חוק מכני, ומדוע דינמיקה הפיכה בזמן עקבית לחלוטין עמה.',
+            },
+          },
+          {
+            id: 'OBJ-8.1-2',
+            text: {
+              en: 'State the fundamental assumption of statistical mechanics — equal a priori probability of accessible microstates — and identify it correctly as a postulate, not a derived theorem.',
+              he: 'לנסח את הנחת היסוד של המכניקה הסטטיסטית — הסתברות אפריורית שווה למיקרו-מצבים נגישים — ולזהות אותה נכונה כהנחת יסוד, לא כמשפט נגזר.',
+            },
+          },
+          {
+            id: 'OBJ-8.1-3',
+            text: {
+              en: 'Compute the multiplicity Ω(N, n) of a two-state system, explain why the even split dominates, and state how the peak\'s relative width scales as N^(−1/2).',
+              he: `לחשב את ריבוי המצבים ${f('Ω(N, n)')} של מערכת דו-מצבית, להסביר מדוע החלוקה השווה שולטת, ולנסח כיצד הרוחב היחסי של השיא מתנהג כמו ${f('N^(−1/2)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-4',
+            text: {
+              en: 'Derive the Boltzmann entropy S = k_B ln Ω and explain why the logarithm is required for entropy to be additive across independent subsystems.',
+              he: `לגזור את אנטרופיית בולצמן ${f('S = k_B ln Ω')} ולהסביר מדוע הלוגריתם נדרש כדי שהאנטרופיה תהיה אדיטיבית על פני תת-מערכות בלתי תלויות.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-5',
+            text: {
+              en: 'Use Stirling\'s approximation to connect microscopic counting to macroscopic, extensive thermodynamics, and state the size of the logarithmic and 1/(12N) corrections it neglects.',
+              he: `להשתמש בקירוב סטירלינג כדי לקשר בין ספירה מיקרוסקופית לתרמודינמיקה מאקרוסקופית ואקסטנסיבית, ולנסח את גודל התיקון הלוגריתמי ותיקון ${f('1/(12N)')} שהוא מזניח.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-6',
+            text: {
+              en: 'Distinguish entropy as a count of accessible microstates from "disorder," and state correctly which entropy the second law requires to increase.',
+              he: 'להבחין בין אנטרופיה כספירה של מיקרו-מצבים נגישים לבין "אי-סדר", ולנסח נכונה איזו אנטרופיה מחייב החוק השני שתגדל.',
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),
   planned(10, 'thermodynamics', 'Thermodynamic potentials', 'פוטנציאלים תרמודינמיים'),
   planned(11, 'statistical', 'Statistical ensembles', 'צברים סטטיסטיים'),

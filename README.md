@@ -27,7 +27,7 @@ What the ports find wrong in ThermoLab is collected in [docs/thermolab-errata.md
 | 05 Work and thermodynamic paths | 5.1 | done |
 | 06 Thermodynamic processes | 6.1 | |
 | 07 The second law and heat engines | 7.1 | |
-| 08 Entropy and multiplicity | 8.1 | |
+| 08 Entropy and multiplicity | 8.1 | done |
 | 09 The fundamental relation | 9.1 | |
 | 10 Thermodynamic potentials | 10.1 | |
 | 11 Statistical ensembles | 11.1 | |

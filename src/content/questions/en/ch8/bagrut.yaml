@@ -1,0 +1,466 @@
+# Module 08 review problems (exam-level, 25 points each, >= 13 open points, last part open with
+# limit check and rubric). Adapted from ThermoLab's 08-multiplicity-problems.md (Problems 1–5):
+#   Q-8-bagrut-1: counting by hand (N = 6), fundamental assumption, Gaussian width at N = 400 vs 40,000
+#   Q-8-bagrut-2: Boltzmann entropy, multiplicativity vs additivity, and the isotope-crystal test
+#   Q-8-bagrut-3: Stirling's approximation (2-term vs 3-term) and finite-N extensivity
+#   Q-8-bagrut-4: coupled independent subsystems (N = 200 each) and the statistical second law
+# Every number verified with src/physics/multiplicity.ts (k_B = 1.380649e-23 J/K).
+lang: en
+chapter: 8
+questions:
+  - id: Q-8-bagrut-1
+    type: bagrut
+    title: >-
+      Counting by hand and the sharpening of the even split
+    prompt: >-
+      A two-state system consists of $N$ distinguishable objects, each in one of two energetically equivalent states (such as $N$ fair coins showing heads or tails, or $N$ particles in the left or right half of a box). First consider $N = 6$ coins; then scale the same model to $N = 400$ and $N = 40\,000$ objects.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-8.1-3]
+        prompt: >-
+          For $N = 6$ distinguishable fair coins, compute the ratio $\Omega(6, 3)/\Omega(6, 5)$ — by what factor is the macrostate "$3$ heads" more probable than the macrostate "$5$ heads"?
+        answer: 3.333
+        unit: ''
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Omega(6, 3) = \binom{6}{3} = 20$ and $\Omega(6, 5) = \binom{6}{5} = 6$, so $P(6, 3)/P(6, 5) = 20/6 = 10/3 \approx 3.333$.
+        wrongFeedback: >-
+          Compute $\Omega(6, 3) = 6!/(3!\,3!)$ and $\Omega(6, 5) = 6!/(5!\,1!)$, then divide $\Omega(6, 3)$ by $\Omega(6, 5)$.
+        commonWrong:
+          - value: 20
+            feedback: >-
+              $20$ is $\Omega(6, 3)$ alone. Divide by $\Omega(6, 5) = 6$ to obtain the factor $20/6 = 3.333$.
+          - value: 0.3
+            feedback: >-
+              That is the inverted ratio $\Omega(6, 5)/\Omega(6, 3) = 6/20 = 0.3$. Three heads is more probable than five heads by $20/6 = 3.333$.
+      - label: b
+        type: mc
+        points: 4
+        objectives: [OBJ-8.1-2]
+        prompt: >-
+          What assumption converts the list of multiplicity counts $\Omega(6, n)$ into macrostate probabilities $P(6, n) = \Omega(6, n)/2^6$, and what is its status in statistical mechanics?
+        choices:
+          - text: >-
+              Every accessible microstate of an isolated system is equally probable; this is a fundamental postulate, justified by the agreement of its consequences with experiment rather than derived from Newton's laws.
+            correct: true
+            feedback: >-
+              Right. Once every one of the $2^6 = 64$ microstates carries weight $1/64$, a macrostate containing $\Omega(6, n)$ microstates automatically has probability $\Omega(6, n)/64$.
+          - text: >-
+              Every accessible microstate is equally probable; this is a theorem proved directly from Newton's laws of motion.
+            feedback: >-
+              Equal a priori probability is a **postulate**, not a theorem derived from mechanics.
+            misconception: MC-equal-prob-theorem
+          - text: >-
+              Every macrostate $n \in \{0, 1, \dots, 6\}$ is equally probable, with probability $1/7$.
+            feedback: >-
+              Equal probability applies to **microstates**, not macrostates; if macrostates were equally probable, $n = 3$ and $n = 5$ would have ratio $1$, not $10/3$.
+          - text: >-
+              Energy conservation forces the even split $n = 3$ to have the lowest energy and therefore the highest probability.
+            feedback: >-
+              All $64$ coin configurations have the exact same energy in this model; $n = 3$ dominates purely because it has the largest multiplicity $\Omega(6, 3) = 20$.
+            misconception: MC-equal-prob-theorem
+      - label: c
+        type: numeric
+        points: 4
+        objectives: [OBJ-8.1-3]
+        prompt: >-
+          For $N = 400$ objects, the Gaussian approximation places roughly $68\%$ of the total probability within one standard deviation of the peak, $N/2 \pm \sigma$ (where $\sigma = \sqrt{N}/2$). Compute the relative peak width $\sigma/(N/2)$ — equivalently the full $2\sigma$ span divided by $N$ — as a decimal fraction.
+        answer: 0.05
+        unit: ''
+        tolerance: 0.02
+        correctFeedback: >-
+          At $N = 400$, $\sigma = \sqrt{400}/2 = 10$, so the $68\%$ range is $200 \pm 10$ ($[190, 210]$), a span of $20$ out of $400$: $\sigma/(N/2) = 2\sigma/N = 1/\sqrt{400} = 0.05$ ($5\%$).
+        wrongFeedback: >-
+          Compute $\sigma = \sqrt{N}/2$ at $N = 400$ and divide by $N/2 = 200$ (or directly evaluate $1/\sqrt{N}$).
+        commonWrong:
+          - value: 10
+            feedback: >-
+              $10$ is the **absolute** standard deviation $\sigma = \sqrt{400}/2$. Divide by $N/2 = 200$ to get the relative width $0.05$.
+          - value: 0.025
+            feedback: >-
+              $0.025 = \sigma/N$ is the **half**-width as a fraction of $N$. The relative width $\sigma/(N/2) = 2\sigma/N = 1/\sqrt{N}$ is twice as large: $0.05$.
+          - value: 0.005
+            feedback: >-
+              $0.005 = 1/\sqrt{40\,000}$ is the relative width for $N = 40\,000$, not $N = 400$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-8.1-1, OBJ-8.1-3]
+        prompt: >-
+          (i) List $\Omega(6, n)$ for every $n$ from $0$ to $6$, verify that they sum to $2^6 = 64$, and explain without any algebra why $\Omega(N, n) = \Omega(N, N - n)$ for any $N$. (ii) Using the Gaussian approximation $\sigma = \sqrt{N}/2$, find the one-standard-deviation interval $N/2 \pm \sigma$, its half-width $\sigma/N$, and the full relative width $\sigma/(N/2) = 2\sigma/N$ for both $N = 400$ and $N = 40\,000$. (iii) A friend claims that because $\sigma = \sqrt{N}/2$ grows tenfold from $10$ to $100$, "the system becomes less predictable as it gets bigger." Refute this claim quantitatively, and check the limits $N = 1$ and $N \to \infty$ (including a mole, $N_{\mathrm{A}} = 6.022 \times 10^{23}$).
+        solution:
+          - kind: law
+            text: >-
+              Multiplicity $\Omega(N, n) = \dfrac{N!}{n!\,(N - n)!}$; near the peak $n = N/2$, the binomial distribution approaches a Gaussian of mean $N/2$ and standard deviation $\sigma = \sqrt{N}/2$.
+          - kind: manipulation
+            text: >-
+              Symmetry without algebra: choosing which $n$ objects are in state $1$ is identical to choosing which $N - n$ objects are left in state $2$ — every microstate with $n$ objects in state $1$ pairs one-to-one with the microstate obtained by flipping every object's state, which has $N - n$ objects in state $1$; hence $\Omega(N, n) = \Omega(N, N - n)$. For the counts at $N = 6$: $\Omega(6, 0) = 1$, $\Omega(6, 1) = 6$, $\Omega(6, 2) = 15$, $\Omega(6, 3) = 20$, $\Omega(6, 4) = 15$, $\Omega(6, 5) = 6$, $\Omega(6, 6) = 1$; sum $= 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64 = 2^6$.
+          - kind: formula
+            text: >-
+              $\sigma = \dfrac{\sqrt{N}}{2} \qquad \dfrac{\sigma}{N} = \dfrac{1}{2\sqrt{N}} \qquad \dfrac{\sigma}{N/2} = \dfrac{2\sigma}{N} = \dfrac{1}{\sqrt{N}}$
+          - kind: substitution
+            text: >-
+              At $N = 400$: $\sigma = 10$, $68\%$ interval is $[190, 210]$ ($n/N \in 0.500 \pm 0.025$), full span is $20/400 = 0.05$ ($5\%$). At $N = 40\,000$: $\sigma = 100$, $68\%$ interval is $[19\,900, 20\,100]$ ($n/N \in 0.5000 \pm 0.0025$), full span is $200/40\,000 = 0.005$ ($0.5\%$). Refuting the friend: absolute scatter $\sigma \propto N^{1/2}$ does grow by $10\times$, but the system size $N$ (and peak $N/2$) grows by $100\times$. Macroscopic predictability is governed by the **fractional** occupancy $n/N$, whose scatter falls by $10\times$ (as $N^{-1/2}$), so the larger system is ten times **more** predictable in fractional terms, not less.
+          - kind: limit
+            text: >-
+              At $N = 1$, $\sigma = 1/2$ and $\sigma/(N/2) = 1$: a single coin has $100\%$ relative scatter — completely unpredictable. As $N \to \infty$, $\sigma/(N/2) = N^{-1/2} \to 0$: for one mole ($N_{\mathrm{A}} = 6.022 \times 10^{23}$), $\sigma/(N/2) = 1.29 \times 10^{-12}$, so the fractional occupancy is pinned to $0.5$ to twelve significant digits.
+          - kind: units
+            text: >-
+              $N$, $n$, $\Omega$ and $\sigma$ are dimensionless counts; $\sigma/N$ and $\sigma/(N/2)$ are dimensionless fractions.
+          - kind: result
+            text: >-
+              $\Omega(6, n) = \{1, 6, 15, 20, 15, 6, 1\}$ (sum $64$), symmetric by state-flip bijection; $68\%$ intervals are $200 \pm 10$ ($5\%$ of $N$) at $N = 400$ and $20\,000 \pm 100$ ($0.5\%$ of $N$) at $N = 40\,000$; fractional scatter falls as $N^{-1/2}$, refuting the friend's claim.
+        rubric:
+          - text: >-
+              Lists all seven $\Omega(6, n)$ values summing to $64$ and gives a non-algebraic bijection argument for $\Omega(N, n) = \Omega(N, N - n)$.
+            weight: 3
+          - text: >-
+              Computes $N/2 \pm \sigma$, $\sigma/N$, and $\sigma/(N/2)$ accurately for both $N = 400$ and $N = 40\,000$.
+            weight: 3
+          - text: >-
+              Refutes the friend clearly by distinguishing absolute growth ($\sigma \propto \sqrt{N}$) from relative sharpening ($\sigma/(N/2) = N^{-1/2}$).
+            weight: 4
+          - text: >-
+              Checks the $N = 1$ and $N \to \infty$ (including mole-scale $1.29 \times 10^{-12}$) limits and dimensional consistency.
+            weight: 3
+
+  - id: Q-8-bagrut-2
+    type: bagrut
+    title: >-
+      Boltzmann entropy, additivity, and the isotope-crystal test
+    prompt: >-
+      Boltzmann's entropy is defined by $S = \kB \ln\Omega$ with $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$. First consider two independent, non-interacting subsystems with multiplicities $\Omega_1 = 10^{20}$ and $\Omega_2 = 10^{30}$. Then compare two crystals of the same element on the exact same $N = 1000$-site lattice: a pure single-isotope crystal and a $50/50$ random mixture of two isotopes ($n = 500$ of each, with $\ln\Omega(1000, 500) = 689.47$).
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-8.1-4]
+        prompt: >-
+          Compute the Boltzmann entropy $S_{12}$ of the combined independent system ($\Omega_1 = 10^{20}$, $\Omega_2 = 10^{30}$), in units of $10^{-21}\,\mathrm{J/K}$ (for example, enter `1.59` for $1.59 \times 10^{-21}\,\mathrm{J/K}$).
+        answer: 1.59
+        unit: 10^-21 J/K
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Omega_{12} = \Omega_1 \Omega_2 = 10^{50}$, so $S_{12} = 50\,\kB \ln 10 = (1.380649 \times 10^{-23})(115.129) = 1.590 \times 10^{-21}\,\mathrm{J/K}$.
+        wrongFeedback: >-
+          Multiply $\Omega_1$ and $\Omega_2$ to get $\Omega_{12} = 10^{50}$, then evaluate $\kB \ln(10^{50}) = 50\,\kB \ln 10$ in units of $10^{-21}\,\mathrm{J/K}$.
+        commonWrong:
+          - value: 0.69
+            feedback: >-
+              That used $\log_{10}(10^{50}) = 50$ instead of $\ln(10^{50}) = 50\ln 10 \approx 115.13$. Multiply by $\ln 10$ to get $1.59 \times 10^{-21}\,\mathrm{J/K}$.
+          - value: 19.07
+            feedback: >-
+              Multiplying $10^{20} \times 10^{30}$ adds the exponents ($10^{50}$), rather than multiplying them ($10^{600}$).
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-8.1-4, OBJ-8.1-6]
+        prompt: >-
+          Compute the Boltzmann entropy $S_{\mathrm{mix}} = \kB \ln\Omega(1000, 500)$ of the $50/50$ mixed two-isotope crystal, in units of $10^{-21}\,\mathrm{J/K}$.
+        answer: 9.52
+        unit: 10^-21 J/K
+        tolerance: 0.02
+        correctFeedback: >-
+          $S_{\mathrm{mix}} = (1.380649 \times 10^{-23}\,\mathrm{J/K})(689.47) = 9.519 \times 10^{-21}\,\mathrm{J/K}$.
+        wrongFeedback: >-
+          Multiply $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$ by $\ln\Omega(1000, 500) = 689.47$ and express in units of $10^{-21}\,\mathrm{J/K}$.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              Even though the lattice looks perfectly regular, the $50/50$ isotope mixture has $\Omega(1000, 500) \approx 2.70 \times 10^{299}$ microstates, so $S_{\mathrm{mix}} = 9.52 \times 10^{-21}\,\mathrm{J/K} \ne 0$.
+            misconception: MC-entropy-is-disorder
+          - value: 4.13
+            feedback: >-
+              That used $\log_{10}\Omega = 299.4$ instead of $\ln\Omega = 689.47$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-8.1-6]
+        prompt: >-
+          The pure single-isotope crystal has $\Omega_{\mathrm{pure}} = 1$. What is its entropy, and what does comparing it with the mixed crystal show about the textbook slogan "entropy measures disorder"?
+        choices:
+          - text: >-
+              $S_{\mathrm{pure}} = 0$; both crystals have the identical tidy lattice under a microscope, yet $\Omega_{\mathrm{mix}} \approx 2.70 \times 10^{299}$ gives $S_{\mathrm{mix}} = 689.5\,\kB \gg 0$, showing that entropy counts accessible microstates rather than visual disorder.
+            correct: true
+            feedback: >-
+              Right. Visual neatness is identical for both crystals; only the multiplicity $\Omega$ changes — from $1$ to $2.70 \times 10^{299}$.
+          - text: >-
+              $S_{\mathrm{pure}} = 0$, and therefore $S_{\mathrm{mix}} = 0$ as well because both crystals are equally ordered geometrically.
+            feedback: >-
+              Geometry alone does not fix multiplicity: distributing $500$ atoms of isotope $A$ and $500$ of isotope $B$ across $1000$ lattice sites creates $\binom{1000}{500} \approx 2.70 \times 10^{299}$ distinct microstates.
+            misconception: MC-entropy-is-disorder
+          - text: >-
+              $S_{\mathrm{pure}} = \kB$, because every macrostate with $\Omega = 1$ carries one unit of $\kB$.
+            feedback: >-
+              $S = \kB \ln 1 = 0$, not $\kB$. It is $\Omega = e$ that would give $S = \kB$.
+          - text: >-
+              $S_{\mathrm{pure}} > S_{\mathrm{mix}}$, because an isotopically pure crystal is harder to prepare.
+            feedback: >-
+              Difficulty of preparation does not determine multiplicity; the pure crystal has only $1$ arrangement ($\Omega = 1$, $S = 0$), whereas the mixed crystal has $2.70 \times 10^{299}$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-8.1-4, OBJ-8.1-5, OBJ-8.1-6]
+        prompt: >-
+          (i) Show explicitly from $\Omega_{12} = \Omega_1 \Omega_2$ why the logarithm in $S = \kB \ln\Omega$ converts multiplicativity into additivity $S_{12} = S_1 + S_2$, and verify numerically that $S_1 + S_2 = S_{12}$ for $\Omega_1 = 10^{20}$ and $\Omega_2 = 10^{30}$. (ii) For a general $N$-site crystal holding fraction $\alpha = n/N \in (0, 1)$ of isotope $A$ and $(1 - \alpha)$ of isotope $B$, apply two-term Stirling's approximation to $\Omega(N, \alpha N) = N! / [(\alpha N)!\,((1 - \alpha)N)!]$ to derive the large-$N$ mixing entropy per site $s_{\mathrm{mix}}(\alpha) = S/N$. Use the $N = 1000$ pure vs $50/50$ crystal comparison to construct a concise, quantitative refutation of the unqualified slogan "entropy measures visual disorder." (iii) Check the limits $\alpha \to 0^+$, $\alpha \to 1^-$, and $\alpha = 1/2$.
+        solution:
+          - kind: law
+            text: >-
+              For independent subsystems $\Omega_{12} = \Omega_1 \Omega_2$; Boltzmann entropy $S = \kB \ln\Omega$; two-term Stirling $\ln M! \approx M\ln M - M$.
+          - kind: manipulation
+            text: >-
+              Taking the logarithm of $\Omega_{12} = \Omega_1 \Omega_2$ gives $S_{12} = \kB \ln(\Omega_1 \Omega_2) = \kB \ln\Omega_1 + \kB \ln\Omega_2 = S_1 + S_2$. For the isotope crystal with $n = \alpha N$ and $N - n = (1 - \alpha)N$: $\ln\Omega(N, \alpha N) \approx (N\ln N - N) - [\alpha N\ln(\alpha N) - \alpha N] - [(1 - \alpha)N\ln((1 - \alpha)N) - (1 - \alpha)N]$. The $-N + \alpha N + (1 - \alpha)N$ terms cancel, and the $N\ln N - \alpha N\ln N - (1 - \alpha)N\ln N$ terms also cancel, leaving $\ln\Omega \approx N[-\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)]$.
+          - kind: formula
+            text: >-
+              $S_{12} = S_1 + S_2 \qquad s_{\mathrm{mix}}(\alpha) = \dfrac{S}{N} = -\kB\big[\alpha\ln\alpha + (1 - \alpha)\ln(1 - \alpha)\big]$
+          - kind: substitution
+            text: >-
+              Independent subsystems: $S_1 = 20\,\kB\ln 10 = 0.636 \times 10^{-21}\,\mathrm{J/K}$, $S_2 = 30\,\kB\ln 10 = 0.954 \times 10^{-21}\,\mathrm{J/K}$, and $S_1 + S_2 = 1.590 \times 10^{-21}\,\mathrm{J/K} = S_{12}$. Isotope crystal refutation: at $N = 1000$, the pure crystal ($\alpha = 0$ or $1$) has $\Omega_{\mathrm{pure}} = 1$ ($S_{\mathrm{pure}} = 0$), while the $50/50$ crystal ($\alpha = 1/2$) has $\Omega_{\mathrm{mix}} = \binom{1000}{500} \approx 2.70 \times 10^{299}$ and $S_{\mathrm{mix}} = 689.5\,\kB = 9.52 \times 10^{-21}\,\mathrm{J/K}$ (leading estimate $1000\,\kB\ln 2 = 693.1\,\kB$). Both crystals share the exact same geometric lattice and density under a microscope — neither looks "messier" — so visual disorder cannot account for a jump of $689.5\,\kB$; entropy counts accessible microstates sharing a macrostate.
+          - kind: limit
+            text: >-
+              As $\alpha \to 0^+$ (using $\lim_{x \to 0^+} x\ln x = 0$), $s_{\mathrm{mix}}(\alpha) \to 0$, recovering the pure single-isotope crystal ($\Omega = 1$, $S = 0$); by $\alpha \leftrightarrow 1 - \alpha$ symmetry, $\alpha \to 1^-$ also gives $s_{\mathrm{mix}} \to 0$. At $\alpha = 1/2$, $\mathrm{d}s_{\mathrm{mix}}/\mathrm{d}\alpha = -\kB\ln[\alpha/(1 - \alpha)] = 0$ and $\mathrm{d}^2 s_{\mathrm{mix}}/\mathrm{d}\alpha^2 = -\kB/[\alpha(1 - \alpha)] < 0$, confirming the unique maximum $s_{\mathrm{mix}}(1/2) = \kB\ln 2$.
+          - kind: units
+            text: >-
+              $\alpha$, $\ln\Omega$, and $-\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)$ are dimensionless; $[\kB] = \mathrm{J/K}$, so $S$ and $s_{\mathrm{mix}}$ have units $\mathrm{J/K}$ (entropy per site).
+          - kind: result
+            text: >-
+              $S_{12} = S_1 + S_2 = 1.590 \times 10^{-21}\,\mathrm{J/K}$; $s_{\mathrm{mix}}(\alpha) = -\kB[\alpha\ln\alpha + (1 - \alpha)\ln(1 - \alpha)]$ vanishes at $\alpha \to 0, 1$ and peaks at $\kB\ln 2$ at $\alpha = 1/2$; the $N = 1000$ isotope crystal ($S = 689.5\,\kB$ vs $0$ on an identical lattice) quantitatively refutes "entropy is visual disorder."
+        rubric:
+          - text: >-
+              Derives $S_{12} = S_1 + S_2$ from $\Omega_{12} = \Omega_1 \Omega_2$ and checks $S_1 + S_2 = 1.590 \times 10^{-21}\,\mathrm{J/K}$.
+            weight: 3
+          - text: >-
+              Derives $s_{\mathrm{mix}}(\alpha) = -\kB[\alpha\ln\alpha + (1 - \alpha)\ln(1 - \alpha)]$ cleanly using Stirling's approximation.
+            weight: 4
+          - text: >-
+              Constructs a quantitative refutation of "entropy is disorder" citing $\Omega_{\mathrm{pure}} = 1$ vs $\Omega_{\mathrm{mix}} \approx 2.70 \times 10^{299}$ ($S = 689.5\,\kB$) on the same lattice.
+            weight: 3
+          - text: >-
+              Checks the $\alpha \to 0^+$, $\alpha \to 1^-$, and $\alpha = 1/2$ limits and units.
+            weight: 3
+
+  - id: Q-8-bagrut-3
+    type: bagrut
+    title: >-
+      Stirling's approximation and finite-N extensivity
+    prompt: >-
+      Using the three-term Stirling approximation $\ln M! \approx M\ln M - M + \tfrac{1}{2}\ln(2\pi M)$, the peak log-multiplicity of an even-$N$ two-state system expands as $\ln\Omega(N, N/2) = N\ln 2 - \tfrac{1}{2}\ln(\pi N/2) + O(1/N)$. We test how the sub-leading logarithmic correction affects extensivity across scales from $N = 200$ to $N = 10^{20}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-8.1-5]
+        prompt: >-
+          At $N = 10^3$, compute the relative size of the sub-leading logarithmic term compared to the leading term, $\dfrac{\tfrac{1}{2}\ln(\pi N/2)}{N\ln 2}$, as a **percentage** (for example, enter `0.531` for $0.531\%$).
+        answer: 0.531
+        unit: '%'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\tfrac{1}{2}\ln(500\pi) = 3.680$ and $1000\ln 2 = 693.15$, so the ratio is $3.680/693.15 = 0.00531 = 0.531\%$.
+        wrongFeedback: >-
+          Evaluate $\tfrac{1}{2}\ln(\pi N/2)$ and $N\ln 2$ at $N = 1000$, take their ratio, and multiply by $100$ to express as a percentage.
+        commonWrong:
+          - value: 0.00531
+            feedback: >-
+              That is the decimal fraction; multiply by $100$ to give the percentage $0.531\%$.
+          - value: 1.062
+            feedback: >-
+              You dropped the factor of $\tfrac{1}{2}$ in front of $\ln(\pi N/2)$. With the $\tfrac{1}{2}$, the ratio is $0.531\%$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-8.1-5]
+        prompt: >-
+          Evaluate the same ratio $\dfrac{\tfrac{1}{2}\ln(\pi N/2)}{N\ln 2}$ at $N = 10^{20}$, in units of $10^{-19}$ (for example, enter `3.35` for $3.35 \times 10^{-19}$).
+        answer: 3.35
+        unit: 10^-19
+        tolerance: 0.02
+        correctFeedback: >-
+          $\tfrac{1}{2}\ln(\pi \times 10^{20}/2) = 23.252$ and $10^{20}\ln 2 = 6.9315 \times 10^{19}$, giving $23.252 / (6.9315 \times 10^{19}) = 3.35 \times 10^{-19}$.
+        wrongFeedback: >-
+          Use $\ln(\pi \times 10^{20}/2) = 20\ln 10 + \ln(\pi/2) \approx 46.503$, divide by $2$, then divide by $10^{20}\ln 2$ and express in units of $10^{-19}$.
+        commonWrong:
+          - value: 6.71
+            feedback: >-
+              You omitted the factor of $\tfrac{1}{2}$ in $\tfrac{1}{2}\ln(\pi N/2)$, doubling the answer to $6.71 \times 10^{-19}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-8.1-5]
+        prompt: >-
+          A student argues: "Since $S = \kB \ln\Omega$ and $\ln\Omega(N, N/2)$ is not strictly proportional to $N$, entropy is never really extensive." Which evaluation of this claim is most accurate?
+        choices:
+          - text: >-
+              Strictly speaking, $S(2N, N) > 2S(N, N/2)$ at every finite $N$, so exact extensivity is not a finite-$N$ identity; however, the relative discrepancy shrinks as $(\ln N)/N$ (to $\sim 10^{-19}$ at $N = 10^{20}$), so extensivity holds to extraordinary precision in the thermodynamic limit $N \to \infty$.
+            correct: true
+            feedback: >-
+              Right. Distinguishing what is exact at finite $N$ from what holds asymptotically as $N \to \infty$ resolves the student's claim completely.
+          - text: >-
+              The student's premise is wrong: $S(2N, N) = 2S(N, N/2)$ holds identically at every even $N$.
+            feedback: >-
+              Check $N = 2$: $S(4, 2) = \kB\ln 6$ while $2S(2, 1) = \kB\ln 4$, a $22.6\%$ difference. Even at $N = 200$ there is a $0.923\%$ gap.
+            misconception: MC-entropy-exactly-extensive
+          - text: >-
+              The student is completely right: because $\tfrac{1}{2}\ln(\pi N/2)$ grows to infinity as $N \to \infty$, the violation of extensivity becomes worse for macroscopic systems.
+            feedback: >-
+              The **absolute** sub-leading term grows logarithmically, while the leading term $N\ln 2$ grows linearly; the **relative** departure shrinks as $(\ln N)/N \to 0$.
+          - text: >-
+              The non-extensive term is an artifact of Stirling's approximation and disappears when exact factorials are used.
+            feedback: >-
+              Exact factorials produce the exact same logarithmic gap ($0.923\%$ at $N = 200$, $0.00216\%$ at $N = 200\,000$); Stirling's third term accurately **reveals** it rather than inventing it.
+            misconception: MC-entropy-exactly-extensive
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-8.1-5]
+        prompt: >-
+          (i) Write down the two-term and three-term versions of Stirling's approximation to $\ln M!$. Derive $\ln\Omega(N, N/2) = N\ln 2 - \tfrac{1}{2}\ln(\pi N/2) + O(1/N)$ from the three-term formula, and state clearly what physical information the third term captures that the two-term version misses. (ii) Derive the finite-$N$ extensivity gap $\Delta S_{\mathrm{ext}}/\kB \equiv \ln\Omega(2N, N) - 2\ln\Omega(N, N/2)$ and its fractional size $\Delta S_{\mathrm{ext}}/S(2N, N)$, and compare with the exact values at $N = 200$ ($0.923\%$) and $N = 200\,000$ ($0.00216\%$). (iii) Check the limits $N \to \infty$ (thermodynamic limit) and $N = 2$ (smallest nontrivial even case).
+        solution:
+          - kind: law
+            text: >-
+              Two-term Stirling: $\ln M! \approx M\ln M - M$. Three-term Stirling: $\ln M! = M\ln M - M + \tfrac{1}{2}\ln(2\pi M) + O(1/M)$ (with Robbins' bound $0 < \varepsilon < 1/(12M)$ on the remainder $\varepsilon$).
+          - kind: manipulation
+            text: >-
+              Substitute the three-term formula into $\ln\Omega(N, N/2) = \ln N! - 2\ln(N/2)!$: the leading pieces give $N\ln N - N - 2[(N/2)\ln(N/2) - N/2] = N\ln N - N\ln(N/2) = N\ln 2$. The logarithmic pieces give $\tfrac{1}{2}\ln(2\pi N) - 2 \cdot \tfrac{1}{2}\ln(\pi N) = \tfrac{1}{2}\ln\dfrac{2\pi N}{\pi^2 N^2} = -\tfrac{1}{2}\ln\!\left(\dfrac{\pi N}{2}\right)$. The two-term formula drops this term, missing both the peak probability $P(N/2) = \Omega(N, N/2)/2^N \approx \sqrt{2/(\pi N)}$ and the finite-$N$ extensivity gap. Next, compute $\Delta S_{\mathrm{ext}}/\kB = \ln\Omega(2N, N) - 2\ln\Omega(N, N/2)$: the leading $2N\ln 2$ terms cancel identically, leaving $-\tfrac{1}{2}\ln(\pi N) + \ln(\pi N/2) = \tfrac{1}{2}\ln\!\left(\dfrac{\pi N}{4}\right)$.
+          - kind: formula
+            text: >-
+              $\ln\Omega\!\left(N, \dfrac{N}{2}\right) = N\ln 2 - \dfrac{1}{2}\ln\!\left(\dfrac{\pi N}{2}\right) + O\!\left(\dfrac{1}{N}\right) \qquad \dfrac{\Delta S_{\mathrm{ext}}}{\kB} \approx \dfrac{1}{2}\ln\!\left(\dfrac{\pi N}{4}\right) \qquad \dfrac{\Delta S_{\mathrm{ext}}}{S(2N, N)} \approx \dfrac{\ln(\pi N/4)}{4N\ln 2}$
+          - kind: substitution
+            text: >-
+              At $N = 200$: asymptotic $\Delta S_{\mathrm{ext}}/\kB = \tfrac{1}{2}\ln(50\pi) = 2.528$ (exact $2.530$), fractional gap $2.528/(400\ln 2) = 0.912\%$ (or dividing by exact $\ln\Omega(400, 200) = 274.04$ gives $0.923\%$, matching exact $0.923\%$). At $N = 200\,000$: asymptotic $\Delta S_{\mathrm{ext}}/\kB = \tfrac{1}{2}\ln(50\,000\pi) = 5.982$ (exact $5.982$), fractional gap $5.982/(400\,000\ln 2) = 0.00216\%$ (matching exact $0.00216\%$).
+          - kind: limit
+            text: >-
+              Thermodynamic limit $N \to \infty$: $\dfrac{\ln(\pi N/4)}{4N\ln 2} \to 0$ (even though $\Delta S_{\mathrm{ext}}/\kB$ grows slowly as $\tfrac{1}{2}\ln N$), so $S(N, N/2)/N \to \kB\ln 2$ and entropy becomes strictly extensive in the limit. Small-$N$ limit $N = 2$: exact $\ln\Omega(4, 2) - 2\ln\Omega(2, 1) = \ln 6 - 2\ln 2 = \ln(3/2) = 0.4055$ ($22.6\%$ of $\ln 6 = 1.792$), while the asymptotic formula gives $\tfrac{1}{2}\ln(\pi/2) = 0.2258$ — positive and of the right order, showing that $O(1/N)$ corrections become significant at tiny $N$.
+          - kind: units
+            text: >-
+              $\ln\Omega$, $\Delta S_{\mathrm{ext}}/\kB$, and $\Delta S_{\mathrm{ext}}/S(2N, N)$ are all dimensionless; multiplying by $\kB$ restores units of $\mathrm{J/K}$.
+          - kind: result
+            text: >-
+              $\ln\Omega(N, N/2) = N\ln 2 - \tfrac{1}{2}\ln(\pi N/2) + O(1/N)$; the third Stirling term yields the peak height $\sqrt{2/(\pi N)}$ and the extensivity gap $\Delta S_{\mathrm{ext}}/\kB \approx \tfrac{1}{2}\ln(\pi N/4)$, whose fractional size drops from $22.6\%$ at $N = 2$ to $0.923\%$ at $N = 200$, $0.00216\%$ at $N = 200\,000$, and $0$ as $N \to \infty$.
+        rubric:
+          - text: >-
+              States two-term and three-term Stirling accurately and derives $\ln\Omega(N, N/2) = N\ln 2 - \tfrac{1}{2}\ln(\pi N/2)$ plus the physical meaning of the third term.
+            weight: 4
+          - text: >-
+              Derives the extensivity gap $\Delta S_{\mathrm{ext}}/\kB \approx \tfrac{1}{2}\ln(\pi N/4)$ and relative discrepancy $\ln(\pi N/4)/(4N\ln 2)$.
+            weight: 3
+          - text: >-
+              Compares quantitatively against exact values at $N = 200$ ($0.923\%$) and $N = 200\,000$ ($0.00216\%$).
+            weight: 3
+          - text: >-
+              Checks both the thermodynamic limit $N \to \infty$ and the small-$N$ exact case $N = 2$, plus units.
+            weight: 3
+
+  - id: Q-8-bagrut-4
+    type: bagrut
+    title: >-
+      Coupled independent subsystems and the statistical second law
+    prompt: >-
+      Two independent two-state subsystems, $A$ and $B$, each hold $N = 200$ objects and together form one isolated system. Initially, $A$ sits at its own peak $n_A = 100$ ($\ln\Omega(200, 100) = 135.753$) while $B$ starts far off its peak at $n_B = 180$ ($\ln\Omega(200, 180) = 62.648$). After weak coupling allows relaxation, $B$ reaches its peak $n_B = 100$, while $A$ is nudged slightly off its peak to $n_A = 96$ ($\ln\Omega(200, 96) = 135.594$).
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-8.1-4, OBJ-8.1-6]
+        prompt: >-
+          Compute the dimensionless entropy change $\Delta S_A / \kB$ of subsystem $A$ (include the sign).
+        answer: -0.159
+        unit: ''
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S_A / \kB = \ln\Omega(200, 96) - \ln\Omega(200, 100) = 135.594 - 135.753 = -0.159 < 0$: subsystem $A$'s entropy strictly decreases.
+        wrongFeedback: >-
+          Subtract the initial value $\ln\Omega(200, 100) = 135.753$ from the final value $\ln\Omega(200, 96) = 135.594$, keeping the sign.
+        commonWrong:
+          - value: 0.159
+            feedback: >-
+              Watch the sign: $A$ moved **away** from its peak ($100 \to 96$), so its multiplicity fell and $\Delta S_A / \kB = -0.159 < 0$. A subsystem's entropy is allowed to decrease.
+            misconception: MC-subsystem-entropy-increase
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-8.1-4, OBJ-8.1-6]
+        prompt: >-
+          Compute the dimensionless entropy change $\Delta S_B / \kB$ of subsystem $B$.
+        answer: 73.11
+        unit: ''
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S_B / \kB = \ln\Omega(200, 100) - \ln\Omega(200, 180) = 135.753 - 62.648 = +73.105$.
+        wrongFeedback: >-
+          Subtract $\ln\Omega(200, 180) = 62.648$ from $\ln\Omega(200, 100) = 135.753$.
+        commonWrong:
+          - value: -73.11
+            feedback: >-
+              Check the sign: $B$ relaxed **toward** its peak ($180 \to 100$), so its entropy **increased** ($\Delta S_B / \kB = +73.11$).
+          - value: 135.75
+            feedback: >-
+              That is the final $\ln\Omega_B$ alone. Subtract the initial $\ln\Omega(200, 180) = 62.648$ to get $\Delta S_B / \kB = +73.11$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-8.1-4, OBJ-8.1-6]
+        prompt: >-
+          Suppose objects in $A$ could interact strongly and directly with objects in $B$, so that $A$ and $B$ were no longer independent. Which physical assumption used to write $S_{\mathrm{tot}} = S_A + S_B$ would be violated?
+        choices:
+          - text: >-
+              Factorization of multiplicities ($\Omega_{AB} = \Omega_A \Omega_B$): direct interactions make the microstates accessible to $B$ depend on the microstate of $A$, breaking $S_{AB} = S_A + S_B$.
+            correct: true
+            feedback: >-
+              Right. Additivity $S_{AB} = S_A + S_B$ is the logarithmic image of $\Omega_{AB} = \Omega_A \Omega_B$, which requires every microstate of $A$ to combine freely with every microstate of $B$. Direct interactions destroy that independence.
+          - text: >-
+              The requirement that every subsystem's entropy increase separately, which holds for independent subsystems but fails when they interact.
+            feedback: >-
+              Even for **independent** subsystems, an individual subsystem's entropy need not increase — in this very problem $\Delta S_A = -0.159\,\kB < 0$.
+            misconception: MC-subsystem-entropy-increase
+          - text: >-
+              The definition $S = \kB \ln\Omega$ itself, which ceases to apply to any system with more than one part.
+            feedback: >-
+              Boltzmann's definition $S_{AB} = \kB \ln\Omega_{AB}$ still defines the total entropy of the isolated whole; what fails is replacing $\Omega_{AB}$ by the product $\Omega_A \Omega_B$.
+          - text: >-
+              Conservation of total object number $N_A + N_B = 400$.
+            feedback: >-
+              Direct interactions between objects in $A$ and $B$ do not change how many objects exist; they couple which joint microstates are accessible.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-8.1-3, OBJ-8.1-4, OBJ-8.1-6]
+        prompt: >-
+          (i) From the Gaussian peak approximation $\Omega(N, N/2 + \delta) \approx \Omega(N, N/2)\exp(-2\delta^2/N)$, derive an analytic estimate for $\Delta S_A / \kB$ when subsystem $A$ shifts by $\delta_A = n_A - N/2$ away from its peak, and compare it at $N = 200, \delta_A = -4$ with the exact value $-0.159$. (ii) Combine the exact results for $A$ and $B$ to show explicitly that $\Delta S_A < 0$ while $\Delta S_{\mathrm{tot}} = \Delta S_A + \Delta S_B > 0$, compute the combined multiplicity ratio $\Omega_{AB}^{(1)}/\Omega_{AB}^{(0)}$, and explain why this transition is fully consistent with the statistical second law. (iii) Check the limits $\delta_A = 0$ and $|\delta_A| = N/2$, noting where the Gaussian estimate breaks down.
+        solution:
+          - kind: law
+            text: >-
+              For independent subsystems, $\Omega_{AB} = \Omega_A \Omega_B \implies S_{\mathrm{tot}} = S_A + S_B$ and $\Delta S_{\mathrm{tot}} = \Delta S_A + \Delta S_B$. Near the peak $n = N/2$, $\ln\Omega(N, N/2 + \delta) \approx \ln\Omega(N, N/2) - 2\delta^2/N$.
+          - kind: manipulation
+            text: >-
+              Taking the difference between $n_A = N/2 + \delta_A$ and the peak $n_A = N/2$ immediately yields the Gaussian estimate $\Delta S_A/\kB \approx -2\delta_A^2/N \le 0$. For the combined isolated system, the multiplicity ratio is $\Omega_{AB}^{(1)}/\Omega_{AB}^{(0)} = (\Omega_A^{(1)}/\Omega_A^{(0)})(\Omega_B^{(1)}/\Omega_B^{(0)}) = \exp(\Delta S_A/\kB)\exp(\Delta S_B/\kB) = \exp(\Delta S_{\mathrm{tot}}/\kB)$.
+          - kind: formula
+            text: >-
+              $\dfrac{\Delta S_A}{\kB} \approx -\dfrac{2\delta_A^2}{N} \qquad \dfrac{\Delta S_{\mathrm{tot}}}{\kB} = \dfrac{\Delta S_A + \Delta S_B}{\kB} \qquad \dfrac{\Omega_{AB}^{(1)}}{\Omega_{AB}^{(0)}} = e^{\Delta S_{\mathrm{tot}}/\kB}$
+          - kind: substitution
+            text: >-
+              At $N = 200, \delta_A = -4$: Gaussian estimate gives $-2(-4)^2/200 = -32/200 = -0.160$, matching the exact value $-0.1592$ to $0.5\%$. Combining exact changes: $\Delta S_A/\kB = -0.159 < 0$, $\Delta S_B/\kB = +73.105 > 0$, so $\Delta S_{\mathrm{tot}}/\kB = -0.159 + 73.105 = +72.946 > 0$. Multiplicity ratios: $\Omega_A^{(1)}/\Omega_A^{(0)} = e^{-0.1592} = 0.853$, $\Omega_B^{(1)}/\Omega_B^{(0)} = e^{73.105} = 5.61 \times 10^{31}$, and $\Omega_{AB}^{(1)}/\Omega_{AB}^{(0)} = e^{72.946} = 4.79 \times 10^{31}$. Thus the final joint macrostate has $4.79 \times 10^{31}$ times as many accessible microstates as the initial one; the slight $15\%$ dip in $\Omega_A$ is completely overwhelmed by the $5.6 \times 10^{31}$-fold explosion in $\Omega_B$, fully consistent with the statistical second law, which constrains only the isolated total $\Omega_{AB}$.
+          - kind: limit
+            text: >-
+              At $\delta_A = 0$ (no nudge), $\Delta S_A = 0$ identically in both exact and Gaussian formulas, leaving $\Delta S_{\mathrm{tot}} = \Delta S_B = +73.105\,\kB$. At the extreme $|\delta_A| = N/2$ ($n_A = 0$ or $N$), the exact drop is $-\ln\Omega(N, N/2) \approx -N\ln 2 = -0.693 N$ ($-135.75$ at $N = 200$), whereas the Gaussian formula predicts $-2(N/2)^2/N = -0.500 N$ ($-100$ at $N = 200$): the quadratic approximation underestimates the drop by nearly $30\%$ in the far tails because it is valid only for $|\delta_A| \ll N/2$.
+          - kind: units
+            text: >-
+              $\delta_A$, $N$, $\Delta S/\kB$, and multiplicity ratios are dimensionless; multiplying $\Delta S/\kB$ by $\kB$ gives $\mathrm{J/K}$.
+          - kind: result
+            text: >-
+              Gaussian estimate $\Delta S_A/\kB \approx -2\delta_A^2/N = -0.160$ matches exact $-0.159$; $\Delta S_A = -0.159\,\kB < 0$ alongside $\Delta S_{\mathrm{tot}} = +72.946\,\kB > 0$ ($\Omega_{AB}^{(1)}/\Omega_{AB}^{(0)} = 4.79 \times 10^{31}$), demonstrating that the second law constrains only the isolated combined system.
+        rubric:
+          - text: >-
+              Derives $\Delta S_A/\kB \approx -2\delta_A^2/N$ from the Gaussian peak and verifies $-0.160$ against exact $-0.159$ at $N = 200, \delta_A = -4$.
+            weight: 3
+          - text: >-
+              Computes $\Delta S_{\mathrm{tot}} = +72.946\,\kB > 0$ and the combined multiplicity ratio $\Omega_{AB}^{(1)}/\Omega_{AB}^{(0)} = 4.79 \times 10^{31}$.
+            weight: 4
+          - text: >-
+              Explains clearly why $\Delta S_A < 0$ is consistent with the statistical second law (only the isolated total $\Omega_{AB}$ is constrained).
+            weight: 3
+          - text: >-
+              Checks both limits $\delta_A = 0$ and $|\delta_A| = N/2$ (identifying the Gaussian breakdown in the far tails) and units.
+            weight: 3
