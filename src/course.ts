@@ -378,7 +378,75 @@ export const chapters: Chapter[] = [
   planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),
   planned(10, 'thermodynamics', 'Thermodynamic potentials', 'פוטנציאלים תרמודינמיים'),
   planned(11, 'statistical', 'Statistical ensembles', 'צברים סטטיסטיים'),
-  planned(12, 'statistical', 'Partition functions', 'פונקציות החלוקה'),
+  {
+    n: 12,
+    part: 'statistical',
+    title: { en: 'Partition functions', he: 'פונקציות החלוקה' },
+    lessons: [
+      {
+        id: '12.1',
+        title: { en: 'Everything from one sum: partition functions', he: 'הכול מסכום אחד: פונקציות החלוקה' },
+        objectives: [
+          {
+            id: 'OBJ-12.1-1',
+            text: {
+              en: 'Compute Z = Σ exp(−E_s / k_B T) for a system with given levels, and explain why the normalization determines everything — derivatives of ln Z with respect to β are the cumulants of the energy distribution.',
+              he: `לחשב את ${f('Z = Σ exp(−E_s / k_B T)')} עבור מערכת בעלת רמות נתונות, ולהסביר מדוע הנרמול קובע הכול — הנגזרות של ${f('ln Z')} לפי ${f('β')} הן הקומולנטים של התפלגות האנרגיה.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-2',
+            text: {
+              en: 'Derive U = −∂(ln Z)/∂β and apply it analytically and numerically to the two-level system, the paramagnet, and the harmonic oscillator.',
+              he: `לגזור את הקשר ${f('U = −∂(ln Z)/∂β')} וליישם אותו אנליטית ונומרית על המערכת הדו-רמתית, על הפרמגנט ועל המתנד ההרמוני.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-3',
+            text: {
+              en: 'Prove Var(E) = ∂²(ln Z)/∂β² = k_B T² C_V, and show that the relative energy fluctuation of N independent subsystems scales as N^(−1/2).',
+              he: `להוכיח ש-${f('Var(E) = ∂²(ln Z)/∂β² = k_B T² C_V')}, ולהראות שהפלוקטואציה היחסית באנרגיה של ${f('N')} תת-מערכות בלתי תלויות דועכת כמו ${f('N^(−1/2)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-4',
+            text: {
+              en: 'Derive F = −k_B T ln Z by checking it against F = U − TS and S = −(∂F/∂T)_V, and classify it as a theorem connecting the canonical ensemble to thermodynamics rather than a definition.',
+              he: `לגזור את הקשר ${f('F = −k_B T ln Z')} תוך בדיקתו מול ${f('F = U − TS')} ו-${f('S = −(∂F/∂T)_V')}, ולסווג אותו כמשפט המקשר בין הצבר הקנוני לתרמודינמיקה ולא כהגדרה.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-5',
+            text: {
+              en: 'Reconstruct U(T), S(T), F(T), and C_V(T) from Z by controlled numerical differentiation; state and verify the stencil order, and explain the truncation–roundoff trade-off in choosing the step.',
+              he: `לשחזר את ${f('U(T), S(T), F(T), C_V(T)')} מתוך ${f('Z')} בגזירה נומרית מבוקרת; לנסח ולאמת את סדר נוסחת ההפרשים, ולהסביר את האיזון בין שגיאת קטיעה לשגיאת עיגול בבחירת הצעד.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-6',
+            text: {
+              en: 'Use Z_N = z^N for independent distinguishable subsystems to solve the ideal paramagnet — M = Nμ tanh(μB / k_B T), the Curie limit M = Nμ²B / (k_B T), saturation M → Nμ, and the Schottky peak.',
+              he: `להשתמש ב-${f('Z_N = z^N')} עבור תת-מערכות בלתי תלויות הניתנות להבחנה כדי לפתור את הפרמגנט האידיאלי — ${f('M = Nμ tanh(μB / k_B T)')}, גבול קירי ${f('M = Nμ²B / (k_B T)')}, רוויה ${f('M → Nμ')} ושיא שוטקי.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-7',
+            text: {
+              en: 'Read the paramagnet S(U) dome — β = (1/k_B) ∂S/∂U crosses zero at the peak and turns negative beyond it — and predict that an inverted population gives heat to any positive-temperature body, so negative temperature is hotter than T = ∞, not colder than absolute zero.',
+              he: `לקרוא את כיפת ${f('S(U)')} של הפרמגנט — הטמפרטורה ההופכית ${f('β = (1/k_B) ∂S/∂U')} חוצה את האפס בפסגה ונעשית שלילית מעבר לה — ולנבא שאוכלוסייה הפוכה מוסרת חום לכל גוף בטמפרטורה חיובית, כך שטמפרטורה שלילית חמה יותר מ-${f('T = ∞')} ולא קרה יותר מן האפס המוחלט.`,
+            },
+          },
+          {
+            id: 'OBJ-12.1-8',
+            text: {
+              en: 'Recover equipartition, U → k_B T, as the high-temperature limit of the quantum harmonic oscillator, predict exponential freeze-out of C_V when k_B T ≪ ħω, and derive the Sackur–Tetrode ideal-gas entropy with the Gibbs 1/N! factor.',
+              he: `לשחזר את חלוקת האנרגיה השווה, ${f('U → k_B T')}, כגבול הטמפרטורה הגבוהה של המתנד ההרמוני הקוונטי, לנבא קפיאה מעריכית של ${f('C_V')} כאשר ${f('k_B T ≪ ħω')}, ולגזור את אנטרופיית סאקור–טטרודה של גז אידיאלי עם גורם גיבס ${f('1/N!')}.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(13, 'advanced', 'Chemical potential', 'פוטנציאל כימי'),
   planned(14, 'advanced', 'Phase coexistence', 'דו-קיום פאזות'),
   {
