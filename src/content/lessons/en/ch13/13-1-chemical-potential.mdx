@@ -1,0 +1,535 @@
+---
+lang: en
+id: '13.1'
+chapter: 13
+order: 1
+title: 'What do particles flow down? Chemical potential'
+subtitle: Particles do not always flow from crowded to sparse; they flow down chemical potential, the third slope of entropy, which governs everything from the atmosphere and adsorbing surfaces to chemical reactions and osmosis
+minutes: 130
+objectives:
+  - id: OBJ-13.1-1
+    text: 'Define μ = −T (∂S/∂N) at fixed U and V, and evaluate it numerically for S(U, V, N) — in particular the Sackur–Tetrode gas, whose chemical potential is k_B T ln(n/n_Q).'
+  - id: OBJ-13.1-2
+    text: 'Show that μ = (∂G/∂N) at fixed T and P agrees with the entropic definition, and explain why G = μ N for a one-component system (the Euler relation) while F is not μ N.'
+  - id: OBJ-13.1-3
+    text: 'Predict the direction of particle flow from the chemical potentials alone, including cases where the flow runs against the concentration difference or continues between systems with equal energy per particle.'
+  - id: OBJ-13.1-4
+    text: 'Derive equal μ, at a common temperature, as the equilibrium condition for particle exchange by maximizing S_tot under N_1 + N_2 = const, and show that particles flow from high μ to low μ.'
+  - id: OBJ-13.1-5
+    text: 'Use μ = k_B T ln(n/n_Q) + u_ext for the ideal gas to re-derive the barometric formula as a constant-μ condition, and reconcile it with the Boltzmann-factor derivation.'
+  - id: OBJ-13.1-6
+    text: 'State the grand-canonical weight P(s) ∝ exp(−(E_s − μ N_s)/(k_B T)) with its hypotheses, and apply it to one adsorption site to obtain the occupation 1/(exp((ε − μ)/(k_B T)) + 1) and the Langmuir isotherm.'
+  - id: OBJ-13.1-7
+    text: 'Apply μ balance to a two-species reaction A ⇌ B (the law of mass action) and to osmotic equilibrium (van ’t Hoff, Π = n_s k_B T), stating the dilute limit each one needs.'
+prerequisites: ['0.1', '1.1', '3.1', '4.1', '5.1']
+figures: [fig-13-1a, fig-13-1b]
+---
+
+import ChemicalExchange from '~/sims/ChemicalExchange.astro';
+import AdsorptionOsmosis from '~/sims/AdsorptionOsmosis.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-13-1a"
+  n="13.1a"
+  caption="Lattice-gas particle exchange computed live from the ported library. Two-box mode: two boxes of $10^5$ sites each (or $10^4$ vs $10^5$ in the unequal-size preset) share $N$ non-interacting single-occupancy particles at temperature $T$, with box B's floor raised by $\Delta u$ in units of $\kB T$; vertical gauges show each box's chemical potential $\mu/(\kB T)$ alongside the time trace of $N_A$ and $\mu_A - \mu_B$. Barometric mode: an isothermal column of $12$ layers ($50\,000$ sites each, step $0.4\,\kB T$ per layer) settling into an exponential density profile $n(z) \propto e^{-m g z/(\kB T)}$ while every layer's $\mu$ collapses onto one vertical line."
+  figure={ChemicalExchange}
+  figureProps={{ mode: 'two-box', preset: 'puzzle', deltaU: 2, nTotal: 2000, settled: false }}
+>
+
+<Hook title="What do particles flow down?">
+
+Heat flows from hot to cold, and stops when the <Term id="temperature">temperatures</Term> are equal. A piston moves from high <Term id="pressure">pressure</Term> to low, and stops when the pressures are equal. Particles, you might guess, flow from where they are crowded to where they are sparse, and stop when the densities are equal. Ink spreads through water that way; so does the smell of coffee across a room.
+
+Now connect two identical boxes of gas and make one change: raise the floor of box B in energy above the floor of box A — by gravity, by an electrostatic offset, or because A's walls attract the molecules. Nothing else differs. Let $2000$ particles hop between the two boxes at temperature $T$, with B's floor raised by $2\,\kB T$. They do *not* spread out evenly. They pile into box A until A is more than seven times denser than B — and stay there for as long as the simulation runs. Particles are still hopping both ways; the traffic simply balances.
+
+Something has become equal between the two boxes, and it is not the density. **What do particles flow down, and why is it not the concentration?**
+
+The answer is the **chemical potential** $\mu$, the third slope of the <Term id="entropy">entropy</Term> surface $S(U, V, N)$ introduced in module 9. This lesson makes it concrete: it computes $\mu$ from entropy and from the Gibbs free energy, watches it equalize in a <Term id="lattice-gas">lattice-gas</Term> simulation, and puts it to work on the atmosphere, surface adsorption, chemical reactions, and osmosis.
+
+</Hook>
+
+<Predict
+  id="pred-13-1"
+  prompt="Two identical boxes exchange particles at temperature T, with box B's floor raised by 2 k_B T above box A's. This time they start with equal densities (1000 particles in each box). What happens once the wall is opened?"
+  choices={[
+    'Nothing: the densities are already equal, so net particle flow is zero.',
+    'Particles flow from B into A until A is about 7 times denser, where both boxes reach the same chemical potential.',
+    'Particles flow from B into A until box B is completely empty, because every particle seeks the lowest energy.',
+    'Particles flow from A into B because the higher floor gives B more room in energy.',
+  ]}
+  answer={1}
+>
+
+Hold on to your answer. In figure 13.1a, switch to the equal-density preset and watch both the counts and the two chemical-potential gauges.
+
+</Predict>
+
+<Explore title="Watch the gauges level out">
+
+<Step fig="fig-13-1a" set={{ mode: 'two-box', preset: 'puzzle', deltaU: 2, nTotal: 2000, settled: true }} id="puzzle-sim">
+
+Figure 13.1a starts with the centrepiece experiment: two boxes of $10^5$ sites each, $N = 2000$ particles all placed in box B, whose floor sits $2\,\kB T$ above box A's. At each proposed hop, one particle is chosen at random and attempts to jump to a randomly chosen site (rejected if occupied), accepted by the <Term id="metropolis">Metropolis rule</Term> $\min\!\big(1, e^{-\Delta u/(\kB T)}\big)$. Over a few <Term id="relaxation-time">relaxation times</Term> ($\tau \approx 3500$ proposals), the count in A climbs from $0$ and settles near the exact stationary mean $1758.4$ (dilute estimate $1761.6$), leaving a persistent $7.3{:}1$ density ratio. Look at the gauges: A's chemical potential begins pinned at the bottom (an empty box has $\mu = -\infty$, because the first particle brings huge entropy) and climbs until $\mu_A = \mu_B$.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ mode: 'two-box', preset: 'against-density', deltaU: 2, nTotal: 2000, settled: true }} id="against-density">
+
+**Against the density difference.** Now start the same two boxes at *equal* densities: $1000$ particles in A and $1000$ in B. Even though both boxes are equally crowded, their chemical potentials are *not* equal: A starts at $\mu_A \approx -4.60\,\kB T$ and B starts at $\mu_B \approx -2.60\,\kB T$. **Your prediction gets its answer here:** particles immediately flow from B into A — making A *denser* than B — and keep flowing against the growing concentration difference until A holds about $1758$ particles and B holds $242$. That single run falsifies the claim that particles always flow from high concentration to low concentration.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ mode: 'two-box', preset: 'against-energy', deltaU: 0, nTotal: 2000, settled: true }} id="against-energy">
+
+**Against the energy per particle.** Remove the floor offset completely ($\Delta u = 0$), so every particle has energy $0$ in either box, and make box B ten times larger than box A ($M_A = 10^4$ sites, $M_B = 10^5$ sites). Start with $1000$ particles in each box. Every particle carries the exact same energy in A and B, yet A is ten times more crowded: $\mu_A \approx -2.20\,\kB T$ while $\mu_B \approx -4.60\,\kB T$. Particles stream from A into B until A holds about $182$ particles (exact mean $181.8$) and both densities match at $0.018$. With equal energies, entropy alone drives the flow — which falsifies the claim that $\mu$ is simply the energy per particle.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ mode: 'two-box', preset: 'puzzle', deltaU: 2, nTotal: 8000, settled: true }} id="fluctuations">
+
+**How sharp is equal $\mu$?** Once settled, $\mu_A - \mu_B$ still jitters around zero because random hops never stop. Vary $N$ in figure 13.1a from $200$ up to $8000$: the jitter shrinks. From the exact count distribution at fixed filling fraction, the <Term id="standard-deviation">standard deviation</Term> of $\mu_A - \mu_B$ is $0.31\,\kB T$ at $N = 100$ ($M = 10^4$ each) and $0.098\,\kB T$ at $N = 1000$ ($M = 10^5$ each) — shrinking by $\sqrt{10}$, the familiar $N^{-1/2}$ <Term id="fluctuation">fluctuation</Term> law. Equality of chemical potentials, like equality of temperatures, becomes sharp only for large $N$.
+
+</Step>
+
+<Lab notebook="13-chemical-potential" />
+
+</Explore>
+
+<Explain title="The third slope of entropy, and which way particles flow" id="entropic-mu">
+
+<Step fig="fig-13-1a" set={{ mode: 'two-box', preset: 'puzzle', deltaU: 2, nTotal: 2000, settled: false }} id="slope-def">
+
+**System, boundary, and sign convention.** Consider two subsystems exchanging energy and particles across a fixed, permeable wall, the pair forming an <Term id="isolated-system">isolated system</Term>. Everywhere in this course the <Term id="first-law">first law</Term> uses the <LessonLink id="5.1" anchor="sign-convention">sign convention</LessonLink> $\mathrm{d}U = \dbar Q + \dbar\Won$ for a closed system. Opening the wall adds a third term, $\mu\,\mathrm{d}N$, for the energy change from adding particles at fixed $S$ and $V$; for a <Term id="quasistatic">quasistatic</Term> change,
+
+$$
+\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N
+\qquad\Longleftrightarrow\qquad
+\mathrm{d}S = \frac{1}{T}\,\mathrm{d}U + \frac{P}{T}\,\mathrm{d}V - \frac{\mu}{T}\,\mathrm{d}N
+$$
+
+Every differential here is an <Term id="exact-differential">exact differential</Term> of a <Term id="state-function">state function</Term>. Reading off the <Term id="partial-derivative">partial derivative</Term> of the fundamental relation $S(U, V, N)$ with respect to $N$ gives the definition of the chemical potential:
+
+<Formula tex="\mu = -T \left(\frac{\partial S}{\partial N}\right)_{U,V}" label="Entropic definition of the chemical potential (measured in J per particle, or J/mol)" />
+
+The minus sign and the factor of $T$ give $\mu$ units of energy, yet the formula is fundamentally about *entropy*: $-\mu/T$ is how much entropy one added particle brings when it arrives with no extra energy and takes up no extra volume. Because adding a particle normally opens up far more <Term id="microstate">microstates</Term> ($\partial S/\partial N > 0$), $\mu$ is usually *negative*. Even a particle with zero energy can change the entropy dramatically — which already rules out reading $\mu$ as an energy per particle.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ mode: 'two-box', preset: 'puzzle', deltaU: 2, nTotal: 2000, settled: true }} id="diffusive-eq">
+
+**Equal chemical potentials and flow direction.** Let subsystems 1 and 2 share fixed total energy $U = U_1 + U_2$ and fixed total particle number $N = N_1 + N_2$ at fixed volumes $V_1, V_2$. By the maximum-entropy postulate, equilibrium maximizes
+
+$$
+S_{\mathrm{tot}} = S_1(U_1, V_1, N_1) + S_2(U - U_1, V_2, N - N_1)
+$$
+
+Setting $\partial S_{\mathrm{tot}}/\partial U_1 = 0$ gives <Term id="thermal-equilibrium">thermal equilibrium</Term>, $T_1 = T_2$. Setting $\partial S_{\mathrm{tot}}/\partial N_1 = 0$ gives
+
+$$
+\frac{\partial S_{\mathrm{tot}}}{\partial N_1}
+= \left(\frac{\partial S_1}{\partial N_1}\right)_{U_1,V_1} - \left(\frac{\partial S_2}{\partial N_2}\right)_{U_2,V_2}
+= -\frac{\mu_1}{T_1} + \frac{\mu_2}{T_2} = 0
+$$
+
+At a common temperature $T$, moving $\mathrm{d}N_1$ particles from subsystem 2 into subsystem 1 changes the total entropy by $\mathrm{d}S_{\mathrm{tot}} = [(\mu_2 - \mu_1)/T]\,\mathrm{d}N_1$.
+
+<Formula tex="\mathrm{d}S_{\mathrm{tot}} = \frac{\mu_2 - \mu_1}{T}\,\mathrm{d}N_1 \qquad T_1 = T_2, \quad \mu_1 = \mu_2" label="Second-law direction of particle flow and diffusive equilibrium" />
+
+The second law requires $\mathrm{d}S_{\mathrm{tot}} > 0$, so $\mathrm{d}N_1 > 0$ precisely when $\mu_2 > \mu_1$: **particles flow from high chemical potential to low chemical potential**, stopping at <Term id="diffusive-equilibrium">diffusive equilibrium</Term>, $\mu_1 = \mu_2$. Concentration never appeared in the derivation; it matters only through its contribution to $\mu$.
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ mode: 'two-box', preset: 'puzzle', deltaU: 1.5, nTotal: 2000, settled: true }} id="gibbs-mu">
+
+**The practical face: $\mu$ from the Gibbs free energy.** Holding $U$ and $V$ fixed while adding particles is awkward in a laboratory. Switching to the Gibbs free energy $G = U - TS + PV$ (module 10), whose natural variables are $T$, $P$, and $N$, gives $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$, so $\mu = (\partial G/\partial N)_{T,P}$. This is the exact same $\mu$: a Legendre transform changes which variables are held fixed without altering the coefficient of an untouched variable ($N$).
+
+Now apply extensivity. Scaling a one-component system by a factor $\lambda$ scales every <Term id="extensive">extensive</Term> variable ($U, S, V, N$) by $\lambda$ while leaving every <Term id="intensive">intensive</Term> variable ($T, P, \mu$) unchanged — module 9's Euler relation $U = TS - PV + \mu N$. Substituting into $G = U - TS + PV$ cancels everything except $\mu N$:
+
+<Formula tex="\mu = \left(\frac{\partial G}{\partial N}\right)_{T,P} \qquad G = \mu N \qquad F = \mu N - PV" label="For a pure substance, μ is the Gibbs free energy per particle, whereas F ≠ μN" />
+
+For a one-component substance, $\mu(T, P) = G/N$ depends on $T$ and $P$ alone, never on the sample size. Why does the Helmholtz free energy $F = U - TS = \mu N - PV$ *not* equal $\mu N$? Because $G(T, P, N)$ has only one extensive natural variable ($N$), whereas $F(T, V, N)$ has *two* ($V$ and $N$), so $F/N = \mu - Pv \ne \mu$.
+
+In the ported library (`src/physics/chemical.ts`), evaluating $\mu$ for argon at $300\,\mathrm{K}$ and $1\,\mathrm{bar}$ three independent ways — central difference $-T(\partial S/\partial N)_{U,V}$ on Sackur–Tetrode $S(U, V, N)$, central difference $(\partial G/\partial N)_{T,P}$ on $G(T, P, N)$, and the closed form below — yields $\mu = -16.139\,\kB T$ across all three, agreeing to better than $10^{-7}$ and $10^{-11}$, while $G/N$ matches $\mu$ to machine precision ($< 10^{-14}$). Halving the finite-difference step $\Delta N$ quarters the entropic derivative's error, confirming second-order $O(h^2)$ accuracy.
+
+</Step>
+
+</Explain>
+
+<Explain title="The classical ideal gas and the isothermal atmosphere" id="ideal-gas-and-barometric">
+
+<Step fig="fig-13-1a" set={{ mode: 'two-box', preset: 'puzzle', deltaU: 2, nTotal: 2000, settled: true }} id="ideal-gas-mu">
+
+**From Sackur–Tetrode to $\mu$ of an ideal gas.** The Sackur–Tetrode entropy of a monatomic classical ideal gas of mass $m$ (modules 9 and 12) is
+
+$$
+S_{\mathrm{ST}}(U, V, N) = N\kB\left[\ln\!\left(\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \frac{5}{2}\right]
+$$
+
+Differentiate with respect to $N$ at fixed $U$ and $V$: differentiating the two factors of $1/N$ inside the logarithm produces $-1 - \tfrac{3}{2} = -\tfrac{5}{2}$, cancelling the $+\tfrac{5}{2}$ exactly. Substituting the <Term id="internal-energy">internal energy</Term> $U = \tfrac{3}{2}N\kB T$ afterwards gives $\mu = \kB T \ln(n/n_Q)$, where $n = N/V$ is the number density and $n_Q$ is the <Term id="quantum-concentration">quantum concentration</Term> — one particle per cube of the thermal de Broglie wavelength $\lambda = h/\sqrt{2\pi m\kB T}$.
+
+Now place the gas in a uniform external potential energy $u_{\mathrm{ext}}$ per particle (a height $z$ in gravity, $u_{\mathrm{ext}} = mgz$, or a raised box floor). Total energy is $U = U_{\mathrm{kin}} + N u_{\mathrm{ext}}$, and only the kinetic energy enters the entropy: $S(U, V, N) = S_{\mathrm{ST}}(U - N u_{\mathrm{ext}}, V, N)$. The chain rule at fixed $U$ adds $-u_{\mathrm{ext}}\,\partial S_{\mathrm{ST}}/\partial U = -u_{\mathrm{ext}}/T$ to $\partial S/\partial N$, adding $+u_{\mathrm{ext}}$ to $\mu$:
+
+<Formula tex="n_Q = \left(\frac{2\pi m \kB T}{h^2}\right)^{3/2} = \frac{1}{\lambda^3} \qquad \mu = \kB T \ln\frac{n}{n_Q} + u_{\mathrm{ext}}" label="Quantum concentration and chemical potential of a classical ideal gas in an external potential" />
+
+**Why a classical gas always has $\mu < 0$.** A gas is classical precisely when it is far more dilute than one particle per thermal-wavelength cube, $n \ll n_Q$, so $\ln(n/n_Q)$ is large and negative. For argon at $300\,\mathrm{K}$ and $1\,\mathrm{bar}$, $n/n_Q = 9.79 \times 10^{-8}$ and $\mu = -16.139\,\kB T = -0.42\,\mathrm{eV}$. Having units of energy does *not* make $\mu$ positive: compressing the gas raises $\mu$ toward zero only as $n$ approaches $n_Q$, where classical statistics break down.
+
+The formula splits $\mu$ into two competing pieces: an **entropic** part $\kB T\ln(n/n_Q)$ controlled by crowding, and an **energy** part $u_{\mathrm{ext}}$. Particles flow down their *sum*. Setting $\mu_A = \mu_B$ for our two boxes gives
+
+$$
+\frac{n_A}{n_B} = e^{-(u_A - u_B)/(\kB T)}
+$$
+
+For $u_B - u_A = 2\,\kB T$, $n_A/n_B = e^2 = 7.39 \approx 7.4$. In the lattice gas, single occupancy gives $S = \kB\ln\binom{M}{N}$ (<Term id="binomial-coefficient">binomial coefficient</Term>); by <Term id="stirling-approximation">Stirling's approximation</Term>, $\mu = u + \kB T\ln[N/(M - N)]$, which reduces to the dilute ideal-gas form when $N \ll M$ and accounts for the tiny $0.2\%$ shift from $1761.6$ to the exact $1758.4$ at $1.8\%$ filling.
+
+<Note kind="note">
+
+**Model assumption: why $n_Q$ sets the scale.** Here $n_Q$ enters as a name inherited from the Sackur–Tetrode cell size $h^3$. Why phase-space states are counted in cells of $h^3$, and what happens when $n$ approaches or exceeds $n_Q$, belongs to quantum statistics (module 17).
+
+</Note>
+
+</Step>
+
+<Step fig="fig-13-1a" set={{ mode: 'barometric', preset: 'puzzle', deltaU: 2, nTotal: 2000, settled: true }} id="barometric">
+
+**The barometric formula, a second time.** Switch figure 13.1a to the barometric column: twelve horizontal layers of $50\,000$ sites each, spaced by $0.4\,\kB T$ in gravitational energy $mg\,\Delta z$, with all $2000$ particles starting at the bottom. Neighbouring layers exchange particles freely, so in equilibrium every height shares one chemical potential:
+
+<Formula tex="\kB T \ln\frac{n(z)}{n_Q} + m g z = \mu(0) \qquad\Longrightarrow\qquad n(z) = n(0)\,e^{-m g z/(\kB T)}" label="The barometric formula derived from constant chemical potential across an isothermal column" />
+
+Watch the right panel of figure 13.1a: the twelve layers' chemical potentials begin scattered (empty upper layers pinned at the left edge) and gather onto a single vertical line while the densities settle onto the dashed exponential curve.
+
+Module 11 obtained the same $n(z) = n(0)\,e^{-mgz/(\kB T)}$ by singling out one molecule in contact with the rest of the air as a heat bath and applying the Boltzmann factor. Here no single molecule and no probability entered — only local ideal-gas layers in diffusive equilibrium. Both routes require a uniform temperature; the Boltzmann route needs the rest of the column to act as a bath for one molecule, while the constant-$\mu$ route needs each thin layer to behave as a local ideal gas. Their agreement is no coincidence: as the next spread shows, $\mu$ *is* the Boltzmann bookkeeping extended to particle exchange.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-13-1b"
+  n="13.1b"
+  caption="Grand-canonical adsorption and osmotic equilibrium computed live from the ported library. Adsorption mode: a surface of $200$ single-occupancy binding sites at energy $\varepsilon$ (in $\kB T$) exchanging particles with a reservoir of $20\,000$ sites; plots show mean site occupation $\langle n\rangle = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$ against $(\mu - \varepsilon)/(\kB T)$ alongside the Langmuir isotherm $\theta = P/(P + P_0)$. Osmosis mode: pure water separated by a semipermeable membrane from an aqueous solute of molarity $c$ at $298\,\mathrm{K}$, comparing the exact ideal-solution osmotic pressure $\Pi = -(\kB T/v)\ln(1 - x)$ with van ’t Hoff's dilute law $\Pi = n_s\kB T$, with a reverse-osmosis toggle showing solvent chemical potential and flow direction."
+  figure={AdsorptionOsmosis}
+  figureProps={{ mode: 'adsorption', bindingEps: -3, reservoirN: 1000, molarity: 0.1, reverseOsmosis: false }}
+>
+
+<Explain title="A bath that exchanges particles: the grand canonical ensemble" id="grand-canonical-section">
+
+<Step fig="fig-13-1b" set={{ mode: 'adsorption', bindingEps: -3, reservoirN: 1000, molarity: 0.1, reverseOsmosis: false }} id="grand-canonical">
+
+**Repeating the bath argument for particles.** Place a small open system in contact with a huge <Term id="particle-reservoir">particle reservoir</Term> (which is also a heat bath) holding total energy $U_0$ and total particles $N_0$ between them. The combined pair is isolated, so every microstate of the *combined* pair is equally probable. That does **not** make every microstate $(E_s, N_s)$ of the small system equally probable: when the small system occupies microstate $s$ with energy $E_s$ and $N_s$ particles, the reservoir is left with $U_0 - E_s$ and $N_0 - N_s$, and the probability $P(s)$ is proportional to the number of reservoir microstates, $e^{S_R(U_0 - E_s,\, N_0 - N_s)/\kB}$.
+
+Because the reservoir is vast ($E_s \ll U_0$, $N_s \ll N_0$), expand $S_R$ to first order using its slopes $\partial S_R/\partial U = 1/T$ and $\partial S_R/\partial N = -\mu/T$:
+
+$$
+S_R(U_0 - E_s, N_0 - N_s) \approx S_R(U_0, N_0) - \frac{E_s}{T} + \frac{\mu N_s}{T}
+$$
+
+Exponentiating gives the <Term id="grand-canonical-weight">grand-canonical weight</Term> of the <Term id="grand-canonical-ensemble">grand canonical ensemble</Term>:
+
+<Formula tex="P(s) \propto \exp\!\left(-\frac{E_s - \mu N_s}{\kB T}\right)" label="Grand-canonical weight of microstate s (energy E_s, particle number N_s) in contact with a reservoir at (T, μ)" />
+
+Two hypotheses underpin this weight: **(1) a large reservoir**, so that second-order derivatives of $S_R$ (shifts in the reservoir's own $T$ and $\mu$) are negligible; and **(2) weak coupling**, so that system and reservoir energies and particle counts simply add with no interaction energy at the boundary. Compared with the canonical Boltzmann factor, every particle in microstate $s$ brings an extra factor $e^{\mu/(\kB T)}$ — a penalty when $\mu < 0$ (the usual classical case) and a bonus when $\mu > 0$.
+
+</Step>
+
+<Step fig="fig-13-1b" set={{ mode: 'adsorption', bindingEps: -3, reservoirN: 2400, molarity: 0.1, reverseOsmosis: false }} id="adsorption">
+
+**One adsorption site and the Langmuir isotherm.** Apply the grand-canonical weight to a single <Term id="adsorption-site">adsorption site</Term> on a surface bathed in gas at $(T, \mu)$. The site has just two microstates: empty ($N_s = 0$, $E_s = 0$, weight $1$) or occupied by one molecule with <Term id="binding-energy">binding energy</Term> $\varepsilon$ ($N_s = 1$, $E_s = \varepsilon$, weight $e^{-(\varepsilon - \mu)/(\kB T)}$, with $\varepsilon < 0$ for an attractive site). Dividing the occupied weight by the sum of the two weights gives the mean occupation $\langle n \rangle$:
+
+<Formula tex="\langle n \rangle = \frac{1}{e^{(\varepsilon - \mu)/(\kB T)} + 1} \qquad \theta = \frac{P}{P + P_0}, \qquad P_0 = n_Q \kB T\, e^{\varepsilon/(\kB T)}" label="Single-site occupation and the Langmuir isotherm for independent single-occupancy sites" />
+
+For a dilute ideal gas above the surface, $e^{\mu/(\kB T)} = n/n_Q = P/(n_Q \kB T)$ via the <Term id="ideal-gas-law">ideal gas law</Term>. Substituting gives the <Term id="langmuir-isotherm">Langmuir isotherm</Term> $\theta = P/(P + P_0)$: linear in $P$ at low pressure, half-filled at $P = P_0$ (equivalently $\mu = \varepsilon$), and saturating at $\theta \to 1$ at high pressure. Stronger binding (more negative $\varepsilon$) lowers $P_0$ exponentially, filling the surface at much lower pressure. This assumes **independent sites** — no lateral attraction or repulsion between adsorbed molecules and at most one molecule per site.
+
+The table below tests the one-site formula against the exact canonical count over all splits for $200$ binding sites ($\varepsilon = -3\,\kB T$) beside a $20\,000$-site reservoir ($u = 0$), computed directly from `src/physics/chemical.ts`:
+
+| Total particles $N$ | $20$ | $150$ | $600$ | $1000$ | $2400$ |
+|---|---|---|---|---|---|
+| Shared $\mu / (\kB T)$ | $-7.09$ | $-5.05$ | $-3.61$ | $-3.05$ | $-2.06$ |
+| Exact coverage | $0.0165$ | $0.1140$ | $0.3533$ | $0.4871$ | $0.7187$ |
+| $1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$ | $0.0165$ | $0.1139$ | $0.3532$ | $0.4870$ | $0.7186$ |
+
+Knowing *only* the shared $\mu$, the single-site formula reproduces the exact combinatorics to $10^{-4}$: the surface never needs to know the reservoir's size or total particle count. Note also the function $1/(e^x + 1)$ itself — in module 17 it returns unchanged as the Fermi–Dirac occupation of an electron state, because an electron state is also a site holding at most one particle.
+
+</Step>
+
+<Step fig="fig-13-1b" set={{ mode: 'adsorption', bindingEps: -4.5, reservoirN: 600, molarity: 0.1, reverseOsmosis: false }} id="mass-action">
+
+**A chemical reaction: the law of mass action.** Drag $\varepsilon$ more negative in figure 13.1b and watch the half-coverage point shift leftward. The same $\mu$-balance governs chemistry. Suppose a molecule can switch between two forms (isomers), $A \rightleftharpoons B$, with ground energies $\varepsilon_A$ and $\varepsilon_B$. Converting one $A$ into one $B$ is just hopping a particle from "box A" to "box B", so equilibrium requires $\mu_A = \mu_B$. In the dilute ideal-gas limit, $\kB T\ln(n_A/n_{Q,A}) + \varepsilon_A = \kB T\ln(n_B/n_{Q,B}) + \varepsilon_B$:
+
+<Formula tex="\frac{n_B}{n_A} = \frac{n_{Q,B}}{n_{Q,A}}\, e^{-(\varepsilon_B - \varepsilon_A)/(\kB T)}" label="Law of mass action for a dilute gas reaction A ⇌ B (ideal-gas limit)" />
+
+This is the <Term id="law-of-mass-action">law of mass action</Term> in its cleanest form. More generally, when molecule numbers change — as in $A + B \rightleftharpoons C$ — equilibrium sets $\mu_A + \mu_B = \mu_C$, fixing $n_C/(n_A n_B)$ to a function of temperature alone (the equilibrium constant). Notice the required limit: ideal-gas chemical potentials assume dilute, non-interacting species ($n_i \ll n_{Q,i}$, negligible inter-molecular forces).
+
+</Step>
+
+</Explain>
+
+<Explain title="Osmosis: when only the solvent can cross" id="osmosis-section">
+
+<Step fig="fig-13-1b" set={{ mode: 'osmosis', bindingEps: -3, reservoirN: 1000, molarity: 0.1, reverseOsmosis: false }} id="membrane">
+
+**What actually crosses the membrane.** Switch figure 13.1b to osmosis mode. A <Term id="semipermeable-membrane">semipermeable membrane</Term> separates pure water from a sugar solution: water (the solvent) passes freely through its pores, while sugar (the solute) is blocked completely. Because only the solvent can move, diffusive equilibrium equalizes *only* the solvent's chemical potential across the membrane.
+
+Model the liquid as an <Term id="ideal-solution">ideal solution</Term>: solvent and solute molecules sit randomly on a common lattice with no mixing energy, so dissolving a solute fraction $x$ changes only the mixing entropy and lowers the solvent's chemical potential by $\kB T\ln(1 - x) < 0$. Pure water now has a *higher* chemical potential than water inside the solution, so **water flows from pure water into the solution**.
+
+The flow stops only when the hydrostatic pressure on the solution side rises by an excess <Term id="osmotic-pressure">osmotic pressure</Term> $\Pi$. From $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$, raising the pressure at fixed $T$ increases a nearly incompressible solvent's chemical potential at rate $(\partial\mu/\partial P)_T = v$, the volume per solvent molecule. Balancing the pressure lift $+v\Pi$ against the dilution drop $+\kB T\ln(1 - x)$ gives:
+
+<Formula tex="\Pi\,v = -\kB T \ln(1 - x) \qquad\xrightarrow{x \ll 1}\qquad \Pi = n_s \kB T" label="Ideal-solution osmotic pressure and the dilute van ’t Hoff law (with solute density n_s = x/v)" />
+
+In the dilute limit $x \ll 1$, $-\ln(1 - x) \approx x$ and $n_s = x/v$ is the solute number density, yielding the <Term id="vant-hoff-law">van ’t Hoff law</Term>, $\Pi = n_s\kB T$. Stopping at the first term of $-\ln(1 - x) = x + x^2/2 + \cdots$ introduces a fractional error of about $x/2$: for ideal sucrose in water at $298\,\mathrm{K}$ ($v = 3.00 \times 10^{-29}\,\mathrm{m}^3$), van ’t Hoff gives $0.248\,\mathrm{MPa}$ at $0.1\,\mathrm{mol/L}$ ($0.09\%$ below the exact ideal-solution value) and $2.478\,\mathrm{MPa}$ against $2.500\,\mathrm{MPa}$ at $1.0\,\mathrm{mol/L}$ ($0.91\%$ difference).
+
+The formula looks just like the ideal-gas law with the solute playing the role of a gas, which tempts people into thinking solute molecules push across the membrane. They never cross it. A simple experiment falsifies that picture: dissolve a raw egg's shell in vinegar so its inner membrane is exposed. Left overnight in pure water, the egg swells and gains mass; left in thick sugar syrup, it shrivels and loses mass. If osmosis were sugar pushing through the membrane, the egg in syrup would take in sugar and swell. Instead water moves — always down the *water's* chemical potential.
+
+</Step>
+
+<Step fig="fig-13-1b" set={{ mode: 'osmosis', bindingEps: -3, reservoirN: 1000, molarity: 0.5, reverseOsmosis: true }} id="reverse-osmosis">
+
+**Reverse osmosis and beyond.** Toggle <Term id="reverse-osmosis">reverse osmosis</Term> in figure 13.1b. Pushing on the solution side with an external pressure *above* $\Pi$ raises the solvent's chemical potential inside the solution above that of pure water, reversing the gradient and driving fresh water *out* of the brine. Seawater has $\Pi \approx 27\,\mathrm{bar}$, so desalination plants operate at $50$ to $80\,\mathrm{bar}$. Living cells face the same balance: blood plasma holds about $0.3\,\mathrm{mol/L}$ of dissolved particles at $310\,\mathrm{K}$ ($\Pi \approx 7.7\,\mathrm{bar}$), which is why intravenous fluids must be isotonic.
+
+The same single principle — equal $\mu$ wherever particles can cross — recurs throughout physics:
+
+- **Phase coexistence (module 14):** liquid and vapour coexist when $\mu_{\mathrm{L}}(T, P) = \mu_{\mathrm{V}}(T, P)$, generating the boiling curve and Clausius–Clapeyron.
+- **Metals and quantum gases (module 17):** electrons in copper at room temperature have $n/n_Q \approx 7000$, deep in the quantum regime where $\mu > 0$, governed by the exact same occupation curve $1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$.
+- **Semiconductors and crystal defects:** electron–hole pair balance ($e^- + h^+ \rightleftharpoons 0$) fixes $n_e n_h = n_i^2$ at fixed $T$; crystal vacancies obey the same mass-action balance with energy cost $E_{\mathrm{v}}$.
+
+</Step>
+
+<Step fig="fig-13-1b" set={{ mode: 'osmosis', bindingEps: -3, reservoirN: 1000, molarity: 1.0, reverseOsmosis: false }} id="verify-and-advanced">
+
+**The model, specified** in the course's <LessonLink id="0.1" anchor="model-spec">seven fields</LessonLink>:
+
+- **System:** $N$ identical, non-interacting particles on lattice-gas boxes; box $k$ has $M_k$ single-occupancy sites at energy $u_k$ (two boxes, a $12$-layer column, or $200$ binding sites beside a $20\,000$-site reservoir).
+- **Dynamics:** one uniformly chosen particle proposes a hop to one uniformly chosen site across all boxes; moves to occupied sites or the same box do nothing, while inter-box hops are accepted by Metropolis $\min\!\big(1, e^{-\Delta u/(\kB T)}\big)$ (satisfying <Term id="detailed-balance">detailed balance</Term>, as in <LessonLink id="15.1">lesson 15.1</LessonLink>).
+- **Boundary:** closed to particles as a whole ($\sum_k N_k = N$ conserved exactly); an implicit heat bath at temperature $T$ supplies or absorbs each hop's energy change.
+- **Ensemble:** canonical for the combined system at $(T, N)$; each subsystem is approximately grand canonical with the remaining boxes as its reservoir.
+- **Ignored:** particle–particle interactions beyond single occupancy, physical hop rates (steps count proposals, not seconds), and spatial structure within a box.
+- **Valid when:** boxes are large enough for Stirling's approximation ($M_k, N_k \gg 1$); dilute closed forms also need $N_k \ll M_k$, and ideal-gas formulas need $n \ll n_Q$.
+- **Failure modes:** nearly full boxes (dilute formulas fail while exact single-occupancy equilibrium still holds), interacting particles (<LessonLink id="15.1">lesson 15.1</LessonLink>), and quantum densities $n \gtrsim n_Q$ (module 17).
+
+<Note kind="warn">
+
+**What the simulations do and do not prove.** Watching the lattice gas settle to equal $\mu$ confirms the arithmetic and the sampling algorithm — it cannot prove that a real surface has independent sites or that concentrated sugar water is an ideal solution. In reality, concentrated sucrose solutions have osmotic pressures measurably higher than *both* van ’t Hoff and the ideal-solution lattice curve, because each sucrose molecule binds several water molecules, adding a mixing energy the ideal model omits.
+
+</Note>
+
+<Note kind="note" id="advanced-fugacity">
+
+**Advanced (safe to skip on a first pass): fugacity, activity, and Gibbs–Duhem.** For one mole of ideal gas, $\mu = \mu^\circ(T) + RT\ln(P/P^\circ)$ relative to a reference pressure $P^\circ$. For a real gas, engineers preserve the logarithmic form by defining the <Term id="fugacity">fugacity</Term> $f$ through $\mu = \mu^\circ(T) + RT\ln(f/P^\circ)$, with $f \to P$ as $P \to 0$; equal $\mu$ then becomes equal fugacity. For a component in a real solution, the same trick defines the <Term id="chemical-activity">chemical activity</Term> $a$ by $\mu = \mu^\circ + RT\ln a$ (for an ideal solvent of mole fraction $x_w = 1 - x$, $a_w = x_w = 1 - x$; real deviations are captured by activity coefficients $\gamma_i = a_i/x_i$, measurable via osmotic pressure). Finally, module 9's Gibbs–Duhem relation, $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$, says that for one component $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$: $\mu$ is not free to vary independently of $T$ and $P$, and its pressure slope $(\partial\mu/\partial P)_T = v$ is the exact identity used in the osmosis derivation above.
+
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-13-1-1" title="The chemical potential of air">
+
+Find the quantum concentration $n_Q$ and the translational chemical potential $\mu$ (in units of $\kB T$ and in $\mathrm{eV}$, treating $\mathrm{N}_2$ as a structureless ideal-gas particle) for nitrogen gas ($\mathrm{N}_2$, molecular mass $m = 28.0\,\mathrm{u}$) at $T = 300\,\mathrm{K}$ and $P = 1.00\,\mathrm{bar} = 1.00 \times 10^5\,\mathrm{Pa}$.
+
+<Solution>
+
+**Given:** $m = 28.0 \times 1.6605 \times 10^{-27}\,\mathrm{kg} = 4.650 \times 10^{-26}\,\mathrm{kg}$, $T = 300\,\mathrm{K}$, $P = 1.00 \times 10^5\,\mathrm{Pa}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J/K}$, $h = 6.6261 \times 10^{-34}\,\mathrm{J}\cdot\mathrm{s}$, $1\,\mathrm{eV} = 1.6022 \times 10^{-19}\,\mathrm{J}$.
+
+**General law:** ideal gas density $n = P/(\kB T)$; quantum concentration $n_Q = (2\pi m\kB T / h^2)^{3/2}$; classical ideal-gas chemical potential $\mu = \kB T\ln(n/n_Q)$ (translational part).
+
+**Symbolic result:**
+
+$$
+n_Q = \left(\frac{2\pi m \kB T}{h^2}\right)^{3/2} \qquad \frac{\mu}{\kB T} = \ln\frac{P}{n_Q \kB T}
+$$
+
+**Limit check:** as $P \to 0$ at fixed $T$, $n/n_Q \to 0$ and $\mu \to -\infty$ (adding one molecule to an almost empty box creates unbounded entropy). As $n \to n_Q$, $\mu \to 0$, marking the edge of the classical regime where quantum statistics take over.
+
+**Units:** $[2\pi m\kB T / h^2] = (\mathrm{kg}\cdot\mathrm{J})/(\mathrm{J}\cdot\mathrm{s})^2 = \mathrm{kg}/(\mathrm{kg}\cdot\mathrm{m}^2\cdot\mathrm{s}^{-2}\cdot\mathrm{s}^2) = \mathrm{m}^{-2}$, so $[n_Q] = \mathrm{m}^{-3}$, matching $[n] = \mathrm{Pa}/\mathrm{J} = \mathrm{m}^{-3}$; $n/n_Q$ is dimensionless and $[\mu] = \mathrm{J}$.
+
+**Substitution:** $n = (1.00 \times 10^5)/(1.3806 \times 10^{-23} \times 300) = 2.414 \times 10^{25}\,\mathrm{m}^{-3}$. Next,
+
+$$
+n_Q = \left(\frac{2\pi (4.650 \times 10^{-26})(4.142 \times 10^{-21})}{(6.6261 \times 10^{-34})^2}\right)^{3/2} = 1.45 \times 10^{32}\,\mathrm{m}^{-3}
+$$
+
+Thus $n/n_Q = 1.67 \times 10^{-7}$, $\mu/(\kB T) = \ln(1.67 \times 10^{-7}) = -15.6$, and $\mu = -15.6 \times 0.02585\,\mathrm{eV} = -0.40\,\mathrm{eV}$.
+
+**Result:** $n_Q = 1.45 \times 10^{32}\,\mathrm{m}^{-3}$ and $\mu = -15.6\,\kB T = -0.40\,\mathrm{eV}$. Room-temperature air is six million times more dilute than $n_Q$: deeply classical, with a large negative chemical potential.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-2" title="Two boxes, one floor offset">
+
+Two boxes of equal volume hold $N = 1000$ non-interacting particles in total at temperature $T$ in the dilute limit. Box B's floor sits higher than box A's by $\Delta u = u_B - u_A = 1.5\,\kB T$.
+
+(a) Find the equilibrium density ratio $n_A / n_B$.
+
+(b) Find the equilibrium particle counts $N_A$ and $N_B$.
+
+<Solution>
+
+**Given:** $V_A = V_B$, $N = N_A + N_B = 1000$, $\Delta u = u_B - u_A = 1.5\,\kB T$, dilute limit.
+
+**General law:** diffusive equilibrium $\mu_A = \mu_B$ with $\mu_k = \kB T\ln(n_k/n_Q) + u_k$, plus particle conservation $N_A + N_B = N$.
+
+**Symbolic result:**
+
+$$
+\frac{n_A}{n_B} = e^{\Delta u / (\kB T)} \qquad N_A = N\,\frac{e^{\Delta u/(\kB T)}}{1 + e^{\Delta u/(\kB T)}} \qquad N_B = N\,\frac{1}{1 + e^{\Delta u/(\kB T)}}
+$$
+
+**Limit check:** at $\Delta u = 0$, $e^0 = 1$ gives $N_A = N_B = N/2$ (symmetric boxes split evenly). As $\Delta u/(\kB T) \to +\infty$, $N_A \to N$ and $N_B \to 0$ (all particles fall into the deeper box). Raising $T \to \infty$ at fixed $\Delta u$ drives $\Delta u/(\kB T) \to 0$ and restores an even split.
+
+**Units:** $\Delta u/(\kB T)$ is dimensionless; $N_A$ and $N_B$ are pure particle counts.
+
+**Substitution:** $e^{1.5} = 4.482$, so $N_A = 1000 \times 4.482 / (1 + 4.482) = 817.6 \approx 818$ and $N_B = 1000 - 818 = 182$.
+
+**Result:** (a) $n_A / n_B = 4.48$. (b) $N_A = 818$ particles in A and $N_B = 182$ particles in B.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-3" title="A mountain from constant chemical potential">
+
+Model the atmosphere as an isothermal column of nitrogen ($\mathrm{N}_2$, $m = 28.0\,\mathrm{u}$) at $T = 288\,\mathrm{K}$ in uniform gravity $g = 9.81\,\mathrm{m/s^2}$. Using constant chemical potential, find the ratio of the number density at the top of a $z = 5.00\,\mathrm{km}$ mountain to that at sea level.
+
+<Solution>
+
+**Given:** $m = 28.0\,\mathrm{u} = 4.650 \times 10^{-26}\,\mathrm{kg}$, $T = 288\,\mathrm{K}$, $g = 9.81\,\mathrm{m/s^2}$, $z = 5.00 \times 10^3\,\mathrm{m}$.
+
+**General law:** constant chemical potential $\mu(z) = \mu(0)$ with $\mu(z) = \kB T\ln(n(z)/n_Q) + m g z$.
+
+**Symbolic result:**
+
+$$
+\frac{n(z)}{n(0)} = e^{-z/H} \qquad H = \frac{\kB T}{m g}
+$$
+
+**Limit check:** at $z = 0$, $n(0)/n(0) = 1$; as $z \to \infty$, $n(z) \to 0$. If $g \to 0$ or $T \to \infty$, the scale height $H \to \infty$ and the gas fills space uniformly; heavier molecules (larger $m$) have a shorter scale height and hug the ground more tightly.
+
+**Units:** $[H] = [\kB T/(mg)] = \mathrm{J}/(\mathrm{kg}\cdot\mathrm{m}\cdot\mathrm{s}^{-2}) = (\mathrm{N}\cdot\mathrm{m})/\mathrm{N} = \mathrm{m}$; $z/H$ is dimensionless.
+
+**Substitution:** $H = (1.3806 \times 10^{-23} \times 288)/(4.650 \times 10^{-26} \times 9.81) = 8.72 \times 10^3\,\mathrm{m} = 8.72\,\mathrm{km}$. At $z = 5.00\,\mathrm{km}$, $n(5\,\mathrm{km})/n(0) = e^{-5.00/8.72} = 0.564$.
+
+**Result:** $n(5\,\mathrm{km})/n(0) = 0.56$ (air is just over half as dense at $5\,\mathrm{km}$). Because the real troposphere cools with altitude, the actual density profile differs slightly — the isothermal column is a model.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-4" title="An adsorption site around half-filling">
+
+A single surface site binds a molecule with energy $\varepsilon = -0.10\,\mathrm{eV}$ at $T = 300\,\mathrm{K}$ ($\kB T = 0.02585\,\mathrm{eV}$).
+
+(a) Find the mean occupation $\langle n \rangle$ when the gas reservoir has $\mu = -0.15\,\mathrm{eV}$.
+
+(b) Find $\langle n \rangle$ when $\mu = -0.05\,\mathrm{eV}$, and verify the sum of the two answers.
+
+<Solution>
+
+**Given:** $\varepsilon = -0.10\,\mathrm{eV}$, $\kB T = 0.02585\,\mathrm{eV}$; (a) $\mu_1 = -0.15\,\mathrm{eV}$; (b) $\mu_2 = -0.05\,\mathrm{eV}$.
+
+**General law:** grand-canonical single-site occupation $\langle n \rangle = 1/\big(e^{(\varepsilon - \mu)/(\kB T)} + 1\big)$.
+
+**Symbolic result:** letting $x = (\varepsilon - \mu)/(\kB T)$,
+
+$$
+\langle n \rangle(x) = \frac{1}{e^x + 1} \qquad \langle n \rangle(x) + \langle n \rangle(-x) = \frac{1}{e^x + 1} + \frac{e^x}{1 + e^x} = 1
+$$
+
+**Limit check:** at $\mu = \varepsilon$ ($x = 0$), $\langle n \rangle = \tfrac{1}{2}$ (exact half-filling). For $\mu \ll \varepsilon$ ($x \to +\infty$), $\langle n \rangle \approx e^{-x} \to 0$ (empty site); for $\mu \gg \varepsilon$ ($x \to -\infty$), $\langle n \rangle \to 1$ (saturated site).
+
+**Units:** $\varepsilon$, $\mu$, and $\kB T$ are all in $\mathrm{eV}$, so $x$ and $\langle n \rangle$ are dimensionless.
+
+**Substitution:** (a) $x_1 = (-0.10 - (-0.15))/0.02585 = +1.934$, so $\langle n \rangle_1 = 1/(e^{1.934} + 1) = 1/7.918 = 0.126$. (b) $x_2 = (-0.10 - (-0.05))/0.02585 = -1.934$, so $\langle n \rangle_2 = 1/(e^{-1.934} + 1) = 0.874$. Sum: $0.126 + 0.874 = 1.000$.
+
+**Result:** (a) $\langle n \rangle = 0.126$. (b) $\langle n \rangle = 0.874$. The two occupations sum to $1$ because the occupation curve is antisymmetric about its half-filling point $\mu = \varepsilon$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-5" title="A two-form reaction: energy versus degeneracy">
+
+Dilute gas molecules interconvert between isomers $A \rightleftharpoons B$, with form B higher in energy by $\Delta\varepsilon = \varepsilon_B - \varepsilon_A = 2\,\kB T$.
+
+(a) If $n_{Q,B} = n_{Q,A}$, what fraction of all molecules are in form B at equilibrium?
+
+(b) Suppose form B has three degenerate internal states at the same energy, tripling its effective factor to $n_{Q,B}/n_{Q,A} = 3$. What is B's equilibrium fraction now?
+
+<Solution>
+
+**Given:** $\Delta\varepsilon = 2\,\kB T$; (a) $r_Q = n_{Q,B}/n_{Q,A} = 1$; (b) $r_Q = 3$; dilute ideal-gas limit.
+
+**General law:** law of mass action from $\mu_A = \mu_B$: $n_B / n_A = r_Q\,e^{-\Delta\varepsilon/(\kB T)}$.
+
+**Symbolic result:**
+
+$$
+\frac{n_B}{n_A} = r_Q\,e^{-\Delta\varepsilon/(\kB T)} \qquad f_B = \frac{n_B}{n_A + n_B} = \frac{r_Q\,e^{-\Delta\varepsilon/(\kB T)}}{1 + r_Q\,e^{-\Delta\varepsilon/(\kB T)}}
+$$
+
+**Limit check:** when $\Delta\varepsilon = 0$ and $r_Q = 1$, $f_B = \tfrac{1}{2}$. As $T \to 0$ with $\Delta\varepsilon > 0$, $e^{-\Delta\varepsilon/(\kB T)} \to 0$ and $f_B \to 0$ (all molecules freeze into the ground form A). As $T \to \infty$, $f_B \to r_Q/(1 + r_Q)$ ($\tfrac{1}{2}$ in (a), $\tfrac{3}{4}$ in (b)): high temperature favours whichever form has more internal states.
+
+**Units:** $\Delta\varepsilon/(\kB T)$, $r_Q$, and $f_B$ are dimensionless.
+
+**Substitution:** (a) $n_B/n_A = e^{-2} = 0.1353$, so $f_B = 0.1353 / 1.1353 = 0.119$. (b) $n_B/n_A = 3e^{-2} = 0.4060$, so $f_B = 0.4060 / 1.4060 = 0.289$.
+
+**Result:** (a) $11.9\%$ of the molecules are in form B. (b) $28.9\%$ are in form B — extra internal entropy (more ways to be B) partially offsets B's higher energy.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-13-1-6" title="How tall an osmotic column?">
+
+A tube closed at the bottom by a semipermeable membrane holds a $0.10\,\mathrm{mol/L}$ aqueous sucrose solution and is dipped into pure water at $T = 298\,\mathrm{K}$. Neglecting dilution from the water that enters, how high does the solution column rise above the pure water level?
+
+<Solution>
+
+**Given:** $c = 0.10\,\mathrm{mol/L} = 100\,\mathrm{mol/m^3}$, $T = 298\,\mathrm{K}$, $R = N_A \kB = 8.3145\,\mathrm{J}/(\mathrm{mol}\cdot\mathrm{K})$, $\rho = 997\,\mathrm{kg/m}^3$ (liquid water at $298\,\mathrm{K}$), $g = 9.81\,\mathrm{m/s}^2$.
+
+**General law:** dilute van ’t Hoff osmotic pressure $\Pi = n_s\kB T = c R T$, balanced in equilibrium by hydrostatic pressure $\Pi = \rho g h$.
+
+**Symbolic result:**
+
+$$
+\Pi = c R T \qquad h = \frac{\Pi}{\rho g} = \frac{c R T}{\rho g}
+$$
+
+**Limit check:** as $c \to 0$ (pure water on both sides), $\Pi \to 0$ and $h \to 0$. At higher $T$ or higher solute concentration $c$, $\Pi$ and $h$ grow linearly in the dilute regime (for $0.10\,\mathrm{mol/L}$, the solute mole fraction is $x \approx 1.8 \times 10^{-3} \ll 1$, so the dilute approximation error is only $x/2 \approx 0.09\%$).
+
+**Units:** $[\Pi] = (\mathrm{mol/m}^3)\cdot(\mathrm{J}/(\mathrm{mol}\cdot\mathrm{K}))\cdot\mathrm{K} = \mathrm{J/m}^3 = \mathrm{Pa}$; $[h] = \mathrm{Pa}/(\mathrm{kg}\cdot\mathrm{m}^{-3}\cdot\mathrm{m}\cdot\mathrm{s}^{-2}) = (\mathrm{N/m}^2)/(\mathrm{N/m}^3) = \mathrm{m}$.
+
+**Substitution:** $\Pi = 100 \times 8.3145 \times 298 = 2.478 \times 10^5\,\mathrm{Pa} = 0.248\,\mathrm{MPa}$ ($2.48\,\mathrm{bar}$). Then $h = (2.478 \times 10^5)/(997 \times 9.81) = 25.3\,\mathrm{m}$.
+
+**Result:** $\Pi = 0.248\,\mathrm{MPa}$, supporting a column about $25\,\mathrm{m}$ tall — roughly an eight-storey building from just $34\,\mathrm{g}$ of sugar per litre. In practice, incoming water dilutes the solution in the tube and lowers the final height somewhat.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Eight questions on the lesson"
+  ids={['Q-13.1-what-equalizes', 'Q-13.1-slope-numeric', 'Q-13.1-gibbs-not-helmholtz', 'Q-13.1-flow-direction-denser', 'Q-13.1-barometric-ratio', 'Q-13.1-grand-hypotheses', 'Q-13.1-site-occupation-numeric', 'Q-13.1-osmosis-bag']}
+/>
+
+<Summary title="What we learned">
+
+- **Entropic definition:** $\mu = -T(\partial S/\partial N)_{U,V}$. Adding a particle normally increases entropy, so $\mu$ is typically negative — it measures entropy per added particle, not merely energy per particle.
+- **Diffusive equilibrium and flow:** maximizing $S_{\mathrm{tot}}$ under fixed $U$ and $N$ yields $T_1 = T_2$ and $\mu_1 = \mu_2$, with $\mathrm{d}S_{\mathrm{tot}} = [(\mu_2 - \mu_1)/T]\,\mathrm{d}N_1$. Particles always flow from high $\mu$ to low $\mu$ — even against a concentration difference or between regions of equal site energy.
+- **Gibbs versus Helmholtz:** $\mu = (\partial G/\partial N)_{T,P}$ agrees with the entropic slope, and Euler's relation gives $G = \mu N$ for a pure substance because $N$ is $G$'s only extensive natural variable, whereas $F = \mu N - PV \ne \mu N$.
+- **Classical ideal gas and atmosphere:** $\mu = \kB T\ln(n/n_Q) + u_{\mathrm{ext}}$, negative whenever $n \ll n_Q$ and $u_{\mathrm{ext}} = 0$ (about $-16\,\kB T$ for room-temperature air). Constant $\mu$ in gravity reproduces $n(z) = n(0)\,e^{-mgz/(\kB T)}$.
+- **Grand canonical ensemble:** weak contact with a large particle reservoir weights open-system microstates unequally by $P(s) \propto e^{-(E_s - \mu N_s)/(\kB T)}$. Applied to one adsorption site, this gives $\langle n \rangle = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$ and the Langmuir isotherm $\theta = P/(P + P_0)$.
+- **Reactions and osmosis:** balancing $\mu$ gives the law of mass action $n_B/n_A = (n_{Q,B}/n_{Q,A})e^{-\Delta\varepsilon/(\kB T)}$ in the dilute gas limit, and osmotic balance for the *solvent* across a semipermeable membrane gives $\Pi v = -\kB T\ln(1 - x)$, reducing to van ’t Hoff's $\Pi = n_s\kB T$ for dilute ideal solutions ($x \ll 1$).
+
+<Revisit id="pred-13-1" />
+
+</Summary>
+
+</Page>

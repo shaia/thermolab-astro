@@ -32,7 +32,7 @@ What the ports find wrong in ThermoLab is collected in [docs/thermolab-errata.md
 | 10 Thermodynamic potentials | 10.1 | |
 | 11 Statistical ensembles | 11.1 | |
 | 12 Partition functions | 12.1 | |
-| 13 Chemical potential | 13.1 | |
+| 13 Chemical potential | 13.1 | done |
 | 14 Phase coexistence | 14.1 | |
 | 15 Phase transitions and the Ising model | 15.1 | done (pilot, #4) |
 | 16 Thermal radiation and the heat capacity of solids | 16.1 | |

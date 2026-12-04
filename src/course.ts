@@ -379,7 +379,68 @@ export const chapters: Chapter[] = [
   planned(10, 'thermodynamics', 'Thermodynamic potentials', 'פוטנציאלים תרמודינמיים'),
   planned(11, 'statistical', 'Statistical ensembles', 'צברים סטטיסטיים'),
   planned(12, 'statistical', 'Partition functions', 'פונקציות החלוקה'),
-  planned(13, 'advanced', 'Chemical potential', 'פוטנציאל כימי'),
+  {
+    n: 13,
+    part: 'advanced',
+    title: { en: 'Chemical potential', he: 'פוטנציאל כימי' },
+    lessons: [
+      {
+        id: '13.1',
+        title: { en: 'What do particles flow down? Chemical potential', he: 'במורד מה זורמים חלקיקים? פוטנציאל כימי' },
+        objectives: [
+          {
+            id: 'OBJ-13.1-1',
+            text: {
+              en: 'Define μ = −T (∂S/∂N) at fixed U and V, and evaluate it numerically for S(U, V, N) — in particular the Sackur–Tetrode gas, whose chemical potential is k_B T ln(n/n_Q).',
+              he: `להגדיר ${f('μ = −T (∂S/∂N)')} ב-${f('U')} וב-${f('V')} קבועים, ולחשב אותו נומרית עבור ${f('S(U, V, N)')} — ובפרט עבור גז סאקור–טטרודה, שהפוטנציאל הכימי שלו הוא ${f('k_B T ln(n/n_Q)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-2',
+            text: {
+              en: 'Show that μ = (∂G/∂N) at fixed T and P agrees with the entropic definition, and explain why G = μ N for a one-component system (the Euler relation) while F is not μ N.',
+              he: `להראות כי ${f('μ = (∂G/∂N)')} ב-${f('T')} וב-${f('P')} קבועים מתלכד עם ההגדרה האנטרופית, ולהסביר מדוע ${f('G = μ N')} עבור מערכת חד-רכיבית (יחס אוילר) בעוד ש-${f('F')} אינה ${f('μ N')}.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-3',
+            text: {
+              en: 'Predict the direction of particle flow from the chemical potentials alone, including cases where the flow runs against the concentration difference or continues between systems with equal energy per particle.',
+              he: 'לחזות את כיוון זרימת החלקיקים מתוך הפוטנציאלים הכימיים בלבד, כולל מקרים שבהם הזרימה מתרחשת בניגוד להפרש הריכוזים או נמשכת בין מערכות בעלות אנרגיה שווה לחלקיק.',
+            },
+          },
+          {
+            id: 'OBJ-13.1-4',
+            text: {
+              en: 'Derive equal μ, at a common temperature, as the equilibrium condition for particle exchange by maximizing S_tot under N_1 + N_2 = const, and show that particles flow from high μ to low μ.',
+              he: `לגזור שוויון ${f('μ')}, בטמפרטורה משותפת, כתנאי שיווי המשקל להחלפת חלקיקים באמצעות מקסום ${f('S_tot')} תחת ${f('N_1 + N_2 = const')}, ולהראות שחלקיקים זורמים מ-${f('μ')} גבוה ל-${f('μ')} נמוך.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-5',
+            text: {
+              en: 'Use μ = k_B T ln(n/n_Q) + u_ext for the ideal gas to re-derive the barometric formula as a constant-μ condition, and reconcile it with the Boltzmann-factor derivation.',
+              he: `להשתמש ב-${f('μ = k_B T ln(n/n_Q) + u_ext')} עבור הגז האידיאלי כדי לגזור מחדש את הנוסחה הברומטרית כתנאי של ${f('μ')} קבוע, וליישב אותה עם הגזירה מתוך גורם בולצמן.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-6',
+            text: {
+              en: 'State the grand-canonical weight P(s) ∝ exp(−(E_s − μ N_s)/(k_B T)) with its hypotheses, and apply it to one adsorption site to obtain the occupation 1/(exp((ε − μ)/(k_B T)) + 1) and the Langmuir isotherm.',
+              he: `לנסח את המשקל הגרנד-קנוני ${f('P(s) ∝ exp(−(E_s − μ N_s)/(k_B T))')} על הנחותיו, ולהפעיל אותו על אתר ספיחה אחד לקבלת האכלוס ${f('1/(exp((ε − μ)/(k_B T)) + 1)')} ואיזותרמת לנגמיור.`,
+            },
+          },
+          {
+            id: 'OBJ-13.1-7',
+            text: {
+              en: 'Apply μ balance to a two-species reaction A ⇌ B (the law of mass action) and to osmotic equilibrium (van ’t Hoff, Π = n_s k_B T), stating the dilute limit each one needs.',
+              he: `ליישם איזון ${f('μ')} על תגובה דו-רכיבית ${f('A ⇌ B')} (חוק פעולת המסה) ועל שיווי משקל אוסמוטי (חוק ואנט הוף, ${f('Π = n_s k_B T')}), ולציין את הגבול המהול שכל אחד מהם דורש.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(14, 'advanced', 'Phase coexistence', 'דו-קיום פאזות'),
   {
     n: 15,

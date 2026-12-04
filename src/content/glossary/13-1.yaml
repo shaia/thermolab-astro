@@ -1,0 +1,210 @@
+- id: diffusive-equilibrium
+  lesson: '13.1'
+  term:
+    en: Diffusive equilibrium
+    he: שיווי משקל דיפוזיבי
+  definition:
+    en: >-
+      Equilibrium between systems that can exchange particles (as well as energy) through a permeable
+      wall: maximizing total entropy requires equal temperatures and equal chemical potentials,
+      μ_1 = μ_2.
+    he: >-
+      שיווי משקל בין מערכות היכולות להחליף חלקיקים (ואנרגיה) דרך דופן חדירה: מקסום האנטרופיה
+      הכוללת מחייב טמפרטורות שוות ופוטנציאלים כימיים שווים, ⁦μ_1 = μ_2⁩.
+
+- id: quantum-concentration
+  lesson: '13.1'
+  term:
+    en: Quantum concentration
+    he: ריכוז קוונטי
+  definition:
+    en: >-
+      The reference number density n_Q = (2π m k_B T / h²)^(3/2) = 1/λ³, one particle per cube of the
+      thermal de Broglie wavelength. A gas is classical when n ≪ n_Q, so μ = k_B T ln(n/n_Q) is negative.
+    he: >-
+      צפיפות הייחוס ⁦n_Q = (2π m k_B T / h²)^(3/2) = 1/λ³⁩, חלקיק אחד לכל קובייה שצלעה אורך הגל
+      התרמי של דה ברולי. גז הוא קלאסי כאשר ⁦n ≪ n_Q⁩, ולכן ⁦μ = k_B T ln(n/n_Q)⁩ שלילי.
+
+- id: particle-reservoir
+  lesson: '13.1'
+  term:
+    en: Particle reservoir
+    he: מאגר חלקיקים
+  definition:
+    en: >-
+      A large system that exchanges both energy and particles with a small system while keeping its
+      own temperature T and chemical potential μ effectively unchanged.
+    he: >-
+      מערכת גדולה המחליפה גם אנרגיה וגם חלקיקים עם מערכת קטנה תוך שמירה על הטמפרטורה ⁦T⁩ והפוטנציאל
+      הכימי ⁦μ⁩ שלה ללא שינוי מעשי.
+
+- id: grand-canonical-ensemble
+  lesson: '13.1'
+  term:
+    en: Grand canonical ensemble
+    he: צבר גרנד-קנוני
+  definition:
+    en: >-
+      The equilibrium probability distribution over microstates of an open system that exchanges both
+      energy and particles with a reservoir at fixed temperature T and chemical potential μ.
+    he: >-
+      התפלגות ההסתברות בשיווי משקל על פני המיקרו-מצבים של מערכת פתוחה המחליפה אנרגיה וחלקיקים עם
+      מאגר בטמפרטורה קבועה ⁦T⁩ ובפוטנציאל כימי קבוע ⁦μ⁩.
+
+- id: grand-canonical-weight
+  lesson: '13.1'
+  term:
+    en: Grand-canonical weight
+    he: משקל גרנד-קנוני
+  definition:
+    en: >-
+      The unnormalized statistical weight exp(−(E_s − μ N_s)/(k_B T)) of a microstate s with energy
+      E_s and particle number N_s in weak contact with a large reservoir at (T, μ).
+    he: >-
+      המשקל הסטטיסטי הלא מנורמל ⁦exp(−(E_s − μ N_s)/(k_B T))⁩ של מיקרו-מצב ⁦s⁩ בעל אנרגיה ⁦E_s⁩
+      ומספר חלקיקים ⁦N_s⁩ במגע חלש עם מאגר גדול ב-⁦(T, μ)⁩.
+
+- id: adsorption-site
+  lesson: '13.1'
+  term:
+    en: Adsorption site
+    he: אתר ספיחה
+  definition:
+    en: >-
+      A localized binding position on a surface that can be either empty (energy 0, N = 0) or
+      occupied by at most one molecule with binding energy ε (N = 1).
+    he: >-
+      עמדת קשירה מקומית על משטח היכולה להיות ריקה (אנרגיה ⁦0⁩, ⁦N = 0⁩) או מאוכלסת במולקולה אחת
+      לכל היותר באנרגיית קשירה ⁦ε⁩ (⁦N = 1⁩).
+
+- id: binding-energy
+  lesson: '13.1'
+  term:
+    en: Binding energy
+    he: אנרגיית קשירה
+  definition:
+    en: >-
+      The energy ε of a molecule bound to an adsorption site relative to a free molecule at rest
+      (negative for an attractive site); stronger binding lowers the half-coverage pressure P_0.
+    he: >-
+      האנרגיה ⁦ε⁩ של מולקולה קשורה לאתר ספיחה ביחס למולקולה חופשית במנוחה (שלילית עבור אתר מושך);
+      קשירה חזקה יותר מנמיכה את לחץ חצי-הכיסוי ⁦P_0⁩.
+
+- id: langmuir-isotherm
+  lesson: '13.1'
+  term:
+    en: Langmuir isotherm
+    he: איזותרמת לנגמיור
+  definition:
+    en: >-
+      The fractional surface coverage θ = P / (P + P_0) of independent single-occupancy adsorption
+      sites in equilibrium with a dilute ideal gas at pressure P and fixed temperature T, with
+      P_0 = n_Q k_B T exp(ε/(k_B T)).
+    he: >-
+      חלק המשטח המכוסה ⁦θ = P / (P + P_0)⁩ של אתרי ספיחה בלתי תלויים באכלוס יחיד בשיווי משקל עם גז
+      אידיאלי מדולל בלחץ ⁦P⁩ ובטמפרטורה קבועה ⁦T⁩, כאשר ⁦P_0 = n_Q k_B T exp(ε/(k_B T))⁩.
+
+- id: law-of-mass-action
+  lesson: '13.1'
+  term:
+    en: Law of mass action
+    he: חוק פעולת המסה
+  definition:
+    en: >-
+      The relation fixing equilibrium concentration ratios in a chemical reaction from chemical
+      potential balance; for A ⇌ B in a dilute gas, n_B/n_A = (n_Q,B / n_Q,A) exp(−Δε/(k_B T)).
+    he: >-
+      הקשר הקובע את יחסי הריכוזים בשיווי משקל בתגובה כימית מתוך איזון הפוטנציאלים הכימיים; עבור
+      ⁦A ⇌ B⁩ בגז מדולל מתקיים ⁦n_B/n_A = (n_Q,B / n_Q,A) exp(−Δε/(k_B T))⁩.
+
+- id: semipermeable-membrane
+  lesson: '13.1'
+  term:
+    en: Semipermeable membrane
+    he: קרום חדיר-למחצה
+  definition:
+    en: >-
+      A barrier that lets solvent molecules pass between two compartments while blocking dissolved
+      solute molecules, so diffusive equilibrium equalizes only the solvent's chemical potential.
+    he: >-
+      מחיצה המעבירה מולקולות ממס בין שני תאים אך חוסמת מולקולות מומס, כך ששיווי משקל דיפוזיבי
+      משווה רק את הפוטנציאל הכימי של הממס.
+
+- id: ideal-solution
+  lesson: '13.1'
+  term:
+    en: Ideal solution
+    he: תמיסה אידיאלית
+  definition:
+    en: >-
+      A mixture model in which solvent and solute occupy lattice sites at random with no mixing
+      energy, lowering the solvent's chemical potential purely entropically by k_B T ln(1 − x).
+    he: >-
+      מודל תערובת שבו מולקולות הממס והמומס מאכלסות אתרי סריג באקראי ללא אנרגיית ערבוב, כך
+      שהפוטנציאל הכימי של הממס יורד מסיבה אנטרופית בלבד בשיעור ⁦k_B T ln(1 − x)⁩.
+
+- id: osmotic-pressure
+  lesson: '13.1'
+  term:
+    en: Osmotic pressure
+    he: לחץ אוסמוטי
+  definition:
+    en: >-
+      The excess hydrostatic pressure Π required on the solution side of a semipermeable membrane to
+      raise the solvent's chemical potential back up to that of the pure solvent and stop net flow.
+    he: >-
+      הלחץ ההידרוסטטי העודף ⁦Π⁩ הנדרש בצד התמיסה של קרום חדיר-למחצה כדי להעלות את הפוטנציאל הכימי
+      של הממס חזרה לזה של הממס הטהור ולעצור זרימה נטו.
+
+- id: vant-hoff-law
+  lesson: '13.1'
+  term:
+    en: van ’t Hoff law
+    he: חוק ואנט הוף
+  definition:
+    en: >-
+      The dilute-solution approximation Π = n_s k_B T for osmotic pressure, obtained by expanding
+      Π v = −k_B T ln(1 − x) for solute mole fraction x ≪ 1 with n_s = x/v.
+    he: >-
+      קירוב התמיסה המהולה ⁦Π = n_s k_B T⁩ עבור הלחץ האוסמוטי, המתקבל מפיתוח ⁦Π v = −k_B T ln(1 − x)⁩
+      עבור שבר מומס ⁦x ≪ 1⁩ כאשר ⁦n_s = x/v⁩.
+
+- id: reverse-osmosis
+  lesson: '13.1'
+  term:
+    en: Reverse osmosis
+    he: אוסמוזה הפוכה
+  definition:
+    en: >-
+      Applying an external pressure exceeding the osmotic pressure Π on the solution side so that
+      the solvent's chemical potential there rises above that of pure solvent, driving solvent out
+      of the solution.
+    he: >-
+      הפעלת לחץ חיצוני הגדול מן הלחץ האוסמוטי ⁦Π⁩ בצד התמיסה, המעלה את הפוטנציאל הכימי של הממס שם
+      מעל זה של ממס טהור ומזרים ממס אל מחוץ לתמיסה.
+
+- id: fugacity
+  lesson: '13.1'
+  term:
+    en: Fugacity
+    he: פוגאסיטיות
+  definition:
+    en: >-
+      An effective pressure f defined for a real gas by μ = μ°(T) + R T ln(f/P°), approaching the
+      actual pressure P in the dilute ideal-gas limit; equal μ becomes equal fugacity.
+    he: >-
+      לחץ אפקטיבי ⁦f⁩ המוגדר עבור גז ממשי על ידי ⁦μ = μ°(T) + R T ln(f/P°)⁩ ושואף ללחץ הממשי ⁦P⁩
+      בגבול הגז האידיאלי המדולל; שוויון ⁦μ⁩ הופך לשוויון פוגאסיטיות.
+
+- id: chemical-activity
+  lesson: '13.1'
+  term:
+    en: Chemical activity
+    he: פעילות כימית
+  definition:
+    en: >-
+      An effective concentration or mole fraction a defined by μ = μ° + R T ln a to preserve the
+      logarithmic form of chemical potential in non-ideal solutions; for an ideal solvent a = 1 − x.
+    he: >-
+      ריכוז או שבר מולי אפקטיבי ⁦a⁩ המוגדר על ידי ⁦μ = μ° + R T ln a⁩ כדי לשמר את הצורה הלוגריתמית
+      של הפוטנציאל הכימי בתמיסות לא אידיאליות; בממס אידיאלי ⁦a = 1 − x⁩.
