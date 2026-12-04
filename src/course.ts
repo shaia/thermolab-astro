@@ -377,7 +377,75 @@ export const chapters: Chapter[] = [
   planned(8, 'statistical', 'Entropy and multiplicity', 'אנטרופיה וריבוי מצבים'),
   planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),
   planned(10, 'thermodynamics', 'Thermodynamic potentials', 'פוטנציאלים תרמודינמיים'),
-  planned(11, 'statistical', 'Statistical ensembles', 'צברים סטטיסטיים'),
+  {
+    n: 11,
+    part: 'statistical',
+    title: { en: 'Statistical ensembles', he: 'צברים סטטיסטיים' },
+    lessons: [
+      {
+        id: '11.1',
+        title: { en: 'Equal for the whole, exponential for the part: statistical ensembles', he: 'שווה לשלם, מעריכי לחלק: צברים סטטיסטיים' },
+        objectives: [
+          {
+            id: 'OBJ-11.1-1',
+            text: {
+              en: 'State what the microcanonical and canonical ensembles each describe (an isolated system at fixed total energy; a subsystem exchanging energy with a bath) and which probability rule applies to each — equal weights 1/Ω, or P_s = exp(−E_s/(k_B T))/Z.',
+              he: `לנסח מה מתאר כל אחד מן הצברים, המיקרו-קנוני והקנוני (מערכת מבודדת באנרגיה כוללת קבועה; תת-מערכת המחליפה אנרגיה עם אמבט), ואיזה כלל הסתברות חל על כל אחד — משקלות שווים ${f('1/Ω')}, או ${f('P_s = exp(−E_s/(k_B T))/Z')}.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-2',
+            text: {
+              en: 'Derive P(s) ∝ Ω_bath(U_tot − E_s) from the equal-probability postulate by counting alone, and explain why this form is exact for a bath of any size.',
+              he: `לגזור את ${f('P(s) ∝ Ω_bath(U_tot − E_s)')} מהנחת ההסתברות השווה בספירה בלבד, ולהסביר מדוע הצורה הזאת מדויקת לאמבט בכל גודל.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-3',
+            text: {
+              en: 'Derive the Boltzmann distribution P_s = exp(−β E_s)/Z by expanding ln Ω_bath to first order, stating both hypotheses (E_s ≪ U_bath; negligible bath curvature) and identifying what breaks when they fail.',
+              he: `לגזור את התפלגות בולצמן ${f('P_s = exp(−β E_s)/Z')} בפיתוח ${f('ln Ω_bath')} לסדר ראשון, לנסח את שתי ההנחות (${f('E_s ≪ U_bath')}; עקמומיות האמבט זניחה) ולזהות מה נשבר כשהן אינן מתקיימות.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-4',
+            text: {
+              en: 'Explain how "every accessible microstate is equally probable" and "high-energy states are exponentially rare" are both true at once — equal weights govern the isolated composite, while the exponential governs the subsystem marginal.',
+              he: 'להסביר כיצד "כל המיקרו-מצבים הנגישים שווי הסתברות" ו"מצבים בעלי אנרגיה גבוהה נדירים מעריכית" נכונים שניהם בו-זמנית — משקלות שווים שולטים בשלם המבודד, והשקלול המעריכי שולט בהתפלגות השולית של תת-המערכת.',
+            },
+          },
+          {
+            id: 'OBJ-11.1-5',
+            text: {
+              en: 'Identify β = 1/(k_B T) as the bath slope ∂(ln Ω_bath)/∂U (inherited by any system touching the bath) and compute it exactly and by finite difference for an Einstein-solid bath, in units of J^(−1).',
+              he: `לזהות את ${f('β = 1/(k_B T)')} כשיפוע ${f('∂(ln Ω_bath)/∂U')} של האמבט (שכל מערכת הנוגעת בו יורשת), ולחשב אותו במדויק ובהפרש סופי עבור אמבט איינשטיין, ביחידות ${f('J^(−1)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-6',
+            text: {
+              en: 'Quantify the finite-bath error: show that the leading correction to ln P_s is −E_s²/(2 k_B T² C_bath) ∝ 1/N_bath and verify it against exact enumeration, giving the infinite-bath approximation a measurable error bar.',
+              he: `לכמת את השגיאה של אמבט סופי: להראות שהתיקון המוביל ל-${f('ln P_s')} הוא ${f('−E_s²/(2 k_B T² C_bath) ∝ 1/N_bath')} ולאמת זאת מול ספירה מדויקת, כך שלקירוב האמבט האינסופי יש פס שגיאה מדיד.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-7',
+            text: {
+              en: 'Solve the two-level system completely — occupations p_0 and p_1, mean energy ⟨E⟩ = Δ/(exp(Δ/(k_B T)) + 1), and the T → 0 and T → ∞ limits — explaining why positive temperature never inverts populations.',
+              he: `לפתור את המערכת הדו-רמתית במלואה — האכלוסים ${f('p_0')} ו-${f('p_1')}, האנרגיה הממוצעת ${f('⟨E⟩ = Δ/(exp(Δ/(k_B T)) + 1)')}, והגבולות ${f('T → 0')} ו-${f('T → ∞')} — ולהסביר מדוע טמפרטורה חיובית לעולם אינה הופכת אוכלוסיות.`,
+            },
+          },
+          {
+            id: 'OBJ-11.1-8',
+            text: {
+              en: 'Transfer the Boltzmann factor (including level degeneracies g_k) to new contexts — the barometric formula exp(−m g h/(k_B T)), Arrhenius rates and crystal vacancies, and atomic/molecular excitation ratios.',
+              he: `ליישם את גורם בולצמן (כולל ניוון רמות ${f('g_k')}) בהקשרים חדשים — הנוסחה הברומטרית ${f('exp(−m g h/(k_B T))')}, קצבי ארניוס ופגמי היעדרות בגביש, ויחסי עירור אטומיים ומולקולריים.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(12, 'statistical', 'Partition functions', 'פונקציות החלוקה'),
   planned(13, 'advanced', 'Chemical potential', 'פוטנציאל כימי'),
   planned(14, 'advanced', 'Phase coexistence', 'דו-קיום פאזות'),
