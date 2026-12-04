@@ -1,0 +1,700 @@
+# Lesson 9.1 check questions. Ported from ThermoLab's assessment/quizzes/09-fundamental-relation.en.yml
+# (all twelve quiz items incorporated and adapted, plus Q-09-11's prediction turned into conceptual
+# ledger checks) and extended to 28 questions (4 per objective across OBJ-9.1-1 through OBJ-9.1-7,
+# >= 1 qualitative per objective, all 3 levels represented, and every misconception in
+# src/content/misconceptions/9-1.yaml caught by at least 2 questions). Every number verified with
+# src/physics/fundamental.ts.
+lang: en
+chapter: 9
+questions:
+  # ---------------------------------------------------------------- OBJ-9.1-1: entropy postulates & Clausius/Boltzmann
+  - id: Q-9.1-postulate-proved
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      Lesson 9.1 starts from four postulates about the entropy $S(U, V, N)$. Which of the following properties was already **proved** from microscopic counting ($\Omega$), rather than assumed anew as a thermodynamic postulate?
+    choices:
+      - text: >-
+          Entropies of independent subsystems add, because their multiplicities multiply ($\Omega_{AB} = \Omega_A \Omega_B$) and the logarithm turns a product into a sum.
+        correct: true
+        feedback: >-
+          Right. Given $S = \kB \ln \Omega$ and independent subsystems, additivity is an algebraic theorem: $\Omega_{AB} = \Omega_A \Omega_B \implies S_{AB} = S_A + S_B$. The postulates still list it so the thermodynamic derivation stands on its own.
+      - text: >-
+          The entropy surface $S(U, V, N)$ is concave in every direction.
+        feedback: >-
+          Concavity is the postulate neither Clausius nor Boltzmann established in general. Its content is stability ($C_V \ge 0$, $\kappa_T \ge 0$), and self-gravitating stars violate it, so it cannot be a theorem about all matter.
+      - text: >-
+          Entropy is strictly extensive at every finite particle number $N$.
+        feedback: >-
+          Microscopic counting gives $O(\ln N)$ finite-size corrections to $\kB \ln \Omega$ that vanish only in the thermodynamic limit $N \to \infty$. Exact extensivity is a macroscopic model assumption, not an exact finite-$N$ theorem.
+      - text: >-
+          The equilibrium temperature is the heat-capacity-weighted average of the initial temperatures.
+        feedback: >-
+          That formula follows from energy conservation with constant heat capacities (lesson 1.1), not as a postulate about $S(U, V, N)$. The entropy postulates explain *why* heat flows until temperatures match.
+
+  - id: Q-9.1-four-postulates
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      Select **all** statements below that are part of the four entropy postulates for a macroscopic equilibrium system with fundamental relation $S(U, V, N)$.
+    choices:
+      - text: >-
+          $S$ is additive over independent subsystems and extensive: $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$.
+        correct: true
+        feedback: >-
+          Yes: additivity and first-degree homogeneity (extensivity) form the first postulate and later yield the Euler and Gibbs–Duhem relations.
+      - text: >-
+          $S$ is a smooth, strictly increasing function of internal energy $U$ at fixed $V$ and $N$ (in normal positive-temperature systems).
+        correct: true
+        feedback: >-
+          Yes: $(\partial S/\partial U)_{V,N} = 1/T > 0$ allows us to invert $S(U, V, N)$ for $U(S, V, N)$.
+      - text: >-
+          $S$ is concave as a function of $(U, V, N)$, and equilibrium maximises the total entropy over all unconstrained internal variables.
+        correct: true
+        feedback: >-
+          Yes: concavity guarantees thermodynamic stability ($C_V \ge 0$, $\kappa_T \ge 0$), and the maximum principle selects the equilibrium state after a constraint is released.
+      - text: >-
+          Total entropy is conserved ($\Delta S_{\mathrm{tot}} = 0$) in every isolated process.
+        feedback: >-
+          No: energy is conserved in an isolated system, whereas total entropy increases ($\Delta S_{\mathrm{tot}} > 0$) whenever an internal constraint is released irreversibly.
+      - text: >-
+          Entropy depends only on $U$ and $V$, never on the particle number $N$.
+        feedback: >-
+          No: $S(U, V, N)$ depends on all three extensive variables; its slope with respect to $N$ defines $-\mu/T$.
+
+  - id: Q-9.1-extensivity-doubling
+    type: mc
+    level: basic
+    qualitative: true
+    shuffle: false
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      **True or False:** If you double $U$, $V$, and $N$ simultaneously in the Sackur–Tetrode formula $S(U, V, N) = N\kB\left[\ln\!\left(\dfrac{V}{N}\left(\dfrac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \dfrac{5}{2}\right]$, the entropy $S$ doubles **exactly**.
+    choices:
+      - text: >-
+          True: every factor inside the logarithm is a ratio ($V/N$ or $U/N$) that stays unchanged under scaling by $\lambda = 2$, while the prefactor $N\kB$ doubles.
+        correct: true
+        feedback: >-
+          Right. Because $V/N$ and $U/N$ are invariant when $(U, V, N) \mapsto (2U, 2V, 2N)$, the bracket is unchanged and $S(2U, 2V, 2N) = 2S(U, V, N)$ identically — that is exact extensivity (homogeneity of degree $1$).
+      - text: >-
+          False: doubling $V$ adds an extra $2N\kB\ln 2$ term, so the entropy grows by more than a factor of $2$.
+        feedback: >-
+          That would happen only if you left out the $1/N$ factor inside the logarithm (Gibbs's paradox). Because the argument depends on $V/N$ and $U/N$, doubling all three leaves the logarithm unchanged.
+
+  - id: Q-9.1-clausius-boltzmann-bridge
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      Compare how the Clausius construction ($\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$) and the Boltzmann construction ($S = \kB\ln\Omega$) relate to the four entropy postulates. Which statement is most accurate?
+    choices:
+      - text: >-
+          Both constructions support additivity, monotonicity in $U$, and the equilibrium maximum principle for macroscopic short-range systems, while **concavity** is an additional assumption that fails for long-range gravity.
+        correct: true
+        feedback: >-
+          Right. Clausius and Boltzmann agree on the macroscopic equilibrium surface and on entropy maximisation, while concavity (and exact extensivity) are model assumptions valid for macroscopic systems with short-range interactions.
+      - text: >-
+          Clausius entropy obeys the four postulates only for ideal gases, whereas Boltzmann entropy obeys them for every system including stars.
+        feedback: >-
+          Clausius entropy applies to any equilibrium substance, not just ideal gases; and Boltzmann entropy of a self-gravitating star is *convex* and non-extensive, violating two of the postulates.
+      - text: >-
+          Boltzmann entropy never agrees numerically with Clausius entropy differences because one counts microstates and the other integrates heat.
+        feedback: >-
+          For macroscopic equilibrium systems, $\Delta(\kB\ln\Omega)$ matches $\int \dbar Q_{\mathrm{rev}}/T$ quantitatively (for instance, both give $N\kB\ln(V_2/V_1)$ for ideal-gas volume doubling and reproduce NIST molar entropies for argon and helium).
+      - text: >-
+          The four postulates are exact laws of nature with no model restrictions or failure modes.
+        feedback: >-
+          They are macroscopic model assumptions: finite-$N$ systems show $O(\ln N)$ deviations from extensivity and step-by-step entropy dips, and self-gravitating systems break both extensivity and concavity.
+
+  # ---------------------------------------------------------------- OBJ-9.1-2: slopes 1/T, P/T, -mu/T
+  - id: Q-9.1-table-temperature
+    type: numeric
+    level: basic
+    objectives: [OBJ-9.1-2]
+    prompt: >-
+      A table of a system's entropy at fixed volume $V$ and particle number $N$ gives $S = 2.3400\,\text{J}/\text{K}$ at $U = 99.0\,\text{J}$ and $S = 2.3466\,\text{J}/\text{K}$ at $U = 101.0\,\text{J}$. Estimate the system's temperature $T$ at $U = 100.0\,\text{J}$ using a central difference, in kelvin.
+    answer: 303
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      The energy slope is $(\partial S/\partial U)_{V,N} \approx (2.3466 - 2.3400)/(101.0 - 99.0) = 0.00330\,\text{K}^{-1} = 1/T$, so $T = 1/0.00330 = 303\,\text{K}$.
+    wrongFeedback: >-
+      Compute the central-difference slope $\Delta S / \Delta U$ across $99.0\,\text{J}$ to $101.0\,\text{J}$, then invert $1/T = (\partial S/\partial U)_{V,N}$ to get $T$.
+    commonWrong:
+      - value: 0.0033
+        feedback: >-
+          That is the slope $(\partial S/\partial U)_{V,N} = 1/T$ in $\text{K}^{-1}$. Invert it to obtain $T = 303\,\text{K}$.
+      - value: 42.7
+        feedback: >-
+          You computed the ratio $U/S \approx 100/2.343$, which is not a derivative. Temperature comes from the *slope* $1/T = (\partial S/\partial U)_{V,N}$.
+
+  - id: Q-9.1-volume-slope
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-2]
+    prompt: >-
+      The Sackur–Tetrode entropy of a monatomic ideal gas depends on volume $V$ solely through the term $N\kB\ln V$. What does the partial derivative $(\partial S/\partial V)_{U,N}$ yield?
+    choices:
+      - text: >-
+          $P/T = N\kB / V$, which rearranges directly into the ideal gas law $PV = N\kB T$.
+        correct: true
+        feedback: >-
+          Right. From $\mathrm{d}S = \frac{1}{T}\mathrm{d}U + \frac{P}{T}\mathrm{d}V - \frac{\mu}{T}\mathrm{d}N$, the volume slope of $S$ is $P/T$, so differentiating $N\kB\ln V$ gives $P/T = N\kB/V$ — the equation of state is read straight off the fundamental relation.
+      - text: >-
+          The pressure itself, $P = N\kB / V$.
+        feedback: >-
+          Check the dimensions: $[S/V] = \text{J}/(\text{K}\cdot\text{m}^3) = \text{Pa}/\text{K}$, which is $P/T$, not $P$.
+      - text: >-
+          Nothing physical, because only the energy slope $(\partial S/\partial U)_{V,N}$ defines a measurable variable.
+        feedback: >-
+          All three slopes of $S(U, V, N)$ have direct physical meanings: $1/T$, $P/T$, and $-\mu/T$.
+      - text: >-
+          The constant-volume heat capacity $C_V$.
+        feedback: >-
+          Heat capacity comes from the *second* energy derivative $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$, not a first derivative with respect to $V$.
+
+  - id: Q-9.1-mu-sign-slope
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-2]
+    prompt: >-
+      For one mole of argon at $298.15\,\text{K}$ and $1\,\text{bar}$, the chemical potential is negative ($\mu = -0.414\,\text{eV}$). What does $\mu < 0$ mean geometrically on the entropy surface $S(U, V, N)$?
+    choices:
+      - text: >-
+          The particle slope $(\partial S/\partial N)_{U,V} = -\mu/T$ is **positive**: adding one atom at fixed total energy $U$ and volume $V$ opens vastly more phase-space microstates than the small kinetic energy it borrows from the others.
+        correct: true
+        feedback: >-
+          Right. Because $(\partial S/\partial N)_{U,V} = -\mu/T$, a negative chemical potential means $S$ increases strongly when a particle is added at fixed $(U, V)$ — the hallmark of a dilute classical gas ($n\lambda^3 \ll 1$).
+      - text: >-
+          The particle slope $(\partial S/\partial N)_{U,V}$ is negative, so adding an argon atom at fixed $U$ and $V$ lowers the entropy.
+        feedback: >-
+          Watch the minus sign in $\mathrm{d}S = \frac{1}{T}\mathrm{d}U + \frac{P}{T}\mathrm{d}V - \frac{\mu}{T}\mathrm{d}N$: since $\mu < 0$ and $T > 0$, $-\mu/T > 0$, so adding a particle *raises* the entropy.
+      - text: >-
+          The gas has a negative absolute temperature $T < 0$.
+        feedback: >-
+          Argon at $298.15\,\text{K}$ has positive temperature $T > 0$; $\mu < 0$ reflects $(\partial S/\partial N)_{U,V} > 0$, not negative temperature.
+      - text: >-
+          The internal energy $U$ of argon must be negative.
+        feedback: >-
+          For argon at $298.15\,\text{K}$, $U = \tfrac{3}{2}RT = +3718\,\text{J} > 0$. In Euler's relation $U = TS - PV + \mu N$, the negative $\mu N = -39970\,\text{J}$ balances the large $TS = 46167\,\text{J}$.
+
+  - id: Q-9.1-table-pressure
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-9.1-2]
+    prompt: >-
+      At fixed $U$ and $N$, a gas sits at temperature $T = 300\,\text{K}$. A table of its entropy gives $S = 154.0000\,\text{J}/\text{K}$ at $V = 9.90\,\text{L}$ and $S = 154.1663\,\text{J}/\text{K}$ at $V = 10.10\,\text{L}$. Estimate the pressure $P$ at $V = 10.00\,\text{L}$ using a central difference, in kilopascals ($\text{kPa}$).
+    answer: 249.5
+    unit: kPa
+    tolerance: 0.02
+    correctFeedback: >-
+      With $\Delta V = 0.20\,\text{L} = 2.00 \times 10^{-4}\,\text{m}^3$, $(\partial S/\partial V)_{U,N} \approx 0.1663 / (2.00 \times 10^{-4}) = 831.5\,\text{J}/(\text{K}\cdot\text{m}^3) = P/T$. Multiplying by $T = 300\,\text{K}$ gives $P = 2.495 \times 10^5\,\text{Pa} = 249.5\,\text{kPa}$.
+    wrongFeedback: >-
+      Convert $\Delta V$ from litres to $\text{m}^3$ ($1\,\text{L} = 10^{-3}\,\text{m}^3$), compute $P/T \approx \Delta S / \Delta V$, then multiply by $T = 300\,\text{K}$ and convert $\text{Pa}$ to $\text{kPa}$.
+    commonWrong:
+      - value: 0.8315
+        feedback: >-
+          That is $P/T = 831.5\,\text{Pa}/\text{K}$ expressed in $\text{kPa}/\text{K}$: you forgot to multiply by $T = 300\,\text{K}$.
+      - value: 2.77
+        feedback: >-
+          You divided $\Delta S/\Delta V$ by $T$ instead of multiplying: since $(\partial S/\partial V)_{U,N} = P/T$, $P = T\,(\partial S/\partial V)_{U,N}$.
+
+  # ---------------------------------------------------------------- OBJ-9.1-3: equal-slope equilibrium & flow direction
+  - id: Q-9.1-equal-slopes
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      A hot $2\,\text{kg}$ block of copper and a cold $0.2\,\text{kg}$ block of copper are pressed together and insulated from everything else. What is true once they reach thermal equilibrium?
+    choices:
+      - text: >-
+          They have equal temperatures, and the $2\,\text{kg}$ block holds about ten times the internal energy of the $0.2\,\text{kg}$ block.
+        correct: true
+        feedback: >-
+          Right. Maximising $S_A(U_A) + S_B(U_{\mathrm{tot}} - U_A)$ sets the slopes $(\partial S_A/\partial U_A) = (\partial S_B/\partial U_B)$, meaning $T_A = T_B$. Matching slopes does not match energies: the energies end in the $10 : 1$ ratio of the blocks' heat capacities.
+      - text: >-
+          They have equal internal energies, because equilibrium distributes energy evenly between bodies in contact.
+        feedback: >-
+          Equilibrium maximises total entropy, which equalises the *slopes* $1/T = \partial S/\partial U$, not the energies $U_A$ and $U_B$. A hot pebble dropped into a cold lake ends at the lake's temperature while holding almost none of the lake's energy.
+        misconception: MC-equal-energy-equilibrium
+      - text: >-
+          They have both equal temperatures and equal internal energies, because one implies the other.
+        feedback: >-
+          Equal temperatures imply equal energies only when the two bodies have identical heat capacities. Here one block has ten times the mass of the other, so equal $T$ means a $10 : 1$ split of energy.
+        misconception: MC-equal-energy-equilibrium
+      - text: >-
+          Neither temperature nor energy equalises; heat stops flowing only when each block's entropy separately reaches a maximum.
+        feedback: >-
+          The hot block's entropy decreases throughout the cooling process, so it never reaches a maximum on its own. Equilibrium maximises the *sum* $S_A + S_B$, which occurs precisely where $T_A = T_B$.
+
+  - id: Q-9.1-flow-direction
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      Two systems share a rigid, heat-conducting wall. At this instant, the energy slope $(\partial S_1/\partial U_1)_{V,N}$ of system $1$ is larger than the slope $(\partial S_2/\partial U_2)_{V,N}$ of system $2$. Which way does energy flow?
+    choices:
+      - text: >-
+          Into system $1$, which is the colder of the two.
+        correct: true
+        feedback: >-
+          Right. Transferring $\mathrm{d}U > 0$ into system $1$ changes total entropy by $\mathrm{d}S_{\mathrm{tot}} = \left(\dfrac{\partial S_1}{\partial U_1} - \dfrac{\partial S_2}{\partial U_2}\right)\mathrm{d}U > 0$. Since the slope is $1/T$, steeper slope means lower $T$: heat flows from hot to cold because that increases total entropy.
+      - text: >-
+          Into system $2$, because a steeper slope means a hotter body.
+        feedback: >-
+          The slope is $1/T$, not $T$, so a steeper slope means a *smaller* temperature. Moving energy from $1$ into $2$ would give $\mathrm{d}S_{\mathrm{tot}} < 0$.
+      - text: >-
+          Nowhere; energy flows only if $U_1 \ne U_2$, regardless of the slopes.
+        feedback: >-
+          Flow is driven by unequal slopes ($1/T_1 \ne 1/T_2$), never by unequal total energies. Two bodies of very different sizes can have $U_1 \ne U_2$ at equilibrium, and two of equal energy can still exchange heat if their temperatures differ.
+        misconception: MC-equal-energy-equilibrium
+      - text: >-
+          It cannot be determined without knowing the heat capacities of the two systems.
+        feedback: >-
+          The heat capacities set *how much* energy moves before the temperatures meet, not the direction. The initial direction is fixed completely by the sign of $1/T_1 - 1/T_2$.
+
+  - id: Q-9.1-particle-flow-direction
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      Two chambers of the same gas are already at the same temperature $T$, separated by a rigid wall that is suddenly made permeable to particles. Initially $\mu_A > \mu_B$. Which way do particles flow, and why?
+    choices:
+      - text: >-
+          From A to B ($\mathrm{d}N_A < 0$), because $\mathrm{d}S_{\mathrm{tot}} = \dfrac{\mu_B - \mu_A}{T}\,\mathrm{d}N_A > 0$ requires particles to move from higher to lower chemical potential.
+        correct: true
+        feedback: >-
+          Right. With $U_A + U_B$ and $N_A + N_B$ fixed and $T_A = T_B = T$, the entropy change is $\mathrm{d}S_{\mathrm{tot}} = \left(-\frac{\mu_A}{T} + \frac{\mu_B}{T}\right)\mathrm{d}N_A$. When $\mu_A > \mu_B$, raising $S_{\mathrm{tot}}$ requires $\mathrm{d}N_A < 0$: particles flow down the $\mu$ gradient.
+      - text: >-
+          From B to A ($\mathrm{d}N_A > 0$), because the particle slope is $+\mu/T$.
+        feedback: >-
+          Watch the minus sign: $(\partial S/\partial N)_{U,V} = -\mu/T$, not $+\mu/T$. Particles therefore flow from *higher* $\mu$ to *lower* $\mu$.
+      - text: >-
+          No net flow occurs, because the temperatures are already equal.
+        feedback: >-
+          Equal temperatures halt net thermal flux, not diffusive particle flux. Until $\mu_A = \mu_B$ as well, particles cross the permeable wall to raise total entropy.
+      - text: >-
+          From whichever chamber has larger total particle number $N$ to the one with smaller $N$, regardless of $\mu$.
+        feedback: >-
+          Just as energy flows by temperature rather than total $U$, particles flow by chemical potential $\mu$ rather than total $N$. A large low-density chamber can hold more atoms than a small high-density chamber and still absorb atoms from it.
+
+  - id: Q-9.1-argon-box-thermal
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      A rigid, insulated $3.00\,\text{L}$ box is split by a fixed, impermeable wall. Side A holds $0.0100\,\text{mol}$ of monatomic argon in $0.500\,\text{L}$ at $600\,\text{K}$; side B holds $0.0200\,\text{mol}$ of argon in $2.500\,\text{L}$ at $300\,\text{K}$. The wall is made diathermal while staying rigid and impermeable. Using $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, compute the equilibrium pressure $P_A$ on side A, in kilopascals ($\text{kPa}$).
+    answer: 66.5
+    unit: kPa
+    tolerance: 0.02
+    correctFeedback: >-
+      Equalising $T$ at fixed $V_A, V_B$ gives $T_{\mathrm{eq}} = (0.0100 \times 600 + 0.0200 \times 300)/0.0300 = 400\,\text{K}$. Then $P_A = n_A R T_{\mathrm{eq}} / V_A = (0.0100)(8.3145)(400)/(5.00 \times 10^{-4}) = 66.52\,\text{kPa}$.
+    wrongFeedback: >-
+      First find $T_{\mathrm{eq}} = (n_A T_{A0} + n_B T_{B0})/(n_A + n_B)$ from energy conservation with $U = \tfrac{3}{2}nRT$, then evaluate $P_A = n_A R T_{\mathrm{eq}}/V_A$ with $V_A = 5.00 \times 10^{-4}\,\text{m}^3$.
+    commonWrong:
+      - value: 33.3
+        feedback: >-
+          $33.26\,\text{kPa}$ is the common pressure *after* the wall is also freed to slide. Here the wall stays rigid at $V_A = 0.500\,\text{L}$, so $P_A = 66.5\,\text{kPa}$ while $P_B = 26.6\,\text{kPa}$.
+      - value: 99.8
+        feedback: >-
+          $99.8\,\text{kPa}$ is the *initial* pressure on side A at $600\,\text{K}$ before heat flows across the wall.
+      - value: 26.6
+        feedback: >-
+          $26.6\,\text{kPa}$ is the equilibrium pressure on side **B** ($0.0200\,\text{mol}$ in $2.500\,\text{L}$), not side A.
+
+  # ---------------------------------------------------------------- OBJ-9.1-4: Euler & Gibbs-Duhem
+  - id: Q-9.1-euler-numeric
+    type: numeric
+    level: basic
+    objectives: [OBJ-9.1-4]
+    prompt: >-
+      For a one-component extensive system, $T = 300\,\text{K}$, $S = 150\,\text{J}/\text{K}$, $P = 1.00 \times 10^5\,\text{Pa}$, $V = 0.0250\,\text{m}^3$, and $\mu N = -40000\,\text{J}$. Use the Euler relation $U = TS - PV + \mu N$ to compute the internal energy $U$, in joules.
+    answer: 2500
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      $U = TS - PV + \mu N = (300)(150) - (1.00 \times 10^5)(0.0250) + (-40000) = 45000 - 2500 - 40000 = 2500\,\text{J}$.
+    wrongFeedback: >-
+      Substitute into $U = TS - PV + \mu N$, watching both signs: $-PV$ enters with a minus sign, and $\mu N = -40000\,\text{J}$ is itself negative.
+    commonWrong:
+      - value: 7500
+        feedback: >-
+          You added $+PV = +2500\,\text{J}$ instead of subtracting $-PV$: Euler's relation reads $U = TS - PV + \mu N$.
+      - value: 82500
+        feedback: >-
+          You subtracted $\mu N$ (giving $+40000\,\text{J}$) instead of adding $+\mu N = -40000\,\text{J}$.
+
+  - id: Q-9.1-gibbs-duhem-freedom
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-4]
+    prompt: >-
+      A one-component extensive system's temperature is changed by $\mathrm{d}T$ and its pressure by $\mathrm{d}P$. Can its chemical potential change by any independent amount $\mathrm{d}\mu$ you choose?
+    choices:
+      - text: >-
+          No: the Gibbs–Duhem relation $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$ fixes it at $\mathrm{d}\mu = (V\,\mathrm{d}P - S\,\mathrm{d}T)/N$.
+        correct: true
+        feedback: >-
+          Right. Extensivity ties the three intensive variables together through Gibbs–Duhem, leaving only two independent intensive variables in a single-component phase.
+      - text: >-
+          Yes: $T$, $P$, and $\mu$ are three independent intensive state variables that can be set freely at once.
+        feedback: >-
+          Although a system has three intensive slopes ($T, P, \mu$), extensivity imposes one relation among them ($S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$), so only two are independent.
+        misconception: MC-intensive-all-independent
+      - text: >-
+          Only if the system is an ideal gas; for interacting fluids $\mu$ can vary independently of $T$ and $P$.
+        feedback: >-
+          Gibbs–Duhem follows from Euler's relation, which uses extensivity alone and nothing about the ideal gas. It holds identically for every extensive single-component substance.
+        misconception: MC-intensive-all-independent
+      - text: >-
+          Yes, provided the particle number $N$ is also allowed to vary.
+        feedback: >-
+          Gibbs–Duhem involves $N$ itself, not $\mathrm{d}N$. Scaling the sample size at fixed $T$ and $P$ leaves every intensive variable — including $\mu$ — unchanged.
+
+  - id: Q-9.1-isothermal-mu-shift
+    type: numeric
+    level: mid
+    objectives: [OBJ-9.1-4]
+    prompt: >-
+      One mole of ideal gas at $T = 298.15\,\text{K}$ is compressed isothermally from $P_1 = 1.00\,\text{bar}$ to $P_2 = 2.00\,\text{bar}$. Using Gibbs–Duhem at constant $T$ ($N\,\mathrm{d}\mu = V\,\mathrm{d}P$) and $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, compute the change in molar chemical potential $\Delta\mu_m = N_A \Delta\mu$, in $\text{J}/\text{mol}$.
+    answer: 1718
+    unit: J/mol
+    tolerance: 0.02
+    correctFeedback: >-
+      At constant $T$, $\mathrm{d}\mu_m = v_m\,\mathrm{d}P = (RT/P)\,\mathrm{d}P$, so $\Delta\mu_m = RT\ln(P_2/P_1) = (8.3145)(298.15)\ln 2 = +1718\,\text{J}/\text{mol}$.
+    wrongFeedback: >-
+      Set $\mathrm{d}T = 0$ in $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$, substitute $V/N = \kB T / P$, and integrate from $1\,\text{bar}$ to $2\,\text{bar}$ (multiplying by $N_A$ to convert per-particle to per-mole).
+    commonWrong:
+      - value: -1718
+        feedback: >-
+          Check the sign: raising pressure at fixed $T$ increases $\mu$ because $(\partial\mu/\partial P)_T = V/N > 0$, so $\Delta\mu_m = +1718\,\text{J}/\text{mol}$.
+      - value: 2479
+        feedback: >-
+          That is $RT = 2479\,\text{J}/\text{mol}$; integrating $\mathrm{d}P/P$ from $1\,\text{bar}$ to $2\,\text{bar}$ brings in the factor $\ln 2 \approx 0.6931$.
+
+  - id: Q-9.1-perforate-same-tp
+    type: mc
+    level: bagrut
+    qualitative: true
+    shuffle: false
+    objectives: [OBJ-9.1-4, OBJ-9.1-3]
+    prompt: >-
+      **True or False:** Two chambers holding pure argon are already at the same temperature $T = 400\,\text{K}$ and the same pressure $P = 33.3\,\text{kPa}$, with $V_A = 1.00\,\text{L}$ and $V_B = 2.00\,\text{L}$. Because $T$, $P$, and $\mu$ are three independent intensive variables, perforating the wall between them will drive a net flow of argon until both chambers hold equal numbers of moles.
+    choices:
+      - text: >-
+          True: equal $T$ and $P$ do not guarantee equal $\mu$, so particles cross the perforated wall until $n_A = n_B$.
+        feedback: >-
+          By Gibbs–Duhem, a single-component phase has only two independent intensive variables: once two chambers of the same pure substance share $T$ and $P$, their chemical potentials $\mu(T, P)$ are automatically identical and zero net particle flow occurs.
+        misconception: MC-intensive-all-independent
+      - text: >-
+          False: by Gibbs–Duhem, $\mu = \mu(T, P)$ is fixed by $T$ and $P$ alone, so equal $T$ and $P$ already imply $\mu_A = \mu_B$ and $\Delta S = 0$ upon perforation.
+        correct: true
+        feedback: >-
+          Right. Equalising $T$ and $P$ across a movable diathermal wall already makes the densities $N_A/V_A = N_B/V_B$ and chemical potentials $\mu_A = \mu_B$ equal, even when $V_A \ne V_B$. Perforating the wall leaves the equilibrium state unchanged.
+
+  # ---------------------------------------------------------------- OBJ-9.1-5: concavity, stability, and a star
+  - id: Q-9.1-convex-runaway
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-5]
+    prompt: >-
+      Suppose a substance's entropy curve $S(U)$ bends **upward** (convex, $\partial^2 S/\partial U^2 > 0$) over some energy range. Two identical pieces of it, initially in that range at the same temperature, are placed in thermal contact. What happens?
+    choices:
+      - text: >-
+          Any tiny energy transfer between them increases $S_{\mathrm{tot}}$ and grows, driving a runaway into one hotter piece and one colder piece.
+        correct: true
+        feedback: >-
+          Right. On a convex curve the chord lies above the curve, so $S(U + \delta) + S(U - \delta) > 2S(U)$: the equal split is a *minimum* of $S_{\mathrm{tot}}$. Equivalently $C_V < 0$, so the piece that loses energy becomes hotter and loses even more.
+      - text: >-
+          Nothing happens: because their temperatures are equal, they remain stably in equilibrium.
+        feedback: >-
+          Equal temperatures make the equal split a *stationary* point ($\mathrm{d}S_{\mathrm{tot}} = 0$), but when $\partial^2 S/\partial U^2 > 0$ it is an unstable minimum rather than a maximum.
+      - text: >-
+          Their energies oscillate back and forth around the equal split forever.
+        feedback: >-
+          Oscillation requires a restoring tendency toward the equal split; a convex entropy curve pushes any fluctuation *away* from the equal split.
+      - text: >-
+          The substance must have a negative absolute temperature $T < 0$.
+        feedback: >-
+          Upward curvature ($\partial^2 S/\partial U^2 > 0$) implies negative *heat capacity* $C_V < 0$ via $\partial^2 S/\partial U^2 = -1/(T^2 C_V)$, not negative temperature. The slope $1/T = \partial S/\partial U$ can remain positive, just as in a bound star.
+        misconception: MC-convex-negative-t
+
+  - id: Q-9.1-convex-sign-tf
+    type: mc
+    level: basic
+    qualitative: true
+    shuffle: false
+    objectives: [OBJ-9.1-5]
+    prompt: >-
+      **True or False:** If a system's entropy curve $S(U)$ is convex ($\partial^2 S/\partial U^2 > 0$) in some region, then its absolute temperature $T$ must be negative in that region.
+    choices:
+      - text: >-
+          True: positive second derivative means the temperature has flipped sign.
+        feedback: >-
+          The sign of $T$ is controlled by the *first* derivative $1/T = (\partial S/\partial U)_{V,N}$, not the second. Because $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$ contains $T^2 > 0$, positive curvature means $C_V < 0$ while $T$ can stay positive.
+        misconception: MC-convex-negative-t
+      - text: >-
+          False: convexity ($\partial^2 S/\partial U^2 > 0$) means negative heat capacity $C_V < 0$, while $T = (\partial S/\partial U)^{-1}$ can remain strictly positive.
+        correct: true
+        feedback: >-
+          Right. In $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$, $T^2$ is always positive, so the sign of the curvature fixes the sign of $-C_V$, never the sign of $T$.
+
+  - id: Q-9.1-star-heat-capacity
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-5, OBJ-9.1-4]
+    prompt: >-
+      A gravitationally bound star modelled as a virialised ideal gas obeys $U = -\tfrac{3}{2}N\kB T < 0$, with $S(U, N) = -\tfrac{3}{2}N\kB\ln\!\left(\dfrac{-U}{N^3 E_0}\right)$. What happens as it radiates energy into space, and which thermodynamic properties hold?
+    choices:
+      - text: >-
+          It grows hotter ($C = -\tfrac{3}{2}N\kB < 0$, $T > 0$), and its entropy violates both concavity ($\partial^2 S/\partial U^2 > 0$) and extensivity (non-zero Euler residual).
+        correct: true
+        feedback: >-
+          Right. As $U$ becomes more negative, $T = -2U/(3N\kB)$ rises, so $C = \mathrm{d}U/\mathrm{d}T = -\tfrac{3}{2}N\kB < 0$ and $\partial^2 S/\partial U^2 = +3N\kB/(2U^2) > 0$. Long-range gravity also breaks extensivity, giving an Euler residual of $2.00$.
+      - text: >-
+          It cools down because losing energy always lowers temperature, and it satisfies Euler's relation exactly.
+        feedback: >-
+          For $U = -\tfrac{3}{2}N\kB T$, decreasing $U$ makes $-U$ larger, so $T$ *increases* as the star contracts. Long-range gravity also scales nonlinearly with $N$, breaking Euler's relation.
+      - text: >-
+          Its absolute temperature is negative ($T < 0$) because its entropy curve bends upward.
+        feedback: >-
+          Check the first derivative: $\partial S/\partial U = -\tfrac{3}{2}N\kB / U = +1/T > 0$ because $U < 0$. The star has positive temperature and negative heat capacity.
+        misconception: MC-convex-negative-t
+      - text: >-
+          Its heat capacity is negative, so it automatically obeys the concavity postulate and is stable in thermal contact with an identical star.
+        feedback: >-
+          Concavity requires $\partial^2 S/\partial U^2 \le 0$, which is equivalent to $C_V \ge 0$. A negative heat capacity breaks concavity and makes thermal contact unstable.
+
+  - id: Q-9.1-curvature-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-9.1-5]
+    prompt: >-
+      For $1.00\,\text{mol}$ of monatomic ideal gas ($C_V = \tfrac{3}{2}R$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$) at $T = 300\,\text{K}$, compute the entropy curvature $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$, in units of $10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$ (for example, enter `-8.91` for $-8.91 \times 10^{-7}$).
+    answer: -8.91
+    unit: 10^-7/(J K)
+    tolerance: 0.02
+    correctFeedback: >-
+      $C_V = \tfrac{3}{2}(8.3145) = 12.47\,\text{J}/\text{K}$, so $(\partial^2 S/\partial U^2)_{V,N} = -1/(300^2 \times 12.47) = -8.91 \times 10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$. The minus sign confirms concavity and stability.
+    wrongFeedback: >-
+      Evaluate $-1/(T^2 C_V)$ with $T = 300\,\text{K}$ and $C_V = \tfrac{3}{2}R = 12.47\,\text{J}/\text{K}$, then express the result in units of $10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$.
+    commonWrong:
+      - value: 8.91
+        feedback: >-
+          Watch the sign: for a stable substance ($C_V > 0$), $S(U)$ is concave so $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$ is negative ($-8.91 \times 10^{-7}$).
+      - value: -13.36
+        feedback: >-
+          You used $C_V = R$ instead of $\tfrac{3}{2}R$ for a monatomic ideal gas.
+
+  # ---------------------------------------------------------------- OBJ-9.1-6: entropy production vs flow & free expansion
+  - id: Q-9.1-flow-vs-gen
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-6]
+    prompt: >-
+      An ideal gas expands reversibly along an isotherm at $300\,\text{K}$, in contact with a thermal bath at exactly $300\,\text{K}$, absorbing $600\,\text{J}$ of heat. What happens to entropy?
+    choices:
+      - text: >-
+          $2.0\,\text{J}/\text{K}$ of entropy flows from the bath into the gas, and zero entropy is produced ($S_{\mathrm{gen}} = 0$).
+        correct: true
+        feedback: >-
+          Right. The gas gains $Q/T = 600/300 = +2.0\,\text{J}/\text{K}$ while the bath loses $-2.0\,\text{J}/\text{K}$: entropy crosses the boundary with the heat ($S_{\mathrm{flow}} = 2.0\,\text{J}/\text{K}$), and because there is no temperature drop or friction, $S_{\mathrm{gen}} = 0$.
+      - text: >-
+          $2.0\,\text{J}/\text{K}$ of entropy is produced irreversibly, because the gas's entropy increased by $2.0\,\text{J}/\text{K}$.
+        feedback: >-
+          Do not confuse entropy *flow* with entropy *production*. Here the bath's entropy fell by the exact same $2.0\,\text{J}/\text{K}$ that the gas gained, so $\Delta S_{\mathrm{tot}} = S_{\mathrm{gen}} = 0$.
+        misconception: MC-entropy-flow-is-production
+      - text: >-
+          $4.0\,\text{J}/\text{K}$ of entropy is produced: $2.0\,\text{J}/\text{K}$ in the gas and $2.0\,\text{J}/\text{K}$ in the bath.
+        feedback: >-
+          The bath *gave up* $600\,\text{J}$ of heat, so its entropy changed by $-2.0\,\text{J}/\text{K}$, not $+2.0\,\text{J}/\text{K}$. The two changes cancel exactly.
+        misconception: MC-entropy-flow-is-production
+      - text: >-
+          No entropy moves at all, because the temperature stayed constant at $300\,\text{K}$.
+        feedback: >-
+          Constant temperature does not mean constant entropy: absorbing $600\,\text{J}$ of heat at $300\,\text{K}$ carries $Q/T = 2.0\,\text{J}/\text{K}$ of entropy into the gas while its volume increases.
+
+  - id: Q-9.1-free-expansion-concept
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-6]
+    prompt: >-
+      An ideal gas at $300\,\text{K}$ rushes freely from $1.0\,\text{L}$ into an evacuated $2.0\,\text{L}$ insulated box ($Q = 0$, $\Won = 0$). None of the intermediate states during the rush is an equilibrium state. What can be said about the gas's entropy change $\Delta S$?
+    choices:
+      - text: >-
+          $\Delta S = N\kB\ln 2 > 0$, evaluated from the equilibrium endpoints via $S(U, V, N)$ or any reversible path connecting them; all of it is produced internally ($S_{\mathrm{flow}} = 0$, $S_{\mathrm{gen}} = N\kB\ln 2$).
+        correct: true
+        feedback: >-
+          Right. Because $S(U, V, N)$ is a state function, $\Delta S$ depends only on the equilibrium endpoints, never on the non-equilibrium swirl in between. Sackur–Tetrode at constant $U, N$ immediately gives $N\kB\ln 2$.
+      - text: >-
+          $\Delta S$ cannot be computed, because entropy is defined only at equilibrium and the gas passed through none.
+        feedback: >-
+          Only the *initial* and *final* states need to be equilibrium states for $\Delta S = S_f - S_i$ to be completely well defined. The route in between can be arbitrarily turbulent and irreversible.
+        misconception: MC-entropy-undefined-off-equilibrium
+      - text: >-
+          $\Delta S = 0$, because the box is insulated and no heat crossed the boundary ($Q = 0$).
+        feedback: >-
+          $\Delta S = \int \dbar Q/T$ holds only for *reversible* processes. In an insulated free expansion, $S_{\mathrm{flow}} = 0$ while internal irreversibility generates $S_{\mathrm{gen}} = N\kB\ln 2 > 0$.
+        misconception: MC-entropy-undefined-off-equilibrium
+      - text: >-
+          $\Delta S < 0$, because the gas cooled while expanding into the vacuum.
+        feedback: >-
+          An ideal gas doing zero work with zero heat keeps constant $U$ and constant $T$. Moreover, an isolated system cannot decrease its total entropy.
+
+  - id: Q-9.1-mixing-water-equal
+    type: numeric
+    level: mid
+    objectives: [OBJ-9.1-6]
+    prompt: >-
+      One kilogram of water at $350\,\text{K}$ is mixed with one kilogram of water at $290\,\text{K}$ in an insulated flask. Taking water's specific heat as constant, $c = 4184\,\text{J}/(\text{kg}\cdot\text{K})$, compute the total entropy produced $\Delta S_{\mathrm{tot}}$, in $\text{J}/\text{K}$.
+    answer: 36.9
+    unit: J/K
+    tolerance: 0.02
+    correctFeedback: >-
+      By symmetry $T_{\mathrm{eq}} = 320\,\text{K}$. Then $\Delta S_{\mathrm{tot}} = 4184\ln(320/350) + 4184\ln(320/290) = -374.9 + 411.9 = +36.9\,\text{J}/\text{K}$.
+    wrongFeedback: >-
+      Find $T_{\mathrm{eq}} = (350 + 290)/2 = 320\,\text{K}$, then compute $\Delta S_{\mathrm{tot}} = C_1\ln(T_{\mathrm{eq}}/T_1) + C_2\ln(T_{\mathrm{eq}}/T_2)$ with $C_1 = C_2 = 4184\,\text{J}/\text{K}$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          The hot water loses $Q$ at a *higher* temperature than the cold water receives it, so $|Q/T_{\mathrm{hot}}| < Q/T_{\mathrm{cold}}$: entropy is not merely transferred, $+36.9\,\text{J}/\text{K}$ is produced in the crossing.
+        misconception: MC-entropy-flow-is-production
+      - value: 411.9
+        feedback: >-
+          $411.9\,\text{J}/\text{K}$ is only the entropy *gain* of the cold water. Add the hot water's change ($-374.9\,\text{J}/\text{K}$) to get the net production, $+36.9\,\text{J}/\text{K}$.
+      - value: -374.9
+        feedback: >-
+          $-374.9\,\text{J}/\text{K}$ is only the entropy change of the hot water. Remember to include the cold water's larger gain ($+411.9\,\text{J}/\text{K}$).
+
+  - id: Q-9.1-free-expansion-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-9.1-6]
+    prompt: >-
+      One mole of ideal gas at $T = 300\,\text{K}$ undergoes an insulated free expansion ($Q = 0$, $\Won = 0$) from $V_1 = 10.0\,\text{L}$ to $V_2 = 20.0\,\text{L}$. Using $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, compute the entropy generated $S_{\mathrm{gen}} = \Delta S$, in $\text{J}/\text{K}$.
+    answer: 5.76
+    unit: J/K
+    tolerance: 0.02
+    correctFeedback: >-
+      Because $U$ and $T$ are unchanged for an ideal gas, $\Delta S = R\ln(V_2/V_1) = 8.3145\ln 2 = 5.76\,\text{J}/\text{K}$. With $S_{\mathrm{flow}} = 0$, all $5.76\,\text{J}/\text{K}$ is generated internally (corresponding to $T\Delta S = 1729\,\text{J}$ of lost work).
+    wrongFeedback: >-
+      Evaluate $\Delta S = nR\ln(V_2/V_1)$ between the two equilibrium endpoints at the same temperature $T = 300\,\text{K}$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $Q = 0$ makes $S_{\mathrm{flow}} = 0$, not $\Delta S = 0$. Free expansion is irreversible and generates $R\ln 2 = 5.76\,\text{J}/\text{K}$ of entropy.
+        misconception: MC-entropy-undefined-off-equilibrium
+      - value: 1729
+        feedback: >-
+          $1729\,\text{J}$ is $T\Delta S$ (the reversible work you *could* have extracted at $300\,\text{K}$), in joules. Divide by $T = 300\,\text{K}$ to get $\Delta S = 5.76\,\text{J}/\text{K}$.
+
+  # ---------------------------------------------------------------- OBJ-9.1-7: Einstein solid & exact entropy ledger
+  - id: Q-9.1-einstein-partition
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-7, OBJ-9.1-3]
+    prompt: >-
+      Einstein solid A has $n_A = 100$ oscillators and solid B has $n_B = 300$ oscillators. Together they hold $Q = 2000$ energy quanta in thermal contact. At equilibrium, how are the quanta shared?
+    choices:
+      - text: >-
+          $500$ quanta in A and $1500$ quanta in B, giving the same average of $5$ quanta per oscillator in both solids.
+        correct: true
+        feedback: >-
+          Right. Equalising the slopes $\partial S/\partial q = \kB\ln(1 + n/q)$ gives $q_A/n_A = q_B/n_B = Q/(n_A + n_B) = 5$, so $q_A = 500$ and $q_B = 1500$.
+      - text: >-
+          $1000$ quanta in each solid, so that both hold the same energy.
+        feedback: >-
+          A $1000/1000$ split gives $10$ quanta per oscillator in A and only $3.33$ in B, so A is much hotter than B and energy still flows from A to B.
+        misconception: MC-equal-energy-equilibrium
+      - text: >-
+          $1500$ quanta in A and $500$ quanta in B, because the smaller solid heats up more easily.
+        feedback: >-
+          Precisely because the smaller solid heats up more per quantum, it needs *fewer* quanta to reach the shared equilibrium temperature, not more.
+      - text: >-
+          It depends on how the $2000$ quanta were divided at the start.
+        feedback: >-
+          The initial split determines how much entropy is *produced* on the way to equilibrium, not where the equilibrium peak of $S_A + S_B$ sits.
+
+  - id: Q-9.1-ledger-dips
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-7]
+    prompt: >-
+      Two Einstein solids ($n_A = 300$ starting at $500\,\text{K}$ and $n_B = 100$ starting at $250\,\text{K}$, with $\varepsilon = 5\,\text{K}\cdot\kB$) exchange energy one random quantum hop at a time, while you record their exact combinatorial total entropy $S_A + S_B$ after every single hop. What does the ledger show?
+    choices:
+      - text: >-
+          Overall it climbs by $\approx 15.27\,\kB$ to just beneath the equilibrium ceiling, yet it dips on roughly $18\%$ of individual hops (by up to $\sim 0.01\,\kB$ per step) whenever a quantum hops from the colder solid to the hotter one.
+        correct: true
+        feedback: >-
+          Right. The microscopic hop rule knows nothing about entropy; hops toward equilibrium are simply more probable. The overall climb reflects overwhelming multiplicity, while the small downward steps display the statistical nature of the second law at finite $N$.
+      - text: >-
+          It increases monotonically on every single hop without ever decreasing, because the second law forbids any drop in total entropy.
+        feedback: >-
+          In a finite microscopic system, individual random hops frequently move a quantum the "wrong" way (about $18\%$ of steps here), lowering exact $S_A + S_B$ by tiny amounts ($\sim 0.01\,\kB$). The second law is a statistical law that becomes sharp only as $N \to \infty$.
+        misconception: MC-ledger-never-dips
+      - text: >-
+          It stays constant at zero change because the total number of quanta $Q = 35000$ is conserved.
+        feedback: >-
+          Total *energy* $Q\varepsilon$ is conserved, not total entropy. Redistributing the $35000$ quanta from $(30000, 5000)$ to $(26250, 8750)$ opens vastly more microstates, raising $S_A + S_B$ by $15.27\,\kB$.
+      - text: >-
+          It overshoots the maximum entropy peak and settles well above the equilibrium value.
+        feedback: >-
+          No partition of $Q$ can exceed the maximum combinatorial entropy over all partitions; the ledger climbs up to the ceiling and fluctuates slightly *below* it.
+
+  - id: Q-9.1-ledger-proof-tf
+    type: mc
+    level: mid
+    qualitative: true
+    shuffle: false
+    objectives: [OBJ-9.1-7, OBJ-9.1-1]
+    prompt: >-
+      **True or False:** Watching the exact entropy ledger climb by $15.27\,\kB$ in a quantum-exchange simulation proves the second law of thermodynamics, and any single-step decrease in the trace indicates a bug in the simulation code.
+    choices:
+      - text: >-
+          True: a verified numerical run establishes the second law, and a valid implementation must be strictly non-decreasing at every step.
+        feedback: >-
+          Two errors here: first, a finite simulation illustrates the second law rather than proving it (the proof is combinatorial multiplicity); second, single-step downward dips ($\sim 18\%$ of hops) are genuine physical fluctuations of finite $N$, not bugs.
+        misconception: MC-ledger-never-dips
+      - text: >-
+          False: a finite run illustrates rather than proves the second law, and small downward steps are genuine physical fluctuations of a finite microscopic system.
+        correct: true
+        feedback: >-
+          Right. Combinatorial counting proves why macrostates near the entropy peak overwhelmingly dominate at large $N$, while the simulation makes both the drift to the peak and the finite-$N$ downward fluctuations directly visible.
+
+  - id: Q-9.1-einstein-temp-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-9.1-7, OBJ-9.1-2]
+    prompt: >-
+      In the equilibrium state of the $n_A = 100$, $n_B = 300$, $Q = 2000$ Einstein-solid pair, each solid holds $q/n = 5.00$ quanta per oscillator. Using the Stirling fundamental relation $1/T = (\kB/\varepsilon)\ln(1 + n/q)$, compute the dimensionless equilibrium temperature $\kB T / \varepsilon$.
+    answer: 5.485
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\kB T / \varepsilon = 1/\ln(1 + n/q) = 1/\ln(1 + 1/5) = 1/\ln(1.2) = 5.485$. Notice this is close to the high-$T$ approximation $q/n + \tfrac{1}{2} = 5.50$, showing the half-quantum shift above $q/n = 5.00$.
+    wrongFeedback: >-
+      Substitute $n/q = 1/5 = 0.20$ into $\kB T / \varepsilon = 1 / \ln(1 + n/q)$.
+    commonWrong:
+      - value: 5
+        feedback: >-
+          $5.00$ is the crude equipartition map $q/n$ from lesson 1.1; the exact Stirling slope $1/\ln(1 + n/q)$ includes the half-quantum correction and gives $5.485$.
+      - value: 0.182
+        feedback: >-
+          $0.1823$ is $\ln(1.2) = \varepsilon/(\kB T)$ — invert it to get $\kB T/\varepsilon = 5.485$.
