@@ -1,0 +1,485 @@
+# Lesson 5.1 workbook: work, heat, state vs path functions, exactness, and irreversibility.
+# Every problem is fresh and does not repeat lesson 5.1's six worked examples.
+# Every numerical value was verified against src/physics/paths.ts (R_GAS = 8.314462618 J/(mol K),
+# PvPath, suddenAdiabaticCompression, quadratureConvergence).
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Problem Set 4, Problems 2 and 3,
+# downloaded and read on 2026-12-04. Problem 3 is written in this course's sign convention
+# dU = δQ + H dM (work done ON the paramagnet is positive).
+lang: en
+lesson: '5.1'
+practice:
+  - id: W-5.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      State functions, path functions, and the language of energy.
+      (a) A lake holds $5.0 \times 10^6\,\text{m}^3$ of water. Water enters by rain and a river, and leaves by evaporation and a spillway. Identify which quantities correspond to internal energy $U$, heat $Q$, and work $\Won$. Why is asking "how much river water is in the lake?" like asking "how much heat is in this gas?"
+      (b) Two hikers climb from base camp at elevation $600\,\text{m}$ to a summit at $2100\,\text{m}$: one takes a steep $3.0\,\text{km}$ trail and the other a switchback $7.5\,\text{km}$ trail. Identify the state function and the path function, and state what happens to each when both hikers descend back to base camp.
+      (c) A student writes $\Delta Q = Q_2 - Q_1$ for a gas moving from equilibrium state $1$ to state $2$, and claims that "the gas at $400\,\text{K}$ contains more heat than the same gas at $300\,\text{K}$." Diagnose both errors and rewrite each statement accurately.
+      (d) One checking account starts with a balance of $100$ dollars, receives a $300$-dollar deposit and a $200$-dollar withdrawal, and ends at $200$ dollars. Another starts at $100$ dollars, receives $1000$ dollars in deposits and $900$ dollars in withdrawals, and also ends at $200$ dollars. Connect this to $\Delta U = Q + \Won$ and explain why knowing $\Delta U$ alone never determines $Q$ or $\Won$.
+    answer: >-
+      (a) Water volume is $U$; rain/evaporation and river/spillway flows are $Q$ and $\Won$. Once water enters the lake, it loses its label of how it arrived; likewise, energy inside a gas is internal energy, not heat or work. (b) Elevation is the state function ($\Delta h = +1500\,\text{m}$ for both; $0$ on a round trip); trail distance walked is the path function ($3.0\,\text{km}$ vs $7.5\,\text{km}$; positive on a round trip). (c) Heat is a path function with no state values $Q_1, Q_2$, so write $Q$ (never $\Delta Q$); the gas at $400\,\text{K}$ has greater internal energy $U$, not more heat. (d) The balance is $U$, deposits and withdrawals are $Q$ and $\Won$; infinitely many pairs $(Q, \Won)$ yield the same $\Delta U = Q + \Won$.
+    solution:
+      - kind: law
+        text: >-
+          A state function ($U, T, P, V, S$) depends solely on the equilibrium state of the system, so its change depends only on the endpoints and vanishes around any closed loop. A path function ($Q, \Won$) describes energy crossing the boundary during a specific process and has no value attached to a state.
+      - kind: reasoning
+        text: >-
+          (a) The volume of water stored in the lake depends only on the lake's current level, just as $U$ depends only on the gas's state. Rain/evaporation and river/spillway flows are two boundary transfer channels, like $Q$ and $\Won$. Once water is inside the lake, there is no tag remembering whether a molecule fell as rain or flowed in from the river; once energy enters a gas, it is simply internal energy, not "heat energy" or "work energy". (b) Elevation $h$ depends only on position on the mountain, so $\Delta h = 2100 - 600 = +1500\,\text{m}$ for both hikers, and $\oint \mathrm{d}h = 0$ on returning to base camp. Distance walked $\int \mathrm{d}s$ depends on the route ($3.0\,\text{km}$ vs $7.5\,\text{km}$) and does not cancel on the return trip ($6.0\,\text{km}$ and $15.0\,\text{km}$).
+      - kind: reasoning
+        text: >-
+          (c) Writing $\Delta Q = Q_2 - Q_1$ assumes a state function $Q(P, V)$ exists, which is false; write $Q$ (the heat transferred in the process) and $\dbar Q$ for an infinitesimal transfer. Saying "the gas at $400\,\text{K}$ contains more heat" confuses internal energy with a transfer channel; the accurate statement is "the gas at $400\,\text{K}$ has greater internal energy $U$ than the same gas at $300\,\text{K}$" (or "warming it at constant volume requires positive heat transfer $Q > 0$"). (d) Both accounts have the same state change $\Delta B = +100$ dollars, achieved by different combinations of the two transfer channels ($+300 - 200$ vs $+1000 - 900$). Similarly, $\Delta U = Q + \Won$ is one equation in two process-dependent quantities: fixing the endpoints pins down only their sum, never $Q$ or $\Won$ separately.
+      - kind: limit
+        text: >-
+          In the special case of a closed cycle, $\Delta U = 0$ (the lake returns to its starting level, the hikers return to base camp, the bank balance returns to $100$ dollars), yet $Q = -\Won$ can be arbitrarily large: zero change in the state function does not imply zero transfers along the path.
+      - kind: result
+        text: >-
+          (a) Stored water is $U$, flows across the boundary are $Q$ and $\Won$; energy inside a gas carries no memory of how it arrived. (b) Elevation is a state function ($\Delta h = 0$ round trip); distance walked is a path function (nonzero round trip). (c) Replace $\Delta Q = Q_2 - Q_1$ with $Q$ for the process, and "contains more heat" with "has higher internal energy $U$". (d) $\Delta U = Q + \Won$ fixes only the sum of the two channels, never either one alone.
+
+  - id: W-5.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-3, OBJ-5.1-5]
+    prompt: >-
+      Reading the signs of the energy ledger. For a fixed amount of ideal gas, state whether $\Won$, $Q$, and $\Delta U$ are positive ($+$), negative ($-$), or zero ($0$) in each process, and justify each sign in one sentence using $\mathrm{d}U = \dbar Q + \dbar\Won$:
+      (a) Quasistatic isothermal compression.
+      (b) Quasistatic adiabatic expansion.
+      (c) Isochoric heating.
+      (d) Quasistatic isobaric cooling.
+      (e) Free expansion into an evacuated chamber inside rigid, thermally insulated walls.
+      (f) One complete clockwise cycle in the $P$–$V$ plane.
+    answer: >-
+      (a) $\Won > 0$, $Q < 0$, $\Delta U = 0$. (b) $\Won < 0$, $Q = 0$, $\Delta U < 0$. (c) $\Won = 0$, $Q > 0$, $\Delta U > 0$. (d) $\Won > 0$, $Q < 0$, $\Delta U < 0$. (e) $\Won = 0$, $Q = 0$, $\Delta U = 0$. (f) $\Won < 0$, $Q > 0$, $\Delta U = 0$.
+    solution:
+      - kind: law
+        text: >-
+          First law with our sign convention: $\Delta U = Q + \Won$. For an ideal gas, $U = \tfrac{f}{2}N\kB T$, so the sign of $\Delta U$ matches the sign of $\Delta T$. For a boundary displacement against external pressure, $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$ (reducing to $-\int P\,\mathrm{d}V$ when quasistatic).
+      - kind: reasoning
+        text: >-
+          (a) Compression shrinks $V$ ($\mathrm{d}V < 0$), so $\Won > 0$; isothermal fixes $T$, so $\Delta U = 0$; therefore $Q = -\Won < 0$ (heat must leave so the gas does not warm). (b) Expansion increases $V$, so $\Won < 0$; adiabatic means $Q = 0$; therefore $\Delta U = \Won < 0$ (the gas pays for the expansion out of its internal energy and cools). (c) Constant volume means $\mathrm{d}V = 0$, so $\Won = 0$; heating supplies $Q > 0$; therefore $\Delta U = Q > 0$.
+      - kind: reasoning
+        text: >-
+          (d) At constant $P$, cooling lowers $T$, so $\Delta U < 0$ and by $V = N\kB T/P$ the volume shrinks, giving $\Won > 0$; then $Q = \Delta U - \Won < 0$ (both the drop in internal energy and the incoming compression work leave as heat). (e) Rigid insulated walls prevent heat ($Q = 0$) and the gas expands against vacuum ($P_{\mathrm{ext}} = 0$, so $\Won = 0$); therefore $\Delta U = 0$ and the final temperature equals the initial temperature. Do not use $-\int P\,\mathrm{d}V$ here because the expansion is irreversible. (f) A closed cycle ends at its starting state, so $\Delta U = 0$; going clockwise expands at higher pressure than it compresses, giving $\Won < 0$ (minus the enclosed area), and $Q = -\Won > 0$.
+      - kind: limit
+        text: >-
+          Reversing any quasistatic process (a)–(d) or (f) flips the signs of $\Won$, $Q$, and $\Delta U$ (for instance, a counter-clockwise cycle has $\Won > 0$ and $Q < 0$). Process (e) cannot be reversed spontaneously because it is irreversible.
+      - kind: result
+        text: >-
+          (a) $+, -, 0$; (b) $-, 0, -$; (c) $0, +, +$; (d) $+, -, -$; (e) $0, 0, 0$; (f) $-, +, 0$ for $(\Won, Q, \Delta U)$.
+
+  - id: W-5.1-03
+    level: basic
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      Where the heat goes during isobaric heating. Two moles ($n = 2.00\,\text{mol}$) of a diatomic ideal gas ($f = 5$, $\gamma = 7/5$) at constant pressure $P = 1.50 \times 10^5\,\text{Pa}$ are heated quasistatically from $T_1 = 300\,\text{K}$ to $T_2 = 450\,\text{K}$.
+      (a) Compute the initial and final volumes $V_1$ and $V_2$, and the work $\Won$ done on the gas.
+      (b) Compute $\Delta U$ and the heat $Q$ supplied to the gas.
+      (c) Show symbolically that for any ideal gas with $f$ active degrees of freedom heated isobarically, the fraction of heat stored as internal energy is $\Delta U / Q = f/(f + 2) = 1/\gamma$, while the fraction delivered as work to the surroundings is $|\Won|/Q = 2/(f + 2) = (\gamma - 1)/\gamma$. Evaluate both fractions for $f = 5$ and compare with a monatomic gas ($f = 3$).
+    answer: >-
+      (a) $V_1 = 33.3\,\text{L}$, $V_2 = 49.9\,\text{L}$, $\Won = -2494\,\text{J}$. (b) $\Delta U = +6236\,\text{J}$, $Q = +8730\,\text{J}$. (c) For $f = 5$: $5/7 = 71.4\%$ to internal energy and $2/7 = 28.6\%$ to work (against $3/5 = 60.0\%$ and $2/5 = 40.0\%$ for $f = 3$).
+    solution:
+      - kind: given
+        text: >-
+          $n = 2.00\,\text{mol}$, $f = 5$, $\gamma = 1 + 2/f = 7/5$, $P = 1.50 \times 10^5\,\text{Pa}$ (constant), $T_1 = 300\,\text{K}$, $T_2 = 450\,\text{K}$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.
+      - kind: law
+        text: >-
+          Ideal gas law $PV = nRT$; quasistatic isobaric work $\Won = -P(V_2 - V_1)$; ideal-gas internal energy $\Delta U = \tfrac{f}{2}nR(T_2 - T_1)$; first law $Q = \Delta U - \Won$.
+      - kind: manipulation
+        text: >-
+          At constant $P$, $P(V_2 - V_1) = nR(T_2 - T_1)$, so $\Won = -nR\Delta T$. Then $Q = \Delta U - \Won = \tfrac{f}{2}nR\Delta T + nR\Delta T = \tfrac{f + 2}{2}nR\Delta T$. Taking ratios with $Q$ cancels $nR\Delta T$: $\Delta U / Q = f/(f + 2)$ and $|\Won|/Q = 2/(f + 2)$. Since $\gamma = (f + 2)/f$, these equal $1/\gamma$ and $1 - 1/\gamma = (\gamma - 1)/\gamma$.
+      - kind: formula
+        text: >-
+          $\Won = -nR\Delta T \qquad \Delta U = \dfrac{f}{2}nR\Delta T \qquad Q = \dfrac{f + 2}{2}nR\Delta T \qquad \dfrac{\Delta U}{Q} = \dfrac{f}{f + 2} = \dfrac{1}{\gamma} \qquad \dfrac{|\Won|}{Q} = \dfrac{2}{f + 2}$
+      - kind: limit
+        text: >-
+          As $\Delta T \to 0$, all three energies vanish linearly in $\Delta T$ while the fractions $f/(f + 2)$ and $2/(f + 2)$ stay fixed. As $f$ grows (more internal modes such as rotations and vibrations), $f/(f + 2) \to 1$: a larger share of incoming heat is absorbed by internal degrees of freedom and a smaller share goes into pushing the piston.
+      - kind: units
+        text: >-
+          $[nRT/P] = \text{J}/(\text{N}/\text{m}^2) = \text{m}^3$; $[nR\Delta T] = \text{mol}\cdot(\text{J}/(\text{mol}\cdot\text{K}))\cdot\text{K} = \text{J}$; both fractions are dimensionless.
+      - kind: substitution
+        text: >-
+          (a) $nR = 2.00 \times 8.3145 = 16.629\,\text{J/K}$. $V_1 = 16.629 \times 300 / (1.50 \times 10^5) = 0.03326\,\text{m}^3 = 33.26\,\text{L}$; $V_2 = 16.629 \times 450 / (1.50 \times 10^5) = 0.04989\,\text{m}^3 = 49.89\,\text{L}$. With $\Delta T = 150\,\text{K}$, $nR\Delta T = 2494.3\,\text{J}$, so $\Won = -2494\,\text{J}$. (b) $\Delta U = 2.5 \times 2494.3 = +6236\,\text{J}$; $Q = 3.5 \times 2494.3 = +8730\,\text{J}$ (check: $6236 - (-2494) = 8730\,\text{J}$). (c) For $f = 5$: $5/7 = 0.7143$ and $2/7 = 0.2857$; for $f = 3$: $3/5 = 0.600$ and $2/5 = 0.400$.
+      - kind: result
+        text: >-
+          (a) $V_1 = 33.3\,\text{L}$, $V_2 = 49.9\,\text{L}$, $\Won = -2494\,\text{J}$. (b) $\Delta U = +6236\,\text{J}$, $Q = +8730\,\text{J}$. (c) In a diatomic gas ($f = 5$), $5/7$ ($71.4\%$) of isobaric heat warms the gas and $2/7$ ($28.6\%$) does expansion work, a smaller work fraction than the monatomic $2/5$ ($40.0\%$) because two rotational modes also take a share of the energy.
+
+  - id: W-5.1-04
+    level: mid
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      A triangular thermodynamic cycle. A monatomic ideal gas ($f = 3$) is taken quasistatically around a closed triangle in the $P$–$V$ plane: from $A = (V_1, P_1)$ along a straight diagonal to $B = (V_2, P_2)$, then isochorically down to $C = (V_2, P_1)$, and finally isobarically back to $A$, with $V_1 = 5.00\,\text{L}$, $V_2 = 15.0\,\text{L}$, $P_1 = 100\,\text{kPa}$, and $P_2 = 400\,\text{kPa}$.
+      (a) Verify that the cycle $A \to B \to C \to A$ is traversed clockwise.
+      (b) Compute $\Won$, $\Delta U$, and $Q$ for each of the three legs, both symbolically in terms of $V_1, V_2, P_1, P_2$ and numerically in joules.
+      (c) Sum the three legs to find $\Won^{\mathrm{net}}$, $\Delta U^{\mathrm{net}}$, and $Q^{\mathrm{net}}$, and verify that $\Won^{\mathrm{net}}$ equals minus the geometric area of the triangle, $-\tfrac12(P_2 - P_1)(V_2 - V_1)$.
+      (d) On which leg(s) does heat enter the gas? Compute the ratio $|\Won^{\mathrm{net}}|/Q_{\mathrm{in}}$ of net work delivered to total heat absorbed.
+    answer: >-
+      (a) Clockwise: $A \to B$ expands along the upper diagonal, $B \to C$ drops vertically, $C \to A$ compresses along the bottom isobar. (b) $A \to B$: $\Won = -2500\,\text{J}$, $\Delta U = +8250\,\text{J}$, $Q = +10\,750\,\text{J}$; $B \to C$: $0$, $-6750\,\text{J}$, $-6750\,\text{J}$; $C \to A$: $+1000\,\text{J}$, $-1500\,\text{J}$, $-2500\,\text{J}$. (c) $\Won^{\mathrm{net}} = -1500\,\text{J} = -\tfrac12(P_2 - P_1)(V_2 - V_1)$, $\Delta U^{\mathrm{net}} = 0$, $Q^{\mathrm{net}} = +1500\,\text{J}$. (d) Heat enters only on $A \to B$ ($Q_{\mathrm{in}} = 10\,750\,\text{J}$); $|\Won^{\mathrm{net}}|/Q_{\mathrm{in}} = 6/43 = 14.0\%$.
+    solution:
+      - kind: given
+        text: >-
+          Monatomic ideal gas ($f = 3$), corners $A = (0.00500\,\text{m}^3, 1.00 \times 10^5\,\text{Pa})$, $B = (0.0150\,\text{m}^3, 4.00 \times 10^5\,\text{Pa})$, $C = (0.0150\,\text{m}^3, 1.00 \times 10^5\,\text{Pa})$, so $\Delta V = V_2 - V_1 = 0.0100\,\text{m}^3$ and $\Delta P = P_2 - P_1 = 3.00 \times 10^5\,\text{Pa}$.
+      - kind: law
+        text: >-
+          Quasistatic work $\Won = -\int P\,\mathrm{d}V$ (for a straight segment, minus the trapezoid area $-\tfrac12(P_{\mathrm{start}} + P_{\mathrm{end}})(V_{\mathrm{end}} - V_{\mathrm{start}})$); ideal-gas $\Delta U = \tfrac32(P_{\mathrm{end}}V_{\mathrm{end}} - P_{\mathrm{start}}V_{\mathrm{start}})$; first law $Q = \Delta U - \Won$.
+      - kind: manipulation
+        text: >-
+          (a) With $V$ horizontal and $P$ vertical, $A$ is bottom-left, $B$ is top-right, $C$ is bottom-right: $A \to B \to C \to A$ goes up-right, down, then left — clockwise. (b) Leg $AB$: $\Won^{(1)} = -\tfrac12(P_1 + P_2)(V_2 - V_1)$, $\Delta U^{(1)} = \tfrac32(P_2 V_2 - P_1 V_1)$. Leg $BC$: $\Won^{(2)} = 0$, $\Delta U^{(2)} = \tfrac32(P_1 - P_2)V_2$. Leg $CA$: $\Won^{(3)} = +P_1(V_2 - V_1)$, $\Delta U^{(3)} = \tfrac32 P_1(V_1 - V_2)$. (c) Summing the three works: $\Won^{\mathrm{net}} = -\tfrac12(P_1 + P_2)(V_2 - V_1) + P_1(V_2 - V_1) = -\tfrac12(P_2 - P_1)(V_2 - V_1)$, minus the area of the right triangle of base $V_2 - V_1$ and height $P_2 - P_1$. The three $\Delta U$ terms telescope identically to $0$, so $Q^{\mathrm{net}} = -\Won^{\mathrm{net}}$.
+      - kind: formula
+        text: >-
+          $\Won^{(AB)} = -\dfrac{P_1 + P_2}{2}\Delta V \qquad \Won^{(BC)} = 0 \qquad \Won^{(CA)} = +P_1\Delta V \qquad \Won^{\mathrm{net}} = -\dfrac{1}{2}\Delta P\,\Delta V$
+      - kind: limit
+        text: >-
+          Collapse the triangle by sending $P_2 \to P_1$ or $V_2 \to V_1$: $\Delta P\,\Delta V \to 0$, so $\Won^{\mathrm{net}} \to 0$ and $Q^{\mathrm{net}} \to 0$. Reverse the orientation ($A \to C \to B \to A$, counter-clockwise): every leg's $\Won$, $\Delta U$, and $Q$ flips sign, giving $\Won^{\mathrm{net}} = +1500\,\text{J}$ and $Q^{\mathrm{net}} = -1500\,\text{J}$.
+      - kind: units
+        text: >-
+          $[PV] = \text{Pa}\cdot\text{m}^3 = \text{J}$ on every leg; the ratio $|\Won^{\mathrm{net}}|/Q_{\mathrm{in}}$ is dimensionless.
+      - kind: substitution
+        text: >-
+          Corner products: $P_1 V_1 = 500\,\text{J}$, $P_2 V_2 = 6000\,\text{J}$, $P_1 V_2 = 1500\,\text{J}$. Leg $AB$: $\Won^{(1)} = -\tfrac12(5.00 \times 10^5)(0.0100) = -2500\,\text{J}$; $\Delta U^{(1)} = 1.5(6000 - 500) = +8250\,\text{J}$; $Q^{(1)} = 8250 - (-2500) = +10\,750\,\text{J}$. Leg $BC$: $\Won^{(2)} = 0$; $\Delta U^{(2)} = 1.5(1500 - 6000) = -6750\,\text{J}$; $Q^{(2)} = -6750\,\text{J}$. Leg $CA$: $\Won^{(3)} = +(1.00 \times 10^5)(0.0100) = +1000\,\text{J}$; $\Delta U^{(3)} = 1.5(500 - 1500) = -1500\,\text{J}$; $Q^{(3)} = -1500 - 1000 = -2500\,\text{J}$. Sums: $\Won^{\mathrm{net}} = -2500 + 0 + 1000 = -1500\,\text{J}$ (matching $-\tfrac12(3.00 \times 10^5)(0.0100) = -1500\,\text{J}$); $\Delta U^{\mathrm{net}} = 8250 - 6750 - 1500 = 0$; $Q^{\mathrm{net}} = 10\,750 - 6750 - 2500 = +1500\,\text{J}$. (d) Only $Q^{(1)} > 0$, so $Q_{\mathrm{in}} = 10\,750\,\text{J}$ and $|\Won^{\mathrm{net}}|/Q_{\mathrm{in}} = 1500/10\,750 = 6/43 = 0.1395$ ($14.0\%$).
+      - kind: result
+        text: >-
+          (a) Clockwise. (b) $AB$: $(-2500, +8250, +10\,750)\,\text{J}$; $BC$: $(0, -6750, -6750)\,\text{J}$; $CA$: $(+1000, -1500, -2500)\,\text{J}$ for $(\Won, \Delta U, Q)$. (c) Net $\Won = -1500\,\text{J}$ (minus the triangle's area), $\Delta U = 0$, $Q = +1500\,\text{J}$. (d) Heat enters only on $AB$ ($10\,750\,\text{J}$), so the engine converts $14.0\%$ of its heat input into net work.
+
+  - id: W-5.1-05
+    level: mid
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      Three expansions from $V_0$ to $3V_0$, and the reverse. A monatomic ideal gas ($f = 3$, $\gamma = 5/3$) starts in equilibrium at $(V_0, P_0, T_0)$ with $P_0 V_0 = 1500\,\text{J}$. It expands quasistatically to $V_f = 3V_0$ along three different paths: isobaric, isothermal, and adiabatic.
+      (a) Find the ratios $P_f/P_0$ and $T_f/T_0$ for each expansion, and rank the three final temperatures from highest to lowest.
+      (b) Express $\Won$, $\Delta U$, and $Q$ in terms of $P_0 V_0$ for all three paths, and evaluate each in joules.
+      (c) Rank $|\Won|$ and $Q$ across the three paths, and explain geometrically from the $P$–$V$ plane why this ranking of $|\Won|$ holds for any expansion ratio $r = V_f/V_0 > 1$.
+      (d) Suppose instead the gas is compressed quasistatically from $V_0$ to $V_0/3$ along the same three types of path. Find $\Won/(P_0 V_0)$ for each and state how the rankings of $|\Won|$ and $T_f$ change.
+    answer: >-
+      (a) Isobaric: $P_f/P_0 = 1$, $T_f/T_0 = 3$; isothermal: $1/3$, $1$; adiabatic: $3^{-5/3} = 0.160$, $3^{-2/3} = 0.481$. Ranking: $T_f^{\mathrm{bar}} > T_f^{\mathrm{iso}} > T_f^{\mathrm{ad}}$. (b) Isobaric: $\Won = -2P_0 V_0 = -3000\,\text{J}$, $\Delta U = +3P_0 V_0 = +4500\,\text{J}$, $Q = +5P_0 V_0 = +7500\,\text{J}$. Isothermal: $-1.099\,P_0 V_0 = -1648\,\text{J}$, $0$, $+1648\,\text{J}$. Adiabatic: $-0.779\,P_0 V_0 = -1168\,\text{J}$, $-1168\,\text{J}$, $0$. (c) Both $|\Won|$ and $Q$ satisfy isobar $>$ isotherm $>$ adiabat. (d) Compression to $V_0/3$: $\Won/(P_0 V_0) = +0.667$ (isobar), $+1.099$ (isotherm), $+1.620$ (adiabat); both rankings reverse completely (adiabat $>$ isotherm $>$ isobar).
+    solution:
+      - kind: given
+        text: >-
+          Monatomic ideal gas ($f = 3$, $\gamma = 5/3$), start $(V_0, P_0, T_0)$ with $P_0 V_0 = 1500\,\text{J}$, expansion ratio $r = V_f/V_0 = 3$ (and compression ratio $r = 1/3$ in part d).
+      - kind: law
+        text: >-
+          Ideal gas $PV \propto T$; isobar $P = P_0$; isotherm $PV = P_0 V_0$; quasistatic adiabat $PV^\gamma = P_0 V_0^\gamma$; $\Won = -\int P\,\mathrm{d}V$, $\Delta U = \tfrac32(P_f V_f - P_0 V_0)$, $Q = \Delta U - \Won$.
+      - kind: manipulation
+        text: >-
+          For general ratio $r = V_f/V_0$: isobar has $P_f = P_0$, $T_f/T_0 = r$, $\Won^{\mathrm{bar}} = -P_0 V_0(r - 1)$, $\Delta U^{\mathrm{bar}} = \tfrac32 P_0 V_0(r - 1)$, $Q^{\mathrm{bar}} = \tfrac52 P_0 V_0(r - 1)$. Isotherm has $P_f/P_0 = r^{-1}$, $T_f/T_0 = 1$, $\Won^{\mathrm{iso}} = -P_0 V_0\ln r$, $\Delta U^{\mathrm{iso}} = 0$, $Q^{\mathrm{iso}} = +P_0 V_0\ln r$. Adiabat has $P_f/P_0 = r^{-\gamma}$, $T_f/T_0 = r^{1 - \gamma}$, $\Won^{\mathrm{ad}} = \tfrac{P_0 V_0}{\gamma - 1}(r^{1 - \gamma} - 1) = \Delta U^{\mathrm{ad}}$, $Q^{\mathrm{ad}} = 0$.
+      - kind: formula
+        text: >-
+          $\Won^{\mathrm{bar}} = -P_0 V_0(r - 1) \qquad \Won^{\mathrm{iso}} = -P_0 V_0\ln r \qquad \Won^{\mathrm{ad}} = \dfrac{3}{2}P_0 V_0\left(r^{-2/3} - 1\right)$
+      - kind: reasoning
+        text: >-
+          (c) Because $\gamma = 5/3 > 1 > 0$, for every $V > V_0$ the curves satisfy $P_{\mathrm{bar}}(V) = P_0 > P_0(V_0/V) = P_{\mathrm{iso}}(V) > P_0(V_0/V)^\gamma = P_{\mathrm{ad}}(V)$. Since the three curves never recross for $V > V_0$, the area under the isobar is strictly largest and the area under the adiabat is strictly smallest for any $r > 1$. (d) For $V < V_0$ ($r < 1$), every inequality flips: $V_0/V > 1$, so $(V_0/V)^\gamma > (V_0/V) > 1$, putting the adiabat highest in pressure and temperature and the isobar lowest. Compressing adiabatically fights a rapidly rising temperature and pressure, so it costs the most work.
+      - kind: limit
+        text: >-
+          As $r \to 1$ ($r = 1 + \epsilon$), $(r - 1) = \epsilon$, $\ln r = \epsilon - \tfrac12\epsilon^2$, and $\tfrac32(1 - r^{-2/3}) = \epsilon - \tfrac56\epsilon^2$: all three works agree to first order in $\epsilon$, and their separation appears at order $\epsilon^2$ with $\epsilon > \ln(1 + \epsilon) > \tfrac32(1 - (1 + \epsilon)^{-2/3})$ for $\epsilon > 0$ and reversed for $\epsilon < 0$.
+      - kind: units
+        text: >-
+          $[P_0 V_0] = \text{J}$; $r$ and $\gamma$ are dimensionless.
+      - kind: substitution
+        text: >-
+          (a)–(b) For $r = 3$, $P_0 V_0 = 1500\,\text{J}$: isobaric $P_f/P_0 = 1$, $T_f/T_0 = 3$, $\Won = -2P_0 V_0 = -3000\,\text{J}$, $\Delta U = +3P_0 V_0 = +4500\,\text{J}$, $Q = +5P_0 V_0 = +7500\,\text{J}$. Isothermal $P_f/P_0 = 1/3$, $T_f/T_0 = 1$, $\Won = -P_0 V_0\ln 3 = -1.0986\,P_0 V_0 = -1648\,\text{J}$, $\Delta U = 0$, $Q = +1648\,\text{J}$. Adiabatic $P_f/P_0 = 3^{-5/3} = 0.1602$, $T_f/T_0 = 3^{-2/3} = 0.4807$, $\Won = \Delta U = 1.5(0.48075 - 1)P_0 V_0 = -0.7789\,P_0 V_0 = -1168\,\text{J}$, $Q = 0$. (d) For $r = 1/3$: $\Won^{\mathrm{bar}}/P_0 V_0 = 1 - 1/3 = +0.667$ ($T_f/T_0 = 1/3$); $\Won^{\mathrm{iso}}/P_0 V_0 = +\ln 3 = +1.099$ ($T_f/T_0 = 1$); $\Won^{\mathrm{ad}}/P_0 V_0 = 1.5(3^{2/3} - 1) = +1.620$ ($T_f/T_0 = 3^{2/3} = 2.080$).
+      - kind: result
+        text: >-
+          (a) $T_f/T_0$: $3$ (isobar) $> 1$ (isotherm) $> 0.481$ (adiabat). (b) $\Won$: $-3000$, $-1648$, $-1168\,\text{J}$; $\Delta U$: $+4500$, $0$, $-1168\,\text{J}$; $Q$: $+7500$, $+1648$, $0\,\text{J}$. (c) $|\Won|$ and $Q$ both rank isobar $>$ isotherm $>$ adiabat for all $r > 1$ because $P_{\mathrm{bar}} > P_{\mathrm{iso}} > P_{\mathrm{ad}}$ at every $V > V_0$. (d) On compression to $V_0/3$, $\Won/(P_0 V_0) = +1.620$ (adiabat) $> +1.099$ (isotherm) $> +0.667$ (isobar), and both rankings reverse completely.
+
+  - id: W-5.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-5]
+    prompt: >-
+      Returning the system is not reversibility.
+      (a) One mole of ideal gas at $T_1 = 300\,\text{K}$ undergoes a free expansion from $V_1$ to $2V_1$ inside rigid, thermally insulated walls. Find $\Won$, $Q$, and $\Delta U$ for the free expansion. The gas is then placed in thermal contact with a heat reservoir at $300\,\text{K}$ and compressed quasistatically and isothermally from $2V_1$ back to $V_1$. Find $\Won$, $Q$, and $\Delta U$ for the compression and for the complete round trip.
+      (b) At the end of the round trip the gas is back in its exact starting state $(V_1, T_1)$. Explain why this does not make the free expansion reversible, and name the exact permanent change left in the surroundings.
+      (c) A student argues that any process executed arbitrarily slowly (quasistatically) must be reversible. Refute this with two distinct counterexamples — one mechanical and one thermal — identifying the irreversible change each leaves in the surroundings.
+    answer: >-
+      (a) Free expansion: $\Won = 0$, $Q = 0$, $\Delta U = 0$. Isothermal recompression: $\Won = +RT_1\ln 2 = +1729\,\text{J}$, $Q = -1729\,\text{J}$, $\Delta U = 0$. Round trip: $\Won^{\mathrm{net}} = +1729\,\text{J}$, $Q^{\mathrm{net}} = -1729\,\text{J}$, $\Delta U^{\mathrm{net}} = 0$. (b) Reversibility requires restoring both system and surroundings with no trace left; here the surroundings permanently lost $1729\,\text{J}$ of mechanical work and gained $1729\,\text{J}$ of heat in the $300\,\text{K}$ reservoir. (c) Slow piston motion with sliding friction (converts mechanical work into heat even at arbitrarily low speed) and slow heat conduction across a finite temperature difference $T_H > T_C$ (heat flows spontaneously only from hot to cold, never back without outside work).
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\text{mol}$, $T_1 = 300\,\text{K}$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, free expansion $V_1 \to 2V_1$, then quasistatic isothermal compression $2V_1 \to V_1$ at $T_1$.
+      - kind: law
+        text: >-
+          General boundary work $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$; quasistatic isothermal work $\Won = -nRT\ln(V_{\mathrm{end}}/V_{\mathrm{start}})$; first law $\Delta U = Q + \Won$. A reversible process is one that can be undone leaving no net change in either the system or its surroundings.
+      - kind: substitution
+        text: >-
+          (a) During free expansion into vacuum, $P_{\mathrm{ext}} = 0$ and the walls are insulated, so $\Won^{(1)} = 0$, $Q^{(1)} = 0$, and $\Delta U^{(1)} = 0$; since $U = U(T)$ for an ideal gas, the equilibrium temperature after settling is still $T_1 = 300\,\text{K}$. During quasistatic isothermal recompression from $2V_1$ to $V_1$: $\Won^{(2)} = -RT_1\ln(V_1/(2V_1)) = +RT_1\ln 2 = +(8.3145)(300)\ln 2 = +1729\,\text{J}$, $\Delta U^{(2)} = 0$, and $Q^{(2)} = -1729\,\text{J}$. Summing the round trip: $\Delta U^{\mathrm{net}} = 0$, $\Won^{\mathrm{net}} = +1729\,\text{J}$, $Q^{\mathrm{net}} = -1729\,\text{J}$.
+      - kind: reasoning
+        text: >-
+          (b) Although the gas has returned to $(V_1, T_1)$, the rest of the universe has not: an external agent (such as a descending weight or electric motor) expended $1729\,\text{J}$ of ordered mechanical work, and the $300\,\text{K}$ thermal reservoir absorbed $1729\,\text{J}$ of disordered heat. Undoing that change — turning $1729\,\text{J}$ of heat from a single reservoir entirely back into mechanical work with no other effect — is forbidden by the second law (module 7). Hence "the system can be returned" is much weaker than "reversible".
+      - kind: reasoning
+        text: >-
+          (c) Quasistatic means the system passes through equilibrium states; it does not forbid dissipation. Mechanical counterexample: moving a piston very slowly against dry (Coulomb) friction $f_{\mathrm{fric}}$ dissipates work $f_{\mathrm{fric}}|\Delta x|$ into heat on the forward stroke and another $f_{\mathrm{fric}}|\Delta x|$ on the return stroke — the dissipated heat does not decrease as speed goes to zero. Thermal counterexample: transferring heat slowly through a poorly conducting rod between reservoirs at $T_H = 400\,\text{K}$ and $T_C = 300\,\text{K}$ keeps both reservoirs in equilibrium at every instant, yet heat will never spontaneously flow back from $300\,\text{K}$ to $400\,\text{K}$ to undo the transfer.
+      - kind: limit
+        text: >-
+          Replace the free expansion by a quasistatic isothermal expansion from $V_1$ to $2V_1$ at $T_1$: then $\Won^{(1)} = -1729\,\text{J}$ and $Q^{(1)} = +1729\,\text{J}$, so the round trip gives $\Won^{\mathrm{net}} = 0$ and $Q^{\mathrm{net}} = 0$, restoring both system and surroundings with zero trace. Likewise, in the thermal counterexample, only in the limit $T_H - T_C \to 0$ does heat transfer become reversible.
+      - kind: result
+        text: >-
+          (a) Free expansion: $(0, 0, 0)$; recompression: $(+1729, -1729, 0)\,\text{J}$; round trip: $(+1729, -1729, 0)\,\text{J}$ for $(\Won, Q, \Delta U)$. (b) Irreversible because the surroundings permanently converted $1729\,\text{J}$ of work into heat at $300\,\text{K}$. (c) Slow dry friction and slow heat flow across a finite $\Delta T$ are both quasistatic yet irreversible.
+
+  - id: W-5.1-07
+    level: mid
+    objectives: [OBJ-5.1-4]
+    prompt: >-
+      Exactness, closed loops, and integrating factors. Consider four differential forms defined on the quadrant $x > 0$, $y > 0$:
+      $\omega_1 = (2xy + y^2)\,\mathrm{d}x + (x^2 + 2xy)\,\mathrm{d}y$,
+      $\omega_2 = (y/x)\,\mathrm{d}x + (\ln x)\,\mathrm{d}y$,
+      $\omega_3 = y\,\mathrm{d}x - x\,\mathrm{d}y$,
+      $\omega_4 = (x^2 + y)\,\mathrm{d}x + 2x\,\mathrm{d}y$.
+      (a) Apply the mixed-partials test $\partial M/\partial y = \partial N/\partial x$ to each form. Identify the two exact forms and find a potential function $f(x, y)$ (such that $\mathrm{d}f = \omega$) for each of them.
+      (b) Integrate the inexact form $\omega_3$ counter-clockwise around the square with corners $(1, 1)$, $(2, 1)$, $(2, 2)$, and $(1, 2)$. Explain why a non-zero loop integral proves no state function $g(x, y)$ satisfies $\mathrm{d}g = \omega_3$.
+      (c) Multiply $\omega_3$ by the integrating factor $\mu(x) = 1/x^2$. Verify by mixed partials that $\omega_3/x^2$ is exact, find its potential function, and evaluate $\oint (\omega_3/x^2)$ explicitly around the same square. Connect this to $\dbar Q$ and $\mathrm{d}S = \dbar Q/T$.
+    answer: >-
+      (a) Exact: $\omega_1$ ($2x + 2y = 2x + 2y$, $f_1 = x^2 y + x y^2$) and $\omega_2$ ($1/x = 1/x$, $f_2 = y\ln x$). Inexact: $\omega_3$ ($1 \ne -1$) and $\omega_4$ ($1 \ne 2$). (b) $\oint \omega_3 = 1 - 2 - 2 + 1 = -2 \ne 0$, which would force $g(1, 1) - g(1, 1) = -2$ if a state function $g$ existed. (c) $\omega_3/x^2 = (y/x^2)\,\mathrm{d}x - (1/x)\,\mathrm{d}y = \mathrm{d}(-y/x)$ passes ($1/x^2 = 1/x^2$); its loop integral is $\tfrac12 - \tfrac12 - 1 + 1 = 0$, just as $1/T$ turns inexact $\dbar Q$ into exact $\mathrm{d}S$.
+    solution:
+      - kind: law
+        text: >-
+          On a simply connected domain ($x > 0, y > 0$), a smooth form $\omega = M\,\mathrm{d}x + N\,\mathrm{d}y$ is exact ($\omega = \mathrm{d}f$) if and only if $\partial M/\partial y = \partial N/\partial x$, in which case $\oint \omega = 0$ around every closed loop.
+      - kind: manipulation
+        text: >-
+          (a) Compute $(\partial M/\partial y, \partial N/\partial x)$ for each form:
+          $\omega_1$: $\partial(2xy + y^2)/\partial y = 2x + 2y$, $\partial(x^2 + 2xy)/\partial x = 2x + 2y$ (equal — exact). Integrating $M$ in $x$ gives $x^2 y + x y^2 + c(y)$, whose $y$-derivative is $x^2 + 2xy + c'(y) = N$, so $c'(y) = 0$ and $f_1(x, y) = x^2 y + x y^2$.
+          $\omega_2$: $\partial(y/x)/\partial y = 1/x$, $\partial(\ln x)/\partial x = 1/x$ (equal — exact). Integrating $N = \ln x$ in $y$ gives $y\ln x + c(x)$, whose $x$-derivative is $y/x + c'(x) = M$, so $f_2(x, y) = y\ln x$.
+          $\omega_3$: $\partial y/\partial y = 1 \ne -1 = \partial(-x)/\partial x$ (inexact).
+          $\omega_4$: $\partial(x^2 + y)/\partial y = 1 \ne 2 = \partial(2x)/\partial x$ (inexact).
+      - kind: manipulation
+        text: >-
+          (b) Counter-clockwise around $[1, 2] \times [1, 2]$:
+          bottom $(1, 1) \to (2, 1)$ ($y = 1, \mathrm{d}y = 0$): $\int_1^2 1\,\mathrm{d}x = +1$;
+          right $(2, 1) \to (2, 2)$ ($x = 2, \mathrm{d}x = 0$): $\int_1^2 (-2)\,\mathrm{d}y = -2$;
+          top $(2, 2) \to (1, 2)$ ($y = 2, \mathrm{d}y = 0$): $\int_2^1 2\,\mathrm{d}x = -2$;
+          left $(1, 2) \to (1, 1)$ ($x = 1, \mathrm{d}x = 0$): $\int_2^1 (-1)\,\mathrm{d}y = +1$.
+          Sum: $1 - 2 - 2 + 1 = -2$. If $\omega_3 = \mathrm{d}g$ for a single-valued state function $g$, the fundamental theorem of line integrals would require $\oint \mathrm{d}g = g(1, 1) - g(1, 1) = 0$, a contradiction.
+      - kind: manipulation
+        text: >-
+          (c) Multiply $\omega_3$ by $1/x^2$: $\tilde{\omega}_3 = (y/x^2)\,\mathrm{d}x - (1/x)\,\mathrm{d}y$. Cross-derivatives: $\partial(y/x^2)/\partial y = 1/x^2$ and $\partial(-1/x)/\partial x = +1/x^2$ (equal — exact). Recognizing $\mathrm{d}(-y/x) = (y/x^2)\,\mathrm{d}x - (1/x)\,\mathrm{d}y$ gives potential $\tilde{f}(x, y) = -y/x$. Checking the four square edges explicitly: bottom $\int_1^2 x^{-2}\,\mathrm{d}x = \tfrac12$; right $\int_1^2 (-\tfrac12)\,\mathrm{d}y = -\tfrac12$; top $\int_2^1 2x^{-2}\,\mathrm{d}x = -1$; left $\int_2^1 (-1)\,\mathrm{d}y = +1$; total $= \tfrac12 - \tfrac12 - 1 + 1 = 0$.
+      - kind: formula
+        text: >-
+          $\omega_1 = \mathrm{d}(x^2 y + x y^2) \qquad \omega_2 = \mathrm{d}(y\ln x) \qquad \oint_{\square} \omega_3 = -2 \qquad \dfrac{\omega_3}{x^2} = \mathrm{d}\!\left(-\dfrac{y}{x}\right) \qquad \oint_{\square}\dfrac{\omega_3}{x^2} = 0$
+      - kind: limit
+        text: >-
+          Shrink the square to side $\epsilon$ about any point $(x_0, y_0)$: $\oint \omega_3 = -2\epsilon^2$ (proportional to the enclosed area, with coefficient $\partial N/\partial x - \partial M/\partial y = -2$), whereas $\oint (\omega_3/x^2) = 0$ for every loop of any size. Note also that $1/x^2$ is not unique ($1/y^2$ gives $\mathrm{d}(x/y)$ and $1/(xy)$ gives $\mathrm{d}(\ln(x/y))$), just as any smooth function $F(S)$ could rescale $1/T$ mathematically, while physics selects $1/T$ by additivity of entropy.
+      - kind: result
+        text: >-
+          (a) $\omega_1 = \mathrm{d}(x^2 y + x y^2)$ and $\omega_2 = \mathrm{d}(y\ln x)$ are exact; $\omega_3$ and $\omega_4$ are inexact. (b) $\oint \omega_3 = -2 \ne 0$, ruling out any state function. (c) $\omega_3/x^2 = \mathrm{d}(-y/x)$ is exact with zero loop integral, mirroring how the integrating factor $1/T$ turns inexact $\dbar Q$ into exact $\mathrm{d}S = \dbar Q/T$.
+
+  - id: W-5.1-08
+    level: bagrut
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      Generalized work beyond pistons. In thermodynamics every quasistatic work term pairs an intensive generalized force with an extensive displacement.
+      (a) A rectangular wire frame of width $L = 6.0\,\text{cm}$ carries a frictionless sliding bar holding a soap film of surface tension $\sigma = 0.025\,\text{N/m}$ (at $25\,^\circ\text{C}$). Accounting for the film's two air–liquid surfaces, derive $\dbar\Won = +2\sigma L\,\mathrm{d}x = +\sigma\,\mathrm{d}A$ (where $A = 2Lx$ is the total surface area), and compute $\Won$ when the bar is pulled slowly by $\Delta x = 4.0\,\text{cm}$ at constant temperature. Why is the sign opposite to $-P\,\mathrm{d}V$?
+      (b) A rechargeable battery with open-circuit emf $\mathcal{E} = 3.70\,\text{V}$ is charged quasistatically at constant temperature by pushing charge $\Delta q = 1800\,\text{C}$ ($0.500\,\text{A}\cdot\text{h}$) into its positive terminal. Compute $\Won = +\mathcal{E}\,\Delta q$. If the battery releases $420\,\text{J}$ of heat to the room during charging, find $\Delta U$. What is $\Won$ if the battery is instead discharged reversibly by the same $\Delta q$?
+      (c) For a paramagnetic sample of magnetic moment $\mathbf{m}$ in an applied field $\mathbf{B}$, the lesson writes $\dbar\Won = +\mathbf{B}\cdot\mathrm{d}\mathbf{m}$. Explain the plus sign physically, and compile a four-row correspondence identifying the intensive generalized force and extensive displacement for a gas, a soap film, a battery, and a paramagnet.
+    answer: >-
+      (a) $\Delta A = 2L\Delta x = 4.80 \times 10^{-3}\,\text{m}^2$, $\Won = +\sigma\Delta A = +1.20 \times 10^{-4}\,\text{J} = +0.120\,\text{mJ}$; positive because the film pulls inward like a stretched spring, so pulling outward puts energy in. (b) $\Won = +6660\,\text{J}$, $\Delta U = +6240\,\text{J}$; reversible discharge gives $\Won = -6660\,\text{J}$. (c) Increasing $\mathbf{m}$ in a coil induces a back-emf that the power supply must work against to hold $\mathbf{B}$ fixed, putting energy $+\mathbf{B}\cdot\mathrm{d}\mathbf{m}$ into the sample (equivalently, $\mathbf{B}$ plays the role of $-P$ and $\mathbf{m}$ plays the role of $V$). Pairs: $(-P, V)$, $(\sigma, A)$, $(\mathcal{E}, q)$, $(\mathbf{B}, \mathbf{m})$.
+    solution:
+      - kind: given
+        text: >-
+          Soap film: $L = 0.060\,\text{m}$, $\Delta x = 0.040\,\text{m}$, $\sigma = 0.025\,\text{N/m}$, two surfaces. Battery: $\mathcal{E} = 3.70\,\text{V}$, $\Delta q = 1800\,\text{C}$, $Q = -420\,\text{J}$ (heat released).
+      - kind: law
+        text: >-
+          First law $\Delta U = Q + \Won$. General quasistatic work $\dbar\Won = \sum_i Y_i\,\mathrm{d}X_i$, where $Y_i$ is an intensive generalized force and $X_i$ is the conjugate extensive displacement: $-P\,\mathrm{d}V$ (gas), $+\sigma\,\mathrm{d}A$ (film), $+\mathcal{E}\,\mathrm{d}q$ (battery), $+\mathbf{B}\cdot\mathrm{d}\mathbf{m}$ (paramagnet).
+      - kind: manipulation
+        text: >-
+          (a) Each of the two air–liquid interfaces pulls inward on the bar with force $\sigma L$, giving total inward restoring force $F_{\mathrm{film}} = 2\sigma L$. To pull the bar outward quasistatically by $\mathrm{d}x$, the external hand applies force $F_{\mathrm{ext}} = +2\sigma L$ in the direction of $\mathrm{d}x$, doing work $\dbar\Won = F_{\mathrm{ext}}\,\mathrm{d}x = +2\sigma L\,\mathrm{d}x$. Since the total surface area of both faces increases by $\mathrm{d}A = 2L\,\mathrm{d}x$, $\dbar\Won = +\sigma\,\mathrm{d}A$. Unlike a gas (which pushes outward, so expanding lets the gas do work and gives $\Won < 0$), a soap film pulls inward to minimize its area, so enlarging $A$ requires positive work on the film.
+      - kind: formula
+        text: >-
+          $\dbar\Won = -P\,\mathrm{d}V \quad\big|\quad +\sigma\,\mathrm{d}A \quad\big|\quad +\mathcal{E}\,\mathrm{d}q \quad\big|\quad +\mathbf{B}\cdot\mathrm{d}\mathbf{m}$
+      - kind: reasoning
+        text: >-
+          (c) To raise the sample's magnetization by $\mathrm{d}\mathbf{m}$ inside a solenoid carrying field $\mathbf{B}$, Faraday's law produces an opposing induced emf across the coil; the external current supply must do positive work $+\mathbf{B}\cdot\mathrm{d}\mathbf{m}$ to keep the field steady while aligning the sample (here $U$ is the magnetic internal energy excluding the interaction energy $-\mathbf{m}\cdot\mathbf{B}$, the standard convention paired with $\mathrm{d}U = \dbar Q + \mathbf{B}\cdot\mathrm{d}\mathbf{m}$). The four intensive–extensive pairs are: gas $(-P, V)$, soap film $(\sigma, A)$, battery $(\mathcal{E}, q)$, and paramagnet $(\mathbf{B}, \mathbf{m})$.
+      - kind: limit
+        text: >-
+          If $\Delta x \to 0$ or $\Delta q \to 0$, $\Won \to 0$. Forgetting the factor of $2$ for the two faces of a soap film underestimates $\Won$ by half — a single liquid surface (such as water in a trough) has $\Delta A = L\Delta x$, whereas a free-standing film has two. For the battery, if the charging were also adiabatic ($Q = 0$), $\Delta U = \Won = +6660\,\text{J}$ identically.
+      - kind: units
+        text: >-
+          $[\sigma A] = (\text{N/m})\cdot\text{m}^2 = \text{N}\cdot\text{m} = \text{J}$; $[\mathcal{E}q] = \text{V}\cdot\text{C} = (\text{J/C})\cdot\text{C} = \text{J}$; $[B m] = \text{T}\cdot(\text{A}\cdot\text{m}^2) = (\text{N}/(\text{A}\cdot\text{m}))\cdot(\text{A}\cdot\text{m}^2) = \text{J}$.
+      - kind: substitution
+        text: >-
+          (a) $\Delta A = 2(0.060\,\text{m})(0.040\,\text{m}) = 4.80 \times 10^{-3}\,\text{m}^2$; $\Won = (0.025\,\text{N/m})(4.80 \times 10^{-3}\,\text{m}^2) = +1.20 \times 10^{-4}\,\text{J} = +0.120\,\text{mJ}$. (b) $\Won = +(3.70\,\text{V})(1800\,\text{C}) = +6660\,\text{J}$. Since the cell releases heat, $Q = -420\,\text{J}$, giving $\Delta U = Q + \Won = -420 + 6660 = +6240\,\text{J}$. On reversible discharge, $\Delta q = -1800\,\text{C}$, so $\Won = -6660\,\text{J}$.
+      - kind: result
+        text: >-
+          (a) $\dbar\Won = +\sigma\,\mathrm{d}A$, $\Won = +0.120\,\text{mJ}$; positive because the film resists stretching. (b) $\Won = +6660\,\text{J}$ on charge, $\Delta U = +6240\,\text{J}$; $\Won = -6660\,\text{J}$ on reversible discharge. (c) Positive $\mathbf{B}\cdot\mathrm{d}\mathbf{m}$ is the supply work against back-emf; intensive–extensive pairs are $(-P, V)$, $(\sigma, A)$, $(\mathcal{E}, q)$, and $(\mathbf{B}, \mathbf{m})$.
+
+  - id: W-5.1-09
+    level: bagrut
+    objectives: [OBJ-5.1-5, OBJ-5.1-3]
+    prompt: >-
+      Sudden insulated expansion — the counterpart of the slammed piston. A thermally insulated cylinder ($Q = 0$) holds $1.00\,\text{mol}$ of monatomic ideal gas ($f = 3$, $\gamma = 5/3$) in equilibrium at $P_1 = 300\,\text{kPa}$ and $V_1 = 10.0\,\text{L}$ ($T_1 = 360.8\,\text{K}$). A latch is released and the piston expands suddenly against a constant external pressure $P_{\mathrm{ext}} = P_1/3 = 100\,\text{kPa}$ until mechanical equilibrium is reached at $P_f = P_{\mathrm{ext}}$.
+      (a) Using $\Won = -P_{\mathrm{ext}}(V_f - V_1)$ and the first law with $Q = 0$, derive symbolic expressions for $V_f/V_1$, $T_f/T_1$, and $\Won/(P_1 V_1)$ in terms of $f$ and $r_P = P_{\mathrm{ext}}/P_1$, then evaluate $V_f$, $T_f$, and $\Won$ for $f = 3$ and $r_P = 1/3$.
+      (b) Compare $T_f$, $P_f$, and $|\Won|$ with a quasistatic adiabatic expansion from $(V_1, P_1)$ to the same final volume $V_f$. Which expansion delivers more work to the outside, and why is the gas warmer after the sudden expansion?
+      (c) Examine the limit $P_{\mathrm{ext}} \to 0$ in two different situations: (i) the piston expands freely into a fixed, finite chamber of volume $V_f$; (ii) the piston is unconstrained and expands all the way to mechanical equilibrium $P_f = P_{\mathrm{ext}}$ as $r_P \to 0$. Explain why (i) gives $T_f = T_1$ and $\Won = 0$, whereas (ii) gives $T_f/T_1 \to f/(f + 2) = 3/5$ and a finite work $\Won \to -\tfrac35 P_1 V_1$.
+    answer: >-
+      (a) $V_f/V_1 = (\tfrac{f}{2} + r_P)/((\tfrac{f}{2} + 1)r_P) = 11/5 = 2.20$ ($V_f = 22.0\,\text{L}$); $T_f/T_1 = (\tfrac{f}{2} + r_P)/(\tfrac{f}{2} + 1) = 11/15 = 0.733$ ($T_f = 264.6\,\text{K}$); $\Won^{\mathrm{sud}} = -0.400\,P_1 V_1 = -1200\,\text{J}$. (b) Quasistatic adiabat to $22.0\,\text{L}$: $T_{\mathrm{ad}} = 0.591\,T_1 = 213.3\,\text{K}$, $P_{\mathrm{ad}} = 80.6\,\text{kPa}$, $\Won^{\mathrm{ad}} = -1840\,\text{J}$. Quasistatic expansion delivers $640\,\text{J}$ more work; in the sudden expansion that unextracted work remains trapped inside the gas as higher internal energy. (c) At fixed finite $V_f$, $P_{\mathrm{ext}}(V_f - V_1) \to 0$ gives free expansion ($\Won = 0, T_f = T_1$); in an unconstrained cylinder, $V_f \propto 1/P_{\mathrm{ext}} \to \infty$ keeps $P_{\mathrm{ext}} V_f = \tfrac35 P_1 V_1$ finite, so pushing a tiny pressure over an infinite stroke still extracts $\tfrac35 P_1 V_1$ of work.
+    solution:
+      - kind: given
+        text: >-
+          $Q = 0$, $n = 1.00\,\text{mol}$, $f = 3$, $\gamma = 5/3$, $P_1 = 300\,\text{kPa}$, $V_1 = 0.0100\,\text{m}^3$ ($P_1 V_1 = 3000\,\text{J}$, $T_1 = 360.8\,\text{K}$), $P_{\mathrm{ext}} = 100\,\text{kPa}$ ($r_P = 1/3$), final pressure $P_f = P_{\mathrm{ext}}$.
+      - kind: law
+        text: >-
+          General boundary work $\Won = -P_{\mathrm{ext}}(V_f - V_1)$ for constant $P_{\mathrm{ext}}$; first law with $Q = 0$ gives $\Delta U = \tfrac{f}{2}(P_f V_f - P_1 V_1) = \Won$; quasistatic adiabat $PV^\gamma = P_1 V_1^\gamma$ and $\Won^{\mathrm{ad}} = \tfrac{f}{2}P_1 V_1\big[(V_1/V_f)^{\gamma - 1} - 1\big]$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $\tfrac{f}{2}(P_{\mathrm{ext}}V_f - P_1 V_1) = -P_{\mathrm{ext}}(V_f - V_1)$ and grouping $V_f$ terms gives $(\tfrac{f}{2} + 1)P_{\mathrm{ext}}V_f = (\tfrac{f}{2}P_1 + P_{\mathrm{ext}})V_1$. Dividing by $P_1 V_1$ gives $T_f/T_1 = (P_{\mathrm{ext}}V_f)/(P_1 V_1) = (\tfrac{f}{2} + r_P)/(\tfrac{f}{2} + 1)$, and dividing by $r_P$ gives $V_f/V_1$. Substituting $V_f/V_1$ into $\Won^{\mathrm{sud}} = -P_{\mathrm{ext}}(V_f - V_1)$ yields $\Won^{\mathrm{sud}}/(P_1 V_1) = -\tfrac{f}{f + 2}(1 - r_P)$.
+      - kind: formula
+        text: >-
+          $\dfrac{V_f}{V_1} = \dfrac{\tfrac{f}{2} + r_P}{\left(\tfrac{f}{2} + 1\right)r_P} \qquad \dfrac{T_f}{T_1} = \dfrac{\tfrac{f}{2} + r_P}{\tfrac{f}{2} + 1} \qquad \dfrac{\Won^{\mathrm{sud}}}{P_1 V_1} = -\dfrac{f}{f + 2}(1 - r_P)$
+      - kind: substitution
+        text: >-
+          (a) For $f = 3$, $r_P = 1/3$: $V_f/V_1 = (3/2 + 1/3)/((5/2)(1/3)) = (11/6)/(5/6) = 11/5 = 2.20$, so $V_f = 22.0\,\text{L}$. $T_f/T_1 = (11/6)/(5/2) = 11/15 = 0.7333$, so $T_f = 264.6\,\text{K}$. $\Won^{\mathrm{sud}} = -\tfrac35(1 - \tfrac13)(3000\,\text{J}) = -0.400(3000\,\text{J}) = -1200\,\text{J}$ (check: $-100\,\text{kPa} \times 12.0\,\text{L} = -1200\,\text{J}$). (b) Along a quasistatic adiabat to $V_f = 2.20\,V_1$: $T_{\mathrm{ad}}/T_1 = (5/11)^{2/3} = 0.5912$, so $T_{\mathrm{ad}} = 213.3\,\text{K}$; $P_{\mathrm{ad}} = 300\,(5/11)^{5/3} = 80.6\,\text{kPa}$; $\Won^{\mathrm{ad}} = 1.5(3000)(0.59118 - 1) = -1840\,\text{J}$.
+      - kind: reasoning
+        text: >-
+          (b) The quasistatic adiabat delivers $1840\,\text{J}$ to the outside, against only $1200\,\text{J}$ for the sudden jump — a shortfall of $640\,\text{J}$. Because $Q = 0$, every joule of work the gas fails to deliver to the piston stays inside as internal energy, raising $T_f$ from $213.3\,\text{K}$ to $264.6\,\text{K}$ and $P_f$ from $80.6\,\text{kPa}$ to $100\,\text{kPa}$. Notice the unified rule with example 4: in both compression and expansion, irreversibility always shifts $\Won$ upward ($\Won^{\mathrm{sud}} > \Won^{\mathrm{ad}}$, meaning more work put in on compression and less work gotten out on expansion), leaving the insulated gas warmer either way.
+      - kind: limit
+        text: >-
+          (c) Send $r_P \to 1$: $V_f \to V_1$, $T_f \to T_1$, and $\Won^{\mathrm{sud}} - \Won^{\mathrm{ad}} = O((1 - r_P)^2) \to 0$. Now send $P_{\mathrm{ext}} \to 0$: (i) If a rigid stop halts the gas at a fixed finite volume $V_f$ (free expansion into a vacuum chamber), the gas never reaches $P_f = P_{\mathrm{ext}} = 0$; instead $\Won = -P_{\mathrm{ext}}(V_f - V_1) \to 0$, so $\Delta U = 0$ and $T_f = T_1$. (ii) If the cylinder has no stop and the gas expands until $P_f = P_{\mathrm{ext}}$, then $V_f \approx \tfrac{f}{f+2}(P_1/P_{\mathrm{ext}})V_1 \to \infty$ as $r_P \to 0$, so the product $P_{\mathrm{ext}} V_f \to \tfrac{f}{f+2}P_1 V_1$ stays finite! Consequently $\Won^{\mathrm{sud}} \to -\tfrac{f}{f+2}P_1 V_1 = -\tfrac35 P_1 V_1$ and $T_f/T_1 \to \tfrac{f}{f+2} = \tfrac35$: pushing a vanishingly small pressure through a diverging volume still transfers finite work.
+      - kind: units
+        text: >-
+          $[P_1 V_1] = \text{Pa}\cdot\text{m}^3 = \text{J}$; $r_P$, $f$, $V_f/V_1$, and $T_f/T_1$ are dimensionless.
+      - kind: result
+        text: >-
+          (a) $V_f = 22.0\,\text{L}$, $T_f = 264.6\,\text{K}$ ($0.733\,T_1$), $\Won^{\mathrm{sud}} = -1200\,\text{J}$. (b) Quasistatic adiabatic expansion to $22.0\,\text{L}$ delivers $1840\,\text{J}$ and cools to $213.3\,\text{K}$; the sudden expansion forfeits $640\,\text{J}$ of useful work, which stays in the gas as extra internal energy. (c) Fixed stop gives free expansion ($\Won \to 0, T_f \to T_1$); unconstrained equilibrium gives $V_f \to \infty$, $\Won \to -\tfrac35 P_1 V_1$, and $T_f/T_1 \to \tfrac35$.
+
+  - id: W-5.1-10
+    level: bagrut
+    objectives: [OBJ-5.1-2, OBJ-5.1-5]
+    prompt: >-
+      Analysing the trapezoid rule on an isotherm. For a smooth function $P(V)$ integrated over $[V_1, V_2]$ with $n$ uniformly spaced points ($M = n - 1$ intervals of width $h = (V_2 - V_1)/M$), the Euler–Maclaurin formula gives the leading truncation error of the composite trapezoid rule: $I_{\mathrm{trap}} - I_{\mathrm{exact}} = \tfrac{1}{12}h^2\big[P'(V_2) - P'(V_1)\big] + O(h^4)$, where $I = \int_{V_1}^{V_2} P(V)\,\mathrm{d}V$.
+      (a) Apply this formula to an ideal-gas isotherm $P(V) = N\kB T / V$ expanding from $V_1$ to $V_2 = rV_1$ ($r > 1$). Prove that the leading relative error $\varepsilon(n) = |\Won^{\mathrm{trap}} - \Won^{\mathrm{exact}}|/|\Won^{\mathrm{exact}}|$ is $\varepsilon(n) \approx \dfrac{(r - 1)^2(1 - r^{-2})}{12(n - 1)^2\ln r}$, independent of $N$, $T$, and $V_1$, and explain from $P''(V)$ why $\Won^{\mathrm{trap}}$ is always slightly more negative than $\Won^{\mathrm{exact}}$.
+      (b) Evaluate this leading formula for $r = 2$ at $n = 17$ ($M = 16$) and $n = 257$ ($M = 256$), and compare with the library's exact trapezoid errors, $3.520 \times 10^{-4}$ and $1.376 \times 10^{-6}$.
+      (c) Find the smallest integer $n$ that achieves $\varepsilon < 10^{-6}$ for $r = 2$, and repeat for $r = 10$. Explain physically and geometrically why stretching the expansion ratio from $2$ to $10$ multiplies the required grid size by nearly six.
+      (d) Why does fitting $\ln\varepsilon$ against $\ln n$ across $n = 17, 33, 65, 129, 257$ give slope $-2.04$ instead of $-2.00$, whereas fitting against $\ln(n - 1)$ gives $-2.00$? And what is the trapezoid error on a linear path (such as an isobar or leg $AB$ of problem 04) for any $n \ge 2$?
+    answer: >-
+      (a) $P'(V_2) - P'(V_1) = N\kB T(V_1^{-2} - V_2^{-2}) > 0$; multiplying by $h^2/12$ and dividing by $N\kB T\ln r$ yields $\varepsilon \approx (r - 1)^2(1 - r^{-2})/(12(n - 1)^2\ln r)$. Because $P''(V) = 2N\kB T/V^3 > 0$, every chord lies above the curve, so $I_{\mathrm{trap}} > I_{\mathrm{exact}}$ and $\Won^{\mathrm{trap}} < \Won^{\mathrm{exact}}$. (b) $3.522 \times 10^{-4}$ (vs $3.520 \times 10^{-4}$) and $1.376 \times 10^{-6}$ (matching to four digits). (c) $n = 302$ ($M = 301$) for $r = 2$; $n = 1705$ ($M = 1704$) for $r = 10$ ($5.65\times$ as many points, because $P'' \propto V^{-3}$ is steep near $V_1$ while a uniform step $h$ scales with $r - 1$). (d) Because the true step size is $h \propto (n - 1)^{-1}$, and $(n - 1)^{-2} \approx n^{-2}(1 + 2/n)$ decays slightly faster than $n^{-2}$ at small $n$. On any linear path $P'' = 0$, so the trapezoid rule is exact ($\varepsilon = 0$) for every $n \ge 2$.
+    solution:
+      - kind: given
+        text: >-
+          $P(V) = N\kB T/V$ on $[V_1, rV_1]$ ($r > 1$); $M = n - 1$ equal intervals, $h = (r - 1)V_1/M$; exact integral $I_{\mathrm{exact}} = N\kB T\ln r$ so $\Won^{\mathrm{exact}} = -N\kB T\ln r$.
+      - kind: law
+        text: >-
+          Euler–Maclaurin leading error for composite trapezoid rule: $I_{\mathrm{trap}} - I_{\mathrm{exact}} = \tfrac{1}{12}h^2\big[P'(V_2) - P'(V_1)\big] + O(h^4)$, with $\Won = -I$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiate $P(V) = N\kB T V^{-1}$: $P'(V) = -N\kB T V^{-2}$ and $P''(V) = +2N\kB T V^{-3} > 0$. Thus $P'(V_2) - P'(V_1) = N\kB T(V_1^{-2} - V_2^{-2}) = (N\kB T/V_1^2)(1 - r^{-2}) > 0$. Multiplying by $h^2/12 = (r - 1)^2 V_1^2 / (12 M^2)$ cancels $V_1^2$: $I_{\mathrm{trap}} - I_{\mathrm{exact}} \approx \frac{N\kB T}{12 M^2}(r - 1)^2(1 - r^{-2}) > 0$. Dividing by $I_{\mathrm{exact}} = N\kB T\ln r$ cancels $N\kB T$ too, leaving the dimensionless formula for $\varepsilon(n)$. Since $I_{\mathrm{trap}} > I_{\mathrm{exact}}$ and $\Won = -I$, $\Won^{\mathrm{trap}} = \Won^{\mathrm{exact}} - (I_{\mathrm{trap}} - I_{\mathrm{exact}})$ is slightly more negative than $\Won^{\mathrm{exact}}$.
+      - kind: formula
+        text: >-
+          $\varepsilon(n) \approx \dfrac{(r - 1)^2(1 - r^{-2})}{12(n - 1)^2\ln r} \qquad M_{\min} = \left\lceil \sqrt{\dfrac{(r - 1)^2(1 - r^{-2})}{12\,\varepsilon_{\mathrm{target}}\ln r}} \right\rceil \qquad n_{\min} = M_{\min} + 1$
+      - kind: substitution
+        text: >-
+          (b) For $r = 2$: $(r - 1)^2(1 - r^{-2})/\ln r = (1)(3/4)/\ln 2 = 1.08202$. Dividing by $12 \times 16^2 = 3072$ gives $\varepsilon(17) \approx 3.5222 \times 10^{-4}$ (exact from the ported path library: $3.5205 \times 10^{-4}$, differing by $0.05\%$ from the $O(h^4)$ term). Dividing by $12 \times 256^2 = 786\,432$ gives $\varepsilon(257) \approx 1.37586 \times 10^{-6}$ (exact: $1.37586 \times 10^{-6}$, matching to six digits). (c) For $\varepsilon_{\mathrm{target}} = 10^{-6}$ and $r = 2$: $M \ge \sqrt{1.08202 / (12 \times 10^{-6})} = 300.28$, so $M = 301$, $n = 302$ (exact error $9.95 \times 10^{-7}$, while $n = 301$ gives $1.002 \times 10^{-6}$). For $r = 10$: $(9^2)(0.99)/\ln 10 = 34.826$, so $M \ge \sqrt{34.826 / (12 \times 10^{-6})} = 1703.6$, giving $M = 1704$, $n = 1705$ (exact error $9.995 \times 10^{-7}$).
+      - kind: reasoning
+        text: >-
+          (c) For large $r$, $(r - 1)^2(1 - r^{-2})/\ln r$ grows roughly as $r^2/\ln r$, so $M_{\min} \propto r/\sqrt{\ln r}$: a uniform grid spaces points by $h = (r - 1)V_1/M$, wasting most of them on the nearly flat tail near $rV_1$ while the error is dominated by the sharp curvature $P'' \propto V^{-3}$ right next to $V_1$. (d) The error scales strictly with $h^2 \propto (n - 1)^{-2}$. At $n = 17$, $(16/17)^{-2} = 1.129$ is $13\%$ above $n^{-2}$, whereas at $n = 257$ it is only $0.8\%$ above; so $\varepsilon$ drops faster against $n$ than $n^{-2}$, tilting the log–log slope from $-2.00$ to $-2.04$. On a linear path $P(V) = aV + b$, $P''(V) = 0$ everywhere, so every trapezoid matches the curve identically and $\varepsilon = 0$ for all $n \ge 2$.
+      - kind: limit
+        text: >-
+          As $r \to 1$ ($r = 1 + \delta$ with $\delta \ll 1$), $(r - 1)^2(1 - r^{-2})/(12\ln r) \approx \delta^2(2\delta)/(12\delta) = \delta^2/6 \to 0$: over a short segment the hyperbola is almost straight. As $n \to \infty$, $\varepsilon(n) \to 0$ as $(n - 1)^{-2}$ and the $O(h^4)$ remainder vanishes even faster.
+      - kind: units
+        text: >-
+          $[h^2] = [V^2] = \text{m}^6$ and $[V_1^{-2} - V_2^{-2}] = \text{m}^{-6}$, so their product is dimensionless, as are $r$, $\ln r$, and $\varepsilon(n)$.
+      - kind: result
+        text: >-
+          (a) $\varepsilon(n) \approx (r - 1)^2(1 - r^{-2})/(12(n - 1)^2\ln r)$, always making $\Won^{\mathrm{trap}}$ slightly too negative because $P'' > 0$. (b) $3.522 \times 10^{-4}$ at $n = 17$ and $1.376 \times 10^{-6}$ at $n = 257$, matching the library. (c) $n = 302$ for $r = 2$ and $n = 1705$ for $r = 10$. (d) Using $n$ instead of $n - 1$ biases the small-$n$ slope to $-2.04$; on any linear path the trapezoid error is identically zero.
+
+challenge:
+  - id: W-5.1-c1
+    stars: 1
+    objectives: [OBJ-5.1-1, OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      Heat supplied along three paths, and the heat capacity of a diagonal process. A diatomic ideal gas ($C_V = \tfrac{5}{2}N\kB$, $(\partial U/\partial V)_T = 0$) is taken quasistatically from state $a = (V_1, P_1)$ at temperature $T_1 = P_1 V_1/(N\kB)$ to state $b = (2V_1, 2P_1)$ along three paths in the $P$–$V$ plane:
+      path $acb$ (isochore from $a$ to $c = (V_1, 2P_1)$, then isobar to $b$);
+      path $adb$ (isobar from $a$ to $d = (2V_1, P_1)$, then isochore to $b$);
+      and path $ab$ (the straight diagonal segment from $a$ directly to $b$).
+      (a) Find the temperatures at $c$, $d$, and $b$ in terms of $T_1$, and compute $\Delta U$ from $a$ to $b$ in terms of $N\kB T_1$.
+      (b) Compute $\Won$ and the heat $Q$ supplied to the gas in terms of $N\kB T_1$ for each of the three processes $acb$, $adb$, and $ab$. Verify $Q^{(acb)}$ and $Q^{(adb)}$ independently using $C_V$ and $C_P = C_V + N\kB$.
+      (c) Consider the closed triangular cycle $a \to c \to b \to a$ (returning along the diagonal $ba$). Find $\Won$, $\Delta U$, and $Q$ for the cycle, and check $\Won$ against the enclosed area.
+      (d) Define the process heat capacity $C_{ab} \equiv (\dbar Q/\mathrm{d}T)_{ab}$ along the diagonal $ab$. Show that $C_{ab} = 3N\kB$ is constant along the entire path, verify that $Q^{(ab)} = C_{ab}(T_b - T_a)$, and explain why any straight line through the origin in the $P$–$V$ plane has the same constant heat capacity $C_V + \tfrac12 N\kB$.
+    answer: >-
+      (a) $T_c = T_d = 2T_1$, $T_b = 4T_1$; $\Delta U = \tfrac{15}{2}N\kB T_1$ on all three paths. (b) $acb$: $\Won = -2N\kB T_1$, $Q = \tfrac{19}{2}N\kB T_1$; $adb$: $\Won = -N\kB T_1$, $Q = \tfrac{17}{2}N\kB T_1$; $ab$: $\Won = -\tfrac32 N\kB T_1$, $Q = 9N\kB T_1$. (c) Cycle $acba$: $\Won = -\tfrac12 N\kB T_1$ (minus the triangle area), $\Delta U = 0$, $Q = +\tfrac12 N\kB T_1$. (d) Along any ray $P = \alpha V$, $P\,\mathrm{d}V = \tfrac12\mathrm{d}(PV) = \tfrac12 N\kB\,\mathrm{d}T$, so $C_{ab} = C_V + \tfrac12 N\kB = 3N\kB$, independent of $\alpha$; $3N\kB(4T_1 - T_1) = 9N\kB T_1$.
+    solution:
+      - kind: given
+        text: >-
+          Ideal gas with $C_V = \tfrac52 N\kB$, $C_P = C_V + N\kB = \tfrac72 N\kB$, $(\partial U/\partial V)_T = 0$; $a = (V_1, P_1)$, $c = (V_1, 2P_1)$, $d = (2V_1, P_1)$, $b = (2V_1, 2P_1)$, with $P_1 V_1 = N\kB T_1$.
+      - kind: law
+        text: >-
+          Ideal gas $PV = N\kB T$; state function $\Delta U = C_V(T_b - T_a)$; quasistatic work $\Won = -\int P\,\mathrm{d}V$; first law $\dbar Q = \mathrm{d}U - \dbar\Won = C_V\,\mathrm{d}T + P\,\mathrm{d}V$.
+      - kind: manipulation
+        text: >-
+          (a) From $T = PV/(N\kB)$: $T_c = (2P_1)V_1/(N\kB) = 2T_1$, $T_d = P_1(2V_1)/(N\kB) = 2T_1$, and $T_b = (2P_1)(2V_1)/(N\kB) = 4T_1$. Because $U$ depends only on $T$, $\Delta U_{a \to b} = C_V(4T_1 - T_1) = \tfrac{15}{2}N\kB T_1$ for all three routes. (b) Path $acb$: $\Won^{(acb)} = 0 - (2P_1)(2V_1 - V_1) = -2P_1 V_1 = -2N\kB T_1$, so $Q^{(acb)} = (\tfrac{15}{2} + 2)N\kB T_1 = \tfrac{19}{2}N\kB T_1$. Cross-check via heat capacities: $Q_{ac} + Q_{cb} = C_V(2T_1 - T_1) + C_P(4T_1 - 2T_1) = \tfrac52 N\kB T_1 + 7N\kB T_1 = \tfrac{19}{2}N\kB T_1$. Path $adb$: $\Won^{(adb)} = -P_1(2V_1 - V_1) + 0 = -N\kB T_1$, so $Q^{(adb)} = (\tfrac{15}{2} + 1)N\kB T_1 = \tfrac{17}{2}N\kB T_1$. Cross-check: $Q_{ad} + Q_{db} = C_P(2T_1 - T_1) + C_V(4T_1 - 2T_1) = \tfrac72 N\kB T_1 + 5N\kB T_1 = \tfrac{17}{2}N\kB T_1$. Path $ab$: trapezoid under the straight line gives $\Won^{(ab)} = -\tfrac12(P_1 + 2P_1)(2V_1 - V_1) = -\tfrac32 N\kB T_1$, so $Q^{(ab)} = (\tfrac{15}{2} + \tfrac32)N\kB T_1 = 9N\kB T_1$.
+      - kind: manipulation
+        text: >-
+          (c) Reversing $ab$ gives $\Won^{(ba)} = +\tfrac32 N\kB T_1$ and $Q^{(ba)} = -9N\kB T_1$. For the clockwise triangle $acba$: $\Won^{(acba)} = \Won^{(acb)} + \Won^{(ba)} = (-2 + \tfrac32)N\kB T_1 = -\tfrac12 N\kB T_1$, matching minus the triangle's area $-\tfrac12(2P_1 - P_1)(2V_1 - V_1) = -\tfrac12 P_1 V_1$; $\Delta U^{(acba)} = 0$; $Q^{(acba)} = (\tfrac{19}{2} - 9)N\kB T_1 = +\tfrac12 N\kB T_1$. (d) Along any straight ray through the origin $P = \alpha V$ (here $\alpha = P_1/V_1$), we have $PV = \alpha V^2 = N\kB T$. Differentiating gives $2\alpha V\,\mathrm{d}V = N\kB\,\mathrm{d}T$, so $P\,\mathrm{d}V = \alpha V\,\mathrm{d}V = \tfrac12 N\kB\,\mathrm{d}T$, independent of $\alpha$. Substituting into the first law yields $\dbar Q = C_V\,\mathrm{d}T + \tfrac12 N\kB\,\mathrm{d}T = (C_V + \tfrac12 N\kB)\,\mathrm{d}T$.
+      - kind: formula
+        text: >-
+          $Q^{(acb)} = \dfrac{19}{2}N\kB T_1 \qquad Q^{(adb)} = \dfrac{17}{2}N\kB T_1 \qquad Q^{(ab)} = 9N\kB T_1 \qquad C_{ab} = C_V + \dfrac{1}{2}N\kB = 3N\kB$
+      - kind: reasoning
+        text: >-
+          Notice that $Q^{(ab)} = 9N\kB T_1$ sits exactly halfway between $Q^{(adb)} = 8.5\,N\kB T_1$ and $Q^{(acb)} = 9.5\,N\kB T_1$, because the diagonal cuts the rectangle $acbd$ into two congruent triangles of area $\tfrac12 N\kB T_1$. Moreover, $C_{ab} = \tfrac12(C_V + C_P)$ is the exact midpoint between $C_V$ and $C_P$: along $P \propto V$, pressure and volume grow in the same proportion, so $P\,\mathrm{d}V = V\,\mathrm{d}P = \tfrac12\mathrm{d}(PV) = \tfrac12 N\kB\,\mathrm{d}T$ — half the expansion work per kelvin of an isobar.
+      - kind: limit
+        text: >-
+          What if the straight line in the $P$–$V$ plane does not pass through the origin ($P = \alpha V + P_0$ with $P_0 \ne 0$)? Passing through a fixed state $(V, P)$ sets $P_0 = P - \alpha V$, so $\mathrm{d}(PV) = (2\alpha V + P_0)\,\mathrm{d}V = (P + \alpha V)\,\mathrm{d}V$ and $P\,\mathrm{d}V/\mathrm{d}T = N\kB P/(P + \alpha V)$ varies along the line, making the heat capacity non-constant. At fixed $(V, P)$, setting $\alpha = 0$ ($P_0 = P$, an isobar) gives $C_V + N\kB = C_P$; setting $\alpha = P/V$ ($P_0 = 0$, a ray through the origin) recovers $C_V + \tfrac12 N\kB$; and sending $\alpha \to \infty$ (a vertical isochore through $(V, P)$) sends $P\,\mathrm{d}V/\mathrm{d}T \to 0$ and recovers $C_V$.
+      - kind: units
+        text: >-
+          $[N\kB T_1] = [P_1 V_1] = \text{J}$; $[C_{ab}] = [N\kB] = \text{J/K}$.
+      - kind: result
+        text: >-
+          (a) $T_c = T_d = 2T_1$, $T_b = 4T_1$, $\Delta U = \tfrac{15}{2}N\kB T_1$. (b) $Q^{(acb)} = \tfrac{19}{2}N\kB T_1$, $Q^{(adb)} = \tfrac{17}{2}N\kB T_1$, $Q^{(ab)} = 9N\kB T_1$ (with $\Won = -2, -1, -\tfrac32$ in units of $N\kB T_1$). (c) Loop $acba$: $\Won = -\tfrac12 N\kB T_1$, $\Delta U = 0$, $Q = +\tfrac12 N\kB T_1$. (d) $C_{ab} = C_V + \tfrac12 N\kB = 3N\kB$ (constant along any ray $P = \alpha V$ through the origin), giving $Q^{(ab)} = 3N\kB(3T_1) = 9N\kB T_1$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 4, Problem 2 (Heat Supplied to a Gas)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/f7b8910bfe299d327f60ae36e856718c_MIT8_044S13_ps4.pdf'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-5.1-c2
+    stars: 2
+    objectives: [OBJ-5.1-1, OBJ-5.1-3, OBJ-5.1-4]
+    prompt: >-
+      Thermodynamics of a Curie-law paramagnet. A simple magnetic system has state variables field $H$, magnetization $M$, temperature $T$, and internal energy $U$, obeying the first law $\mathrm{d}U = \dbar Q + H\,\mathrm{d}M$ (work done on the sample is $\dbar\Won = +H\,\mathrm{d}M$). Four measured quantities are the isothermal susceptibility $\chi_T \equiv (\partial M/\partial H)_T$, the temperature coefficient $(\partial M/\partial T)_H$, the heat capacity at constant magnetization $C_M \equiv (\dbar Q/\mathrm{d}T)_M$, and the heat capacity at constant field $C_H \equiv (\dbar Q/\mathrm{d}T)_H$. A Curie-law paramagnet obeys $M = aH/T$ with $(\partial U/\partial M)_T = 0$ and $C_M = bT$ ($a > 0, b > 0$ constants; $U(0, 0) = 0$).
+      (a) For an arbitrary simple magnetic system with independent variables $(T, M)$, express $C_M$ as a derivative of $U$, find $C_H - C_M$ in terms of $(\partial U/\partial M)_T$, $H$, and $(\partial M/\partial T)_H$, and write $\mathrm{d}U(T, M)$ in terms of measured quantities and $H(T, M)$.
+      (b) Evaluate $C_H(T, M)$ and $U(T, M)$ explicitly for the Curie-law paramagnet.
+      (c) For an arbitrary simple magnetic system, switch independent variables to $(H, M)$ and express $\mathrm{d}U(H, M)$ in terms of measured quantities and $H$. Is the coefficient of $\mathrm{d}M$ the same as in (a)?
+      (d) Evaluate $\mathrm{d}U(H, M)$ for the Curie-law paramagnet by eliminating $T$, verify by the mixed-partials test that it is exact, and integrate it to recover $U(H, M)$, comparing with (b).
+      (e) Write $\dbar Q(T, M)$ for the Curie-law paramagnet, show by mixed partials that $\dbar Q$ is inexact while $\dbar Q/T$ is exact, and integrate $\dbar Q/T$ to find the entropy $S(T, M)$.
+      (f) Using $(T, M)$, find the general adiabatic slope $(\partial T/\partial M)_{\dbar Q = 0}$, then evaluate and integrate it for the Curie-law paramagnet through $(T_0, M_0)$ to obtain $T(M)$ along an adiabat.
+      (g) On a plot of $M$ versus $H$ ($H > 0, M > 0$), show that the adiabatic slope $(\partial M/\partial H)_{\dbar Q = 0}$ is strictly smaller than the isothermal slope $\chi_T$, expressing their ratio in terms of $C_M$ and $C_H$.
+    answer: >-
+      (a) $C_M = (\partial U/\partial T)_M$; $C_H - C_M = \big[(\partial U/\partial M)_T - H\big](\partial M/\partial T)_H$; $\mathrm{d}U = C_M\,\mathrm{d}T + \big[H + (C_H - C_M)/(\partial M/\partial T)_H\big]\mathrm{d}M$. (b) $C_H(T, M) = bT + M^2/a$; $U(T, M) = \tfrac12 bT^2$. (c) $\mathrm{d}U(H, M) = -\dfrac{C_M\chi_T}{(\partial M/\partial T)_H}\,\mathrm{d}H + \left[H + \dfrac{C_H}{(\partial M/\partial T)_H}\right]\mathrm{d}M$; the $\mathrm{d}M$ coefficient differs because $H$ is held fixed instead of $T$. (d) $\mathrm{d}U(H, M) = \dfrac{a^2 b H}{M^2}\,\mathrm{d}H - \dfrac{a^2 b H^2}{M^3}\,\mathrm{d}M$; both mixed partials equal $-2a^2 b H/M^3$; integrating gives $U = \dfrac{a^2 b H^2}{2M^2} = \tfrac12 bT^2$. (e) $\dbar Q = bT\,\mathrm{d}T - (MT/a)\,\mathrm{d}M$ fails ($0 \ne -M/a$); $\dbar Q/T = b\,\mathrm{d}T - (M/a)\,\mathrm{d}M$ passes ($0 = 0$), giving $S(T, M) = S_0 + bT - M^2/(2a)$. (f) $(\partial T/\partial M)_{\dbar Q = 0} = \big[H - (\partial U/\partial M)_T\big]/C_M = M/(ab)$, so $T(M) = T_0 + (M^2 - M_0^2)/(2ab)$. (g) $(\partial M/\partial H)_{\dbar Q = 0} = (C_M/C_H)\,\chi_T < \chi_T$ since $C_H = C_M + M^2/a > C_M$.
+    solution:
+      - kind: law
+        text: >-
+          First law for a simple magnetic system: $\mathrm{d}U = \dbar Q + H\,\mathrm{d}M$, so $\dbar Q = \mathrm{d}U - H\,\mathrm{d}M$. Because $U$ is a state function, $\mathrm{d}U$ is exact in every pair of independent state variables, whereas $\dbar Q$ is inexact until multiplied by $1/T$.
+      - kind: manipulation
+        text: >-
+          (a) Expanding $\mathrm{d}U(T, M) = (\partial U/\partial T)_M\,\mathrm{d}T + (\partial U/\partial M)_T\,\mathrm{d}M$ gives $\dbar Q = (\partial U/\partial T)_M\,\mathrm{d}T + \big[(\partial U/\partial M)_T - H\big]\mathrm{d}M$. Holding $M$ fixed ($\mathrm{d}M = 0$) gives $C_M = (\partial U/\partial T)_M$. Dividing by $\mathrm{d}T$ at constant $H$ gives $C_H = C_M + \big[(\partial U/\partial M)_T - H\big](\partial M/\partial T)_H$. Solving for $(\partial U/\partial M)_T$ yields $\mathrm{d}U(T, M) = C_M\,\mathrm{d}T + \big[H + (C_H - C_M)/(\partial M/\partial T)_H\big]\mathrm{d}M$.
+          (b) From $M = aH/T$: $H = MT/a$, $\chi_T = a/T$, and $(\partial M/\partial T)_H = -aH/T^2 = -M/T$. With $(\partial U/\partial M)_T = 0$ and $C_M = bT$, $C_H = bT - H(-M/T) = bT + M^2/a$. Since $\mathrm{d}U = bT\,\mathrm{d}T + 0\,\mathrm{d}M$ and $U(0, 0) = 0$, integrating gives $U(T, M) = \tfrac12 bT^2$.
+      - kind: manipulation
+        text: >-
+          (c) Differentiating $M(T, H)$ gives $\mathrm{d}M = (\partial M/\partial T)_H\,\mathrm{d}T + \chi_T\,\mathrm{d}H$, hence $\mathrm{d}T = \big[\mathrm{d}M - \chi_T\,\mathrm{d}H\big]/(\partial M/\partial T)_H$. Substituting into $\mathrm{d}U(T, M)$ cancels $\pm C_M/(\partial M/\partial T)_H$ in the $\mathrm{d}M$ coefficient, leaving $\mathrm{d}U(H, M) = -\frac{C_M\chi_T}{(\partial M/\partial T)_H}\,\mathrm{d}H + \big[H + \frac{C_H}{(\partial M/\partial T)_H}\big]\mathrm{d}M$. The $\mathrm{d}M$ coefficient is $(\partial U/\partial M)_H$, not $(\partial U/\partial M)_T$: holding $H$ fixed while changing $M$ forces $T$ to change as well.
+          (d) Eliminating $T = aH/M$: the $\mathrm{d}H$ coefficient is $-(bT)(a/T)/(-M/T) = abT/M = a^2 b H/M^2$; the $\mathrm{d}M$ coefficient is $H + (bT + M^2/a)/(-M/T) = H - bT^2/M - MT/a = -bT^2/M = -a^2 b H^2/M^3$ (the $H$ and $-MT/a$ cancel identically). Mixed partials: $\partial(a^2 b H/M^2)/\partial M = -2a^2 b H/M^3 = \partial(-a^2 b H^2/M^3)/\partial H$ (exact). Integrating $\mathrm{d}\big(\tfrac12 a^2 b (H/M)^2\big)$ gives $U(H, M) = \tfrac12 a^2 b H^2/M^2 = \tfrac12 b T^2$, identical to (b).
+      - kind: manipulation
+        text: >-
+          (e) Substituting $\mathrm{d}U = bT\,\mathrm{d}T$ and $H = MT/a$ gives $\dbar Q = bT\,\mathrm{d}T - (MT/a)\,\mathrm{d}M$. Cross-derivatives: $\partial(bT)/\partial M = 0 \ne -M/a = \partial(-MT/a)/\partial T$, so $\dbar Q$ is inexact. Dividing by $T$ gives $\dbar Q/T = b\,\mathrm{d}T - (M/a)\,\mathrm{d}M$, whose cross-derivatives both vanish ($0 = 0$), so $\mathrm{d}S = \dbar Q/T$ is exact and integrates to $S(T, M) = S_0 + bT - M^2/(2a)$.
+          (f) Setting $\dbar Q = 0$ in (a) gives $(\partial T/\partial M)_{\dbar Q = 0} = \big[H - (\partial U/\partial M)_T\big]/C_M$. For the Curie paramagnet this simplifies to $(MT/a)/(bT) = M/(ab)$, independent of $T$. Integrating from $(T_0, M_0)$ yields $T(M) = T_0 + (M^2 - M_0^2)/(2ab)$ (which is identically $S(T, M) = S(T_0, M_0)$).
+          (g) Along an adiabat, differentiating $M = aH/T$ gives $\mathrm{d}M = (a/T)\,\mathrm{d}H - (M/T)\,\mathrm{d}T = \chi_T\,\mathrm{d}H - (M/T)\big(M/(ab)\big)\,\mathrm{d}M$. Solving for $\mathrm{d}M/\mathrm{d}H$ gives $(\partial M/\partial H)_{\dbar Q = 0} = \chi_T / \big(1 + M^2/(abT)\big) = \chi_T / \big(1 + (C_H - C_M)/C_M\big) = (C_M/C_H)\,\chi_T$.
+      - kind: formula
+        text: >-
+          $C_H = bT + \dfrac{M^2}{a} \qquad \mathrm{d}U = \dfrac{a^2 b H}{M^2}\,\mathrm{d}H - \dfrac{a^2 b H^2}{M^3}\,\mathrm{d}M \qquad T(M) = T_0 + \dfrac{M^2 - M_0^2}{2ab} \qquad \left(\dfrac{\partial M}{\partial H}\right)_{\dbar Q = 0} = \dfrac{C_M}{C_H}\,\chi_T$
+      - kind: reasoning
+        text: >-
+          Every part mirrors the ideal gas with $P \leftrightarrow -H$ and $V \leftrightarrow M$: heating at constant $H$ lowers $M$, doing work against the field and forcing $C_H > C_M$ (just as $C_P > C_V$); adiabatic magnetization ($\mathrm{d}M > 0$) puts work $+H\,\mathrm{d}M > 0$ into the sample and heats it, so adiabatic demagnetization ($\mathrm{d}M < 0$) cools it (the principle of magnetic refrigeration); and because raising $H$ adiabatically warms the sample and weakens Curie alignment $M = aH/T$, $M$ rises less steeply with $H$ than on an isotherm, by the exact factor $C_M/C_H < 1$.
+      - kind: limit
+        text: >-
+          As $M \to 0$ (zero field), $C_H \to C_M = bT$, the adiabatic and isothermal slopes coincide ($\chi_S \to \chi_T$), and $T(0) = T_0 - M_0^2/(2ab)$ is the minimum temperature reached by complete adiabatic demagnetization (requiring $M_0^2 < 2abT_0$, beyond which the Curie law and $C_M = bT$ model break down before $T = 0$). As $b \to \infty$ (huge lattice heat capacity), $(\partial T/\partial M)_{\dbar Q = 0} \to 0$ and the adiabat becomes indistinguishable from the isotherm.
+      - kind: units
+        text: >-
+          $[HM] = \text{J}$, so $[a] = [MT/H] = \text{K}\cdot\text{J}/[H]^2$ and $[M^2/a] = [HM/T] = \text{J/K} = [C_H] = [bT]$, $[M^2/(2ab)] = \text{K} = [T]$, and $C_M/C_H$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) $C_M = (\partial U/\partial T)_M$, $C_H - C_M = \big[(\partial U/\partial M)_T - H\big](\partial M/\partial T)_H$, and $\mathrm{d}U(T, M)$ as above. (b) $C_H = bT + M^2/a$, $U = \tfrac12 bT^2$. (c) $\mathrm{d}U(H, M)$ has $\mathrm{d}M$ coefficient $(\partial U/\partial M)_H \ne (\partial U/\partial M)_T$. (d) $\mathrm{d}U(H, M) = (a^2 b H/M^2)\,\mathrm{d}H - (a^2 b H^2/M^3)\,\mathrm{d}M$ passes mixed partials and integrates to $\tfrac12 bT^2$. (e) $\dbar Q$ is inexact; $\dbar Q/T = \mathrm{d}S$ is exact with $S = S_0 + bT - M^2/(2a)$. (f) $T(M) = T_0 + (M^2 - M_0^2)/(2ab)$. (g) $(\partial M/\partial H)_{\dbar Q = 0} = (C_M/C_H)\,\chi_T < \chi_T$: the adiabat is less steep than the isotherm on an $M$–$H$ plot.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 4, Problem 3 (Thermodynamics of a Curie Law Paramagnet)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/f7b8910bfe299d327f60ae36e856718c_MIT8_044S13_ps4.pdf'
+      verified: '2026-12-04'
+      adapted: true

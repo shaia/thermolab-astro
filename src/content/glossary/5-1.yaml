@@ -1,0 +1,86 @@
+# Terms lesson 5.1 introduces. Hebrew spellings and reject lists follow ThermoLab's glossary/terms.yml.
+# Terms already defined by earlier lessons (state-function, path-function, exact-differential,
+# inexact-differential, integrating-factor, differential-form, line-integral, sign-convention: 0.1;
+# heat, temperature, thermal-equilibrium: 1.1; isotherm, intensive, extensive: 2.1; pressure,
+# internal-energy, ideal-gas-law: 4.1) are referenced via <Term> of those definitions.
+- id: first-law
+  term: { en: first law of thermodynamics, he: החוק הראשון של התרמודינמיקה }
+  definition:
+    en: Conservation of energy for a thermodynamic system, written in this course as $\mathrm{d}U = \dbar Q + \dbar\Won$, where heat into the system and work done on it are both positive.
+    he: שימור האנרגיה עבור מערכת תרמודינמית, שנכתב בקורס הזה $\mathrm{d}U = \dbar Q + \dbar\Won$, כשחום שנכנס למערכת ועבודה שנעשית עליה חיוביים שניהם.
+  lesson: '5.1'
+- id: work
+  term: { en: thermodynamic work, he: עבודה }
+  definition:
+    en: Energy transferred across a system's boundary by a macroscopic force moving a boundary coordinate; for a gas under external pressure, $\dbar\Won = -P_{\mathrm{ext}}\,\mathrm{d}V$. A path function.
+    he: אנרגיה העוברת דרך גבול המערכת באמצעות כוח מאקרוסקופי המזיז קואורדינטת גבול; עבור גז תחת לחץ חיצוני, $\dbar\Won = -P_{\mathrm{ext}}\,\mathrm{d}V$. פונקציית מסלול.
+  lesson: '5.1'
+- id: quasistatic
+  term: { en: quasistatic process, he: תהליך כמו-סטטי }
+  definition:
+    en: A process slow enough compared to the system's internal relaxation time that the system stays in equilibrium at every instant, so it has a single well-defined $(P, V, T)$ and traces a curve in the $P$–$V$ plane.
+    he: תהליך איטי מספיק ביחס לזמן הרלקסציה הפנימי של המערכת כך שהיא נשארת בשיווי משקל בכל רגע, ולכן יש לה מצב יחיד מוגדר היטב $(P, V, T)$ והיא מתווה עקומה במישור $P$–$V$.
+  reject: ['קוואזיסטטי', 'קוואזי-סטטי']
+  lesson: '5.1'
+- id: isobaric
+  term: { en: isobaric, he: איזוברי }
+  definition:
+    en: At constant pressure. Along an isobaric path, $\Won = -P(V_2 - V_1)$.
+    he: בלחץ קבוע. לאורך מסלול איזוברי, $\Won = -P(V_2 - V_1)$.
+  lesson: '5.1'
+- id: isochoric
+  term: { en: isochoric, he: איזוכורי }
+  definition:
+    en: At constant volume. Because $\mathrm{d}V = 0$, no compression–expansion work is done along an isochoric path ($\Won = 0$).
+    he: בנפח קבוע. מכיוון ש-$\mathrm{d}V = 0$, לא נעשית עבודת דחיסה או התפשטות לאורך מסלול איזוכורי ($\Won = 0$).
+  lesson: '5.1'
+- id: adiabatic
+  term: { en: adiabatic, he: אדיאבטי }
+  definition:
+    en: With no heat crossing the boundary ($\dbar Q = 0$). By the first law, $\Delta U = \Won$, so an adiabatic expansion cools an ideal gas and an adiabatic compression warms it.
+    he: ללא מעבר חום דרך הגבול ($\dbar Q = 0$). מהחוק הראשון, $\Delta U = \Won$, ולכן התפשטות אדיאבטית מקררת גז אידיאלי ודחיסה אדיאבטית מחממת אותו.
+  lesson: '5.1'
+- id: adiabatic-index
+  term: { en: adiabatic index, he: מקדם אדיאבטי }
+  definition:
+    en: The heat-capacity ratio $\gamma = C_P / C_V = 1 + 2/f$ for an ideal gas with $f$ quadratic degrees of freedom ($5/3$ for a monatomic gas in three dimensions). Along a quasistatic adiabat, $PV^\gamma$ is constant.
+    he: יחס קיבולי החום $\gamma = C_P / C_V = 1 + 2/f$ עבור גז אידיאלי בעל $f$ דרגות חופש ריבועיות ($5/3$ לגז חד-אטומי בשלושה ממדים). לאורך אדיאבטה כמו-סטטית, $PV^\gamma$ קבוע.
+  lesson: '5.1'
+- id: thermodynamic-cycle
+  term: { en: thermodynamic cycle, he: מחזור תרמודינמי }
+  definition:
+    en: A closed path that returns the system to its initial equilibrium state, so $\oint \mathrm{d}U = 0$ while $\oint \dbar\Won = -\oint \dbar Q$ equals minus the signed area enclosed in the $P$–$V$ plane.
+    he: מסלול סגור המחזיר את המערכת למצבה ההתחלתי בשיווי משקל, ולכן $\oint \mathrm{d}U = 0$ ואילו $\oint \dbar\Won = -\oint \dbar Q$ שווה למינוס השטח המכוון הכלוא במישור $P$–$V$.
+  lesson: '5.1'
+- id: reversible-process
+  term: { en: reversible process, he: תהליך הפיך }
+  definition:
+    en: A process that can be run backward so that both the system and its surroundings return to their original states with no trace left anywhere. It must be quasistatic, frictionless, and free of heat flow across any finite temperature difference.
+    he: תהליך שאפשר להריץ לאחור כך שגם המערכת וגם סביבתה חוזרות למצבן המקורי בלי להשאיר עקבות בשום מקום. עליו להיות כמו-סטטי, נטול חיכוך וללא מעבר חום על פני הפרש טמפרטורות סופי.
+  lesson: '5.1'
+- id: irreversible-process
+  term: { en: irreversible process, he: תהליך בלתי הפיך }
+  definition:
+    en: A process that cannot be undone without leaving a permanent change in the surroundings; examples include sudden piston motion, friction, free expansion, and heat flow across a finite temperature difference.
+    he: תהליך שאי אפשר לבטל בלי להשאיר שינוי קבוע בסביבה; למשל תנועת בוכנה פתאומית, חיכוך, התפשטות חופשית וזרימת חום על פני הפרש טמפרטורות סופי.
+  reject: ['תהליך אי הפיך']
+  lesson: '5.1'
+- id: external-pressure
+  term: { en: external pressure, he: לחץ חיצוני }
+  definition:
+    en: The pressure $P_{\mathrm{ext}}$ applied at the moving boundary from outside. Work done on the gas is always $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$; it reduces to $-\int P\,\mathrm{d}V$ only when the process is quasistatic so $P_{\mathrm{ext}} = P$.
+    he: הלחץ $P_{\mathrm{ext}}$ המופעל מבחוץ על הגבול הנייד. העבודה הנעשית על הגז היא תמיד $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$; היא מצטמצמת ל-$-\int P\,\mathrm{d}V$ רק כשהתהליך כמו-סטטי כך ש-$P_{\mathrm{ext}} = P$.
+  lesson: '5.1'
+- id: dissipation
+  term: { en: dissipation, he: דיסיפציה }
+  definition:
+    en: The irreversible conversion of organized mechanical work into disordered internal energy (and heat), as when a slammed piston does more work on a gas than a quasistatic compression to the same volume.
+    he: המרה בלתי הפיכה של עבודה מכנית מאורגנת לאנרגיה פנימית לא מסודרת (ולחום), כמו כשבוכנה נטרקת מבצעת על גז יותר עבודה מדחיסה כמו-סטטית לאותו נפח.
+  lesson: '5.1'
+- id: entropy
+  term: { en: entropy, he: אנטרופיה }
+  definition:
+    en: The state function $S$ whose differential is $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$, obtained by multiplying the inexact heat differential by the integrating factor $1/T$. Developed further in modules 7 and 8.
+    he: פונקציית המצב $S$ שהדיפרנציאל שלה הוא $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$, המתקבלת מהכפלת הדיפרנציאל הלא מדויק של החום בגורם האינטגרציה $1/T$. תיחקר לעומק במודולים 7 ו-8.
+  reject: ['אנתרופיה']
+  lesson: '5.1'

@@ -1,0 +1,453 @@
+# Module 05 review problems (exam-level, 25 points each, >= 13 open points, last part open with
+# limit check and rubric). Fresh problems that extend ThermoLab's 05-work-paths-problems.md
+# without repeating Lesson 5.1's six worked examples:
+#   Q-5-bagrut-1: three-leg cycle (isobar, isochore, isotherm return)
+#   Q-5-bagrut-2: two-stage vs one-stage sudden insulated compression against constant loads
+#   Q-5-bagrut-3: exactness and integrating factor 1/T for a van der Waals gas
+#   Q-5-bagrut-4: quadrature convergence of a curved expansion P = P_0 (V_0/V)^k and tolerance trap
+# Every number verified with src/physics/paths.ts.
+lang: en
+chapter: 5
+questions:
+  - id: Q-5-bagrut-1
+    type: bagrut
+    title: >-
+      A three-leg cycle with an isothermal return
+    prompt: >-
+      One mole of monatomic ideal gas ($f = 3$) begins at state $A$: $P_1 = 200\,\text{kPa}$, $V_1 = 10.0\,\text{L}$. It undergoes a closed three-leg quasistatic cycle: (1) isobaric expansion from $A$ to $B$ at $V_2 = 20.0\,\text{L}$; (2) isochoric cooling from $B$ to $C$ at $P_2 = 100\,\text{kPa}$; (3) isothermal compression from $C$ back to $A$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          Compute the work $\Won^{(1)}$ done on the gas along the isobaric leg $A \to B$, in joules.
+        answer: -2000
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Won^{(1)} = -P_1(V_2 - V_1) = -(2.00 \times 10^5\,\text{Pa})(0.0100\,\text{m}^3) = -2000\,\text{J}$.
+        wrongFeedback: >-
+          Along an isobar, $\Won = -P_1(V_2 - V_1)$ with $V$ in $\text{m}^3$.
+        commonWrong:
+          - value: 2000
+            feedback: >-
+              Sign flipped: expansion transfers energy out of the gas, so $\Won < 0$.
+            misconception: MC-work-sign-by-volume
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          Compute the work $\Won^{(3)}$ done on the gas along the isothermal compression $C \to A$, in joules.
+        answer: 1386
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $P_1 V_1 = P_2 V_2 = 2000\,\text{J}$, so $C$ and $A$ lie on the same isotherm and $\Won^{(3)} = -P_1 V_1\ln(V_1/V_2) = +2000\ln 2 = +1386\,\text{J}$.
+        wrongFeedback: >-
+          Use $\Won = -P_1 V_1\ln(V_f/V_i)$ from $V_2 = 20.0\,\text{L}$ back to $V_1 = 10.0\,\text{L}$.
+        commonWrong:
+          - value: -1386
+            feedback: >-
+              Leg 3 compresses the gas from $20\,\text{L}$ back to $10\,\text{L}$, so $\Won^{(3)}$ is positive ($+1386\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-1, OBJ-5.1-3]
+        prompt: >-
+          What is the sign of the net work $\Won^{\mathrm{net}}$ and the net heat $Q^{\mathrm{net}}$ over one complete cycle $A \to B \to C \to A$?
+        choices:
+          - text: >-
+              $\Won^{\mathrm{net}} = -614\,\text{J} < 0$ and $Q^{\mathrm{net}} = +614\,\text{J} > 0$: the clockwise loop runs as a heat engine.
+            correct: true
+            feedback: >-
+              Right. $\Won^{\mathrm{net}} = -2000 + 0 + 1386 = -614\,\text{J}$, and since $\oint \mathrm{d}U = 0$, $Q^{\mathrm{net}} = -\Won^{\mathrm{net}} = +614\,\text{J}$.
+          - text: >-
+              $\Won^{\mathrm{net}} = 0$ and $Q^{\mathrm{net}} = 0$, because the gas returns to state $A$.
+            feedback: >-
+              Only $\Delta U$ vanishes around the loop; the enclosed area between the upper isobar and the lower isotherm is nonzero ($614\,\text{J}$).
+          - text: >-
+              $\Won^{\mathrm{net}} = +614\,\text{J} > 0$ and $Q^{\mathrm{net}} = -614\,\text{J} < 0$: the loop runs as a refrigerator.
+            feedback: >-
+              The gas expands along the higher-pressure isobar ($200\,\text{kPa}$) and is compressed along the lower-pressure isotherm ($100$ to $200\,\text{kPa}$), so the loop is clockwise and delivers net work ($\Won < 0$).
+            misconception: MC-work-sign-by-volume
+          - text: >-
+              $\Won^{\mathrm{net}} = -614\,\text{J}$ and $Q^{\mathrm{net}} = -614\,\text{J}$, so internal energy drops by $1228\,\text{J}$ each cycle.
+            feedback: >-
+              Internal energy is a state function, so $\Delta U = 0$ over any closed cycle; therefore $Q^{\mathrm{net}} = -\Won^{\mathrm{net}}$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-5.1-1, OBJ-5.1-2, OBJ-5.1-3]
+        prompt: >-
+          For general volume ratio $r = V_2/V_1 > 1$ (with $P_2 = P_1/r$ so $C$ and $A$ share an isotherm), derive symbolic expressions for $\Won$, $\Delta U$ and $Q$ on every leg of the cycle, verify explicitly that the three $\Delta U$ values sum to zero while the three $Q$ values sum to $-\Won^{\mathrm{net}}$, and evaluate all three leg heats for $P_1 V_1 = 2000\,\text{J}$, $r = 2$. Check the limits $r \to 1^+$ and $r \gg 1$.
+        solution:
+          - kind: law
+            text: >-
+              Quasistatic work $\Won = -\int P\,\mathrm{d}V$; ideal monatomic gas $\Delta U = \tfrac32(P_f V_f - P_i V_i)$; first law $Q = \Delta U - \Won$.
+          - kind: manipulation
+            text: >-
+              The three corners have $PV$ products $P_1 V_1$ at $A$, $r P_1 V_1$ at $B$, and $P_1 V_1$ at $C$. Leg 1 (isobar $A \to B$): $\Won^{(1)} = -P_1 V_1(r - 1)$, $\Delta U^{(1)} = \tfrac32 P_1 V_1(r - 1)$, so $Q^{(1)} = \tfrac52 P_1 V_1(r - 1)$. Leg 2 (isochore $B \to C$): $\Won^{(2)} = 0$, $\Delta U^{(2)} = -\tfrac32 P_1 V_1(r - 1)$, so $Q^{(2)} = -\tfrac32 P_1 V_1(r - 1)$. Leg 3 (isotherm $C \to A$): $\Won^{(3)} = +P_1 V_1\ln r$, $\Delta U^{(3)} = 0$, so $Q^{(3)} = -P_1 V_1\ln r$.
+          - kind: formula
+            text: >-
+              $\Delta U^{\mathrm{net}} = 0 \qquad \Won^{\mathrm{net}} = -P_1 V_1(r - 1 - \ln r) \qquad Q^{\mathrm{net}} = +P_1 V_1(r - 1 - \ln r)$
+          - kind: substitution
+            text: >-
+              Sum of $\Delta U$: $\tfrac32(r - 1) - \tfrac32(r - 1) + 0 = 0$. Sum of $Q$: $\big[\tfrac52(r - 1) - \tfrac32(r - 1) - \ln r\big]P_1 V_1 = (r - 1 - \ln r)P_1 V_1 = -\Won^{\mathrm{net}}$. At $P_1 V_1 = 2000\,\text{J}$, $r = 2$: $Q^{(1)} = +5000\,\text{J}$, $Q^{(2)} = -3000\,\text{J}$, $Q^{(3)} = -1386\,\text{J}$, summing to $Q^{\mathrm{net}} = +614\,\text{J} = -\Won^{\mathrm{net}}$.
+          - kind: limit
+            text: >-
+              Let $r = 1 + \epsilon$ with $\epsilon \to 0^+$: $\ln(1 + \epsilon) = \epsilon - \tfrac12\epsilon^2 + \cdots$, so $r - 1 - \ln r \approx \tfrac12\epsilon^2 > 0$. The enclosed area vanishes quadratically as the loop shrinks to a point (matching a triangle of base $\Delta V \propto \epsilon$ and height $\Delta P \propto \epsilon$), and is strictly positive for every $r > 1$. For $r \gg 1$, $r - 1 - \ln r \sim r$: the isobaric expansion dwarfs the logarithmic compression.
+          - kind: units
+            text: >-
+              $[P_1 V_1] = \text{Pa}\cdot\text{m}^3 = \text{J}$; $r$ and $\ln r$ are dimensionless, so every $\Won$, $\Delta U$ and $Q$ is in joules.
+          - kind: result
+            text: >-
+              Leg heats $Q^{(1)} = +5000\,\text{J}$, $Q^{(2)} = -3000\,\text{J}$, $Q^{(3)} = -1386\,\text{J}$; $\Delta U^{\mathrm{net}} = 0$ identically; $Q^{\mathrm{net}} = -\Won^{\mathrm{net}} = P_1 V_1(r - 1 - \ln r) = +614\,\text{J}$.
+        rubric:
+          - text: >-
+              Derives $\Won$, $\Delta U$ and $Q$ for all three legs in terms of $P_1 V_1$ and $r$.
+            weight: 4
+          - text: >-
+              Explicitly checks $\sum \Delta U = 0$ and $\sum Q = -\Won^{\mathrm{net}} = P_1 V_1(r - 1 - \ln r)$.
+            weight: 3
+          - text: >-
+              Evaluates the three leg heats ($+5000$, $-3000$, $-1386\,\text{J}$) and net $+614\,\text{J}$ correctly.
+            weight: 3
+          - text: >-
+              Checks both limits $r \to 1^+$ (quadratic $\tfrac12\epsilon^2$ vanishing) and $r \gg 1$, plus units.
+            weight: 3
+
+  - id: Q-5-bagrut-2
+    type: bagrut
+    title: >-
+      Splitting a sudden compression into two stages
+    prompt: >-
+      A thermally insulated cylinder ($Q = 0$) holds a monatomic ideal gas ($f = 3$, $\gamma = 5/3$) in equilibrium at $P_1 = 100\,\text{kPa}$ and $V_1 = 10.0\,\text{L}$ ($P_1 V_1 = 1000\,\text{J}$). We compare compressing it to final equilibrium pressure $P_f = 4P_1 = 400\,\text{kPa}$ in two ways: (I) a single sudden load $P_{\mathrm{ext}} = 4P_1$; (II) two successive sudden loads — first $P_{\mathrm{ext},1} = 2P_1$ until equilibrium $(V_m, 2P_1)$, then $P_{\mathrm{ext},2} = 4P_1$ until equilibrium $(V_f, 4P_1)$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          In the single-stage sudden compression (I), find the work $\Won^{(\mathrm{I})}$ done on the gas, in joules.
+        answer: 1800
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\tfrac32(4P_1 V_f - P_1 V_1) = -4P_1(V_f - V_1)$ gives $10 V_f = 5.5 V_1$, so $V_f = 5.50\,\text{L}$ and $\Won^{(\mathrm{I})} = 4P_1(V_1 - V_f) = 1.80\,P_1 V_1 = +1800\,\text{J}$.
+        wrongFeedback: >-
+          Solve $\tfrac32(P_{\mathrm{ext}} V_f - P_1 V_1) = -P_{\mathrm{ext}}(V_f - V_1)$ for $V_f$ with $P_{\mathrm{ext}} = 4P_1$, then compute $\Won = P_{\mathrm{ext}}(V_1 - V_f)$.
+        commonWrong:
+          - value: 1112
+            feedback: >-
+              That is the quasistatic adiabatic work to reach $4P_1$, which assumes equilibrium throughout. A sudden slam does more work ($+1800\,\text{J}$).
+            misconception: MC-work-always-area
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          In the two-stage sudden compression (II), find the total work $\Won^{(\mathrm{II})} = \Won^{(1)} + \Won^{(2)}$ done on the gas, in joules.
+        answer: 1440
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          Stage 1 ($P_1 \to 2P_1$): $V_m = \tfrac{3.5}{5}V_1 = 7.00\,\text{L}$, $\Won^{(1)} = 2P_1(3.00\,\text{L}) = +600\,\text{J}$, $P_m V_m = 1400\,\text{J}$. Stage 2 ($2P_1 \to 4P_1$): same factor $0.7$, so $V_f = 4.90\,\text{L}$ and $\Won^{(2)} = 4P_1(2.10\,\text{L}) = +840\,\text{J}$. Total $\Won^{(\mathrm{II})} = +1440\,\text{J}$.
+        wrongFeedback: >-
+          Apply the constant-load formula twice: first from $(10\,\text{L}, 100\,\text{kPa})$ to $200\,\text{kPa}$, then from the resulting state to $400\,\text{kPa}$.
+        commonWrong:
+          - value: 1800
+            feedback: >-
+              That is the single-stage work. Splitting the jump into two smaller loads lowers the work to $+1440\,\text{J}$ while compressing the gas to a *smaller* volume ($4.90\,\text{L}$ vs $5.50\,\text{L}$).
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-5]
+        prompt: >-
+          Compare the final states of (I) single-stage sudden compression, (II) two-stage sudden compression, and (III) quasistatic adiabatic compression, all ending at $P_f = 4P_1$. Which statement is true?
+        choices:
+          - text: >-
+              As the number of stages increases, the work done decreases ($1800 \to 1440 \to 1112\,\text{J}$), the final temperature decreases ($2.20 \to 1.96 \to 1.74\,T_1$), and the final volume is smaller ($5.50 \to 4.90 \to 4.35\,\text{L}$).
+            correct: true
+            feedback: >-
+              Right. Smaller pressure jumps produce less mechanical dissipation, so less work is converted into extra internal energy: the gas ends cooler and therefore more tightly compressed at the same final pressure $4P_1$.
+          - text: >-
+              All three reach the same final volume and temperature because they all start at $(V_1, P_1)$, have $Q = 0$, and end at $4P_1$.
+            feedback: >-
+              $Q = 0$ fixes $\Delta U = \Won$, not a single final state: more dissipated work leaves the gas hotter, and by $PV = N\kB T$ a hotter gas at the same $4P_1$ occupies a larger volume.
+          - text: >-
+              The two-stage compression does more work than the single-stage one because the piston accelerates twice.
+            feedback: >-
+              During the first stage the piston pushes against only $2P_1$ instead of $4P_1$, cutting the overshoot and reducing total work from $1800\,\text{J}$ to $1440\,\text{J}$.
+          - text: >-
+              Only the quasistatic adiabat obeys the first law; the sudden compressions violate $\Delta U = Q + \Won$ because of dissipation.
+            feedback: >-
+              The first law holds for every process, reversible or irreversible. Dissipation obeys $\Delta U = \Won$ ($Q = 0$) exactly — it is constant $PV^\gamma$ that fails during a sudden compression.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          Generalise to $M$ equal-ratio sudden adiabatic compressions of an ideal gas with $f$ degrees of freedom, where each stage multiplies the external pressure by $r = \alpha^{1/M}$ to reach final pressure $P_f = \alpha P_1$ ($\alpha > 1$). Derive the exact ratio $T_f^{(M)}/T_1$ and total work $\Won^{(M)}$. Show that in the limit $M \to \infty$ you recover the quasistatic adiabatic law $T_f/T_1 = \alpha^{2/(f+2)} = \alpha^{(\gamma-1)/\gamma}$, and check the $M = 1$ and $\alpha \to 1$ limits.
+        solution:
+          - kind: law
+            text: >-
+              For one thermally insulated step ($Q = 0$) from pressure $P$ to constant external pressure $rP$, $\Delta U = \tfrac{f}{2}(rP V' - PV) = -rP(V' - V)$.
+          - kind: manipulation
+            text: >-
+              Collecting $V'$ gives $(\tfrac{f}{2} + 1)rP V' = (\tfrac{f}{2} + r)PV$, so each stage multiplies $PV$ — and hence $T$ — by the exact factor $(\tfrac{f}{2} + r)/(\tfrac{f}{2} + 1)$. Repeating $M$ identical ratio steps with $r = \alpha^{1/M}$ raises this factor to the $M$-th power. Since $Q = 0$, $\Won^{(M)} = \Delta U = \tfrac{f}{2}P_1 V_1 (T_f^{(M)}/T_1 - 1)$.
+          - kind: formula
+            text: >-
+              $\dfrac{T_f^{(M)}}{T_1} = \left(\dfrac{\tfrac{f}{2} + \alpha^{1/M}}{\tfrac{f}{2} + 1}\right)^{\!M} \qquad \Won^{(M)} = \dfrac{f}{2}P_1 V_1\left[\left(\dfrac{\tfrac{f}{2} + \alpha^{1/M}}{\tfrac{f}{2} + 1}\right)^{\!M} - 1\right]$
+          - kind: substitution
+            text: >-
+              For $f = 3$, $\alpha = 4$, $P_1 V_1 = 1000\,\text{J}$: $M = 1$ gives $(1.5 + 4)/2.5 = 2.20$, $\Won = 1800\,\text{J}$; $M = 2$ gives $[(1.5 + 2)/2.5]^2 = 1.4^2 = 1.96$, $\Won = 1440\,\text{J}$; $M \to \infty$ gives $4^{2/5} = 1.7411$, $\Won = 1112\,\text{J}$.
+          - kind: limit
+            text: >-
+              As $M \to \infty$, $\alpha^{1/M} = e^{(\ln\alpha)/M} = 1 + (\ln\alpha)/M + O(M^{-2})$, so $\dfrac{\tfrac{f}{2} + \alpha^{1/M}}{\tfrac{f}{2} + 1} = 1 + \dfrac{\ln\alpha}{(\tfrac{f}{2} + 1)M} + O(M^{-2})$. Raising to the $M$-th power gives $\exp\!\left(\dfrac{\ln\alpha}{\tfrac{f}{2} + 1}\right) = \alpha^{2/(f+2)} = \alpha^{(\gamma-1)/\gamma}$ since $\gamma = (f+2)/f$: the quasistatic adiabat emerges as the infinite-step limit of irreversible steps. For $\alpha \to 1$, $T_f^{(M)}/T_1 \to 1$ and $\Won^{(M)} \to 0$ for every $M$; for $M = 1$ it reduces to the single-stage formula.
+          - kind: units
+            text: >-
+              $\alpha$, $r$, $f$, $M$ and $T_f/T_1$ are dimensionless; $[P_1 V_1] = \text{J}$, so $\Won^{(M)}$ is in joules.
+          - kind: result
+            text: >-
+              $T_f^{(M)}/T_1 = [(\tfrac{f}{2} + \alpha^{1/M})/(\tfrac{f}{2} + 1)]^M$, decreasing monotonically with $M$ toward the quasistatic adiabatic limit $\alpha^{(\gamma - 1)/\gamma}$ as $M \to \infty$, which proves that a quasistatic adiabat is the limit of many infinitesimal steps.
+        rubric:
+          - text: >-
+              Derives the single-stage temperature multiplier $(\tfrac{f}{2} + r)/(\tfrac{f}{2} + 1)$ from $\Delta U = -rP\Delta V$.
+            weight: 4
+          - text: >-
+              Obtains $T_f^{(M)}/T_1$ and $\Won^{(M)}$ for $M$ equal-ratio stages and checks $M = 1, 2$ numerically.
+            weight: 3
+          - text: >-
+              Takes the $M \to \infty$ limit rigorously using $\alpha^{1/M} = 1 + (\ln\alpha)/M + O(M^{-2})$ to recover $\alpha^{(\gamma - 1)/\gamma}$.
+            weight: 4
+          - text: >-
+              Checks the $\alpha \to 1$ and $M = 1$ limits and units.
+            weight: 2
+
+  - id: Q-5-bagrut-3
+    type: bagrut
+    title: >-
+      Exactness and the integrating factor for a van der Waals gas
+    prompt: >-
+      One mole of a monatomic van der Waals gas (lesson 2.1) obeys $P = \dfrac{RT}{V - b_m} - \dfrac{a_m}{V^2}$ and has internal energy $U(T, V) = \tfrac32 RT - \dfrac{a_m}{V}$. Unlike an ideal gas, its internal energy depends on volume because of intermolecular attraction ($a_m > 0$). Take $\text{CO}_2$-sized parameters $a_m = 0.3640\,\text{Pa}\cdot\text{m}^6/\text{mol}^2$, $b_m = 4.267 \times 10^{-5}\,\text{m}^3/\text{mol}$ (treating it as monatomic for this calculation), and consider a quasistatic isothermal expansion at $T = 350\,\text{K}$ from $V_1 = 0.500\,\text{L}$ to $V_2 = 1.000\,\text{L}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-1]
+        prompt: >-
+          Compute the change in internal energy $\Delta U$ during this isothermal expansion, in joules.
+        answer: 364
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          At constant $T$, $\Delta U = -a_m(1/V_2 - 1/V_1) = a_m(1/V_1 - 1/V_2) = 0.3640(2000 - 1000) = +364\,\text{J}$. Pulling attracting molecules apart increases their potential energy even at fixed $T$.
+        wrongFeedback: >-
+          Evaluate $U(T, V_2) - U(T, V_1)$ at fixed $T$ using $V_1 = 5.00 \times 10^{-4}\,\text{m}^3$ and $V_2 = 1.00 \times 10^{-3}\,\text{m}^3$.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $\Delta U = 0$ on an isotherm holds only for an *ideal* gas ($a_m = 0$). Here $U$ depends on $V$ through $-a_m/V$, so $\Delta U = +364\,\text{J}$.
+          - value: -364
+            feedback: >-
+              Check the sign: $-a_m/V$ becomes *less negative* as $V$ increases, so $U$ increases ($\Delta U = +364\,\text{J}$).
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2, OBJ-5.1-3]
+        prompt: >-
+          Compute the heat $Q$ absorbed during this quasistatic isothermal expansion, in joules. (Use $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.)
+        answer: 2150
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V = \tfrac32 R\,\mathrm{d}T + \dfrac{RT}{V - b_m}\,\mathrm{d}V$: the $a_m/V^2$ terms cancel! At constant $T$, $Q = RT\ln\dfrac{V_2 - b_m}{V_1 - b_m} = (8.3145)(350)\ln(2.0933) = +2150\,\text{J}$.
+        wrongFeedback: >-
+          Write $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ at constant $T$ and integrate from $V_1$ to $V_2$.
+        commonWrong:
+          - value: 2017
+            feedback: >-
+              That is the ideal-gas isothermal heat $RT\ln 2 = 2017\,\text{J}$, which ignores the excluded volume $b_m$.
+          - value: 1786
+            feedback: >-
+              That is $|\Won| = 1786\,\text{J}$. Because $\Delta U = +364\,\text{J} \ne 0$, $Q = \Delta U - \Won = 364 + 1786 = 2150\,\text{J}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-4]
+        prompt: >-
+          Why does the attraction constant $a_m$ disappear completely from the heat form $\dbar Q(T, V)$ of this van der Waals gas?
+        choices:
+          - text: >-
+              Because the internal energy term $(\partial U/\partial V)_T = +a_m/V^2$ cancels the attraction pressure term $-a_m/V^2$ in $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$.
+            correct: true
+            feedback: >-
+              Right. Whatever extra heat is needed to pull molecules apart ($\Delta U > 0$) is exactly offset by the smaller pressure they exert on the piston ($|\Won|$ is smaller by the same $364\,\text{J}$).
+          - text: >-
+              Because $a_m$ is small enough to be neglected at $350\,\text{K}$.
+            feedback: >-
+              Here $a_m$ contributes $364\,\text{J}$ to both $\Delta U$ and $\Won$ (about $20\%$ of the work) — it is not neglected; it cancels algebraically and identically.
+          - text: >-
+              Because $\dbar Q$ is a state function once $a_m$ is included.
+            feedback: >-
+              $\dbar Q = \tfrac32 R\,\mathrm{d}T + \dfrac{RT}{V - b_m}\,\mathrm{d}V$ is still inexact: $\partial M/\partial V = 0 \ne R/(V - b_m) = \partial N/\partial T$.
+            misconception: MC-dq-dw-exact
+          - text: >-
+              Because $\Delta U = 0$ on every isotherm of every gas.
+            feedback: >-
+              $\Delta U = +364\,\text{J} \ne 0$ here. Only an ideal gas has $(\partial U/\partial V)_T = 0$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-5.1-1, OBJ-5.1-4]
+        prompt: >-
+          Starting from $U(T, V) = \tfrac32 RT - a_m/V$ and $P(T, V) = RT/(V - b_m) - a_m/V^2$, form $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ in $(T, V)$ coordinates. Apply the mixed-partials criterion to prove that $\dbar Q$ is inexact and that $\dbar Q/T$ is exact. Integrate $\dbar Q/T$ between $(V_1, T_1)$ and $(V_2, T_2)$ to obtain $\Delta S$, compute $\Delta S$ for the expansion above, and check the limits $b_m \to 0$ and $V_1 \to b_m^+$.
+        solution:
+          - kind: law
+            text: >-
+              First law $\dbar Q = \mathrm{d}U - \dbar\Won = (\partial U/\partial T)_V\,\mathrm{d}T + [(\partial U/\partial V)_T + P]\,\mathrm{d}V$; exactness criterion $(\partial M/\partial V)_T = (\partial N/\partial T)_V$.
+          - kind: manipulation
+            text: >-
+              $(\partial U/\partial T)_V = \tfrac32 R$ and $(\partial U/\partial V)_T = +a_m/V^2$, so $(\partial U/\partial V)_T + P = RT/(V - b_m)$ and $\dbar Q = \tfrac32 R\,\mathrm{d}T + \dfrac{RT}{V - b_m}\,\mathrm{d}V$. For $\dbar Q$: $(\partial M/\partial V)_T = 0$ while $(\partial N/\partial T)_V = R/(V - b_m) \ne 0$, proving inexactness. Dividing by $T$: $\dbar Q/T = \tfrac32(R/T)\,\mathrm{d}T + \dfrac{R}{V - b_m}\,\mathrm{d}V$, where $(\partial M_S/\partial V)_T = 0 = (\partial N_S/\partial T)_V$, proving exactness on $T > 0, V > b_m$.
+          - kind: formula
+            text: >-
+              $\Delta S = \int \frac{\dbar Q}{T} = \frac{3}{2}R\ln\frac{T_2}{T_1} + R\ln\frac{V_2 - b_m}{V_1 - b_m}$
+          - kind: substitution
+            text: >-
+              At fixed $T = 350\,\text{K}$ from $V_1 = 0.500\,\text{L}$ to $V_2 = 1.000\,\text{L}$: $\Delta S = 8.3145\ln[(1000 - 42.67)/(500 - 42.67)] = 8.3145\ln(2.0933) = 6.142\,\text{J}/\text{K}$ (compare the ideal-gas value $R\ln 2 = 5.763\,\text{J}/\text{K}$: excluded volume enlarges the fractional increase in *available* volume from $2.00$ to $2.09$). Also $\Won = \Delta U - Q = 364 - 2150 = -1786\,\text{J}$.
+          - kind: limit
+            text: >-
+              Let $b_m \to 0$ (dilute limit): $\Delta S \to \tfrac32 R\ln(T_2/T_1) + R\ln(V_2/V_1)$, recovering the ideal-gas entropy change of example 5 identically (regardless of $a_m$). Let $V_1 \to b_m^+$: the available volume $V_1 - b_m \to 0$ and $\Delta S \to +\infty$, signalling the close-packing boundary where the van der Waals model breaks down.
+          - kind: units
+            text: >-
+              $[b_m] = \text{m}^3/\text{mol} = [V]$ for $1\,\text{mol}$, so $(V_2 - b_m)/(V_1 - b_m)$ is dimensionless; $[R] = \text{J}/(\text{mol}\cdot\text{K})$ gives $\Delta S$ in $\text{J}/\text{K}$ for $1\,\text{mol}$.
+          - kind: result
+            text: >-
+              $\dbar Q = \tfrac32 R\,\mathrm{d}T + \frac{RT}{V - b_m}\,\mathrm{d}V$ is inexact; $1/T$ is again an integrating factor, giving $\Delta S = \tfrac32 R\ln(T_2/T_1) + R\ln[(V_2 - b_m)/(V_1 - b_m)] = 6.142\,\text{J}/\text{K}$ here.
+        rubric:
+          - text: >-
+              Computes $\mathrm{d}U$ and $\dbar Q = \tfrac32 R\,\mathrm{d}T + \frac{RT}{V - b_m}\,\mathrm{d}V$, showing the exact cancellation of $a_m/V^2$.
+            weight: 3
+          - text: >-
+              Applies the mixed-partials test to both $\dbar Q$ (inexact) and $\dbar Q/T$ (exact).
+            weight: 4
+          - text: >-
+              Integrates $\dbar Q/T$ to obtain $\Delta S$ and evaluates $6.142\,\text{J}/\text{K}$ accurately.
+            weight: 3
+          - text: >-
+              Checks both limits ($b_m \to 0$ and $V_1 \to b_m^+$) and units.
+            weight: 3
+
+  - id: Q-5-bagrut-4
+    type: bagrut
+    title: >-
+      Numerical quadrature of a curved expansion and the tolerance trap
+    prompt: >-
+      An ideal gas expands quasistatically from $V_1 = 10.0\,\text{L}$ to $V_2 = 30.0\,\text{L}$ along the power-law curve $P(V) = P_1(V_1/V)^{1.25}$, starting at $P_1 = 100\,\text{kPa}$ ($P_1 V_1 = 1000\,\text{J}$). A simulation samples the curve on $n$ evenly spaced volume points and integrates $\Won = -\int_{V_1}^{V_2} P\,\mathrm{d}V$ with the trapezoid rule. At $n = 17$ points ($16$ intervals), the relative error is $\varepsilon(17) = 1.548 \times 10^{-3}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          Evaluate the exact work $\Won = -\int_{V_1}^{V_2} P_1(V_1/V)^{1.25}\,\mathrm{d}V$, in joules.
+        answer: -961
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Won = \dfrac{P_1 V_1}{1.25 - 1}\left[(1/3)^{0.25} - 1\right] = 4000(0.75984 - 1) = -960.7\,\text{J}$.
+        wrongFeedback: >-
+          Integrate $-P_1 V_1^{1.25} \int_{V_1}^{V_2} V^{-1.25}\,\mathrm{d}V = \dfrac{P_1 V_1}{0.25}\big[(V_1/V_2)^{0.25} - 1\big]$.
+        commonWrong:
+          - value: 961
+            feedback: >-
+              Sign flipped: the gas expands from $10\,\text{L}$ to $30\,\text{L}$, so $\Won < 0$ ($-961\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+          - value: -1099
+            feedback: >-
+              That is the isothermal work $-1000\ln 3 = -1099\,\text{J}$ (exponent $1$). Because $1.25 > 1$, the curve falls faster and encloses less area ($-961\,\text{J}$).
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          Using second-order convergence of the trapezoid rule, predict the relative error $\varepsilon(257)$ on $n = 257$ points ($256$ intervals), in units of $10^{-6}$ (for example, enter `6.05` for $6.05 \times 10^{-6}$).
+        answer: 6.05
+        unit: 10^-6
+        tolerance: 0.05
+        correctFeedback: >-
+          Refining from $16$ to $256$ intervals increases the interval count by $16$, dividing the error by $16^2 = 256$: $1.548 \times 10^{-3} / 256 = 6.05 \times 10^{-6}$ (the exact computed error from `paths.ts` is $6.06 \times 10^{-6}$).
+        wrongFeedback: >-
+          The trapezoid error scales as $h^2 \propto (n - 1)^{-2}$. Divide $1.548 \times 10^{-3}$ by $(256/16)^2 = 256$, and express in units of $10^{-6}$.
+        commonWrong:
+          - value: 96.8
+            feedback: >-
+              That divided by $16$ instead of $16^2 = 256$, assuming first-order rather than second-order convergence.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          For a microscopic sample of $N = 1000$ particles at $300\,\text{K}$ ($P_1 V_1 = 4.14 \times 10^{-18}\,\text{J}$), a test checks path dependence by asking `abs(W_route1 - W_route2) > 1e-12`. What happens, and why?
+        choices:
+          - text: >-
+              The test falsely concludes that both routes gave the same work, because $10^{-18}\,\text{J}$ is six orders of magnitude below the absolute tolerance $10^{-12}\,\text{J}$; the test must compare fractional differences.
+            correct: true
+            feedback: >-
+              Right. Both works differ by a large fraction (for example $44\%$ between an isobar-isochore and an isotherm), yet their absolute difference is $\sim 10^{-18}\,\text{J} \ll 10^{-12}\,\text{J}$. Always test with relative error $|a - b|/|b|$.
+          - text: >-
+              The test passes easily, because IEEE double precision has $16$ digits of accuracy.
+            feedback: >-
+              Double precision represents $10^{-18}$ accurately — the failure is not floating-point precision, it is using an *absolute* tolerance of $10^{-12}$ on numbers of size $10^{-18}$.
+          - text: >-
+              Path dependence actually disappears for small particle numbers $N$, so the test is physically right.
+            feedback: >-
+              The fractional difference between two paths depends only on the shape of the paths, never on $N$: it is identical for $1000$ particles and for a mole.
+          - text: >-
+              The test fails because $N = 1000$ particles cannot be integrated with the trapezoid rule.
+            feedback: >-
+              The trapezoid rule works identically at every scale; only the absolute-tolerance comparison is broken.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-5.1-2, OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          For a monatomic ideal gas ($f = 3$) undergoing the quasistatic curve $P(V) = P_1(V_1/V)^k$ ($k \ne 1$) from $V_1$ to $r V_1$ ($r > 1$), derive $\Won$, $\Delta U$ and $Q$ in terms of $P_1 V_1$, $r$ and $k$. Show for which values of $k$ heat enters the gas ($Q > 0$) during expansion and for which values heat leaves ($Q < 0$). Check the limits $k \to 0$, $k \to 1$ and $k \to 5/3$, and verify that $k = 1.25$ sits between the isotherm and the adiabat.
+        solution:
+          - kind: law
+            text: >-
+              $\Won = -\int_{V_1}^{rV_1} P\,\mathrm{d}V$, $\Delta U = \tfrac32(P_2 V_2 - P_1 V_1)$, and $Q = \Delta U - \Won$.
+          - kind: manipulation
+            text: >-
+              Since $P_2 = P_1 r^{-k}$, we have $P_2 V_2 = P_1 V_1 r^{1-k}$. Integrating $-P_1 V_1^k V^{-k}$ gives $\Won = \dfrac{P_1 V_1}{k - 1}(r^{1-k} - 1)$, while $\Delta U = \tfrac32 P_1 V_1(r^{1-k} - 1)$. Subtracting: $Q = \Delta U - \Won = P_1 V_1(r^{1-k} - 1)\left(\dfrac{3}{2} - \dfrac{1}{k - 1}\right) = P_1 V_1(r^{1-k} - 1)\dfrac{3k - 5}{2(k - 1)}$.
+          - kind: formula
+            text: >-
+              $\Won = \frac{P_1 V_1}{k - 1}(r^{1-k} - 1) \qquad \Delta U = \frac{3}{2}P_1 V_1(r^{1-k} - 1) \qquad Q = P_1 V_1\frac{3k - 5}{2(k - 1)}(r^{1-k} - 1)$
+          - kind: substitution
+            text: >-
+              For $r > 1$: when $k > 1$, $r^{1-k} - 1 < 0$ and $k - 1 > 0$, so $Q$ has the opposite sign to $3k - 5$: $Q > 0$ for $k < 5/3$ and $Q < 0$ for $k > 5/3$. When $k < 1$, both $r^{1-k} - 1 > 0$ and $k - 1 < 0$ reverse sign, so $3k - 5 < 0$ again gives $Q > 0$. Thus $Q > 0$ for all $k < 5/3$ and $Q < 0$ for $k > 5/3$. At $k = 1.25$, $r = 3$, $P_1 V_1 = 1000\,\text{J}$: $\Won = -961\,\text{J}$, $\Delta U = -360\,\text{J}$, $Q = +600\,\text{J} > 0$: the gas cools ($\Delta U < 0$) while still absorbing heat ($Q > 0$), halfway between an isotherm ($\Delta U = 0$) and an adiabat ($Q = 0$).
+          - kind: limit
+            text: >-
+              $k \to 0$: $P$ is constant, $\Won = -P_1 V_1(r - 1)$, $\Delta U = \tfrac32 P_1 V_1(r - 1)$, $Q = \tfrac52 P_1 V_1(r - 1)$ (isobar). $k \to 1$: $(r^{1-k} - 1)/(k - 1) \to -\ln r$, so $\Won \to -P_1 V_1\ln r$, $\Delta U \to 0$, $Q \to +P_1 V_1\ln r$ (isotherm). $k \to 5/3$: $3k - 5 = 0$, so $Q = 0$ identically and $\Delta U = \Won$ (monatomic adiabat).
+          - kind: units
+            text: >-
+              $[P_1 V_1] = \text{J}$; $r$ and $k$ are dimensionless, so $\Won$, $\Delta U$ and $Q$ are all in joules.
+          - kind: result
+            text: >-
+              $\Won = \frac{P_1 V_1}{k - 1}(r^{1-k} - 1)$, $\Delta U = \frac32 P_1 V_1(r^{1-k} - 1)$, $Q = P_1 V_1\frac{3k - 5}{2(k - 1)}(r^{1-k} - 1)$; heat enters ($Q > 0$) for all $k < 5/3$ and leaves ($Q < 0$) for $k > 5/3$, with $k = 1.25$ lying cleanly between the isotherm ($k = 1$) and the adiabat ($k = 5/3$).
+        rubric:
+          - text: >-
+              Derives $\Won$, $\Delta U$ and $Q$ symbolically for general $k \ne 1$ and $r > 1$.
+            weight: 4
+          - text: >-
+              Determines the exact sign boundary $k = 5/3$ ($Q > 0$ for $k < 5/3$, $Q < 0$ for $k > 5/3$) and evaluates $k = 1.25$.
+            weight: 3
+          - text: >-
+              Checks all three named limits ($k \to 0$ isobar, $k \to 1$ isotherm via Taylor expansion, $k = 5/3$ adiabat).
+            weight: 4
+          - text: >-
+              States dimensional consistency and final physical interpretation clearly.
+            weight: 2

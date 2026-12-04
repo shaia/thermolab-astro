@@ -1,0 +1,7 @@
+---
+/** The P–V paths figure for lesson 5.1 MDX: <Spread figure={PvPaths} figureProps={{ active: 'isobar-first', tasks: ['compare-routes'] }}>. */
+import PvPaths, { type PvPathsProps } from './PvPaths';
+type Props = PvPathsProps;
+---
+
+<PvPaths client:visible {...Astro.props} />

@@ -1,0 +1,527 @@
+# Lesson 5.1 check questions. Ported from ThermoLab's assessment/quizzes/05-work-paths.en.yml
+# (all ten questions, with Q-05-4's erroneous "volume is conserved" fixed to "volume is not
+# conserved, yet dV is exact", Q-05-7's cycle sign specified as clockwise, and Q-05-5's
+# misconception re-tagged to MC-work-always-area while MC-reversible-just-backward is tested on
+# Q-5.1-reversible-meaning) and extended to 20 questions covering all 5 objectives (>= 3 each,
+# >= 1 qualitative each, all 3 levels) and all 5 misconceptions in 5-1.yaml plus
+# MC-work-sign-by-volume from 0-1.yaml. Every number verified with src/physics/paths.ts.
+lang: en
+chapter: 5
+questions:
+  # ---------------------------------------------------------------- OBJ-5.1-1: state vs path functions
+  - id: Q-5.1-heat-in-gas
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      A cylinder of gas sits on a bench in equilibrium. Which question is physically meaningful, and which is not?
+    choices:
+      - text: >-
+          "How much internal energy does it have?" is meaningful; "how much heat does it contain?" is not.
+        correct: true
+        feedback: >-
+          Right. Internal energy $U$ is a state function, so the gas has a definite amount of it. Heat $Q$ is one of the two ways energy crosses the boundary during a process, not a property of a state. A gas contains internal energy; it does not contain heat.
+      - text: >-
+          Both are meaningful: heat is simply the thermal part of the gas's internal energy.
+        feedback: >-
+          There is no way to split a gas's internal energy into a "thermal part" that arrived as heat and a "mechanical part" that arrived as work. Two identical gases in identical states may have been prepared by completely different mixes of heating and compression.
+        misconception: MC-heat-stored-in-body
+      - text: >-
+          Neither is meaningful, because both depend on the path taken to reach the state.
+        feedback: >-
+          Internal energy does not depend on the path — that is what makes it a state function, and why $\Delta U$ is identical on every route between two states.
+      - text: >-
+          "How much heat does it contain?" is meaningful; "how much internal energy?" is not, because energy has an arbitrary zero.
+        feedback: >-
+          An arbitrary zero shifts all values by one constant, leaving differences $\Delta U$ completely well defined. Heat is not a state function even up to a constant.
+        misconception: MC-heat-stored-in-body
+
+  - id: Q-5.1-two-paths-always
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
+    prompt: >-
+      A gas is taken from equilibrium state $A$ to equilibrium state $B$ along two different quasistatic paths. Which statement is always true?
+    choices:
+      - text: >-
+          $\Delta U$ is the same on both paths; $\Won$ and $Q$ may each differ, but their sum $\Won + Q$ does not.
+        correct: true
+        feedback: >-
+          Right. The first law ties the two path functions to one state function: whatever work fails to supply, heat must make up so that $Q + \Won = \Delta U$.
+      - text: >-
+          $\Won$ is the same on both paths, because the endpoints $A$ and $B$ are the same.
+        feedback: >-
+          Quasistatic work is minus the area under the curve in the $P$–$V$ plane, and different paths between the same endpoints enclose different areas. Between $A$ and $B$ in figure 5.1a, isobar-then-isochore gives $-2000\,\text{J}$ against the isotherm's $-1386\,\text{J}$.
+      - text: >-
+          $Q$ is the same on both paths, because the temperature change $\Delta T$ is the same.
+        feedback: >-
+          $\Delta T$ is indeed a state function and is the same on both paths, but $Q = \Delta U - \Won$ depends on how much work was done along the way as well.
+      - text: >-
+          Both $\Won$ and $Q$ are the same, because the gas cannot tell which route it took.
+        feedback: >-
+          The gas cannot tell, which is why its *state* functions ($U, T, P, V$) are identical. The path functions describe what crossed the boundary along the way, and the boundary can tell.
+
+  - id: Q-5.1-classify-quantities
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-1]
+    prompt: >-
+      Select **all** quantities in the list below that are **state functions** of a gas in equilibrium.
+    choices:
+      - text: >-
+          Internal energy $U$
+        correct: true
+        feedback: >-
+          $U$ is fixed by the equilibrium state alone ($\oint \mathrm{d}U = 0$).
+      - text: >-
+          Temperature $T$
+        correct: true
+        feedback: >-
+          $T$ is a property of the equilibrium state itself.
+      - text: >-
+          Volume $V$
+        correct: true
+        feedback: >-
+          $V$ is a state coordinate; its change $\Delta V = V_2 - V_1$ depends only on the endpoints.
+      - text: >-
+          Heat transferred $Q$
+        feedback: >-
+          Heat is a path function — a transfer across the boundary during a process, not a property stored in a state.
+        misconception: MC-heat-stored-in-body
+      - text: >-
+          Work done on the gas $\Won$
+        feedback: >-
+          Work depends on the route taken in the $P$–$V$ plane, not just on the endpoints: it is a path function.
+
+  - id: Q-5.1-cycle-net
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-1, OBJ-5.1-3]
+    prompt: >-
+      A gas is carried around a closed quasistatic cycle in the $P$–$V$ plane, returning to its exact starting state. Which statement holds for one complete cycle?
+    choices:
+      - text: >-
+          $\Delta U = 0$, and the net work $\Won$ equals minus the net heat absorbed $Q$.
+        correct: true
+        feedback: >-
+          Right. Every state function returns to its starting value ($\oint \mathrm{d}U = 0$), so the first law forces $\Won = -Q$. Clockwise, $\Won < 0$ (minus the enclosed area) and $Q > 0$ (an engine); counter-clockwise, both signs flip (a refrigerator).
+      - text: >-
+          All three of $\Delta U$, $Q$ and $\Won$ are zero, because the gas ends where it started.
+        feedback: >-
+          Only state functions must return to their initial values. If $Q$ and $\Won$ vanished around every loop, no heat engine could ever produce net work.
+      - text: >-
+          $\Delta U = 0$ and $\Won = 0$, so $Q = 0$ as well.
+        feedback: >-
+          Around a non-degenerate cycle, $|\Won|$ equals the area enclosed by the loop, which is nonzero.
+      - text: >-
+          The net work equals minus the area under the upper branch of the cycle.
+        feedback: >-
+          The return leg contributes with the opposite sign, so the net work has magnitude equal to the *enclosed* area — the area under the upper branch minus the area under the lower one.
+
+  # ---------------------------------------------------------------- OBJ-5.1-2: quasistatic work
+  - id: Q-5.1-isotherm-300k
+    type: numeric
+    level: basic
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      One mole of ideal gas at $300\,\text{K}$ expands isothermally and quasistatically from $10.0\,\text{L}$ to $20.0\,\text{L}$. Using $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, compute the work $\Won$ done **on** the gas, in joules.
+    answer: -1729
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Won = -nRT\ln(V_2/V_1) = -(1)(8.3145)(300)\ln 2 = -1729\,\text{J}$. The minus sign reflects expansion: the gas pushes the piston out, transferring energy to its surroundings.
+    wrongFeedback: >-
+      For an isothermal ideal-gas path, $\Won = -\int_{V_1}^{V_2} (nRT/V)\,\mathrm{d}V = -nRT\ln(V_2/V_1)$. Watch the sign for expansion ($V_2 > V_1$).
+    commonWrong:
+      - value: 1729
+        feedback: >-
+          You computed the work done *by* the gas. In this course $\mathrm{d}U = \dbar Q + \dbar\Won$, so expansion gives negative $\Won$: $-1729\,\text{J}$.
+        misconception: MC-work-sign-by-volume
+      - value: -2494
+        feedback: >-
+          That is $-nRT = -P_1(V_2 - V_1)$, the isobaric work at constant pressure $P_1$. Along an isotherm $P$ falls as $1/V$, introducing the factor $\ln 2 \approx 0.693$.
+
+  - id: Q-5.1-isobar-vs-isotherm
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      Starting from the same state $(V_1, P_1)$, an ideal gas expands quasistatically to $2V_1$: once at constant pressure, and once at constant temperature. Which route transfers more work to the surroundings ($|\Won|$), and why?
+    choices:
+      - text: >-
+          The constant-pressure route, by about $44\%$: along the isotherm the pressure drops as $1/V$, leaving less area under the curve.
+        correct: true
+        feedback: >-
+          Right. $|\Won^{\mathrm{bar}}| = P_1 V_1$ while $|\Won^{\mathrm{iso}}| = P_1 V_1\ln 2 \approx 0.693\,P_1 V_1$, so the isobaric route delivers $1/\ln 2 = 1.443$ times as much work ($44.3\%$ more).
+      - text: >-
+          The constant-temperature route, because heat flows in to keep the gas pushing hard.
+        feedback: >-
+          Heat does flow in during an isothermal expansion, keeping $T$ fixed, yet $P = N\kB T/V$ still falls to half its initial value; on the isobaric route even more heat enters so $T$ *doubles* and $P$ never drops.
+      - text: >-
+          Both transfer the same work, because both start at $(V_1, P_1)$ and expand to $2V_1$.
+        feedback: >-
+          Same starting point and same volume change do not give the same work: the pressure during the expansion is higher everywhere along the isobar than along the isotherm.
+      - text: >-
+          The constant-pressure route, by exactly a factor of $2$.
+        feedback: >-
+          The pressure at the end of the isotherm is half of $P_1$, so a straight line at $P_2 = P_1/2$ would give half the work. The isotherm stays above $P_2$ the whole way, giving $\ln 2 \approx 0.693$ of $P_1 V_1$, not $0.5$.
+
+  - id: Q-5.1-two-leg-work
+    type: numeric
+    level: mid
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      A gas expands quasistatically at constant pressure $200\,\text{kPa}$ from $10.0\,\text{L}$ to $25.0\,\text{L}$, then cools at constant volume $25.0\,\text{L}$ until its pressure drops to $80\,\text{kPa}$. Find the total work $\Won$ done on the gas, in joules.
+    answer: -3000
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      Isobaric leg: $\Won = -(2.00 \times 10^5\,\text{Pa})(0.0150\,\text{m}^3) = -3000\,\text{J}$. Isochoric leg: $\mathrm{d}V = 0$, so $\Won = 0$. Total $\Won = -3000\,\text{J}$.
+    wrongFeedback: >-
+      Split the route into its two legs: $\Won = -P(V_2 - V_1)$ along the isobar, and $0$ along the isochore. Convert litres to $\text{m}^3$ ($1\,\text{L} = 10^{-3}\,\text{m}^3$).
+    commonWrong:
+      - value: 3000
+        feedback: >-
+          Sign flipped: the gas expands from $10\,\text{L}$ to $25\,\text{L}$, so work done *on* the gas is negative ($-3000\,\text{J}$).
+        misconception: MC-work-sign-by-volume
+      - value: -1200
+        feedback: >-
+          That used the final pressure $80\,\text{kPa}$ instead of the $200\,\text{kPa}$ held during the expansion leg.
+
+  - id: Q-5.1-rect-cycle-work
+    type: numeric
+    level: mid
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      A gas is taken **clockwise** around the rectangle in the $P$–$V$ plane with corners $(10.0\,\text{L}, 200\,\text{kPa})$, $(25.0\,\text{L}, 200\,\text{kPa})$, $(25.0\,\text{L}, 80\,\text{kPa})$ and $(10.0\,\text{L}, 80\,\text{kPa})$. Compute the net work $\Won$ done on the gas in one cycle, in joules.
+    answer: -1800
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Won = -(P_1 - P_2)(V_2 - V_1) = -(1.20 \times 10^5\,\text{Pa})(0.0150\,\text{m}^3) = -1800\,\text{J}$: top expansion $-3000\,\text{J}$, bottom compression $+1200\,\text{J}$, isochores $0$.
+    wrongFeedback: >-
+      Add the four legs (top isobar $-P_1\Delta V$, bottom isobar $+P_2\Delta V$, isochores $0$), or take minus the enclosed rectangular area for a clockwise cycle.
+    commonWrong:
+      - value: 1800
+        feedback: >-
+          That is the work done *by* the gas (or the work on the gas for a counter-clockwise cycle). Clockwise expands at high pressure and compresses at low pressure, so $\Won = -1800\,\text{J}$.
+        misconception: MC-work-sign-by-volume
+      - value: -3000
+        feedback: >-
+          That is the top leg alone. Don't forget the return compression along the bottom at $80\,\text{kPa}$, which adds $+1200\,\text{J}$.
+
+  - id: Q-5.1-trapezoid-sign
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-5.1-2]
+    prompt: >-
+      When we integrate $-\int_{V_1}^{V_2} P\,\mathrm{d}V$ along an ideal-gas isotherm $P = N\kB T/V$ using the trapezoid rule on $n$ evenly spaced points ($n - 1$ intervals), how does the numerical error behave?
+    choices:
+      - text: >-
+          Each chord lies slightly above the convex $1/V$ curve, so the rule slightly overestimates $|\Won|$; quadrupling the number of intervals divides the error by about $16$.
+        correct: true
+        feedback: >-
+          Right. Because $P''(V) = 2N\kB T/V^3 > 0$, every straight chord sits above the curve, giving a slightly larger area (more negative $\Won$). The trapezoid error is $O(h^2)$, so cutting $h$ by $4$ cuts the error by $4^2 = 16$.
+      - text: >-
+          Each chord lies below the $1/V$ curve, so the rule underestimates $|\Won|$; quadrupling the intervals divides the error by $4$.
+        feedback: >-
+          A curve with $P''(V) > 0$ bends upward, so straight chords sit *above* it, not below — and the trapezoid rule is second-order ($O(h^2)$), not first-order ($O(h)$).
+      - text: >-
+          The trapezoid rule is exact for any smooth curve once $n \ge 17$, because the errors on adjacent intervals cancel.
+        feedback: >-
+          The trapezoid rule is exact only for straight lines ($P'' = 0$, such as an isobar). On $1/V$, every interval has the same positive curvature, so the errors add rather than cancel; for $V_2 = 2V_1$ at $n = 17$, the relative error is $3.5 \times 10^{-4}$.
+      - text: >-
+          The error depends on $N$ and $T$ through the energy scale $N\kB T$, so it is much smaller for $1000$ particles than for a mole.
+        feedback: >-
+          The *absolute* error scales with $N\kB T$, which is why comparing with an absolute tolerance is a trap; the *relative* error depends only on $V_2/V_1$ and $n$.
+
+  # ---------------------------------------------------------------- OBJ-5.1-3: first law & signs
+  - id: Q-5.1-isotherm-signs
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-3]
+    prompt: >-
+      Using the course sign convention $\mathrm{d}U = \dbar Q + \dbar\Won$, an ideal gas expands isothermally and quasistatically. What are the signs of $\Won$, $Q$ and $\Delta U$?
+    choices:
+      - text: >-
+          $\Won < 0$, $Q > 0$, $\Delta U = 0$.
+        correct: true
+        feedback: >-
+          Right. Expanding pushes the piston out, so $\Won < 0$; constant temperature for an ideal gas forces $\Delta U = 0$; therefore $Q = \Delta U - \Won > 0$ — heat flows in to replace the work delivered.
+      - text: >-
+          $\Won > 0$, $Q < 0$, $\Delta U = 0$.
+        feedback: >-
+          Those signs are inverted: in our convention $\Won > 0$ means work done *on* the gas (compression), not expansion.
+        misconception: MC-work-sign-by-volume
+      - text: >-
+          $\Won < 0$, $Q = 0$, $\Delta U < 0$.
+        feedback: >-
+          That describes an adiabatic expansion, where no heat enters and the gas cools. Here $T$ is held constant, so heat must enter.
+      - text: >-
+          $\Won < 0$, $Q > 0$, $\Delta U > 0$.
+        feedback: >-
+          For an ideal gas $U = \tfrac{f}{2}N\kB T$ depends on temperature alone, so at constant $T$ we have $\Delta U = 0$ identically.
+
+  - id: Q-5.1-adiabat-temp
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-3, OBJ-5.1-5]
+    prompt: >-
+      An ideal gas expands adiabatically and quasistatically. What happens to its temperature?
+    choices:
+      - text: >-
+          It falls, because the gas delivers work to its surroundings with no heat entering to replace the energy.
+        correct: true
+        feedback: >-
+          Right. Adiabatic means $Q = 0$, so the first law gives $\Delta U = \Won < 0$ on expansion. The gas pays for the work out of its internal energy, lowering $T$.
+      - text: >-
+          It stays constant, because "adiabatic" means constant temperature.
+        feedback: >-
+          That confuses adiabatic with isothermal. Adiabatic fixes heat ($Q = 0$); isothermal fixes temperature ($\Delta T = 0$).
+        misconception: MC-adiabatic-constant-t
+      - text: >-
+          It stays constant, because no heat crosses the boundary so the gas's energy cannot change.
+        feedback: >-
+          Heat is only one of the two energy channels. Work still crosses the moving piston, so $\Delta U = \Won \ne 0$ even when $Q = 0$.
+        misconception: MC-adiabatic-constant-t
+      - text: >-
+          It rises, because the gas pushes outward on the surroundings.
+        feedback: >-
+          Pushing outward means the gas loses energy ($\Won < 0$), so it cools. Adiabatic *compression* ($\Won > 0$) is what raises the temperature.
+
+  - id: Q-5.1-first-law-heat
+    type: numeric
+    level: mid
+    objectives: [OBJ-5.1-3]
+    prompt: >-
+      During a compression, $+2000\,\text{J}$ of work is done on a gas ($\Won = +2000\,\text{J}$), while its internal energy increases by only $\Delta U = +1200\,\text{J}$. Find the heat $Q$ transferred into the gas, in joules (include the sign).
+    answer: -800
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      From $\Delta U = Q + \Won$, $Q = \Delta U - \Won = 1200 - 2000 = -800\,\text{J}$: $800\,\text{J}$ of heat flowed *out* of the gas into the surroundings.
+    wrongFeedback: >-
+      Solve $\Delta U = Q + \Won$ for $Q$, keeping the sign of every term.
+    commonWrong:
+      - value: 800
+        feedback: >-
+          Check the sign: $+2000\,\text{J}$ entered as work, yet $U$ rose by only $+1200\,\text{J}$, so $800\,\text{J}$ *left* as heat ($Q = -800\,\text{J}$).
+      - value: 3200
+        feedback: >-
+          You added $\Delta U + \Won$ (using the wrong sign convention $\Delta U = Q - W$). With $\Delta U = Q + \Won$, $Q = \Delta U - \Won = -800\,\text{J}$.
+        misconception: MC-work-sign-by-volume
+
+  - id: Q-5.1-adiabat-compression
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-5.1-2, OBJ-5.1-3]
+    prompt: >-
+      A monatomic ideal gas ($\gamma = 5/3$) starts at $P_1 = 200\,\text{kPa}$ and $V_1 = 10.0\,\text{L}$, and is compressed quasistatically and adiabatically to $V_2 = 5.00\,\text{L}$. Compute the work $\Won$ done on the gas, in joules.
+    answer: 1762
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      Along the adiabat $P_2 = P_1(V_1/V_2)^{5/3} = 200 \times 2^{5/3} = 635.0\,\text{kPa}$, so $P_2 V_2 = 2^{2/3} P_1 V_1 = 3174.8\,\text{J}$ and $\Won = (P_2 V_2 - P_1 V_1)/(\gamma - 1) = \tfrac32(3174.8 - 2000) = +1762\,\text{J}$.
+    wrongFeedback: >-
+      Use $P_2 V_2^\gamma = P_1 V_1^\gamma$ with $\gamma = 5/3$ to find $P_2 V_2 = P_1 V_1 (V_1/V_2)^{\gamma - 1}$, then $\Won = (P_2 V_2 - P_1 V_1)/(\gamma - 1)$.
+    commonWrong:
+      - value: -1762
+        feedback: >-
+          This is a compression ($V_2 < V_1$), so work done *on* the gas is positive: $+1762\,\text{J}$.
+        misconception: MC-work-sign-by-volume
+      - value: 1386
+        feedback: >-
+          That is the isothermal compression work $+P_1 V_1\ln 2$. Along an adiabat the gas warms up as you compress it, pushing back harder and requiring more work ($+1762\,\text{J}$).
+        misconception: MC-adiabatic-constant-t
+
+  # ---------------------------------------------------------------- OBJ-5.1-4: exact vs inexact differentials
+  - id: Q-5.1-why-delta-q
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-4]
+    prompt: >-
+      Why do we write an infinitesimal heat transfer as $\dbar Q$ rather than $\mathrm{d}Q$?
+    choices:
+      - text: >-
+          Because there is no state function $Q(V, T)$ whose differential gives the heat transferred; the integral depends on the path.
+        correct: true
+        feedback: >-
+          Right. The mixed-partials test fails for $\dbar Q$, proving no state function $Q$ exists. Writing $\dbar$ keeps us from ever writing $Q_2 - Q_1$.
+      - text: >-
+          Because $\dbar$ means a small finite change whereas $\mathrm{d}$ means an infinitesimal one.
+        feedback: >-
+          Both symbols stand for infinitesimals. The distinction is not about size; it is whether the infinitesimal is the differential of a state function.
+        misconception: MC-dq-dw-exact
+      - text: >-
+          Because heat is not a conserved quantity, unlike energy.
+        feedback: >-
+          Conservation is not the criterion: volume $V$ is not conserved in a cylinder with a moving piston, yet $\mathrm{d}V$ is completely exact because $V$ is a state function.
+      - text: >-
+          Because heat can be negative, whereas $\mathrm{d}$ is reserved for positive changes.
+        feedback: >-
+          Exact differentials are routinely negative — $\mathrm{d}U < 0$ whenever a gas cools. Sign has nothing to do with exactness.
+
+  - id: Q-5.1-mixed-partials-q
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-4]
+    prompt: >-
+      For an ideal gas in the $(V, T)$ plane, $\dbar Q = \tfrac{f}{2}N\kB\,\mathrm{d}T + (N\kB T/V)\,\mathrm{d}V$. What does the mixed-partials test reveal about $\dbar Q$ and about $\dbar Q/T$?
+    choices:
+      - text: >-
+          $\dbar Q$ fails ($\partial M_Q/\partial V = 0 \ne N\kB/V = \partial N_Q/\partial T$), so it is inexact; dividing by $T$ makes both cross-derivatives $0$, so $\dbar Q/T$ is exact.
+        correct: true
+        feedback: >-
+          Right. Multiplying by the integrating factor $1/T$ removes the $T$ from the $\mathrm{d}V$ coefficient so both mixed partials vanish, producing the exact differential $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$.
+      - text: >-
+          Both $\dbar Q$ and $\dbar Q/T$ pass the mixed-partials test, because both come from the first law.
+        feedback: >-
+          The first law guarantees that $\mathrm{d}U = \dbar Q + \dbar\Won$ is exact, not that $\dbar Q$ and $\dbar\Won$ are exact individually. Here $\partial(N\kB T/V)/\partial T = N\kB/V \ne 0$.
+        misconception: MC-dq-dw-exact
+      - text: >-
+          $\dbar Q$ passes the test only for a monatomic gas ($f = 3$) and fails for larger $f$.
+        feedback: >-
+          The constant $\tfrac{f}{2}N\kB$ differentiates to $0$ with respect to $V$ for every $f$, while $\partial(N\kB T/V)/\partial T = N\kB/V$ is nonzero for every $f$.
+      - text: >-
+          Dividing $\dbar Q$ by $T$ makes it exact only along isotherms, not on arbitrary paths.
+        feedback: >-
+          Exactness is a property of the differential form on the whole $(V, T)$ plane: $\dbar Q/T = \mathrm{d}\!\left[\tfrac{f}{2}N\kB\ln T + N\kB\ln V\right]$ gives the same integral on *every* reversible path between two states.
+
+  - id: Q-5.1-exact-form-test
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-5.1-4]
+    prompt: >-
+      Which of the following differential forms on $x > 0, y > 0$ is **exact** (the total differential of some state function $F(x, y)$)?
+    choices:
+      - text: >-
+          $\omega = \left(2xy + \dfrac{1}{x}\right)\mathrm{d}x + x^2\,\mathrm{d}y$
+        correct: true
+        feedback: >-
+          Right. $\partial M/\partial y = 2x$ and $\partial N/\partial x = 2x$: they match, and indeed $\omega = \mathrm{d}(x^2 y + \ln x)$.
+      - text: >-
+          $\omega = y\,\mathrm{d}x - x\,\mathrm{d}y$
+        feedback: >-
+          $\partial M/\partial y = +1$ while $\partial N/\partial x = -1$: they disagree, so the form is inexact (its loop integral around a counter-clockwise loop equals minus twice the enclosed area).
+        misconception: MC-dq-dw-exact
+      - text: >-
+          $\omega = \dfrac{y}{x}\,\mathrm{d}x + \mathrm{d}y$
+        feedback: >-
+          $\partial M/\partial y = 1/x$ while $\partial N/\partial x = 0$: inexact. (Multiplying by $x$ would make it $y\,\mathrm{d}x + x\,\mathrm{d}y = \mathrm{d}(xy)$, which is exact.)
+        misconception: MC-dq-dw-exact
+      - text: >-
+          $\omega = x\,\mathrm{d}x + xy\,\mathrm{d}y$
+        feedback: >-
+          $\partial M/\partial y = 0$ while $\partial N/\partial x = y \ne 0$: inexact.
+
+  - id: Q-5.1-integrating-factor-loop
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-5.1-4]
+    prompt: >-
+      One mole of monatomic ideal gas ($f = 3$) is taken reversibly from $(V_1, T_1)$ to $(2V_1, 2T_1)$ along any route you like. Compute the dimensionless integral $\dfrac{1}{R}\displaystyle\int \frac{\dbar Q}{T}$.
+    answer: 1.733
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Since $\dbar Q/T = \tfrac32 R\,\mathrm{d}T/T + R\,\mathrm{d}V/V$ is exact, the integral depends only on the endpoints: $\tfrac32\ln 2 + \ln 2 = \tfrac52\ln 2 = 1.733$.
+    wrongFeedback: >-
+      Integrate $\dbar Q/(RT) = \tfrac32\,\mathrm{d}T/T + \mathrm{d}V/V$ from $(V_1, T_1)$ to $(2V_1, 2T_1)$.
+    commonWrong:
+      - value: 0.693
+        feedback: >-
+          That is only the volume term $\ln(2V_1/V_1) = \ln 2$. Don't forget the temperature term $\tfrac32\ln(2T_1/T_1) = \tfrac32\ln 2$.
+      - value: 1.04
+        feedback: >-
+          That is only the temperature term $\tfrac32\ln 2$. Add the volume term $\ln 2$ as well to get $\tfrac52\ln 2 = 1.733$.
+
+  # ---------------------------------------------------------------- OBJ-5.1-5: quasistatic vs irreversible
+  - id: Q-5.1-slammed-piston
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.1-5]
+    prompt: >-
+      A piston is slammed down suddenly, compressing a gas. Is the work done on the gas equal to minus the area under a curve in the $P$–$V$ plane?
+    choices:
+      - text: >-
+          No: during the slam the gas has no single internal pressure $P$, so there is no $P$–$V$ curve to integrate under; the work is $-\int P_{\mathrm{ext}}\,\mathrm{d}V$.
+        correct: true
+        feedback: >-
+          Right. Work is always $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$ using the external pressure at the moving boundary. Only in a quasistatic process does $P_{\mathrm{ext}} = P$ throughout so the area under the gas's $P$–$V$ curve gives the work.
+      - text: >-
+          Yes: work is always minus the area under the $P$–$V$ curve, because that is the definition of work.
+        feedback: >-
+          The general definition is $\dbar\Won = -P_{\mathrm{ext}}\,\mathrm{d}V$ at the boundary. Replacing $P_{\mathrm{ext}}$ by the gas's own $P$ requires equilibrium throughout, which a slammed piston violates.
+        misconception: MC-work-always-area
+      - text: >-
+          Yes, provided the initial and final states are equilibrium states.
+        feedback: >-
+          Equilibrium endpoints are not enough: the integral $-\int P\,\mathrm{d}V$ needs a well-defined gas pressure at every point *along* the path.
+        misconception: MC-work-always-area
+      - text: >-
+          No: work is undefined for irreversible processes.
+        feedback: >-
+          Work is completely well defined for irreversible processes via $-\int P_{\mathrm{ext}}\,\mathrm{d}V$; it is simply not the area under a curve of the gas's internal pressure.
+
+  - id: Q-5.1-reversible-meaning
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.1-5]
+    prompt: >-
+      A gas expands freely into a vacuum, doubling its volume. Afterwards, an experimenter slowly compresses the gas back to its original volume while cooling it back to its original temperature. Was the free expansion reversible?
+    choices:
+      - text: >-
+          No: restoring the gas alone is not enough — the surroundings had to do work and absorb heat, so they are permanently changed.
+        correct: true
+        feedback: >-
+          Right. A reversible process can be undone leaving *no trace* in either system or surroundings. Returning the gas to its starting state leaves the surroundings altered, proving the free expansion was irreversible.
+      - text: >-
+          Yes, because the gas ended up in the exact same $(P, V, T)$ state where it began.
+        feedback: >-
+          Returning the *system* alone is much weaker than reversibility: you must restore system and surroundings together, with no net work spent and no net heat dumped.
+        misconception: MC-reversible-just-backward
+      - text: >-
+          Yes, as long as the recompression step was carried out slowly and without friction.
+        feedback: >-
+          Making the *return* step reversible does not erase the irreversibility of the original free expansion: the combined round trip still converted external work into heat dumped in the surroundings.
+        misconception: MC-reversible-just-backward
+      - text: >-
+          No, because no gas that has expanded into a vacuum can ever be returned to its original volume and temperature.
+        feedback: >-
+          You certainly *can* push the gas back to its original $(P, V, T)$ state — what you cannot do is return both the gas *and* the surroundings to their original states.
+
+  - id: Q-5.1-sudden-load-work
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-5.1-5, OBJ-5.1-3]
+    prompt: >-
+      A thermally insulated cylinder ($Q = 0$) contains a monatomic ideal gas ($f = 3$) at $P_1 = 100\,\text{kPa}$ and $V_1 = 10.0\,\text{L}$. The piston is suddenly loaded with a constant external pressure $P_{\mathrm{ext}} = 300\,\text{kPa}$ and settles to mechanical equilibrium at $V_f = 6.00\,\text{L}$. Compute the work $\Won$ done on the gas, in joules.
+    answer: 1200
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Won = -P_{\mathrm{ext}}(V_f - V_1) = -(3.00 \times 10^5\,\text{Pa})(-4.00 \times 10^{-3}\,\text{m}^3) = +1200\,\text{J}$. A quasistatic adiabat to the same $6.00\,\text{L}$ would need only $+609\,\text{J}$; the extra $591\,\text{J}$ is dissipated into internal energy.
+    wrongFeedback: >-
+      Because the compression is sudden under a constant external load, use $\Won = -P_{\mathrm{ext}}(V_f - V_1)$, not the quasistatic adiabatic formula.
+    commonWrong:
+      - value: 609
+        feedback: >-
+          That is the *quasistatic* adiabatic work $\tfrac32 P_1 V_1[(10/6)^{2/3} - 1] = +609\,\text{J}$. Here the piston is slammed at constant $P_{\mathrm{ext}} = 300\,\text{kPa}$, so $\Won = -P_{\mathrm{ext}}\Delta V = +1200\,\text{J}$.
+        misconception: MC-work-always-area
+      - value: -1200
+        feedback: >-
+          Check the sign: the gas is being compressed ($V_f < V_1$), so work done *on* the gas is positive ($+1200\,\text{J}$).
+        misconception: MC-work-sign-by-volume

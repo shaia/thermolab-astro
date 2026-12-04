@@ -1,0 +1,7 @@
+---
+/** The P–V cycles, sudden compression, and quadrature convergence figure for lesson 5.1 MDX: <Spread figure={PvCycle} figureProps={{ view: 'cycle', tasks: ['cycle-sign'] }}>. */
+import PvCycle, { type PvCycleProps } from './PvCycle';
+type Props = PvCycleProps;
+---
+
+<PvCycle client:visible {...Astro.props} />

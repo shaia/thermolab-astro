@@ -1,0 +1,453 @@
+# שאלות החזרה של מודול 05 (ברמת בחינה, 25 נקודות כל אחת, >= 13 נקודות פתוחות, סעיף אחרון פתוח עם
+# בדיקת גבולות ומחוון). בעיות חדשות המרחיבות את 05-work-paths-problems.md של ThermoLab בלי לחזור על
+# שש הדוגמאות הפתורות של שיעור 5.1:
+#   Q-5-bagrut-1: מחזור תלת-שלבי (איזוברה, איזוכורה, חזרה איזותרמית)
+#   Q-5-bagrut-2: דחיסה מבודדת פתאומית דו-שלבית מול חד-שלבית מול עומסים קבועים
+#   Q-5-bagrut-3: מדויקות וגורם האינטגרציה 1/T עבור גז ואן דר ואלס
+#   Q-5-bagrut-4: התכנסות אינטגרציה נומרית של התפשטות עקומה P = P_0 (V_0/V)^k ומלכודת הסבילות
+# כל מספר אומת בעזרת src/physics/paths.ts.
+lang: he
+chapter: 5
+questions:
+  - id: Q-5-bagrut-1
+    type: bagrut
+    title: >-
+      מחזור תלת-שלבי עם חזרה איזותרמית
+    prompt: >-
+      מול אחד של גז אידיאלי חד-אטומי ($f = 3$) מתחיל במצב $A$: $P_1 = 200\,\text{kPa}$, $V_1 = 10.0\,\text{L}$. הוא עובר מחזור כמו-סטטי סגור בן שלושה שלבים: (1) התפשטות איזוברית מ-$A$ אל $B$ עד $V_2 = 20.0\,\text{L}$; (2) קירור איזוכורי מ-$B$ אל $C$ עד $P_2 = 100\,\text{kPa}$; (3) דחיסה איזותרמית מ-$C$ בחזרה אל $A$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          חשבו את העבודה $\Won^{(1)}$ הנעשית על הגז לאורך השלב האיזוברי $A \to B$, בג'אול.
+        answer: -2000
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Won^{(1)} = -P_1(V_2 - V_1) = -(2.00 \times 10^5\,\text{Pa})(0.0100\,\text{m}^3) = -2000\,\text{J}$.
+        wrongFeedback: >-
+          לאורך איזוברה, $\Won = -P_1(V_2 - V_1)$ כאשר $V$ ביחידות $\text{m}^3$.
+        commonWrong:
+          - value: 2000
+            feedback: >-
+              הסימן הפוך: התפשטות מעבירה אנרגיה החוצה מן הגז, ולכן $\Won < 0$.
+            misconception: MC-work-sign-by-volume
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          חשבו את העבודה $\Won^{(3)}$ הנעשית על הגז לאורך הדחיסה האיזותרמית $C \to A$, בג'אול.
+        answer: 1386
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $P_1 V_1 = P_2 V_2 = 2000\,\text{J}$, ולכן $C$ ו-$A$ יושבים על אותה איזותרמה ו-$\Won^{(3)} = -P_1 V_1\ln(V_1/V_2) = +2000\ln 2 = +1386\,\text{J}$.
+        wrongFeedback: >-
+          השתמשו ב-$\Won = -P_1 V_1\ln(V_f/V_i)$ מ-$V_2 = 20.0\,\text{L}$ בחזרה אל $V_1 = 10.0\,\text{L}$.
+        commonWrong:
+          - value: -1386
+            feedback: >-
+              שלב 3 דוחס את הגז מ-$20\,\text{L}$ בחזרה ל-$10\,\text{L}$, ולכן $\Won^{(3)}$ חיובית ($+1386\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-1, OBJ-5.1-3]
+        prompt: >-
+          מהם הסימנים של העבודה נטו $\Won^{\mathrm{net}}$ ושל החום נטו $Q^{\mathrm{net}}$ לאורך מחזור שלם אחד $A \to B \to C \to A$?
+        choices:
+          - text: >-
+              $\Won^{\mathrm{net}} = -614\,\text{J} < 0$ ו-$Q^{\mathrm{net}} = +614\,\text{J} > 0$: הלולאה שבכיוון השעון פועלת כמנוע חום.
+            correct: true
+            feedback: >-
+              נכון. $\Won^{\mathrm{net}} = -2000 + 0 + 1386 = -614\,\text{J}$, ומכיוון ש-$\oint \mathrm{d}U = 0$, מתקיים $Q^{\mathrm{net}} = -\Won^{\mathrm{net}} = +614\,\text{J}$.
+          - text: >-
+              $\Won^{\mathrm{net}} = 0$ ו-$Q^{\mathrm{net}} = 0$, משום שהגז חוזר למצב $A$.
+            feedback: >-
+              רק $\Delta U$ מתאפס סביב הלולאה; השטח הכלוא בין האיזוברה העליונה לבין האיזותרמה התחתונה שונה מאפס ($614\,\text{J}$).
+          - text: >-
+              $\Won^{\mathrm{net}} = +614\,\text{J} > 0$ ו-$Q^{\mathrm{net}} = -614\,\text{J} < 0$: הלולאה פועלת כמקרר.
+            feedback: >-
+              הגז מתפשט לאורך האיזוברה בלחץ הגבוה יותר ($200\,\text{kPa}$) ונדחס לאורך האיזותרמה בלחץ הנמוך יותר ($100$ עד $200\,\text{kPa}$), ולכן הלולאה היא בכיוון השעון ומוסרת עבודה נטו ($\Won < 0$).
+            misconception: MC-work-sign-by-volume
+          - text: >-
+              $\Won^{\mathrm{net}} = -614\,\text{J}$ ו-$Q^{\mathrm{net}} = -614\,\text{J}$, ולכן האנרגיה הפנימית יורדת ב-$1228\,\text{J}$ בכל מחזור.
+            feedback: >-
+              האנרגיה הפנימית היא פונקציית מצב, ולכן $\Delta U = 0$ בכל מחזור סגור; מכאן $Q^{\mathrm{net}} = -\Won^{\mathrm{net}}$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-5.1-1, OBJ-5.1-2, OBJ-5.1-3]
+        prompt: >-
+          עבור יחס נפחים כללי $r = V_2/V_1 > 1$ (עם $P_2 = P_1/r$ כך ש-$C$ ו-$A$ יושבים על אותה איזותרמה), גזרו ביטויים סמליים עבור $\Won$, $\Delta U$ ו-$Q$ בכל שלב של המחזור, אמתו במפורש שסכום שלושת ערכי $\Delta U$ הוא אפס ואילו סכום שלושת ערכי $Q$ שווה ל-$-\Won^{\mathrm{net}}$, וחשבו את שלוש כמויות החום בשלבים עבור $P_1 V_1 = 2000\,\text{J}$, $r = 2$. בדקו את הגבולות $r \to 1^+$ ו-$r \gg 1$.
+        solution:
+          - kind: law
+            text: >-
+              עבודה כמו-סטטית $\Won = -\int P\,\mathrm{d}V$; בגז אידיאלי חד-אטומי $\Delta U = \tfrac32(P_f V_f - P_i V_i)$; החוק הראשון $Q = \Delta U - \Won$.
+          - kind: manipulation
+            text: >-
+              לשלושת הקודקודים מכפלות $PV$ השוות ל-$P_1 V_1$ ב-$A$, ל-$r P_1 V_1$ ב-$B$, ול-$P_1 V_1$ ב-$C$. שלב 1 (איזוברה $A \to B$): $\Won^{(1)} = -P_1 V_1(r - 1)$, $\Delta U^{(1)} = \tfrac32 P_1 V_1(r - 1)$, ולכן $Q^{(1)} = \tfrac52 P_1 V_1(r - 1)$. שלב 2 (איזוכורה $B \to C$): $\Won^{(2)} = 0$, $\Delta U^{(2)} = -\tfrac32 P_1 V_1(r - 1)$, ולכן $Q^{(2)} = -\tfrac32 P_1 V_1(r - 1)$. שלב 3 (איזותרמה $C \to A$): $\Won^{(3)} = +P_1 V_1\ln r$, $\Delta U^{(3)} = 0$, ולכן $Q^{(3)} = -P_1 V_1\ln r$.
+          - kind: formula
+            text: >-
+              $\Delta U^{\mathrm{net}} = 0 \qquad \Won^{\mathrm{net}} = -P_1 V_1(r - 1 - \ln r) \qquad Q^{\mathrm{net}} = +P_1 V_1(r - 1 - \ln r)$
+          - kind: substitution
+            text: >-
+              סכום $\Delta U$: $\tfrac32(r - 1) - \tfrac32(r - 1) + 0 = 0$. סכום $Q$: $\big[\tfrac52(r - 1) - \tfrac32(r - 1) - \ln r\big]P_1 V_1 = (r - 1 - \ln r)P_1 V_1 = -\Won^{\mathrm{net}}$. ב-$P_1 V_1 = 2000\,\text{J}$, $r = 2$: $Q^{(1)} = +5000\,\text{J}$, $Q^{(2)} = -3000\,\text{J}$, $Q^{(3)} = -1386\,\text{J}$, וסכומם $Q^{\mathrm{net}} = +614\,\text{J} = -\Won^{\mathrm{net}}$.
+          - kind: limit
+            text: >-
+              נסמן $r = 1 + \epsilon$ עם $\epsilon \to 0^+$: $\ln(1 + \epsilon) = \epsilon - \tfrac12\epsilon^2 + \cdots$, ולכן $r - 1 - \ln r \approx \tfrac12\epsilon^2 > 0$. השטח הכלוא מתאפס באופן ריבועי כשהלולאה מתכווצת לנקודה (בהתאמה למשולש בעל בסיס $\Delta V \propto \epsilon$ וגובה $\Delta P \propto \epsilon$), והוא חיובי ממש לכל $r > 1$. עבור $r \gg 1$, $r - 1 - \ln r \sim r$: ההתפשטות האיזוברית גוברת בהרבה על הדחיסה הלוגריתמית.
+          - kind: units
+            text: >-
+              $[P_1 V_1] = \text{Pa}\cdot\text{m}^3 = \text{J}$; $r$ ו-$\ln r$ חסרי ממדים, ולכן כל ערכי $\Won$, $\Delta U$ ו-$Q$ הם בג'אול.
+          - kind: result
+            text: >-
+              כמויות החום בשלבים הן $Q^{(1)} = +5000\,\text{J}$, $Q^{(2)} = -3000\,\text{J}$, $Q^{(3)} = -1386\,\text{J}$; $\Delta U^{\mathrm{net}} = 0$ זהותית; $Q^{\mathrm{net}} = -\Won^{\mathrm{net}} = P_1 V_1(r - 1 - \ln r) = +614\,\text{J}$.
+        rubric:
+          - text: >-
+              גזירת $\Won$, $\Delta U$ ו-$Q$ לכל שלושת השלבים באמצעות $P_1 V_1$ ו-$r$.
+            weight: 4
+          - text: >-
+              בדיקה מפורשת של $\sum \Delta U = 0$ ושל $\sum Q = -\Won^{\mathrm{net}} = P_1 V_1(r - 1 - \ln r)$.
+            weight: 3
+          - text: >-
+              חישוב נכון של שלוש כמויות החום בשלבים ($+5000$, $-3000$, $-1386\,\text{J}$) ושל הסכום $+614\,\text{J}$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות $r \to 1^+$ (התאפסות ריבועית $\tfrac12\epsilon^2$) ו-$r \gg 1$, וכן יחידות.
+            weight: 3
+
+  - id: Q-5-bagrut-2
+    type: bagrut
+    title: >-
+      פיצול דחיסה פתאומית לשני שלבים
+    prompt: >-
+      גליל מבודד תרמית ($Q = 0$) מכיל גז אידיאלי חד-אטומי ($f = 3$, $\gamma = 5/3$) בשיווי משקל ב-$P_1 = 100\,\text{kPa}$ וב-$V_1 = 10.0\,\text{L}$ ($P_1 V_1 = 1000\,\text{J}$). אנו משווים דחיסה שלו עד ללחץ שיווי משקל סופי $P_f = 4P_1 = 400\,\text{kPa}$ בשתי דרכים: ⁦(I)⁩ עומס פתאומי יחיד $P_{\mathrm{ext}} = 4P_1$; ⁦(II)⁩ שני עומסים פתאומיים עוקבים — תחילה $P_{\mathrm{ext},1} = 2P_1$ עד לשיווי משקל $(V_m, 2P_1)$, ואז $P_{\mathrm{ext},2} = 4P_1$ עד לשיווי משקל $(V_f, 4P_1)$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          בדחיסה הפתאומית החד-שלבית ⁦(I)⁩, מצאו את העבודה $\Won^{(\mathrm{I})}$ הנעשית על הגז, בג'אול.
+        answer: 1800
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\tfrac32(4P_1 V_f - P_1 V_1) = -4P_1(V_f - V_1)$ נותן $10 V_f = 5.5 V_1$, ולכן $V_f = 5.50\,\text{L}$ ו-$\Won^{(\mathrm{I})} = 4P_1(V_1 - V_f) = 1.80\,P_1 V_1 = +1800\,\text{J}$.
+        wrongFeedback: >-
+          פתרו את $\tfrac32(P_{\mathrm{ext}} V_f - P_1 V_1) = -P_{\mathrm{ext}}(V_f - V_1)$ עבור $V_f$ עם $P_{\mathrm{ext}} = 4P_1$, ואז חשבו $\Won = P_{\mathrm{ext}}(V_1 - V_f)$.
+        commonWrong:
+          - value: 1112
+            feedback: >-
+              זו העבודה האדיאבטית הכמו-סטטית להגיע ל-$4P_1$, המניחה שיווי משקל לאורך כל הדרך. טריקה פתאומית מבצעת יותר עבודה ($+1800\,\text{J}$).
+            misconception: MC-work-always-area
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          בדחיסה הפתאומית הדו-שלבית ⁦(II)⁩, מצאו את העבודה הכוללת $\Won^{(\mathrm{II})} = \Won^{(1)} + \Won^{(2)}$ הנעשית על הגז, בג'אול.
+        answer: 1440
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          שלב 1 ($P_1 \to 2P_1$): $V_m = \tfrac{3.5}{5}V_1 = 7.00\,\text{L}$, $\Won^{(1)} = 2P_1(3.00\,\text{L}) = +600\,\text{J}$, $P_m V_m = 1400\,\text{J}$. שלב 2 ($2P_1 \to 4P_1$): אותו גורם $0.7$, ולכן $V_f = 4.90\,\text{L}$ ו-$\Won^{(2)} = 4P_1(2.10\,\text{L}) = +840\,\text{J}$. בסך הכול $\Won^{(\mathrm{II})} = +1440\,\text{J}$.
+        wrongFeedback: >-
+          הפעילו את נוסחת העומס הקבוע פעמיים: תחילה מ-$(10\,\text{L}, 100\,\text{kPa})$ אל $200\,\text{kPa}$, ואחר כך מן המצב המתקבל אל $400\,\text{kPa}$.
+        commonWrong:
+          - value: 1800
+            feedback: >-
+              זו העבודה של שלב יחיד. פיצול הקפיצה לשני עומסים קטנים יותר מקטין את העבודה ל-$+1440\,\text{J}$ ובה בעת דוחס את הגז לנפח *קטן יותר* ($4.90\,\text{L}$ לעומת $5.50\,\text{L}$).
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-5]
+        prompt: >-
+          השוו בין המצבים הסופיים של ⁦(I)⁩ דחיסה פתאומית חד-שלבית, ⁦(II)⁩ דחיסה פתאומית דו-שלבית, ו-⁦(III)⁩ דחיסה אדיאבטית כמו-סטטית, שכולן מסתיימות ב-$P_f = 4P_1$. איזו טענה נכונה?
+        choices:
+          - text: >-
+              ככל שמספר השלבים גדל, העבודה הנעשית קטנה ($1800 \to 1440 \to 1112\,\text{J}$), הטמפרטורה הסופית יורדת ($2.20 \to 1.96 \to 1.74\,T_1$), והנפח הסופי קטן יותר ($5.50 \to 4.90 \to 4.35\,\text{L}$).
+            correct: true
+            feedback: >-
+              נכון. קפיצות לחץ קטנות יותר יוצרות פחות דיסיפציה מכנית, כך שפחות עבודה מומרת לאנרגיה פנימית עודפת: הגז מסיים קר יותר ולכן דחוס יותר באותו לחץ סופי $4P_1$.
+          - text: >-
+              שלושתן מגיעות לאותו נפח סופי ולאותה טמפרטורה סופית משום שכולן מתחילות ב-$(V_1, P_1)$, מקיימות $Q = 0$, ומסתיימות ב-$4P_1$.
+            feedback: >-
+              $Q = 0$ מקבע $\Delta U = \Won$, לא מצב סופי יחיד: יותר עבודה שעברה דיסיפציה משאירה את הגז חם יותר, ולפי $PV = N\kB T$ גז חם יותר באותו לחץ $4P_1$ תופס נפח גדול יותר.
+          - text: >-
+              הדחיסה הדו-שלבית מבצעת יותר עבודה מהחד-שלבית משום שהבוכנה מאיצה פעמיים.
+            feedback: >-
+              במהלך השלב הראשון הבוכנה דוחפת כנגד $2P_1$ בלבד במקום $4P_1$, מה שמקטין את עוצמת הקפיצה ומוריד את העבודה הכוללת מ-$1800\,\text{J}$ ל-$1440\,\text{J}$.
+          - text: >-
+              רק האדיאבטה הכמו-סטטית מצייתת לחוק הראשון; הדחיסות הפתאומיות מפרות את $\Delta U = Q + \Won$ בגלל דיסיפציה.
+            feedback: >-
+              החוק הראשון מתקיים בכל תהליך, הפיך או בלתי הפיך. הדיסיפציה מצייתת ל-$\Delta U = \Won$ ($Q = 0$) בדיוק — מה שנכשל בדחיסה פתאומית הוא ש-$PV^\gamma$ קבוע.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          הכלילו ל-$M$ דחיסות אדיאבטיות פתאומיות בעלות יחס לחצים שווה של גז אידיאלי בעל $f$ דרגות חופש, שבהן כל שלב מכפיל את הלחץ החיצוני ב-$r = \alpha^{1/M}$ כדי להגיע ללחץ הסופי $P_f = \alpha P_1$ ($\alpha > 1$). גזרו את היחס המדויק $T_f^{(M)}/T_1$ ואת העבודה הכוללת $\Won^{(M)}$. הראו שבגבול $M \to \infty$ מתקבל חוק האדיאבטה הכמו-סטטית $T_f/T_1 = \alpha^{2/(f+2)} = \alpha^{(\gamma-1)/\gamma}$, ובדקו את הגבולות $M = 1$ ו-$\alpha \to 1$.
+        solution:
+          - kind: law
+            text: >-
+              עבור שלב מבודד תרמית אחד ($Q = 0$) מלחץ $P$ ללחץ חיצוני קבוע $rP$, מתקיים $\Delta U = \tfrac{f}{2}(rP V' - PV) = -rP(V' - V)$.
+          - kind: manipulation
+            text: >-
+              כינוס איברי $V'$ נותן $(\tfrac{f}{2} + 1)rP V' = (\tfrac{f}{2} + r)PV$, כך שכל שלב מכפיל את $PV$ — ולכן את $T$ — בגורם המדויק $(\tfrac{f}{2} + r)/(\tfrac{f}{2} + 1)$. חזרה על $M$ שלבים שווי-יחס עם $r = \alpha^{1/M}$ מעלה גורם זה בחזקת $M$. מכיוון ש-$Q = 0$, מתקיים $\Won^{(M)} = \Delta U = \tfrac{f}{2}P_1 V_1 (T_f^{(M)}/T_1 - 1)$.
+          - kind: formula
+            text: >-
+              $\dfrac{T_f^{(M)}}{T_1} = \left(\dfrac{\tfrac{f}{2} + \alpha^{1/M}}{\tfrac{f}{2} + 1}\right)^{\!M} \qquad \Won^{(M)} = \dfrac{f}{2}P_1 V_1\left[\left(\dfrac{\tfrac{f}{2} + \alpha^{1/M}}{\tfrac{f}{2} + 1}\right)^{\!M} - 1\right]$
+          - kind: substitution
+            text: >-
+              עבור $f = 3$, $\alpha = 4$, $P_1 V_1 = 1000\,\text{J}$: ב-$M = 1$ מקבלים $(1.5 + 4)/2.5 = 2.20$, $\Won = 1800\,\text{J}$; ב-$M = 2$ מקבלים $[(1.5 + 2)/2.5]^2 = 1.4^2 = 1.96$, $\Won = 1440\,\text{J}$; וב-$M \to \infty$ מקבלים $4^{2/5} = 1.7411$, $\Won = 1112\,\text{J}$.
+          - kind: limit
+            text: >-
+              כאשר $M \to \infty$, מתקיים $\alpha^{1/M} = e^{(\ln\alpha)/M} = 1 + (\ln\alpha)/M + O(M^{-2})$, ולכן $\dfrac{\tfrac{f}{2} + \alpha^{1/M}}{\tfrac{f}{2} + 1} = 1 + \dfrac{\ln\alpha}{(\tfrac{f}{2} + 1)M} + O(M^{-2})$. העלאה בחזקת $M$ נותנת $\exp\!\left(\dfrac{\ln\alpha}{\tfrac{f}{2} + 1}\right) = \alpha^{2/(f+2)} = \alpha^{(\gamma-1)/\gamma}$ שכן $\gamma = (f+2)/f$: האדיאבטה הכמו-סטטית מתקבלת כגבול של אינסוף שלבים בלתי הפיכים. עבור $\alpha \to 1$, מתקיים $T_f^{(M)}/T_1 \to 1$ ו-$\Won^{(M)} \to 0$ לכל $M$; עבור $M = 1$ הביטוי חוזר לנוסחה החד-שלבית.
+          - kind: units
+            text: >-
+              $\alpha$, $r$, $f$, $M$ ו-$T_f/T_1$ חסרי ממדים; $[P_1 V_1] = \text{J}$, ולכן $\Won^{(M)}$ בג'אול.
+          - kind: result
+            text: >-
+              $T_f^{(M)}/T_1 = [(\tfrac{f}{2} + \alpha^{1/M})/(\tfrac{f}{2} + 1)]^M$, יורד מונוטונית עם $M$ אל הגבול האדיאבטי הכמו-סטטי $\alpha^{(\gamma - 1)/\gamma}$ כאשר $M \to \infty$, מה שמוכיח שאדיאבטה כמו-סטטית היא הגבול של שלבים אינפיניטסימליים רבים.
+        rubric:
+          - text: >-
+              גזירת מקדם הטמפרטורה של שלב אחד $(\tfrac{f}{2} + r)/(\tfrac{f}{2} + 1)$ מתוך $\Delta U = -rP\Delta V$.
+            weight: 4
+          - text: >-
+              קבלת $T_f^{(M)}/T_1$ ו-$\Won^{(M)}$ עבור $M$ שלבים שווי-יחס ובדיקה מספרית עבור $M = 1, 2$.
+            weight: 3
+          - text: >-
+              חישוב קפדני של הגבול $M \to \infty$ באמצעות $\alpha^{1/M} = 1 + (\ln\alpha)/M + O(M^{-2})$ לשחזור $\alpha^{(\gamma - 1)/\gamma}$.
+            weight: 4
+          - text: >-
+              בדיקת הגבולות $\alpha \to 1$ ו-$M = 1$ ויחידות.
+            weight: 2
+
+  - id: Q-5-bagrut-3
+    type: bagrut
+    title: >-
+      מדויקות וגורם האינטגרציה עבור גז ואן דר ואלס
+    prompt: >-
+      מול אחד של גז ואן דר ואלס חד-אטומי (שיעור 2.1) מציית ל-$P = \dfrac{RT}{V - b_m} - \dfrac{a_m}{V^2}$ ובעל אנרגיה פנימית $U(T, V) = \tfrac32 RT - \dfrac{a_m}{V}$. בניגוד לגז אידיאלי, האנרגיה הפנימית שלו תלויה בנפח בגלל משיכה בין-מולקולרית ($a_m > 0$). קחו פרמטרים בסדר הגודל של $\text{CO}_2$, $a_m = 0.3640\,\text{Pa}\cdot\text{m}^6/\text{mol}^2$ ו-$b_m = 4.267 \times 10^{-5}\,\text{m}^3/\text{mol}$ (כשמתייחסים אליו כגז חד-אטומי לצורך חישוב זה), ושקלו התפשטות איזותרמית כמו-סטטית ב-$T = 350\,\text{K}$ מ-$V_1 = 0.500\,\text{L}$ אל $V_2 = 1.000\,\text{L}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-1]
+        prompt: >-
+          חשבו את השינוי באנרגיה הפנימית $\Delta U$ במהלך התפשטות איזותרמית זו, בג'אול.
+        answer: 364
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          ב-$T$ קבוע, $\Delta U = -a_m(1/V_2 - 1/V_1) = a_m(1/V_1 - 1/V_2) = 0.3640(2000 - 1000) = +364\,\text{J}$. הרחקת מולקולות המושכות זו את זו מגדילה את האנרגיה הפוטנציאלית שלהן גם ב-$T$ קבוע.
+        wrongFeedback: >-
+          חשבו את $U(T, V_2) - U(T, V_1)$ ב-$T$ קבוע באמצעות $V_1 = 5.00 \times 10^{-4}\,\text{m}^3$ ו-$V_2 = 1.00 \times 10^{-3}\,\text{m}^3$.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $\Delta U = 0$ לאורך איזותרמה מתקיים רק עבור גז *אידיאלי* ($a_m = 0$). כאן $U$ תלויה ב-$V$ דרך $-a_m/V$, ולכן $\Delta U = +364\,\text{J}$.
+          - value: -364
+            feedback: >-
+              בדקו את הסימן: $-a_m/V$ נעשה *פחות שלילי* כאשר $V$ גדל, ולכן $U$ גדלה ($\Delta U = +364\,\text{J}$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2, OBJ-5.1-3]
+        prompt: >-
+          חשבו את החום $Q$ הנקלט במהלך התפשטות איזותרמית כמו-סטטית זו, בג'אול. (השתמשו ב-$R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.)
+        answer: 2150
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V = \tfrac32 R\,\mathrm{d}T + \dfrac{RT}{V - b_m}\,\mathrm{d}V$: איברי $a_m/V^2$ מתבטלים! ב-$T$ קבוע, $Q = RT\ln\dfrac{V_2 - b_m}{V_1 - b_m} = (8.3145)(350)\ln(2.0933) = +2150\,\text{J}$.
+        wrongFeedback: >-
+          כתבו $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ ב-$T$ קבוע ובצעו אינטגרציה מ-$V_1$ עד $V_2$.
+        commonWrong:
+          - value: 2017
+            feedback: >-
+              זהו החום האיזותרמי של גז אידיאלי, $RT\ln 2 = 2017\,\text{J}$, המתעלם מהנפח המודר $b_m$.
+          - value: 1786
+            feedback: >-
+              זהו $|\Won| = 1786\,\text{J}$. מכיוון ש-$\Delta U = +364\,\text{J} \ne 0$, מתקיים $Q = \Delta U - \Won = 364 + 1786 = 2150\,\text{J}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-4]
+        prompt: >-
+          מדוע קבוע המשיכה $a_m$ נעלם לחלוטין מתבנית החום $\dbar Q(T, V)$ של גז ואן דר ואלס זה?
+        choices:
+          - text: >-
+              משום שאיבר האנרגיה הפנימית $(\partial U/\partial V)_T = +a_m/V^2$ מבטל את איבר לחץ המשיכה $-a_m/V^2$ בתוך $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$.
+            correct: true
+            feedback: >-
+              נכון. כל תוספת החום הדרושה כדי להפריד מולקולות מושכות ($\Delta U > 0$) מתאזנת בדיוק עם הלחץ הקטן יותר שהן מפעילות על הבוכנה ($|\Won|$ קטן באותם $364\,\text{J}$).
+          - text: >-
+              משום ש-$a_m$ קטן מספיק כדי להזניחו ב-$350\,\text{K}$.
+            feedback: >-
+              כאן $a_m$ תורם $364\,\text{J}$ הן ל-$\Delta U$ והן ל-$\Won$ (כ-$20\%$ מהעבודה) — הוא אינו מוזנח אלא מתבטל אלגברית וזהותית.
+          - text: >-
+              משום ש-$\dbar Q$ הופך לפונקציית מצב ברגע שכוללים את $a_m$.
+            feedback: >-
+              $\dbar Q = \tfrac32 R\,\mathrm{d}T + \dfrac{RT}{V - b_m}\,\mathrm{d}V$ עדיין לא מדויק: $\partial M/\partial V = 0 \ne R/(V - b_m) = \partial N/\partial T$.
+            misconception: MC-dq-dw-exact
+          - text: >-
+              משום ש-$\Delta U = 0$ לאורך כל איזותרמה של כל גז.
+            feedback: >-
+              כאן $\Delta U = +364\,\text{J} \ne 0$. רק לגז אידיאלי מתקיים $(\partial U/\partial V)_T = 0$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-5.1-1, OBJ-5.1-4]
+        prompt: >-
+          החל מ-$U(T, V) = \tfrac32 RT - a_m/V$ ומ-$P(T, V) = RT/(V - b_m) - a_m/V^2$, בנו את $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ בקואורדינטות $(T, V)$. הפעילו את מבחן הנגזרות המעורבות כדי להוכיח ש-$\dbar Q$ לא מדויק וש-$\dbar Q/T$ מדויק. בצעו אינטגרציה על $\dbar Q/T$ בין $(V_1, T_1)$ ל-$(V_2, T_2)$ לקבלת $\Delta S$, חשבו את $\Delta S$ עבור ההתפשטות שלעיל, ובדקו את הגבולות $b_m \to 0$ ו-$V_1 \to b_m^+$.
+        solution:
+          - kind: law
+            text: >-
+              החוק הראשון $\dbar Q = \mathrm{d}U - \dbar\Won = (\partial U/\partial T)_V\,\mathrm{d}T + [(\partial U/\partial V)_T + P]\,\mathrm{d}V$; תנאי המדויקות $(\partial M/\partial V)_T = (\partial N/\partial T)_V$.
+          - kind: manipulation
+            text: >-
+              $(\partial U/\partial T)_V = \tfrac32 R$ ו-$(\partial U/\partial V)_T = +a_m/V^2$, ולכן $(\partial U/\partial V)_T + P = RT/(V - b_m)$ ו-$\dbar Q = \tfrac32 R\,\mathrm{d}T + \dfrac{RT}{V - b_m}\,\mathrm{d}V$. עבור $\dbar Q$: $(\partial M/\partial V)_T = 0$ ואילו $(\partial N/\partial T)_V = R/(V - b_m) \ne 0$, מה שמוכיח אי-מדויקות. בחלוקה ב-$T$: $\dbar Q/T = \tfrac32(R/T)\,\mathrm{d}T + \dfrac{R}{V - b_m}\,\mathrm{d}V$, שבה $(\partial M_S/\partial V)_T = 0 = (\partial N_S/\partial T)_V$, מה שמוכיח מדויקות בתחום $T > 0, V > b_m$.
+          - kind: formula
+            text: >-
+              $\Delta S = \int \frac{\dbar Q}{T} = \frac{3}{2}R\ln\frac{T_2}{T_1} + R\ln\frac{V_2 - b_m}{V_1 - b_m}$
+          - kind: substitution
+            text: >-
+              ב-$T = 350\,\text{K}$ קבוע מ-$V_1 = 0.500\,\text{L}$ אל $V_2 = 1.000\,\text{L}$: $\Delta S = 8.3145\ln[(1000 - 42.67)/(500 - 42.67)] = 8.3145\ln(2.0933) = 6.142\,\text{J}/\text{K}$ (השוו לערך של גז אידיאלי, $R\ln 2 = 5.763\,\text{J}/\text{K}$: הנפח המודר מגדיל את יחס ההתפשטות של הנפח ה*פנוי* מ-$2.00$ ל-$2.09$). כמו כן $\Won = \Delta U - Q = 364 - 2150 = -1786\,\text{J}$.
+          - kind: limit
+            text: >-
+              כאשר $b_m \to 0$ (הגבול הדליל): $\Delta S \to \tfrac32 R\ln(T_2/T_1) + R\ln(V_2/V_1)$, ומשוחזר בדיוק שינוי האנטרופיה של גז אידיאלי מדוגמה 5 (בלי תלות ב-$a_m$). כאשר $V_1 \to b_m^+$: הנפח הפנוי $V_1 - b_m \to 0$ ו-$\Delta S \to +\infty$, מה שמסמן את גבול האריזה הצפופה שבו מודל ואן דר ואלס קורס.
+          - kind: units
+            text: >-
+              $[b_m] = \text{m}^3/\text{mol} = [V]$ עבור $1\,\text{mol}$, ולכן $(V_2 - b_m)/(V_1 - b_m)$ חסר ממדים; $[R] = \text{J}/(\text{mol}\cdot\text{K})$ נותן את $\Delta S$ ביחידות $\text{J}/\text{K}$ עבור $1\,\text{mol}$.
+          - kind: result
+            text: >-
+              $\dbar Q = \tfrac32 R\,\mathrm{d}T + \frac{RT}{V - b_m}\,\mathrm{d}V$ לא מדויק; $1/T$ הוא שוב גורם אינטגרציה, ונותן $\Delta S = \tfrac32 R\ln(T_2/T_1) + R\ln[(V_2 - b_m)/(V_1 - b_m)] = 6.142\,\text{J}/\text{K}$ כאן.
+        rubric:
+          - text: >-
+              חישוב $\mathrm{d}U$ ו-$\dbar Q = \tfrac32 R\,\mathrm{d}T + \frac{RT}{V - b_m}\,\mathrm{d}V$, תוך הצגת ההתבטלות המדויקת של $a_m/V^2$.
+            weight: 3
+          - text: >-
+              הפעלת מבחן הנגזרות המעורבות הן על $\dbar Q$ (לא מדויק) והן על $\dbar Q/T$ (מדויק).
+            weight: 4
+          - text: >-
+              אינטגרציה של $\dbar Q/T$ לקבלת $\Delta S$ וחישוב מדויק של $6.142\,\text{J}/\text{K}$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($b_m \to 0$ ו-$V_1 \to b_m^+$) ויחידות.
+            weight: 3
+
+  - id: Q-5-bagrut-4
+    type: bagrut
+    title: >-
+      אינטגרציה נומרית של התפשטות עקומה ומלכודת הסבילות
+    prompt: >-
+      גז אידיאלי מתפשט באופן כמו-סטטי מ-$V_1 = 10.0\,\text{L}$ אל $V_2 = 30.0\,\text{L}$ לאורך עקומת החזקה $P(V) = P_1(V_1/V)^{1.25}$, החל מ-$P_1 = 100\,\text{kPa}$ ($P_1 V_1 = 1000\,\text{J}$). סימולציה דוגמת את העקומה ב-$n$ נקודות נפח במרווחים שווים ומחשבת את האינטגרל $\Won = -\int_{V_1}^{V_2} P\,\mathrm{d}V$ באמצעות כלל הטרפזים. ב-$n = 17$ נקודות ($16$ מרווחים), השגיאה היחסית היא $\varepsilon(17) = 1.548 \times 10^{-3}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          חשבו את העבודה המדויקת $\Won = -\int_{V_1}^{V_2} P_1(V_1/V)^{1.25}\,\mathrm{d}V$, בג'אול.
+        answer: -961
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Won = \dfrac{P_1 V_1}{1.25 - 1}\left[(1/3)^{0.25} - 1\right] = 4000(0.75984 - 1) = -960.7\,\text{J}$.
+        wrongFeedback: >-
+          בצעו אינטגרציה: $-P_1 V_1^{1.25} \int_{V_1}^{V_2} V^{-1.25}\,\mathrm{d}V = \dfrac{P_1 V_1}{0.25}\big[(V_1/V_2)^{0.25} - 1\big]$.
+        commonWrong:
+          - value: 961
+            feedback: >-
+              הסימן הפוך: הגז מתפשט מ-$10\,\text{L}$ ל-$30\,\text{L}$, ולכן $\Won < 0$ ($-961\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+          - value: -1099
+            feedback: >-
+              זו העבודה האיזותרמית $-1000\ln 3 = -1099\,\text{J}$ (מעריך $1$). מכיוון ש-$1.25 > 1$, העקומה יורדת מהר יותר וכולאת פחות שטח ($-961\,\text{J}$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-5.1-2]
+        prompt: >-
+          באמצעות ההתכנסות מסדר שני של כלל הטרפזים, נבאו את השגיאה היחסית $\varepsilon(257)$ על $n = 257$ נקודות ($256$ מרווחים), ביחידות של $10^{-6}$ (לדוגמה, הזינו `6.05` עבור $6.05 \times 10^{-6}$).
+        answer: 6.05
+        unit: 10^-6
+        tolerance: 0.05
+        correctFeedback: >-
+          עידון מ-$16$ ל-$256$ מרווחים מגדיל את מספר המרווחים פי $16$, ולכן מחלק את השגיאה ב-$16^2 = 256$: $1.548 \times 10^{-3} / 256 = 6.05 \times 10^{-6}$ (השגיאה המדויקת המחושבת ב-`paths.ts` היא $6.06 \times 10^{-6}$).
+        wrongFeedback: >-
+          השגיאה של כלל הטרפזים פרופורציונית ל-$h^2 \propto (n - 1)^{-2}$. חלקו את $1.548 \times 10^{-3}$ ב-$(256/16)^2 = 256$, ובטאו ביחידות של $10^{-6}$.
+        commonWrong:
+          - value: 96.8
+            feedback: >-
+              חילקתם ב-$16$ במקום ב-$16^2 = 256$, מתוך הנחה של התכנסות מסדר ראשון ולא מסדר שני.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          עבור דגימה מיקרוסקופית של $N = 1000$ חלקיקים ב-$300\,\text{K}$ ($P_1 V_1 = 4.14 \times 10^{-18}\,\text{J}$), בדיקה אוטומטית בודקת תלות במסלול באמצעות השאלה `abs(W_route1 - W_route2) > 1e-12`. מה קורה, ומדוע?
+        choices:
+          - text: >-
+              הבדיקה מסיקה בטעות ששני המסלולים נתנו אותה עבודה, משום ש-$10^{-18}\,\text{J}$ קטן בשישה סדרי גודל מהסבילות המוחלטת $10^{-12}\,\text{J}$; הבדיקה חייבת להשוות הפרשים יחסיים.
+            correct: true
+            feedback: >-
+              נכון. שתי העבודות שונות בשבר גדול (למשל $44\%$ בין איזוברה-איזוכורה לבין איזותרמה), אך ההפרש המוחלט ביניהן הוא $\sim 10^{-18}\,\text{J} \ll 10^{-12}\,\text{J}$. יש לבדוק תמיד באמצעות שגיאה יחסית $|a - b|/|b|$.
+          - text: >-
+              הבדיקה עוברת בקלות, משום שלדיוק כפול בתקן ⁦IEEE⁩ יש $16$ ספרות של דיוק.
+            feedback: >-
+              דיוק כפול מייצג $10^{-18}$ במדויק — הכשל אינו בדיוק נקודה צפה, אלא בשימוש בסבילות *מוחלטת* של $10^{-12}$ על מספרים בסדר גודל של $10^{-18}$.
+          - text: >-
+              התלות במסלול אכן נעלמת עבור מספר קטן של חלקיקים $N$, ולכן הבדיקה צודקת פיזיקלית.
+            feedback: >-
+              ההפרש היחסי בין שני מסלולים תלוי בצורת המסלולים בלבד ולעולם לא ב-$N$: הוא זהה עבור $1000$ חלקיקים ועבור מול.
+          - text: >-
+              הבדיקה נכשלת משום שאי אפשר לבצע אינטגרציה בכלל הטרפזים עבור $N = 1000$ חלקיקים.
+            feedback: >-
+              כלל הטרפזים עובד באופן זהה בכל קנה מידה; רק ההשוואה בעזרת סבילות מוחלטת שגויה.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-5.1-2, OBJ-5.1-3, OBJ-5.1-5]
+        prompt: >-
+          עבור גז אידיאלי חד-אטומי ($f = 3$) העובר תהליך כמו-סטטי לאורך העקומה $P(V) = P_1(V_1/V)^k$ ($k \ne 1$) מ-$V_1$ אל $r V_1$ ($r > 1$), גזרו את $\Won$, $\Delta U$ ו-$Q$ באמצעות $P_1 V_1$, $r$ ו-$k$. הראו לאילו ערכים של $k$ נכנס חום לגז ($Q > 0$) במהלך ההתפשטות ולאילו ערכים יוצא חום ($Q < 0$). בדקו את הגבולות $k \to 0$, $k \to 1$ ו-$k \to 5/3$, ואמתו ש-$k = 1.25$ נמצא בין האיזותרמה לאדיאבטה.
+        solution:
+          - kind: law
+            text: >-
+              $\Won = -\int_{V_1}^{rV_1} P\,\mathrm{d}V$, $\Delta U = \tfrac32(P_2 V_2 - P_1 V_1)$, ו-$Q = \Delta U - \Won$.
+          - kind: manipulation
+            text: >-
+              מכיוון ש-$P_2 = P_1 r^{-k}$, מתקיים $P_2 V_2 = P_1 V_1 r^{1-k}$. אינטגרציה של $-P_1 V_1^k V^{-k}$ נותנת $\Won = \dfrac{P_1 V_1}{k - 1}(r^{1-k} - 1)$, ואילו $\Delta U = \tfrac32 P_1 V_1(r^{1-k} - 1)$. בחיסור: $Q = \Delta U - \Won = P_1 V_1(r^{1-k} - 1)\left(\dfrac{3}{2} - \dfrac{1}{k - 1}\right) = P_1 V_1(r^{1-k} - 1)\dfrac{3k - 5}{2(k - 1)}$.
+          - kind: formula
+            text: >-
+              $\Won = \frac{P_1 V_1}{k - 1}(r^{1-k} - 1) \qquad \Delta U = \frac{3}{2}P_1 V_1(r^{1-k} - 1) \qquad Q = P_1 V_1\frac{3k - 5}{2(k - 1)}(r^{1-k} - 1)$
+          - kind: substitution
+            text: >-
+              עבור $r > 1$: כאשר $k > 1$, מתקיים $r^{1-k} - 1 < 0$ ו-$k - 1 > 0$, ולכן ל-$Q$ סימן הפוך מזה של $3k - 5$: $Q > 0$ עבור $k < 5/3$ ו-$Q < 0$ עבור $k > 5/3$. כאשר $k < 1$, גם $r^{1-k} - 1 > 0$ וגם $k - 1 < 0$ מחליפים סימן, כך ש-$3k - 5 < 0$ נותן שוב $Q > 0$. לפיכך $Q > 0$ לכל $k < 5/3$ ו-$Q < 0$ לכל $k > 5/3$. ב-$k = 1.25$, $r = 3$, $P_1 V_1 = 1000\,\text{J}$: $\Won = -961\,\text{J}$, $\Delta U = -360\,\text{J}$, $Q = +600\,\text{J} > 0$: הגז מתקרר ($\Delta U < 0$) ובכל זאת קולט חום ($Q > 0$), באמצע הדרך בין איזותרמה ($\Delta U = 0$) לבין אדיאבטה ($Q = 0$).
+          - kind: limit
+            text: >-
+              $k \to 0$: $P$ קבוע, $\Won = -P_1 V_1(r - 1)$, $\Delta U = \tfrac32 P_1 V_1(r - 1)$, $Q = \tfrac52 P_1 V_1(r - 1)$ (איזוברה). $k \to 1$: $(r^{1-k} - 1)/(k - 1) \to -\ln r$, ולכן $\Won \to -P_1 V_1\ln r$, $\Delta U \to 0$, $Q \to +P_1 V_1\ln r$ (איזותרמה). $k \to 5/3$: $3k - 5 = 0$, ולכן $Q = 0$ זהותית ו-$\Delta U = \Won$ (אדיאבטה חד-אטומית).
+          - kind: units
+            text: >-
+              $[P_1 V_1] = \text{J}$; $r$ ו-$k$ חסרי ממדים, ולכן $\Won$, $\Delta U$ ו-$Q$ כולם בג'אול.
+          - kind: result
+            text: >-
+              $\Won = \frac{P_1 V_1}{k - 1}(r^{1-k} - 1)$, $\Delta U = \frac32 P_1 V_1(r^{1-k} - 1)$, $Q = P_1 V_1\frac{3k - 5}{2(k - 1)}(r^{1-k} - 1)$; חום נכנס ($Q > 0$) לכל $k < 5/3$ ויוצא ($Q < 0$) לכל $k > 5/3$, כאשר $k = 1.25$ יושב בבירור בין האיזותרמה ($k = 1$) לבין האדיאבטה ($k = 5/3$).
+        rubric:
+          - text: >-
+              גזירה סמלית של $\Won$, $\Delta U$ ו-$Q$ עבור $k \ne 1$ ו-$r > 1$ כלליים.
+            weight: 4
+          - text: >-
+              קביעת גבול הסימן המדויק $k = 5/3$ ($Q > 0$ עבור $k < 5/3$, $Q < 0$ עבור $k > 5/3$) וחישוב עבור $k = 1.25$.
+            weight: 3
+          - text: >-
+              בדיקת כל שלושת הגבולות המצוינים ($k \to 0$ איזוברה, $k \to 1$ איזותרמה באמצעות פיתוח טיילור, $k = 5/3$ אדיאבטה).
+            weight: 4
+          - text: >-
+              ציון ברור של עקביות ממדית ושל המשמעות הפיזיקלית הסופית.
+            weight: 2

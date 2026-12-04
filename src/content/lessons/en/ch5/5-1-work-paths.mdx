@@ -1,0 +1,503 @@
+---
+lang: en
+id: '5.1'
+chapter: 5
+order: 1
+title: 'Same start, same finish, different bill: work and paths'
+subtitle: Two routes between the same endpoints leave the gas in the exact same state yet cost different amounts of work and heat; the first law ties the two path functions to one state function, and a slammed piston shows when the area under a curve stops being work
+minutes: 120
+objectives:
+  - id: OBJ-5.1-1
+    text: Distinguish state functions from path functions, and identify which of U, Q, W is which.
+  - id: OBJ-5.1-2
+    text: Compute the work done on a gas along an arbitrary quasistatic path as W_on = −∫P dV.
+  - id: OBJ-5.1-3
+    text: Apply the first law dU = δQ + δW_on with a consistent sign convention.
+  - id: OBJ-5.1-4
+    text: Explain why δQ and δW are inexact differentials while dU is exact.
+  - id: OBJ-5.1-5
+    text: Contrast quasistatic and irreversible processes, and say when the area under a P–V curve is the work.
+prerequisites: ['0.1', '2.1', '4.1']
+figures: [fig-5-1a, fig-5-1b]
+---
+
+import PvPaths from '~/sims/PvPaths.astro';
+import PvCycle from '~/sims/PvCycle.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-5-1a"
+  n="5.1a"
+  caption="Quasistatic paths in the $P$–$V$ plane for one mole of monatomic ideal gas ($f = 3$, $\gamma = 5/3$), computed live from the ported path library. State $A$ is $(10.0\,\text{L}, 200\,\text{kPa})$ and state $B$ is $(20.0\,\text{L}, 100\,\text{kPa})$, both on the $240.5\,\text{K}$ isotherm. Left: the routes from $A$ to $B$ — the isotherm, the upper two-leg route (isobar then isochore), the lower two-leg route (isochore then isobar), and an editable two-leg route through a movable waypoint $C$ — plus the quasistatic adiabat from $A$ to $20.0\,\text{L}$ (ending at $63.0\,\text{kPa}$, $151.5\,\text{K}$). The area beneath the active route is shaded, and a dot traces the gas along it. Right: the energy ledger accumulating along the active route — $\Won$, $\Delta U$ and $Q$ — beside the isothermal reference. The readout reports the active route's $\Won$, $\Delta U$, $Q$, and its difference from the isotherm."
+  figure={PvPaths}
+  figureProps={{ active: 'isobar-first', showAll: false, trace: 1, midV: 0.5, midP: 1.35, tasks: ['compare-routes', 'custom-path', 'adiabat', 'first-law'] }}
+>
+
+<Hook title="Same start, same finish, different bill">
+
+Take a gas in a cylinder closed by a piston. Its equilibrium state is fixed by two numbers — say its pressure and its volume (<LessonLink id="2.1" anchor="postulate">the state postulate</LessonLink>). Move it from state $A$ to state $B$, and you might expect the bill for the trip to be fixed too. Twenty litres of gas at $100\,\text{kPa}$ is twenty litres of gas at $100\,\text{kPa}$, however it got there.
+
+That expectation is wrong, and the way in which it is wrong organises the whole of thermodynamics.
+
+Two engineers each take one mole of the same gas from $A = (10.0\,\text{L}, 200\,\text{kPa})$ to $B = (20.0\,\text{L}, 100\,\text{kPa})$. The first lets it expand slowly at constant pressure to $20.0\,\text{L}$, then cools it at constant volume down to $100\,\text{kPa}$. The second lets it expand slowly while holding its temperature fixed at $240.5\,\text{K}$. Both end with the exact same gas in the exact same state: same pressure, same volume, same temperature, same internal energy. Yet the first engineer's gas delivered $2000\,\text{J}$ of work and absorbed $2000\,\text{J}$ of heat, while the second's delivered $1386\,\text{J}$ and absorbed $1386\,\text{J}$.
+
+If the gas ends up in an identical state either way, how can the work and heat differ? And if they differ, in what sense is heat "contained" in the gas at all? The answer forces a distinction that everyday language blurs: some quantities describe *where a system is*, and others describe *what happened to it*. In <LessonLink id="0.1" anchor="exact-inexact">lesson 0.1</LessonLink> you met its mathematical form as exact versus inexact differentials. Here it becomes physics.
+
+</Hook>
+
+<Predict
+  id="pred-5-1"
+  prompt="A gas in a cylinder is compressed suddenly by slamming a piston down with a constant external force. Is the work done on the gas equal to the area under a curve in the P–V plane?"
+  choices={[
+    'Yes: work is always the area under the P–V curve, because that is the definition of thermodynamic work.',
+    'No: during a sudden slam the gas has no single equilibrium pressure, so there is no P–V curve for the gas; the work is −∫P_ext dV.',
+    'Yes, provided the gas starts in equilibrium and settles back to equilibrium at the end.',
+    'No: work is only defined for slow, reversible processes.',
+  ]}
+  answer={1}
+>
+
+Hold on to your answer. Spread 5.1a first builds the slow, quasistatic integral; spread 5.1b then slams the piston and compares the two.
+
+</Predict>
+
+<Explore title="Different routes, one destination">
+
+<Step fig="fig-5-1a" set={{ active: 'isobar-first', showAll: false, trace: 1 }} id="two-routes">
+
+Figure 5.1a starts with the two engineers' routes between $A = (10.0\,\text{L}, 200\,\text{kPa})$ and $B = (20.0\,\text{L}, 100\,\text{kPa})$. On the upper two-leg route — expand at constant pressure, then cool at constant volume — the shaded area is a rectangle of height $200\,\text{kPa}$ and width $10.0\,\text{L}$: $\Won = -2000\,\text{J}$. Switch to the isotherm: the pressure falls as $1/V$ while the gas expands, so the shaded area is smaller, $\Won = -1386\,\text{J}$. Drag the trace slider along each route and watch the bars on the right: $\Won$ and $Q$ end at different heights, while $\Delta U$ ends at $0$ on both.
+
+</Step>
+
+<Step fig="fig-5-1a" set={{ active: 'isochore-first', showAll: true, trace: 1 }} id="three-routes">
+
+Now show all three routes between $A$ and $B$, and select the lower two-leg route: cool at constant volume first, then expand at the lower pressure $100\,\text{kPa}$. That gives $\Won = -1000\,\text{J}$ — half the upper route's bill, for the exact same final state. All three share $\Delta U = 0$, because $A$ and $B$ sit on the same isotherm, and on every one of them $Q = -\Won$ exactly.
+
+</Step>
+
+<Step fig="fig-5-1a" set={{ active: 'custom', showAll: false, trace: 1, midV: 0.5, midP: 1.35 }} id="custom-route">
+
+Switch to the custom route and move the waypoint $C$ anywhere in the $P$–$V$ plane. With $V_C = 15.0\,\text{L}$, raising $P_C$ above $250\,\text{kPa}$ (here $270\,\text{kPa}$, giving $\Won = -2100\,\text{J}$) makes the gas deliver *more* work to its surroundings than even the isobar-first route ($-2000\,\text{J}$); lowering $P_C$ makes it deliver less. You can even find two visibly different routes with the same shaded area — and the same work — while at the finish $\Delta U$ stays at zero.
+
+</Step>
+
+<Step fig="fig-5-1a" set={{ active: 'adiabat', showAll: false, trace: 1 }} id="adiabat-compare">
+
+Now compare two expansions from $A$ to $20.0\,\text{L}$: the isotherm and the <Term id="adiabatic">adiabatic</Term> curve ($\dbar Q = 0$). Along the adiabat no heat enters to hold the temperature up, so as the gas pushes the piston out it pays out of its own internal energy: the temperature drops from $240.5\,\text{K}$ to $151.5\,\text{K}$ and the pressure drops faster, to $63.0\,\text{kPa}$ instead of $100\,\text{kPa}$. The adiabat is steeper than the isotherm and encloses less area: $\Won = -1110\,\text{J}$, $\Delta U = -1110\,\text{J}$, and $Q = 0$. "Adiabatic" constrains heat, not temperature.
+
+</Step>
+
+<Lab notebook="05-work-paths" />
+
+</Explore>
+
+<Explain title="The first law and quasistatic work" id="first-law-work">
+
+<Step fig="fig-5-1a" set={{ active: 'isotherm', showAll: false, trace: 0.65 }} id="sign-convention">
+
+**System, boundary, and sign convention.** The system is the gas inside the cylinder; the piston is the moving boundary. Everywhere in this course, without exception, the <Term id="first-law">first law of thermodynamics</Term> is written with the <Term id="sign-convention">sign convention</Term> of <LessonLink id="0.1" anchor="work-sign">lesson 0.1</LessonLink>:
+
+<Formula tex="\mathrm{d}U = \dbar Q + \dbar\Won" label="The first law of thermodynamics: heat into the system and work done on it are both positive" />
+
+Here $\dbar Q > 0$ when heat flows *into* the gas, and $\dbar\Won > 0$ when <Term id="work">work</Term> is done *on* the gas. Compressing a gas puts energy in ($\Won > 0$); letting it expand takes energy out ($\Won < 0$).
+
+<Note kind="warn">
+
+Many textbooks write $\mathrm{d}U = \dbar Q - \dbar W$, where $W$ is work done *by* the system. Both conventions are consistent; mixing them in one calculation is not. Whenever you read a formula elsewhere, check its sign convention before touching a number.
+
+</Note>
+
+**Work in a small displacement.** Suppose the piston moves slowly enough that the gas stays in equilibrium at every instant — a <Term id="quasistatic">quasistatic process</Term>. Then the gas has a single well-defined pressure $P$, and it pushes on the piston of area $A$ with force $PA$. Pushing the piston inward by $\mathrm{d}x$ requires work $PA\,\mathrm{d}x$ on the gas; since the volume changes by $\mathrm{d}V = -A\,\mathrm{d}x$, we have $\dbar\Won = -P\,\mathrm{d}V$. Integrating along a quasistatic path from $V_1$ to $V_2$:
+
+<Formula tex="\dbar\Won = -P\,\mathrm{d}V \qquad \Won = -\int_{V_1}^{V_2} P\,\mathrm{d}V" label="Quasistatic compression–expansion work done on a gas" />
+
+Everything hinges on that innocent-looking $P$ inside the integral. Writing the gas's own pressure there already assumes the gas *has* one at every point along the way — the quasistatic condition.
+
+</Step>
+
+<Step fig="fig-5-1a" set={{ active: 'isobar-first', showAll: true, trace: 1 }} id="route-formulas">
+
+**Why the integral depends on the route.** Pressure is not a fixed function of volume alone; it depends on what else you hold fixed while $V$ changes. Along an <Term id="isotherm">isotherm</Term>, $P = N\kB T / V$. Along an <Term id="isobaric">isobaric</Term> leg, $P$ is constant. Along an <Term id="isochoric">isochoric</Term> leg, $\mathrm{d}V = 0$ so no work is done. Along a quasistatic adiabat of an ideal gas, $PV^\gamma$ is constant, where $\gamma = C_P/C_V = 1 + 2/f$ is the <Term id="adiabatic-index">adiabatic index</Term> ($5/3$ for a monatomic gas in three dimensions). Evaluating $-\int P\,\mathrm{d}V$ on each gives:
+
+<Formula tex="\Won^{\mathrm{iso}} = -N\kB T\ln\frac{V_2}{V_1} \qquad \Won^{\mathrm{bar}} = -P(V_2 - V_1) \qquad \Won^{\mathrm{ad}} = \frac{P_2 V_2 - P_1 V_1}{\gamma - 1}" label="Quasistatic work along an isotherm, an isobar, and an adiabat of an ideal gas" />
+
+For $V_2 = 2V_1$ on the isotherm of figure 5.1a, the isothermal work is $-N\kB T\ln 2 \approx -0.693\,N\kB T$ ($-1386\,\text{J}$), while the upper two-leg route gives $-P_1(V_2 - V_1) = -N\kB T$ ($-2000\,\text{J}$) — larger by a factor $1/\ln 2 = 1.443$, or $44.3\%$ more work for the exact same final state. The lower two-leg route gives $-P_2(V_2 - V_1) = -\tfrac12 N\kB T$ ($-1000\,\text{J}$).
+
+</Step>
+
+</Explain>
+
+<Explain title="State functions and path functions" id="state-vs-path">
+
+<Step fig="fig-5-1a" set={{ active: 'isotherm', showAll: true, trace: 1 }} id="exact-inexact">
+
+**The distinction.** For an ideal gas, <LessonLink id="4.1" anchor="derive">lesson 4.1</LessonLink> gave $U = \tfrac{f}{2}N\kB T = \tfrac{f}{2}PV$: a function of the state alone. Its change between any two equilibrium states ignores everything that happened in between:
+
+<Formula tex="\Delta U = \frac{f}{2}(P_2 V_2 - P_1 V_1) \qquad Q = \Delta U - \Won" label="Ideal-gas internal energy change and the first law solved for heat" />
+
+A <Term id="state-function">state function</Term> ($U$, $T$, $P$, $V$, $S$) has a definite value in each equilibrium state, so its change depends only on the endpoints and vanishes around any closed loop ($\oint \mathrm{d}U = 0$); its differential is an <Term id="exact-differential">exact differential</Term>. A <Term id="path-function">path function</Term> ($Q$, $\Won$) is defined only for a process, not for a state; its differential is an <Term id="inexact-differential">inexact differential</Term>, written $\dbar$ rather than $\mathrm{d}$ as a permanent warning that there is no function $Q(P, V)$ whose difference gives the heat transferred.
+
+That is why "the heat contained in this gas" is not merely imprecise but meaningless. A gas contains internal energy; heat and work are the two channels by which energy crosses its boundary. Asking how much heat is in a gas is like asking how much of a lake's water arrived by river rather than rain, or asking whether a bank balance of $100$ consists of $300$ of deposits and $-200$ of withdrawals, or asking how much "distance walked" is stored at a mountain summit. Since $\Delta U$ is pinned by the endpoints while $\Won$ varies with the route, the first law forces $Q = \Delta U - \Won$ to vary by the exact compensating amount.
+
+<Note kind="note">
+
+**Definition versus model assumption.** $\Won = -\int P\,\mathrm{d}V$ is exact for a quasistatic process: it is the *definition* of mechanical work applied to a gas with a well-defined pressure. By contrast, $U = U(T)$ alone is a *model assumption* of the ideal gas. For a real gas, pulling molecules apart against their mutual attraction costs energy, so $U$ depends on volume as well as temperature — yet $U$ is still a state function, and $\Delta U$ still depends only on the endpoints.
+
+</Note>
+
+</Step>
+
+<Step fig="fig-5-1a" set={{ active: 'custom', showAll: false, trace: 1, midV: 0.35, midP: 0.7 }} id="exactness">
+
+**Why $\dbar Q$ is inexact, and what $1/T$ fixes.** In the $(V, T)$ plane, substituting $\mathrm{d}U = \tfrac{f}{2}N\kB\,\mathrm{d}T$ and $\dbar\Won = -(N\kB T/V)\,\mathrm{d}V$ into the first law gives the quasistatic heat as a <Term id="differential-form">differential form</Term>:
+
+<Formula tex="\dbar Q = \frac{f}{2}N\kB\,\mathrm{d}T + \frac{N\kB T}{V}\,\mathrm{d}V \qquad \frac{\dbar Q}{T} = \frac{f}{2}\frac{N\kB}{T}\,\mathrm{d}T + \frac{N\kB}{V}\,\mathrm{d}V" label="Heat is an inexact differential form; dividing by T makes it exact" />
+
+Apply <LessonLink id="0.1" anchor="mixed-partials">lesson 0.1's mixed-partials criterion</LessonLink>, $\partial M_Q/\partial V = \partial N_Q/\partial T$, to $\dbar Q = M_Q\,\mathrm{d}T + N_Q\,\mathrm{d}V$:
+
+$$
+\left(\frac{\partial}{\partial V}\frac{f}{2}N\kB\right)_T = 0 \;\ne\; \frac{N\kB}{V} = \left(\frac{\partial}{\partial T}\frac{N\kB T}{V}\right)_V
+$$
+
+The test fails, and by the exact amount that makes heat depend on the route. No function $Q(V, T)$ exists. Yet dividing by $T$ — multiplying by the <Term id="integrating-factor">integrating factor</Term> $1/T$ — turns the two coefficients into a function of $T$ alone and a function of $V$ alone, so both cross-derivatives vanish ($0 = 0$). The inexact $\dbar Q$ becomes an exact differential of a new state function, the <Term id="entropy">entropy</Term>, $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$. Module 7 shows that $1/T$ works not only for an ideal gas but for every substance, as a consequence of the second law.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-5-1b"
+  n="5.1b"
+  caption="Cycles, sudden compression, and quadrature convergence, computed live from the ported path library. Cycle view: a rectangular cycle between $V_1 = 10\,\text{L}$, $V_2$ and $P_2 = 100\,\text{kPa}$, $P_1$, traversed clockwise (engine, $\Won < 0$) or counter-clockwise (refrigerator, $\Won > 0$), with the enclosed area shaded on the left and the cumulative $\Won$, $\Delta U$ and $Q$ around the four legs plotted on the right — $\Delta U$ returns to $0$ while $\Won$ and $Q$ finish at opposite signs of the enclosed area ($\mp$ clockwise, $\pm$ counter-clockwise). Sudden view: thermally insulated compression from $(10\,\text{L}, 200\,\text{kPa})$ under constant external pressure $P_{\mathrm{ext}}$ to mechanical equilibrium $V_f$, compared with a quasistatic adiabat to the same $V_f$ — no equilibrium $P(V)$ curve exists during the slam, and the extra work raises the final temperature. Quadrature view: the trapezoid chords on the isotherm for $n$ sample points (left) and the log–log relative error against $n - 1$ intervals with the $h^2$ reference line (right)."
+  figure={PvCycle}
+  figureProps={{ view: 'cycle', direction: 'cw', vRatio: 2, pRatio: 2, trace: 1, pExtRatio: 3, nPoints: 17, tasks: ['cycle-sign', 'sudden-compare', 'quadrature-order'] }}
+>
+
+<Explain title="Cycles: why engines can exist" id="cycles">
+
+<Step fig="fig-5-1b" set={{ view: 'cycle', direction: 'cw', vRatio: 2, pRatio: 2, trace: 1 }} id="cycle-cw">
+
+**Going round in a loop.** Take the gas clockwise around the rectangle with corners $(V_1, P_1)$, $(V_2, P_1)$, $(V_2, P_2)$, $(V_1, P_2)$, where $V_2 > V_1$ and $P_1 > P_2$. It returns to its exact starting state, so every state function returns to its value: $\oint \mathrm{d}U = 0$. Watch the green $\Delta U$ curve in the right-hand plot of figure 5.1b: it climbs to $+3000\,\text{J}$ on the upper isobar, drops back to $0$ on the right isochore, dips to $-1500\,\text{J}$ on the lower isobar, and climbs back to $0$ on the left isochore.
+
+Work does not. The gas expands at the high pressure $P_1$ (doing work $-P_1\Delta V$ on the gas) and is compressed back at the lower pressure $P_2$ ($+P_2\Delta V$); the two isochores do no work. Adding the four legs:
+
+<Formula tex="\oint \mathrm{d}U = 0 \qquad \Won^{\mathrm{cw}} = -(P_1 - P_2)(V_2 - V_1) \qquad Q^{\mathrm{cw}} = -\Won^{\mathrm{cw}}" label="A closed thermodynamic cycle: internal energy returns to zero while net work equals minus the enclosed area (clockwise)" />
+
+For $P_1 = 200\,\text{kPa}$, $P_2 = 100\,\text{kPa}$, $V_1 = 10\,\text{L}$ and $V_2 = 20\,\text{L}$, the enclosed area is $1000\,\text{J}$: $\Won = -1000\,\text{J}$ and $Q = +1000\,\text{J}$. A clockwise <Term id="thermodynamic-cycle">thermodynamic cycle</Term> absorbs net heat and delivers net work to its surroundings — that is a heat engine, and module 7 is built on this enclosed area.
+
+</Step>
+
+<Step fig="fig-5-1b" set={{ view: 'cycle', direction: 'ccw', vRatio: 2, pRatio: 2, trace: 1 }} id="cycle-ccw">
+
+**Reversing the loop.** Switch figure 5.1b to counter-clockwise. Now the gas expands along the lower pressure $P_2$ and is compressed back along the higher pressure $P_1$. The enclosed area has the same size, $1000\,\text{J}$, and the opposite sign: $\Won = +1000\,\text{J}$ and $Q = -1000\,\text{J}$. Net work is done *on* the gas, and net heat is rejected from it — the cycle of a refrigerator or heat pump. In either direction, a cycle exists only because $\dbar Q$ and $\dbar\Won$ are inexact while $\mathrm{d}U$ is exact.
+
+</Step>
+
+<Step fig="fig-5-1b" set={{ view: 'cycle', direction: 'cw', vRatio: 2.5, pRatio: 2.5, trace: 1 }} id="other-work">
+
+**Not just pistons.** The structure of $\dbar\Won = -P\,\mathrm{d}V$ — an <Term id="intensive">intensive</Term> generalised force times the differential of an <Term id="extensive">extensive</Term> displacement — recurs across physics. Stretching a liquid film of surface tension $\sigma$ by area $\mathrm{d}A$ does work $+\sigma\,\mathrm{d}A$ on the film; pushing charge $\mathrm{d}q$ into a battery of emf $\mathcal{E}$ does work $+\mathcal{E}\,\mathrm{d}q$ on it; increasing the magnetic moment $\mathbf{m}$ of a magnetic sample in an applied field $\mathbf{B}$ does work $+\mathbf{B}\cdot\mathrm{d}\mathbf{m}$ on the sample. In every case work is a path function and the first law pairs it with heat to give the exact $\mathrm{d}U$.
+
+</Step>
+
+</Explain>
+
+<Explain title="Quasistatic, irreversible, and reversible" id="irreversible">
+
+<Step fig="fig-5-1b" set={{ view: 'sudden', pExtRatio: 3 }} id="sudden-piston">
+
+**Slamming the piston.** Switch figure 5.1b to the sudden view. Now the cylinder is thermally insulated ($Q = 0$) and a constant <Term id="external-pressure">external pressure</Term> $P_{\mathrm{ext}} = 3P_1 = 600\,\text{kPa}$ is slammed onto the piston from $(10.0\,\text{L}, 200\,\text{kPa})$ until the gas settles at mechanical equilibrium, $P_f = P_{\mathrm{ext}}$. During the slam the gas near the piston is compressed before the far wall knows anything has happened: waves and turbulence cross the cylinder, the gas has no single internal pressure $P$, and there is *no curve in the $P$–$V$ plane* to integrate under.
+
+What remains exact is the work done at the moving boundary by the external pressure:
+
+<Formula tex="\Won = -\int_{V_1}^{V_2} P_{\mathrm{ext}}\,\mathrm{d}V" label="Work done on a gas in general, quasistatic or irreversible" />
+
+With $P_{\mathrm{ext}}$ constant, $\Won = -P_{\mathrm{ext}}(V_f - V_1)$. Setting $\Delta U = \tfrac{f}{2}(P_{\mathrm{ext}}V_f - P_1 V_1) = \Won$ for a monatomic gas ($f = 3$) fixes the equilibrium stopping volume: $V_f = \tfrac{3}{5}V_1 = 6.0\,\text{L}$, $T_f = 1.80\,T_1 = 433.0\,\text{K}$, and $\Won = +2400\,\text{J}$ ($1.20\,P_1 V_1$). Reach the *same* $6.0\,\text{L}$ quasistatically along an adiabat instead, and the gas only needs $\Won = +1217\,\text{J}$ ($0.609\,P_1 V_1$) and warms to $338.1\,\text{K}$ ($1.41\,T_1$). The extra $1183\,\text{J}$ — mechanical <Term id="dissipation">dissipation</Term> — stays in the gas as higher internal energy.
+
+**Your prediction gets its answer here.** A slammed piston has no equilibrium $P$–$V$ curve, so the work is $-\int P_{\mathrm{ext}}\,\mathrm{d}V$, not the area under a gas curve. Only when the process is quasistatic does $P_{\mathrm{ext}} = P$ throughout and the two agree. Because compression requires $P_{\mathrm{ext}}$ above the equilibrium pressure and expansion operates below it, a thermally insulated round trip that returns the piston to $V_1$ irreversibly always leaves the gas hotter — with more internal energy, hence at a different state. Returning the gas to its original state instead (say isothermally) requires net positive work on the gas, which leaves as heat dumped into the surroundings.
+
+</Step>
+
+<Step fig="fig-5-1b" set={{ view: 'sudden', pExtRatio: 2 }} id="reversibility">
+
+**Reversible does not simply mean "can run backwards".** A <Term id="reversible-process">reversible process</Term> can be undone *leaving no trace anywhere*: run it backwards and both the system and its surroundings return to their original states. Being quasistatic is necessary for that, because a sudden slam dissipates work, but it is not enough. A slow piston with friction still dissipates work into heat; slow heat transfer across a finite temperature difference still cannot be reversed on its own.
+
+Many <Term id="irreversible-process">irreversible processes</Term> can be run backwards in the weaker sense of restoring the *system* alone. A gas that has expanded freely into a vacuum can be compressed back to its original volume and cooled back to its original temperature — returning the gas to its exact initial state — but doing so requires work from outside and dumps heat into the surroundings, which are permanently changed. Confusing "the system can be returned" with "reversible" makes module 7 impossible.
+
+</Step>
+
+</Explain>
+
+<Explain title="Verifying the computation" id="verify">
+
+<Step fig="fig-5-1b" set={{ view: 'quadrature', nPoints: 17 }} id="quadrature">
+
+**The model, specified** in the course's <LessonLink id="0.1" anchor="model-spec">seven fields</LessonLink>:
+
+- **System:** a fixed amount of ideal gas, $N$ particles, in a cylinder closed by a piston.
+- **Dynamics:** quasistatic — the gas is in equilibrium at every point of the path, so a single $(P, V)$ pair describes it and $P\,\mathrm{d}V$ is meaningful.
+- **Boundary:** a frictionless piston; heat may cross the boundary unless the process is stated to be adiabatic.
+- **Ensemble:** not applicable — macroscopic thermodynamics, no microstate counting.
+- **Ignored:** friction, turbulence, finite-rate effects, gas non-ideality, the piston's mass.
+- **Valid when:** the process is slow compared with the gas's internal relaxation time (nanoseconds for ordinary gases, so "slow" is generous).
+- **Failure modes:** fast or irreversible processes, where the gas has no single well-defined pressure and the area under a drawn curve is not the work.
+
+**Four computational checks** (all run in the automated test suite for the ported library):
+
+1. **Closed forms.** Numerical integration of $-\int P\,\mathrm{d}V$ on $4097$ points reproduces the isothermal closed form to a relative error of $5.4 \times 10^{-9}$ and the adiabatic one to $1.3 \times 10^{-8}$ (well below $10^{-6}$; on the $257$-point drawing grid the errors are $1.38 \times 10^{-6}$ and $3.22 \times 10^{-6}$).
+2. **Second-order convergence.** Switch figure 5.1b to the quadrature view and step $n$ from $5$ up to $257$. Because the isotherm $P \propto 1/V$ is convex (curving upward), every trapezoid chord sits slightly *above* the curve, so the rule slightly overestimates $|\Won|$. Doubling the number of intervals $n - 1$ cuts the step size $h$ in half and quarters the error: from $3.52 \times 10^{-4}$ at $17$ points ($16$ intervals) to $1.38 \times 10^{-6}$ at $257$ points ($256$ intervals), a fitted order of $2.00$ against $n - 1$ ($2.04$ against $n$). That is a <LessonLink id="0.1" anchor="epistemic-labels">numerical observation</LessonLink> verifying the scheme's $O(h^2)$ truncation error.
+3. **Path dependence, and the floating-point trap.** For $N = 1000$ particles at $300\,\text{K}$ (the notebook's setup), the energies are near $10^{-18}\,\text{J}$: $-2.87 \times 10^{-18}\,\text{J}$ on the isotherm against $-4.14 \times 10^{-18}\,\text{J}$ on the upper two-leg route. Compared against a default absolute tolerance of $10^{-12}\,\text{J}$, both look equal to zero and to each other — a naive test would "prove" that work is a state function. Comparing *fractional* differences catches the $44.3\%$ gap (and the $68.4\%$ fractional spread across the three routes) while $\Delta U$ agrees to machine precision ($< 10^{-30}\,\text{J}$).
+4. **First-law closure.** On every path, $Q + \Won = \Delta U$ identically — a bookkeeping guard that no sign was flipped quietly in code.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-5-1-1" title="Three routes, one destination">
+
+One mole of monatomic ideal gas ($f = 3$) begins at $P_1 = 2.00 \times 10^5\,\text{Pa}$, $V_1 = 10.0\,\text{L}$ and ends at $P_2 = 1.00 \times 10^5\,\text{Pa}$, $V_2 = 20.0\,\text{L}$.
+
+(a) Show that both states lie on the same isotherm and find its temperature.
+
+(b) Compute $\Won$ along three quasistatic routes: (i) the isotherm; (ii) isobaric expansion at $P_1$ followed by isochoric cooling at $V_2$; (iii) isochoric cooling at $V_1$ followed by isobaric expansion at $P_2$.
+
+(c) Compute $\Delta U$ and $Q$ for each route, and say which quantities had to agree before any arithmetic was done.
+
+<Solution>
+
+**Given:** $n = 1\,\text{mol}$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, $P_1 = 2.00 \times 10^5\,\text{Pa}$, $V_1 = 0.0100\,\text{m}^3$, $P_2 = 1.00 \times 10^5\,\text{Pa}$, $V_2 = 0.0200\,\text{m}^3$.
+
+**General law:** $PV = nRT$; $\Won = -\int P\,\mathrm{d}V$; for an ideal gas $\Delta U = \tfrac{f}{2}(P_2 V_2 - P_1 V_1)$; first law $Q = \Delta U - \Won$.
+
+**Symbolic result:**
+
+$$
+T = \frac{P_1 V_1}{nR} \qquad \Won^{(\mathrm{i})} = -P_1 V_1 \ln\frac{V_2}{V_1} \qquad \Won^{(\mathrm{ii})} = -P_1(V_2 - V_1) \qquad \Won^{(\mathrm{iii})} = -P_2(V_2 - V_1)
+$$
+
+with $\Delta U = 0$ and $Q = -\Won$ on all three routes whenever $P_1 V_1 = P_2 V_2$.
+
+**Limit check:** let $V_2 \to V_1$ (so $P_2 \to P_1$): all three works vanish, and $\ln(V_2/V_1) \approx (V_2 - V_1)/V_1$ makes all three agree to first order in $\Delta V$, because the triangle between them has area of order $(\Delta V)^2$. For any $V_2 > V_1$, $P_2 < P(V) < P_1$ on the isotherm forces $|\Won^{(\mathrm{iii})}| < |\Won^{(\mathrm{i})}| < |\Won^{(\mathrm{ii})}|$.
+
+**Units:** $[PV] = \text{Pa}\cdot\text{m}^3 = (\text{N}/\text{m}^2)\cdot\text{m}^3 = \text{N}\cdot\text{m} = \text{J}$; $V_2/V_1$ is dimensionless; $[PV/(nR)] = \text{J}/(\text{J}/\text{K}) = \text{K}$.
+
+**Substitution:** (a) $P_1 V_1 = 2000\,\text{J} = P_2 V_2$, so $T_1 = T_2 = 2000/8.3145 = 240.5\,\text{K}$. (b) $\Won^{(\mathrm{i})} = -2000\ln 2 = -1386\,\text{J}$; $\Won^{(\mathrm{ii})} = -2.00 \times 10^5 \times 0.0100 = -2000\,\text{J}$; $\Won^{(\mathrm{iii})} = -1.00 \times 10^5 \times 0.0100 = -1000\,\text{J}$. (c) $\Delta U = 0$ on all three; $Q = +1386\,\text{J}$, $+2000\,\text{J}$, $+1000\,\text{J}$.
+
+**Result:** (a) Both lie on the $240.5\,\text{K}$ isotherm. (b) $\Won = -1386\,\text{J}$, $-2000\,\text{J}$ and $-1000\,\text{J}$. (c) $\Delta U = 0$ had to be identical (and zero) because $U$ is a state function and $T_1 = T_2$; $Q = +1386\,\text{J}$, $+2000\,\text{J}$ and $+1000\,\text{J}$ had to differ to keep $Q + \Won = \Delta U$ fixed.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-2" title="A rectangular cycle">
+
+An ideal gas is carried clockwise around the rectangle in the $P$–$V$ plane with corners $(V_1, P_1)$, $(V_2, P_1)$, $(V_2, P_2)$ and $(V_1, P_2)$, where $V_2 > V_1$ and $P_1 > P_2$.
+
+(a) Find $\Won$ for each of the four legs and the net work per cycle.
+
+(b) State $\Delta U$ for one complete cycle without computing anything.
+
+(c) Find the net heat $Q$ absorbed per cycle, and say which direction around the rectangle makes the device an engine rather than a refrigerator.
+
+(d) Evaluate for $V_1 = 10.0\,\text{L}$, $V_2 = 20.0\,\text{L}$, $P_1 = 200\,\text{kPa}$, $P_2 = 100\,\text{kPa}$.
+
+<Solution>
+
+**Given:** rectangle with $V_2 > V_1$, $P_1 > P_2$, traversed clockwise; numerical corners $10.0\,\text{L}$, $20.0\,\text{L}$, $200\,\text{kPa}$, $100\,\text{kPa}$.
+
+**General law:** $\Won = -\int P\,\mathrm{d}V$ on each quasistatic leg; $U$ is a state function ($\oint \mathrm{d}U = 0$); first law $\Delta U = Q + \Won$.
+
+**Symbolic result:**
+
+$$
+\Won^{(1)} = -P_1(V_2 - V_1) \qquad \Won^{(2)} = 0 \qquad \Won^{(3)} = +P_2(V_2 - V_1) \qquad \Won^{(4)} = 0
+$$
+
+$$
+\Won^{\mathrm{net}} = -(P_1 - P_2)(V_2 - V_1) \qquad \Delta U^{\mathrm{net}} = 0 \qquad Q^{\mathrm{net}} = +(P_1 - P_2)(V_2 - V_1)
+$$
+
+**Limit check:** collapse the rectangle ($P_2 \to P_1$ or $V_2 \to V_1$): the enclosed area shrinks to zero and $\Won^{\mathrm{net}} = Q^{\mathrm{net}} = 0$, because the return leg retraces the outgoing leg. Reverse every leg (counter-clockwise): every integral flips sign, giving $\Won^{\mathrm{net}} = +(P_1 - P_2)(V_2 - V_1) > 0$ and $Q^{\mathrm{net}} < 0$.
+
+**Units:** $[\Delta P\,\Delta V] = \text{Pa}\cdot\text{m}^3 = \text{J}$.
+
+**Substitution:** (d) $(P_1 - P_2)(V_2 - V_1) = (1.00 \times 10^5\,\text{Pa})(0.0100\,\text{m}^3) = 1000\,\text{J}$, so $\Won^{\mathrm{net}} = -1000\,\text{J}$ and $Q^{\mathrm{net}} = +1000\,\text{J}$.
+
+**Result:** (a) $-P_1\Delta V$, $0$, $+P_2\Delta V$, $0$; net $\Won = -(P_1 - P_2)(V_2 - V_1)$, minus the enclosed area. (b) $\Delta U = 0$, because the gas returns to its starting state and $U$ is a state function. (c) $Q = +(P_1 - P_2)(V_2 - V_1) > 0$: clockwise is an engine (absorbs net heat, delivers net work); counter-clockwise is a refrigerator (takes in net work, rejects net heat). (d) $\Won = -1000\,\text{J}$, $Q = +1000\,\text{J}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-3" title="Isotherm against adiabat">
+
+A monatomic ideal gas ($\gamma = 5/3$) starts at $(V_0, P_0)$ and expands quasistatically to $2V_0$, once isothermally and once adiabatically.
+
+(a) Which curve is steeper at $(V_0, P_0)$? Explain physically, then confirm by comparing $\mathrm{d}P/\mathrm{d}V$ of the two curves.
+
+(b) Compute $\Won$ and $Q$ for each expansion, in terms of $P_0 V_0$.
+
+(c) Evaluate for $P_0 V_0 = 2000\,\text{J}$ ($T_0 = 240.5\,\text{K}$), and say which final state has the greater internal energy and which has the greater entropy.
+
+<Solution>
+
+**Given:** ideal monatomic gas, $f = 3$, $\gamma = 5/3$, start $(V_0, P_0)$, final volume $2V_0$; $P_0 V_0 = 2000\,\text{J}$, $T_0 = 240.5\,\text{K}$.
+
+**General law:** isotherm $PV = P_0 V_0$; adiabat $PV^\gamma = P_0 V_0^\gamma$; $\Won = -\int P\,\mathrm{d}V$; $\Delta U = \tfrac{3}{2}(P_f V_f - P_0 V_0)$; $Q = \Delta U - \Won$.
+
+**Symbolic result:** slopes at $(V_0, P_0)$:
+
+$$
+\left(\frac{\mathrm{d}P}{\mathrm{d}V}\right)_{\mathrm{iso}} = -\frac{P_0}{V_0} \qquad \left(\frac{\mathrm{d}P}{\mathrm{d}V}\right)_{\mathrm{ad}} = -\gamma\,\frac{P_0}{V_0}
+$$
+
+Works and heats to $2V_0$:
+
+$$
+\Won^{\mathrm{iso}} = -P_0 V_0 \ln 2 \qquad Q^{\mathrm{iso}} = +P_0 V_0 \ln 2 \qquad \Won^{\mathrm{ad}} = \frac{P_0 V_0}{\gamma - 1}\left(2^{1 - \gamma} - 1\right) \qquad Q^{\mathrm{ad}} = 0
+$$
+
+**Limit check:** let $\gamma \to 1$: the slope ratio $\gamma$ goes to $1$, and using $2^{1-\gamma} = e^{(1-\gamma)\ln 2} \approx 1 + (1 - \gamma)\ln 2$ gives $\Won^{\mathrm{ad}} \to -P_0 V_0\ln 2 = \Won^{\mathrm{iso}}$, as it must because $\gamma = 1$ *is* the isotherm. For any $\gamma > 1$, $P_{\mathrm{ad}}(V) < P_{\mathrm{iso}}(V)$ for $V > V_0$, so $|\Won^{\mathrm{ad}}| < |\Won^{\mathrm{iso}}|$.
+
+**Units:** $[P_0/V_0] = \text{Pa}/\text{m}^3$ for both slopes; $[P_0 V_0] = \text{J}$ for $\Won$, $Q$ and $\Delta U$; $\gamma$ and $\ln 2$ are dimensionless.
+
+**Substitution:** (b) $\Won^{\mathrm{iso}} = -0.6931\,P_0 V_0$, $Q^{\mathrm{iso}} = +0.6931\,P_0 V_0$. With $\gamma = 5/3$, $\Won^{\mathrm{ad}} = \tfrac{3}{2}P_0 V_0(2^{-2/3} - 1) = -0.5551\,P_0 V_0$, $Q^{\mathrm{ad}} = 0$, $T_f^{\mathrm{ad}} = 2^{-2/3}T_0 = 0.6300\,T_0$. (c) With $P_0 V_0 = 2000\,\text{J}$: $\Won^{\mathrm{iso}} = -1386\,\text{J}$, $Q^{\mathrm{iso}} = +1386\,\text{J}$; $\Won^{\mathrm{ad}} = -1110\,\text{J}$, $\Delta U^{\mathrm{ad}} = -1110\,\text{J}$, $T_f^{\mathrm{ad}} = 151.5\,\text{K}$.
+
+**Result:** (a) The adiabat is steeper by the factor $\gamma = 5/3$: along the adiabat no heat enters to replace the work done, so the gas cools and its pressure falls faster than $1/V$. (b)–(c) Isotherm: $\Won = -1386\,\text{J}$, $Q = +1386\,\text{J}$, $T_f = 240.5\,\text{K}$; adiabat: $\Won = -1110\,\text{J}$, $Q = 0$, $T_f = 151.5\,\text{K}$. The isothermal final state has the greater internal energy (higher $T$) and the greater entropy (positive heat entered reversibly at $T_0$, giving $\Delta S = Q^{\mathrm{iso}}/T_0 = N\kB\ln 2 > 0$, whereas $\Delta S = 0$ along the reversible adiabat).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-4" title="The sudden piston">
+
+A thermally insulated cylinder holds a monatomic ideal gas ($f = 3$, $\gamma = 5/3$) in equilibrium at $(V_1, P_1)$ with $P_1 = 200\,\text{kPa}$ and $V_1 = 10.0\,\text{L}$. The piston is slammed inward by a constant external pressure $P_{\mathrm{ext}} = 3P_1$ until the gas settles to mechanical equilibrium at $P_f = P_{\mathrm{ext}}$.
+
+(a) Find the final volume $V_f$, the final temperature ratio $T_f/T_1$, and the work $\Won$ done on the gas.
+
+(b) Explain why $\Won$ is not $-\int P\,\mathrm{d}V$ along any curve in the $P$–$V$ plane.
+
+(c) Compare $\Won$ with the work required to compress the gas quasistatically along an adiabat to the same $V_f$. Where did the extra energy go?
+
+<Solution>
+
+**Given:** $Q = 0$, $f = 3$, $\gamma = 5/3$, $P_1 = 200\,\text{kPa}$, $V_1 = 0.0100\,\text{m}^3$ ($P_1 V_1 = 2000\,\text{J}$), $P_{\mathrm{ext}} = 3P_1 = 600\,\text{kPa}$, final pressure $P_f = P_{\mathrm{ext}}$.
+
+**General law:** $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V = -P_{\mathrm{ext}}(V_f - V_1)$; first law with $Q = 0$ gives $\Delta U = \tfrac{f}{2}(P_f V_f - P_1 V_1) = \Won$; quasistatic adiabat $\Won^{\mathrm{ad}} = \tfrac{f}{2}P_1 V_1\big[(V_1/V_f)^{\gamma - 1} - 1\big]$.
+
+**Symbolic result:** solving $\tfrac{f}{2}(P_{\mathrm{ext}}V_f - P_1 V_1) = -P_{\mathrm{ext}}(V_f - V_1)$ for $V_f$:
+
+$$
+\frac{V_f}{V_1} = \frac{\tfrac{f}{2}P_1 + P_{\mathrm{ext}}}{\left(\tfrac{f}{2} + 1\right)P_{\mathrm{ext}}} \qquad \frac{T_f}{T_1} = \frac{\tfrac{f}{2} + P_{\mathrm{ext}}/P_1}{\tfrac{f}{2} + 1} \qquad \Won^{\mathrm{sud}} = P_{\mathrm{ext}}(V_1 - V_f)
+$$
+
+**Limit check:** let $P_{\mathrm{ext}} \to P_1$: $V_f/V_1 \to 1$, $T_f/T_1 \to 1$, $\Won^{\mathrm{sud}} \to 0$, and $\Won^{\mathrm{ad}} \to 0$ with their difference vanishing as $(P_{\mathrm{ext}} - P_1)^2$ (gentle steps approach quasistatic compression). Let $P_{\mathrm{ext}}/P_1 \to \infty$: $V_f/V_1 \to 1/(\tfrac{f}{2} + 1) = \tfrac{2}{5}$ for $f = 3$ — a single sudden push cannot compress a thermally insulated monatomic gas below $40\%$ of its volume because the dissipated work heats the gas in proportion to $P_{\mathrm{ext}}$.
+
+**Units:** $[P_{\mathrm{ext}}V_1] = \text{Pa}\cdot\text{m}^3 = \text{J}$; all ratios are dimensionless.
+
+**Substitution:** with $f = 3$ and $P_{\mathrm{ext}}/P_1 = 3$: $V_f/V_1 = (1.5 + 3)/(2.5 \times 3) = 4.5/7.5 = 0.600$, so $V_f = 6.00\,\text{L}$; $T_f/T_1 = 4.5/2.5 = 1.80$; $\Won^{\mathrm{sud}} = 3P_1(0.400\,V_1) = 1.200\,P_1 V_1 = +2400\,\text{J}$. Along the quasistatic adiabat to $V_f = 0.600\,V_1$: $T_{\mathrm{ad}}/T_1 = (5/3)^{2/3} = 1.4057$, $\Won^{\mathrm{ad}} = 1.5 \times 2000 \times 0.4057 = +1217\,\text{J}$.
+
+**Result:** (a) $V_f = 6.00\,\text{L}$, $T_f = 1.80\,T_1$, $\Won^{\mathrm{sud}} = +2400\,\text{J}$. (b) During the slam the gas is out of equilibrium and has no single internal pressure $P$, so no equilibrium curve exists in the $P$–$V$ plane; only the external pressure at the piston is well defined. (c) The sudden slam does $+2400\,\text{J}$ of work against $+1217\,\text{J}$ along the adiabat — nearly twice as much. Because the cylinder is insulated ($Q = 0$), the extra $1183\,\text{J}$ stayed in the gas as internal energy, leaving it hotter ($1.80\,T_1$ against $1.41\,T_1$) and at higher pressure ($3P_1$ against $2.34\,P_1$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-5" title="Exactness and the integrating factor">
+
+For one mole of monatomic ideal gas ($f = 3$), the quasistatic heat differential in the $(V, T)$ plane is $\dbar Q = \tfrac{3}{2}R\,\mathrm{d}T + (RT/V)\,\mathrm{d}V$.
+
+(a) Apply the mixed-partials test to show that $\dbar Q$ is inexact and $\dbar Q/T$ is exact.
+
+(b) Integrate $\dbar Q/T$ from $(V_1, T_1)$ to $(2V_1, 2T_1)$ along two routes: (i) constant volume to $2T_1$, then constant temperature to $2V_1$; (ii) constant temperature to $2V_1$, then constant volume to $2T_1$. Confirm both give the same value, and compare with $\int \dbar Q$ along the same two routes.
+
+<Solution>
+
+**Given:** $M_Q(T, V) = \tfrac{3}{2}R$, $N_Q(T, V) = RT/V$; after dividing by $T$, $M_S(T, V) = \tfrac{3}{2}R/T$, $N_S(T, V) = R/V$; endpoints $(V_1, T_1)$ and $(2V_1, 2T_1)$.
+
+**General law:** $M\,\mathrm{d}T + N\,\mathrm{d}V$ is exact on $V > 0, T > 0$ when $(\partial M/\partial V)_T = (\partial N/\partial T)_V$; exact forms give path-independent line integrals.
+
+**Symbolic result:**
+
+$$
+\left(\frac{\partial M_Q}{\partial V}\right)_T = 0 \ne \frac{R}{V} = \left(\frac{\partial N_Q}{\partial T}\right)_V \qquad \left(\frac{\partial M_S}{\partial V}\right)_T = 0 = \left(\frac{\partial N_S}{\partial T}\right)_V
+$$
+
+$$
+\Delta S = \int \frac{\dbar Q}{T} = \frac{3}{2}R\ln\frac{T_2}{T_1} + R\ln\frac{V_2}{V_1}
+$$
+
+Along the two routes for $Q$ itself: $Q^{(\mathrm{i})} = \tfrac{3}{2}R(T_2 - T_1) + RT_2\ln(V_2/V_1)$ (isotherm at the hotter $T_2$), whereas $Q^{(\mathrm{ii})} = RT_1\ln(V_2/V_1) + \tfrac{3}{2}R(T_2 - T_1)$ (isotherm at the colder $T_1$).
+
+**Limit check:** let $T_2 \to T_1$ and $V_2 \to V_1$: $\Delta S \to 0$ and both $Q^{(\mathrm{i})}, Q^{(\mathrm{ii})} \to 0$. Along an adiabat $T_2/T_1 = (V_1/V_2)^{2/3}$, so $\Delta S = \tfrac{3}{2}R(-\tfrac{2}{3}\ln(V_2/V_1)) + R\ln(V_2/V_1) = 0$ identically — confirming that a reversible adiabat is a curve of constant entropy.
+
+**Units:** $[\dbar Q/T] = \text{J}/\text{K}$, matching $[R] = \text{J}/(\text{mol}\cdot\text{K})$ for $1\,\text{mol}$; the arguments of the logarithms are dimensionless.
+
+**Substitution:** with $T_2 = 2T_1$ and $V_2 = 2V_1$: route (i) gives $\int (\dbar Q/T) = \tfrac{3}{2}R\ln 2 + R\ln 2 = \tfrac{5}{2}R\ln 2 = 14.41\,\text{J}/\text{K}$; route (ii) gives $R\ln 2 + \tfrac{3}{2}R\ln 2 = \tfrac{5}{2}R\ln 2 = 14.41\,\text{J}/\text{K}$. For heat itself, $Q^{(\mathrm{i})} = (1.5 + 2\ln 2)RT_1 = 2.886\,RT_1$, while $Q^{(\mathrm{ii})} = (1.5 + \ln 2)RT_1 = 2.193\,RT_1$: $32\%$ larger on route (i).
+
+**Result:** (a) $\dbar Q$ fails the mixed-partials test by $R/V$; $\dbar Q/T$ passes ($0 = 0$). (b) Both routes give $\Delta S = \tfrac{5}{2}R\ln 2 = 14.41\,\text{J}/\text{K}$ (the entropy change), while $Q$ differs ($2.886\,RT_1$ vs $2.193\,RT_1$) because expanding at the higher temperature requires twice as much isothermal heat.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-5-1-6" title="Quadrature convergence and the tolerance trap">
+
+In the laboratory notebook, $N = 1000$ ideal gas particles at $T = 300\,\text{K}$ expand from $V_1 = 1.0\,\text{L}$ to $V_2 = 2.0\,\text{L}$ along three routes between the same endpoints: the isotherm, isobar-then-isochore, and isochore-then-isobar.
+
+(a) Compute $\Won$ for all three routes in joules, and compute their fractional spread $(\max - \min)/|\overline{\Won}|$.
+
+(b) Explain why comparing the isotherm and the upper two-leg route with an absolute tolerance of $10^{-12}\,\text{J}$ fails completely.
+
+(c) The isotherm is integrated by the trapezoid rule on $n = 17$ points ($16$ intervals), giving a relative error of $3.52 \times 10^{-4}$. Predict the relative error on $n = 257$ points ($256$ intervals) and explain the sign of the error.
+
+<Solution>
+
+**Given:** $N = 1000$, $\kB = 1.380649 \times 10^{-23}\,\text{J}/\text{K}$, $T = 300\,\text{K}$, $V_2/V_1 = 2$; trapezoid error at $16$ intervals is $3.52 \times 10^{-4}$.
+
+**General law:** $N\kB T$ sets the energy scale; $\Won^{\mathrm{iso}} = -N\kB T\ln 2$, $\Won^{\mathrm{bar}} = -N\kB T$, $\Won^{\mathrm{low}} = -\tfrac12 N\kB T$; the trapezoid rule error scales as $h^2 \propto (n - 1)^{-2}$ for a smooth curve.
+
+**Symbolic result:**
+
+$$
+\frac{\max \Won - \min \Won}{|\overline{\Won}|} = \frac{1 - \tfrac12}{\tfrac13\left(1 + \ln 2 + \tfrac12\right)} = \frac{3}{3 + 2\ln 2} \qquad \frac{\varepsilon(n_2)}{\varepsilon(n_1)} \approx \left(\frac{n_1 - 1}{n_2 - 1}\right)^2
+$$
+
+**Limit check:** the fractional spread is independent of $N$, $T$ and $V_1$: whether the gas has $1000$ atoms or a mole ($6 \times 10^{23}$), the relative difference between the routes is identical. As $n_2 \to \infty$, the trapezoid error $\varepsilon(n_2) \to 0$; for a straight line (an isobar), the second derivative $P''(V) = 0$ so the trapezoid rule is already exact at $n = 2$.
+
+**Units:** $[N\kB T] = \text{J}$; the fractional spread and relative errors are dimensionless.
+
+**Substitution:** (a) $N\kB T = 4.142 \times 10^{-18}\,\text{J}$: isotherm $-2.871 \times 10^{-18}\,\text{J}$, upper two-leg $-4.142 \times 10^{-18}\,\text{J}$, lower two-leg $-2.071 \times 10^{-18}\,\text{J}$. Fractional spread: $3/(3 + 2\ln 2) = 0.684$ ($68.4\%$). (b) $|\Won^{\mathrm{bar}} - \Won^{\mathrm{iso}}| = 1.271 \times 10^{-18}\,\text{J}$, six orders of magnitude below $10^{-12}\,\text{J}$. (c) Refining $16 \to 256$ intervals increases $n - 1$ by $16$, dividing the error by $16^2 = 256$: $3.52 \times 10^{-4} / 256 = 1.38 \times 10^{-6}$ (the exact measured value from the library is $1.376 \times 10^{-6}$).
+
+**Result:** (a) $-2.871$, $-4.142$ and $-2.071 \times 10^{-18}\,\text{J}$; fractional spread $68.4\%$. (b) Any absolute tolerance larger than $10^{-18}\,\text{J}$ calls all three works equal to each other and to zero; tests must compare *relative* differences. (c) $1.38 \times 10^{-6}$; because $P = N\kB T/V$ is convex ($P'' > 0$), each chord lies above the curve, so the trapezoid rule slightly overestimates $|\Won|$ (returns a slightly more negative $\Won$).
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Questions on the lesson"
+  ids={['Q-5.1-heat-in-gas', 'Q-5.1-two-paths-always', 'Q-5.1-classify-quantities', 'Q-5.1-cycle-net', 'Q-5.1-isotherm-300k', 'Q-5.1-isobar-vs-isotherm', 'Q-5.1-two-leg-work', 'Q-5.1-rect-cycle-work', 'Q-5.1-trapezoid-sign', 'Q-5.1-isotherm-signs', 'Q-5.1-adiabat-temp', 'Q-5.1-first-law-heat', 'Q-5.1-adiabat-compression', 'Q-5.1-why-delta-q', 'Q-5.1-mixed-partials-q', 'Q-5.1-exact-form-test', 'Q-5.1-integrating-factor-loop', 'Q-5.1-slammed-piston', 'Q-5.1-reversible-meaning', 'Q-5.1-sudden-load-work']}
+/>
+
+<Summary title="What we learned">
+
+- **First law and sign convention:** $\mathrm{d}U = \dbar Q + \dbar\Won$, with heat into the system and work done on it both positive. Compression has $\Won > 0$; expansion has $\Won < 0$.
+- **Quasistatic work:** $\Won = -\int P\,\mathrm{d}V$, the signed area under the path in the $P$–$V$ plane. Between the same endpoints, different routes enclose different areas: for $V_2 = 2V_1$ on an isotherm, isobar-then-isochore does $44.3\%$ more work than the isotherm.
+- **State versus path functions:** $U$, $T$, $P$, $V$ and $S$ are state functions ($\oint \mathrm{d}U = 0$, exact differentials); $Q$ and $\Won$ are path functions (inexact differentials $\dbar Q, \dbar\Won$). A gas contains internal energy, never heat.
+- **Exactness and entropy:** $\dbar Q$ fails the mixed-partials test; multiplying by the integrating factor $1/T$ repairs it, producing the exact differential $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$.
+- **Cycles:** around a closed loop $\oint \mathrm{d}U = 0$, while $\Won = -\oint P\,\mathrm{d}V = -Q$ equals minus the clockwise enclosed area (engine clockwise, refrigerator counter-clockwise).
+- **Quasistatic versus irreversible:** in general $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$. A sudden slam has no equilibrium $P$–$V$ curve and dissipates extra work into internal energy. Reversible is stronger than quasistatic: undoing it must leave no trace in the surroundings either.
+- **Numerical honesty:** the trapezoid rule converges at second order ($O(h^2)$), and path dependence at microscopic scales must be tested with *fractional* differences, never an absolute tolerance.
+
+<Revisit id="pred-5-1" />
+
+</Summary>
+
+</Page>

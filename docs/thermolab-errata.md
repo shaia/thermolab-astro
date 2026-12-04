@@ -193,3 +193,53 @@ when it is.
 - The puzzle (English line 52): "The width … is module 0's law of large numbers, read in the other direction." The
   √t width is the additivity of variances (module 0's N^(−1/2) law), not the law of large numbers. An imprecision; the
   port says "lesson 0.1's law".
+
+## Module 05: work and thermodynamic paths
+
+- Transfer (English line 280, Hebrew line 264): magnetic work is written as $-\mathbf{B}\cdot d\mathbf{m}$ under the
+  course's $dU = \delta Q + \delta W_{\mathrm{on}}$ convention. Work done ON a magnetic sample when increasing its
+  magnetic moment $\mathbf{m}$ in an applied field $\mathbf{B}$ is $+\mathbf{B}\cdot d\mathbf{m}$ (the minus sign belongs
+  to the work-done-by convention, or to $-\mathbf{m}\cdot d\mathbf{B}$ when the interaction energy $-\mathbf{m}\cdot\mathbf{B}$
+  is included in the energy). On a Curie paramagnet magnetized isothermally ($\Delta U = 0$, $\Delta S < 0$, so $Q < 0$),
+  the first law forces $W_{\mathrm{on}} = -Q > 0$, confirming $+\mathbf{B}\cdot d\mathbf{m}$.
+- Quiz Q-05-4 feedback (English line 115, Hebrew line 112): "volume is conserved but perfectly exact". Volume is not
+  conserved in a cylinder with a moving piston (nor in general); it is *not* conserved yet $dV$ is exact, which is the
+  intended proof that exactness has nothing to do with conservation.
+- Problem set, Problem 4 (English lines 68–78, Hebrew lines 65–74): compresses a gas from $(V_1, P_1)$ to an unspecified
+  $V_2$ under constant $P_{\mathrm{ext}} = 3P_1$ and asks to compare with a quasistatic adiabat to the same $V_2$,
+  without stating that the compression is thermally insulated ($Q = 0$) and without constraining $V_2$. For a thermally
+  insulated monatomic gas ($\gamma = 5/3$), mechanical equilibrium stops at $V_2 = \tfrac35 V_1 = 0.6 V_1$ ($W_{\mathrm{on}} =
+  1.20\,P_1 V_1$ against the adiabat's $0.609\,P_1 V_1$); for $V_2 < 0.254\,V_1$, $3P_1(V_1 - V_2)$ actually falls below
+  the quasistatic adiabatic work because $3P_1$ cannot compress an insulated gas that far.
+- Advanced, "Irreversible work, properly" (English lines 357–358, Hebrew lines 335–337): "an irreversible round trip
+  always leaves the gas with more energy than it started with." A round trip that returns the gas to its starting *state*
+  (e.g. isothermally) has $\Delta U = 0$ and dumps the extra work as heat into the surroundings; it leaves the gas with
+  more internal energy specifically on a thermally insulated ($Q = 0$) round trip in volume back to $V_1$ (ending at a
+  hotter, different state). An imprecision; the port distinguishes the two.
+- Derive, epistemic label (English line 229, Hebrew line 217): "What is a theorem here and what is an assumption" is
+  labelled *approximation*, although it contrasts a definition ($W_{\mathrm{on}} = -\int P\,dV$) with an ideal-gas model
+  assumption ($U = U(T)$ alone).
+- Verify, check 1 (English lines 241–243, Hebrew lines 229–231): quotes relative error below $10^{-6}$ for the isotherm
+  and adiabat without naming the grid resolution. At `paths.py`'s default `n_points = 257`, the relative errors are
+  $1.38 \times 10^{-6}$ and $3.22 \times 10^{-6}$; `work_along`'s default `n_points = 513` gives $3.44 \times 10^{-7}$
+  and $8.04 \times 10^{-7}$, and `test_limits.py` uses `n_points = 4097` ($5.37 \times 10^{-9}$ and $1.26 \times 10^{-8}$).
+  An imprecision.
+- Quiz Q-05-7 feedback (English line 188, Hebrew line 181): "The net work around a loop is minus the enclosed area"
+  omits the orientation (minus clockwise, plus counter-clockwise), and line 193 drops the minus sign ("equals the
+  enclosed area"); Q-05-5 (`05-work-paths.en.yml` line 126) is tagged `reversible-just-backward` although the question
+  tests whether a slammed piston's work equals the area under a $P$–$V$ curve rather than reversibility.
+- Transfer, Engines (English lines 282–283, Hebrew lines 266–267): writes "$\oint dU = 0$ and the net work equals the
+  net heat." Under ThermoLab's own $dU = \delta Q + \delta W_{\mathrm{on}}$ convention, $W_{\mathrm{on}}^{\mathrm{net}} =
+  -Q^{\mathrm{net}}$ (minus the net heat); this is a leak from the work-done-by convention.
+- Quiz Q-05-8 discussion (English lines 239–240, Hebrew lines 228–229): attributes wrong predictions to "picturing the
+  isotherm's larger temperature-related heat flow", whereas the isobaric expansion absorbs $Q = \tfrac52 P_1 V$ ($3.6\times$
+  more heat than the isotherm's $0.693\,P_1 V$; even the isobar+isochore two-leg route absorbs $P_1 V > 0.693\,P_1 V$).
+- Derive & Quiz (English line 188, Hebrew 178; Q-05-2 line 52; Q-05-8 line 236): quotes "about 45% more" work for the
+  two-leg route against the isotherm; $1/\ln 2 - 1 = 44.27\%$ rounds to $44\%$, not $45\%$ (from dividing by rounded $0.69$).
+- Quiz Q-05-3 (English line 69, Hebrew line 66): asks about isothermal expansion of "a gas" without specifying "ideal",
+  then asserts $\Delta U = 0$ and cites "For an ideal gas" in feedback (line 91).
+- Transfer, epistemic label (English lines 287–288, Hebrew lines 270–271): "Reversible does not simply mean 'can run
+  backwards'" is labelled *model-assumption*, although it states the *definition* of reversibility.
+- `thermolab.paths.Path.is_closed` and `join` (`src/thermolab/paths.py` lines 140–141, 197–198): use `np.isclose` with
+  default `atol = 1e-8`, so at module 05's own microscopic scale ($N = 1000$, $P \approx 4.14 \times 10^{-15}\,\text{Pa}$),
+  `is_closed` returns `True` for open isochores and `join` silently accepts disconnected paths.
