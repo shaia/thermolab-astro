@@ -1,0 +1,124 @@
+# Misconceptions lesson 5.1 is built to catch. MC-heat-stored-in-body, MC-adiabatic-constant-t,
+# MC-reversible-just-backward and MC-dq-dw-exact are ThermoLab's register entries for module 05
+# (assessment/misconceptions.yml). MC-work-always-area is new: ThermoLab's quiz Q-05-5 and
+# prediction 4 target the belief that work is always the area under a P–V curve even for a sudden
+# piston slam, which the register had tagged under reversible-just-backward. The bank also catches
+# MC-work-sign-by-volume from lesson 0.1.
+- id: MC-heat-stored-in-body
+  title:
+    en: Heat is stored inside a body
+    he: חום אגור בתוך גוף
+  belief:
+    en: A gas contains a definite amount of heat, or its internal energy can be split into a "heat part" and a "work part".
+    he: בגז אגורה כמות מוגדרת של חום, או שאפשר לפרק את האנרגיה הפנימית שלו ל"חלק של חום" ול"חלק של עבודה".
+  truth:
+    en: >-
+      Internal energy U is a state function, so a gas has a definite amount of it. Heat Q and work W_on are path
+      functions: two ways energy crosses the boundary during a process. Identical final states can be reached with
+      different mixes of heating and work, so asking how much heat is in a gas is like asking how much of a lake's
+      water arrived by river rather than rain.
+    he: >-
+      האנרגיה הפנימית ⁦U⁩ היא פונקציית מצב, ולכן לגז יש כמות מוגדרת ממנה. חום ⁦Q⁩ ועבודה ⁦W_on⁩ הם פונקציות
+      מסלול: שתי הדרכים שבהן אנרגיה חוצה את הגבול במהלך תהליך. אפשר להגיע לאותו מצב סופי בדיוק בתמהילים שונים
+      של חימום ועבודה, ולכן לשאול כמה חום יש בגז דומה לשאול כמה ממי האגם הגיעו מנהר ולא מגשם.
+  remedy:
+    lesson: '5.1'
+    anchor: exact-inexact
+    label:
+      en: State functions versus path functions
+      he: פונקציות מצב מול פונקציות מסלול
+
+- id: MC-adiabatic-constant-t
+  title:
+    en: Adiabatic means constant temperature
+    he: אדיאבטי פירושו טמפרטורה קבועה
+  belief:
+    en: Because no heat enters or leaves during an adiabatic process, the gas's temperature stays constant.
+    he: מכיוון ששום חום אינו נכנס או יוצא בתהליך אדיאבטי, הטמפרטורה של הגז נשארת קבועה.
+  truth:
+    en: >-
+      Adiabatic constrains heat (Q = 0), not temperature (isothermal). By the first law, ΔU = W_on when Q = 0: during
+      an adiabatic expansion the gas does work on its surroundings and pays for it from its own internal energy, so its
+      temperature falls (from 240.5 K to 151.5 K on doubling the volume of a monatomic gas).
+    he: >-
+      אדיאבטי מגביל את החום (⁦Q = 0⁩), לא את הטמפרטורה (זהו תהליך איזותרמי). לפי החוק הראשון, כאשר ⁦Q = 0⁩
+      מתקיים ⁦ΔU = W_on⁩: בהתפשטות אדיאבטית הגז מבצע עבודה על סביבתו ומשלם עליה מהאנרגיה הפנימית שלו, ולכן
+      הטמפרטורה שלו יורדת (מ-⁦240.5 K⁩ ל-⁦151.5 K⁩ בהכפלת הנפח של גז חד-אטומי).
+  remedy:
+    lesson: '5.1'
+    anchor: adiabat-compare
+    label:
+      en: Compare the isotherm and the adiabat
+      he: השוו בין האיזותרמה לאדיאבטה
+
+- id: MC-reversible-just-backward
+  title:
+    en: Reversible just means it can run backward
+    he: הפיך פירושו רק שאפשר להריץ אחורה
+  belief:
+    en: A process is reversible as long as you can bring the system back to its starting state, or as long as it is slow.
+    he: תהליך הוא הפיך כל עוד אפשר להחזיר את המערכת למצבה ההתחלתי, או כל עוד הוא איטי.
+  truth:
+    en: >-
+      A reversible process can be undone leaving no trace anywhere: both the system and its surroundings return to their
+      original states. A gas that expanded freely into a vacuum can be compressed back to its starting volume, but the
+      surroundings have spent work and absorbed heat, permanently changed. Being quasistatic is necessary for
+      reversibility, not sufficient: friction and heat flow across a finite temperature gap are still irreversible.
+    he: >-
+      תהליך הפיך אפשר לבטל בלי להשאיר עקבות בשום מקום: גם המערכת וגם הסביבה חוזרות למצבן המקורי. גז שהתפשט
+      חופשית לריק אפשר לדחוס בחזרה לנפחו ההתחלתי, אבל הסביבה השקיעה עבודה וקלטה חום והשתנתה לצמיתות. היות
+      התהליך כמו-סטטי היא תנאי הכרחי להפיכות אך לא מספיק: חיכוך וזרימת חום על פני הפרש טמפרטורות סופי הם
+      עדיין בלתי הפיכים.
+  remedy:
+    lesson: '5.1'
+    anchor: reversibility
+    label:
+      en: Why reversible is stronger than returning the system
+      he: מדוע הפיך חזק יותר מהחזרת המערכת בלבד
+
+- id: MC-dq-dw-exact
+  title:
+    en: δQ and δW are ordinary differentials
+    he: ⁦δQ⁩ ו-⁦δW⁩ הם דיפרנציאלים רגילים
+  belief:
+    en: Heat and work can be written dQ and dW and integrated as Q₂ − Q₁ or W₂ − W₁ from the endpoints alone.
+    he: אפשר לכתוב חום ועבודה כ-⁦dQ⁩ ו-⁦dW⁩ ולחשב אותם כ-⁦Q₂ − Q₁⁩ או ⁦W₂ − W₁⁩ מנקודות הקצה בלבד.
+  truth:
+    en: >-
+      δQ and δW are inexact differentials: there is no state function Q(V, T) or W(V, T) whose difference gives the
+      transfer. For an ideal gas, δQ = (f/2)Nk_B dT + (Nk_BT/V) dV fails the mixed-partials test (0 ≠ Nk_B/V), and its
+      integral depends on the route. Dividing by T repairs the test and yields the exact differential dS = δQ_rev/T.
+    he: >-
+      ⁦δQ⁩ ו-⁦δW⁩ הם דיפרנציאלים לא מדויקים: אין פונקציית מצב ⁦Q(V, T)⁩ או ⁦W(V, T)⁩ שההפרש שלה נותן את
+      ההעברה. עבור גז אידיאלי, ⁦δQ = (f/2)Nk_B dT + (Nk_BT/V) dV⁩ נכשל במבחן הנגזרות המעורבות (⁦0 ≠ Nk_B/V⁩),
+      והאינטגרל שלו תלוי במסלול. חלוקה ב-⁦T⁩ מתקנת את המבחן ונותנת את הדיפרנציאל המדויק ⁦dS = δQ_rev/T⁩.
+  remedy:
+    lesson: '5.1'
+    anchor: exactness
+    label:
+      en: Test δQ and δQ/T with mixed partials
+      he: בדקו את ⁦δQ⁩ ואת ⁦δQ/T⁩ בנגזרות מעורבות
+
+- id: MC-work-always-area
+  title:
+    en: Work is always the area under a P–V curve
+    he: העבודה היא תמיד השטח מתחת לעקומת ⁦P–V⁩
+  belief:
+    en: For any compression or expansion — even a sudden piston slam — the work done on the gas is −∫P dV along a curve in the P–V plane.
+    he: בכל דחיסה או התפשטות — גם בטריקת בוכנה פתאומית — העבודה הנעשית על הגז היא ⁦−∫P dV⁩ לאורך עקומה במישור ⁦P–V⁩.
+  truth:
+    en: >-
+      Work is always W_on = −∫P_ext dV using the external pressure at the moving boundary. During a sudden slam the gas
+      is not in equilibrium and has no single internal pressure P, so there is no curve in the P–V plane to integrate
+      under. Only when the process is quasistatic does P_ext = P throughout and the area under the gas's P–V curve give
+      the work.
+    he: >-
+      העבודה היא תמיד ⁦W_on = −∫P_ext dV⁩ לפי הלחץ החיצוני המופעל בגבול הנייד. במהלך טריקה פתאומית הגז אינו
+      בשיווי משקל ואין לו לחץ פנימי יחיד ⁦P⁩, ולכן אין במישור ⁦P–V⁩ עקומה שאפשר לחשב את השטח מתחתיה. רק
+      כשהתהליך כמו-סטטי מתקיים ⁦P_ext = P⁩ לאורך כל הדרך והשטח מתחת לעקומת ⁦P–V⁩ של הגז נותן את העבודה.
+  remedy:
+    lesson: '5.1'
+    anchor: sudden-piston
+    label:
+      en: Compare a sudden slam with a quasistatic adiabat
+      he: השוו טריקה פתאומית לאדיאבטה כמו-סטטית

@@ -324,7 +324,54 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(5, 'thermodynamics', 'Work and thermodynamic paths', 'עבודה ומסלולים תרמודינמיים'),
+  {
+    n: 5,
+    part: 'thermodynamics',
+    title: { en: 'Work and thermodynamic paths', he: 'עבודה ומסלולים תרמודינמיים' },
+    lessons: [
+      {
+        id: '5.1',
+        title: { en: 'Same start, same finish, different bill: work and paths', he: 'אותה התחלה, אותו סוף, חשבון אחר: עבודה ומסלולים' },
+        objectives: [
+          {
+            id: 'OBJ-5.1-1',
+            text: {
+              en: 'Distinguish state functions from path functions, and identify which of U, Q, W is which.',
+              he: `להבחין בין פונקציות מצב לפונקציות מסלול, ולזהות מי מבין ${f('U, Q, W')} שייך לכל קבוצה.`,
+            },
+          },
+          {
+            id: 'OBJ-5.1-2',
+            text: {
+              en: 'Compute the work done on a gas along an arbitrary quasistatic path as W_on = −∫P dV.',
+              he: `לחשב את העבודה הנעשית על גז לאורך מסלול כמו-סטטי כלשהו לפי ${f('W_on = −∫P dV')}.`,
+            },
+          },
+          {
+            id: 'OBJ-5.1-3',
+            text: {
+              en: 'Apply the first law dU = δQ + δW_on with a consistent sign convention.',
+              he: `ליישם את החוק הראשון ${f('dU = δQ + δW_on')} במוסכמת סימנים עקבית.`,
+            },
+          },
+          {
+            id: 'OBJ-5.1-4',
+            text: {
+              en: 'Explain why δQ and δW are inexact differentials while dU is exact.',
+              he: `להסביר מדוע ${f('δQ')} ו-${f('δW')} הם דיפרנציאלים לא מדויקים ואילו ${f('dU')} הוא דיפרנציאל מדויק.`,
+            },
+          },
+          {
+            id: 'OBJ-5.1-5',
+            text: {
+              en: 'Contrast quasistatic and irreversible processes, and say when the area under a P–V curve is the work.',
+              he: `להנגיד תהליכים כמו-סטטיים ובלתי הפיכים, ולומר מתי השטח מתחת לעקומת ${f('P–V')} הוא העבודה.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(6, 'thermodynamics', 'Thermodynamic processes', 'תהליכים תרמודינמיים'),
   planned(7, 'thermodynamics', 'The second law and heat engines', 'החוק השני ומנועי חום'),
   planned(8, 'statistical', 'Entropy and multiplicity', 'אנטרופיה וריבוי מצבים'),
