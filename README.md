@@ -24,7 +24,7 @@ What the ports find wrong in ThermoLab is collected in [docs/thermolab-errata.md
 | 02 Equations of state | 2.1 | done |
 | 03 Probability and emergence | 3.1 | done |
 | 04 Pressure | 4.1 | done (pilot, #1, #3) |
-| 05 Work and thermodynamic paths | 5.1 | |
+| 05 Work and thermodynamic paths | 5.1 | done |
 | 06 Thermodynamic processes | 6.1 | |
 | 07 The second law and heat engines | 7.1 | |
 | 08 Entropy and multiplicity | 8.1 | |
