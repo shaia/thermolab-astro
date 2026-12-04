@@ -1,0 +1,636 @@
+# חוברת התרגול של שיעור 10.1: פוטנציאלים תרמודינמיים, התמרות לז'נדר, יחסי מקסוול,
+# מזעור האנרגיה החופשית, מאזן אנתלפיה, חניקת ג'אול–תומסון ואנטרופיה מתוך מד לחץ.
+# כל ערך מספרי אומת מול src/physics/potentials.ts (R_GAS = 8.314462618 J/(mol K),
+# ARGON_VDW_A_MOLAR = 0.1355 Pa m^6/mol^2, ARGON_VDW_B_MOLAR = 3.201e-5 m^3/mol, FARADAY = 96485.33 C/mol).
+# שאלות האתגר: MIT 8.044 Statistical Physics I (Spring 2013), Problem Set 6, שאלה 4 (Paramagnet)
+# ו-Exam 2, שאלה 1 (Entropy of a Surface Film), שהורדו ונקראו ב-2026-12-04.
+lang: he
+lesson: '10.1'
+practice:
+  - id: W-10.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-1, OBJ-10.1-6]
+    prompt: >-
+      מנגנון התמרת לז'נדר, עקומות מוזזות ומעטפת המשיקים.
+      (א) קחו את הפרבולה הקמורה ממש $f(x) = a x^2$ עם $a > 0$. חשבו את שיפועה $p = f'(x)$, הפכו את הקשר כדי למצוא את $x(p)$, ובנו את התמרת לז'נדר $g(p) = f(x) - p x$. בדקו כי $g'(p) = -x$, וודאו ש-$g(p)$ קעורה ממש.
+      (ב) כעת קחו את העקומה המוזזת $f_c(x) = a(x - c)^2$ עבור קבוע $c$ שונה מאפס. הראו שהצבה ישירה (הבעת הגובה $f_c$ כפונקציה של השיפוע $p$) נותנת בדיוק את אותה הנוסחה $p^2/(4a)$ ללא תלות ב-$c$, ומוחקת את $c$ לחלוטין, ואילו התמרת לז'נדר $g_c(p) = f_c(x) - p x$ משמרת את $c$ באמצעות איבר ליניארי $-c p$.
+      (ג) בצעו את התמרת לז'נדר ההפוכה על $g_c(p)$ על ידי הצבת $x = -g_c'(p)$ וחישוב $h(x) = g_c(p) + p x$. הראו שאתם משחזרים זהותית את $f_c(x) = a(x - c)^2$ (אינוולוציה). חשבו נומרית את $g_c(p)$ ואת ישר המשיק $y(x) = g_c(p) + p x$ ב-$p = 6.0$ עבור $a = 1.5$ ו-$c = 2.0$, וודאו ש-$y(x) \le f_c(x)$ לכל $x$ עם שוויון בנקודת ההשקה היחידה.
+      (ד) תרגמו גאומטריה זו לתרמודינמיקה: עבור $U(S)$ ב-$(V, N)$ קבועים, מהו השיפוע $p$, מהי נקודת החיתוך עם הציר האנכי $g(p)$, ואיזה אי-שוויון תרמודינמי מבטיח ש-$U(S)$ קמורה ממש כך שההתמרה $U(S) \leftrightarrow F(T)$ אינה מאבדת מידע?
+    answer: >-
+      (א) $p = 2ax$, $x = p/(2a)$, $g(p) = -p^2/(4a)$; $g'(p) = -p/(2a) = -x$ ו-$g''(p) = -1/(2a) < 0$. (ב) הצבה ישירה נותנת $f_c = p^2/(4a)$ ללא תלות ב-$c$; התמרת לז'נדר נותנת $g_c(p) = -p^2/(4a) - c p$, המשמרת את $c$ בתור $-g_c'(0)$. (ג) $x = -g_c'(p) = p/(2a) + c \implies p = 2a(x - c) \implies g_c + px = a(x - c)^2 = f_c(x)$. עבור $a = 1.5, c = 2.0, p = 6.0$: $g_c(6) = -18.0$, ישר המשיק $y = 6x - 18$ משיק ל-$f_c(x) = 1.5(x - 2)^2$ ב-$x = 4.0$ ($y = 6.0$) ומקיים $f_c(x) - y(x) = 1.5(x - 4)^2 \ge 0$. (ד) השיפוע הוא $T = (\partial U/\partial S)_{V,N}$, נקודת החיתוך היא $F(T) = U - TS$; הקמירות ממש היא $\partial^2 U/\partial S^2 = (\partial T/\partial S)_V = T/C_V > 0$, המובטחת על ידי $C_V > 0$.
+    solution:
+      - kind: law
+        text: >-
+          עבור פונקציה קמורה ממש $f(x)$ ($f''(x) > 0$), התמרת לז'נדר $g(p) = f(x) - px$ עם $p = f'(x)$ מתעדת את נקודת החיתוך עם הציר האנכי של כל ישר משיק כפונקציה של שיפועו. מכיוון ש-$\mathrm{d}g = \mathrm{d}f - p\,\mathrm{d}x - x\,\mathrm{d}p = -x\,\mathrm{d}p$, ההתמרה ההפוכה $x = -g'(p)$, $f(x) = g(p) + px$ משחזרת את $f(x)$ כמעטפת העליונה $\max_p [g(p) + px]$.
+      - kind: manipulation
+        text: >-
+          (א) עבור $f(x) = a x^2$: $p = f'(x) = 2ax$, ולכן $x(p) = p/(2a)$. אז $g(p) = a[p/(2a)]^2 - p[p/(2a)] = p^2/(4a) - p^2/(2a) = -p^2/(4a)$. גזירה נותנת $g'(p) = -p/(2a) = -x$ ו-$g''(p) = -1/(2a) < 0$ (קעורה ממש).
+          (ב) עבור $f_c(x) = a(x - c)^2$: $p = 2a(x - c)$, ולכן $x - c = p/(2a)$ ו-$x = c + p/(2a)$. הצבה ישירה של $x - c$ ב-$f_c$ נותנת $f_c = a[p/(2a)]^2 = p^2/(4a)$, ללא כל זכר ל-$c$. לעומת זאת, התמרת לז'נדר מחסרת את $p x = p[c + p/(2a)]$ ונותנת $g_c(p) = p^2/(4a) - c p - p^2/(2a) = -p^2/(4a) - c p$, המתעדת את ההזזה האופקית $c$ ישירות כשיפוע ב-$p = 0$.
+      - kind: manipulation
+        text: >-
+          (ג) נהפוך את $g_c(p) = -p^2/(4a) - c p$: $x = -g_c'(p) = p/(2a) + c$, ולכן $p(x) = 2a(x - c)$. הצבה לתוך $h(x) = g_c(p) + px$ נותנת $h(x) = -a(x - c)^2 - 2ac(x - c) + 2a(x - c)x = -a(x - c)^2 + 2a(x - c)^2 = a(x - c)^2 = f_c(x)$. לכל $p$ קבוע, $f_c(x) - [g_c(p) + px] = a(x - c)^2 + p^2/(4a) + cp - px = a[x - c - p/(2a)]^2 \ge 0$, מה שמוכיח שהעקומה נמצאת מעל כל ישר משיק או עליו ופוגשת אותו בנקודה היחידה $x = c + p/(2a)$.
+      - kind: formula
+        text: >-
+          $g_c(p) = -\dfrac{p^2}{4a} - c p \qquad f_c(x) = \max_p \big[g_c(p) + p x\big] \qquad \left(\dfrac{\partial^2 U}{\partial S^2}\right)_{V,N} = \dfrac{T}{C_V} > 0$
+      - kind: substitution
+        text: >-
+          (ג) עם $a = 1.5$, $c = 2.0$ ו-$p = 6.0$: $g_c(6.0) = -36/(6.0) - (2.0)(6.0) = -6.0 - 12.0 = -18.0$. נקודת ההשקה היא $x = -g_c'(6.0) = 6.0/3.0 + 2.0 = 4.0$, שבה $f_c(4.0) = 1.5(4.0 - 2.0)^2 = 6.0$ וישר המשיק $y(x) = 6.0x - 18.0$ נותן $y(4.0) = 6.0$. לכל $x$, $f_c(x) - y(x) = 1.5(x - 4.0)^2 \ge 0$.
+      - kind: reasoning
+        text: >-
+          (ד) עבור $U(S)$ ב-$(V, N)$ קבועים, המשתנה הוא $x = S$, השיפוע הוא $p = (\partial U/\partial S)_{V,N} = T$, ונקודת החיתוך של המשיק עם הציר $S = 0$ היא $g(T) = U - TS = F(T)$. קמירות ממש דורשת $\partial^2 U/\partial S^2 = (\partial T/\partial S)_V = T / [T(\partial S/\partial T)_V] = T/C_V > 0$, המתקיימת לכל חומר יציב תרמודינמית מפני ש-$T > 0$ ו-$C_V > 0$ (המקבילה הדואלית המדויקת של הקעירות ממש של $S(U)$).
+      - kind: limit
+        text: >-
+          בשאיפה $a \to 0^+$ הפרבולה משתטחת לקו אופקי, $p \to 0$ בכל מקום, ו-$g(p) = -p^2/(4a)$ מתבדר לכל $p \ne 0$ — ללא קמירות ממש, שיפוע יחיד אינו מזהה עוד נקודה יחידה $x$.
+      - kind: units
+        text: >-
+          $[p x] = [f]$ ו-$[g] = [f]$; בתרמודינמיקה $[TS] = \mathrm{K}\cdot(\mathrm{J\,K^{-1}}) = \mathrm{J} = [U] = [F]$, ו-$[T/C_V] = \mathrm{K}/(\mathrm{J\,K^{-1}}) = \mathrm{K^2\,J^{-1}} = [\partial^2 U/\partial S^2]$.
+      - kind: result
+        text: >-
+          (א) $g(p) = -p^2/(4a)$, קעורה ממש עם $g'(p) = -x$. (ב) הצבה ישירה מוחקת את $c$, ואילו $g_c(p) = -p^2/(4a) - cp$ משמרת אותו. (ג) ההתמרה ההפוכה משחזרת את $a(x - c)^2$; עבור $a = 1.5, c = 2.0, p = 6.0$, המשיק $y = 6x - 18$ נמצא מתחת ל-$f_c(x)$ בכל מקום ומשיק לה ב-$(4.0, 6.0)$. (ד) ל-$U(S)$ יש שיפוע $T$, נקודת חיתוך $F(T) = U - TS$, וקמירות ממש המובטחת על ידי $C_V > 0$.
+
+  - id: W-10.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-1, OBJ-10.1-2]
+    prompt: >-
+      משתנים טבעיים, יחס אוילר ומדוע $U(T, V)$ מאבדת את הלחץ.
+      (א) החל מ-$\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, גזרו את הדיפרנציאלים של $H = U + PV$, $F = U - TS$ ו-$G = U - TS + PV$. ציינו את המשתנים הטבעיים של כל פוטנציאל והתאימו את $S, F, G, H$ לארבע מערכות המעבדה: כלי מבודד, כלי קשיח באמבט חום, בקבוק פתוח על שולחן מעבדה, וזרימה מבודדת מתמדת דרך מצערת חניקה.
+      (ב) בעזרת יחס אוילר $U = TS - PV + \mu N$ לחומר אקסטנסיבי חד-רכיבי, הראו ש-$G = \mu N$, ומצאו את הביטויים המקבילים עבור $F$ ו-$H$.
+      (ג) למול אחד של ארגון אידיאלי חד-אטומי ב-$T = 300\,\mathrm{K}$ ו-$P = 1.00\,\mathrm{bar}$ יש אנטרופיית סאקור–טטרודה $S = 155.0\,\mathrm{J\,K^{-1}}$. חשבו את $U$, $H$, $F$ ו-$G$ בקילוג'אול, וודאו ש-$G$ תואמת את $\mu N = -T(S - \tfrac{5}{2}R)$.
+      (ד) סטודנט כותב את האנרגיה הפנימית של גז אידיאלי כ-$U(T, V, N) = \tfrac{3}{2}N\kB T$ וגוזר $-(\partial U/\partial V)_{T,N}$ כדי למצוא את הלחץ. איזו תוצאה הוא מקבל, מדוע ההליך נכשל, וכיצד גזירה של $F(T, V, N) = -N\kB T[\ln(V/(N\lambda^3)) + 1]$ משחזרת את משוואת המצב?
+    answer: >-
+      (א) $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ ($S, P, N$; חניקה משמרת את $H$); $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ ($T, V, N$; $T, V$ קבועים ממזערים את $F$); $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ ($T, P, N$; $T, P$ קבועים ממזערים את $G$); כלי מבודד ממקסם את $S$. (ב) $G = \mu N$, $F = -PV + \mu N$, $H = TS + \mu N$. (ג) $U = +3.74\,\mathrm{kJ}$, $H = +6.24\,\mathrm{kJ}$, $F = -42.76\,\mathrm{kJ}$, $G = -40.26\,\mathrm{kJ} = -T(S - \tfrac{5}{2}R)$. (ד) הוא מקבל $0$ משום ש-$(T, V, N)$ אינם המשתנים הטבעיים של $U$ (הלחץ הוא $-(\partial U/\partial V)_{S,N}$, לא ב-$T$ קבועה, והחלפת $S$ ב-$T$ מחקה כל תלות ב-$V$); $-(\partial F/\partial V)_{T,N} = N\kB T/V = P$.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$ ארגון אידיאלי חד-אטומי ($U = \tfrac{3}{2}RT$, $PV = RT$), $T = 300\,\mathrm{K}$, $P = 1.00\,\mathrm{bar}$, $S = 155.0\,\mathrm{J\,K^{-1}}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          הדיפרנציאל היסודי $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$; יחס אוילר $U = TS - PV + \mu N$; הגדרות לז'נדר $H = U + PV$, $F = U - TS$, $G = U - TS + PV$.
+      - kind: manipulation
+        text: >-
+          (א) הפעלת כלל המכפלה על כל הגדרה והצבת $\mathrm{d}U$:
+          $\mathrm{d}H = \mathrm{d}U + P\,\mathrm{d}V + V\,\mathrm{d}P = T\,\mathrm{d}S + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ (משתנים טבעיים $S, P, N$);
+          $\mathrm{d}F = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ (משתנים טבעיים $T, V, N$);
+          $\mathrm{d}G = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T + P\,\mathrm{d}V + V\,\mathrm{d}P = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ (משתנים טבעיים $T, P, N$).
+          התאמת האילוצים: כלי מבודד ($U, V, N$) $\to S$ ממוקסמת; כלי קשיח באמבט חום ($T, V, N$) $\to F$ ממוזערת; בקבוק פתוח ($T, P, N$) $\to G$ ממוזערת; פקק נקבובי מבודד $\to H$ נשמרת.
+          (ב) הצבה ישירה של $U = TS - PV + \mu N$ בכל פוטנציאל מבטלת את איברי לז'נדר התואמים: $G = (TS - PV + \mu N) - TS + PV = \mu N$, $F = (TS - PV + \mu N) - TS = -PV + \mu N$, ו-$H = (TS - PV + \mu N) + PV = TS + \mu N$.
+      - kind: formula
+        text: >-
+          $G = \mu N \qquad F = -PV + \mu N \qquad H = TS + \mu N \qquad P = -\left(\dfrac{\partial F}{\partial V}\right)_{T,N} = \dfrac{N\kB T}{V}$
+      - kind: substitution
+        text: >-
+          (ג) עם $RT = 8.3145 \times 300 = 2494.3\,\mathrm{J}$ ו-$TS = 300 \times 155.0 = 46\,500\,\mathrm{J}$:
+          $U = 1.5 \times 2494.3 = +3741.5\,\mathrm{J} = +3.74\,\mathrm{kJ}$;
+          $H = U + RT = 2.5 \times 2494.3 = +6235.8\,\mathrm{J} = +6.24\,\mathrm{kJ}$;
+          $F = U - TS = 3741.5 - 46\,500 = -42\,758.5\,\mathrm{J} = -42.76\,\mathrm{kJ}$;
+          $G = H - TS = 6235.8 - 46\,500 = -40\,264.2\,\mathrm{J} = -40.26\,\mathrm{kJ}$.
+          בדיקה באמצעות הפוטנציאל הכימי: $-T(S - \tfrac{5}{2}R) = -300(155.0 - 20.786) = -300(134.214) = -40\,264.2\,\mathrm{J} = G$ זהותית!
+      - kind: reasoning
+        text: >-
+          (ד) גזירה של $U(T, V, N) = \tfrac{3}{2}N\kB T$ ב-$(T, N)$ קבועים נותנת $-(\partial U/\partial V)_{T,N} = 0$, לא $P$. אירעו כאן שתי טעויות קשורות: ראשית, מתוך $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$, הלחץ הוא $-(\partial U/\partial V)_{S,N}$ (באנטרופיה קבועה, לא בטמפרטורה קבועה); שנית, החלפת $S$ ב-$T$ באמצעות הצבה ישירה הרסה את המידע על האופן שבו $S$ תלויה ב-$V$, והותירה פונקציה $U(T, V, N)$ המשותפת לכל גז בעל $C_V = \tfrac{3}{2}N\kB$ ללא תלות במשוואת המצב שלו. לעומת זאת, $F(T, V, N)$ כתובה במשתנים הטבעיים שלה, ומאחר ש-$\lambda(T)$ אינו תלוי ב-$V$, מקבלים מיד $-(\partial F/\partial V)_{T,N} = N\kB T\,(1/V) = N\kB T/V = P$.
+      - kind: limit
+        text: >-
+          שימו לב ש-$F$ ו-$G$ שליליות כאן ($-42.8$ ו-$-40.3\,\mathrm{kJ}$) משום שאיבר האנטרופיה $TS = 46.5\,\mathrm{kJ}$ מגמד את $U = 3.7\,\mathrm{kJ}$ ב-$300\,\mathrm{K}$. בשאיפה $T \to 0$ (במערכת קוונטית שבה $S \to 0$), $TS \to 0$ ולכן $F \to U$ ו-$G \to H$.
+      - kind: units
+        text: >-
+          $[U] = [H] = [F] = [G] = [TS] = [PV] = [\mu N] = \mathrm{J}$; $[N\kB T/V] = \mathrm{J\,m^{-3}} = \mathrm{Pa}$.
+      - kind: result
+        text: >-
+          (א) הדיפרנציאלים והמשתנים הטבעיים כפי שנגזרו; מבודד $\to S_{\max}$, קבועים $(T, V) \to F_{\min}$, קבועים $(T, P) \to G_{\min}$, חניקה $\to H$ נשמרת. (ב) $G = \mu N$, $F = -PV + \mu N$, $H = TS + \mu N$. (ג) $U = +3.74\,\mathrm{kJ}$, $H = +6.24\,\mathrm{kJ}$, $F = -42.76\,\mathrm{kJ}$, $G = -40.26\,\mathrm{kJ}$ (תואמת את $\mu N$). (ד) $-(\partial U/\partial V)_{T,N} = 0$ נכשל משום ש-$(T, V, N)$ אינם המשתנים הטבעיים של $U$; $-(\partial F/\partial V)_{T,N} = N\kB T/V$ משחזר את $P$.
+
+  - id: W-10.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-2, OBJ-10.1-3]
+    prompt: >-
+      העבודה המרבית ושני גלילי הארגון. שני גלילים קשיחים בחדר בטמפרטורה $T = 300\,\mathrm{K}$ מחזיקים כל אחד $n = 1.00\,\mathrm{mol}$ של ארגון אידיאלי חד-אטומי: לגליל $A$ נפח $V_A = 1.00\,\mathrm{L}$ ולגליל $B$ נפח $V_B = 10.0\,\mathrm{L}$.
+      (א) עבור כל מערכת הנמצאת במגע תרמי עם מאגר חום בטמפרטורה $T$ ומחליפה חום $Q$ ועבודה $\Won$, שלבו את החוק הראשון $\Delta U = Q + \Won$ עם החוק השני $\Delta S - Q/T \ge 0$ כדי להוכיח את עקרון העבודה המרבית $W_{\mathrm{out}} \equiv -\Won \le -\Delta F$.
+      (ב) השוו את האנרגיות הפנימיות $U_A$ ו-$U_B$ ואת האנרגיות החופשיות של הלמהולץ $F_A$ ו-$F_B$ של שני הגלילים. חשבו את העבודה המרבית שגליל $A$ יכול לספק בעת התפשטותו האיזותרמית ב-$300\,\mathrm{K}$ מ-$1.00\,\mathrm{L}$ ל-$10.0\,\mathrm{L}$.
+      (ג) עקבו אחר כל ג'אול של אנרגיה במהלך אותה התפשטות הפיכה: כמה חום $Q$ חוצה את דופן הגליל, באיזה כיוון, ומה קורה ל-$U$? השוו זאת לניקוב מחיצה כך שגליל $A$ עובר התפשטות חופשית לתוך מכל מרוקן בנפח $9.00\,\mathrm{L}$ (נפח סופי $10.0\,\mathrm{L}$): מצאו את $W_{\mathrm{out}}$, $Q$ ו-$\Delta S_{\mathrm{tot}}$.
+      (ד) הניחו שטורבינה לא מושלמת המצומדת לגליל $A$ מפיקה רק $60.0\%$ מהעבודה המרבית האפשרית בעוד הגז ממשיך להתפשט ב-$300\,\mathrm{K}$ מ-$1.00\,\mathrm{L}$ ל-$10.0\,\mathrm{L}$. מצאו את $W_{\mathrm{out}}$, $Q$ ואת סך האנטרופיה שנוצרה $\Delta S_{\mathrm{tot}}$, והסבירו במשפט אחד מדוע "אנרגיה חופשית" אינה מכל של אנרגיה פנימית עודפת האגורה בתוך גליל $A$.
+    answer: >-
+      (א) $Q = \Delta U - \Won \le T\Delta S \implies \Won \ge \Delta U - T\Delta S = \Delta F \implies W_{\mathrm{out}} \le -\Delta F$. (ב) $U_A = U_B = 3.74\,\mathrm{kJ}$ (זהות), ואילו $F_A - F_B = +RT\ln 10 = +5.74\,\mathrm{kJ}$; $W_{\mathrm{out}}^{\max} = 5.74\,\mathrm{kJ}$. (ג) הפיכה: $\Delta U = 0$, כך שכל $5.74\,\mathrm{kJ}$ נכנסים כחום $Q = +5.74\,\mathrm{kJ}$ מהחדר ב-$300\,\mathrm{K}$ ($\Delta S_{\mathrm{tot}} = 0$). התפשטות חופשית: $W_{\mathrm{out}} = 0$, $Q = 0$, $\Delta S_{\mathrm{tot}} = R\ln 10 = +19.14\,\mathrm{J\,K^{-1}}$. (ד) ב-$60\%$: $W_{\mathrm{out}} = 3.45\,\mathrm{kJ}$, $Q = +3.45\,\mathrm{kJ}$, $\Delta S_{\mathrm{tot}} = +7.66\,\mathrm{J\,K^{-1}}$ ($W_{\mathrm{lost}} = T\Delta S_{\mathrm{tot}} = 2.30\,\mathrm{kJ}$); גליל $A$ אינו מחזיק שום אנרגיה עודפת — האנטרופיה הנמוכה יותר שלו פשוט מאפשרת לו להמיר $5.74\,\mathrm{kJ}$ של חום מהחדר לעבודה תוך כדי התפשטות.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$ ארגון אידיאלי ב-$T = 300\,\mathrm{K}$, $V_A = 1.00\,\mathrm{L}$, $V_B = 10.0\,\mathrm{L}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          החוק הראשון $\Delta U = Q + \Won$; החוק השני למערכת יחד עם מאגר ב-$T$ קבועה, $\Delta S_{\mathrm{tot}} = \Delta S - Q/T \ge 0$; גז אידיאלי $U = \tfrac{3}{2}nRT$ ושינוי אנטרופיה איזותרמי $\Delta S = nR\ln(V_2/V_1)$.
+      - kind: manipulation
+        text: >-
+          (א) נסלק את $Q = \Delta U - \Won$ מתוך $\Delta S - Q/T \ge 0$: $T\Delta S \ge \Delta U - \Won$, ולכן $\Won \ge \Delta U - T\Delta S = \Delta F$ (ב-$T$ קבועה). היפוך סימן בשני האגפים נותן את העבודה הנמסרת $W_{\mathrm{out}} = -\Won \le -\Delta F$, עם שוויון אם ורק אם $\Delta S_{\mathrm{tot}} = 0$ (תהליך הפיך). באופן כללי, $W_{\mathrm{out}} = -\Delta F - T\Delta S_{\mathrm{tot}}$.
+          (ב) מכיוון ש-$U = \tfrac{3}{2}nRT$ תלויה ב-$T$ בלבד, $U_A = U_B$. מכיוון ש-$S_B - S_A = nR\ln(V_B/V_A) > 0$, מתקיים $F_A - F_B = (U_A - TS_A) - (U_B - TS_B) = T(S_B - S_A) = nRT\ln(V_B/V_A) > 0$. לכן התפשטות מ-$A$ ל-$B$ מורידה את $F$ בשיעור $\Delta F = F_B - F_A = -nRT\ln(V_B/V_A)$, כך ש-$W_{\mathrm{out}}^{\max} = nRT\ln(V_B/V_A)$.
+      - kind: formula
+        text: >-
+          $W_{\mathrm{out}}^{\max} = -\Delta F = nRT\ln\dfrac{V_B}{V_A} \qquad \Delta S_{\mathrm{tot}} = \dfrac{W_{\mathrm{out}}^{\max} - W_{\mathrm{out}}}{T}$
+      - kind: substitution
+        text: >-
+          (ב) $U_A = U_B = 1.5(8.3145)(300) = 3741.5\,\mathrm{J} = 3.74\,\mathrm{kJ}$. עם $\ln 10 = 2.30259$: $W_{\mathrm{out}}^{\max} = F_A - F_B = (1.00)(8.3145)(300)\ln 10 = 5743\,\mathrm{J} = 5.74\,\mathrm{kJ}$.
+          (ג) התפשטות הפיכה: $\Delta U = 0$, ולכן $Q = \Delta U + W_{\mathrm{out}} = +5.74\,\mathrm{kJ}$ זורמים לתוך הגז מן החדר; $\Delta S_{\mathrm{gas}} = +19.14\,\mathrm{J\,K^{-1}}$ ו-$\Delta S_{\mathrm{room}} = -5743/300 = -19.14\,\mathrm{J\,K^{-1}}$, מה שנותן $\Delta S_{\mathrm{tot}} = 0$. התפשטות חופשית: $W_{\mathrm{out}} = 0$, $Q = 0$, $\Delta S_{\mathrm{room}} = 0$, ולכן $\Delta S_{\mathrm{tot}} = \Delta S_{\mathrm{gas}} = R\ln 10 = +19.14\,\mathrm{J\,K^{-1}}$.
+          (ד) בנצילות של $60.0\%$: $W_{\mathrm{out}} = 0.600 \times 5743 = 3446\,\mathrm{J} = 3.45\,\mathrm{kJ}$. מכיוון ש-$\Delta U = 0$, נכנס מהחדר חום $Q = W_{\mathrm{out}} = +3.45\,\mathrm{kJ}$. אז $\Delta S_{\mathrm{tot}} = \Delta S_{\mathrm{gas}} - Q/T = (5743 - 3446)/300 = 2297/300 = +7.66\,\mathrm{J\,K^{-1}}$.
+      - kind: reasoning
+        text: >-
+          גליל $A$ אינו אוגר בתוכו עוד $5.74\,\mathrm{kJ}$ של אנרגיה — האנרגיה הפנימית שלו $3.74\,\mathrm{kJ}$ זהה לזו של גליל $B$, ואף קטנה מ-$5.74\,\mathrm{kJ}$! במקום זאת, האנטרופיה הנמוכה יותר שלו מאפשרת לו לשמש ממיר איזותרמי השואב $5.74\,\mathrm{kJ}$ של חום בלתי מסודר מהחדר והופך כל ג'אול לעבודה מסודרת בזמן שנפחו גדל פי עשרה.
+      - kind: limit
+        text: >-
+          בשאיפה $V_B \to V_A$, $\ln(V_B/V_A) \to 0$ וגם $W_{\mathrm{out}}^{\max}$ וגם $\Delta S_{\mathrm{tot}}$ מתאפסים. שימו לב שאם הנצילות יורדת ל-$0\%$, סעיף (ד) מתלכד באופן חלק עם ההתפשטות החופשית בסעיף (ג): $W_{\mathrm{out}} = 0$, $Q = 0$, $\Delta S_{\mathrm{tot}} = 19.14\,\mathrm{J\,K^{-1}}$.
+      - kind: units
+        text: >-
+          $[nRT] = \mathrm{J}$, $\ln(V_B/V_A)$ חסר ממד, ו-$[W_{\mathrm{lost}}/T] = \mathrm{J\,K^{-1}} = [\Delta S_{\mathrm{tot}}]$.
+      - kind: result
+        text: >-
+          (א) $W_{\mathrm{out}} \le -\Delta F$ מתוך $\Delta S - (\Delta U - \Won)/T \ge 0$. (ב) $U_A = U_B = 3.74\,\mathrm{kJ}$, $F_A - F_B = W_{\mathrm{out}}^{\max} = 5.74\,\mathrm{kJ}$. (ג) הפיכה: $Q = +5.74\,\mathrm{kJ}$ מהחדר, $\Delta S_{\mathrm{tot}} = 0$; התפשטות חופשית: $W_{\mathrm{out}} = Q = 0$, $\Delta S_{\mathrm{tot}} = +19.14\,\mathrm{J\,K^{-1}}$. (ד) ב-$60\%$: $W_{\mathrm{out}} = 3.45\,\mathrm{kJ}$, $Q = +3.45\,\mathrm{kJ}$, $\Delta S_{\mathrm{tot}} = +7.66\,\mathrm{J\,K^{-1}}$; אנרגיה חופשית מודדת את העבודה הניתנת להמרה מחום האמבט, לא אנרגיה אגורה עודפת.
+
+  - id: W-10.1-04
+    level: mid
+    objectives: [OBJ-10.1-3]
+    prompt: >-
+      מזעור האנרגיה החופשית כאשר האנרגיה הפנימית עולה. תיבה קשיחה בנפח כולל $V = 4.00\,\mathrm{L}$ נמצאת בתוך אמבט חום ב-$T = 300\,\mathrm{K}$. בוכנה דיאתרמית חסרת חיכוך מחלקת אותה לצד $A$ ($n_A = 2.00\,\mathrm{mol}$ של ארגון ואן דר ואלס חד-אטומי, נעול תחילה בנפח $V_{A,0} = 1.00\,\mathrm{L}$) ולצד $B$ ($n_B = 1.00\,\mathrm{mol}$ של אותו גז בנפח $V_{B,0} = 3.00\,\mathrm{L}$). קחו $a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$ ו-$b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$. הנעילה משוחררת והבוכנה נעה (בריסון פנימי מצמיגות הגז, ללא עבודה חיצונית החוצה את התיבה הקשיחה) אל שיווי משקל.
+      (א) גזרו את $\mathrm{d}F|_{T,V,N} \le 0$ ואת $\Delta S_{\mathrm{tot}} = -\Delta F/T$ מן החוק השני על הגז והאמבט יחד. באמצעות מזעור $F = F_A(T, V_A, n_A) + F_B(T, V - V_A, n_B)$ ביחס ל-$V_A$, הראו ששיווי משקל דורש $P_A = P_B$, ומכאן צפיפויות מולריות שוות, הנותנות $V_{A,f} = \tfrac{2}{3}V = 2.667\,\mathrm{L}$ ו-$V_{B,f} = 1.333\,\mathrm{L}$.
+      (ב) בעזרת נוסחאות ואן דר ואלס החד-אטומיות $U(T, V, n) = \tfrac{3}{2}nRT - a_m n^2/V$ ו-$S(T, V, n) = S_{\mathrm{ref}}(T, n) + nR\ln[(V - n b_m)/n]$, חשבו אנליטית את $\Delta U$, $T\Delta S_{\mathrm{argon}}$, $T\Delta S_{\mathrm{bath}}$, $\Delta F$ ו-$\Delta S_{\mathrm{tot}}$. אמתו כי $\Delta U = +282.3\,\mathrm{J}$, $\Delta F = -2763.0\,\mathrm{J}$ ו-$\Delta S_{\mathrm{tot}} = +9.210\,\mathrm{J\,K^{-1}}$.
+      (ג) מהיכן הגיעו $+282.3\,\mathrm{J}$ של אנרגיה פנימית נוספת? יתרה מזו, גזרו את $U_{\mathrm{tot}}(V_A) = \tfrac{3}{2}(n_A + n_B)RT - a_m[n_A^2/V_A + n_B^2/(V - V_A)]$ ביחס ל-$V_A$ כדי להוכיח שמצב שיווי המשקל $V_A = \tfrac{2}{3}V$ משיג למעשה את *המקסימום* הגלובלי של $U_{\mathrm{tot}}(V_A)$!
+      (ד) חזרו על החישוב של $\Delta U$ ו-$\Delta F$ עבור ארגון אידיאלי ($a_m = b_m = 0$), והסבירו מדוע אף אחד מהגזים לא מזער את האנרגיה שלו.
+    answer: >-
+      (א) $\mathrm{d}F = \mathrm{d}U - T\mathrm{d}S = -T(\mathrm{d}S + \mathrm{d}S_{\mathrm{bath}}) = -T\mathrm{d}S_{\mathrm{tot}} \le 0$; $\partial F/\partial V_A = -P_A + P_B = 0 \implies P_A = P_B \implies V_{A,f}/n_A = V_{B,f}/n_B \implies V_{A,f} = \tfrac{8}{3}\,\mathrm{L}$, $V_{B,f} = \tfrac{4}{3}\,\mathrm{L}$. (ב) $\Delta U = +282.3\,\mathrm{J}$, $T\Delta S_{\mathrm{argon}} = +3045.3\,\mathrm{J}$, $T\Delta S_{\mathrm{bath}} = -282.3\,\mathrm{J}$, $\Delta F = -2763.0\,\mathrm{J}$, $\Delta S_{\mathrm{tot}} = +9.210\,\mathrm{J\,K^{-1}}$. (ג) חום $Q = +282.3\,\mathrm{J}$ זרם פנימה מהאמבט ב-$300\,\mathrm{K}$ כשאטומי הארגון המושכים זה את זה התרחקו זה מזה; $\mathrm{d}U_{\mathrm{tot}}/\mathrm{d}V_A = 0$ ב-$V_A/n_A = (V - V_A)/n_B$ עם $\mathrm{d}^2 U_{\mathrm{tot}}/\mathrm{d}V_A^2 < 0$, כך ששיווי המשקל ממקסם את $U_{\mathrm{tot}}$! (ד) ארגון אידיאלי: $\Delta U = 0$, $\Delta F = -2870.3\,\mathrm{J}$; ב-$(T, V)$ קבועים הטבע ממזער את $F = U - TS$ (ממקסם את האנטרופיה הכוללת), לא את $U$.
+    solution:
+      - kind: given
+        text: >-
+          $V = 4.00 \times 10^{-3}\,\mathrm{m}^3$, $T = 300\,\mathrm{K}$, $n_A = 2.00\,\mathrm{mol}$, $n_B = 1.00\,\mathrm{mol}$, $V_{A,0} = 1.00 \times 10^{-3}\,\mathrm{m}^3$, $V_{B,0} = 3.00 \times 10^{-3}\,\mathrm{m}^3$, $a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          תיבה קשיחה ($W_{\mathrm{on,tot}} = 0$): החוק הראשון $\dbar Q = \mathrm{d}U$; אנטרופיית האמבט $\mathrm{d}S_{\mathrm{bath}} = -\dbar Q/T = -\mathrm{d}U/T$; החוק השני $\mathrm{d}S_{\mathrm{tot}} = \mathrm{d}S_{\mathrm{argon}} + \mathrm{d}S_{\mathrm{bath}} = -\mathrm{d}F/T \ge 0$; $P = -(\partial F/\partial V)_{T,n}$.
+      - kind: manipulation
+        text: >-
+          (א) הצבת $\mathrm{d}V_B = -\mathrm{d}V_A$ ב-$T, n_A, n_B$ קבועים: $\mathrm{d}F = (\partial F_A/\partial V_A)\,\mathrm{d}V_A + (\partial F_B/\partial V_B)(-\mathrm{d}V_A) = (P_B - P_A)\,\mathrm{d}V_A$. במינימום מתקיים $P_A = P_B$. מכיוון ש-$P(T, V/n)$ היא פונקציה יורדת ממש של הנפח המולרי $v = V/n$ מעל $T_c$, השוויון $P_A = P_B$ מאלץ $V_{A,f}/n_A = V_{B,f}/n_B = V/(n_A + n_B) = \tfrac{4}{3}\,\mathrm{L\,mol^{-1}}$, מה שנותן $V_{A,f} = \tfrac{8}{3}\,\mathrm{L}$ ו-$V_{B,f} = \tfrac{4}{3}\,\mathrm{L}$.
+          (ב) ב-$T$ קבועה האיבר הקינטי $\tfrac{3}{2}(n_A + n_B)RT$ מתבטל בתוך $\Delta U$:
+          $\Delta U = a_m\!\left(\dfrac{n_A^2}{V_{A,0}} + \dfrac{n_B^2}{V_{B,0}} - \dfrac{n_A^2}{V_{A,f}} - \dfrac{n_B^2}{V_{B,f}}\right)$.
+          באופן דומה, $\Delta S_{\mathrm{argon}} = n_A R\ln\dfrac{V_{A,f} - n_A b_m}{V_{A,0} - n_A b_m} + n_B R\ln\dfrac{V_{B,f} - n_B b_m}{V_{B,0} - n_B b_m}$.
+          (ג) נגזור את $U_{\mathrm{tot}}(V_A)$: $\dfrac{\mathrm{d}U_{\mathrm{tot}}}{\mathrm{d}V_A} = a_m\!\left(\dfrac{n_A^2}{V_A^2} - \dfrac{n_B^2}{(V - V_A)^2}\right) = 0 \iff \dfrac{n_A}{V_A} = \dfrac{n_B}{V - V_A}$, כלומר $V_A = \tfrac{2}{3}V$. הנגזרת השנייה היא $\dfrac{\mathrm{d}^2 U_{\mathrm{tot}}}{\mathrm{d}V_A^2} = -2a_m\!\left(\dfrac{n_A^2}{V_A^3} + \dfrac{n_B^2}{(V - V_A)^3}\right) < 0$ בכל מקום! לכן $V_A = \tfrac{2}{3}V$ הוא *המקסימום* הגלובלי היחיד של $U_{\mathrm{tot}}$.
+      - kind: formula
+        text: >-
+          $\Delta U = a_m\!\left(\dfrac{n_A^2}{V_{A,0}} + \dfrac{n_B^2}{V_{B,0}} - \dfrac{n_A^2}{V_{A,f}} - \dfrac{n_B^2}{V_{B,f}}\right) \qquad \Delta F = \Delta U - T\Delta S_{\mathrm{argon}} = -T\Delta S_{\mathrm{tot}}$
+      - kind: substitution
+        text: >-
+          (ב) ביחידות $\mathrm{m}^{-3}$: $4/0.001 + 1/0.003 - 4/(0.008/3) - 1/(0.004/3) = 4000 + 333.33 - 1500 - 750 = 2083.33\,\mathrm{mol^2\,m^{-3}}$, ולכן $\Delta U = 0.1355 \times 2083.33 = +282.29\,\mathrm{J} \approx +282.3\,\mathrm{J}$.
+          עבור האנטרופיה, $n_A b_m = 0.06402\,\mathrm{L}$ ו-$n_B b_m = 0.03201\,\mathrm{L}$:
+          $\Delta S_A = 2R\ln\dfrac{2.66667 - 0.06402}{1.00000 - 0.06402} = 2(8.3145)\ln(2.78067) = +17.007\,\mathrm{J\,K^{-1}}$;
+          $\Delta S_B = R\ln\dfrac{1.33333 - 0.03201}{3.00000 - 0.03201} = (8.3145)\ln(0.43845) = -6.856\,\mathrm{J\,K^{-1}}$.
+          מכאן $\Delta S_{\mathrm{argon}} = +10.151\,\mathrm{J\,K^{-1}}$ ו-$T\Delta S_{\mathrm{argon}} = +3045.3\,\mathrm{J}$.
+          אנטרופיית האמבט: $T\Delta S_{\mathrm{bath}} = -\Delta U = -282.3\,\mathrm{J}$ ($\Delta S_{\mathrm{bath}} = -0.941\,\mathrm{J\,K^{-1}}$).
+          אנרגיה חופשית ואנטרופיה כוללת: $\Delta F = 282.3 - 3045.3 = -2763.0\,\mathrm{J}$, ו-$\Delta S_{\mathrm{tot}} = -\Delta F/T = 2763.0/300 = +9.210\,\mathrm{J\,K^{-1}}$ (בדיקה: $10.151 - 0.941 = +9.210\,\mathrm{J\,K^{-1}}$).
+          (ד) עבור ארגון אידיאלי ($a_m = b_m = 0$): $\Delta U = 0$, ו-$\Delta F_{\mathrm{ideal}} = -RT[2\ln(8/3) + \ln(4/9)] = -2494.34(1.96166 - 0.81093) = -2870.3\,\mathrm{J}$.
+      - kind: reasoning
+        text: >-
+          כאשר הצד הצפוף בן $2\,\mathrm{mol}$ מתפשט מ-$1.00\,\mathrm{L}$ ל-$2.67\,\mathrm{L}$, האטומים שלו מתרחקים זה מזה כנגד כוחות המשיכה של ואן דר ואלס, מה שמגדיל את האנרגיה הפוטנציאלית יותר משהדחיסה המתונה של צד $B$ מקטינה אותה. מכיוון שהנפח הכולל קשיח, לא נכנסת עבודה חיצונית; אמבט החום ב-$300\,\mathrm{K}$ מספק את $+282.3\,\mathrm{J}$ כחום, ומוותר על $0.941\,\mathrm{J\,K^{-1}}$ מן האנטרופיה שלו עצמו כדי שהארגון יוכל לצבור $10.151\,\mathrm{J\,K^{-1}}$ — רווח נטו של $+9.210\,\mathrm{J\,K^{-1}}$ ליקום.
+      - kind: limit
+        text: >-
+          בשאיפה $V \to \infty$ ביחס התחלתי קבוע $V_{A,0}/V = 1/4$: איבר המשיכה מתנהג כמו $a_m/V \to 0$ ותיקון הנפח המודר מתנהג כמו $b_m/V \to 0$, כך ש-$\Delta U \to 0$ ו-$\Delta F \to \Delta F_{\mathrm{ideal}} = -2870.3\,\mathrm{J}$.
+      - kind: units
+        text: >-
+          $[a_m n^2/V] = (\mathrm{Pa\,m^6\,mol^{-2}})\cdot\mathrm{mol^2\,m^{-3}} = \mathrm{Pa\,m^3} = \mathrm{J}$; $[T\Delta S] = \mathrm{J}$; $[\Delta F/T] = \mathrm{J\,K^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $\mathrm{d}F \le 0$ נותן $P_A = P_B$ ו-$V_{A,f} = 2.667\,\mathrm{L}$. (ב) $\Delta U = +282.3\,\mathrm{J}$, $T\Delta S_{\mathrm{argon}} = +3045.3\,\mathrm{J}$, $T\Delta S_{\mathrm{bath}} = -282.3\,\mathrm{J}$, $\Delta F = -2763.0\,\mathrm{J}$, $\Delta S_{\mathrm{tot}} = +9.210\,\mathrm{J\,K^{-1}}$. (ג) מומן באמצעות חום מהאמבט; $V_{A,f} = \tfrac{2}{3}V$ למעשה *ממקסם* את $U_{\mathrm{tot}}$. (ד) ארגון אידיאלי נותן $\Delta U = 0$, $\Delta F = -2870.3\,\mathrm{J}$; שיווי משקל ממזער את $F$, לעולם לא את $U$.
+
+  - id: W-10.1-05
+    level: mid
+    objectives: [OBJ-10.1-4, OBJ-10.1-5]
+    prompt: >-
+      ארבעת יחסי מקסוול, משוואת המצב התרמודינמית ואנטרופיה ממד לחץ.
+      (א) מן הדיפרנציאלים המדויקים של $U(S, V)$, $H(S, P)$, $F(T, V)$ ו-$G(T, P)$ ב-$N$ קבוע, כתבו את כל ארבעת יחסי מקסוול על ידי השוואת נגזרות חלקיות שניות מעורבות.
+      (ב) החל מ-$\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$ ב-$N$ קבוע, חלקו ב-$\mathrm{d}V$ ב-$T$ קבועה והפעילו את יחס מקסוול של הלמהולץ כדי לגזור את הזהות התרמודינמית $\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial P}{\partial T}\right)_V - P$.
+      (ג) חשבו הן את $(\partial U/\partial V)_T$ והן את $(\partial S/\partial V)_T$ עבור (1) גז אידיאלי $P = N\kB T/V$ ו-(2) גז ואן דר ואלס $P = N\kB T/(V - Nb) - a N^2/V^2$. הסבירו מדוע פרמטר הנפח המודר $b$ נופל מ-$(\partial U/\partial V)_T$ בעוד פרמטר המשיכה $a$ נופל מ-$(\partial S/\partial V)_T$.
+      (ד) מול אחד של פחמן דו-חמצני ($b_m = 4.27 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$) מתפשט איזותרמית מ-$V_1 = 0.200\,\mathrm{L}$ ל-$V_2 = 0.600\,\mathrm{L}$. בצעו אינטגרציה על יחס מקסוול של הלמהולץ כדי לחשב את $\Delta S$ והשוו אותו לגז אידיאלי. לבסוף, הניחו שמישהו משדך את אנטרופיית הגז האידיאלי $S_{\mathrm{ideal}}$ ללחץ ואן דר ואלס $P_{\mathrm{vdW}}$: גזרו את פער הנגזרות הצולבות היחסי של מקסוול $\Delta_{\mathrm{gap}} \equiv \dfrac{|(\partial S/\partial V)_T - (\partial P/\partial T)_V|}{|(\partial S/\partial V)_T| + |(\partial P/\partial T)_V|} = \dfrac{Nb}{2V - Nb}$, וחשבו אותו עבור $1.00\,\mathrm{mol}$ של ארגון ($b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$) ב-$V = 0.150\,\mathrm{L}$.
+    answer: >-
+      (א) $(\partial T/\partial V)_S = -(\partial P/\partial S)_V$, $(\partial T/\partial P)_S = (\partial V/\partial S)_P$, $(\partial S/\partial V)_T = (\partial P/\partial T)_V$, $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$. (ב) $(\partial U/\partial V)_T = T(\partial S/\partial V)_T - P = T(\partial P/\partial T)_V - P$. (ג) אידיאלי: $(\partial U/\partial V)_T = 0$, $(\partial S/\partial V)_T = N\kB/V$; ואן דר ואלס: $(\partial U/\partial V)_T = +a N^2/V^2$, $(\partial S/\partial V)_T = N\kB/(V - Nb)$. הדרת ליבה קשיחה $b$ אינה מוסיפה אנרגיה פוטנציאלית (ליניארית ב-$T$, ולכן מתבטלת ב-$T(\partial P/\partial T)_V - P$), בעוד המשיכה $a$ אינה תלויה ב-$T$ (ולכן נופלת מ-$(\partial P/\partial T)_V$). (ד) $\mathrm{CO_2}$: $\Delta S = 10.52\,\mathrm{J\,K^{-1}}$ לעומת $9.13\,\mathrm{J\,K^{-1}}$ בגז אידיאלי ($+15.1\%$); הזוג הלא-תואם נותן $\Delta_{\mathrm{gap}} = Nb/(2V - Nb) = 0.119$ לארגון ב-$0.150\,\mathrm{L}$, ללא תלות בגודל הצעד.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$, $V_1 = 0.200\,\mathrm{L}$, $V_2 = 0.600\,\mathrm{L}$, $b_{\mathrm{CO_2}} = 4.27 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$; לבדיקת אי-ההתאמה בארגון, $b_{\mathrm{Ar}} = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$ ו-$V = 0.150\,\mathrm{L}$.
+      - kind: law
+        text: >-
+          דיוק של פונקציית מצב $\Phi(x, y)$ עם $\mathrm{d}\Phi = M\,\mathrm{d}x + N\,\mathrm{d}y$ גורר $(\partial M/\partial y)_x = (\partial N/\partial x)_y$; היחס היסודי $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$.
+      - kind: manipulation
+        text: >-
+          (א) השוואת נגזרות חלקיות מעורבות של כל פוטנציאל ב-$N$ קבוע:
+          מתוך $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$: $(\partial T/\partial V)_S = -(\partial P/\partial S)_V$;
+          מתוך $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$: $(\partial T/\partial P)_S = (\partial V/\partial S)_P$;
+          מתוך $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$: $(\partial S/\partial V)_T = (\partial P/\partial T)_V$;
+          מתוך $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$: $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$.
+          (ב) בהתייחסות ל-$U$ ול-$S$ כפונקציות של $(T, V)$ בתוך $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$, נחזיק את $T$ קבועה ונחלק ב-$\mathrm{d}V$: $(\partial U/\partial V)_T = T(\partial S/\partial V)_T - P$. החלפת $(\partial S/\partial V)_T$ ב-$(\partial P/\partial T)_V$ מיחס מקסוול של הלמהולץ נותנת $(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$.
+          (ג) גז אידיאלי: $(\partial P/\partial T)_V = N\kB/V$, ולכן $(\partial S/\partial V)_T = N\kB/V$ ו-$(\partial U/\partial V)_T = T(N\kB/V) - N\kB T/V = 0$.
+          גז ואן דר ואלס: $(\partial P/\partial T)_V = N\kB/(V - Nb)$ (האיבר $-aN^2/V^2$ בעל נגזרת אפס לפי $T$), ולכן $(\partial S/\partial V)_T = N\kB/(V - Nb)$ ו-$(\partial U/\partial V)_T = \dfrac{N\kB T}{V - Nb} - \left(\dfrac{N\kB T}{V - Nb} - \dfrac{a N^2}{V^2}\right) = +\dfrac{a N^2}{V^2}$.
+          (ד) אינטגרציה של $(\partial S/\partial V)_T = nR/(V - n b_m)$ ב-$T$ קבועה נותנת $\Delta S = nR\ln\dfrac{V_2 - n b_m}{V_1 - n b_m}$. עבור הזוג המשודך באופן שגוי, $m_1 = (\partial S_{\mathrm{ideal}}/\partial V)_T = N\kB/V$ ו-$m_2 = (\partial P_{\mathrm{vdW}}/\partial T)_V = N\kB/(V - Nb)$, שניהם חיוביים. לכן
+          $\Delta_{\mathrm{gap}} = \dfrac{\frac{1}{V - Nb} - \frac{1}{V}}{\frac{1}{V - Nb} + \frac{1}{V}} = \dfrac{V - (V - Nb)}{V + (V - Nb)} = \dfrac{Nb}{2V - Nb}$.
+      - kind: formula
+        text: >-
+          $\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial P}{\partial T}\right)_V - P \qquad \Delta S = nR\ln\dfrac{V_2 - n b_m}{V_1 - n b_m} \qquad \Delta_{\mathrm{gap}} = \dfrac{Nb}{2V - Nb}$
+      - kind: substitution
+        text: >-
+          (ד) עבור $1.00\,\mathrm{mol}$ של $\mathrm{CO_2}$: $V_2 - b_m = 0.600 - 0.0427 = 0.5573\,\mathrm{L}$ ו-$V_1 - b_m = 0.200 - 0.0427 = 0.1573\,\mathrm{L}$. לכן $\Delta S = 8.3145\ln(0.5573/0.1573) = 8.3145\ln(3.5429) = 10.52\,\mathrm{J\,K^{-1}}$, לעומת $\Delta S_{\mathrm{ideal}} = 8.3145\ln 3 = 9.13\,\mathrm{J\,K^{-1}}$ (גדול ב-$15.1\%$).
+          פער אי-ההתאמה עבור $1.00\,\mathrm{mol}$ של ארגון ב-$V = 0.150\,\mathrm{L}$: $\Delta_{\mathrm{gap}} = 0.03201 / (2 \times 0.150 - 0.03201) = 0.03201 / 0.26799 = 0.1194 \approx 0.119$.
+      - kind: reasoning
+        text: >-
+          דחיית הליבה הקשיחה ($b$) פועלת כמו קיר קשיח המגביל את הנפח הנגיש: היא משנה את מספר הקונפיגורציות (ומכאן את האנטרופיה) מבלי לבצע עבודת אנרגיה פוטנציאלית במגע (ליניארית ב-$T$, ולכן נופלת מ-$T(\partial P/\partial T)_V - P$). משיכת השדה הממוצע ($a$) מורידה את האנרגיה באופן אחיד ב-$-aN^2/V$ בכל טמפרטורה בלי להגביל מיקומים, ולכן היא חיה אך ורק ב-$U$ ונופלת מ-$(\partial S/\partial V)_T$. הפער השונה מאפס $\Delta_{\mathrm{gap}} = 0.119$ מוכיח שאף יחס יסודי יחיד אינו יכול לייצר הן את $S_{\mathrm{ideal}}$ והן את $P_{\mathrm{vdW}}$: הקטנת צעד ההפרשים הסופיים אינה יכולה לרפא חוסר עקביות פיזיקלית.
+      - kind: limit
+        text: >-
+          בשאיפה $V \to \infty$ (הגבול הדליל), $aN^2/V^2 \to 0$, $\Delta S \to nR\ln(V_2/V_1)$ ו-$\Delta_{\mathrm{gap}} \approx Nb/(2V) \to 0$ כאשר גז ואן דר ואלס מתקרב להתנהגות אידיאלית.
+      - kind: units
+        text: >-
+          $[T(\partial P/\partial T)_V] = \mathrm{K}\cdot(\mathrm{Pa\,K^{-1}}) = \mathrm{Pa} = \mathrm{J\,m^{-3}} = [(\partial U/\partial V)_T]$; $[a N^2/V^2] = \mathrm{Pa}$; $\Delta_{\mathrm{gap}}$ חסר ממד.
+      - kind: result
+        text: >-
+          (א) כל ארבעת יחסי מקסוול מדיוקם של $U, H, F, G$. (ב) $(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$. (ג) אידיאלי: $0$ ו-$N\kB/V$; ואן דר ואלס: $+aN^2/V^2$ ו-$N\kB/(V - Nb)$. (ד) $\mathrm{CO_2}$ נותן $\Delta S = 10.52\,\mathrm{J\,K^{-1}}$ לעומת $9.13\,\mathrm{J\,K^{-1}}$ בגז אידיאלי; הזוג הלא-תואם נתקע ב-$\Delta_{\mathrm{gap}} = Nb/(2V - Nb) = 0.119$.
+
+  - id: W-10.1-06
+    level: mid
+    objectives: [OBJ-10.1-7, OBJ-10.1-3]
+    prompt: >-
+      חימום איזוברי, עבודה שאינה $PV$, אלקטרוליזה וחוק הס.
+      (א) פצלו את העבודה הכוללת הנעשית על מערכת בלחץ קבוע $P$ לעבודת גבול $-P\,\Delta V$ ולכל עבודה אחרת $W_{\mathrm{other}}$ (כגון עבודה חשמלית או עבודת ציר). מן החוק הראשון, הוכיחו ש-$\Delta H = Q_P + W_{\mathrm{other}}$, ציינו את שני התנאים המדויקים שבהם מתקיים $Q = \Delta H$, והסבירו מדוע חוק הס נובע ישירות מכך ש-$H$ היא פונקציית מצב.
+      (ב) גליל אנכי המצויד בבוכנה חסרת חיכוך עמוסה במשקולת שומר על לחץ קבוע $P = 1.00\,\mathrm{bar}$ על $n = 2.00\,\mathrm{mol}$ של גז אידיאלי דו-אטומי ($C_V = \tfrac{5}{2}R$, $C_P = \tfrac{7}{2}R$). הגז מחומם מ-$T_1 = 300\,\mathrm{K}$ ל-$T_2 = 420\,\mathrm{K}$ בשני ניסויים נפרדים: (1) על מבער גז ($W_{\mathrm{el}} = 0$); (2) בתוך מעטפת מבודדת ($Q = 0$) באמצעות גוף חימום חשמלי של $50.0\,\mathrm{W}$ השקוע בתוך הגז. חשבו את $\Delta U$, $W_{PV}$, $\Delta H$, $Q$ ו-$W_{\mathrm{el}}$ בשני הניסויים, וכן כמה זמן פועל גוף החימום בן $50.0\,\mathrm{W}$.
+      (ג) ב-$T = 298\,\mathrm{K}$ ו-$P = 1.00\,\mathrm{bar}$, פירוק של $1.00\,\mathrm{mol}$ מים נוזליים ($\mathrm{H_2O(l)} \to \mathrm{H_2} + \tfrac{1}{2}\mathrm{O_2}$, $z = 2$ אלקטרונים למולקולה, קבוע פאראדיי $F_{\mathrm{Far}} = 96\,485\,\mathrm{C\,mol^{-1}}$) מאופיין ב-$\Delta H = +285.8\,\mathrm{kJ}$ וב-$\Delta G = +237.1\,\mathrm{kJ}$. תא אלקטרוליזה תעשייתי פועל במתח $V = 1.80\,\mathrm{V}$. לכל מול מים המפורק, מצאו את העבודה החשמלית $W_{\mathrm{el}}$, את החום $Q$ החוצה את הגבול (ואת כיוונו), ואת סך האנטרופיה הנוצרת $\Delta S_{\mathrm{tot}}$.
+      (ד) הסבירו מדוע "$Q = \Delta H$" נכון כאשר מימן נשרף בחמצן בלהבה פתוחה ב-$298\,\mathrm{K}, 1\,\mathrm{bar}$ ($Q = -285.8\,\mathrm{kJ\,mol^{-1}}$), אך נכשל הן בתא האלקטרוליזה של $1.80\,\mathrm{V}$ והן בתא דלק מימני הפיך המריץ את התגובה ההפוכה.
+    answer: >-
+      (א) $\Delta H = Q_P + W_{\mathrm{other}}$; השוויון $Q = \Delta H$ מתקיים אם ורק אם $P$ קבוע ו-$W_{\mathrm{other}} = 0$, ובמקרה זה אי-התלות במסלול של $H$ נותנת את חוק הס. (ב) בשני הניסויים $\Delta U = +4.99\,\mathrm{kJ}$, $W_{PV} = -2.00\,\mathrm{kJ}$, $\Delta H = +6.98\,\mathrm{kJ}$; במבער: $Q = +6.98\,\mathrm{kJ}$, $W_{\mathrm{el}} = 0$; בגוף החימום המבודד: $Q = 0$, $W_{\mathrm{el}} = +6.98\,\mathrm{kJ}$ (פועל במשך $140\,\mathrm{s}$). (ג) ב-$1.80\,\mathrm{V}$: $W_{\mathrm{el}} = +347.3\,\mathrm{kJ}$, $Q = -61.5\,\mathrm{kJ}$ (חום הנפלט אל החדר), $\Delta S_{\mathrm{tot}} = +370\,\mathrm{J\,K^{-1}}$. (ד) להבה פתוחה מבצעת רק עבודת $-P\Delta V$ כנגד האטמוספירה, ולכן $Q_P = \Delta H$; תא אלקטרוליזה או תא דלק מחליפים עבודה חשמלית $W_{\mathrm{el}} \ne 0$, המפצלת את $\Delta H$ בין $Q$ ל-$W_{\mathrm{el}}$ (תא דלק הפיך מספק $237.1\,\mathrm{kJ}$ של עבודה חשמלית ופולט רק $48.7\,\mathrm{kJ}$ של חום).
+    solution:
+      - kind: given
+        text: >-
+          גז דו-אטומי: $n = 2.00\,\mathrm{mol}$, $C_V = \tfrac{5}{2}R$, $C_P = \tfrac{7}{2}R$, $\Delta T = 120\,\mathrm{K}$, הספק גוף החימום $\mathcal{P} = 50.0\,\mathrm{W}$. פירוק מים: $T = 298\,\mathrm{K}$, $P = 1.00\,\mathrm{bar}$, $\Delta H = +285.8\,\mathrm{kJ}$, $\Delta G = +237.1\,\mathrm{kJ}$, $z = 2$, $F_{\mathrm{Far}} = 96\,485\,\mathrm{C\,mol^{-1}}$, $V = 1.80\,\mathrm{V}$.
+      - kind: law
+        text: >-
+          החוק הראשון $\Delta U = Q + W_{PV} + W_{\mathrm{other}}$ עם $W_{PV} = -P\,\Delta V$ ב-$P$ קבוע; אנתלפיה $H = U + PV$; חסם העבודה שאינה $PV$ ב-$(T, P)$ קבועים: $W_{\mathrm{other}} - \Delta G = T\Delta S_{\mathrm{tot}} \ge 0$.
+      - kind: manipulation
+        text: >-
+          (א) העברת $-P\,\Delta V$ אגף בחוק הראשון ב-$P$ קבוע נותנת $\Delta U + P\,\Delta V = \Delta(U + PV) = \Delta H = Q_P + W_{\mathrm{other}}$. לכן $Q = \Delta H$ דורש גם (1) לחץ קבוע וגם (2) $W_{\mathrm{other}} = 0$. בתנאים אלה, כל רצף של שלבים בלחץ קבוע ללא עבודה שאינה $PV$ בין אותם מצבי התחלה וסיום מסתכם ל-$\sum Q_i = \sum \Delta H_i = H_{\mathrm{final}} - H_{\mathrm{initial}}$, וזהו חוק הס.
+          (ב) לגז אידיאלי ב-$P$ קבוע: $\Delta U = n C_V \Delta T$, $W_{PV} = -P\Delta V = -nR\Delta T$ ו-$\Delta H = n C_P \Delta T$ תלויים רק במצבי הקצה וזהים ב-(1) וב-(2). כש-$W_{\mathrm{el}} = 0$ מתקיים $Q = \Delta H$; כש-$Q = 0$ מתקיים $W_{\mathrm{el}} = \Delta H$ וזמן הפעולה הוא $t = W_{\mathrm{el}}/\mathcal{P}$.
+          (ג) העבודה החשמלית הנעשית על התא היא $W_{\mathrm{el}} = z F_{\mathrm{Far}} V$. אז $Q = \Delta H - W_{\mathrm{el}}$, ומתקיים $\Delta S_{\mathrm{tot}} = \Delta S - Q/T = (\Delta H - \Delta G)/T - (\Delta H - W_{\mathrm{el}})/T = (W_{\mathrm{el}} - \Delta G)/T$.
+      - kind: formula
+        text: >-
+          $\Delta H = Q_P + W_{\mathrm{other}} \qquad W_{\mathrm{el}} = z F_{\mathrm{Far}} V \qquad Q = \Delta H - W_{\mathrm{el}} \qquad \Delta S_{\mathrm{tot}} = \dfrac{W_{\mathrm{el}} - \Delta G}{T}$
+      - kind: substitution
+        text: >-
+          (ב) $nR\Delta T = 2.00 \times 8.3145 \times 120 = 1995.5\,\mathrm{J} = 2.00\,\mathrm{kJ}$. לכן $\Delta U = 2.5(1995.5) = +4989\,\mathrm{J} = +4.99\,\mathrm{kJ}$, $W_{PV} = -1995\,\mathrm{J} = -2.00\,\mathrm{kJ}$, ו-$\Delta H = 3.5(1995.5) = +6984\,\mathrm{J} = +6.98\,\mathrm{kJ}$.
+          ניסוי (1): $Q = +6.98\,\mathrm{kJ}$, $W_{\mathrm{el}} = 0$. ניסוי (2): $Q = 0$, $W_{\mathrm{el}} = +6.98\,\mathrm{kJ}$, בזמן פעולה $t = 6984/50.0 = 139.7\,\mathrm{s} \approx 140\,\mathrm{s}$.
+          (ג) $W_{\mathrm{el}} = 2 \times 96\,485 \times 1.80 = 347\,346\,\mathrm{J} = +347.3\,\mathrm{kJ}$.
+          $Q = 285.8 - 347.3 = -61.5\,\mathrm{kJ}$ (שלילי: התא המופעל במתח עודף פולט $61.5\,\mathrm{kJ}$ של חום פסולת אל החדר).
+          $\Delta S_{\mathrm{tot}} = (347.35 - 237.10) \times 10^3 / 298 = 110\,246 / 298 = +370\,\mathrm{J\,K^{-1}}$.
+      - kind: reasoning
+        text: >-
+          (ד) ניסוי (ב) ותא המים מנתצים שניהם את המיתוס ש-$H$ היא "תכולת חום": אותו $\Delta H$ מתאים ל-$Q = +6.98\,\mathrm{kJ}$ על מבער ול-$Q = 0$ עם גוף חימום חשמלי, ובפירוק מים $\Delta H = +285.8\,\mathrm{kJ}$ מתאים ל-$Q = +48.7\,\mathrm{kJ}$ (הפיך, $1.229\,\mathrm{V}$), $Q = 0$ ($1.481\,\mathrm{V}$), או $Q = -61.5\,\mathrm{kJ}$ ($1.80\,\mathrm{V}$). בשריפת מימן בלהבה פתוחה מתקיים $W_{\mathrm{other}} = 0$ ב-$P$ קבוע, כך שכל $285.8\,\mathrm{kJ}$ יוצאים כחום; העברת אותה תגובה דרך תא דלק הפיך מפיקה $W_{\mathrm{el,out}} = -\Delta G_{\mathrm{rev}} = 237.1\,\mathrm{kJ}$ של עבודה חשמלית ופולטת רק $Q = \Delta H_{\mathrm{rev}} - W_{\mathrm{el}} = -285.8 - (-237.1) = -48.7\,\mathrm{kJ}$ כחום.
+      - kind: limit
+        text: >-
+          הורדת מתח האלקטרוליזה לעבר $V_{\min} = \Delta G/(2F_{\mathrm{Far}}) = 1.229\,\mathrm{V}$: $W_{\mathrm{el}} \to 237.1\,\mathrm{kJ}$, $\Delta S_{\mathrm{tot}} \to 0$, ו-$Q \to +48.7\,\mathrm{kJ}$ הנקלטים מן החדר.
+      - kind: units
+        text: >-
+          $[z F_{\mathrm{Far}} V] = \mathrm{C\cdot V} = \mathrm{J}$; $[W_{\mathrm{el}}/\mathcal{P}] = \mathrm{J/(J\,s^{-1})} = \mathrm{s}$; $[(W_{\mathrm{el}} - \Delta G)/T] = \mathrm{J\,K^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $\Delta H = Q_P + W_{\mathrm{other}}$; $Q = \Delta H$ דורש $P$ קבוע ו-$W_{\mathrm{other}} = 0$. (ב) $\Delta U = +4.99\,\mathrm{kJ}$, $W_{PV} = -2.00\,\mathrm{kJ}$, $\Delta H = +6.98\,\mathrm{kJ}$ בשניהם; מבער $Q = +6.98\,\mathrm{kJ}$, גוף חימום $Q = 0$, $W_{\mathrm{el}} = +6.98\,\mathrm{kJ}$ ($140\,\mathrm{s}$). (ג) ב-$1.80\,\mathrm{V}$: $W_{\mathrm{el}} = +347.3\,\mathrm{kJ}$, $Q = -61.5\,\mathrm{kJ}$ (נפלט), $\Delta S_{\mathrm{tot}} = +370\,\mathrm{J\,K^{-1}}$. (ד) בלהבה $W_{\mathrm{other}} = 0$ ($Q = \Delta H$); תאים מחליפים $W_{\mathrm{el}} \ne 0$.
+
+  - id: W-10.1-07
+    level: mid
+    objectives: [OBJ-10.1-7, OBJ-10.1-4]
+    prompt: >-
+      חניקת ג'אול–תומסון וטמפרטורת ההיפוך של ארגון. גז זורם בזרימה מתמדת דרך פקק נקבובי בתוך צינור מבודד תרמית מלחץ במעלה הזרם $P_1$ ללחץ במורד הזרם $P_2 < P_1$.
+      (א) עקבו אחר מנת גז אחת של $n$ מולים הנדחפת אל תוך הפקק ב-$P_1, V_1$ ויוצאת ב-$P_2, V_2$ עם $Q = 0$. הוכיחו כי $H_1 = H_2$. אף על פי ש-$Q = 0$, הסבירו מדוע חניקה זו היא תהליך בלתי הפיך ($\Delta S > 0$) ומדוע אינה תהליך איזנטרופי.
+      (ב) בעזרת $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$, פתחו את $\mathrm{d}S(T, P)$ במונחי $C_P = T(\partial S/\partial T)_P$ ויחס מקסוול של גיבס $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$ כדי לגזור את מקדם ג'אול–תומסון $\mu_{\mathrm{JT}} \equiv \left(\dfrac{\partial T}{\partial P}\right)_H = \dfrac{T(\partial V/\partial T)_P - V}{C_P}$.
+      (ג) חשבו את $\mu_{\mathrm{JT}}$ עבור (1) גז אידיאלי, תוך אימות כי $\Delta T = 0$ בכל חניקה, ו-(2) גז ואן דר ואלס דליל ($v \gg b_m$, $a_m/(vRT) \ll 1$), שבו פיתוח של $P = RT/(v - b_m) - a_m/v^2$ נותן $v \approx RT/P + b_m - a_m/(RT)$. גזרו את $\mu_{\mathrm{JT}} \approx \dfrac{2a_m/(RT) - b_m}{C_{P,m}}$ ואת טמפרטורת ההיפוך בגבול הדליל $T_{\mathrm{inv}} = \dfrac{2a_m}{R b_m}$ שבה $\mu_{\mathrm{JT}}$ הופך סימן.
+      (ד) חשבו את $\mu_{\mathrm{JT}}$ ב-$T = 300\,\mathrm{K}$ (ביחידות $\mathrm{K\,bar^{-1}}$) ואת $T_{\mathrm{inv}}$ עבור ארגון ואן דר ואלס חד-אטומי ($a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$, $C_{P,m} = \tfrac{5}{2}R$). הסבירו פיזיקלית מדוע חניקה מקררת ארגון בטמפרטורת החדר ($\mu_{\mathrm{JT}} > 0$) בעוד היא מחממת הליום בטמפרטורת החדר ($T_{\mathrm{inv}} \approx 40\,\mathrm{K}$).
+    answer: >-
+      (א) $U_2 - U_1 = P_1 V_1 - P_2 V_2 \implies H_2 = H_1$; חיכוך צמיגי בפקק יוצר אנטרופיה ($\mathrm{d}S = -(V/T)\,\mathrm{d}P > 0$ עם ירידת $P$ ב-$H$ קבועה). (ב) $\mu_{\mathrm{JT}} = [T(\partial V/\partial T)_P - V]/C_P$. (ג) גז אידיאלי: $\mu_{\mathrm{JT}} = 0$ ($\Delta T = 0$); ואן דר ואלס דליל: $\mu_{\mathrm{JT}} \approx [2a_m/(RT) - b_m]/C_{P,m}$, $T_{\mathrm{inv}} = 2a_m/(Rb_m)$. (ד) ארגון ב-$300\,\mathrm{K}$: $\mu_{\mathrm{JT}} = +0.369\,\mathrm{K\,bar^{-1}}$, $T_{\mathrm{inv}} = 1018\,\mathrm{K}$; מתחת ל-$T_{\mathrm{inv}}$ האנרגיה הפוטנציאלית של המשיכה גדלה בהתפשטות וגוזלת אנרגיה קינטית (קירור), ואילו מעל $T_{\mathrm{inv}}$ (כמו הליום ב-$300\,\mathrm{K}$) דחיית הנפח המודר שולטת כך ש-$P_1 V_1 > P_2 V_2$ ועבודת הזרימה נטו מחממת את הגז.
+    solution:
+      - kind: given
+        text: >-
+          ארגון ואן דר ואלס חד-אטומי: $a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$, $C_{P,m} = \tfrac{5}{2}R$, $T = 300\,\mathrm{K}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          החוק הראשון $\Delta U = Q + \Won$; דיפרנציאל האנתלפיה $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$; יחס מקסוול של גיבס $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$; $C_P = T(\partial S/\partial T)_P$.
+      - kind: manipulation
+        text: >-
+          (א) הגז במעלה הזרם דוחף את מנת הגז שנפחה $V_1$ לתוך הפקק ומבצע עליה עבודה $+P_1 V_1$; במורד הזרם המנה דוחפת גז החוצה ומבצעת עבודה $+P_2 V_2$ (ולכן העבודה הנעשית על המנה היא $-P_2 V_2$). עם $Q = 0$, מתקיים $U_2 - U_1 = P_1 V_1 - P_2 V_2 \implies U_2 + P_2 V_2 = U_1 + P_1 V_1$, כלומר $H_2 = H_1$. מתוך $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P = 0$, ירידת לחץ $\mathrm{d}P < 0$ מחייבת $\mathrm{d}S = -(V/T)\,\mathrm{d}P > 0$: פיזור טורבולנטי בתוך הפקק מייצר אנטרופיה באופן בלתי הפיך אף שהצינור מבודד.
+          (ב) נפתח $\mathrm{d}S = (\partial S/\partial T)_P\,\mathrm{d}T + (\partial S/\partial P)_T\,\mathrm{d}P = (C_P/T)\,\mathrm{d}T - (\partial V/\partial T)_P\,\mathrm{d}P$. הצבה ב-$\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$ נותנת $\mathrm{d}H = C_P\,\mathrm{d}T + \big[V - T(\partial V/\partial T)_P\big]\mathrm{d}P$. הצבת $\mathrm{d}H = 0$ נותנת $\mu_{\mathrm{JT}} = (\partial T/\partial P)_H = \big[T(\partial V/\partial T)_P - V\big]/C_P$.
+          (ג) גז אידיאלי: $V = nRT/P$, ולכן $T(\partial V/\partial T)_P = nRT/P = V \implies \mu_{\mathrm{JT}} = 0$ זהותית (באופן שקול, $H = \tfrac{5}{2}nRT$ תלויה ב-$T$ בלבד).
+          גז ואן דר ואלס דליל: מתוך $v \approx RT/P + b_m - a_m/(RT)$, נגזור ב-$P$ קבוע: $(\partial v/\partial T)_P = R/P + a_m/(RT^2)$. הכפלה ב-$T$ וחיסור $v$ מבטלים את $RT/P$ באופן נקי:
+          $T(\partial v/\partial T)_P - v = \left(\dfrac{RT}{P} + \dfrac{a_m}{RT}\right) - \left(\dfrac{RT}{P} + b_m - \dfrac{a_m}{RT}\right) = \dfrac{2a_m}{RT} - b_m$.
+          חלוקה ב-$C_{P,m}$ נותנת $\mu_{\mathrm{JT}} \approx \dfrac{2a_m/(RT) - b_m}{C_{P,m}}$, המתאפס ב-$T_{\mathrm{inv}} = \dfrac{2a_m}{R b_m}$ (חיובי עבור $T < T_{\mathrm{inv}}$, שלילי עבור $T > T_{\mathrm{inv}}$).
+      - kind: formula
+        text: >-
+          $\mu_{\mathrm{JT}} = \dfrac{T(\partial V/\partial T)_P - V}{C_P} \qquad \mu_{\mathrm{JT}}^{\mathrm{vdW}} \approx \dfrac{\frac{2a_m}{RT} - b_m}{C_{P,m}} \qquad T_{\mathrm{inv}} = \dfrac{2a_m}{R b_m}$
+      - kind: substitution
+        text: >-
+          (ד) עבור ארגון ב-$300\,\mathrm{K}$:
+          $\dfrac{2a_m}{RT} = \dfrac{2 \times 0.1355}{8.3145 \times 300} = 1.0865 \times 10^{-4}\,\mathrm{m^3\,mol^{-1}}$;
+          $\dfrac{2a_m}{RT} - b_m = (10.865 - 3.201) \times 10^{-5} = 7.664 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$;
+          $C_{P,m} = 2.5 \times 8.3145 = 20.786\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+          לפיכך $\mu_{\mathrm{JT}} = \dfrac{7.664 \times 10^{-5}}{20.786} = 3.687 \times 10^{-6}\,\mathrm{K\,Pa^{-1}} = +0.369\,\mathrm{K\,bar^{-1}}$ (בהתאמה מדויקת לחישוב החניקה הנומרי של הספרייה, $0.3684\,\mathrm{K\,bar^{-1}}$ בסביבת $1\,\mathrm{bar}$!).
+          טמפרטורת ההיפוך: $T_{\mathrm{inv}} = \dfrac{2 \times 0.1355}{8.3145 \times 3.201 \times 10^{-5}} = \dfrac{0.2710}{2.6615 \times 10^{-4}} = 1018\,\mathrm{K}$.
+      - kind: reasoning
+        text: >-
+          מכיוון ש-$P_2 < P_1$ ($\Delta P < 0$), השינוי $\Delta T \approx \mu_{\mathrm{JT}}\Delta P$ שלילי (קירור) בכל פעם ש-$\mu_{\mathrm{JT}} > 0$ ($T < T_{\mathrm{inv}}$). פיזיקלית, שתי השפעות מתחרות לרוחב הפקק: הרחקת מולקולות המושכות זו את זו מעלה את האנרגיה הפוטנציאלית $-a_m/v$ על חשבון האנרגיה הקינטית (קירור, $2a_m/(RT)$), בעוד דחיית הנפח המודר גורמת במעלה הזרם ל-$P_1 V_1 > P_2 V_2$ כך שעבודת זרימה נטו נכנסת אל המנה (חימום, $-b_m$). ארגון ב-$300\,\mathrm{K}$ נמצא הרבה מתחת ל-$T_{\mathrm{inv}} = 1018\,\mathrm{K}$, ולכן המשיכה מנצחת והחניקה מקררת אותו (ואכן חניקת ארגון מ-$50$ ל-$1\,\mathrm{bar}$ מקררת אותו ב-$18.3\,\mathrm{K}$); להליום כוחות משיכה זעירים ($T_{\mathrm{inv}} \approx 40\,\mathrm{K}$), כך שב-$300\,\mathrm{K}$ הדחייה מנצחת וההליום מתחמם בחניקה אלא אם מקררים אותו מראש אל מתחת ל-$40\,\mathrm{K}$.
+      - kind: limit
+        text: >-
+          בשאיפה $a_m \to 0$ ו-$b_m \to 0$: $\mu_{\mathrm{JT}} \to 0$, מה שמשחזר את שינוי הטמפרטורה האפסי של גז אידיאלי. שימו לב ש-$T_{\mathrm{inv}} = 2a_m/(Rb_m) = \tfrac{27}{4}T_c = 6.75\,T_c$ לכל גז ואן דר ואלס ($6.75 \times 150.9\,\mathrm{K} = 1018\,\mathrm{K}$).
+      - kind: units
+        text: >-
+          $[a_m/(RT)] = (\mathrm{Pa\,m^6\,mol^{-2}})/(\mathrm{J\,mol^{-1}}) = \mathrm{m^3\,mol^{-1}} = [b_m]$; $[(\mathrm{m^3\,mol^{-1}})/(\mathrm{J\,mol^{-1}\,K^{-1}})] = \mathrm{K\,Pa^{-1}}$; הכפלה ב-$10^5\,\mathrm{Pa\,bar^{-1}}$ נותנת $\mathrm{K\,bar^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $H_1 = H_2$ עם $\Delta S > 0$ (בלתי הפיך). (ב) $\mu_{\mathrm{JT}} = [T(\partial V/\partial T)_P - V]/C_P$. (ג) אידיאלי $\mu_{\mathrm{JT}} = 0$; ואן דר ואלס דליל $\mu_{\mathrm{JT}} \approx [2a_m/(RT) - b_m]/C_{P,m}$, $T_{\mathrm{inv}} = 2a_m/(Rb_m)$. (ד) ארגון: $\mu_{\mathrm{JT}} = +0.369\,\mathrm{K\,bar^{-1}}$ ב-$300\,\mathrm{K}$ ו-$T_{\mathrm{inv}} = 1018\,\mathrm{K}$ (מתקרר מתחת ל-$T_{\mathrm{inv}}$ בגלל המשיכה, מתחמם מעליה בגלל הנפח המודר).
+
+  - id: W-10.1-08
+    level: bagrut
+    objectives: [OBJ-10.1-1, OBJ-10.1-6]
+    prompt: >-
+      האנרגיה החופשית של מוצק איינשטיין ודיוק מסדר רביעי של עקומת לז'נדר. עבור מוצק איינשטיין בן $n$ מתנדים עם קוונט $\varepsilon$, האנרגיה הפנימית למתנד $u = U/n$ והאנטרופיה בצורת סטירלינג $s = S/n$ הן $u = \dfrac{\varepsilon}{e^{\varepsilon/(\kB T)} - 1}$ ו-$s = \kB\big[(1 + x)\ln(1 + x) - x\ln x\big]$ כאשר $x = u/\varepsilon$.
+      (א) הראו אלגברית שהאנרגיה החופשית של הלמהולץ $F = U - TS$ מצטמצמת ל-$F(T, n) = n\kB T\ln\!\left(1 - e^{-\varepsilon/(\kB T)}\right)$, ובדקו כי $-(\partial F/\partial T)_n$ משחזר את $S$.
+      (ב) מצאו את ההתנהגות האסימפטוטית של $F/(n\varepsilon)$ בגבול הטמפרטורות הנמוכות ($\kB T \ll \varepsilon$) ובגבול הטמפרטורות הגבוהות ($\kB T \gg \varepsilon$). עבור $\varepsilon/\kB = 100\,\mathrm{K}$ ב-$T = 160\,\mathrm{K}$, חשבו את $u/\varepsilon$, $s/\kB$ ו-$F/(n\varepsilon)$ וודאו כי $u/\varepsilon - (T\kB/\varepsilon)(s/\kB) = F/(n\varepsilon)$.
+      (ג) הניחו ש-$U(S)$ נתונה בטבלה על סריג אחיד של $N$ ערכי אנטרופיה $S_i$ (במרווח $h = \Delta S \propto 1/N$), והשיפוע $T_i = U'(S_i) + \delta T_i$ מוערך באמצעות הפרש מרכזי מסדר שני כך ש-$\delta T_i = O(h^2)$. בהגדרת $F_i = U(S_i) - T_i S_i$, הוכיחו על ידי פיתוח טיילור של העקומה המדויקת $F_{\mathrm{true}}(T_{\mathrm{true}} + \delta T_i)$ שהסטייה האנכית של הנקודה $(T_i, F_i)$ מן העקומה המדויקת היא $F_i - F_{\mathrm{true}}(T_i) = \tfrac{1}{2}(C_V/T)(\delta T_i)^2 + O((\delta T_i)^3) = O(h^4)$ — סדר רביעי ב-$h$ אף על פי ש-$T_i$ מדויקת רק מסדר שני! קשרו את התקזזות האיבר $O(\delta T_i)$ לסטציונריות של $U(S) - T S$ ביחס ל-$S$ בנקודת ההשקה המדויקת.
+      (ד) מדוע התמרת לז'נדר הנומרית דורשת ש-$U(S)$ תהיה קמורה ממש, והוכיחו שקיבול החום החיובי של מוצק איינשטיין $C_V > 0$ מבטיח קמירות ממש בכל $T > 0$.
+    answer: >-
+      (א) כתיבת $e^{-\varepsilon/(\kB T)} = x/(1 + x)$ נותנת $u - Ts = \kB T\ln[1/(1 + x)] = \kB T\ln(1 - e^{-\varepsilon/(\kB T)})$, ומכאן $F = n\kB T\ln(1 - e^{-\varepsilon/(\kB T)})$; $-(\partial F/\partial T)_n = S$. (ב) $T$ נמוכה: $F/(n\varepsilon) \approx -(\kB T/\varepsilon)e^{-\varepsilon/(\kB T)} \to 0^-$; $T$ גבוהה: $F/(n\varepsilon) \approx -(\kB T/\varepsilon)\ln(\kB T/\varepsilon)$. ב-$\varepsilon/\kB = 100\,\mathrm{K}, T = 160\,\mathrm{K}$: $u/\varepsilon = 1.152$, $s/\kB = 1.486$, $F/(n\varepsilon) = -1.226$. (ג) $F_{\mathrm{true}}(T + \delta T) = F_{\mathrm{true}}(T) - S\,\delta T - \tfrac{1}{2}(C_V/T)(\delta T)^2 + \dots$, בעוד $F_i = F_{\mathrm{true}}(T) - S\,\delta T$, כך שהאיברים $O(\delta T)$ מתבטלים זהותית ו-$F_i - F_{\mathrm{true}}(T_i) \approx +\tfrac{1}{2}(C_V/T)(\delta T_i)^2 = O(h^4)$ משום ש-$U(S) - TS$ סטציונרית ב-$S$. (ד) קמירות ממש מבטיחה שכל שיפוע $T$ קובע $S$ יחיד; $\partial^2 U/\partial S^2 = T/C_V > 0$ מאחר ש-$C_V = n\kB(\varepsilon/\kB T)^2 e^{\varepsilon/\kB T}/(e^{\varepsilon/\kB T} - 1)^2 > 0$.
+    solution:
+      - kind: given
+        text: >-
+          למתנד: $x = u/\varepsilon = 1/(e^\beta - 1)$ כאשר $\beta \equiv \varepsilon/(\kB T)$, $s = \kB[(1 + x)\ln(1 + x) - x\ln x]$; בדיקה נומרית ב-$\varepsilon/\kB = 100\,\mathrm{K}$, $T = 160\,\mathrm{K}$ ($\beta = 0.625$).
+      - kind: law
+        text: >-
+          אנרגיה חופשית של הלמהולץ $F = U - TS$; נגזרות מדויקות $(\partial F/\partial T)_n = -S$ ו-$(\partial^2 F/\partial T^2)_n = -(\partial S/\partial T)_n = -C_V/T$; תנאי קמירות $(\partial^2 U/\partial S^2)_n = T/C_V > 0$.
+      - kind: manipulation
+        text: >-
+          (א) מתוך $x = 1/(e^\beta - 1)$, מתקיים $1 + x = \dfrac{e^\beta}{e^\beta - 1} = \dfrac{1}{1 - e^{-\beta}}$ ו-$\dfrac{x}{1 + x} = e^{-\beta}$, ולכן $\ln\dfrac{1 + x}{x} = \beta = \dfrac{\varepsilon}{\kB T}$.
+          נכתוב מחדש את $s$: $s = \kB\big[\ln(1 + x) + x\ln\dfrac{1 + x}{x}\big] = \kB\big[-\ln(1 - e^{-\beta}) + x\beta\big]$.
+          הכפלה ב-$T$ וחיסור מתוך $u = x\varepsilon = x\beta\kB T$ מבטלים את האיבר $x\beta\kB T$ באופן נקי:
+          $u - Ts = x\beta\kB T - \kB T\big[x\beta - \ln(1 - e^{-\beta})\big] = \kB T\ln(1 - e^{-\beta})$.
+          הכפלה ב-$n$ נותנת $F(T, n) = n\kB T\ln(1 - e^{-\varepsilon/(\kB T)})$.
+          בדיקה צולבת של $-(\partial F/\partial T)_n$:
+          $-\dfrac{\partial F}{\partial T} = -n\kB\ln(1 - e^{-\beta}) - n\kB T\dfrac{e^{-\beta}(-\varepsilon/(\kB T^2))}{1 - e^{-\beta}} = n\kB\left[-\ln(1 - e^{-\beta}) + \dfrac{\beta}{e^\beta - 1}\right] = n s = S$.
+      - kind: manipulation
+        text: >-
+          (ג) תהי $T = U'(S_i)$ הטמפרטורה המדויקת בנקודת הסריג $S_i$, כך ש-$F_{\mathrm{true}}(T) = U(S_i) - T S_i$. השיפוע הנומרי הוא $T_i = T + \delta T_i$ עם $\delta T_i = O(h^2)$, ולכן נקודת החיתוך המחושבת היא
+          $F_i = U(S_i) - (T + \delta T_i)S_i = F_{\mathrm{true}}(T) - S_i\,\delta T_i$.
+          בינתיים, פיתוח טיילור של העקומה המדויקת $F_{\mathrm{true}}$ סביב $T$ בעזרת $F'_{\mathrm{true}}(T) = -S_i$ ו-$F''_{\mathrm{true}}(T) = -(\partial S/\partial T)_n = -C_V/T$ נותן
+          $F_{\mathrm{true}}(T_i) = F_{\mathrm{true}}(T + \delta T_i) = F_{\mathrm{true}}(T) - S_i\,\delta T_i - \dfrac{C_V}{2T}(\delta T_i)^2 + O((\delta T_i)^3)$.
+          חיסור מבטל זהותית הן את $F_{\mathrm{true}}(T)$ והן את האיבר הליניארי $-S_i\,\delta T_i$:
+          $F_i - F_{\mathrm{true}}(T_i) = +\dfrac{C_V}{2T}(\delta T_i)^2 + O((\delta T_i)^3) = O(h^4)$!
+          גאומטרית, השגיאה $\delta T_i$ מחליקה את הנקודה $(T_i, F_i)$ לאורך הישר המשיק המדויק ל-$F_{\mathrm{true}}(T)$ (ששיפועו $-S_i$), ולכן רק העקמומיות של $F_{\mathrm{true}}$ מסיטה את הנקודה מן העקומה בסדר $(\delta T_i)^2$. באופן שקול, $F_{\mathrm{true}}(T_i) = \min_S [U(S) - T_i S]$ סטציונרית ב-$S$ בנקודת ההשקה המדויקת $S_{\mathrm{true}}(T_i) = S_i + O(\delta T_i)$, כך שהצבה של $U(S) - T_i S$ בנקודה המוזזת קלות $S_i$ יוצרת שגיאה חיובית היחסית ל-$(S_i - S_{\mathrm{true}})^2 = O((\delta T_i)^2) = O(h^4)$.
+      - kind: formula
+        text: >-
+          $F(T, n) = n\kB T\ln\!\left(1 - e^{-\varepsilon/(\kB T)}\right) \qquad F_i - F_{\mathrm{true}}(T_i) \approx \dfrac{C_V}{2T}(\delta T_i)^2 = O(h^4)$
+      - kind: substitution
+        text: >-
+          (ב) ב-$\varepsilon/\kB = 100\,\mathrm{K}$ וב-$T = 160\,\mathrm{K}$ ($\beta = 100/160 = 0.625$):
+          $e^{0.625} = 1.86825$, ולכן $x = u/\varepsilon = 1/0.86825 = 1.1517 \approx 1.152$;
+          $s/\kB = 2.15175\ln(2.15175) - 1.15175\ln(1.15175) = 1.6489 - 0.1628 = 1.4861 \approx 1.486$;
+          $F/(n\varepsilon) = (160/100)\ln(1 - e^{-0.625}) = 1.60\ln(0.46474) = -1.2260 \approx -1.226$.
+          בדיקה: $u/\varepsilon - (T\kB/\varepsilon)(s/\kB) = 1.15175 - 1.60(1.48612) = 1.15175 - 2.37780 = -1.2260$ (התאמה מדויקת).
+      - kind: limit
+        text: >-
+          (ב) $T$ נמוכה ($\beta \gg 1$): $e^{-\beta} \ll 1$, ולכן $\ln(1 - e^{-\beta}) \approx -e^{-\beta}$ ו-$F/(n\varepsilon) \approx -(\kB T/\varepsilon)e^{-\varepsilon/(\kB T)} \to 0^-$ מהר אקספוננציאלית (כל המתנדים קפואים במצב היסוד, $U \to 0$ ו-$S \to 0$).
+          $T$ גבוהה ($\beta \ll 1$): $1 - e^{-\beta} \approx \beta = \varepsilon/(\kB T)$, ולכן $F/(n\varepsilon) \approx -(\kB T/\varepsilon)\ln(\kB T/\varepsilon)$ (בהתאמה לחלוקה השווה הקלאסית $u \approx \kB T$ ו-$s \approx \kB[1 + \ln(\kB T/\varepsilon)]$).
+      - kind: reasoning
+        text: >-
+          (ד) התמרת לז'נדר ממפה כל נקודה $S$ לשיפועה $T = U'(S)$; אילו $U(S)$ לא הייתה קמורה ממש, שתי אנטרופיות שונות היו חולקות את אותו שיפוע $T$ ו-$F(T)$ הייתה מתקפלת והופכת רב-ערכית. גזירת $U = n\varepsilon/(e^\beta - 1)$ נותנת $C_V = (\partial U/\partial T)_n = n\kB \beta^2 e^\beta/(e^\beta - 1)^2 > 0$ לכל $T > 0$, כך ש-$(\partial^2 U/\partial S^2)_n = (\partial T/\partial S)_n = T/C_V > 0$ בכל מקום — מה שמבטיח קמירות ממש ו-$F(T)$ חד-ערכית גלובלית.
+      - kind: units
+        text: >-
+          $[n\kB T] = \mathrm{J}$ ו-$\varepsilon/(\kB T)$ חסר ממד; $[(C_V/T)(\delta T)^2] = (\mathrm{J\,K^{-2}})\cdot\mathrm{K}^2 = \mathrm{J} = [F]$.
+      - kind: result
+        text: >-
+          (א) $F = n\kB T\ln(1 - e^{-\varepsilon/(\kB T)})$, עם $-(\partial F/\partial T)_n = S$. (ב) $T$ נמוכה: $-(\kB T/\varepsilon)e^{-\varepsilon/(\kB T)}$; $T$ גבוהה: $-(\kB T/\varepsilon)\ln(\kB T/\varepsilon)$; ב-$160\,\mathrm{K}$ ($\varepsilon/\kB = 100\,\mathrm{K}$), $F/(n\varepsilon) = -1.226$. (ג) $F_i - F_{\mathrm{true}}(T_i) \approx \tfrac{1}{2}(C_V/T)(\delta T_i)^2 = O(h^4)$ מסטציונריות של $U - TS$. (ד) $C_V > 0$ נותן $\partial^2 U/\partial S^2 = T/C_V > 0$ בכל מקום.
+
+  - id: W-10.1-09
+    level: bagrut
+    objectives: [OBJ-10.1-3, OBJ-10.1-4, OBJ-10.1-5]
+    prompt: >-
+      שרשרת פולימר אידיאלית חד-ממדית והגומייה במעבדה. מדלו פולימר כשרשרת חד-ממדית בת $n$ חוליות קשיחות באורך $\ell$, שכל אחת מהן מצביעה ימינה או שמאלה ללא עלות אנרגטית לשום כיוון. אם $n_+$ חוליות מצביעות ימינה ו-$n_- = n - n_+$ מצביעות שמאלה, האורך מקצה לקצה הוא $L = (2n_+ - n)\ell$.
+      (א) הראו שמספר הקונפיגורציות של השרשרת באורך $L$ הוא $\Omega(L) = \binom{n}{n_+}$, כאשר $n_+ = \tfrac{1}{2}(n + L/\ell)$. בעזרת קירוב סטירלינג $\ln(m!) \approx m\ln m - m + \tfrac{1}{2}\ln(2\pi m)$ ופיתוח $\ln(1 \pm \delta)$ עד סדר שני ב-$\delta \equiv L/(n\ell)$ עבור $|L| \ll n\ell$, גזרו את $S(L) = S(0) - \dfrac{\kB L^2}{2 n \ell^2}$.
+      (ב) מכיוון שהאנרגיה הפנימית $U$ של השרשרת אינה תלויה ב-$L$, השתמשו ב-$\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$ כדי לגזור את המתיחות האנטרופית $f = -T\left(\dfrac{\partial S}{\partial L}\right)_T = \dfrac{\kB T L}{n \ell^2}$.
+      (ג) מתוך תוצאה זו ויחס מקסוול של הגומייה $(\partial S/\partial L)_T = -(\partial f/\partial T)_L$, חזו (1) מה קורה לאורך $L$ של שרשרת התומכת במשקולת תלויה קבועה $mg$ כאשר מחממים אותה מ-$T_1$ ל-$T_2 > T_1$, ו-(2) בעזרת $(\partial T/\partial L)_S = -(T/C_L)(\partial S/\partial L)_T$, מה קורה לטמפרטורת השרשרת כאשר מותחים אותה במהירות (באופן אדיאבטי).
+      (ד) במערך הנתונים המעבדתי בן 13 הנקודות של הגומייה, קיבוע הגומייה במתיחות $f = 2.00\,\mathrm{N}$ ובטמפרטורה $T = 295\,\mathrm{K}$ נותן $(\partial f/\partial T)_L = 5.79 \pm 0.17\,\mathrm{mN\,K^{-1}}$. בעוד השרשרת האידיאלית חוזה מתיחות היחסית בדיוק ל-$T$ ($(\partial U/\partial L)_T = 0$), השתמשו ב-$f = (\partial U/\partial L)_T + T(\partial f/\partial T)_L$ כדי לחשב את המתיחות האנטרופית $f_S$, את המתיחות האנרגטית $f_U = (\partial U/\partial L)_T$ (שתיהן עם אי-ודאויות), ואת הסטייה האנרגטית היחסית $f_U/f$. איזו תכונה פיזיקלית של גומי ממשי מודדת סטייה זו של $\approx 15\%$?
+    answer: >-
+      (א) $\Omega(L) = \binom{n}{n_+}$; פיתוח $S = \kB\ln\Omega$ עבור $\delta = L/(n\ell) \ll 1$ נותן $S(L) = S(0) - \kB L^2/(2n\ell^2)$. (ב) $f = (\partial F/\partial L)_T = -T(\partial S/\partial L)_T = \kB T L/(n\ell^2)$ (קבוע קפיץ אפקטיבי $\kB T/(n\ell^2) \propto T$). (ג) תחת משקולת קבועה $f = mg$, חימום גורם לשרשרת *להתכווץ* לפי $L \propto 1/T$; מתיחה אדיאבטית מהירה מקיימת $(\partial T/\partial L)_S = +(T/C_L)(\partial f/\partial T)_L > 0$, ולכן השרשרת *מתחממת*. (ד) $f_S = 1.71 \pm 0.05\,\mathrm{N}$ ($85.4 \pm 2.5\%$), $f_U = (\partial U/\partial L)_T = 0.29 \pm 0.05\,\mathrm{N}$, כך שהגומייה סוטה משרשרת אנטרופית אידיאלית ב-$14.6 \pm 2.5\%$ ($\approx 15\%$); הרכיב $f_U > 0$ מודד את האנרגיה הפנימית הנאגרת בעיוות זוויות קשר ובכוחות משיכה בין-מולקולריים בעת מתיחת שרשראות הפולימר.
+    solution:
+      - kind: given
+        text: >-
+          שרשרת חד-ממדית: $n$ חוליות באורך $\ell$, $L = (2n_+ - n)\ell$, $|L| \ll n\ell$, $(\partial U/\partial L)_T = 0$. גומייה במעבדה: $f = 2.00\,\mathrm{N}$ ב-$T = 295\,\mathrm{K}$, $(\partial f/\partial T)_L = 5.79 \pm 0.17\,\mathrm{mN\,K^{-1}}$.
+      - kind: law
+        text: >-
+          אנטרופיית בולצמן $S = \kB\ln\Omega$; היחס היסודי לגומייה מתוחה $\mathrm{d}U = T\,\mathrm{d}S + f\,\mathrm{d}L$, דיפרנציאל הלמהולץ $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$, יחס מקסוול $(\partial S/\partial L)_T = -(\partial f/\partial T)_L$, והזהות התרמודינמית $f = (\partial U/\partial L)_T + T(\partial f/\partial T)_L$.
+      - kind: manipulation
+        text: >-
+          (א) בחירה אילו $n_+$ מתוך $n$ החוליות מצביעות ימינה נותנת $\Omega(L) = \binom{n}{n_+} = \dfrac{n!}{n_+!\,n_-!}$, כאשר $n_\pm = \dfrac{n}{2}(1 \pm \delta)$ עם $\delta = L/(n\ell)$. הפעלת נוסחת סטירלינג:
+          $\ln\Omega \approx n\ln n - n_+\ln n_+ - n_-\ln n_- + \tfrac{1}{2}\ln\dfrac{n}{2\pi n_+ n_-}$.
+          האיברים המובילים נותנים
+          $n\ln n - \dfrac{n}{2}(1 + \delta)\big[\ln(n/2) + \ln(1 + \delta)\big] - \dfrac{n}{2}(1 - \delta)\big[\ln(n/2) + \ln(1 - \delta)\big] = n\ln 2 - \dfrac{n}{2}\big[(1 + \delta)\ln(1 + \delta) + (1 - \delta)\ln(1 - \delta)\big]$.
+          בעזרת $\ln(1 \pm \delta) = \pm\delta - \tfrac{1}{2}\delta^2 + O(\delta^3)$, מקבלים $(1 + \delta)\ln(1 + \delta) + (1 - \delta)\ln(1 - \delta) = \delta^2 + O(\delta^4)$. (האיבר התת-מוביל $\tfrac{1}{2}\ln(1 - \delta^2) \approx -\tfrac{1}{2}\delta^2$ קטן בסדר $O(1/n)$ וזניח עבור $n \gg 1$.) מכאן
+          $S(L) = S(0) - \dfrac{n\kB}{2}\delta^2 = S(0) - \dfrac{\kB L^2}{2 n \ell^2}$, כאשר $S(0) = \kB[n\ln 2 - \tfrac{1}{2}\ln(\pi n/2)]$.
+          (ב) מתוך $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$, מתקיים $f = (\partial F/\partial L)_T = (\partial U/\partial L)_T - T(\partial S/\partial L)_T$. מכיוון ש-$(\partial U/\partial L)_T = 0$, מקבלים $f = -T\left(-\dfrac{\kB L}{n\ell^2}\right) = \dfrac{\kB T L}{n\ell^2}$.
+          (ג) החזקת משקולת קבועה מקבעת $f = mg$, ולכן $L(T) = \dfrac{n\ell^2 mg}{\kB T} \propto T^{-1}$: חימום מ-$T_1$ ל-$T_2$ מכווץ את השרשרת בגורם $T_1/T_2$ (ומרים את המשקולת!). במתיחה אדיאבטית מהירה ($\mathrm{d}S = 0$), פיתוח $\mathrm{d}S = (C_L/T)\,\mathrm{d}T + (\partial S/\partial L)_T\,\mathrm{d}L = 0$ והצבת יחס מקסוול נותנים $(\partial T/\partial L)_S = -\dfrac{T}{C_L}\left(\dfrac{\partial S}{\partial L}\right)_T = +\dfrac{T}{C_L}\left(\dfrac{\partial f}{\partial T}\right)_L = +\dfrac{\kB T L}{n\ell^2 C_L} > 0$: השרשרת מתחממת!
+      - kind: formula
+        text: >-
+          $S(L) = S(0) - \dfrac{\kB L^2}{2 n \ell^2} \qquad f = \dfrac{\kB T L}{n \ell^2} \qquad f = \left(\dfrac{\partial U}{\partial L}\right)_T + T\left(\dfrac{\partial f}{\partial T}\right)_L$
+      - kind: substitution
+        text: >-
+          (ד) המתיחות האנטרופית ב-$T = 295\,\mathrm{K}$:
+          $f_S = T(\partial f/\partial T)_L = (295\,\mathrm{K})(5.79 \pm 0.17 \times 10^{-3}\,\mathrm{N\,K^{-1}}) = 1.708 \pm 0.050\,\mathrm{N} \approx 1.71 \pm 0.05\,\mathrm{N}$.
+          המתיחות האנרגטית: $f_U = (\partial U/\partial L)_T = f - f_S = 2.00 - 1.708 = 0.292 \pm 0.050\,\mathrm{N} \approx 0.29 \pm 0.05\,\mathrm{N}$.
+          הסטייה היחסית משרשרת אנטרופית טהורה אידיאלית: $f_U / f = (0.292 \pm 0.050)/2.00 = 14.6 \pm 2.5\%$ ($\approx 15\%$, עם $f_S/f = 85.4 \pm 2.5\%$).
+      - kind: reasoning
+        text: >-
+          בשרשרת האידיאלית לכל הכיוונים יש אותה אנרגיה, ולכן המתיחות נובעת ב-$100\%$ מהדחף הסטטיסטי של השרשרת להתכרבל חזרה אל ריבוי המצבים הסבוכים ליד $L = 0$ ($f \propto T$, $f_U = 0$). גומי טבעי ממשי הוא בעיקרו אנטרופי ($85\%$), אך הסטייה החיובית של $15\%$ ב-$f_U = (\partial U/\partial L)_T = +0.29\,\mathrm{N}$ מודדת ישירות את עלות האנרגיה הפנימית של מתיחת זוויות קשר קוולנטי, סיבוב סביב שלדי פחמן–פחמן מעוכבים, והתגברות על כוחות משיכה בין-מולקולריים חלשים בין גדילי פולימר שכנים.
+      - kind: limit
+        text: >-
+          בשאיפה $|L| \to n\ell$ (מתיחה כמעט מלאה), הקירוב הגאוסי ל-$\delta$ קטן קורס: בעזרת הנגזרת המדויקת של $\ln\Omega$, $f = \dfrac{\kB T}{2\ell}\ln\dfrac{1 + \delta}{1 - \delta} = \dfrac{\kB T}{\ell}\operatorname{arctanh}\!\left(\dfrac{L}{n\ell}\right) \to \infty$, המשקף את יכולת ההתארכות הסופית של השרשרת, ומתלכד עם $\kB T L/(n\ell^2)$ עבור $|L| \ll n\ell$.
+      - kind: units
+        text: >-
+          $[\kB L^2/(n\ell^2)] = \mathrm{J\,K^{-1}} = [S]$; $[\kB T L/(n\ell^2)] = \mathrm{J\,m^{-1}} = \mathrm{N} = [f]$; $[T(\partial f/\partial T)_L] = \mathrm{K}\cdot(\mathrm{N\,K^{-1}}) = \mathrm{N}$.
+      - kind: result
+        text: >-
+          (א) $S(L) = S(0) - \kB L^2/(2n\ell^2)$. (ב) $f = \kB T L/(n\ell^2)$. (ג) מתכווצת בחימום תחת עומס קבוע ($L \propto 1/T$) ומתחממת במתיחה אדיאבטית מהירה. (ד) $f_S = 1.71 \pm 0.05\,\mathrm{N}$ ($85.4\%$), $f_U = 0.29 \pm 0.05\,\mathrm{N}$ (סטייה של $14.6 \pm 2.5\% \approx 15\%$), המודדת את האנרגיה הפנימית של עיוות קשרים ואינטראקציות בין-מולקולריות.
+
+  - id: W-10.1-10
+    level: bagrut
+    objectives: [OBJ-10.1-1, OBJ-10.1-2, OBJ-10.1-6]
+    prompt: >-
+      כשהקמירות נשברת: קיפול זנב הסנונית התת-קריטי ב-$G(P)$ ופונקציות מסייה.
+      (א) החל מ-$\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$ ב-$N$ קבוע, הראו כי $\left(\dfrac{\partial^2 F}{\partial V^2}\right)_T = -\left(\dfrac{\partial P}{\partial V}\right)_T = \dfrac{1}{V\kappa_T}$, כאשר $\kappa_T \equiv -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial P}\right)_T$ היא הדחיסות האיזותרמית. הסבירו מדוע יציבות מכנית ($\kappa_T > 0$) שקולה לקמירות ממש של $F(V)$ ולחד-ערכיות ממש של התמרת לז'נדר $G(P) = F(V) + PV$.
+      (ב) עבור $1.00\,\mathrm{mol}$ של ארגון ואן דר ואלס ($a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$), חשבו את הטמפרטורה הקריטית $T_c = 8a_m/(27Rb_m)$ ואת הלחץ הקריטי $P_c = a_m/(27b_m^2)$. ב-$T = 0.85\,T_c = 128.2\,\mathrm{K}$, הראו ש-$(\partial^2 F/\partial V^2)_T = 0$ נותן את תנאי הספינודה $\dfrac{V^3}{(V - b_m)^2} = \dfrac{2a_m}{RT}$, ששני שורשיו הם $V_{\mathrm{sp},1} = 0.0645\,\mathrm{L}$ ו-$V_{\mathrm{sp},2} = 0.1653\,\mathrm{L}$. חשבו את שני לחצי הספינודה $P_{\mathrm{sp},1}$ ו-$P_{\mathrm{sp},2}$ ביחידות בר, והסבירו גאומטרית מדוע $G(P)$ מתקפלת לקיפול זנב סנונית בעל שלושה ענפים בין $P_{\mathrm{sp},1}$ ל-$P_{\mathrm{sp},2}$ עם שני חודים חדים, ואיזה ענף בוחר עקרון המינימום $\mathrm{d}G \le 0$.
+      (ג) כעת בצעו את התמרת לז'נדר בייצוג *האנטרופיה* במקום בייצוג האנרגיה: החל מ-$\mathrm{d}S = \dfrac{1}{T}\,\mathrm{d}U + \dfrac{P}{T}\,\mathrm{d}V - \dfrac{\mu}{T}\,\mathrm{d}N$, החליפו את $U$ בשיפוע שלה $\beta_T \equiv (\partial S/\partial U)_{V,N} = 1/T$ כדי לבנות את פונקציית מסייה $\Phi(\beta_T, V, N) = S - \beta_T U$. הראו כי $\Phi = -F/T$, כתבו את הדיפרנציאל שלה $\mathrm{d}\Phi$, והוכיחו שיחס מקסוול שלה $(\partial U/\partial V)_{\beta_T} = -\big(\partial(P/T)/\partial\beta_T\big)_V$ זהה אלגברית ל-$(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$.
+    answer: >-
+      (א) $(\partial^2 F/\partial V^2)_T = -(\partial P/\partial V)_T = 1/(V\kappa_T) > 0 \iff \kappa_T > 0$, מה שמבטיח שהשיפוע $-P(V)$ מונוטוני ממש כך ש-$G(P)$ חד-ערכית. (ב) $T_c = 150.9\,\mathrm{K}$, $P_c = 48.98\,\mathrm{bar}$; ב-$0.85\,T_c = 128.2\,\mathrm{K}$, $P_{\mathrm{sp},1} = 2.43\,\mathrm{bar}$ ו-$P_{\mathrm{sp},2} = 30.39\,\mathrm{bar}$. בין $2.43$ ל-$30.39\,\mathrm{bar}$, שלושה נפחים חולקים את אותו שיפוע $-P$, ומקפלים את $G(P)$ לזנב סנונית עם חודים בשתי הספינודות; לענף העליון הלא-יציב (מן השקע הלא-קמור) יש ערך ה-$G$ הגבוה ביותר, בעוד עקרון המינימום $\mathrm{d}G \le 0$ עוקב אחר המעטפת התחתונה של שני הענפים הקמורים, ועובר מנוזל לאד בנקודת החיתוך שלהם. (ג) $\Phi = S - U/T = -F/T$, $\mathrm{d}\Phi = -U\,\mathrm{d}(1/T) + (P/T)\,\mathrm{d}V - (\mu/T)\,\mathrm{d}N$; באמצעות $\partial/\partial(1/T) = -T^2\,\partial/\partial T$, יחס מקסוול שלה מצטמצם ישירות ל-$(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$ ארגון ואן דר ואלס: $a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$, $T = 0.85\,T_c$, שורשי הספינודה $V_{\mathrm{sp},1} = 0.0645\,\mathrm{L}$ ו-$V_{\mathrm{sp},2} = 0.1653\,\mathrm{L}$.
+      - kind: law
+        text: >-
+          דיפרנציאל הלמהולץ $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$; התמרת גיבס $G = F - (-P)V = F + PV$; דיפרנציאל האנטרופיה $\mathrm{d}S = (1/T)\,\mathrm{d}U + (P/T)\,\mathrm{d}V - (\mu/T)\,\mathrm{d}N$; התמרת מסייה $\Phi = S - (1/T)U$.
+      - kind: manipulation
+        text: >-
+          (א) מאחר ש-$(\partial F/\partial V)_T = -P$, גזירה שנייה נותנת $(\partial^2 F/\partial V^2)_T = -(\partial P/\partial V)_T = 1/(V\kappa_T)$. יציבות מכנית דורשת שהלחץ יעלה בדחיסה ($\kappa_T > 0$), תנאי הזהה ל-$(\partial^2 F/\partial V^2)_T > 0$ (קמירות ממש של $F(V)$). רק אז שיפוע המשיק $-P(V)$ עולה ממש עם $V$, ממפה כל לחץ $P$ לנפח יחיד $V$ ולפונקציה חד-ערכית $G(P)$.
+          (ב) עבור $P = RT/(V - b_m) - a_m/V^2$, נגזור ב-$T$ קבועה:
+          $\left(\dfrac{\partial^2 F}{\partial V^2}\right)_T = -\left(\dfrac{\partial P}{\partial V}\right)_T = \dfrac{RT}{(V - b_m)^2} - \dfrac{2a_m}{V^3}$.
+          השוואה לאפס נותנת $\dfrac{V^3}{(V - b_m)^2} = \dfrac{2a_m}{RT}$. בין $V_{\mathrm{sp},1}$ ל-$V_{\mathrm{sp},2}$ מתקיים $(\partial^2 F/\partial V^2)_T < 0$ (שקע לא-קמור שבו $\kappa_T < 0$). מכיוון ש-$P(V)$ משנה מגמה בשתי הספינודות, כל לחץ $P \in (P_{\mathrm{sp},1}, P_{\mathrm{sp},2})$ מתקבל בשלושה נפחים שונים: שורש צפוף דמוי-נוזל ($V < V_{\mathrm{sp},1}$), שורש בלתי יציב בתוך השקע ($V_{\mathrm{sp},1} < V < V_{\mathrm{sp},2}$), ושורש דמוי-אד ($V > V_{\mathrm{sp},2}$). לאורך $G(P)$, מתקיים $\mathrm{d}G/\mathrm{d}P = V > 0$, בעוד $\mathrm{d}^2 G/\mathrm{d}P^2 = (\partial V/\partial P)_T = -V\kappa_T$ הופכת סימן בכל ספינודה, ויוצרת שני חודים חדים ב-$P_{\mathrm{sp},1}$ וב-$P_{\mathrm{sp},2}$ המחוברים באמצעות הענף הלא-יציב בעל ערך ה-$G$ הגבוה. שני הענפים היציבים ($\kappa_T > 0$) קעורים ב-$P$ ונחתכים בלחץ הדו-קיום $P_{\mathrm{coex}}$; התנאי $\mathrm{d}G \le 0$ בוחר את הענף התחתון בכל צד, ועובר בחדות מנוזל לאד בנקודת החיתוך.
+          (ג) עם $\beta_T = 1/T$, מתקיים $\Phi = S - \beta_T U = (TS - U)/T = -F/T$. גזירה נותנת
+          $\mathrm{d}\Phi = \mathrm{d}S - \beta_T\,\mathrm{d}U - U\,\mathrm{d}\beta_T = -U\,\mathrm{d}\beta_T + \dfrac{P}{T}\,\mathrm{d}V - \dfrac{\mu}{T}\,\mathrm{d}N$.
+          השוואת נגזרות חלקיות מעורבות לפי $\beta_T$ ו-$V$ ב-$N$ קבוע נותנת
+          $-\left(\dfrac{\partial U}{\partial V}\right)_{\beta_T} = \left(\dfrac{\partial(P/T)}{\partial \beta_T}\right)_V$.
+          באמצעות $\dfrac{\partial}{\partial \beta_T} = \dfrac{\mathrm{d}T}{\mathrm{d}(1/T)}\dfrac{\partial}{\partial T} = -T^2\dfrac{\partial}{\partial T}$ ובהבחנה ש-$\beta_T$ קבוע פירושו $T$ קבועה:
+          $\left(\dfrac{\partial U}{\partial V}\right)_T = T^2\left(\dfrac{\partial(P/T)}{\partial T}\right)_V = T^2\left(\dfrac{1}{T}\left(\dfrac{\partial P}{\partial T}\right)_V - \dfrac{P}{T^2}\right) = T\left(\dfrac{\partial P}{\partial T}\right)_V - P$.
+      - kind: formula
+        text: >-
+          $\left(\dfrac{\partial^2 F}{\partial V^2}\right)_T = \dfrac{1}{V\kappa_T} \qquad \dfrac{V^3}{(V - b_m)^2} = \dfrac{2a_m}{RT} \qquad \Phi\!\left(\dfrac{1}{T}, V, N\right) = -\dfrac{F}{T}$
+      - kind: substitution
+        text: >-
+          (ב) הנקודה הקריטית:
+          $T_c = \dfrac{8 \times 0.1355}{27 \times 8.3145 \times 3.201 \times 10^{-5}} = 150.85\,\mathrm{K} \approx 150.9\,\mathrm{K}$;
+          $P_c = \dfrac{0.1355}{27 \times (3.201 \times 10^{-5})^2} = 4.898 \times 10^6\,\mathrm{Pa} = 48.98\,\mathrm{bar}$.
+          ב-$T = 0.85\,T_c = 128.22\,\mathrm{K}$ ($RT = 1066.1\,\mathrm{J\,mol^{-1}}$):
+          בדיקה: $2a_m/(RT) = 0.2710/1066.1 = 2.542 \times 10^{-4}\,\mathrm{m^3\,mol^{-1}}$ (ב-$V_{\mathrm{sp},1} = 6.450 \times 10^{-5}$: $V^3/(V - b_m)^2 = 2.542 \times 10^{-4}$; ב-$V_{\mathrm{sp},2} = 1.6526 \times 10^{-4}$: $2.542 \times 10^{-4}$).
+          לחצי הספינודה:
+          $P_{\mathrm{sp},1} = \dfrac{1066.1}{(6.450 - 3.201) \times 10^{-5}} - \dfrac{0.1355}{(6.450 \times 10^{-5})^2} = (328.1 - 325.7) \times 10^5\,\mathrm{Pa} = 2.43\,\mathrm{bar}$;
+          $P_{\mathrm{sp},2} = \dfrac{1066.1}{(16.526 - 3.201) \times 10^{-5}} - \dfrac{0.1355}{(16.526 \times 10^{-5})^2} = (80.01 - 49.61) \times 10^5\,\mathrm{Pa} = 30.39\,\mathrm{bar}$.
+      - kind: limit
+        text: >-
+          בשאיפה $T \to T_c^-$, שני נפחי הספינודה מתמזגים ל-$V_c = 3 b_m = 0.0960\,\mathrm{L}$, שני לחצי הספינודה קורסים אל $P_c = 48.98\,\mathrm{bar}$, קיפול זנב הסנונית מתכווץ לנקודת פיתול יחידה, ולכל $T > T_c$ העקומה $F(V)$ קמורה גלובלית ולכן $G(P)$ חד-ערכית ממש.
+      - kind: units
+        text: >-
+          $[1/(V\kappa_T)] = \mathrm{Pa\,m^{-3}} = \mathrm{J\,m^{-6}} = [\partial^2 F/\partial V^2]$; $[\Phi] = [S] = [F/T] = \mathrm{J\,K^{-1}}$; $[U\,\mathrm{d}(1/T)] = \mathrm{J\,K^{-1}}$.
+      - kind: result
+        text: >-
+          (א) $(\partial^2 F/\partial V^2)_T = 1/(V\kappa_T) > 0$ קושר יציבות מכנית להפיכות התמרת לז'נדר. (ב) $T_c = 150.9\,\mathrm{K}$, $P_c = 48.98\,\mathrm{bar}$; ב-$0.85\,T_c$, קיפול זנב הסנונית משתרע מ-$P_{\mathrm{sp},1} = 2.43\,\mathrm{bar}$ עד $P_{\mathrm{sp},2} = 30.39\,\mathrm{bar}$, ו-$\mathrm{d}G \le 0$ בוחר את המעטפת התחתונה של שני הענפים הנחתכים. (ג) לפונקציה $\Phi = -F/T$ יש דיפרנציאל $\mathrm{d}\Phi = -U\,\mathrm{d}(1/T) + (P/T)\,\mathrm{d}V - (\mu/T)\,\mathrm{d}N$ והיא משחזרת את אותה הזהות התרמודינמית.
+
+challenge:
+  - id: W-10.1-c1
+    stars: 1
+    objectives: [OBJ-10.1-1, OBJ-10.1-4, OBJ-10.1-6]
+    prompt: >-
+      פרמגנט קירי–וייס: פוטנציאלים, יחסי מקסוול ותחילת אי-היציבות. מוצק מגנטי מציית למשוואת המצב של קירי–וייס המקשרת בין המגנוט $M$ לשדה המגנטי המופעל $H$:
+      $$M = \frac{A H}{T - T_0} \qquad (T > T_0),$$
+      כאשר $A > 0$ ו-$T_0 > 0$ קבועים. העבודה הנעשית על הדגימה היא $\dbar\Won = +H\,\mathrm{d}M$, כך ש-$\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$.
+      (א) בנו את האנרגיה החופשית המגנטית של הלמהולץ $F(T, M) = U - TS$, כתבו את הדיפרנציאל שלה $\mathrm{d}F$, וגזרו את יחס מקסוול $\left(\dfrac{\partial S}{\partial M}\right)_T = -\left(\dfrac{\partial H}{\partial T}\right)_M$. השתמשו בו כדי להוכיח שקיבול החום במגנוט קבוע $C_M \equiv T(\partial S/\partial T)_M$ אינו תלוי ב-$M$ ב-$T$ קבועה.
+      (ב) בעזרת $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$, גזרו את הזהות התרמודינמית המגנטית $\left(\dfrac{\partial U}{\partial M}\right)_T = H - T\left(\dfrac{\partial H}{\partial T}\right)_M$, חשבו אותה עבור חוק קירי–וייס, ובצעו אינטגרציה כדי למצוא את $U(T, M)$ במונחי $A$, $T_0$, $M$ ו-$C_M(T)$ (ביחס לנקודת הייחוס $(T_r, 0)$). מהי המשמעות הפיזיקלית של האיבר התלוי ב-$M$ כאשר $T_0 > 0$?
+      (ג) מצאו את האנטרופיה $S(T, M)$ במונחי $A$, $M$ ו-$C_M(T)$, וודאו ש-$\mathrm{d}S$ מדויק.
+      (ד) הרכיבו את $F(T, M) = U - TS$ וודאו ישירות כי $(\partial F/\partial M)_T = H$ ו-$-(\partial F/\partial T)_M = S$. חשבו את העקמומיות $(\partial^2 F/\partial M^2)_T$ והסבירו מה קורה לקמירות וליציבות התרמודינמית כאשר $T \to T_0^+$.
+    answer: >-
+      (א) $\mathrm{d}F = -S\,\mathrm{d}T + H\,\mathrm{d}M \implies (\partial S/\partial M)_T = -(\partial H/\partial T)_M = -M/A$, ולכן $(\partial C_M/\partial M)_T = -T(\partial^2 H/\partial T^2)_M = 0$. (ב) $(\partial U/\partial M)_T = -T_0 M/A$, הנותן $U(T, M) = U(T_r, 0) + \int_{T_r}^T C_M(T')\,\mathrm{d}T' - \dfrac{T_0 M^2}{2A}$; האיבר השלילי $-T_0 M^2/(2A)$ הוא אנרגיית האינטראקציה הפרומגנטית המושכת בין ספינים המעודדת התיישרות. (ג) $S(T, M) = S(T_r, 0) + \int_{T_r}^T \dfrac{C_M(T')}{T'}\,\mathrm{d}T' - \dfrac{M^2}{2A}$. (ד) $F(T, M) = F(T, 0) + \dfrac{(T - T_0)M^2}{2A}$ עם $F(T, 0) = U(T_r, 0) - TS(T_r, 0) + \int_{T_r}^T C_M(T')(1 - T/T')\,\mathrm{d}T'$; $(\partial^2 F/\partial M^2)_T = (T - T_0)/A \to 0^+$ כאשר $T \to T_0^+$, מה שמבשר אובדן קמירות ב-$M = 0$ ותחילת סדר פרומגנטי ספונטני מתחת ל-$T_0$.
+    solution:
+      - kind: given
+        text: >-
+          משוואת המצב של קירי–וייס $M = AH/(T - T_0)$ עבור $T > T_0$ ($A > 0, T_0 > 0$), ולכן $H(T, M) = M(T - T_0)/A$; היחס היסודי $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$.
+      - kind: law
+        text: >-
+          התמרת לז'נדר של הלמהולץ $F = U - TS$; דיוק של $\mathrm{d}F$ נותן את יחס מקסוול המגנטי; קיבול החום ב-$M$ קבוע הוא $C_M = (\partial U/\partial T)_M = T(\partial S/\partial T)_M$.
+      - kind: manipulation
+        text: >-
+          (א) גזירת $F = U - TS$ עם $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$ נותנת $\mathrm{d}F = -S\,\mathrm{d}T + H\,\mathrm{d}M$. השוואת נגזרות מעורבות נותנת $(\partial S/\partial M)_T = -(\partial H/\partial T)_M$. גזירת $C_M = T(\partial S/\partial T)_M$ לפי $M$ ב-$T$ קבועה:
+          $\left(\dfrac{\partial C_M}{\partial M}\right)_T = T\dfrac{\partial^2 S}{\partial M\,\partial T} = T\left[\dfrac{\partial}{\partial T}\left(\dfrac{\partial S}{\partial M}\right)_T\right]_M = -T\left(\dfrac{\partial^2 H}{\partial T^2}\right)_M$.
+          מכיוון ש-$H(T, M) = M(T - T_0)/A$ ליניארי ב-$T$, מתקיים $(\partial H/\partial T)_M = M/A$ ו-$(\partial^2 H/\partial T^2)_M = 0$, מה שמוכיח ש-$(\partial C_M/\partial M)_T = 0$: $C_M = C_M(T)$ תלוי ב-$T$ בלבד.
+          (ב) מתוך $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$, נחזיק את $T$ קבועה ונחלק ב-$\mathrm{d}M$:
+          $\left(\dfrac{\partial U}{\partial M}\right)_T = T\left(\dfrac{\partial S}{\partial M}\right)_T + H = H - T\left(\dfrac{\partial H}{\partial T}\right)_M = \dfrac{M(T - T_0)}{A} - \dfrac{MT}{A} = -\dfrac{T_0 M}{A}$.
+          לכן $\mathrm{d}U = C_M(T)\,\mathrm{d}T - \dfrac{T_0 M}{A}\,\mathrm{d}M$ (מדויק: $0 = 0$). אינטגרציה מ-$(T_r, 0)$ ל-$(T, M)$ לאורך $M = 0$ ואז ב-$T$ קבועה נותנת
+          $U(T, M) = U(T_r, 0) + \int_{T_r}^T C_M(T')\,\mathrm{d}T' - \dfrac{T_0 M^2}{2A}$.
+          (ג) הצבת $(\partial S/\partial T)_M = C_M(T)/T$ ו-$(\partial S/\partial M)_T = -M/A$ ב-$\mathrm{d}S$ נותנת
+          $\mathrm{d}S = \dfrac{C_M(T)}{T}\,\mathrm{d}T - \dfrac{M}{A}\,\mathrm{d}M$.
+          שתי הנגזרות הצולבות מתאפסות ($\partial(C_M/T)/\partial M = 0 = \partial(-M/A)/\partial T$), מה שמאשר דיוק. אינטגרציה מ-$(T_r, 0)$ ל-$(T, M)$ נותנת
+          $S(T, M) = S(T_r, 0) + \int_{T_r}^T \dfrac{C_M(T')}{T'}\,\mathrm{d}T' - \dfrac{M^2}{2A}$.
+      - kind: manipulation
+        text: >-
+          (ד) בניית $F(T, M) = U(T, M) - T S(T, M)$ משלבת את שני איברי $M^2$ באופן נקי: $-\dfrac{T_0 M^2}{2A} - T\left(-\dfrac{M^2}{2A}\right) = +\dfrac{(T - T_0)M^2}{2A}$. לפיכך
+          $F(T, M) = F(T, 0) + \dfrac{(T - T_0)M^2}{2A}$, כאשר $F(T, 0) = U(T_r, 0) - T S(T_r, 0) + \int_{T_r}^T C_M(T')\left(1 - \dfrac{T}{T'}\right)\mathrm{d}T'$.
+          בדיקת נגזרות:
+          $\left(\dfrac{\partial F}{\partial M}\right)_T = \dfrac{(T - T_0)M}{A} = H(T, M)$;
+          $-\left(\dfrac{\partial F}{\partial T}\right)_M = S(T_r, 0) - \left[C_M(T)(1 - 1) - \int_{T_r}^T \dfrac{C_M(T')}{T'}\,\mathrm{d}T'\right] - \dfrac{M^2}{2A} = S(T, M)$ (מדויק!).
+          הנגזרת השנייה לפי $M$ היא $\left(\dfrac{\partial^2 F}{\partial M^2}\right)_T = \dfrac{T - T_0}{A} = \chi_T^{-1}$.
+      - kind: formula
+        text: >-
+          $U(T, M) = U_r + \int_{T_r}^T C_M(T')\,\mathrm{d}T' - \dfrac{T_0 M^2}{2A} \qquad S(T, M) = S_r + \int_{T_r}^T \dfrac{C_M(T')}{T'}\,\mathrm{d}T' - \dfrac{M^2}{2A} \qquad F(T, M) = F(T, 0) + \dfrac{(T - T_0)M^2}{2A}$
+      - kind: reasoning
+        text: >-
+          השוו לפרמגנט קירי אידיאלי ($T_0 = 0$): הצבת $T_0 = 0$ מאפסת את $(\partial U/\partial M)_T$ כך שהאנרגיה תלויה ב-$T$ בלבד, בדיוק כמו גז אידיאלי. הפעלת $T_0 > 0$ מכניסה אנרגיית אינטראקציה שלילית $-T_0 M^2/(2A)$: יישור ספינים שכנים מוריד את האנרגיה הפנימית (אינטראקציית חילוף פרומגנטית בשדה ממוצע). מעל $T_0$, מחיר האנטרופיה $+T M^2/(2A)$ מנצח, ושומר על $F(T, M)$ קמורה ממש עם מינימום יחיד ב-$M = 0$ בשדה אפס. כאשר $T \to T_0^+$, העקמומיות $(T - T_0)/A \to 0^+$ (סוספטיביליות מתבדרת $\chi_T = A/(T - T_0) \to \infty$); מתחת ל-$T_0$, הנקודה $M = 0$ הופכת למקסימום מקומי של $F$, הקמירות נשברת (בדיוק כמו השקע התת-קריטי של ואן דר ואלס), ואיברים מסדר גבוה יותר ($+c M^4$) יוצרים שני מינימומים סימטריים במגנוט ספונטני $M = \pm M_{\mathrm{spont}}(T) \ne 0$.
+      - kind: limit
+        text: >-
+          בשאיפה $T_0 \to 0$ משוחזר פרמגנט קירי ללא אינטראקציה ($U = U(T)$ בלבד, $S = S_0(T) - M^2/(2A)$). בשאיפה $M \to 0$ מצטמצמים $U, S, F$ באופן חלק לערכי הבסיס שלהם בשדה אפס.
+      - kind: units
+        text: >-
+          מכיוון ש-$[HM] = \mathrm{J}$ ו-$H = M(T - T_0)/A$, מתקיים $[M^2/A] = [HM/T] = \mathrm{J\,K^{-1}} = [S]$ ו-$[T_0 M^2/A] = \mathrm{J} = [U] = [F]$.
+      - kind: result
+        text: >-
+          (א) $(\partial S/\partial M)_T = -M/A \implies (\partial C_M/\partial M)_T = 0$. (ב) $U(T, M) = U(T_r, 0) + \int_{T_r}^T C_M(T')\,\mathrm{d}T' - T_0 M^2/(2A)$ (אנרגיית התיישרות פרומגנטית). (ג) $S(T, M) = S(T_r, 0) + \int_{T_r}^T (C_M(T')/T')\,\mathrm{d}T' - M^2/(2A)$. (ד) $F(T, M) = F(T, 0) + (T - T_0)M^2/(2A)$ משחזרת הן את $H$ והן את $S$; עקמומיותה $(T - T_0)/A$ מתאפסת ב-$T_0$ ומסמנת את מעבר הקמירות הפרומגנטי.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 6, Problem 4 (Paramagnet)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/8428ed03a4d17362f19a23a857e7ebd8_MIT8_044S13_ps6.pdf'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-10.1-c2
+    stars: 2
+    objectives: [OBJ-10.1-1, OBJ-10.1-4, OBJ-10.1-5, OBJ-10.1-6]
+    prompt: >-
+      תרמודינמיקה של קרום פני שטח דו-ממדי מסוג ואן דר ואלס. פני מים בשטח $A$ המכוסים בשכבה חד-מולקולרית דקה של $N$ מולקולות אורגניות מאופיינים במתח פנים $\gamma(T, A)$ ובקיבול חום בשטח קבוע $C_A(T)$ הנתונים על ידי
+      $$\gamma(T, A) = \gamma_0 - \frac{N\kB T}{A - bN} + \frac{a N^2}{A^2} \qquad C_A(T) = N\kB + N\kB\left(\frac{T}{T_0}\right)^2,$$
+      כאשר $a, b, \gamma_0, T_0$ קבועים חיוביים ($A > bN$). העבודה הכמו-סטטית הנעשית על הקרום היא $\dbar\Won = +\gamma\,\mathrm{d}A$, כך ש-$\mathrm{d}U = T\,\mathrm{d}S + \gamma\,\mathrm{d}A$ ב-$N$ קבוע.
+      (א) בנו את האנרגיה החופשית המשטחית של הלמהולץ $F(T, A) = U - TS$, כתבו את $\mathrm{d}F$, וגזרו הן את יחס מקסוול המשטחי $(\partial S/\partial A)_T = -(\partial \gamma/\partial T)_A$ והן את זהות העקביות $(\partial C_A/\partial A)_T = -T(\partial^2 \gamma/\partial T^2)_A$. אמתו כי העובדה ש-$C_A(T)$ הנתון אינו תלוי ב-$A$ עקבית תרמודינמית עם $\gamma(T, A)$.
+      (ב) כתבו את הדיפרנציאל $\mathrm{d}S(T, A)$, בדקו שהוא מדויק, ובצעו אינטגרציה כדי למצוא את האנטרופיה $S(T, A)$ של קרום פני השטח עד כדי קבוע אדיטיבי $S_0$ (תוך שימוש ביחסים חסרי ממד $T/T_0$ ו-$(A - bN)/(bN)$ בתוך הלוגריתמים). הסבירו פיזיקלית מדוע לא מתח הפנים של מים טהורים $\gamma_0$ ולא קבוע המשיכה $a$ מופיעים ב-$S(T, A)$.
+      (ג) גזרו את הזהות התרמודינמית המשטחית $(\partial U/\partial A)_T = \gamma - T(\partial \gamma/\partial T)_A$, חשבו אותה עבור קרום זה, ובצעו אינטגרציה על $\mathrm{d}U(T, A)$ כדי למצוא את $U(T, A)$ עד כדי קבוע אדיטיבי $U_0$. פרשו את התפקיד הפיזיקלי של האיברים $+\gamma_0 A$ ו-$-aN^2/A$.
+      (ד) שלבו את $U$ ו-$S$ כדי לקבל את היחס היסודי השלם $F(T, A) = U - TS$, ואמתו במפורש כי $(\partial F/\partial A)_T = \gamma(T, A)$ ו-$-(\partial F/\partial T)_A = S(T, A)$. לבסוף, הגדירו את לחץ ההתפשטות הדו-ממדי $\Pi \equiv \gamma_0 - \gamma$, חשבו את העקמומיות $(\partial^2 F/\partial A^2)_T = -(\partial \Pi/\partial A)_T$, ומצאו את השטח הקריטי $A_c$ ואת הטמפרטורה הקריטית $T_c$ שמתחת לה $F(T, A)$ מאבדת קמירות והשכבה החד-מולקולרית מתפצלת לפאזות של נוזל דו-ממדי וגז דו-ממדי.
+    answer: >-
+      (א) $\mathrm{d}F = -S\,\mathrm{d}T + \gamma\,\mathrm{d}A \implies (\partial S/\partial A)_T = -(\partial \gamma/\partial T)_A = N\kB/(A - bN)$; $(\partial^2 \gamma/\partial T^2)_A = 0 \implies (\partial C_A/\partial A)_T = 0$, בעקביות עם $C_A = C_A(T)$. (ב) $S(T, A) = S_0 + N\kB\ln(T/T_0) + \tfrac{1}{2}N\kB(T/T_0)^2 + N\kB\ln[(A - bN)/(bN)]$; $\gamma_0$ ו-$a$ הם איברי אנרגיה פוטנציאלית בלתי תלויים ב-$T$ ואינם משנים את ריבוי הקונפיגורציות. (ג) $(\partial U/\partial A)_T = \gamma_0 + aN^2/A^2$, הנותן $U(T, A) = U_0 + N\kB T + \tfrac{1}{3}N\kB T_0(T/T_0)^3 + \gamma_0 A - aN^2/A$ (אנרגיית פני השטח של מים טהורים יחד עם משיכה בין-מולקולרית דו-ממדית). (ד) $F(T, A) = U_0 - TS_0 + N\kB T[1 - \ln(T/T_0) - \ln((A - bN)/(bN))] - \tfrac{1}{6}N\kB T_0(T/T_0)^3 + \gamma_0 A - aN^2/A$, המשחזרת את $\gamma$ ואת $S$ זהותית; עבור $\Pi = N\kB T/(A - bN) - aN^2/A^2$ הקמירות נשברת מתחת ל-$T_c = 8a/(27\kB b)$ ב-$A_c = 3bN$.
+    solution:
+      - kind: given
+        text: >-
+          $\gamma(T, A) = \gamma_0 - \dfrac{N\kB T}{A - bN} + \dfrac{a N^2}{A^2}$ ($A > bN$), $C_A(T) = N\kB[1 + (T/T_0)^2]$, $\mathrm{d}U = T\,\mathrm{d}S + \gamma\,\mathrm{d}A$ ב-$N$ קבוע.
+      - kind: law
+        text: >-
+          אנרגיה חופשית משטחית של הלמהולץ $F = U - TS$; דיוק של $\mathrm{d}F$, $\mathrm{d}S$ ו-$\mathrm{d}U$; תנאי הקמירות $(\partial^2 F/\partial A^2)_T > 0$ ליציבות מכנית דו-ממדית.
+      - kind: manipulation
+        text: >-
+          (א) גזירת $F = U - TS$ עם $\mathrm{d}U = T\,\mathrm{d}S + \gamma\,\mathrm{d}A$ נותנת $\mathrm{d}F = -S\,\mathrm{d}T + \gamma\,\mathrm{d}A$. השוואת נגזרות מעורבות נותנת $(\partial S/\partial A)_T = -(\partial \gamma/\partial T)_A$. גזירת $C_A = T(\partial S/\partial T)_A$ לפי $A$ ב-$T$ קבועה:
+          $\left(\dfrac{\partial C_A}{\partial A}\right)_T = T\left[\dfrac{\partial}{\partial T}\left(\dfrac{\partial S}{\partial A}\right)_T\right]_A = -T\left(\dfrac{\partial^2 \gamma}{\partial T^2}\right)_A$.
+          ממשוואת המצב, $\left(\dfrac{\partial \gamma}{\partial T}\right)_A = -\dfrac{N\kB}{A - bN}$ אינה תלויה ב-$T$, ולכן $\left(\dfrac{\partial^2 \gamma}{\partial T^2}\right)_A = 0$ ו-$(\partial C_A/\partial A)_T = 0$: $C_A$ *חייב* להיות בלתי תלוי ב-$A$, בהתאמה ל-$C_A(T)$ הנתון.
+          (ב) שילוב $(\partial S/\partial T)_A = C_A(T)/T$ ו-$(\partial S/\partial A)_T = -(\partial \gamma/\partial T)_A = N\kB/(A - bN)$:
+          $\mathrm{d}S = \left(\dfrac{N\kB}{T} + \dfrac{N\kB T}{T_0^2}\right)\mathrm{d}T + \dfrac{N\kB}{A - bN}\,\mathrm{d}A$.
+          שתי הנגזרות הצולבות מתאפסות ($0 = 0$), מה שמאשר דיוק. אינטגרציה ישירה נותנת
+          $S(T, A) = S_0 + N\kB\ln\!\left(\dfrac{T}{T_0}\right) + \dfrac{1}{2}N\kB\left(\dfrac{T}{T_0}\right)^2 + N\kB\ln\!\left(\dfrac{A - bN}{bN}\right)$,
+          כאשר כל קבועי נקודת הייחוס נספגו בתוך $S_0$.
+      - kind: manipulation
+        text: >-
+          (ג) מתוך $\mathrm{d}U = T\,\mathrm{d}S + \gamma\,\mathrm{d}A$, מקבלים $(\partial U/\partial T)_A = C_A(T)$ וכן
+          $\left(\dfrac{\partial U}{\partial A}\right)_T = T\left(\dfrac{\partial S}{\partial A}\right)_T + \gamma = \gamma - T\left(\dfrac{\partial \gamma}{\partial T}\right)_A = \left(\gamma_0 - \dfrac{N\kB T}{A - bN} + \dfrac{a N^2}{A^2}\right) + \dfrac{N\kB T}{A - bN} = \gamma_0 + \dfrac{a N^2}{A^2}$.
+          לכן $\mathrm{d}U = N\kB\left[1 + \left(\dfrac{T}{T_0}\right)^2\right]\mathrm{d}T + \left(\gamma_0 + \dfrac{a N^2}{A^2}\right)\mathrm{d}A$ (מדויק: $0 = 0$). אינטגרציה איבר אחר איבר נותנת
+          $U(T, A) = U_0 + N\kB T + \dfrac{1}{3}N\kB T_0\left(\dfrac{T}{T_0}\right)^3 + \gamma_0 A - \dfrac{a N^2}{A}$.
+          (ד) בניית $F = U - TS$ משלבת את האיברים המעוקבים לפי $\tfrac{1}{3} - \tfrac{1}{2} = -\tfrac{1}{6}$:
+          $F(T, A) = U_0 - T S_0 + N\kB T\left[1 - \ln\!\left(\dfrac{T}{T_0}\right) - \ln\!\left(\dfrac{A - bN}{bN}\right)\right] - \dfrac{1}{6}N\kB T_0\left(\dfrac{T}{T_0}\right)^3 + \gamma_0 A - \dfrac{a N^2}{A}$.
+          בדיקה בגזירה:
+          $\left(\dfrac{\partial F}{\partial A}\right)_T = -\dfrac{N\kB T}{A - bN} + \gamma_0 + \dfrac{a N^2}{A^2} = \gamma(T, A)$;
+          $-\left(\dfrac{\partial F}{\partial T}\right)_A = S_0 - N\kB\left[1 - \ln\!\left(\dfrac{T}{T_0}\right) - \ln\!\left(\dfrac{A - bN}{bN}\right)\right] + N\kB + \dfrac{1}{2}N\kB\left(\dfrac{T}{T_0}\right)^2 = S(T, A)$ (האיברים $\pm N\kB$ מתבטלים!).
+          לבסוף, $\Pi \equiv \gamma_0 - \gamma = \dfrac{N\kB T}{A - bN} - \dfrac{a N^2}{A^2}$ היא משוואת מצב דו-ממדית של ואן דר ואלס. עקמומיות היציבות שלה היא
+          $\left(\dfrac{\partial^2 F}{\partial A^2}\right)_T = \left(\dfrac{\partial \gamma}{\partial A}\right)_T = -\left(\dfrac{\partial \Pi}{\partial A}\right)_T = \dfrac{N\kB T}{(A - bN)^2} - \dfrac{2 a N^2}{A^3}$.
+          בסימון $y \equiv A/(bN) > 1$, קמירות מתקיימת לכל $y > 1$ אם ורק אם $\kB T > \dfrac{2a}{b}\,\dfrac{(y - 1)^2}{y^3}$. מקסום $q(y) = (y - 1)^2/y^3$ נותן $q'(y) = (y - 1)(3 - y)/y^4 = 0 \implies y_c = 3$, ולכן $A_c = 3 b N$, $q(3) = 4/27$, ו-$T_c = \dfrac{8a}{27\kB b}$.
+      - kind: formula
+        text: >-
+          $S(T, A) = S_0 + N\kB\left[\ln\dfrac{T}{T_0} + \dfrac{1}{2}\left(\dfrac{T}{T_0}\right)^2 + \ln\dfrac{A - bN}{bN}\right] \qquad U(T, A) = U_0 + N\kB T + \dfrac{1}{3}N\kB T_0\left(\dfrac{T}{T_0}\right)^3 + \gamma_0 A - \dfrac{a N^2}{A} \qquad T_c = \dfrac{8a}{27\kB b}$
+      - kind: reasoning
+        text: >-
+          שכבה חד-מולקולרית דו-ממדית זו של חומר פעיל-שטח משקפת את גז ואן דר ואלס התלת-ממדי איבר אחר איבר: השטח המולקולרי המודר $bN$ מצמצם את הקונפיגורציות הדו-ממדיות הנגישות ומופיע בלעדית ב-$S(T, A)$ דרך $\ln(A - bN)$, ואילו אנרגיית פני השטח של מים טהורים $+\gamma_0 A$ ואנרגיית המשיכה בין מולקולות החומר פעיל-השטח $-a N^2/A$ הן אנרגיות פוטנציאליות בלתי תלויות בטמפרטורה החיות בלעדית ב-$U(T, A)$ ונעלמות מ-$S(T, A)$. מתחת ל-$T_c = 8a/(27\kB b)$, מתקיים $(\partial^2 F/\partial A^2)_T < 0$ על פני רצועה ספינודלית סביב $A_c = 3bN$, כך שהתמרת לז'נדר אל פוטנציאל גיבס הדו-ממדי $G(T, \gamma) = F - \gamma A$ מתקפלת לקיפול זנב סנונית שנקודת החיתוך שלו מסמנת דו-קיום של נוזל דו-ממדי וגז דו-ממדי בשכבה החד-מולקולרית.
+      - kind: limit
+        text: >-
+          בשאיפה $a \to 0$ עבור $b$ קבוע (כך ש-$T_c \to 0$, אין עיבוי דו-ממדי) ובגבול הדליל $A \gg bN$ (תוך ספיגת $-N\kB\ln(bN)$ לתוך $S_0$): $\Pi \to N\kB T/A$ (חוק הגז האידיאלי הדו-ממדי), $S \to S_0'(T) + N\kB\ln A$ ו-$U \to U_0(T) + \gamma_0 A$. בשאיפה $N \to 0$ (מים טהורים): $\gamma \to \gamma_0$, $U \to \gamma_0 A$, ואנטרופיית הקרום $S$ מתאפסת.
+      - kind: units
+        text: >-
+          $[\gamma] = \mathrm{N\,m^{-1}} = \mathrm{J\,m^{-2}}$, ולכן $[\gamma_0 A] = \mathrm{J}$; $[b] = \mathrm{m^2}$ (שטח למולקולה), $[a] = \mathrm{J\,m^2}$, ולכן $[a N^2/A] = \mathrm{J}$ ו-$[a/(\kB b)] = \mathrm{J\,m^2}/(\mathrm{J\,K^{-1}\,m^2}) = \mathrm{K} = [T_c]$.
+      - kind: result
+        text: >-
+          (א) $(\partial S/\partial A)_T = N\kB/(A - bN)$ ו-$(\partial C_A/\partial A)_T = 0$ (עקבי). (ב) $S(T, A) = S_0 + N\kB\ln(T/T_0) + \tfrac{1}{2}N\kB(T/T_0)^2 + N\kB\ln[(A - bN)/(bN)]$ (ללא תלות ב-$\gamma_0$ וב-$a$). (ג) $U(T, A) = U_0 + N\kB T + \tfrac{1}{3}N\kB T_0(T/T_0)^3 + \gamma_0 A - aN^2/A$. (ד) $F = U - TS$ משחזרת הן את $\gamma$ והן את $S$, והקמירות הדו-ממדית נשברת מתחת ל-$T_c = 8a/(27\kB b)$ סביב $A_c = 3bN$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Exam 2, Problem 1 (Entropy of a Surface Film)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/a0aad59229abbc229e88c1232ed233e3_MIT8_044S13_E2.pdf'
+      verified: '2026-12-04'
+      adapted: true

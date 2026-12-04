@@ -1,0 +1,720 @@
+# Lesson 10.1 check questions (Thermodynamic Potentials).
+# Ported from ThermoLab's assessment/quizzes/10-potentials.en.yml and expanded to 28 questions
+# (4 per objective across OBJ-10.1-1 .. OBJ-10.1-7, >= 1 qualitative each, all 3 levels:
+# basic, mid, bagrut). Every misconception in src/content/misconceptions/10-1.yaml is caught
+# by wrong choices in >= 2 questions. Every number verified with src/physics/potentials.ts.
+lang: en
+chapter: 10
+questions:
+  # ---------------------------------------------------------------- OBJ-10.1-1: Legendre definitions & differentials
+  - id: Q-10.1-two-cylinders
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-1]
+    prompt: >-
+      Two cylinders each hold $1\,\text{mol}$ of ideal argon at $300\,\text{K}$, one in $1\,\text{L}$ and the other in $10\,\text{L}$. Their internal energies $U$ are equal. In a room at $300\,\text{K}$, which cylinder can deliver more work, and by how much?
+    choices:
+      - text: >-
+          The $1\,\text{L}$ cylinder, by up to $RT\ln 10 \approx 5.74\,\text{kJ}$, although both hold the same internal energy.
+        correct: true
+        feedback: >-
+          Right. At fixed temperature the maximum work a system can deliver is the drop in its Helmholtz free energy, and $F = U - TS$ differs between the two cylinders by $T\Delta S = RT\ln 10 \approx 5.74\,\text{kJ}$. The work is paid by heat drawn from the $300\,\text{K}$ room during expansion; the gas's own $U$ never changes.
+      - text: >-
+          Neither. They hold the same internal energy, so they hold the same free energy to spend.
+        feedback: >-
+          Free energy is not a separate tank of energy stored inside the gas: $F = U - TS$ combines energy and entropy. The compressed $1\,\text{L}$ gas has lower entropy and therefore higher $F$, so it can deliver up to $5.74\,\text{kJ}$ more work.
+        misconception: MC-free-energy-stored-energy
+      - text: >-
+          The $10\,\text{L}$ cylinder, because it has more volume to push against a piston.
+        feedback: >-
+          The $10\,\text{L}$ gas sits at one-tenth the pressure and has higher entropy, hence *lower* Helmholtz free energy $F = U - TS$. Available work at fixed $T$ comes from higher $F$, not larger volume.
+      - text: >-
+          It cannot be decided without knowing what metal the cylinders are made of.
+        feedback: >-
+          The cylinders merely confine the gas. Both equilibrium states of the argon are fully specified, which fixes $F$ and the maximum work available at $300\,\text{K}$.
+
+  - id: Q-10.1-legendre-def
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-1]
+    prompt: >-
+      Which trio of definitions correctly constructs enthalpy $H$, Helmholtz free energy $F$, and Gibbs free energy $G$ as Legendre transforms of the internal energy $U(S, V, N)$?
+    choices:
+      - text: >-
+          $H = U + PV$, $\quad F = U - TS$, $\quad G = U - TS + PV$.
+        correct: true
+        feedback: >-
+          Right. Each Legendre transform subtracts the variable being replaced times its slope in $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$: replacing $S$ subtracts $TS$; replacing $V$ subtracts $(-P)V$, which adds $+PV$; replacing both gives $G = U - TS + PV$.
+      - text: >-
+          $H = U - PV$, $\quad F = U + TS$, $\quad G = U + TS - PV$.
+        feedback: >-
+          All three signs are inverted. Adding $TS$ to $U$ gives $\mathrm{d}(U + TS) = 2T\,\mathrm{d}S + S\,\mathrm{d}T - P\,\mathrm{d}V$, which fails to cancel $\mathrm{d}S$ and leaves $S$ rather than $T$ as a variable.
+      - text: >-
+          $H(S, P) = U(S, V(S, P))$, $\quad F(T, V) = U(S(T, V), V)$, $\quad G(T, P) = U(S(T, P), V(T, P))$.
+        feedback: >-
+          Directly substituting the slope for the old variable is *not* a Legendre transform and discards thermodynamic information — for example, $U(T, V) = \tfrac32 N\kB T$ loses all dependence on $V$ and cannot recover $P$.
+        misconception: MC-substitute-keeps-info
+      - text: >-
+          $H = U + TS$, $\quad F = U - PV$, $\quad G = U - TS - PV$.
+        feedback: >-
+          The conjugate pairs are $(T, S)$ and $(-P, V)$. Swapping them or using $-PV$ fails to cancel the differentials of $S$ and $V$.
+
+  - id: Q-10.1-helmholtz-diff
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-1]
+    prompt: >-
+      Starting from $F = U - TS$ and the fundamental differential $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, what is $\mathrm{d}F$ and what are its partial derivatives?
+    choices:
+      - text: >-
+          $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, so $S = -\left(\dfrac{\partial F}{\partial T}\right)_{V,N}$ and $P = -\left(\dfrac{\partial F}{\partial V}\right)_{T,N}$.
+        correct: true
+        feedback: >-
+          Right. Taking $\mathrm{d}(U - TS) = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T$ cancels $+T\,\mathrm{d}S$ cleanly, leaving $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$. Reading off the coefficients gives both $-S$ and $-P$.
+      - text: >-
+          $\mathrm{d}F = S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, so $S = +\left(\dfrac{\partial F}{\partial T}\right)_{V,N}$ and $P = -\left(\dfrac{\partial F}{\partial V}\right)_{T,N}$.
+        feedback: >-
+          Watch the product rule on $-TS$: $\mathrm{d}(-TS) = -T\,\mathrm{d}S - S\,\mathrm{d}T$. Because $S > 0$, $F$ *decreases* as $T$ rises at fixed $V$ and $N$.
+      - text: >-
+          $\mathrm{d}F = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$, so $S = -\left(\dfrac{\partial F}{\partial T}\right)_{P,N}$ and $V = \left(\dfrac{\partial F}{\partial P}\right)_{T,N}$.
+        feedback: >-
+          That is $\mathrm{d}G$, the differential of the Gibbs free energy $G = U - TS + PV$. Because $F$ does not add $+PV$, its mechanical variable stays $V$ rather than $P$.
+      - text: >-
+          $\mathrm{d}F = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, because $TS$ is held constant in the transform.
+        feedback: >-
+          Both $T$ and $S$ vary across equilibrium states, so $\mathrm{d}(TS) = T\,\mathrm{d}S + S\,\mathrm{d}T \ne 0$. Cancelling $T\,\mathrm{d}S$ is the whole point of subtracting $TS$.
+
+  - id: Q-10.1-gibbs-mu-n
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-10.1-1]
+    prompt: >-
+      For $1.00\,\text{mol}$ of ideal argon at $T = 300\,\text{K}$ and $P = 1.00\,\text{bar}$, the internal energy is $U = 3741.5\,\text{J}$, the product $PV = 2494.3\,\text{J}$, and the Sackur–Tetrode entropy is $S = 154.97\,\text{J/K}$. Compute the Gibbs free energy $G = U - TS + PV$ (which equals $\mu N$), in joules.
+    answer: -40256
+    unit: J
+    tolerance: 0.01
+    correctFeedback: >-
+      $TS = (300)(154.97) = 46491\,\text{J}$ (more precisely $46492.3\,\text{J}$), so $G = U + PV - TS = 3741.5 + 2494.3 - 46492.3 = -40256\,\text{J}$. By the Euler relation $U = TS - PV + \mu N$, this equals $\mu N$ identically.
+    wrongFeedback: >-
+      Use $G = U - TS + PV$ with $T = 300\,\text{K}$, $S = 154.97\,\text{J/K}$, $U = 3741.5\,\text{J}$, and $PV = 2494.3\,\text{J}$. Note that $TS$ is much larger than $U + PV$, so $G$ is negative.
+    commonWrong:
+      - value: -42751
+        feedback: >-
+          That is the Helmholtz free energy $F = U - TS = -42751\,\text{J}$. Add $+PV = +2494.3\,\text{J}$ to obtain $G = -40256\,\text{J}$.
+      - value: 6236
+        feedback: >-
+          That is the enthalpy $H = U + PV = 6236\,\text{J}$, omitting the $-TS$ term. Free energy is not stored internal energy or enthalpy alone: you must subtract $TS = 46492\,\text{J}$.
+        misconception: MC-free-energy-stored-energy
+      - value: 3742
+        feedback: >-
+          That is only the internal energy $U$. Gibbs free energy includes both $+PV$ and $-TS$, making $G = -40256\,\text{J}$ negative.
+        misconception: MC-free-energy-stored-energy
+      - value: 40256
+        feedback: >-
+          Check the sign: $TS = 46492\,\text{J}$ is much larger than $H = 6236\,\text{J}$, so $G = H - TS = -40256\,\text{J}$ is negative.
+
+  # ---------------------------------------------------------------- OBJ-10.1-2: natural variables & constraints
+  - id: Q-10.1-bench-gibbs
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-2]
+    prompt: >-
+      A chemical reaction runs in an open beaker on a laboratory bench, at room temperature and atmospheric pressure, until it stops. Which quantity of the beaker's contents has reached its minimum?
+    choices:
+      - text: >-
+          The Gibbs free energy $G = U - TS + PV$.
+        correct: true
+        feedback: >-
+          Right. The room holds the temperature $T$ and the atmosphere holds the pressure $P$; at fixed $T$ and $P$ the second law applied to the contents plus their surroundings becomes $\mathrm{d}G \le 0$. $G$ is the potential whose natural variables are the two variables the bench controls.
+      - text: >-
+          The internal energy $U$.
+        feedback: >-
+          $U$ is minimised only at fixed entropy $S$ and volume $V$, and nothing on an open bench holds entropy fixed. An endothermic reaction that absorbs heat from the room *raises* $U$ and still runs spontaneously.
+        misconception: MC-systems-minimize-energy
+      - text: >-
+          The Helmholtz free energy $F = U - TS$.
+        feedback: >-
+          $F$ is the right potential when temperature $T$ and *volume* $V$ are fixed, as in a sealed rigid vessel. An open beaker can expand or contract against the atmosphere, so $P$ is fixed rather than $V$.
+      - text: >-
+          The enthalpy $H = U + PV$.
+        feedback: >-
+          $H$ is minimised at fixed $S$ and $P$, and conserved across a steady throttle. On an isothermal isobaric bench, heat crosses freely between beaker and room, so $G = H - TS$ decides equilibrium.
+
+  - id: Q-10.1-u-tv-incomplete
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-2, OBJ-10.1-1]
+    prompt: >-
+      For a monatomic ideal gas, $U = \tfrac32 N\kB T$. Why is $U$ written as a function of $(T, V)$ not as complete a thermodynamic description as $U$ written as a function of $(S, V)$?
+    choices:
+      - text: >-
+          It does not depend on $V$ at all, so it cannot give the pressure, which $U(S, V)$ gives as $-\left(\partial U/\partial V\right)_S$.
+        correct: true
+        feedback: >-
+          Right. Substituting the slope $T$ for $S$ throws away information: every substance whose energy is $\tfrac32 N\kB T$ shares the same $U(T, V)$, whatever its equation of state. The Legendre transform $F(T, V) = U - TS$ keeps all information, giving $P = -(\partial F/\partial V)_T$.
+      - text: >-
+          It is complete; $(T, V)$ is simply a more convenient pair of variables than $(S, V)$.
+        feedback: >-
+          Convenient, yes, but not complete: from $U(T, V) = \tfrac32 N\kB T$ no amount of differentiation recovers the pressure $P = N\kB T/V$. The complete potential of $(T, V)$ is $F$, not $U$.
+        misconception: MC-substitute-keeps-info
+      - text: >-
+          It is incomplete only because it leaves out the chemical potential $\mu$.
+        feedback: >-
+          Even at fixed $N$ where $\mu$ plays no role, $U(T, V)$ already fails to determine the pressure $P$.
+      - text: >-
+          It is incomplete because temperature $T$ cannot be measured directly.
+        feedback: >-
+          Temperature is the easiest thermodynamic variable to measure. The loss is mathematical: substituting a derivative for a coordinate discards the integration constant that fixes the equation of state.
+
+  - id: Q-10.1-natural-vars-match
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-2]
+    prompt: >-
+      Select **all** statements that correctly pair a thermodynamic potential (at fixed $N$) with its natural variables and the laboratory constraint it governs.
+    choices:
+      - text: >-
+          $F(T, V)$ has natural variables $(T, V)$ and is minimised at equilibrium in a rigid vessel touching a heat bath.
+        correct: true
+        feedback: >-
+          Right. $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$, so fixed $T$ and $V$ turns $\Delta S_{\mathrm{tot}} \ge 0$ into $\Delta F \le 0$.
+      - text: >-
+          $G(T, P)$ has natural variables $(T, P)$ and is minimised at equilibrium in an open vessel at constant temperature and pressure.
+        correct: true
+        feedback: >-
+          Right. $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$, matching a benchtop thermostat and atmosphere.
+      - text: >-
+          $H(S, P)$ has natural variables $(S, P)$ and is conserved across a steady insulated throttle (porous plug).
+        correct: true
+        feedback: >-
+          Right. $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$, and steady flow through an insulated plug obeys $H_{\mathrm{out}} = H_{\mathrm{in}}$.
+      - text: >-
+          $U(T, V)$ has natural variables $(T, V)$ and recovers both $P$ and $S$ by partial differentiation.
+        feedback: >-
+          The natural variables of $U$ are $(S, V)$, not $(T, V)$. Writing $U(T, V)$ substitutes a derivative for a coordinate and loses information — for an ideal gas it cannot recover $P$ at all.
+        misconception: MC-substitute-keeps-info
+      - text: >-
+          $S(U, V)$ is minimised when a system is completely isolated from its surroundings.
+        feedback: >-
+          In an isolated system ($U, V, N$ fixed), entropy $S$ is *maximised*, not minimised.
+
+  - id: Q-10.1-throttle-conserved
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-2, OBJ-10.1-7]
+    prompt: >-
+      A gas flows steadily through a porous plug in a thermally insulated pipe, from high pressure $P_{\mathrm{in}}$ to low pressure $P_{\mathrm{out}}$. Which quantity of each parcel of gas is guaranteed to be the same on both sides of the plug, for **any** gas?
+    choices:
+      - text: >-
+          The enthalpy $H = U + PV$.
+        correct: true
+        feedback: >-
+          Right. Upstream gas pushes a parcel in with work $P_{\mathrm{in}} V_{\mathrm{in}}$; the parcel pushes downstream gas out with work $-P_{\mathrm{out}} V_{\mathrm{out}}$; no heat crosses the insulation. Thus $U_{\mathrm{out}} - U_{\mathrm{in}} = P_{\mathrm{in}} V_{\mathrm{in}} - P_{\mathrm{out}} V_{\mathrm{out}}$, which rearranges to $H_{\mathrm{out}} = H_{\mathrm{in}}$.
+      - text: >-
+          The internal energy $U$, because energy is conserved.
+        feedback: >-
+          Total energy is conserved, but the parcel's own $U$ changes whenever $P_{\mathrm{in}} V_{\mathrm{in}} \ne P_{\mathrm{out}} V_{\mathrm{out}}$. Van der Waals argon throttled from $50\,\text{bar}$ to $1\,\text{bar}$ at $300\,\text{K}$ gains $+50\,\text{J/mol}$ of internal energy even while cooling by $18.3\,\text{K}$.
+      - text: >-
+          The temperature $T$, because the pipe is insulated.
+        feedback: >-
+          Only an ideal gas, whose enthalpy depends on $T$ alone, keeps the same temperature across a throttle. Real gases below their inversion temperature cool — the Joule–Thomson effect used to liquefy air.
+      - text: >-
+          The entropy $S$, because no heat crosses the insulated wall.
+        feedback: >-
+          Throttling is irreversible: the gas expands through the plug down a pressure drop without doing useful shaft work, so entropy is *produced* ($\Delta S > 0$) even with $Q = 0$.
+
+  # ---------------------------------------------------------------- OBJ-10.1-3: dF <= 0, dG <= 0 from 2nd law
+  - id: Q-10.1-piston-u-rises
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-3]
+    prompt: >-
+      A rigid box in contact with a heat bath at $300\,\text{K}$ holds dense van der Waals argon on both sides of an internal piston. The piston is released, drifts, and stops. Afterwards the gas's internal energy $U$ is found to have **risen** by $+282\,\text{J}$. What is true?
+    choices:
+      - text: >-
+          That is possible: the gas's Helmholtz free energy $F$ fell (by $-2763\,\text{J}$), and the gas's entropy rose by much more than the bath's entropy fell.
+        correct: true
+        feedback: >-
+          Right. At fixed $T$ and $V$, the second law for gas plus bath says $\Delta S_{\mathrm{tot}} = -\Delta F/T \ge 0$, so $F$ must fall. The bath supplied $+282\,\text{J}$ of heat (losing $282/300 = 0.94\,\text{J/K}$), while the expanding gas gained $+10.15\,\text{J/K}$, raising total entropy by $+9.21\,\text{J/K}$. Nothing requires $U$ to fall when molecules attract.
+      - text: >-
+          That is impossible: systems left to themselves always evolve toward the lowest internal energy available.
+        feedback: >-
+          Minimum energy applies at fixed entropy (or damped mechanics at $T = 0$), not against a heat bath. Against a bath, $F = U - TS$ is minimised; the bath readily pays for a rise in $U$ whenever the system's entropy gain outweighs the bath's loss.
+        misconception: MC-systems-minimize-energy
+      - text: >-
+          That is possible only if an external agent did $+282\,\text{J}$ of work on the box.
+        feedback: >-
+          The outer box is rigid, so no external work crosses its walls ($\Won = 0$). The $+282\,\text{J}$ entered as heat from the $300\,\text{K}$ bath.
+      - text: >-
+          That is possible, but then the total entropy of gas plus bath must have decreased.
+        feedback: >-
+          No spontaneous process can lower total entropy. Here $\Delta S_{\mathrm{gas}} = +10.15\,\text{J/K}$ easily beats $\Delta S_{\mathrm{bath}} = -0.94\,\text{J/K}$, giving $\Delta S_{\mathrm{tot}} = +9.21\,\text{J/K} > 0$.
+
+  - id: Q-10.1-max-work-iso
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-3]
+    prompt: >-
+      One mole of an ideal gas at $300\,\text{K}$ expands against a piston from $10\,\text{L}$ to $20\,\text{L}$, remaining in thermal contact with a $300\,\text{K}$ heat bath throughout. What is the maximum work the gas can deliver?
+    choices:
+      - text: >-
+          $RT\ln 2 \approx 1.73\,\text{kJ}$ — the fall in its Helmholtz free energy $-\Delta F$.
+        correct: true
+        feedback: >-
+          Right. At fixed $T$, the second law for system plus bath gives $\Won \ge \Delta F$, so the work delivered $-\Won$ is at most $-\Delta F = RT\ln 2 \approx 1.73\,\text{kJ}$. It is achieved reversibly, and every joule comes from heat drawn from the bath.
+      - text: >-
+          Zero, because an ideal gas's internal energy $U$ does not change at fixed temperature.
+        feedback: >-
+          Internal energy does not change ($\Delta U = 0$), yet the bath supplies heat as the gas expands. Maximum isothermal work is set by $-\Delta F = -\Delta U + T\Delta S$, not by $-\Delta U$.
+        misconception: MC-free-energy-stored-energy
+      - text: >-
+          $P_1 V_1 = RT \approx 2.49\,\text{kJ}$.
+        feedback: >-
+          $P_1(V_2 - V_1) = P_1 V_1$ would require the pressure to stay at $P_1$ throughout the expansion. Along an isotherm $P$ falls as $1/V$, reducing the reversible work to $RT\ln 2$.
+      - text: >-
+          Unlimited, because the heat bath can supply as much heat as needed.
+        feedback: >-
+          The bath has unlimited energy, but the second law caps how much heat can turn into work for a given change of state of the gas: $-\Won \le -\Delta F$.
+
+  - id: Q-10.1-bath-pays-tf
+    type: mc
+    level: basic
+    qualitative: true
+    shuffle: false
+    objectives: [OBJ-10.1-3]
+    prompt: >-
+      **True or False:** When dense van der Waals argon expands past a released piston inside a rigid box touching a $300\,\text{K}$ bath, its internal energy rises by $\Delta U = +282.3\,\text{J}$ while its Helmholtz free energy falls by $\Delta F = -2763.0\,\text{J}$. The heat bath pays for the $+282.3\,\text{J}$ rise in $U$, losing $0.94\,\text{J/K}$ of entropy, yet total entropy still rises by $\Delta S_{\mathrm{tot}} = -\Delta F/T = +9.21\,\text{J/K}$.
+    choices:
+      - text: >-
+          True
+        correct: true
+        feedback: >-
+          Right. Because the box is rigid, $Q = \Delta U = +282.3\,\text{J}$ flows from bath to gas, so $\Delta S_{\mathrm{bath}} = -\Delta U/T = -0.94\,\text{J/K}$. Meanwhile $T\Delta S_{\mathrm{gas}} = +3045.3\,\text{J}$, giving $\Delta S_{\mathrm{tot}} = (\Delta S_{\mathrm{gas}} - \Delta U/T) = -\Delta F/T = +9.21\,\text{J/K} > 0$.
+      - text: >-
+          False — a spontaneous process at fixed volume cannot draw heat from the bath to raise its own internal energy.
+        feedback: >-
+          Spontaneity is governed by $\Delta S_{\mathrm{tot}} \ge 0$, which at fixed $(T, V)$ means $\Delta F \le 0$, not $\Delta U \le 0$. Drawing heat from the bath to overcome molecular attraction is completely allowed whenever $T\Delta S_{\mathrm{gas}} > \Delta U$.
+        misconception: MC-systems-minimize-energy
+
+  - id: Q-10.1-gibbs-min-derivation
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-10.1-3]
+    prompt: >-
+      A system exchanges heat and volume freely with a large reservoir held at fixed temperature $T$ and pressure $P$, with no work other than $P\,\mathrm{d}V$. How does the second law $\Delta S_{\mathrm{tot}} = \Delta S + \Delta S_{\mathrm{res}} \ge 0$ produce the equilibrium criterion $\Delta G \le 0$?
+    choices:
+      - text: >-
+          The system absorbs heat $Q = \Delta U + P\Delta V = \Delta H$, so the reservoir loses entropy $\Delta S_{\mathrm{res}} = -\Delta H/T$; thus $\Delta S_{\mathrm{tot}} = \Delta S - \Delta H/T = -\Delta G/T \ge 0$, forcing $\Delta G \le 0$.
+        correct: true
+        feedback: >-
+          Right. Combining the first law at constant $P$ ($Q = \Delta U - (-P\Delta V) = \Delta H$) with the reservoir's entropy change $\Delta S_{\mathrm{res}} = -Q/T$ turns $\Delta S + \Delta S_{\mathrm{res}} \ge 0$ directly into $-(\Delta H - T\Delta S)/T = -\Delta G/T \ge 0$.
+      - text: >-
+          At constant $P$, the reservoir's entropy cannot change ($\Delta S_{\mathrm{res}} = 0$), so $\Delta S \ge 0$ alone forces $\Delta G = -T\Delta S \le 0$.
+        feedback: >-
+          Heat does cross into or out of the reservoir, changing $\Delta S_{\mathrm{res}} = -Q/T \ne 0$. An exothermic reaction can even *lower* the system's entropy ($\Delta S < 0$) while still having $\Delta G < 0$ because the reservoir gains more entropy than the system loses.
+      - text: >-
+          The second law forces both $\Delta U \le 0$ and $\Delta V \le 0$ separately, so $G = U - TS + PV$ must fall.
+        feedback: >-
+          Neither $\Delta U$ nor $\Delta V$ needs to be negative. A reaction can raise $U$ and expand $V$ and still run spontaneously whenever $T\Delta S > \Delta U + P\Delta V$.
+        misconception: MC-systems-minimize-energy
+      - text: >-
+          Because $G = \mu N$ and $N$ is conserved, $\Delta G$ is always zero and any spontaneous change must instead minimise $H$.
+        feedback: >-
+          Even at fixed $N$, a change of phase, composition, or internal constraint shifts the chemical potential $\mu$, so $\Delta G < 0$ for spontaneous changes at fixed $(T, P)$.
+
+  # ---------------------------------------------------------------- OBJ-10.1-4: Maxwell relations & rubber band
+  - id: Q-10.1-rubber-heated
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-4]
+    prompt: >-
+      Stretch a rubber band quickly and touch it to your lip: it feels warm, showing that stretching lowers its entropy, $(\partial S/\partial L)_T < 0$. Now hang a fixed weight from the rubber band and warm the band with a hair dryer. What happens to the weight, and why?
+    choices:
+      - text: >-
+          The band contracts and lifts the weight, because the Maxwell relation $(\partial f/\partial T)_L = -(\partial S/\partial L)_T > 0$ means warming raises its tension.
+        correct: true
+        feedback: >-
+          Right. From $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$, equality of mixed partials gives $(\partial f/\partial T)_L = -(\partial S/\partial L)_T > 0$ (about $+5.79\,\text{mN/K}$ in the reference data). At fixed load, stronger pull means shorter length: the heated band contracts and lifts the weight.
+      - text: >-
+          The band expands and lowers the weight, because heating makes any solid material expand thermally.
+        feedback: >-
+          Ordinary metals expand because their restoring force comes from anharmonic bond energies. About $85\%$ of a stretched rubber band's tension is entropic: warming drives its polymer chains to tangle more vigorously, pulling the ends *together*.
+        misconception: MC-rubber-expands-heated
+      - text: >-
+          The weight does not move, because entropy changes cannot produce a mechanical force.
+        feedback: >-
+          In $f = (\partial F/\partial L)_T = (\partial U/\partial L)_T - T(\partial S/\partial L)_T$, the entropic term $-T(\partial S/\partial L)_T$ produces $1.71\,\text{N}$ out of a $2.00\,\text{N}$ tension ($85\%$).
+      - text: >-
+          The band expands first and then snaps, because $(\partial f/\partial T)_L = +(\partial S/\partial L)_T < 0$ weakens the tension.
+        feedback: >-
+          Check the sign in $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$: the coefficient of $\mathrm{d}T$ is $-S$ and the coefficient of $\mathrm{d}L$ is $+f$, so $(\partial f/\partial T)_L = -(\partial S/\partial L)_T$, which is *positive*.
+        misconception: MC-rubber-expands-heated
+
+  - id: Q-10.1-gibbs-maxwell
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-4]
+    prompt: >-
+      Starting from $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$ at fixed $N$, which Maxwell relation follows from the equality of mixed partial derivatives?
+    choices:
+      - text: >-
+          $\left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P$
+        correct: true
+        feedback: >-
+          Right. The coefficients of $\mathrm{d}T$ and $\mathrm{d}P$ are $-S$ and $+V$, so $\partial(-S)/\partial P|_T = \partial V/\partial T|_P$, which gives $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$. For an ideal gas this is $-N\kB/P < 0$: squeezing at fixed $T$ lowers entropy.
+      - text: >-
+          $\left(\dfrac{\partial S}{\partial P}\right)_T = +\left(\dfrac{\partial V}{\partial T}\right)_P$
+        feedback: >-
+          The minus sign was dropped from $-S\,\mathrm{d}T$. Sanity check on an ideal gas: heating at fixed $P$ increases $V$ ($> 0$), whereas squeezing at fixed $T$ lowers $S$ ($< 0$), so the two sides must have opposite signs.
+      - text: >-
+          $\left(\dfrac{\partial S}{\partial V}\right)_T = \left(\dfrac{\partial P}{\partial T}\right)_V$
+        feedback: >-
+          That is a valid Maxwell relation, but it comes from the Helmholtz potential $F(T, V)$, not $G(T, P)$. The subscripts tell you which potential's natural variables are being held fixed.
+      - text: >-
+          $\left(\dfrac{\partial T}{\partial P}\right)_S = \left(\dfrac{\partial V}{\partial S}\right)_P$
+        feedback: >-
+          That is the Maxwell relation from enthalpy $H(S, P)$, whose natural variables are $S$ and $P$.
+
+  - id: Q-10.1-enthalpy-maxwell
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-4]
+    prompt: >-
+      Starting from $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$ at fixed $N$, which Maxwell relation follows?
+    choices:
+      - text: >-
+          $\left(\dfrac{\partial T}{\partial P}\right)_S = \left(\dfrac{\partial V}{\partial S}\right)_P$
+        correct: true
+        feedback: >-
+          Right. Both coefficients in $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$ are positive, so equating $\partial^2 H/\partial P\,\partial S = \partial^2 H/\partial S\,\partial P$ gives $(\partial T/\partial P)_S = (\partial V/\partial S)_P$.
+      - text: >-
+          $\left(\dfrac{\partial T}{\partial P}\right)_S = -\left(\dfrac{\partial V}{\partial S}\right)_P$
+        feedback: >-
+          Unlike $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$, enthalpy has $+V\,\mathrm{d}P$, so both first derivatives carry plus signs and the Maxwell relation has no minus sign.
+      - text: >-
+          $\left(\dfrac{\partial T}{\partial V}\right)_S = -\left(\dfrac{\partial P}{\partial S}\right)_V$
+        feedback: >-
+          That is the Maxwell relation from $U(S, V)$, not $H(S, P)$: the fixed variables are $S$ and $V$.
+      - text: >-
+          $\left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P$
+        feedback: >-
+          That is the Maxwell relation from $G(T, P)$, whose natural variables are $T$ and $P$ rather than $S$ and $P$.
+
+  - id: Q-10.1-maxwell-gap-order
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-10.1-4]
+    prompt: >-
+      A student tests the Helmholtz Maxwell relation numerically by computing the relative cross-derivative gap $\Delta_{\mathrm{Max}} = \dfrac{|(\partial S/\partial V)_T - (\partial P/\partial T)_V|}{|(\partial S/\partial V)_T| + |(\partial P/\partial T)_V|}$ using central finite differences of step size $h$ at $T = 300\,\text{K}, V = 0.15\,\text{L}$ ($1\,\text{mol}$). They run two cases: (A) both $S$ and $P$ from the van der Waals Helmholtz potential $F_{\mathrm{vdW}}(T, V)$, and (B) van der Waals pressure $P_{\mathrm{vdW}}$ paired with ideal-gas entropy $S_{\mathrm{id}}$. What does the gap do as $h \to 0$?
+    choices:
+      - text: >-
+          In (A) the gap shrinks as $O(h^2)$ toward zero (down to rounding noise); in (B) it plateaus at a nonzero mismatch of relative size $Nb/(2V - Nb) \approx 0.119$ because no single potential $F(T, V)$ generates both $P_{\mathrm{vdW}}$ and $S_{\mathrm{id}}$.
+        correct: true
+        feedback: >-
+          Right. Maxwell's relation is an exact integrability test for whether $P$ and $S$ belong to one common free energy $F(T, V)$. For consistent functions, central-difference error falls as $O(h^2)$; for an inconsistent pair, the true gap $R/(V - b) - R/V$ stays fixed at $\approx 11.9\%$ regardless of step size.
+      - text: >-
+          In both (A) and (B) the gap shrinks to zero as $h \to 0$, because Maxwell relations are universal identities valid for any pair of formulas $P(T, V)$ and $S(T, V)$.
+        feedback: >-
+          A Maxwell relation holds only when $P$ and $S$ are partial derivatives of the *same* thermodynamic potential $F(T, V)$. Mixing a van der Waals pressure with an ideal-gas entropy violates that condition and leaves a finite gap.
+      - text: >-
+          In (A) the gap shrinks only as $O(h)$, while in (B) it diverges to infinity as $1/h$.
+        feedback: >-
+          Central differences have $O(h^2)$ truncation error on smooth functions, and in (B) both derivatives are smooth and finite, so their difference converges to the finite nonzero discrepancy $R/(V - b) - R/V$.
+      - text: >-
+          In (B) the mismatch vanishes as soon as the van der Waals attraction parameter $a$ is set to zero.
+        feedback: >-
+          The attraction term $-a(N/V)^2$ is independent of $T$ and already drops out of $(\partial P/\partial T)_V$. The mismatch comes entirely from the excluded volume $b$: $R/(V - b) \ne R/V$.
+
+  # ---------------------------------------------------------------- OBJ-10.1-5: entropy from gauge & rubber band
+  - id: Q-10.1-gauge-ideal-numeric
+    type: numeric
+    level: basic
+    objectives: [OBJ-10.1-5]
+    prompt: >-
+      A pressure gauge and thermometer on $n = 0.100\,\text{mol}$ of a gas show that, at every volume between $V$ and $2V$, $(\partial P/\partial T)_V = nR/V$ with $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$. Compute the entropy change $\Delta S$ when the gas doubles its volume at fixed temperature, in $\text{J/K}$.
+    answer: 0.5763
+    unit: 'J/K'
+    tolerance: 0.02
+    correctFeedback: >-
+      By the Helmholtz Maxwell relation, $(\partial S/\partial V)_T = (\partial P/\partial T)_V = nR/V$. Integrating from $V$ to $2V$ gives $\Delta S = nR\ln 2 = (0.100)(8.3145)(0.69315) = 0.5763\,\text{J/K}$ — measured solely from pressure and temperature readings.
+    wrongFeedback: >-
+      Use $(\partial S/\partial V)_T = (\partial P/\partial T)_V = nR/V$ and integrate from $V$ to $2V$: $\Delta S = \int_V^{2V} (nR/V')\,\mathrm{d}V' = nR\ln 2$.
+    commonWrong:
+      - value: 0.831
+        feedback: >-
+          That is $nR = 0.831\,\text{J/K}$, missing the factor $\ln(2V/V) = \ln 2 \approx 0.693$ from integrating $1/V$.
+      - value: 0
+        feedback: >-
+          Isothermal expansion leaves an ideal gas's internal energy unchanged ($\Delta U = 0$), not its entropy: doubling the volume increases $S$ by $nR\ln 2 = 0.5763\,\text{J/K}$.
+
+  - id: Q-10.1-gauge-vdw-a-drops
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-5]
+    prompt: >-
+      For a van der Waals gas, $P(T, V) = \dfrac{N\kB T}{V - Nb} - a\left(\dfrac{N}{V}\right)^2$. Why does the attraction parameter $a$ have **no effect** on the isothermal entropy change $\Delta S$ computed via the Maxwell relation $(\partial S/\partial V)_T = (\partial P/\partial T)_V$?
+    choices:
+      - text: >-
+          Because $-a(N/V)^2$ does not depend on $T$, so it vanishes when taking $(\partial P/\partial T)_V$, leaving $(\partial S/\partial V)_T = N\kB/(V - Nb)$ dependent only on the excluded volume $b$.
+        correct: true
+        feedback: >-
+          Right. Differentiating $P$ with respect to $T$ at fixed $V$ kills the temperature-independent attraction term $-a(N/V)^2$. Physically, mean-field attractions shift the energy $U$ by $-aN^2/V$ without changing how many spatial configurations the molecules can occupy at a given volume.
+      - text: >-
+          Because $a$ is always negligible compared to $b$ in real gases like $\text{CO}_2$ and argon.
+        feedback: >-
+          At $0.20\,\text{L}$ the attraction term $a/V^2$ changes the pressure and internal energy significantly — it does not drop out because it is small, it drops out *identically* because it is independent of $T$.
+      - text: >-
+          Because $a$ cancels out only after integrating over a closed cycle, not along an open isothermal path.
+        feedback: >-
+          $-a(N/V)^2$ vanishes before any integration is performed: $(\partial P/\partial T)_V = N\kB/(V - Nb)$ is completely independent of $a$ at every point along an open isotherm.
+      - text: >-
+          Because intermolecular attractions change $U$ and $S$ by equal amounts, leaving $\Delta F$ unchanged.
+        feedback: >-
+          Attractions do change $U$ (by $-aN^2/V$) and therefore change $F = U - TS$ by the same amount, while leaving $S(T, V)$ independent of $a$.
+
+  - id: Q-10.1-gauge-co2-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-10.1-5]
+    prompt: >-
+      One mole of carbon dioxide modelled as a van der Waals gas ($b = 4.27 \times 10^{-5}\,\text{m}^3/\text{mol}$) expands isothermally from $V_1 = 0.200\,\text{L}$ to $V_2 = 0.600\,\text{L}$. Using $(\partial S/\partial V)_T = R/(V - b)$ with $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, compute the entropy change $\Delta S$, in $\text{J/K}$.
+    answer: 10.52
+    unit: 'J/K'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Delta S = R\ln\dfrac{V_2 - b}{V_1 - b} = 8.3145\ln\dfrac{0.600 - 0.0427}{0.200 - 0.0427} = 8.3145\ln(3.543) = 10.52\,\text{J/K}$ — larger than the ideal-gas value $9.13\,\text{J/K}$ because the free volume grows by a factor of $3.54$ rather than $3.00$.
+    wrongFeedback: >-
+      Integrate $(\partial S/\partial V)_T = R/(V - b)$ from $V_1 = 0.200\,\text{L}$ to $V_2 = 0.600\,\text{L}$ with $b = 0.0427\,\text{L/mol}$: $\Delta S = R\ln[(V_2 - b)/(V_1 - b)]$.
+    commonWrong:
+      - value: 9.13
+        feedback: >-
+          That is the ideal-gas value $R\ln(0.600/0.200) = R\ln 3 = 9.13\,\text{J/K}$, ignoring the excluded volume $b = 0.0427\,\text{L/mol}$.
+      - value: 5.76
+        feedback: >-
+          That is $R\ln 2$; here the total volume triples ($0.200 \to 0.600\,\text{L}$), and the accessible volume $(V - b)$ grows by a factor of $0.5573/0.1573 = 3.543$.
+
+  - id: Q-10.1-rubber-heat-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-10.1-5, OBJ-10.1-4]
+    prompt: >-
+      At $T = 295\,\text{K}$, a clamped rubber band exhibits a tension slope $(\partial f/\partial T)_L = +5.79\,\text{mN/K}$. Using the Maxwell relation $(\partial S/\partial L)_T = -(\partial f/\partial T)_L$, compute the reversible heat $Q = T\Delta S$ entering the band when it is stretched isothermally by $\Delta L = 1.00\,\text{cm}$, in millijoules (keep the sign: negative means heat is released to the room).
+    answer: -17.1
+    unit: mJ
+    tolerance: 0.02
+    correctFeedback: >-
+      $(\partial S/\partial L)_T = -5.79\,\text{mJ}/(\text{K}\cdot\text{m})$, so $Q = T(\partial S/\partial L)_T\,\Delta L = (295\,\text{K})(-5.79\,\text{mJ}/(\text{K}\cdot\text{m}))(0.0100\,\text{m}) = -17.1\,\text{mJ}$. Heat is *released* when the band is stretched isothermally.
+    wrongFeedback: >-
+      Use $Q_{\mathrm{rev}} = T\Delta S = T(\partial S/\partial L)_T\,\Delta L = -T(\partial f/\partial T)_L\,\Delta L$ with $\Delta L = 0.0100\,\text{m}$.
+    commonWrong:
+      - value: 17.1
+        feedback: >-
+          Sign flipped: $(\partial f/\partial T)_L > 0$ implies $(\partial S/\partial L)_T < 0$, so stretching *releases* heat ($Q = -17.1\,\text{mJ}$), which is why a stretched rubber band warms on your lip and contracts when heated.
+        misconception: MC-rubber-expands-heated
+      - value: -1710
+        feedback: >-
+          Check the length conversion: $\Delta L = 1.00\,\text{cm} = 0.0100\,\text{m}$, not $1\,\text{m}$.
+
+  # ---------------------------------------------------------------- OBJ-10.1-6: Legendre geometry & convexity
+  - id: Q-10.1-dent-fold
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-6]
+    prompt: >-
+      Suppose a substance's Helmholtz free energy $F(V)$, at fixed $T$, develops a non-convex dent where the slope $\mathrm{d}F/\mathrm{d}V = -P$ is no longer monotone. What happens to its Legendre transform $G(P) = F + PV$?
+    choices:
+      - text: >-
+          Several volumes share the same pressure, so $G(P)$ folds back on itself into a three-branch swallowtail and cannot name a single state there.
+        correct: true
+        feedback: >-
+          Right. A slope names a unique point only where the curve is strictly convex. Across the dent, three tangent lines share each pressure $P$, so $G(P)$ traces a three-branch fold; the lower branches correspond to two coexisting phases (resolved in Module 14).
+      - text: >-
+          Nothing goes wrong: the Legendre transform works cleanly and uniquely for any smooth function.
+        feedback: >-
+          You can still plot $(P(V), F(V) + P(V)V)$ parametrically, but without strict convexity the map $V \mapsto P$ is no longer one-to-one, so $G(P)$ becomes multivalued and cannot be inverted back to $F(V)$.
+        misconception: MC-legendre-always-single-valued
+      - text: >-
+          $G(P)$ becomes negative for the first time.
+        feedback: >-
+          The sign of $G$ has nothing to do with convexity — $G$ of an ideal gas is already negative. The breakdown is multivaluedness (folding), not sign.
+      - text: >-
+          The transform stops existing because $\mathrm{d}F/\mathrm{d}V$ becomes undefined across the dent.
+        feedback: >-
+          $F(V)$ remains completely smooth and differentiable across the van der Waals dent; its derivative simply ceases to be monotone, producing a multivalued transform rather than an undefined one.
+
+  - id: Q-10.1-envelope-convex
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-6]
+    prompt: >-
+      Geometrically, $F(T) = U - TS$ records the vertical intercept of each tangent line to $U(S)$ as a function of the tangent's slope $T = \mathrm{d}U/\mathrm{d}S$. Why does $F(T)$ preserve **all** the information in $U(S)$?
+    choices:
+      - text: >-
+          Because $U(S)$ is strictly convex, each slope $T$ touches the curve at exactly one point; the curve is uniquely reconstructed as the envelope of that family of tangent lines.
+        correct: true
+        feedback: >-
+          Right. Strict convexity ($\partial^2 U/\partial S^2 = T/C_V > 0$) guarantees a one-to-one map between points $S$ and slopes $T$. Every tangent line is fixed by $(T, F(T))$, and $U(S)$ is the unique envelope of those lines.
+      - text: >-
+          Because any smooth curve — whether convex or not — is uniquely determined by the intercepts of its tangent lines.
+        feedback: >-
+          Without convexity, two or more points can share the same slope $T$, making $F(T)$ multivalued and destroying the one-to-one correspondence between curve and tangent intercepts.
+        misconception: MC-legendre-always-single-valued
+      - text: >-
+          Because $F(T)$ and $U(S)$ have the exact same numerical value at every equilibrium state.
+        feedback: >-
+          $F$ and $U$ differ by $TS$ (often by tens of kilojoules per mole!). What they share is full thermodynamic information, not numerical value.
+      - text: >-
+          Because $U(S)$ is always a straight line, so one slope and one intercept specify it completely.
+        feedback: >-
+          If $U(S)$ were a straight line, every point would share the *same* slope $T$ and $F(T)$ would collapse to a single point. Nonzero curvature ($\partial^2 U/\partial S^2 > 0$) is essential.
+
+  - id: Q-10.1-legendre-order4-tf
+    type: mc
+    level: bagrut
+    qualitative: true
+    shuffle: false
+    objectives: [OBJ-10.1-6]
+    prompt: >-
+      **True or False:** When a smooth strictly convex curve $U(S)$ is tabulated on $N$ grid points (spacing $h$) and Legendre-transformed numerically using second-order ($O(h^2)$) central-difference slopes $T_k$, the error of the reconstructed curve $F(T)$ evaluated at the *same* temperature $T$ scales as $O(h^4)$ (fourth order), because $U(S) - TS$ is stationary in $S$ at the true tangent point.
+    choices:
+      - text: >-
+          True
+        correct: true
+        feedback: >-
+          Right. At a fixed $T$, $g(S) = U(S) - TS$ satisfies $g'(S^*) = U'(S^*) - T = 0$, so a slope error $\delta T = O(h^2)$ shifts the tangent point by $\delta S = O(h^2)$ and alters $g(S)$ only at quadratic order in $\delta S$, i.e. $O((\delta S)^2) = O(h^4)$. (Comparing $F_k$ to $F_{\mathrm{true}}(T_{\mathrm{exact}}(S_k))$ at the same grid index $k$ — i.e., pointwise error in the pair $(T_k, F_k)$ — still scales as $O(h^2)$.)
+      - text: >-
+          False — a second-order finite difference for the slope can never yield a curve accurate beyond $O(h^2)$.
+        feedback: >-
+          Pointwise error in the pairs $(T_k, F_k)$ is indeed $O(h^2)$, because each point slides *along* the curve by $\delta T = O(h^2)$. But because the curve's tangent matches the direction of the slide, the perpendicular distance to the true curve $F(T)$ is $O((\delta T)^2) = O(h^4)$.
+
+  - id: Q-10.1-legendre-involution
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-10.1-6, OBJ-10.1-1]
+    prompt: >-
+      Suppose you are given only the Helmholtz free energy $F(T, V, N)$ of a strictly convex system. How do you reconstruct the entropy $S$ and the internal energy $U$?
+    choices:
+      - text: >-
+          Differentiate to get $S = -\left(\dfrac{\partial F}{\partial T}\right)_{V,N}$, then form $U = F + TS = F - T\left(\dfrac{\partial F}{\partial T}\right)_{V,N}$.
+        correct: true
+        feedback: >-
+          Right. Taking the Legendre transform a second time recovers $U(S, V, N)$ identically: the transform is an involution on strictly convex functions.
+      - text: >-
+          Differentiate to get $S = +\left(\dfrac{\partial F}{\partial T}\right)_{V,N}$, then form $U = F - TS$.
+        feedback: >-
+          Both signs are backwards: $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ gives $S = -(\partial F/\partial T)_{V,N}$, and $F = U - TS$ inverts to $U = F + TS$.
+      - text: >-
+          Integrate $F(T, V, N)$ with respect to $T$ from $0$ to $T$.
+        feedback: >-
+          Going back from $F$ to $U$ requires differentiating $F$ (to find the tangent point $S = -(\partial F/\partial T)_{V,N}$), not integrating it.
+      - text: >-
+          You cannot reconstruct $U$ from $F$ without also being given the equation of state $P(T, V)$.
+        feedback: >-
+          $F(T, V, N)$ is already a complete fundamental relation: it contains $S$, $P$, $\mu$, and $U = F + TS$ with no external input needed.
+
+  # ---------------------------------------------------------------- OBJ-10.1-7: enthalpy bookkeeping & limits of ΔH = Q
+  - id: Q-10.1-enthalpy-elec
+    type: numeric
+    level: mid
+    objectives: [OBJ-10.1-7, OBJ-10.1-1]
+    prompt: >-
+      A gas is held at a constant pressure of $P = 1.00 \times 10^5\,\text{Pa}$. Its internal energy rises by $\Delta U = 1247\,\text{J}$ and its volume expands by $\Delta V = 8.31 \times 10^{-3}\,\text{m}^3$. During the process, a heater wire inside the system does $W_{\mathrm{el}} = 500\,\text{J}$ of electrical work on the gas. How much heat $Q$ crossed the system boundary, in joules?
+    answer: 1578
+    unit: J
+    tolerance: 0.01
+    correctFeedback: >-
+      The enthalpy change is $\Delta H = \Delta U + P\Delta V = 1247 + 831 = 2078\,\text{J}$. At constant pressure with electrical work $W_{\mathrm{el}}$ present, $\Delta H = Q + W_{\mathrm{el}}$, so $Q = \Delta H - W_{\mathrm{el}} = 2078 - 500 = 1578\,\text{J}$.
+    wrongFeedback: >-
+      Compute $\Delta H = \Delta U + P\Delta V$, then subtract the non-$P\,\mathrm{d}V$ electrical work: $Q = \Delta H - W_{\mathrm{el}}$.
+    commonWrong:
+      - value: 2078
+        feedback: >-
+          $2078\,\text{J}$ is $\Delta H = \Delta U + P\Delta V$. $\Delta H = Q$ holds *only* when pressure is constant and there is no work other than $P\,\mathrm{d}V$; here $500\,\text{J}$ arrived as electrical work, leaving $Q = 1578\,\text{J}$.
+        misconception: MC-enthalpy-heat-content
+      - value: 2578
+        feedback: >-
+          Watch the sign: electrical work done *on* the gas helps supply $\Delta H$, so $Q = \Delta H - W_{\mathrm{el}} = 1578\,\text{J}$, not $\Delta H + W_{\mathrm{el}}$.
+      - value: 747
+        feedback: >-
+          That is $\Delta U - W_{\mathrm{el}}$, omitting the expansion work $P\Delta V = 831\,\text{J}$ the gas performed pushing back the atmosphere.
+
+  - id: Q-10.1-isobaric-argon-numeric
+    type: numeric
+    level: basic
+    objectives: [OBJ-10.1-7]
+    prompt: >-
+      One mole of ideal monatomic argon is heated isobarically at $1.00\,\text{bar}$ from $300\,\text{K}$ to $400\,\text{K}$, with only $P\,\mathrm{d}V$ work. Using $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, compute the heat absorbed $Q_P = \Delta H$, in joules.
+    answer: 2079
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      With constant pressure and only $P\,\mathrm{d}V$ work, $Q_P = \Delta H = \Delta U + P\Delta V = \tfrac32 R\Delta T + R\Delta T = \tfrac52(8.3145)(100) = 2078.6\,\text{J} \approx 2079\,\text{J}$.
+    wrongFeedback: >-
+      For a monatomic ideal gas at constant pressure (only $P\,\mathrm{d}V$ work), $Q_P = \Delta H = \tfrac52 nR\Delta T = \Delta U + P\Delta V$.
+    commonWrong:
+      - value: 1247
+        feedback: >-
+          $1247\,\text{J}$ is $\Delta U = \tfrac32 R\Delta T$, the heat needed at constant *volume*. At constant pressure you must also pay the expansion work $P\Delta V = R\Delta T = 831.4\,\text{J}$, giving $Q_P = 2079\,\text{J}$.
+      - value: 831
+        feedback: >-
+          $831\,\text{J}$ is only the expansion term $P\Delta V = R\Delta T$; add $\Delta U = \tfrac32 R\Delta T = 1247\,\text{J}$.
+
+  - id: Q-10.1-water-voltage-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-10.1-7, OBJ-10.1-3]
+    prompt: >-
+      At $298\,\text{K}$ and $1.00\,\text{bar}$, splitting $1\,\text{mol}$ of liquid water into $\text{H}_2$ and $\tfrac12\text{O}_2$ has $\Delta H = 285.8\,\text{kJ}$ and $\Delta G = 237.1\,\text{kJ}$. Two electrons pass per water molecule ($z = 2$), and the Faraday constant is $F_{\mathrm{Far}} = 96485\,\text{C/mol}$. Compute the smallest reversible voltage $V_{\min}$ that can split water, in volts.
+    answer: 1.229
+    unit: V
+    tolerance: 0.02
+    correctFeedback: >-
+      At fixed $(T, P)$, the electrical work must satisfy $W_{\mathrm{el}} = z F_{\mathrm{Far}} V \ge \Delta G$, so $V_{\min} = \Delta G/(2 F_{\mathrm{Far}}) = 237100/(2 \times 96485) = 1.229\,\text{V}$. The remaining $\Delta H - \Delta G = 48.7\,\text{kJ/mol}$ enters reversibly as heat from the $298\,\text{K}$ room.
+    wrongFeedback: >-
+      Set the minimum electrical work per mole equal to $\Delta G$: $z F_{\mathrm{Far}} V_{\min} = \Delta G$ with $z = 2$ and $\Delta G = 237.1 \times 10^3\,\text{J/mol}$.
+    commonWrong:
+      - value: 1.481
+        feedback: >-
+          $1.481\,\text{V}$ is the thermoneutral voltage $\Delta H/(2 F_{\mathrm{Far}})$, where $Q = 0$. The cell does *not* have to supply all of $\Delta H$ electrically: at $1.229\,\text{V}$ the $298\,\text{K}$ surroundings supply $48.7\,\text{kJ/mol}$ as heat.
+        misconception: MC-enthalpy-heat-content
+      - value: 2.457
+        feedback: >-
+          You divided $\Delta G$ by $F_{\mathrm{Far}}$ instead of $2 F_{\mathrm{Far}}$: two electrons cross the circuit per water molecule split.
+
+  - id: Q-10.1-hess-law-tf
+    type: mc
+    level: basic
+    qualitative: true
+    shuffle: false
+    objectives: [OBJ-10.1-7]
+    prompt: >-
+      **True or False:** Because enthalpy $H = U + PV$ is a state function, $\Delta H$ equals the heat transferred $Q$ in every constant-pressure process — even if a battery or heater wire also does electrical work on the system.
+    choices:
+      - text: >-
+          True
+        feedback: >-
+          $\Delta H = Q$ requires *two* conditions: constant pressure **and** no work other than $P\,\mathrm{d}V$. With electrical work $W_{\mathrm{el}}$, the constant-pressure first law reads $\Delta H = Q + W_{\mathrm{el}}$, so $Q = \Delta H - W_{\mathrm{el}} \ne \Delta H$.
+        misconception: MC-enthalpy-heat-content
+      - text: >-
+          False — $\Delta H = Q$ holds only at constant pressure when there is no work other than $P\,\mathrm{d}V$.
+        correct: true
+        feedback: >-
+          Right. At constant $P$, $\Delta H = \Delta U + P\Delta V = (Q - P\Delta V + W_{\mathrm{other}}) + P\Delta V = Q + W_{\mathrm{other}}$. Only when $W_{\mathrm{other}} = 0$ does $\Delta H$ equal the heat $Q$.
