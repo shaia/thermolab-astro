@@ -373,7 +373,85 @@ export const chapters: Chapter[] = [
     ],
   },
   planned(6, 'thermodynamics', 'Thermodynamic processes', 'תהליכים תרמודינמיים'),
-  planned(7, 'thermodynamics', 'The second law and heat engines', 'החוק השני ומנועי חום'),
+  {
+    n: 7,
+    part: 'thermodynamics',
+    title: { en: 'The second law and heat engines', he: 'החוק השני ומנועי חום' },
+    lessons: [
+      {
+        id: '7.1',
+        title: {
+          en: 'The ocean is enormous and useless: the second law and heat engines',
+          he: 'האוקיינוס עצום וחסר תועלת: החוק השני ומנועי חום',
+        },
+        objectives: [
+          {
+            id: 'OBJ-7.1-1',
+            text: {
+              en: 'State the Kelvin and Clausius forms of the second law and show that violating either one lets you violate the other.',
+              he: 'לנסח את צורות קלווין וקלאוזיוס של החוק השני ולהראות שהפרת אחת מהן מאפשרת להפר גם את השנייה.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-2',
+            text: {
+              en: 'Explain why a cyclic engine is forced to reject heat, and why the restriction is about cycles rather than about any single process.',
+              he: 'להסביר מדוע מנוע מחזורי נאלץ לפלוט חום, ומדוע ההגבלה עוסקת במחזורים ולא בתהליך יחיד כלשהו.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-3',
+            text: {
+              en: "Prove Carnot's theorem, and identify the step at which the working substance drops out of the argument.",
+              he: 'להוכיח את משפט קרנו, ולזהות את השלב שבו חומר העבודה נושר מן הטיעון.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-4',
+            text: {
+              en: 'Compute the Carnot efficiency 1 − T_c/T_h and use it as a bound on a real engine rather than as a prediction of its performance.',
+              he: `לחשב את נצילות קרנו ${f('1 − T_c/T_h')} ולהשתמש בה כחסם על מנוע ממשי ולא כתחזית לביצועיו.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-5',
+            text: {
+              en: 'Analyse refrigerators and heat pumps, compute a coefficient of performance, and explain why a value above 1 violates nothing.',
+              he: `לנתח מקררים ומשאבות חום, לחשב מקדם ביצועים, ולהסביר מדוע ערך הגדול מ-${f('1')} אינו מפר דבר.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-6',
+            text: {
+              en: "Explain how a reversible engine's heat ratio defines an absolute temperature scale that refers to no material at all.",
+              he: 'להסביר כיצד יחס החומים של מנוע הפיך מגדיר סולם טמפרטורה מוחלט שאינו מתייחס לשום חומר.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-7',
+            text: {
+              en: "Locate where an engine's lost work goes when its thermal contact is imperfect, and quantify it as entropy produced.",
+              he: 'לאתר לאן הולכת העבודה האבודה של מנוע כאשר המגע התרמי שלו אינו מושלם, ולכמת אותה כאנטרופיה מיוצרת.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-8',
+            text: {
+              en: 'Identify the common sources of irreversibility — heat crossing a finite temperature difference, friction, unrestrained expansion, mixing — and use the Kelvin or Clausius statement to show why none of them can be undone without trace.',
+              he: 'לזהות את המקורות הנפוצים לאי-הפיכות — חום החוצה הפרש טמפרטורות סופי, חיכוך, התפשטות בלתי מרוסנת, ערבוב — ולהשתמש בניסוח קלווין או בניסוח קלאוזיוס כדי להראות מדוע אף אחד מהם אינו ניתן לביטול בלי להשאיר עקבות.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-9',
+            text: {
+              en: 'Derive the Clausius inequality, show that it makes the integral of δQ_rev/T path-independent, and use the resulting state function S to compute entropy changes of an ideal gas, a reservoir and a body of constant heat capacity.',
+              he: `לגזור את אי-שוויון קלאוזיוס, להראות שהוא הופך את האינטגרל של ${f('δQ_rev/T')} לבלתי תלוי במסלול, ולהשתמש בפונקציית המצב ${f('S')} המתקבלת כדי לחשב שינויי אנטרופיה של גז אידיאלי, של מאגר חום ושל גוף בעל קיבול חום קבוע.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(8, 'statistical', 'Entropy and multiplicity', 'אנטרופיה וריבוי מצבים'),
   planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),
   planned(10, 'thermodynamics', 'Thermodynamic potentials', 'פוטנציאלים תרמודינמיים'),

@@ -243,3 +243,18 @@ when it is.
 - `thermolab.paths.Path.is_closed` and `join` (`src/thermolab/paths.py` lines 140–141, 197–198): use `np.isclose` with
   default `atol = 1e-8`, so at module 05's own microscopic scale ($N = 1000$, $P \approx 4.14 \times 10^{-15}\,\text{Pa}$),
   `is_closed` returns `True` for open isochores and `join` silently accepts disconnected paths.
+
+## Module 07: the second law and heat engines
+
+- `CycleResult.__post_init__` (`src/thermolab/engines.py` line 203): checks loop closure only on `internal_energy`
+  ($|U_{\mathrm{end}} - U_{\mathrm{start}}| \le 10^{-9}|U_{\mathrm{start}}|$), so an open isothermal sequence
+  (same $T$, different $V$) silently passes closure. The port checks both `internalEnergy` and `volume` (plus
+  intermediate stroke junctions).
+- Verify, check 5 epistemic label (`content/en/thermodynamics/07-second-law.md` line 1026): "What a numerical sweep
+  can and cannot establish" is labelled *open-question*, though it states the scope of numerical falsification versus
+  mathematical proof, which is not an open question (same pattern as modules 01 and 03).
+- Worked example 4, cooling cup of coffee (`content/en/thermodynamics/07-second-law.md` lines 1258, 1265): for
+  $C = 1046\,\text{J/K}$ cooling from $353\,\text{K}$ to $293\,\text{K}$, $293 C \ln(353/293) = 57\,095.46\,\text{J}$
+  (not $57\,096\,\text{J}$) and $S_{\mathrm{gen}} = 19.3329\,\text{J/K}$, giving
+  $W_{\max} = T_{\mathrm{room}} S_{\mathrm{gen}} = 5664.54\,\text{J}$ (which rounds to $5665\,\text{J}$, not
+  $5664\,\text{J}$; a minor intermediate-rounding slip).
