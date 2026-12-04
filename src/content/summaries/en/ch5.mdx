@@ -1,0 +1,64 @@
+---
+lang: en
+chapter: 5
+title: 'Module 05 in one page: work and paths'
+---
+
+## The big idea
+
+Two slow routes between the exact same starting and ending states leave a gas in the exact same equilibrium state, yet transfer different amounts of work and heat. That single fact splits thermodynamic quantities into two classes: **state functions** ($U$, $T$, $P$, $V$, $S$) depend only on where the system is, vanish around any closed loop, and have exact differentials ($\mathrm{d}$); **path functions** ($Q$, $\Won$) depend on how it got there, accumulate around a loop, and carry inexact differentials ($\dbar$). The **first law**, $\mathrm{d}U = \dbar Q + \dbar\Won$, ties the two path-dependent bills to one state-dependent difference: because $\Delta U$ is fixed by the endpoints, changing the route changes $\Won$ and forces $Q$ to compensate by the exact same amount. Around a closed cycle $\Delta U = 0$ while the enclosed $P$–$V$ area gives net work and net heat — the reason heat engines and refrigerators can exist. Finally, $-\int P\,\mathrm{d}V$ applies only to **quasistatic** processes where the gas has a single well-defined pressure; during a sudden slam, only the external pressure at the moving boundary is defined, so $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$ and the extra work is dissipated into internal energy.
+
+## What to remember
+
+<Formula tex="\mathrm{d}U = \dbar Q + \dbar\Won \qquad \Delta U = \frac{f}{2}(P_2 V_2 - P_1 V_1) \qquad Q = \Delta U - \Won" label="The first law (heat in and work on the system are positive), and ideal-gas internal energy change" />
+
+<Formula tex="\dbar\Won = -P\,\mathrm{d}V \qquad \Won = -\int_{V_1}^{V_2} P\,\mathrm{d}V \qquad \Won = -\int_{V_1}^{V_2} P_{\mathrm{ext}}\,\mathrm{d}V" label="Quasistatic compression–expansion work on a gas, and the general boundary work valid for any process" />
+
+<Formula tex="\Won^{\mathrm{iso}} = -N\kB T\ln\frac{V_2}{V_1} \qquad \Won^{\mathrm{bar}} = -P(V_2 - V_1) \qquad \Won^{\mathrm{ad}} = \frac{P_2 V_2 - P_1 V_1}{\gamma - 1}" label="Quasistatic work along an isotherm, an isobar and an adiabat of an ideal gas (with γ = 1 + 2/f)" />
+
+<Formula tex="\dbar Q = \frac{f}{2}N\kB\,\mathrm{d}T + \frac{N\kB T}{V}\,\mathrm{d}V \qquad \frac{\dbar Q}{T} = \frac{f}{2}\frac{N\kB}{T}\,\mathrm{d}T + \frac{N\kB}{V}\,\mathrm{d}V = \mathrm{d}S" label="Heat is an inexact differential form; dividing by the integrating factor T makes it exact" />
+
+<Formula tex="\oint \mathrm{d}U = 0 \qquad \Won^{\mathrm{cw}} = -\oint P\,\mathrm{d}V = -Q^{\mathrm{cw}}" label="A closed thermodynamic cycle: internal energy returns to zero while net work equals minus the enclosed clockwise area" />
+
+- **One sign convention everywhere.** $\mathrm{d}U = \dbar Q + \dbar\Won$: heat flowing *into* the gas is positive ($Q > 0$), and work done *on* the gas is positive ($\Won > 0$ on compression, $\Won < 0$ on expansion). See <LessonLink id="5.1" anchor="sign-convention">system, boundary, and sign convention</LessonLink>.
+- **Same endpoints, different bills.** Between $A = (10\,\text{L}, 200\,\text{kPa})$ and $B = (20\,\text{L}, 100\,\text{kPa})$, all three quasistatic routes give $\Delta U = 0$, while $\Won$ is $-2000\,\text{J}$ (isobar first), $-1386\,\text{J}$ (isotherm), and $-1000\,\text{J}$ (isochore first), with $Q = -\Won$. See <LessonLink id="5.1" anchor="two-routes">different routes, one destination</LessonLink> and <LessonLink id="5.1" anchor="ex-5-1-1">three routes, one destination</LessonLink>.
+- **Isotherm versus adiabat.** Along an adiabat ($\dbar Q = 0$, $PV^\gamma$ constant), expanding cools the gas, so pressure drops faster: the adiabat is steeper than the isotherm by the factor $\gamma = C_P/C_V = 1 + 2/f$ and delivers less work on expansion. See <LessonLink id="5.1" anchor="adiabat-compare">isotherm against adiabat</LessonLink> and <LessonLink id="5.1" anchor="ex-5-1-3">worked comparison</LessonLink>.
+- **State versus path functions.** A gas contains internal energy $U$, never heat or work. $Q$ and $\Won$ are energy *transfers* across the boundary, not properties of a state; writing $\Delta Q = Q_2 - Q_1$ is meaningless. See <LessonLink id="5.1" anchor="exact-inexact">state functions and path functions</LessonLink>.
+- **Exactness and the integrating factor.** $\dbar Q$ fails the mixed-partials test ($\partial M/\partial V \ne \partial N/\partial T$). Multiplying by $1/T$ turns it into the exact differential $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$, whose line integral is path-independent. See <LessonLink id="5.1" anchor="exactness">why heat is inexact</LessonLink> and <LessonLink id="5.1" anchor="ex-5-1-5">exactness and the integrating factor</LessonLink>.
+- **Cycles make engines and refrigerators.** Around any closed loop $\oint \mathrm{d}U = 0$ and $Q = -\Won$. A clockwise loop in the $P$–$V$ plane delivers net work ($\Won < 0$, $Q > 0$, heat engine); counter-clockwise absorbs net work and rejects net heat ($\Won > 0$, $Q < 0$, refrigerator). See <LessonLink id="5.1" anchor="cycle-cw">going round in a loop</LessonLink>, <LessonLink id="5.1" anchor="cycle-ccw">reversing the loop</LessonLink> and <LessonLink id="5.1" anchor="ex-5-1-2">a rectangular cycle</LessonLink>.
+- **Generalised work beyond gases.** Every quasistatic work term pairs an intensive force with an extensive displacement: $-P\,\mathrm{d}V$ (gas), $+\sigma\,\mathrm{d}A$ (liquid film), $+\mathcal{E}\,\mathrm{d}q$ (battery), $+\mathbf{B}\cdot\mathrm{d}\mathbf{m}$ (paramagnet). See <LessonLink id="5.1" anchor="other-work">not just pistons</LessonLink>.
+- **Slammed pistons and dissipation.** In a fast, irreversible process the gas has no single equilibrium pressure, so there is no $P$–$V$ curve to integrate under; use $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$. Sudden insulated compression does more work than a quasistatic adiabat to the same volume, leaving the extra work inside as higher temperature. See <LessonLink id="5.1" anchor="sudden-piston">slamming the piston</LessonLink> and <LessonLink id="5.1" anchor="ex-5-1-4">the sudden piston</LessonLink>.
+- **Reversible is stronger than quasistatic.** A reversible process can be undone leaving *no trace anywhere* — neither in the system nor in its surroundings. Slow friction, finite-$\Delta T$ heat flow, and free expansion followed by recompression are all irreversible. See <LessonLink id="5.1" anchor="reversibility">reversible does not simply mean "can run backwards"</LessonLink>.
+- **Numerical honesty.** Trapezoid quadrature converges as $O(h^2) \propto (n - 1)^{-2}$ (slightly overestimating $|\Won|$ on a convex isotherm), and path dependence at microscopic energies ($\sim 10^{-18}\,\text{J}$) must be tested with *fractional* differences, never an absolute tolerance. See <LessonLink id="5.1" anchor="quadrature">verifying the computation</LessonLink> and <LessonLink id="5.1" anchor="ex-5-1-6">quadrature convergence and the tolerance trap</LessonLink>.
+
+## Common mistakes
+
+- **Mixing sign conventions.** Writing $\mathrm{d}U = \dbar Q - \dbar W$ alongside $\dbar\Won = -P\,\mathrm{d}V$ flips the sign of work and turns heat absorbed into heat rejected. Fix $\mathrm{d}U = \dbar Q + \dbar\Won$ at the top of every calculation. See <LessonLink id="5.1" anchor="sign-convention">sign convention</LessonLink>.
+- **"The gas at $400\,\text{K}$ contains more heat."** A gas contains internal energy $U$, never heat. Heat is energy in transit across the boundary during a process. See <LessonLink id="5.1" anchor="exact-inexact">state vs path</LessonLink>.
+- **Writing $\Delta Q = Q_2 - Q_1$ or $\Delta W = W_2 - W_1$.** Path functions have no values $Q_1, Q_2$ at endpoints; write $Q$ and $\Won$ for the process, and reserve $\Delta$ for state functions like $\Delta U$.
+- **Assuming "adiabatic" means "constant temperature."** Adiabatic means $Q = 0$, not $\Delta T = 0$. In an adiabatic expansion the gas cools; in an adiabatic compression it warms. See <LessonLink id="5.1" anchor="adiabat-compare">adiabatic expansion</LessonLink>.
+- **Using $\Won = -\int P\,\mathrm{d}V$ for a sudden piston slam or free expansion.** If the process is not quasistatic, the gas has no single pressure $P(V)$. For free expansion into vacuum $P_{\mathrm{ext}} = 0$, so $\Won = 0$ even though $V$ doubled. See <LessonLink id="5.1" anchor="sudden-piston">slamming the piston</LessonLink>.
+- **Confusing "the gas returned to its initial state" with "the process was reversible."** You can always return an ideal gas to $(V_1, T_1)$ after a free expansion by compressing it isothermally, but that consumes external work and dumps heat into a reservoir — permanently changing the surroundings. See <LessonLink id="5.1" anchor="reversibility">reversibility</LessonLink>.
+- **Forgetting that slow friction is still irreversible.** Quasistatic is necessary for reversibility, not sufficient: sliding a piston slowly against friction dissipates work into heat that cannot un-dissipate when reversed.
+- **Assuming $U = U(T)$ is a law of thermodynamics.** $\Won = -\int P\,\mathrm{d}V$ is a definition (under quasistatic conditions), whereas $U = \tfrac{f}{2}N\kB T$ is an *ideal-gas model assumption*. For a real gas $U$ depends on $V$ too, though $U$ is still a state function.
+- **Testing numerical path dependence with an absolute tolerance.** For $N = 1000$ molecules, $N\kB T \sim 10^{-18}\,\text{J}$, so any absolute tolerance like $10^{-12}\,\text{J}$ falsely declares different routes equal. Always compare relative differences. See <LessonLink id="5.1" anchor="ex-5-1-6">the tolerance trap</LessonLink>.
+
+## How to solve
+
+1. **Name the system, boundary, and sign convention.** State whether the gas is ideal (and its $f$, $\gamma = 1 + 2/f$), whether the walls allow heat, and fix $\mathrm{d}U = \dbar Q + \dbar\Won$.
+2. **Check whether the process is quasistatic.** If yes, draw the path in the $P$–$V$ plane and use $\Won = -\int P\,\mathrm{d}V$. If it is a sudden jump or free expansion, do *not* draw a gas curve: use $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$.
+3. **Compute $\Delta U$ directly from the endpoints.** For an ideal gas, $\Delta U = \tfrac{f}{2}N\kB(T_2 - T_1) = \tfrac{f}{2}(P_2 V_2 - P_1 V_1)$, regardless of the path. Around any closed cycle, write $\Delta U = 0$ immediately.
+4. **Compute $\Won$ leg by leg.** Isochore: $0$. Isobar: $-P(V_2 - V_1)$. Straight line: $-\tfrac12(P_1 + P_2)(V_2 - V_1)$. Isotherm: $-N\kB T\ln(V_2/V_1)$. Quasistatic adiabat: $(P_2 V_2 - P_1 V_1)/(\gamma - 1)$. Closed loop: minus the signed area enclosed (negative clockwise, positive counter-clockwise).
+5. **Find heat from the first law:** $Q = \Delta U - \Won$ on each leg and for the total. Verify signs physically (expansion $\Won < 0$, compression $\Won > 0$; heating at fixed $V$ has $Q > 0$).
+6. **For differential forms $M\,\mathrm{d}x + N\,\mathrm{d}y$:** test exactness with $\partial M/\partial y = \partial N/\partial x$. If it fails, the form is inexact and depends on the path; check whether an integrating factor (like $1/T$) repairs it.
+7. **Check limits and units.** Collapse the volume change ($V_2 \to V_1$) or loop area to zero and verify $\Won, Q \to 0$; let $\gamma \to 1$ to recover the isotherm from the adiabat; let $P_{\mathrm{ext}} \to P_1$ to approach quasistatic motion; check $[PV] = \text{Pa}\cdot\text{m}^3 = \text{J}$.
+
+## Checklist before an exam
+
+- I can distinguish state functions ($U, T, P, V, S$) from path functions ($Q, \Won$) and explain why "heat contained in a gas" and $\Delta Q = Q_2 - Q_1$ are meaningless.
+- I can apply $\mathrm{d}U = \dbar Q + \dbar\Won$ consistently without flipping signs, and read off the signs of $\Won$, $Q$, and $\Delta U$ for isothermal, adiabatic, isobaric, isochoric, free-expansion, and cyclic processes.
+- I can compute $\Won$, $\Delta U$, and $Q$ along arbitrary quasistatic paths (isobars, isochores, straight segments, isotherms, adiabats, and closed cycles) and verify the enclosed-area rule.
+- I can apply the mixed-partials test to decide whether a differential form is exact, and show why $\dbar Q$ is inexact while $\dbar Q/T$ is exact for an ideal gas.
+- I can compute boundary work $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$ for sudden insulated compression or expansion, explain why no $P$–$V$ curve exists during the jump, and compare the outcome with a quasistatic adiabat.
+- I can explain the difference between quasistatic, returning a system to its initial state, and truly reversible (leaving no trace in the surroundings).
+- I can verify numerical work integrals using $O(h^2)$ trapezoid-rule convergence and fractional tolerances.
