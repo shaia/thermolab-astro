@@ -221,8 +221,8 @@ export function joinPaths(paths: PvPath[], label = 'composite'): PvPath {
   for (let i = 1; i < paths.length; i++) {
     const prev = paths[i - 1].end;
     const next = paths[i].start;
-    const vOk = isClose(prev[0], next[0], 1e-5, 1e-12 * Math.max(Math.abs(prev[0]), Math.abs(next[0]), 1));
-    const pOk = isClose(prev[1], next[1], 1e-5, 1e-12 * Math.max(Math.abs(prev[1]), Math.abs(next[1]), 1));
+    const vOk = isClose(prev[0], next[0], 1e-5, 1e-12 * Math.max(Math.abs(prev[0]), Math.abs(next[0]), 1e-30));
+    const pOk = isClose(prev[1], next[1], 1e-5, 1e-12 * Math.max(Math.abs(prev[1]), Math.abs(next[1]), 1e-30));
     if (!vOk || !pOk) throw new RangeError(`paths do not meet: (${prev[0]}, ${prev[1]}) then (${next[0]}, ${next[1]})`);
     totalLen += paths[i].volumes.length - 1;
   }

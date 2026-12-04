@@ -337,7 +337,7 @@ practice:
           $[P_1 V_1] = \text{Pa}\cdot\text{m}^3 = \text{J}$; $r_P$, $f$, $V_f/V_1$, and $T_f/T_1$ are dimensionless.
       - kind: result
         text: >-
-          (a) $V_f = 22.0\,\text{L}$, $T_f = 264.6\,\text{K}$ ($0.733\,T_1$), $\Won^{\mathrm{sud}} = -1200\,\text{J}$. (b) Quasistatic adiabatic expansion to $22.0\,\text{L}$ delivers $1840\,\text{J}$ and cools to $213.3\,\text{K}$; the sudden expansion forfeits $640\,\text{J}$ of useful work, which stays in the gas as heat-like internal energy. (c) Fixed stop gives free expansion ($\Won \to 0, T_f \to T_1$); unconstrained equilibrium gives $V_f \to \infty$, $\Won \to -\tfrac35 P_1 V_1$, and $T_f/T_1 \to \tfrac35$.
+          (a) $V_f = 22.0\,\text{L}$, $T_f = 264.6\,\text{K}$ ($0.733\,T_1$), $\Won^{\mathrm{sud}} = -1200\,\text{J}$. (b) Quasistatic adiabatic expansion to $22.0\,\text{L}$ delivers $1840\,\text{J}$ and cools to $213.3\,\text{K}$; the sudden expansion forfeits $640\,\text{J}$ of useful work, which stays in the gas as extra internal energy. (c) Fixed stop gives free expansion ($\Won \to 0, T_f \to T_1$); unconstrained equilibrium gives $V_f \to \infty$, $\Won \to -\tfrac35 P_1 V_1$, and $T_f/T_1 \to \tfrac35$.
 
   - id: W-5.1-10
     level: bagrut
@@ -415,7 +415,7 @@ challenge:
           Notice that $Q^{(ab)} = 9N\kB T_1$ sits exactly halfway between $Q^{(adb)} = 8.5\,N\kB T_1$ and $Q^{(acb)} = 9.5\,N\kB T_1$, because the diagonal cuts the rectangle $acbd$ into two congruent triangles of area $\tfrac12 N\kB T_1$. Moreover, $C_{ab} = \tfrac12(C_V + C_P)$ is the exact midpoint between $C_V$ and $C_P$: along $P \propto V$, pressure and volume grow in the same proportion, so $P\,\mathrm{d}V = V\,\mathrm{d}P = \tfrac12\mathrm{d}(PV) = \tfrac12 N\kB\,\mathrm{d}T$ — half the expansion work per kelvin of an isobar.
       - kind: limit
         text: >-
-          What if the straight line in the $P$–$V$ plane does not pass through the origin ($P = \alpha V + P_0$ with $P_0 \ne 0$)? Then $\mathrm{d}(PV) = (2\alpha V + P_0)\,\mathrm{d}V$, so $P\,\mathrm{d}V/\mathrm{d}T = N\kB(\alpha V + P_0)/(2\alpha V + P_0)$ varies with $V$ and the heat capacity is no longer constant. For $P_0 > 0, \alpha = 0$ it reduces to $C_P = C_V + N\kB$ (an isobar); as $\alpha \to \infty$ (an isochore) it reduces to $C_V$.
+          What if the straight line in the $P$–$V$ plane does not pass through the origin ($P = \alpha V + P_0$ with $P_0 \ne 0$)? Passing through a fixed state $(V, P)$ sets $P_0 = P - \alpha V$, so $\mathrm{d}(PV) = (2\alpha V + P_0)\,\mathrm{d}V = (P + \alpha V)\,\mathrm{d}V$ and $P\,\mathrm{d}V/\mathrm{d}T = N\kB P/(P + \alpha V)$ varies along the line, making the heat capacity non-constant. At fixed $(V, P)$, setting $\alpha = 0$ ($P_0 = P$, an isobar) gives $C_V + N\kB = C_P$; setting $\alpha = P/V$ ($P_0 = 0$, a ray through the origin) recovers $C_V + \tfrac12 N\kB$; and sending $\alpha \to \infty$ (a vertical isochore through $(V, P)$) sends $P\,\mathrm{d}V/\mathrm{d}T \to 0$ and recovers $C_V$.
       - kind: units
         text: >-
           $[N\kB T_1] = [P_1 V_1] = \text{J}$; $[C_{ab}] = [N\kB] = \text{J/K}$.

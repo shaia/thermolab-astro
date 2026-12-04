@@ -31,12 +31,12 @@ import LessonLink from '~/components/LessonLink.astro';
   n="5.1a"
   caption="Quasistatic paths in the $P$–$V$ plane for one mole of monatomic ideal gas ($f = 3$, $\gamma = 5/3$), computed live from the ported path library. State $A$ is $(10.0\,\text{L}, 200\,\text{kPa})$ and state $B$ is $(20.0\,\text{L}, 100\,\text{kPa})$, both on the $240.5\,\text{K}$ isotherm. Left: the routes from $A$ to $B$ — the isotherm, the upper two-leg route (isobar then isochore), the lower two-leg route (isochore then isobar), and an editable two-leg route through a movable waypoint $C$ — plus the quasistatic adiabat from $A$ to $20.0\,\text{L}$ (ending at $63.0\,\text{kPa}$, $151.5\,\text{K}$). The area beneath the active route is shaded, and a dot traces the gas along it. Right: the energy ledger accumulating along the active route — $\Won$, $\Delta U$ and $Q$ — beside the isothermal reference. The readout reports the active route's $\Won$, $\Delta U$, $Q$, and its difference from the isotherm."
   figure={PvPaths}
-  figureProps={{ active: 'isobar-first', showAll: false, trace: 1, midV: 0.5, midP: 1.15, tasks: ['compare-routes', 'custom-path', 'adiabat', 'first-law'] }}
+  figureProps={{ active: 'isobar-first', showAll: false, trace: 1, midV: 0.5, midP: 1.35, tasks: ['compare-routes', 'custom-path', 'adiabat', 'first-law'] }}
 >
 
 <Hook title="Same start, same finish, different bill">
 
-Take a gas in a cylinder closed by a piston. Its equilibrium state is fixed by two numbers — say its pressure and its volume (<LessonLink id="2.1" anchor="postulate">the state postulate</LessonLink>). Move it from state $A$ to state $B$, and you might expect the bill for the trip to be fixed too. Twenty litres of gas at one atmosphere is twenty litres of gas at one atmosphere, however it got there.
+Take a gas in a cylinder closed by a piston. Its equilibrium state is fixed by two numbers — say its pressure and its volume (<LessonLink id="2.1" anchor="postulate">the state postulate</LessonLink>). Move it from state $A$ to state $B$, and you might expect the bill for the trip to be fixed too. Twenty litres of gas at $100\,\text{kPa}$ is twenty litres of gas at $100\,\text{kPa}$, however it got there.
 
 That expectation is wrong, and the way in which it is wrong organises the whole of thermodynamics.
 
@@ -76,9 +76,9 @@ Now show all three routes between $A$ and $B$, and select the lower two-leg rout
 
 </Step>
 
-<Step fig="fig-5-1a" set={{ active: 'custom', showAll: false, trace: 1, midV: 0.5, midP: 1.15 }} id="custom-route">
+<Step fig="fig-5-1a" set={{ active: 'custom', showAll: false, trace: 1, midV: 0.5, midP: 1.35 }} id="custom-route">
 
-Switch to the custom route and move the waypoint $C$ anywhere in the $P$–$V$ plane. Raise $P_C$ above $200\,\text{kPa}$ and the gas does *more* work on its surroundings than even the isobar-first route; lower $P_C$ and it does less. You can even find two visibly different routes with the same shaded area — and the same work — while $\Delta U$ never moves from zero.
+Switch to the custom route and move the waypoint $C$ anywhere in the $P$–$V$ plane. With $V_C = 15.0\,\text{L}$, raising $P_C$ above $250\,\text{kPa}$ (here $270\,\text{kPa}$, giving $\Won = -2100\,\text{J}$) makes the gas deliver *more* work to its surroundings than even the isobar-first route ($-2000\,\text{J}$); lowering $P_C$ makes it deliver less. You can even find two visibly different routes with the same shaded area — and the same work — while at the finish $\Delta U$ stays at zero.
 
 </Step>
 
@@ -154,7 +154,7 @@ That is why "the heat contained in this gas" is not merely imprecise but meaning
 
 <Formula tex="\dbar Q = \frac{f}{2}N\kB\,\mathrm{d}T + \frac{N\kB T}{V}\,\mathrm{d}V \qquad \frac{\dbar Q}{T} = \frac{f}{2}\frac{N\kB}{T}\,\mathrm{d}T + \frac{N\kB}{V}\,\mathrm{d}V" label="Heat is an inexact differential form; dividing by T makes it exact" />
 
-Apply <LessonLink id="0.1" anchor="mixed-partials">lesson 0.1's mixed-partials criterion</LessonLink>, $\partial M/\partial V = \partial N/\partial T$, to $\dbar Q = M\,\mathrm{d}T + N\,\mathrm{d}V$:
+Apply <LessonLink id="0.1" anchor="mixed-partials">lesson 0.1's mixed-partials criterion</LessonLink>, $\partial M_Q/\partial V = \partial N_Q/\partial T$, to $\dbar Q = M_Q\,\mathrm{d}T + N_Q\,\mathrm{d}V$:
 
 $$
 \left(\frac{\partial}{\partial V}\frac{f}{2}N\kB\right)_T = 0 \;\ne\; \frac{N\kB}{V} = \left(\frac{\partial}{\partial T}\frac{N\kB T}{V}\right)_V
@@ -171,7 +171,7 @@ The test fails, and by the exact amount that makes heat depend on the route. No 
 <Spread
   fig="fig-5-1b"
   n="5.1b"
-  caption="Cycles, sudden compression, and quadrature convergence, computed live from the ported path library. Cycle view: a rectangular cycle between $V_1 = 10\,\text{L}$, $V_2$ and $P_2 = 100\,\text{kPa}$, $P_1$, traversed clockwise (engine, $\Won < 0$) or counter-clockwise (refrigerator, $\Won > 0$), with the enclosed area shaded on the left and the cumulative $\Won$, $\Delta U$ and $Q$ around the four legs plotted on the right — $\Delta U$ returns to $0$ while $\Won$ and $Q$ finish at $\mp\text{area}$. Sudden view: thermally insulated compression from $(10\,\text{L}, 200\,\text{kPa})$ under constant external pressure $P_{\mathrm{ext}}$ to mechanical equilibrium $V_f$, compared with a quasistatic adiabat to the same $V_f$ — no equilibrium $P(V)$ curve exists during the slam, and the extra work raises the final temperature. Quadrature view: the trapezoid chords on the isotherm for $n$ sample points (left) and the log–log relative error against $n - 1$ intervals with the $h^2$ reference line (right)."
+  caption="Cycles, sudden compression, and quadrature convergence, computed live from the ported path library. Cycle view: a rectangular cycle between $V_1 = 10\,\text{L}$, $V_2$ and $P_2 = 100\,\text{kPa}$, $P_1$, traversed clockwise (engine, $\Won < 0$) or counter-clockwise (refrigerator, $\Won > 0$), with the enclosed area shaded on the left and the cumulative $\Won$, $\Delta U$ and $Q$ around the four legs plotted on the right — $\Delta U$ returns to $0$ while $\Won$ and $Q$ finish at opposite signs of the enclosed area ($\mp$ clockwise, $\pm$ counter-clockwise). Sudden view: thermally insulated compression from $(10\,\text{L}, 200\,\text{kPa})$ under constant external pressure $P_{\mathrm{ext}}$ to mechanical equilibrium $V_f$, compared with a quasistatic adiabat to the same $V_f$ — no equilibrium $P(V)$ curve exists during the slam, and the extra work raises the final temperature. Quadrature view: the trapezoid chords on the isotherm for $n$ sample points (left) and the log–log relative error against $n - 1$ intervals with the $h^2$ reference line (right)."
   figure={PvCycle}
   figureProps={{ view: 'cycle', direction: 'cw', vRatio: 2, pRatio: 2, trace: 1, pExtRatio: 3, nPoints: 17, tasks: ['cycle-sign', 'sudden-compare', 'quadrature-order'] }}
 >
@@ -180,7 +180,7 @@ The test fails, and by the exact amount that makes heat depend on the route. No 
 
 <Step fig="fig-5-1b" set={{ view: 'cycle', direction: 'cw', vRatio: 2, pRatio: 2, trace: 1 }} id="cycle-cw">
 
-**Going round in a loop.** Take the gas clockwise around the rectangle with corners $(V_1, P_1)$, $(V_2, P_1)$, $(V_2, P_2)$, $(V_1, P_2)$, where $V_2 > V_1$ and $P_1 > P_2$. It returns to its exact starting state, so every state function returns to its value: $\oint \mathrm{d}U = 0$. Watch the green $\Delta U$ curve in the right-hand plot of figure 5.1b: it climbs to $+3000\,\text{J}$ on the upper isobar, drops on the isochore and lower isobar, and lands back on $0$ at the finish.
+**Going round in a loop.** Take the gas clockwise around the rectangle with corners $(V_1, P_1)$, $(V_2, P_1)$, $(V_2, P_2)$, $(V_1, P_2)$, where $V_2 > V_1$ and $P_1 > P_2$. It returns to its exact starting state, so every state function returns to its value: $\oint \mathrm{d}U = 0$. Watch the green $\Delta U$ curve in the right-hand plot of figure 5.1b: it climbs to $+3000\,\text{J}$ on the upper isobar, drops back to $0$ on the right isochore, dips to $-1500\,\text{J}$ on the lower isobar, and climbs back to $0$ on the left isochore.
 
 Work does not. The gas expands at the high pressure $P_1$ (doing work $-P_1\Delta V$ on the gas) and is compressed back at the lower pressure $P_2$ ($+P_2\Delta V$); the two isochores do no work. Adding the four legs:
 
@@ -339,7 +339,7 @@ $$
 
 A monatomic ideal gas ($\gamma = 5/3$) starts at $(V_0, P_0)$ and expands quasistatically to $2V_0$, once isothermally and once adiabatically.
 
-(a) Which curve is steeper at $(V_0, P_0)$? Explain physically, then confirm by comparing $(\partial P/\partial V)$ of the two curves.
+(a) Which curve is steeper at $(V_0, P_0)$? Explain physically, then confirm by comparing $\mathrm{d}P/\mathrm{d}V$ of the two curves.
 
 (b) Compute $\Won$ and $Q$ for each expansion, in terms of $P_0 V_0$.
 
@@ -439,7 +439,7 @@ Along the two routes for $Q$ itself: $Q^{(\mathrm{i})} = \tfrac{3}{2}R(T_2 - T_1
 
 **Units:** $[\dbar Q/T] = \text{J}/\text{K}$, matching $[R] = \text{J}/(\text{mol}\cdot\text{K})$ for $1\,\text{mol}$; the arguments of the logarithms are dimensionless.
 
-**Substitution:** with $T_2 = 2T_1$ and $V_2 = 2V_1$: route (i) gives $\int (\dbar Q/T) = \tfrac{3}{2}R\ln 2 + R\ln 2 = \tfrac{5}{2}R\ln 2 = 14.41\,\text{J}/\text{K}$; route (ii) gives $R\ln 2 + \tfrac{3}{2}R\ln 2 = \tfrac{5}{2}R\ln 2 = 14.41\,\text{J}/\text{K}$. For heat itself, $Q^{(\mathrm{i})} = (1.5 + 2\ln 2)RT_1 = 2.886\,RT_1$, while $Q^{(\mathrm{ii})} = (1.5 + \ln 2)RT_1 = 2.193\,RT_1$: $32\%$ different.
+**Substitution:** with $T_2 = 2T_1$ and $V_2 = 2V_1$: route (i) gives $\int (\dbar Q/T) = \tfrac{3}{2}R\ln 2 + R\ln 2 = \tfrac{5}{2}R\ln 2 = 14.41\,\text{J}/\text{K}$; route (ii) gives $R\ln 2 + \tfrac{3}{2}R\ln 2 = \tfrac{5}{2}R\ln 2 = 14.41\,\text{J}/\text{K}$. For heat itself, $Q^{(\mathrm{i})} = (1.5 + 2\ln 2)RT_1 = 2.886\,RT_1$, while $Q^{(\mathrm{ii})} = (1.5 + \ln 2)RT_1 = 2.193\,RT_1$: $32\%$ larger on route (i).
 
 **Result:** (a) $\dbar Q$ fails the mixed-partials test by $R/V$; $\dbar Q/T$ passes ($0 = 0$). (b) Both routes give $\Delta S = \tfrac{5}{2}R\ln 2 = 14.41\,\text{J}/\text{K}$ (the entropy change), while $Q$ differs ($2.886\,RT_1$ vs $2.193\,RT_1$) because expanding at the higher temperature requires twice as much isothermal heat.
 

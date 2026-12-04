@@ -16,9 +16,9 @@ Two slow routes between the exact same starting and ending states leave a gas in
 
 <Formula tex="\Won^{\mathrm{iso}} = -N\kB T\ln\frac{V_2}{V_1} \qquad \Won^{\mathrm{bar}} = -P(V_2 - V_1) \qquad \Won^{\mathrm{ad}} = \frac{P_2 V_2 - P_1 V_1}{\gamma - 1}" label="Quasistatic work along an isotherm, an isobar and an adiabat of an ideal gas (with γ = 1 + 2/f)" />
 
-<Formula tex="\dbar Q = \frac{f}{2}N\kB\,\mathrm{d}T + \frac{N\kB T}{V}\,\mathrm{d}V \qquad \frac{\dbar Q}{T} = \frac{f}{2}\frac{N\kB}{T}\,\mathrm{d}T + \frac{N\kB}{V}\,\mathrm{d}V = \mathrm{d}S" label="Heat is an inexact differential form; dividing by the integrating factor T makes it exact" />
+<Formula tex="\dbar Q = \frac{f}{2}N\kB\,\mathrm{d}T + \frac{N\kB T}{V}\,\mathrm{d}V \qquad \frac{\dbar Q}{T} = \frac{f}{2}\frac{N\kB}{T}\,\mathrm{d}T + \frac{N\kB}{V}\,\mathrm{d}V = \mathrm{d}S" label="Heat is an inexact differential form; multiplying by the integrating factor 1/T (dividing by T) makes it exact" />
 
-<Formula tex="\oint \mathrm{d}U = 0 \qquad \Won^{\mathrm{cw}} = -\oint P\,\mathrm{d}V = -Q^{\mathrm{cw}}" label="A closed thermodynamic cycle: internal energy returns to zero while net work equals minus the enclosed clockwise area" />
+<Formula tex="\oint \mathrm{d}U = 0 \qquad \Won^{\mathrm{cw}} = -\oint P\,\mathrm{d}V = -Q^{\mathrm{cw}}" label="A closed thermodynamic cycle: the net change in internal energy vanishes while net work equals minus the enclosed clockwise area" />
 
 - **One sign convention everywhere.** $\mathrm{d}U = \dbar Q + \dbar\Won$: heat flowing *into* the gas is positive ($Q > 0$), and work done *on* the gas is positive ($\Won > 0$ on compression, $\Won < 0$ on expansion). See <LessonLink id="5.1" anchor="sign-convention">system, boundary, and sign convention</LessonLink>.
 - **Same endpoints, different bills.** Between $A = (10\,\text{L}, 200\,\text{kPa})$ and $B = (20\,\text{L}, 100\,\text{kPa})$, all three quasistatic routes give $\Delta U = 0$, while $\Won$ is $-2000\,\text{J}$ (isobar first), $-1386\,\text{J}$ (isotherm), and $-1000\,\text{J}$ (isochore first), with $Q = -\Won$. See <LessonLink id="5.1" anchor="two-routes">different routes, one destination</LessonLink> and <LessonLink id="5.1" anchor="ex-5-1-1">three routes, one destination</LessonLink>.

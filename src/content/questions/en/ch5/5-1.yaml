@@ -235,7 +235,7 @@ questions:
       - text: >-
           The trapezoid rule is exact for any smooth curve once $n \ge 17$, because the errors on adjacent intervals cancel.
         feedback: >-
-          The trapezoid rule is exact only for straight lines ($P'' = 0$, such as an isobar). On $1/V$, every interval has the same positive curvature, so the errors add rather than cancel; at $n = 17$ the relative error is $3.5 \times 10^{-4}$.
+          The trapezoid rule is exact only for straight lines ($P'' = 0$, such as an isobar). On $1/V$, every interval has the same positive curvature, so the errors add rather than cancel; for $V_2 = 2V_1$ at $n = 17$, the relative error is $3.5 \times 10^{-4}$.
       - text: >-
           The error depends on $N$ and $T$ through the energy scale $N\kB T$, so it is much smaller for $1000$ particles than for a mole.
         feedback: >-
@@ -379,7 +379,7 @@ questions:
       For an ideal gas in the $(V, T)$ plane, $\dbar Q = \tfrac{f}{2}N\kB\,\mathrm{d}T + (N\kB T/V)\,\mathrm{d}V$. What does the mixed-partials test reveal about $\dbar Q$ and about $\dbar Q/T$?
     choices:
       - text: >-
-          $\dbar Q$ fails ($\partial M/\partial V = 0 \ne N\kB/V = \partial N/\partial T$), so it is inexact; dividing by $T$ makes both cross-derivatives $0$, so $\dbar Q/T$ is exact.
+          $\dbar Q$ fails ($\partial M_Q/\partial V = 0 \ne N\kB/V = \partial N_Q/\partial T$), so it is inexact; dividing by $T$ makes both cross-derivatives $0$, so $\dbar Q/T$ is exact.
         correct: true
         feedback: >-
           Right. Multiplying by the integrating factor $1/T$ removes the $T$ from the $\mathrm{d}V$ coefficient so both mixed partials vanish, producing the exact differential $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$.
@@ -413,7 +413,7 @@ questions:
       - text: >-
           $\omega = y\,\mathrm{d}x - x\,\mathrm{d}y$
         feedback: >-
-          $\partial M/\partial y = +1$ while $\partial N/\partial x = -1$: they disagree, so the form is inexact (its loop integral equals minus twice the enclosed area).
+          $\partial M/\partial y = +1$ while $\partial N/\partial x = -1$: they disagree, so the form is inexact (its loop integral around a counter-clockwise loop equals minus twice the enclosed area).
         misconception: MC-dq-dw-exact
       - text: >-
           $\omega = \dfrac{y}{x}\,\mathrm{d}x + \mathrm{d}y$

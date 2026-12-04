@@ -4,7 +4,7 @@
 #   Q-5-bagrut-1: three-leg cycle (isobar, isochore, isotherm return)
 #   Q-5-bagrut-2: two-stage vs one-stage sudden insulated compression against constant loads
 #   Q-5-bagrut-3: exactness and integrating factor 1/T for a van der Waals gas
-#   Q-5-bagrut-4: quadrature convergence of a curved expansion P = P_0 (V_0/V)^n and tolerance trap
+#   Q-5-bagrut-4: quadrature convergence of a curved expansion P = P_0 (V_0/V)^k and tolerance trap
 # Every number verified with src/physics/paths.ts.
 lang: en
 chapter: 5
@@ -46,7 +46,7 @@ questions:
         correctFeedback: >-
           $P_1 V_1 = P_2 V_2 = 2000\,\text{J}$, so $C$ and $A$ lie on the same isotherm and $\Won^{(3)} = -P_1 V_1\ln(V_1/V_2) = +2000\ln 2 = +1386\,\text{J}$.
         wrongFeedback: >-
-          Use $\Won = -P_1 V_1\ln(V_{\mathrm{end}}/V_{\mathrm{start}})$ from $V_2 = 20.0\,\text{L}$ back to $V_1 = 10.0\,\text{L}$.
+          Use $\Won = -P_1 V_1\ln(V_f/V_i)$ from $V_2 = 20.0\,\text{L}$ back to $V_1 = 10.0\,\text{L}$.
         commonWrong:
           - value: -1386
             feedback: >-
@@ -184,7 +184,7 @@ questions:
           - text: >-
               Only the quasistatic adiabat obeys the first law; the sudden compressions violate $\Delta U = Q + \Won$ because of dissipation.
             feedback: >-
-              The first law holds for every process, reversible or irreversible. Dissipation obeys $\Delta U = \Won$ ($Q = 0$) exactly — it is $PV^\gamma = \text{const}$ that fails during a sudden compression.
+              The first law holds for every process, reversible or irreversible. Dissipation obeys $\Delta U = \Won$ ($Q = 0$) exactly — it is constant $PV^\gamma$ that fails during a sudden compression.
       - label: d
         type: open
         points: 13
@@ -368,7 +368,7 @@ questions:
             misconception: MC-work-sign-by-volume
           - value: -1099
             feedback: >-
-              That is the isothermal work $-1000\ln 3 = -1099\,\text{J}$ ($n = 1$). Because $1.25 > 1$, the curve falls faster and encloses less area ($-961\,\text{J}$).
+              That is the isothermal work $-1000\ln 3 = -1099\,\text{J}$ (exponent $1$). Because $1.25 > 1$, the curve falls faster and encloses less area ($-961\,\text{J}$).
       - label: b
         type: numeric
         points: 4

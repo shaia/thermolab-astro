@@ -134,7 +134,7 @@ const TEXT = {
   he: {
     task: {
       'compare-routes': `השוו לפחות שני מסלולים בין ${iso('A')} ל-${iso('B')} (איזותרמה, איזוברה ואז איזוכורה, או איזוכורה ואז איזוברה). מדוע ${iso('W_on')} ו-${iso('Q')} משתנים בעוד ${iso('ΔU')} נשאר ${iso('0')}?`,
-      'custom-path': `עברו למסלול המותאם אישית והזיזו את נקודת הביניים ${iso('C')}. האם אפשר להגיע ל-${iso('|W_on|')} גדול מ-${iso('2000 J')}, או לשחזר את עבודת האיזותרמה במסלול שונה?`,
+      'custom-path': `עברו למסלול המותאם והזיזו את נקודת הביניים ${iso('C')}. האם אפשר להגיע ל-${iso('|W_on|')} גדול מ-${iso('2000 J')}, או לשחזר את עבודת האיזותרמה במסלול שונה?`,
       adiabat: `בחרו באדיאבטה מ-${iso('A')} אל ${iso('20.0 L')}. מדוע הלחץ בה יורד מהר יותר מבאיזותרמה, ומאין מגיעה העבודה?`,
       'first-law': `גררו את מחוון ההתקדמות לאורך מסלול (או השוו שלושה מסלולים) וצפו בהצטברות של ${iso('W_on')}, ${iso('ΔU')} ו-${iso('Q')} במאזן האנרגיה.`,
     } satisfies Record<PvPathsTaskId, string>,
@@ -723,7 +723,7 @@ export default function PvPaths(props: PvPathsProps) {
               <span>{L.sameIso}</span>
             ) : (
               <bdi class="ltr">
-                <b class="q">{signedWithPlus(wFinal - W_ISO_EXACT, 1)}</b> J ({signedWithPlus(pctVsIso, 1)}%)
+                ΔW_on = <b class="q">{signedWithPlus(wFinal - W_ISO_EXACT, 1)}</b> J (|W_on| {signedWithPlus(pctVsIso, 1)}%)
               </bdi>
             )}
           </span>

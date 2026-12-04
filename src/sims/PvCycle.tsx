@@ -139,12 +139,12 @@ const TEXT = {
     task: {
       'cycle-sign': `החליפו את כיוון המחזור המלבני בין עם כיוון השעון לנגד כיוון השעון. כיצד מתהפכים הסימנים של ${iso('W_on')} ושל ${iso('Q')}, ומה קורה ל-${iso('ΔU')}?`,
       'sudden-compare': `עברו לתצוגת הדחיסה הפתאומית ושנו את ${iso('P_ext / P_1')}. מדוע דחיפת בוכנה פתאומית משקיעה יותר עבודה מהאדיאבטה הכמו-סטטית אל אותו ${iso('V_f')}?`,
-      'quadrature-order': `עברו לתצוגת הקוודרטורה ושנו את ${iso('n')} מ-${iso('5')} עד ${iso('257')}. כיצד קטנה השגיאה היחסית כשמכפילים את מספר המרווחים?`,
+      'quadrature-order': `עברו לתצוגת האינטגרציה הנומרית ושנו את ${iso('n')} מ-${iso('5')} עד ${iso('257')}. כיצד קטנה השגיאה היחסית כשמכפילים את מספר המרווחים?`,
     } satisfies Record<PvCycleTaskId, string>,
     label: `איור חי: מחזור מלבני במישור ${iso('P–V')} עם ${iso('W_on')}, ${iso('ΔU')} ו-${iso('Q')} המצטברים; דחיסה פתאומית מבודדת תרמית לעומת אדיאבטה כמו-סטטית; והתכנסות כלל הטרפזים על האיזותרמה.`,
-    keys: `במקלדת: מקש Enter מחליף תצוגה; בתצוגת המחזור מקשי החצים למעלה ולמטה הופכים כיוון וימינה ושמאלה מזיזים את הנקודה לאורך המחזור; בדחיסה הפתאומית מקשי החצים משנים את ${iso('P_ext')}; בקוודרטורה מקשי החצים משנים את ${iso('n')}.`,
+    keys: `במקלדת: מקש Enter מחליף תצוגה; בתצוגת המחזור מקשי החצים למעלה ולמטה הופכים כיוון וימינה ושמאלה מזיזים את הנקודה לאורך המחזור; בדחיסה הפתאומית מקשי החצים משנים את ${iso('P_ext')}; באינטגרציה הנומרית מקשי החצים משנים את ${iso('n')}.`,
     viewGroup: 'תצוגה',
-    view: { cycle: 'מחזור', sudden: 'דחיסה פתאומית', quadrature: 'קוודרטורה' } satisfies Record<CycleView, string>,
+    view: { cycle: 'מחזור', sudden: 'דחיסה פתאומית', quadrature: 'אינטגרציה נומרית' } satisfies Record<CycleView, string>,
     dirGroup: 'כיוון',
     dir: { cw: 'עם כיוון השעון (מנוע)', ccw: 'נגד כיוון השעון (מקרר)' } satisfies Record<CycleDirection, string>,
     modeShort: { cw: 'מנוע (עם השעון)', ccw: 'מקרר (נגד השעון)' } satisfies Record<CycleDirection, string>,
@@ -165,19 +165,19 @@ const TEXT = {
     adiabatTitle: 'אדיאבטה כמו-סטטית',
     workBarTitle: `עבודה על הגז ${iso('W_on (J)')}`,
     tempBarTitle: `טמפרטורה סופית ${iso('T_f (K)')}`,
-    dissipated: 'עודף מפוזר',
+    dissipated: 'דיסיפציה',
     intervals: 'מרווחים',
     exact: 'מדויק',
     numeric: 'טרפזים',
     relErr: 'שגיאה יחסית',
-    order: 'סדר התאמה',
+    order: 'סדר מותאם',
     orderRef: `שיפוע ${iso('−2')} (${iso('O(h²)')})`,
     describeCycle: (dirLabel: string, w: number, du: number, q: number, area: number) =>
       `תצוגת מחזור, ${dirLabel}: ${iso(`W_on = ${signed(w)} J`)}, ${iso(`ΔU = ${signed(du)} J`)}, ${iso(`Q = ${signed(q)} J`)}, השטח הכלוא ${iso(`${area.toFixed(1)} J`)}.`,
     describeSudden: (pExtKpa: number, vfL: number, wSud: number, wAd: number, tSud: number, tAd: number) =>
       `דחיסה פתאומית בלחץ ${iso(`P_ext = ${pExtKpa.toFixed(0)} kPa`)} אל ${iso(`V_f = ${vfL.toFixed(2)} L`)}: ${iso(`W_sud = ${signed(wSud)} J`)} לעומת אדיאבטה ${iso(`W_ad = ${signed(wAd)} J`)}; ${iso(`T_sud = ${tSud.toFixed(1)} K`)} לעומת ${iso(`T_ad = ${tAd.toFixed(1)} K`)}.`,
     describeQuad: (n: number, err: number, order: number) =>
-      `תצוגת קוודרטורה עבור ${iso(`n = ${n}`)} נקודות (${iso(`${n - 1}`)} מרווחים): שגיאה יחסית ${iso(sci(err, 3))}, סדר התאמה ${iso(order.toFixed(2))}.`,
+      `תצוגת אינטגרציה נומרית עבור ${iso(`n = ${n}`)} נקודות (${iso(`${n - 1}`)} מרווחים): שגיאה יחסית ${iso(sci(err, 3))}, סדר התכנסות מותאם ${iso(order.toFixed(2))}.`,
   },
 } satisfies Record<Lang, unknown>;
 

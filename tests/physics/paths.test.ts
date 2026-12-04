@@ -212,6 +212,8 @@ describe('thermodynamic paths: closed forms, path dependence, cycles, sudden loa
     expect(() => new PvPath([1], [1])).toThrow(RangeError);
     expect(() => adiabaticWorkOnGas(1, 1, 1, 2, 1)).toThrow(RangeError);
     expect(() => joinPaths([isobaricPath(2e5, 0.01, 0.02), isobaricPath(1e5, 0.02, 0.03)])).toThrow(RangeError);
+    // Microscopic pressures (~1e-15 Pa) must still reject disconnected junctions (no 1e-12 absolute floor trap)
+    expect(() => joinPaths([isobaricPath(4.14e-15, 1e-3, 2e-3), isobaricPath(2.07e-15, 2e-3, 3e-3)])).toThrow(RangeError);
     expect(K_B).toBe(1.380649e-23);
   });
 });
