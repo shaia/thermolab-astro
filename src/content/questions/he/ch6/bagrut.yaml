@@ -1,0 +1,479 @@
+# שאלות החזרה של מודול 06 (ברמת בחינה, 25 נקודות כל אחת, >= 13 נקודות פתוחות, סעיף אחרון פתוח עם
+# בדיקת גבולות ומחוון). בעיות חדשות המרחיבות את 06-processes-problems.md של ThermoLab בלי לחזור על
+# שש הדוגמאות הפתורות של שיעור 6.1:
+#   Q-6-bagrut-1: ארבע משפחות כמו-סטטיות ויחס מאייר עבור 1.50 מול גז דו-אטומי (f = 5)
+#   Q-6-bagrut-2: שלוש התפשטויות אדיאבטיות של 2.00 מול גז דו-אטומי מ-400 K, 12.0 L עד 36.0 L
+#   Q-6-bagrut-3: דחיסה אדיאבטית פתאומית דו-שלבית מול חד-שלבית של 1.50 מול הליום (f = 3)
+#   Q-6-bagrut-4: הסעה אטמוספירית יבשה ותהליכים פוליטרופיים (PV^n = const)
+# כל מספר אומת בעזרת src/physics/processes.ts (R_GAS = 8.314462618 J/(mol*K)).
+lang: he
+chapter: 6
+questions:
+  - id: Q-6-bagrut-1
+    type: bagrut
+    title: >-
+      ארבע משפחות כמו-סטטיות, יחס מאייר ושיפוע האדיאבטה
+    prompt: >-
+      דגימה של $n = 1.50\,\text{mol}$ של גז אידיאלי דו-אטומי בטמפרטורת החדר ($f = 5$, $\gamma = 7/5$) מתחילה בשיווי משקל ב-$T_1 = 300.0\,\text{K}$ וב-$V_1 = 15.0\,\text{L}$ ($P_1 = 249.4\,\text{kPa}$, $P_1 V_1 = nRT_1 = 3742\,\text{J}$). ממצב משותף זה לוקחים את הגז בנפרד לאורך ארבעה תהליכים כמו-סטטיים: (1) חימום איזוכורי עד $T_2 = 600.0\,\text{K}$; (2) התפשטות איזוברית עד $V_2 = 30.0\,\text{L}$; (3) התפשטות איזותרמית עד $V_2 = 30.0\,\text{L}$; ו-(4) התפשטות אדיאבטית כמו-סטטית עד $V_2 = 30.0\,\text{L}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-3]
+        prompt: >-
+          חשבו את החום $Q_P$ הנקלט בגז במהלך ההתפשטות האיזוברית (2) מ-$15.0\,\text{L}$ עד $30.0\,\text{L}$, בג'אול.
+        answer: 13095
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          הכפלת $V$ בלחץ $P$ קבוע מכפילה את $T$ ל-$600.0\,\text{K}$ ($\Delta T = 300.0\,\text{K}$). עם $C_P = \tfrac72 nR = 43.65\,\text{J/K}$, מקבלים $Q_P = C_P\Delta T = \tfrac72 nRT_1 = 3.5 \times 3741.5 = +13095\,\text{J}$.
+        wrongFeedback: >-
+          לאורך איזוברה, הכפלת $V$ מכפילה את $T$ ($\Delta T = 300.0\,\text{K}$), ומתקיים $Q_P = C_P\Delta T = \tfrac{f+2}{2}nR\Delta T$ עם $f = 5$.
+        commonWrong:
+          - value: 9354
+            feedback: >-
+              זהו $Q_V = C_V\Delta T = \tfrac52 nR\Delta T = 9354\,\text{J}$ (בנפח קבוע). בלחץ קבוע יש לספק גם את עבודת ההתפשטות $-\Won = nR\Delta T = 3742\,\text{J}$, מה שנותן $Q_P = 13095\,\text{J}$.
+            misconception: MC-cp-equals-cv
+          - value: 3742
+            feedback: >-
+              זו רק עבודת ההתפשטות $|\Won| = P_1\Delta V = nR\Delta T = 3742\,\text{J}$. יש להוסיף $\Delta U = C_V\Delta T = 9354\,\text{J}$ כדי לקבל $Q_P = 13095\,\text{J}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          חשבו את העבודה $\Won^{\mathrm{ad}}$ הנעשית על הגז במהלך ההתפשטות האדיאבטית הכמו-סטטית (4) מ-$15.0\,\text{L}$ עד $30.0\,\text{L}$, בג'אול.
+        answer: -2265
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          לאורך האדיאבטה הכמו-סטטית, $T_2 = T_1(V_1/V_2)^{\gamma - 1} = 300.0 \times 2^{-2/5} = 227.4\,\text{K}$, ולכן $\Won^{\mathrm{ad}} = \Delta U = C_V(T_2 - T_1) = 31.18 \times (227.36 - 300.0) = -2265\,\text{J}$.
+        wrongFeedback: >-
+          מצאו את $T_2 = T_1(V_1/V_2)^{\gamma - 1}$ עם $\gamma = 7/5$, ואז השתמשו ב-$Q = 0 \implies \Won^{\mathrm{ad}} = \Delta U = \tfrac52 nR(T_2 - T_1)$.
+        commonWrong:
+          - value: 2265
+            feedback: >-
+              הסימן הפוך: הגז מתפשט מ-$15.0\,\text{L}$ ל-$30.0\,\text{L}$ ודוחף את הגבול החוצה, ולכן $\Won^{\mathrm{ad}} < 0$ ($-2265\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+          - value: -2593
+            feedback: >-
+              זו העבודה האיזותרמית $-nRT_1\ln 2 = -2593\,\text{J}$. לאורך האדיאבטה הגז מתקרר ל-$227.4\,\text{K}$, ולכן לחצו יורד מהר יותר והוא מבצע פחות עבודה ($-2265\,\text{J}$).
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-3]
+        prompt: >-
+          השוו בין ארבעת התהליכים הכמו-סטטיים המתחילים ב-$(300.0\,\text{K}, 15.0\,\text{L})$. איזו טענה על פנקסי החוק הראשון שלהם נכונה?
+        choices:
+          - text: >-
+              תהליכים (1) ו-(2) חולקים בדיוק אותו $\Delta U = +9354\,\text{J}$, בעוד $Q_P - Q_V = +3742\,\text{J} = -\Won^{\mathrm{bar}}$; בין $15.0\,\text{L}$ ל-$30.0\,\text{L}$, הגודל $|\Won|$ יורד מהתפשטות איזוברית ($3742\,\text{J}$) לאיזותרמית ($2593\,\text{J}$) לאדיאבטית ($2265\,\text{J}$).
+            correct: true
+            feedback: >-
+              נכון. גם (1) וגם (2) עוברים מ-$300$ ל-$600\,\text{K}$, ולכן $\Delta U = C_V\Delta T$ זהה ותוספת החום ב-(2) משלמת אך ורק על עבודת ההתפשטות האיזוברית. עבור שלוש ההתפשטויות אל $30.0\,\text{L}$, העקומות מסודרות לפי הלחץ בסדר $P_{\mathrm{bar}} > P_{\mathrm{iso}} > P_{\mathrm{ad}}$, מה שמכתיב אותו סדר גם ל-$|\Won|$.
+          - text: >-
+              תהליכים (1) ו-(2) קולטים אותו חום $Q = +9354\,\text{J}$ משום ששניהם מעלים את הטמפרטורה של אותם $1.50\,\text{mol}$ של גז מ-$300\,\text{K}$ ל-$600\,\text{K}$.
+            feedback: >-
+              העלאת $T$ ב-$300\,\text{K}$ מקבעת את $\Delta U = +9354\,\text{J}$, לא את $Q$. בלחץ קבוע הגז גם מבצע $3742\,\text{J}$ של עבודת התפשטות, ולכן $Q_P = Q_V + 3742\,\text{J} = +13095\,\text{J}$.
+            misconception: MC-cp-equals-cv
+          - text: >-
+              ההתפשטות האדיאבטית (4) מוסרת יותר עבודה מההתפשטות האיזותרמית (3) משום שלא אובד חום דרך הדפנות.
+            feedback: >-
+              במהלך התפשטות איזותרמית חום *נכנס* ($+2593\,\text{J}$) כדי לשמור על הטמפרטורה והלחץ. חסימת מעבר החום מאלצת את הגז להתקרר, מורידה את $P$ מתחת לאיזותרמה ומקטינה את $|\Won|$ מ-$2593\,\text{J}$ ל-$2265\,\text{J}$.
+          - text: >-
+              להתפשטות האיזותרמית (3) יש $Q = 0$ משום שהטמפרטורה שלה אינה משתנה.
+            feedback: >-
+              טמפרטורה $T$ קבועה מאפסת את $\Delta U = 0$, לא את $Q = 0$. מהחוק הראשון, חום $Q = -\Won = +2593\,\text{J}$ חייב להיכנס ממאגר החום כדי לפצות על העבודה הנעשית במהלך ההתפשטות.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-6.1-2, OBJ-6.1-3]
+        prompt: >-
+          עבור $n$ מול של גז אידיאלי בעל $f$ דרגות חופש ריבועיות פעילות ($U = \tfrac{f}{2}nRT$, $PV = nRT$), התחילו מהחוק הראשון $\mathrm{d}U = \dbar Q + \dbar\Won$ כדי: ⁦(i)⁩ לגזור את יחס מאייר $C_P - C_V = nR$ ואת $\gamma = C_P/C_V = (f + 2)/f$; ⁦(ii)⁩ לגזור את החוק האדיאבטי הכמו-סטטי $PV^\gamma = \mathrm{const}$, תוך ציון מפורש היכן נכנס התנאי הכמו-סטטי; ו-⁦(iii)⁩ להוכיח שדרך כל מצב משותף $(V, P)$ שיפוע האדיאבטה מקיים $(\partial P/\partial V)_{\mathrm{ad}} = \gamma\,(\partial P/\partial V)_T$. חשבו את יחס השיפועים עבור הגז הדו-אטומי שלנו ($f = 5$), השוו אותו לגז חד-אטומי ($f = 3$), ובדקו את הגבול $f \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              החוק הראשון $\mathrm{d}U = \dbar Q + \dbar\Won$ עם עבודת גבול $\dbar\Won = -P_{\mathrm{ext}}\,\mathrm{d}V$; משוואת המצב של גז אידיאלי $PV = nRT$ והאנרגיה לפי משפט חלוקת האנרגיה השווה $U = \tfrac{f}{2}nRT$ (ולכן $C_V = (\partial U/\partial T)_V = \tfrac{f}{2}nR$).
+          - kind: manipulation
+            text: >-
+              ⁦(i)⁩ בתהליך כמו-סטטי ($P_{\mathrm{ext}} = P$), מתקיים $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V = C_V\,\mathrm{d}T + P\,\mathrm{d}V$. ב-$P$ קבוע, גזירת $PV = nRT$ נותנת $P\,\mathrm{d}V = nR\,\mathrm{d}T$, ולכן $\dbar Q_P = (C_V + nR)\,\mathrm{d}T$, שממנו מתקבלים $C_P = C_V + nR = \tfrac{f+2}{2}nR$ ו-$\gamma = C_P/C_V = (f+2)/f$. ⁦(ii)⁩ הצבת $\dbar Q = 0$ והדרישה לשיווי משקל כמו-סטטי ($P_{\mathrm{ext}} = P$ בכל רגע, כך ש-$P = nRT/V$ מחליף את $P_{\mathrm{ext}}$) נותנות $C_V\,\mathrm{d}T + (nRT/V)\,\mathrm{d}V = 0$. חלוקה ב-$C_V T$ ושימוש ב-$nR/C_V = (C_P - C_V)/C_V = \gamma - 1$ מניבים $\mathrm{d}T/T + (\gamma - 1)\,\mathrm{d}V/V = 0$, שבאינטגרציה נותן $TV^{\gamma - 1} = \mathrm{const}$; הצבת $T = PV/(nR)$ מניבה $PV^\gamma = \mathrm{const}$. ⁦(iii)⁩ גזירת $PV = \mathrm{const}$ לאורך איזותרמה נותנת $V\,\mathrm{d}P + P\,\mathrm{d}V = 0 \implies (\partial P/\partial V)_T = -P/V$. גזירת $PV^\gamma = \mathrm{const}$ לאורך אדיאבטה נותנת $V^\gamma\,\mathrm{d}P + \gamma P V^{\gamma - 1}\,\mathrm{d}V = 0 \implies (\partial P/\partial V)_{\mathrm{ad}} = -\gamma P/V$.
+          - kind: formula
+            text: >-
+              $C_P - C_V = nR \qquad \gamma = \frac{f + 2}{f} \qquad PV^\gamma = \mathrm{const} \qquad \left(\frac{\partial P}{\partial V}\right)_{\!\mathrm{ad}} = \gamma\left(\frac{\partial P}{\partial V}\right)_{\!T}$
+          - kind: substitution
+            text: >-
+              עבור הגז הדו-אטומי שלנו בטמפרטורת החדר ($f = 5$): $C_V = \tfrac52 nR = 31.18\,\text{J/K}$, $C_P = \tfrac72 nR = 43.65\,\text{J/K}$, $C_P - C_V = 12.47\,\text{J/K} = nR$, ו-$\gamma = 7/5 = 1.40$. בכל מצב משותף $(V, P)$, האדיאבטה הדו-אטומית תלולה פי $1.40$ מהאיזותרמה — פחות תלולה מגז חד-אטומי ($f = 3$, $\gamma = 5/3 \approx 1.67$), משום שאופני הסיבוב משמשים מאגר נוסף של אנרגיה פנימית המקטין את הקירור לכל יחידת עבודה.
+          - kind: limit
+            text: >-
+              נבדוק את הגבול $f \to \infty$ (מולקולה רב-אטומית מורכבת בעלת אינסוף אופנים פנימיים פעילים): $\gamma = 1 + 2/f \to 1^+$, חלק העבודה בחימום האיזוברי $nR/C_P = 2/(f+2) \to 0$, ו-$(\partial P/\partial V)_{\mathrm{ad}} \to (\partial P/\partial V)_T$. פיזיקלית, מאגר אינסופי של אנרגיה פנימית סופג את עלות ההתפשטות האדיאבטית תוך ירידת טמפרטורה זניחה, כך שהאדיאבטה מתמזגת עם האיזותרמה. בקצה השני, $f = 3$ נותן את האדיאבטה התלולה ביותר של גז אידיאלי קלאסי ($\gamma = 5/3$).
+          - kind: units
+            text: >-
+              $[C_P] = [C_V] = [nR] = \text{J/K}$; $\gamma$ חסר ממד; $[(\partial P/\partial V)] = \text{Pa}/\text{m}^3$ בשני אגפי זהות השיפועים.
+          - kind: result
+            text: >-
+              $C_P - C_V = nR$, $\gamma = (f + 2)/f$, $PV^\gamma = \mathrm{const}$ (דורש $\dbar Q = 0$, כמו-סטטיות $P_{\mathrm{ext}} = P$ וגז אידיאלי עם $f$ קבוע), ו-$(\partial P/\partial V)_{\mathrm{ad}} = \gamma(\partial P/\partial V)_T$, הגדול פי $1.40$ משיפוע האיזותרמה עבור $f = 5$ ושואף ל-$1$ כאשר $f \to \infty$.
+        rubric:
+          - text: >-
+              גזירת יחס מאייר $C_P - C_V = nR$ ו-$\gamma = (f + 2)/f$ מתוך $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ ו-$PV = nRT$.
+            weight: 3
+          - text: >-
+              גזירת $PV^\gamma = \mathrm{const}$ וזיהוי מפורש של המקום שבו נכנס התנאי הכמו-סטטי $P_{\mathrm{ext}} = P$.
+            weight: 4
+          - text: >-
+              הוכחת $(\partial P/\partial V)_{\mathrm{ad}} = \gamma(\partial P/\partial V)_T$ וחישוב $\gamma = 7/5 = 1.40$ לעומת $5/3$ בחד-אטומי.
+            weight: 3
+          - text: >-
+              בדיקה פיזיקלית של הגבול $f \to \infty$ ($\gamma \to 1$, האדיאבטה מתמזגת עם האיזותרמה) ובדיקת יחידות.
+            weight: 3
+
+  - id: Q-6-bagrut-2
+    type: bagrut
+    title: >-
+      שלוש התפשטויות אדיאבטיות של גז דו-אטומי לשילוש הנפח
+    prompt: >-
+      גליל מבודד מכיל $n = 2.00\,\text{mol}$ של גז אידיאלי דו-אטומי ($f = 5$, $\gamma = 7/5$) בשיווי משקל ב-$T_1 = 400.0\,\text{K}$ וב-$V_1 = 12.0\,\text{L}$ ($P_1 V_1 = 6652\,\text{J}$, $P_1 = 554.3\,\text{kPa}$). כשהדפנות נשמרות מבודדות תרמית ($Q = 0$), הגז מתפשט לנפח סופי $V_2 = 36.0\,\text{L}$ ($r = V_2/V_1 = 3$) בשלוש דרכים שונות: ⁦(I)⁩ התפשטות אדיאבטית כמו-סטטית איטית; ⁦(II)⁩ התפשטות בלתי הפיכה כנגד לחץ חיצוני קבוע $P_{\mathrm{ext}}$ שנבחר כך ששיווי משקל מכני ($P_2 = P_{\mathrm{ext}}$) עוצר את הבוכנה בדיוק ב-$36.0\,\text{L}$; ו-⁦(III)⁩ התפשטות חופשית לתוך תא ריק ($P_{\mathrm{ext}} = 0$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-2]
+        prompt: >-
+          חשבו את הטמפרטורה הסופית $T_2^{(\mathrm{I})}$ של ההתפשטות האדיאבטית הכמו-סטטית האיטית ⁦(I)⁩ עד $36.0\,\text{L}$, בקלווין.
+        answer: 257.8
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          לאורך האדיאבטה הכמו-סטטית, $T_2^{(\mathrm{I})} = T_1(V_1/V_2)^{\gamma - 1} = 400.0 \times 3^{-2/5} = 257.8\,\text{K}$.
+        wrongFeedback: >-
+          השתמשו ב-$T V^{\gamma - 1} = \mathrm{const}$ עם $\gamma = 7/5$ (כך ש-$\gamma - 1 = 0.40$) ועם $V_2/V_1 = 3$.
+        commonWrong:
+          - value: 192.3
+            feedback: >-
+              בחישוב זה נעשה שימוש ב-$\gamma = 5/3$ (גז חד-אטומי). עבור גז דו-אטומי ב-$400\,\text{K}$, מתקיים $f = 5$ ו-$\gamma = 7/5$, מה שנותן $400 \times 3^{-0.4} = 257.8\,\text{K}$.
+          - value: 400
+            feedback: >-
+              $400\,\text{K}$ היא הטמפרטורה הסופית של ההתפשטות החופשית ⁦(III)⁩, שבה לא נעשית עבודה. בהתפשטות האיטית ⁦(I)⁩ הגז מבצע עבודה כנגד הבוכנה ומתקרר ל-$257.8\,\text{K}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          חשבו את הלחץ החיצוני הקבוע $P_{\mathrm{ext}}$ (ב-$\text{kPa}$) הנדרש כדי שההתפשטות הבלתי הפיכה כנגד עומס קבוע ⁦(II)⁩ תגיע לשיווי משקל מכני ב-$V_2 = 36.0\,\text{L}$.
+        answer: 145.9
+        unit: kPa
+        tolerance: 0.02
+        correctFeedback: >-
+          ההשוואה $\Delta U = \tfrac52(P_{\mathrm{ext}}V_2 - P_1 V_1) = -P_{\mathrm{ext}}(V_2 - V_1)$ נותנת $P_{\mathrm{ext}}/P_1 = f/[r(f+2) - 2] = 5/(3 \times 7 - 2) = 5/19$, ולכן $P_{\mathrm{ext}} = (5/19)(554.3\,\text{kPa}) = 145.9\,\text{kPa}$.
+        wrongFeedback: >-
+          השתמשו ב-$Q = 0 \implies \tfrac{f}{2}(P_2 V_2 - P_1 V_1) = -P_{\mathrm{ext}}(V_2 - V_1)$ עם $P_2 = P_{\mathrm{ext}}$, $f = 5$ ו-$V_2 = 3V_1$.
+        commonWrong:
+          - value: 119.1
+            feedback: >-
+              זהו הלחץ הסופי באדיאבטה הכמו-סטטית, $P_1 \cdot 3^{-7/5} = 119.1\,\text{kPa}$. ההתפשטות כנגד עומס קבוע היא תהליך בלתי הפיך ואינה מצייתת ל-$PV^\gamma = \mathrm{const}$; היא נעצרת חמה יותר ב-$145.9\,\text{kPa}$.
+            misconception: MC-adiabatic-is-pv-gamma
+          - value: 184.8
+            feedback: >-
+              זהו הלחץ של התפשטות איזותרמית או התפשטות חופשית, $P_1/3 = 184.8\,\text{kPa}$. מכיוון שהגז מבצע עבודה כנגד $P_{\mathrm{ext}}$, הוא מתקרר ל-$315.8\,\text{K}$ ומתייצב ב-$145.9\,\text{kPa}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-4, OBJ-6.1-5]
+        prompt: >-
+          כל שלוש הדרכים אדיאבטיות ($Q = 0$) ומסתיימות ב-$36.0\,\text{L}$. כיצד הן מדורגות לפי העבודה המופקת $|\Won|$ ולפי הטמפרטורה הסופית $T_2$, ואילו דרכים מצייתות ל-$PV^\gamma = \mathrm{const}$?
+        choices:
+          - text: >-
+              $|\Won^{(\mathrm{I})}| > |\Won^{(\mathrm{II})}| > |\Won^{(\mathrm{III})}| = 0$, עם סדר טמפרטורות הפוך $T_2^{(\mathrm{I})} < T_2^{(\mathrm{II})} < T_2^{(\mathrm{III})} = 400\,\text{K}$; רק דרך ⁦(I)⁩ מצייתת ל-$PV^\gamma = \mathrm{const}$.
+            correct: true
+            feedback: >-
+              נכון. מאחר ש-$Q = 0$, מתקיים $\Delta U = C_V(T_2 - T_1) = \Won = -|\Won|$: כל ג'אול נוסף של עבודה מופקת מקרר את הגז עוד יותר. רק דרך ⁦(I)⁩ היא כמו-סטטית ($P_{\mathrm{ext}} = P$ לאורך כל הדרך), ולכן דרכים ⁦(II)⁩ ו-⁦(III)⁩ אינן מצייתות ל-$PV^\gamma = \mathrm{const}$ אף ש-$Q = 0$.
+          - text: >-
+              כל שלוש הדרכים מצייתות ל-$PV^\gamma = \mathrm{const}$ ומסתיימות ב-$T_2 = 257.8\,\text{K}$ משום שכולן התפשטויות מבודדות תרמית ($Q = 0$) עד $36.0\,\text{L}$.
+            feedback: >-
+              $Q = 0$ לבדו לעולם אינו גורר $PV^\gamma = \mathrm{const}$: הגזירה דורשת גם ש-$P_{\mathrm{ext}} = P$ בכל רגע. רק דרך ⁦(I)⁩ היא כמו-סטטית.
+            misconception: MC-adiabatic-is-pv-gamma
+          - text: >-
+              בהתפשטות החופשית ⁦(III)⁩ הגז מתקרר מתחת ל-$400\,\text{K}$ משום שגזים מתפשטים מאבדים תמיד מטמפרטורתם כשנפחם משולש.
+            feedback: >-
+              לתוך ריק, $P_{\mathrm{ext}} = 0 \implies \Won = 0$; יחד עם $Q = 0$, החוק הראשון כופה $\Delta U = 0$ ולכן $\Delta T = 0$ ($T_2^{(\mathrm{III})} = 400.0\,\text{K}$) בגז אידיאלי.
+            misconception: MC-free-expansion-cools
+          - text: >-
+              ההתפשטות כנגד עומס קבוע ⁦(II)⁩ מפיקה יותר עבודה מההתפשטות האיטית ⁦(I)⁩ משום שהגז דוחף כנגד לחץ סופי גבוה יותר ($145.9\,\text{kPa} > 119.1\,\text{kPa}$).
+            feedback: >-
+              לאורך דרך ⁦(I)⁩ הלחץ מתחיל ב-$554.3\,\text{kPa}$ ונשאר גבוה בהרבה מ-$145.9\,\text{kPa}$ לאורך רוב המהלך, כך שהוא מוסר $5913\,\text{J}$ של עבודה לעומת $3501\,\text{J}$ בלבד בדרך ⁦(II)⁩.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-6.1-2, OBJ-6.1-4, OBJ-6.1-5]
+        prompt: >-
+          עבור גז אידיאלי בעל $f$ דרגות חופש המתפשט אדיאבטית ($Q = 0$) מ-$(P_1, V_1, T_1)$ אל $V_2 = r V_1$ ($r > 1$), גזרו ביטויים סמליים עבור $T_2/T_1$ ועבור $\Won/(P_1 V_1)$ בכל שלוש הדרכים (⁦(I)⁩ אדיאבטה איטית, ⁦(II)⁩ שיווי משקל כנגד עומס קבוע ב-$r V_1$, ⁦(III)⁩ התפשטות חופשית). חשבו את $\Won^{(\mathrm{I})}$, $\Won^{(\mathrm{II})}$, $\Won^{(\mathrm{III})}$ ואת יתרון העבודה באחוזים של דרך ⁦(I)⁩ על פני דרך ⁦(II)⁩ עבור ההתפשטות הדו-אטומית שלעיל ($r = 3$). בדקו את שני הגבולות $r \to 1^+$ (הראו שדרכים ⁦(I)⁩ ו-⁦(II)⁩ מתלכדות בסדר ראשון ב-$\epsilon = r - 1$ ונפרדות בסדר שני) ו-$r \to \infty$ (הנגידו בין שתי הטמפרטורות הסופיות).
+        solution:
+          - kind: law
+            text: >-
+              החוק הראשון עם $Q = 0$: $\Delta U = \tfrac{f}{2}P_1 V_1(T_2/T_1 - 1) = \Won$. דרך ⁦(I)⁩: אדיאבטה כמו-סטטית $TV^{2/f} = \mathrm{const}$. דרך ⁦(II)⁩: $\Won = -P_{\mathrm{ext}}(V_2 - V_1)$ ושיווי משקל מכני $P_{\mathrm{ext}} V_2 = nRT_2$. דרך ⁦(III)⁩: $P_{\mathrm{ext}} = 0 \implies \Won = 0$.
+          - kind: manipulation
+            text: >-
+              דרך ⁦(I)⁩: $T_2^{(\mathrm{I})}/T_1 = r^{-2/f}$ ו-$\Won^{(\mathrm{I})}/(P_1 V_1) = \tfrac{f}{2}(r^{-2/f} - 1)$. דרך ⁦(II)⁩: נסמן $x = P_{\mathrm{ext}}/P_1$; שיווי משקל מכני נותן $T_2/T_1 = rx$, והמשוואה $\Delta U = \Won$ הופכת ל-$\tfrac{f}{2}(rx - 1) = -x(r - 1)$, כך ש-$x[r(f+2) - 2] = f$. מכאן $P_{\mathrm{ext}}/P_1 = f/[r(f+2) - 2]$, $T_2^{(\mathrm{II})}/T_1 = fr/[r(f+2) - 2]$, ו-$\Won^{(\mathrm{II})}/(P_1 V_1) = -x(r - 1) = -f(r - 1)/[r(f+2) - 2]$. דרך ⁦(III)⁩: $\Won^{(\mathrm{III})} = 0 \implies \Delta U = 0 \implies T_2^{(\mathrm{III})}/T_1 = 1$.
+          - kind: formula
+            text: >-
+              $\frac{T_2^{(\mathrm{I})}}{T_1} = r^{-2/f}, \; \frac{\Won^{(\mathrm{I})}}{P_1 V_1} = \frac{f}{2}\!\left(r^{-2/f} - 1\right) \qquad \frac{T_2^{(\mathrm{II})}}{T_1} = \frac{fr}{r(f+2) - 2}, \; \frac{\Won^{(\mathrm{II})}}{P_1 V_1} = -\frac{f(r - 1)}{r(f+2) - 2} \qquad \frac{T_2^{(\mathrm{III})}}{T_1} = 1, \; \Won^{(\mathrm{III})} = 0$
+          - kind: substitution
+            text: >-
+              עבור $f = 5$, $r = 3$, $P_1 V_1 = 6651.6\,\text{J}$: דרך ⁦(I)⁩ נותנת $T_2^{(\mathrm{I})} = 400 \times 3^{-0.4} = 257.8\,\text{K}$ ו-$\Won^{(\mathrm{I})} = \tfrac52(6651.6)(3^{-0.4} - 1) = -5913\,\text{J}$. דרך ⁦(II)⁩ נותנת $P_{\mathrm{ext}}/P_1 = 5/19$, $T_2^{(\mathrm{II})} = (15/19)(400) = 315.8\,\text{K}$, ו-$\Won^{(\mathrm{II})} = -(10/19)(6651.6) = -3501\,\text{J}$. דרך ⁦(III)⁩ נותנת $T_2^{(\mathrm{III})} = 400.0\,\text{K}$ ו-$\Won^{(\mathrm{III})} = 0$. האדיאבטה האיטית מפיקה $(5913.3/3500.8 - 1) \times 100\% = 68.9\%$ יותר עבודה מהעומס הקבוע.
+          - kind: limit
+            text: >-
+              עבור $r = 1 + \epsilon$ ($\epsilon \to 0^+$): פיתוח $r^{-2/f} = 1 - \tfrac{2}{f}\epsilon + \tfrac{f+2}{f^2}\epsilon^2 + O(\epsilon^3)$ נותן $\Won^{(\mathrm{I})}/(P_1 V_1) = -\epsilon + \tfrac{\gamma}{2}\epsilon^2 + O(\epsilon^3)$, ואילו $\Won^{(\mathrm{II})}/(P_1 V_1) = -\epsilon/(1 + \gamma\epsilon) = -\epsilon + \gamma\epsilon^2 + O(\epsilon^3)$. שתי הדרכים מתלכדות בסדר ראשון ($-P_1\Delta V$), בעוד אי-ההפיכות עולה במשולש חיובי מסדר שני $|\Won^{(\mathrm{I})}| - |\Won^{(\mathrm{II})}| \approx \tfrac12\gamma P_1 V_1\epsilon^2$. עבור $r \to \infty$: דרך ⁦(I)⁩ מתקררת עד $T_2^{(\mathrm{I})} \to 0$ ומפיקה את מלוא האנרגיה הפנימית ההתחלתית ($\Won^{(\mathrm{I})} \to -\tfrac{f}{2}P_1 V_1$), ואילו דרך ⁦(II)⁩ שואפת לרצפת טמפרטורה שונה מאפס $T_2^{(\mathrm{II})} \to \tfrac{f}{f+2}T_1 = \tfrac57(400) = 285.7\,\text{K}$ עם $\Won^{(\mathrm{II})} \to -\tfrac{f}{f+2}P_1 V_1$ (לכל היותר $2/(f+2) = 28.6\%$ מהאנרגיה הפנימית ההתחלתית).
+          - kind: units
+            text: >-
+              $r$, $f$ ו-$\gamma$ חסרי ממד; $[P_1 V_1] = \text{Pa}\cdot\text{m}^3 = \text{J}$, ולכן כל שלושת ערכי $\Won$ הם בג'אול ו-$T_2$ בקלווין.
+          - kind: result
+            text: >-
+              $\Won^{(\mathrm{I})} = -5913\,\text{J}$ ($257.8\,\text{K}$), $\Won^{(\mathrm{II})} = -3501\,\text{J}$ ($315.8\,\text{K}$), $\Won^{(\mathrm{III})} = 0$ ($400.0\,\text{K}$); דרך ⁦(I)⁩ מוסרת $68.9\%$ יותר עבודה מדרך ⁦(II)⁩, מתלכדת עמה עד סדר $O(\epsilon)$ כאשר $r \to 1^+$ וגוברת על רצפת הטמפרטורה שלה $\tfrac{f}{f+2}T_1$ כאשר $r \to \infty$.
+        rubric:
+          - text: >-
+              גזירת ביטויים סמליים ל-$T_2/T_1$ ול-$\Won/(P_1 V_1)$ בכל שלוש הדרכים באמצעות $f$ ו-$r$.
+            weight: 4
+          - text: >-
+              חישוב נכון של $\Won^{(\mathrm{I})} = -5913\,\text{J}$, $\Won^{(\mathrm{II})} = -3501\,\text{J}$, $\Won^{(\mathrm{III})} = 0$ ושל יתרון ה-$68.9\%$.
+            weight: 3
+          - text: >-
+              פיתוח שתי הדרכים עבור $r = 1 + \epsilon \to 1^+$ להוכחת התלכדות בסדר ראשון והפסד אי-הפיכות בסדר $O(\epsilon^2)$.
+            weight: 3
+          - text: >-
+              בדיקת הגבול $r \to \infty$ תוך הנגדת $T_2^{(\mathrm{I})} \to 0$ לרצפה $\tfrac{f}{f+2}T_1$, ואימות יחידות.
+            weight: 3
+
+  - id: Q-6-bagrut-3
+    type: bagrut
+    title: >-
+      דחיסה אדיאבטית פתאומית חד-שלבית מול דו-שלבית
+    prompt: >-
+      גליל מבודד תרמית ($Q = 0$) מכיל $n_{\mathrm{mol}} = 1.50\,\text{mol}$ של הליום ($f = 3$, $\gamma = 5/3$) בשיווי משקל ב-$P_1 = 100\,\text{kPa}$ וב-$T_1 = 300.0\,\text{K}$ ($P_1 V_1 = 3742\,\text{J}$, $V_1 = 37.42\,\text{L}$). אנו דוחסים את הגז עד ללחץ שיווי משקל סופי $P_2 = 400\,\text{kPa}$ ($\alpha = P_2/P_1 = 4$) בשלוש דרכים אדיאבטיות: ⁦(I)⁩ קפיצה ישירה לעומס חיצוני קבוע $P_{\mathrm{ext}} = 400\,\text{kPa}$ עד לשיווי משקל מכני; ⁦(II)⁩ שתי קפיצות פתאומיות עוקבות — תחילה $P_{\mathrm{ext},1} = 200\,\text{kPa}$ עד לשיווי משקל, ואז $P_{\mathrm{ext},2} = 400\,\text{kPa}$ עד לשיווי משקל; ו-⁦(III)⁩ דחיסה אדיאבטית כמו-סטטית איטית עד $400\,\text{kPa}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          מצאו את הטמפרטורה הסופית $T_f^{(\mathrm{I})}$ של ההליום לאחר הקפיצה החד-שלבית הישירה ⁦(I)⁩ אל $400\,\text{kPa}$, בקלווין.
+        answer: 660
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          עם $Q = 0$ ו-$P_2 = P_{\mathrm{ext}} = 4P_1$, מתקיים $T_f^{(\mathrm{I})}/T_1 = (f + 2\alpha)/(f + 2) = (3 + 8)/5 = 2.20$, ולכן $T_f^{(\mathrm{I})} = 2.20 \times 300.0 = 660.0\,\text{K}$.
+        wrongFeedback: >-
+          פתרו את $\Delta U = \tfrac32 n_{\mathrm{mol}}R(T_f - T_1) = -P_{\mathrm{ext}}(V_f - V_1)$ בעזרת $V_f = n_{\mathrm{mol}}RT_f/P_{\mathrm{ext}}$ ו-$P_{\mathrm{ext}} = 4P_1$.
+        commonWrong:
+          - value: 522.3
+            feedback: >-
+              זו הטמפרטורה של האדיאבטה הכמו-סטטית, $300 \times 4^{2/5} = 522.3\,\text{K}$. טריקה פתאומית אינה כמו-סטטית, ולכן $PV^\gamma = \mathrm{const}$ נכשל והעבודה שעברה דיסיפציה מחממת את הגז ל-$660.0\,\text{K}$.
+            misconception: MC-adiabatic-is-pv-gamma
+          - value: 1200
+            feedback: >-
+              $4T_1 = 1200\,\text{K}$ מניח נפח קבוע. כאן הבוכנה נעה פנימה אל $V_f = 20.58\,\text{L}$, מה שנותן $T_f^{(\mathrm{I})} = 660.0\,\text{K}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          מצאו את העבודה הכוללת $\Won^{(\mathrm{II})} = \Won^{(1)} + \Won^{(2)}$ הנעשית על ההליום במהלך הדחיסה הפתאומית הדו-שלבית ⁦(II)⁩ דרך $200\,\text{kPa}$, בג'אול.
+        answer: 5388
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          כל הכפלה של $P_{\mathrm{ext}}$ מכפילה את $T$ ב-$(3 + 4)/5 = 1.40$: $300.0 \to 420.0 \to 588.0\,\text{K}$. לכן $\Won^{(\mathrm{II})} = \Delta U = \tfrac32(3741.5)(1.96 - 1) = +5388\,\text{J}$ ($2245\,\text{J}$ בשלב 1 ועוד $3143\,\text{J}$ בשלב 2).
+        wrongFeedback: >-
+          הפעילו את נוסחת העומס הקבוע פעמיים (מ-$100$ אל $200\,\text{kPa}$, ואז מ-$200$ אל $400\,\text{kPa}$), והשתמשו ב-$\Won^{(\mathrm{II})} = C_V(T_f^{(\mathrm{II})} - T_1)$.
+        commonWrong:
+          - value: 6735
+            feedback: >-
+              זו העבודה החד-שלבית $\Won^{(\mathrm{I})} = +6735\,\text{J}$. פיצול הדחיסה ב-$200\,\text{kPa}$ מקטין את העבודה הנדרשת ל-$+5388\,\text{J}$.
+          - value: 4159
+            feedback: >-
+              זו העבודה של האדיאבטה הכמו-סטטית, $\Won^{(\mathrm{III})} = +4159\,\text{J}$. שתי קפיצות פתאומיות סופיות עדיין גורמות לדיסיפציה של עבודה עודפת, ועולות $+5388\,\text{J}$.
+            misconception: MC-adiabatic-is-pv-gamma
+          - value: -5388
+            feedback: >-
+              הסימן הפוך: ההליום נדחס, ולכן עבודה נעשית *על* הגז ו-$\Won^{(\mathrm{II})} > 0$ ($+5388\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-2, OBJ-6.1-4]
+        prompt: >-
+          השוו בין שלוש הדחיסות האדיאבטיות אל $P_2 = 400\,\text{kPa}$: ⁦(I)⁩ קפיצה אחת, ⁦(II)⁩ שתי קפיצות, ו-⁦(III)⁩ אדיאבטה כמו-סטטית. איזו טענה נכונה?
+        choices:
+          - text: >-
+              ככל שמספר השלבים גדל ($\mathrm{I} \to \mathrm{II} \to \mathrm{III}$), העבודה הנעשית על הגז קטנה ($6735 \to 5388 \to 4159\,\text{J}$), הטמפרטורה הסופית יורדת ($660 \to 588 \to 522\,\text{K}$), והנפח הסופי נעשה *קטן יותר* ($20.58 \to 18.33 \to 16.29\,\text{L}$).
+            correct: true
+            feedback: >-
+              נכון. קפיצות לחץ קטנות יותר יוצרות פחות דיסיפציה מכנית, כך שפחות עבודה מומרת לאנרגיה פנימית עודפת; סיום קר יותר באותו לחץ $400\,\text{kPa}$ גורם לגז לתפוס נפח קטן יותר $V_f = n_{\mathrm{mol}}RT_f/P_2$.
+          - text: >-
+              טריקת הבוכנה ישירות ל-$400\,\text{kPa}$ ⁦(I)⁩ דורשת פחות עבודה מדחיסה איטית ⁦(III)⁩ משום שהבוכנה נעצרת בנפח גדול יותר ($20.58\,\text{L}$ במקום $16.29\,\text{L}$).
+            feedback: >-
+              אף ש-$|\Delta V|$ קטן יותר ב-⁦(I)⁩, הבוכנה דוחפת במלוא $400\,\text{kPa}$ כבר מההתחלה במקום להעלות את הלחץ בהדרגה, מה שעולה $+6735\,\text{J}$ — $62\%$ יותר עבודה מהאדיאבטה האיטית ($+4159\,\text{J}$).
+            misconception: MC-slam-cheaper
+          - text: >-
+              כל שלוש הדרכים מסתיימות באותו נפח סופי ובאותה טמפרטורה סופית משום שכולן מתחילות ב-$(100\,\text{kPa}, 300\,\text{K})$, מקיימות $Q = 0$ ומסתיימות ב-$400\,\text{kPa}$.
+            feedback: >-
+              $Q = 0$ מקבע $\Delta U = \Won$, לא מצב סופי יחיד. מכיוון ש-$\Won$ תלויה באופן שבו מופעל הלחץ על הגבול, שלוש הדרכים נוחתות בשלוש טמפרטורות ובשלושה נפחים שונים.
+            misconception: MC-adiabatic-is-pv-gamma
+          - text: >-
+              הוספת שלב ביניים ב-$200\,\text{kPa}$ מגדילה את העבודה הכוללת משום שהבוכנה מאיצה ונעצרת פעמיים.
+            feedback: >-
+              דחיפה ב-$200\,\text{kPa}$ במהלך המחצית הראשונה של המהלך מונעת דחיפת-יתר של הגז ב-$400\,\text{kPa}$, ומורידה את העבודה הכוללת מ-$6735\,\text{J}$ ל-$5388\,\text{J}$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-6.1-2, OBJ-6.1-4]
+        prompt: >-
+          הכלילו ל-$n$ שלבי דחיסה אדיאבטית פתאומית שווי-יחס של גז אידיאלי בעל $f$ דרגות חופש מ-$(P_1, V_1, T_1)$ עד ללחץ סופי $P_f = \alpha P_1$ ($\alpha > 1$), כאשר כל שלב מכפיל את הלחץ החיצוני ב-$r = \alpha^{1/n}$ וממתין לשיווי משקל מכני. גזרו ביטויים מדויקים עבור $T_f^{(n)}/T_1$, $V_f^{(n)}/V_1$ ו-$\Won^{(n)}$ באמצעות $f$, $\alpha$, $n$ ו-$P_1 V_1$. חשבו את $(T_f, V_f, \Won)$ עבור $n = 1$, $n = 2$ ועבור האדיאבטה הכמו-סטטית בבעיית ההליום שלעיל. הוכיחו בקפדנות שבגבול $n \to \infty$ הדחיסה הבלתי הפיכה בת $n$ שלבים מתכנסת לחוק האדיאבטי הכמו-סטטי $T_f/T_1 = \alpha^{(\gamma - 1)/\gamma}$ ו-$P_f V_f^\gamma = P_1 V_1^\gamma$, ובדקו את הגבול $\alpha \to 1^+$.
+        solution:
+          - kind: law
+            text: >-
+              עבור שלב מבודד תרמית אחד ($Q = 0$) ממצב שיווי משקל $(P, V, T)$ כנגד לחץ חיצוני קבוע $P' = rP$ עד לשיווי משקל ($P_{\mathrm{final}} = rP$): $\Delta U = \tfrac{f}{2}(rP V' - PV) = -rP(V' - V)$ ו-$PV = n_{\mathrm{mol}}RT$.
+          - kind: manipulation
+            text: >-
+              כינוס איברי $V'$ נותן $(\tfrac{f}{2} + 1)rP V' = (\tfrac{f}{2} + r)PV$, כך שכל שלב מכפיל את $PV$ — ולכן את $T$ — בגורם המדויק $(f + 2r)/(f + 2)$ ומכפיל את $V$ ב-$(f + 2r)/[r(f + 2)]$. שרשור $n$ שלבים שווי-יחס עם $r = \alpha^{1/n}$ מעלה את מקדם הטמפרטורה בחזקת $n$, ואילו $V_f^{(n)}/V_1 = (T_f^{(n)}/T_1)/\alpha$. מכיוון ש-$Q = 0$ בכל שלב, מתקיים $\Won^{(n)} = \Delta U = \tfrac{f}{2}P_1 V_1(T_f^{(n)}/T_1 - 1)$.
+          - kind: formula
+            text: >-
+              $\frac{T_f^{(n)}}{T_1} = \left(\frac{f + 2\alpha^{1/n}}{f + 2}\right)^{\!n} \qquad \frac{V_f^{(n)}}{V_1} = \frac{1}{\alpha}\left(\frac{f + 2\alpha^{1/n}}{f + 2}\right)^{\!n} \qquad \Won^{(n)} = \frac{f}{2}P_1 V_1\!\left[\left(\frac{f + 2\alpha^{1/n}}{f + 2}\right)^{\!n} - 1\right]$
+          - kind: substitution
+            text: >-
+              עבור הליום ($f = 3$, $\alpha = 4$, $P_1 V_1 = 3741.5\,\text{J}$, $V_1 = 37.42\,\text{L}$): ב-$n = 1$ מקבלים $T_f = 300(11/5) = 660.0\,\text{K}$, $V_f = 0.55 V_1 = 20.58\,\text{L}$, $\Won^{(1)} = +6735\,\text{J}$. ב-$n = 2$ ($r = 2$) מקבלים $T_f = 300(7/5)^2 = 588.0\,\text{K}$, $V_f = 0.49 V_1 = 18.33\,\text{L}$, $\Won^{(2)} = +5388\,\text{J}$. באדיאבטה הכמו-סטטית ($n \to \infty$): $T_f = 300 \times 4^{2/5} = 522.3\,\text{K}$, $V_f = 37.42 \times 4^{-3/5} = 16.29\,\text{L}$, $\Won^{(\infty)} = +4159\,\text{J}$.
+          - kind: limit
+            text: >-
+              כאשר $n \to \infty$, מתקיים $\alpha^{1/n} = e^{(\ln\alpha)/n} = 1 + \dfrac{\ln\alpha}{n} + O(n^{-2})$, ולכן $\dfrac{f + 2\alpha^{1/n}}{f + 2} = 1 + \dfrac{2\ln\alpha}{(f + 2)n} + O(n^{-2})$. העלאה בחזקת $n$ נותנת $\lim_{n \to \infty} T_f^{(n)}/T_1 = \exp\!\left(\dfrac{2\ln\alpha}{f + 2}\right) = \alpha^{2/(f + 2)} = \alpha^{(\gamma - 1)/\gamma}$ (בעזרת $\gamma = (f+2)/f$). בהתאמה $V_f/V_1 \to \alpha^{-1 + (\gamma - 1)/\gamma} = \alpha^{-1/\gamma}$, כלומר $P_f V_f^\gamma = P_1 V_1^\gamma$: האדיאבטה הכמו-סטטית מתקבלת ללא מעגליות כגבול אינסוף הצעדים של דחיסות בלתי הפיכות כנגד עומס קבוע. עבור $\alpha \to 1^+$, מתקיים $T_f^{(n)} \to T_1$, $V_f^{(n)} \to V_1$ ו-$\Won^{(n)} \to 0$ לכל $n$.
+          - kind: units
+            text: >-
+              $f$, $\alpha$, $n$, $T_f/T_1$ ו-$V_f/V_1$ חסרי ממד; $[P_1 V_1] = \text{J}$, ולכן $\Won^{(n)}$ בג'אול.
+          - kind: result
+            text: >-
+              $T_f^{(n)}/T_1 = [(f + 2\alpha^{1/n})/(f + 2)]^n$ ו-$\Won^{(n)} = \tfrac{f}{2}P_1 V_1(T_f^{(n)}/T_1 - 1)$, שנותנים $(660\,\text{K}, 20.58\,\text{L}, +6735\,\text{J})$ ב-$n = 1$, $(588\,\text{K}, 18.33\,\text{L}, +5388\,\text{J})$ ב-$n = 2$, ומתכנסים לאדיאבטה הכמו-סטטית $(522.3\,\text{K}, 16.29\,\text{L}, +4159\,\text{J})$ עם $PV^\gamma = \mathrm{const}$ כאשר $n \to \infty$.
+        rubric:
+          - text: >-
+              גזירת מקדם הטמפרטורה של שלב בודד $(f + 2r)/(f + 2)$ מתוך $\Delta U = -rP(V' - V)$ ושרשור $n$ שלבים.
+            weight: 4
+          - text: >-
+              חישוב מדויק של $(T_f, V_f, \Won)$ עבור $n = 1$, $n = 2$ ועבור האדיאבטה הכמו-סטטית.
+            weight: 3
+          - text: >-
+              לקיחה קפדנית של הגבול $n \to \infty$ באמצעות $\alpha^{1/n} = 1 + (\ln\alpha)/n + O(n^{-2})$ לשחזור $\alpha^{(\gamma - 1)/\gamma}$ ו-$PV^\gamma = \mathrm{const}$.
+            weight: 4
+          - text: >-
+              בדיקת הגבול $\alpha \to 1^+$ ועקביות ממדית.
+            weight: 2
+
+  - id: Q-6-bagrut-4
+    type: bagrut
+    title: >-
+      הסעה אטמוספירית יבשה ותהליכים פוליטרופיים
+    prompt: >-
+      התייחסו לאוויר היבש של כדור הארץ כאל גז אידיאלי דו-אטומי ($f = 5$, $\gamma = 7/5$, מסה מולרית $M = 28.97\,\text{g/mol}$, $g = 9.81\,\text{m/s}^2$). גוש אוויר העולה לאט מספיק כדי להישאר בשיווי משקל מכני עם האטמוספירה ההידרוסטטית שסביבו ($\mathrm{d}P/\mathrm{d}z = -\rho g$) עוקב אחר אדיאבטה כמו-סטטית ($PV^\gamma = \mathrm{const}$) כשהוא יבש ומבודד, או אחר עקומה פוליטרופית $PV^n = \mathrm{const}$ ($1 < n < \gamma$) כאשר חימום קרינתי או כמוס חלקי נכנס במהלך העלייה. כדי למדל את הענף הפוליטרופי כמותית, בחנו $n_{\mathrm{mol}} = 2.00\,\text{mol}$ של אוויר יבש המתחילים ב-$T_1 = 300.0\,\text{K}$ וב-$V_1 = 50.0\,\text{L}$ ($P_1 = 99.8\,\text{kPa}$, $P_1 V_1 = 4989\,\text{J}$) ומתפשטים באופן כמו-סטטי לאורך $PV^{1.20} = \mathrm{const}$ עד $V_2 = 100.0\,\text{L}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-2, OBJ-6.1-3]
+        prompt: >-
+          חשבו את קצב הצינון האדיאבטי היבש $\Gamma_d = -\mathrm{d}T/\mathrm{d}z = g/c_p$ של האוויר היבש בכדור הארץ ($f = 5$, $M = 28.97\,\text{g/mol}$, $g = 9.81\,\text{m/s}^2$), ב-$\text{K/km}$.
+        answer: 9.77
+        unit: K/km
+        tolerance: 0.02
+        correctFeedback: >-
+          $C_{P,m} = \tfrac72 R = 29.10\,\text{J}/(\text{mol}\cdot\text{K})$, ולכן $c_p = C_{P,m}/M = 1004.5\,\text{J}/(\text{kg}\cdot\text{K})$ ו-$\Gamma_d = g/c_p = 9.81 / 1004.5 = 9.77 \times 10^{-3}\,\text{K/m} = 9.77\,\text{K/km}$.
+        wrongFeedback: >-
+          חשבו את $c_p = C_{P,m}/M = \tfrac{f+2}{2}R/M$ עם $M = 0.02897\,\text{kg/mol}$, ואז חשבו $(g/c_p) \times 1000\,\text{m/km}$.
+        commonWrong:
+          - value: 13.67
+            feedback: >-
+              בחישוב זה נעשה שימוש ב-$c_v = \tfrac52 R/M$ במקום ב-$c_p = \tfrac72 R/M$. גוש האוויר העולה מתפשט כנגד לחץ סביבתי יורד, ולכן מאזן האנרגיה שלו מביא לידי ביטוי את $c_p = c_v + R/M$ ומקטין את קצב הצינון עם הגובה ל-$9.77\,\text{K/km}$.
+            misconception: MC-cp-equals-cv
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          חשבו את העבודה $\Won$ הנעשית על דגימת האוויר בת $2.00\,\text{mol}$ במהלך ההתפשטות הפוליטרופית הכמו-סטטית ($n = 1.20$) מ-$50.0\,\text{L}$ עד $100.0\,\text{L}$, בג'אול.
+        answer: -3229
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          לאורך $PV^n = \mathrm{const}$ ($n \ne 1$), מתקיים $\Won = \dfrac{P_2 V_2 - P_1 V_1}{n - 1} = \dfrac{P_1 V_1}{n - 1}\big[(V_1/V_2)^{n - 1} - 1\big] = \dfrac{4988.7}{0.20}(2^{-0.20} - 1) = -3229\,\text{J}$.
+        wrongFeedback: >-
+          בצעו אינטגרציה $\Won = -\int_{V_1}^{V_2} P_1(V_1/V)^n\,\mathrm{d}V = \dfrac{P_1 V_1}{n - 1}\big[(V_1/V_2)^{n - 1} - 1\big]$ עם $n = 1.20$ ו-$V_2/V_1 = 2$.
+        commonWrong:
+          - value: 3229
+            feedback: >-
+              הסימן הפוך: גוש האוויר מתפשט מ-$50.0\,\text{L}$ ל-$100.0\,\text{L}$ ומבצע עבודה על האוויר שסביבו, ולכן $\Won < 0$ ($-3229\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+          - value: -3458
+            feedback: >-
+              זו העבודה האיזותרמית $-P_1 V_1\ln 2 = -3458\,\text{J}$ ($n = 1$). מכיוון ש-$n = 1.20 > 1$, הלחץ יורד מהר יותר מאשר על איזותרמה, ומתקבל $\Won = -3229\,\text{J}$.
+          - value: -3020
+            feedback: >-
+              זו העבודה האדיאבטית היבשה ($n = \gamma = 1.40$, $-3020\,\text{J}$). ב-$n = 1.20$ העקומה נמצאת בין האיזותרמה לבין האדיאבטה, ונותנת $-3229\,\text{J}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-4]
+        prompt: >-
+          במהלך העלייה הפוליטרופית האיטית עם $n = 1.20$ שלעיל, גוש האוויר מתקרר מ-$300.0\,\text{K}$ ל-$261.2\,\text{K}$ תוך קליטת $Q = +1614\,\text{J}$ של חום מסביבה חמה יותר (או מאדים מתעבים) על פני הפרש טמפרטורות סופי. איזו טענה מדויקת פיזיקלית?
+        choices:
+          - text: >-
+              קיבול החום הפוליטרופי שלו $C_n = Q/\Delta T$ הוא *שלילי* ($-41.6\,\text{J/K}$) משום שעבודת ההתפשטות ($3229\,\text{J}$) עולה על החום הנקלט ($1614\,\text{J}$); יתרה מזו, זרימת חום על פני הפרש טמפרטורות סופי הופכת את העלייה לתהליך בלתי הפיך אף שהיא איטית וכמו-סטטית.
+            correct: true
+            feedback: >-
+              נכון. עבור $1 < n < \gamma$, גוש האוויר מתקרר גם כשחום נכנס אליו משום ש-$|\Won| > Q > 0$, מה שהופך את $C_n$ לשלילי. ו"איטי" מבטיח שיווי משקל מכני כמו-סטטי, לא הפיכות: אי אפשר להפוך מעבר חום על פני $\Delta T$ סופי בלי להשאיר עקבות.
+          - text: >-
+              מכיוון שגוש האוויר עולה לאט מספיק כדי להישאר בשיווי משקל מכני בכל גובה, התהליך הוא אוטומטית גם הפיך וגם כמו-סטטי.
+            feedback: >-
+              כמו-סטטיות היא תנאי הכרחי אך לא מספיק להפיכות: זרימת חום איטית על פני הפרש טמפרטורות סופי (או תנועה איטית עם חיכוך) היא עדיין תהליך בלתי הפיך.
+            misconception: MC-slow-is-reversible
+          - text: >-
+              קיבול חום שלילי $C_n < 0$ מפר את החוק הראשון של התרמודינמיקה, ולכן שום גז אידיאלי אינו יכול לעקוב אחר פוליטרופה עם $1 < n < \gamma$.
+            feedback: >-
+              $C_n$ הוא יחס *תלוי-מסלול* $\dbar Q/\mathrm{d}T$, ולא תכונת מצב כמו $C_V > 0$. בכל פעם שגז מתפשט מבצע יותר עבודה מהחום שהוא קולט, $\dbar Q > 0$ מלווה ב-$\mathrm{d}T < 0$ בהתאמה מלאה לחוק הראשון.
+          - text: >-
+              מכיוון שלגוש האוויר אין גליל מוצק או בוכנה, הוא אינו יכול לבצע עבודת גבול ולכן מציית ל-$PV^\gamma = \mathrm{const}$ ללא תלות בחילופי חום.
+            feedback: >-
+              האוויר הסביבתי ממלא בדיוק את תפקיד הלחץ החיצוני $P_{\mathrm{ext}} = P(z)$ על הגבול הנייד של הגוש, וחילופי חום מעבירים את הגוש מיד מ-$PV^\gamma = \mathrm{const}$ אל $PV^n = \mathrm{const}$ עם $n < \gamma$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-6.1-1, OBJ-6.1-2, OBJ-6.1-3]
+        prompt: >-
+          ⁦(i)⁩ החל מ-$T^\gamma P^{1 - \gamma} = \mathrm{const}$, חוק הגזים האידיאליים $P = \rho R T / M$ והאיזון ההידרוסטטי $\mathrm{d}P/\mathrm{d}z = -\rho g$, גזרו את קצב הצינון האדיאבטי היבש $-\mathrm{d}T/\mathrm{d}z = g/c_p$ (כאשר $c_p = C_{P,m}/M$), ורשמו את קצב הצינון עם הגובה המתאים לפוליטרופה כללית $PV^n = \mathrm{const}$. ⁦(ii)⁩ עבור $n_{\mathrm{mol}}$ מול של גז אידיאלי לאורך פוליטרופה כמו-סטטית $PV^n = \mathrm{const}$ ($n \ne 1$), גזרו את קיבול החום הפוליטרופי $C_n = (\dbar Q/\mathrm{d}T)_{\mathrm{poly}} = C_V + \dfrac{n_{\mathrm{mol}}R}{1 - n}$, וחשבו את $C_n$, $\Delta U$ ו-$Q$ עבור ההתפשטות ב-$n = 1.20$ שלעיל. ⁦(iii)⁩ בדקו את כל ארבעת הגבולות המוכרים $n \to 0$, $n \to 1$, $n \to \gamma$ ו-$n \to \infty$ (וכן $g \to 0$ עבור קצב הצינון עם הגובה).
+        solution:
+          - kind: law
+            text: >-
+              איזון הידרוסטטי $\mathrm{d}P/\mathrm{d}z = -\rho g$ עם $\rho = PM/(RT)$; החוק הראשון הכמו-סטטי $\dbar Q = C_V\,\mathrm{d}T + P\,\mathrm{d}V$; חוק הגזים האידיאליים $PV = n_{\mathrm{mol}}RT$; פוליטרופה $PV^n = \mathrm{const}$ (שנותנת $T^n P^{1 - n} = \mathrm{const}$).
+          - kind: manipulation
+            text: >-
+              ⁦(i)⁩ לקיחת לוגריתם של $T^\gamma P^{1 - \gamma} = \mathrm{const}$ וגזירה לפי $z$ נותנות $\dfrac{\gamma}{T}\dfrac{\mathrm{d}T}{\mathrm{d}z} + \dfrac{1 - \gamma}{P}\dfrac{\mathrm{d}P}{\mathrm{d}z} = 0$, ולכן $\dfrac{\mathrm{d}T}{\mathrm{d}z} = \dfrac{\gamma - 1}{\gamma}\dfrac{T}{P}\left(-\dfrac{PMg}{RT}\right) = -\dfrac{\gamma - 1}{\gamma}\dfrac{Mg}{R}$. מאחר ש-$C_{P,m} = \dfrac{\gamma R}{\gamma - 1}$ ו-$c_p = C_{P,m}/M$, מתקבל בפשטות $-\mathrm{d}T/\mathrm{d}z = g/c_p$. החלפת $\gamma$ ב-$n$ לאורך $T^n P^{1 - n} = \mathrm{const}$ נותנת $-\mathrm{d}T/\mathrm{d}z = \dfrac{n - 1}{n}\dfrac{Mg}{R}$. ⁦(ii)⁩ גזירת $PV^n = \mathrm{const}$ נותנת $V\,\mathrm{d}P + nP\,\mathrm{d}V = 0$, ואילו גזירת $PV = n_{\mathrm{mol}}RT$ נותנת $V\,\mathrm{d}P + P\,\mathrm{d}V = n_{\mathrm{mol}}R\,\mathrm{d}T$. חיסור שתי המשוואות מסלק את $V\,\mathrm{d}P$: $(1 - n)P\,\mathrm{d}V = n_{\mathrm{mol}}R\,\mathrm{d}T$, ולכן לכל $n \ne 1$ מתקיים $P\,\mathrm{d}V = \dfrac{n_{\mathrm{mol}}R}{1 - n}\,\mathrm{d}T$. הצבה לתוך $\dbar Q = C_V\,\mathrm{d}T + P\,\mathrm{d}V$ מניבה $C_n = C_V + \dfrac{n_{\mathrm{mol}}R}{1 - n}$.
+          - kind: formula
+            text: >-
+              $-\frac{\mathrm{d}T}{\mathrm{d}z}\bigg|_{\mathrm{ad}} = \frac{g}{c_p} \qquad -\frac{\mathrm{d}T}{\mathrm{d}z}\bigg|_{\mathrm{poly}} = \frac{n - 1}{n}\frac{Mg}{R} \qquad C_n = C_V + \frac{n_{\mathrm{mol}}R}{1 - n} = C_V\frac{n - \gamma}{n - 1}$
+          - kind: substitution
+            text: >-
+              עבור אוויר יבש ($f = 5$, $M = 0.02897\,\text{kg/mol}$, $g = 9.81\,\text{m/s}^2$): $g/c_p = 9.77\,\text{K/km}$, ואילו ב-$n = 1.20$ קצב הצינון הפוליטרופי יורד ל-$\tfrac{0.20}{1.20}(Mg/R) = 5.70\,\text{K/km}$ (קרוב לטרופוספירה הלחה הממשית). עבור $n_{\mathrm{mol}} = 2.00\,\text{mol}$, $C_V = 5R = 41.57\,\text{J/K}$ ו-$n = 1.20$: $C_{1.20} = 5R + 2R/(-0.20) = -5R = -41.57\,\text{J/K}$. עם $T_2 = 300.0 \times 2^{-0.20} = 261.2\,\text{K}$ ($\Delta T = -38.83\,\text{K}$): $\Delta U = C_V\Delta T = -1614\,\text{J}$ ו-$Q = C_{1.20}\Delta T = +1614\,\text{J}$, ובבדיקה $Q + \Won = 1614.5 - 3228.9 = -1614.4\,\text{J} = \Delta U$.
+          - kind: limit
+            text: >-
+              נבדוק את כל ארבעת הגבולות הפוליטרופיים של $C_n = C_V + n_{\mathrm{mol}}R/(1 - n)$: (1) $n \to 0$ (איזוברה): $C_0 = C_V + n_{\mathrm{mol}}R = C_P$ (יחס מאייר). (2) $n \to 1$ (איזותרמה): $|C_n| \to \infty$ (חום זורם ב-$\mathrm{d}T = 0$, וקצב הצינון עם הגובה שואף ל-$0$). (3) $n \to \gamma = 1 + n_{\mathrm{mol}}R/C_V$ (אדיאבטה כמו-סטטית): $1 - \gamma = -n_{\mathrm{mol}}R/C_V$, ולכן $C_\gamma = C_V - C_V = 0$ זהותית ($Q = 0$). (4) $n \to \pm\infty$ (איזוכורה): $n_{\mathrm{mol}}R/(1 - n) \to 0$, ולכן $C_\infty = C_V$. כמו כן עבור קצב הצינון עם הגובה, $g \to 0$ מבטל את הריבוד ההידרוסטטי של הלחץ ולכן $-\mathrm{d}T/\mathrm{d}z \to 0$.
+          - kind: units
+            text: >-
+              $[g/c_p] = (\text{m/s}^2)/(\text{m}^2/(\text{s}^2\cdot\text{K})) = \text{K/m}$ (כפול $1000$ מתקבל $\text{K/km}$); $[C_V] = [n_{\mathrm{mol}}R/(1 - n)] = \text{J/K}$ משום ש-$n$ חסר ממד.
+          - kind: result
+            text: >-
+              קצב הצינון האדיאבטי היבש $-\mathrm{d}T/\mathrm{d}z = g/c_p = 9.77\,\text{K/km}$; קיבול החום הפוליטרופי $C_n = C_V + n_{\mathrm{mol}}R/(1 - n)$, השווה ל-$-41.6\,\text{J/K}$ ב-$n = 1.20$ (ונותן $\Delta U = -1614\,\text{J}$, $Q = +1614\,\text{J}$) ומשחזר את $C_P$, $\pm\infty$, $0$ ו-$C_V$ ב-$n \to 0, 1, \gamma, \infty$.
+        rubric:
+          - text: >-
+              גזירה נקייה של $-\mathrm{d}T/\mathrm{d}z = g/c_p$ מתוך $T^\gamma P^{1 - \gamma} = \mathrm{const}$, איזון הידרוסטטי ו-$P = \rho RT/M$, והרחבה ל-$n$ כללי.
+            weight: 4
+          - text: >-
+              גזירת $C_n = C_V + n_{\mathrm{mol}}R/(1 - n)$ באמצעות סילוק $V\,\mathrm{d}P$ בין $PV^n = \mathrm{const}$ ל-$PV = n_{\mathrm{mol}}RT$.
+            weight: 4
+          - text: >-
+              חישוב $C_{1.20} = -41.6\,\text{J/K}$, $\Delta U = -1614\,\text{J}$ ו-$Q = +1614\,\text{J}$ ואימות סגירת החוק הראשון עם $\Won = -3229\,\text{J}$.
+            weight: 2
+          - text: >-
+              בדיקת כל ארבעת הגבולות המוכרים $n \to 0, 1, \gamma, \infty$ (וכן $g \to 0$) ואישור עקביות ממדית.
+            weight: 3
