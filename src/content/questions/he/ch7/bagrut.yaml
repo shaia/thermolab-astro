@@ -1,0 +1,513 @@
+# שאלות החזרה של מודול 07 (ברמת בחינה, 25 נקודות כל אחת, >= 13 נקודות פתוחות, סעיף אחרון פתוח עם
+# בדיקת גבולות ומחוון). מבוססות ומרחיבות את 07-second-law-problems.md של ThermoLab:
+#   Q-7-bagrut-1: חסמים על תחנת כוח קיטורית, כשל המעבה המקורר, אמת המידה של קורזון–אלבורן
+#   Q-7-bagrut-2: מנוע אנדו-הפיך, אי-שוויון קלאוזיוס, עבודה אבודה לפי גואי–סטודולה, התנהגות בפער קטן
+#   Q-7-bagrut-3: שני גושים סופיים זהים — מגע תרמי ישיר מול מנוע קרנו הפיך
+#   Q-7-bagrut-4: מנוע אוטו אידיאלי, מאזן אנטרופיה, טמפרטורות הממוצע הלוגריתמי
+# כל ערך מספרי אומת מול src/physics/engines.ts.
+lang: he
+chapter: 7
+questions:
+  - id: Q-7-bagrut-1
+    type: bagrut
+    title: >-
+      חסמים על תחנת כוח קיטורית ממשית
+    prompt: >-
+      תחנת כוח קיטורית קולטת חום בקצב $\dot{Q}_h = 2.40\,\text{GW}$ מדוד בטמפרטורה $T_h = 811\,\text{K}$ ופולטת חום שיורי למעבה המקורר במי נהר בטמפרטורה $T_c = 311\,\text{K}$. בפעולה מתמדת התחנה מספקת הספק חשמלי ממשי של $\dot{W}_{\mathrm{act}} = 0.95\,\text{GW}$. מהנדס מציע להעלות את ההספק נטו באמצעות יחידת קירור שתצנן את המעבה אל $T_c' = 280\,\text{K}$, כאשר יחידת הקירור עצמה פולטת את החום השיורי שלה לנהר ב-$T_c = 311\,\text{K}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-7.1-4]
+        prompt: >-
+          חשבו את ההספק המרבי האפשרי $\dot{W}_{\max}$ שמותר על פי משפט קרנו למנוע מחזורי הפועל בין $T_h = 811\,\text{K}$ ל-$T_c = 311\,\text{K}$ עם $\dot{Q}_h = 2.40\,\text{GW}$, בגיגה-ואט ($\text{GW}$).
+        answer: 1.48
+        unit: GW
+        tolerance: 0.02
+        correctFeedback: >-
+          $\eta_C = 1 - T_c/T_h = 1 - 311/811 = 0.6165$, ולכן $\dot{W}_{\max} = \dot{Q}_h \eta_C = (2.40\,\text{GW})(0.6165) = 1.48\,\text{GW}$.
+        wrongFeedback: >-
+          חשבו את $\eta_C = 1 - T_c/T_h$ בטמפרטורות קלווין, ואחר כך הכפילו ב-$\dot{Q}_h = 2.40\,\text{GW}$.
+        commonWrong:
+          - value: 0.617
+            feedback: >-
+              זו נצילות קרנו חסרת הממד $\eta_C = 0.617$; הכפילו ב-$\dot{Q}_h = 2.40\,\text{GW}$ כדי לקבל $\dot{W}_{\max} = 1.48\,\text{GW}$.
+          - value: 2.23
+            feedback: >-
+              אל תמירו לצלזיוס: $1 - 38/538 = 0.929$ נותן $2.23\,\text{GW}$, וזה אינו תקף. נוסחת קרנו דורשת טמפרטורות קלווין מוחלטות ($311\,\text{K}$ ו-$811\,\text{K}$).
+            misconception: MC-celsius-in-carnot
+          - value: 0.92
+            feedback: >-
+              $0.920\,\text{GW}$ הוא קצב החום המינימלי הנפלט אל המעבה ($\dot{Q}_h T_c/T_h$), ולא ההספק המסופק ($\dot{W}_{\max} = 2.40 - 0.92 = 1.48\,\text{GW}$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-7.1-2, OBJ-7.1-4]
+        prompt: >-
+          התחנה הממשית מספקת בפועל $\dot{W}_{\mathrm{act}} = 0.95\,\text{GW}$ (נצילות בפועל של $\eta_{\mathrm{act}} = 0.95/2.40 = 0.396$). חשבו את הקצב $\dot{Q}_c$ שבו היא פולטת חום שיורי אל המעבה, בגיגה-ואט ($\text{GW}$).
+        answer: 1.45
+        unit: GW
+        tolerance: 0.02
+        correctFeedback: >-
+          לאורך כל מחזור מתמיד $\Delta U = 0$, ולכן לפי החוק הראשון $\dot{Q}_c = \dot{Q}_h - \dot{W}_{\mathrm{act}} = 2.40 - 0.95 = 1.45\,\text{GW}$.
+        wrongFeedback: >-
+          בפעולה מחזורית מתמדת, שימור האנרגיה דורש $\dot{Q}_h = \dot{W}_{\mathrm{act}} + \dot{Q}_c$.
+        commonWrong:
+          - value: 0.92
+            feedback: >-
+              $0.920\,\text{GW}$ הוא קצב פליטת החום של מנוע קרנו אידיאלי המספק $1.48\,\text{GW}$. מאחר שהתחנה הממשית מספקת רק $0.95\,\text{GW}$, יתרת $2.40 - 0.95 = 1.45\,\text{GW}$ חייבת להיכנס אל המעבה.
+          - value: 0.396
+            feedback: >-
+              $0.396$ היא הנצילות הממשית חסרת הממד $\dot{W}_{\mathrm{act}}/\dot{Q}_h$; קצב החום השיורי הוא $\dot{Q}_c = \dot{Q}_h - \dot{W}_{\mathrm{act}} = 1.45\,\text{GW}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-7.1-1, OBJ-7.1-2, OBJ-7.1-3]
+        prompt: >-
+          בלי לחשב שום מספר, מדוע הצעת המעבה המקורר של המהנדס **לעולם לא תוכל** לספק יותר הספק נטו ממנוע הפיך יחיד הפועל ישירות בין $811\,\text{K}$ ל-$311\,\text{K}$?
+        choices:
+          - text: >-
+              הקפת הטורבינה ויחידת הקירור יחד בקופסה מקווקוות אחת יוצרת מנוע מחזורי יחיד שמחליף חום רק עם הדוד ב-$811\,\text{K}$ ועם הנהר ב-$311\,\text{K}$, ולכן משפט קרנו (הנובע מניסוחי קלווין וקלאוזיוס) חוסם את הנצילות נטו שלו ב-$1 - 311/811$.
+            correct: true
+            feedback: >-
+              נכון. המעבה המצונן ב-$280\,\text{K}$ הוא רכיב פנימי לחלוטין במכונה המורכבת; מחוץ לקופסה קיימים רק מאגרי החום ב-$811\,\text{K}$ וב-$311\,\text{K}$, ולכן שום תכסיס פנימי אינו יכול לעקוף את $\eta_C(811\,\text{K}, 311\,\text{K})$.
+          - text: >-
+              משום שהחוק הראשון של התרמודינמיקה אוסר לנתב חלק מעבודת הציר של הטורבינה בחזרה למקרר עזר.
+            feedback: >-
+              שימור האנרגיה מאפשר לנתב עבודה פנימית בחופשיות; החוק השני (משפט קרנו) הוא שמונע מן המכונה המורכבת לעבור את $1 - 311/811$.
+          - text: >-
+              משום שלכל מקרר יש מקדם ביצועים קטן מ-$1$, ולכן הוצאת כל כמות חום מן המעבה עולה יותר עבודה מן החום שהוסר.
+            feedback: >-
+              למקרר בין $280\,\text{K}$ ל-$311\,\text{K}$ יש מקדם ביצועים אידיאלי $\mathrm{COP}_R = 280/(311 - 280) = 9.03 \gg 1$. אפילו עם $\mathrm{COP}_R$ גדול מאוד, העבודה הנוספת לקירור המעבה עדיין שווה לתוספת עבודת הטורבינה או גדולה ממנה.
+            misconception: MC-cop-below-one
+          - text: >-
+              משום שמים קופאים סביב $273\,\text{K}$, ואילו החלפת הקיטור בהליום הייתה מאפשרת למעבה המקורר להשתלם.
+            feedback: >-
+              משפט קרנו אינו תלוי כלל בחומר העבודה; טיעון הקופסה המורכבת פוסל רווח נטו עבור הליום, קיטור או כל זורם אחר.
+            misconception: MC-carnot-depends-on-substance
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-7.1-1, OBJ-7.1-3, OBJ-7.1-4]
+        prompt: >-
+          (1) בחנו כמותית את הצעת המהנדס עבור $(T_h, T_c, T_c')$ כלליים המקיימים $T_h > T_c > T_c'$: גזרו את תוספת ההספק המרבית $\Delta\dot{W}_{\mathrm{eng}}$ שמרוויח מנוע אידיאלי הפועל מול $T_c'$ במקום $T_c$, את מקדם הביצועים $\mathrm{COP}_R$ של מקרר אידיאלי, ואת ההספק המינימלי $\dot{W}_{\mathrm{fridge,min}}$ הנדרש לפליטת עומס החום של המעבה אל $T_c$. הראו ביטול מדויק עבור טורבינה אידיאלית, ואז חשבו את $\mathrm{COP}_R$, $\Delta\dot{W}_{\mathrm{eng}}$ ו-$\dot{W}_{\mathrm{fridge,min}}$ עבור $T_h = 811\,\text{K}$, $T_c = 311\,\text{K}$, $T_c' = 280\,\text{K}$, תוך השוואת עומס המעבה האידיאלי לעומס התחנה הממשית $\dot{Q}_c = 1.45\,\text{GW}$. (2) חשבו את נצילות קורזון–אלבורן $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h}$ עבור תחנה זו, השוו אותה אל $\eta_{\mathrm{act}} = 0.396$ ואל $\eta_C = 0.617$, והסבירו מה $\eta_{\mathrm{CA}}$ מלמדת ומה אינה מלמדת. (3) בדקו את הגבולות $T_c \to T_h$ ו-$T_c \to 0^+$.
+        solution:
+          - kind: law
+            text: >-
+              נצילות קרנו $\eta_C = 1 - T_c/T_h$; מקדם הביצועים של מקרר אידיאלי $\mathrm{COP}_R = \dot{Q}_c'/\dot{W}_{\mathrm{fridge,min}} = T_c'/(T_c - T_c')$; נצילות קורזון–אלבורן בהספק מרבי $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h}$.
+          - kind: manipulation
+            text: >-
+              הורדת הטמפרטורה של המאגר הקר במנוע הפיך מ-$T_c$ אל $T_c'$ מעלה את ההספק המרבי שלו ב-$\Delta\dot{W}_{\mathrm{eng}} = \dot{Q}_h\big[(1 - T_c'/T_h) - (1 - T_c/T_h)\big] = \dot{Q}_h(T_c - T_c')/T_h$. בטמפרטורת מאגר קר $T_c'$, מנוע הפיך זה פולט $\dot{Q}_{c,\mathrm{id}}' = \dot{Q}_h(T_c'/T_h)$. שאיבת עומס חום זה מ-$T_c'$ מעלה אל $T_c$ דורשת לפחות $\dot{W}_{\mathrm{fridge,min}}^{\mathrm{id}} = \dot{Q}_{c,\mathrm{id}}'/\mathrm{COP}_R = \dot{Q}_h(T_c'/T_h)\cdot(T_c - T_c')/T_c' = \dot{Q}_h(T_c - T_c')/T_h = \Delta\dot{W}_{\mathrm{eng}}$. הגורם $T_c'$ מתבטל זהותית: ההספק נטו הוא $\dot{W}_{\max}' - \dot{W}_{\mathrm{fridge,min}}^{\mathrm{id}} = \dot{Q}_h(1 - T_c/T_h) = \dot{W}_{\max}$, כלומר אפס רווח נטו במקרה ההפיך המיטבי. כל טורבינה בלתי הפיכה פולטת *יותר* חום ($\dot{Q}_c > \dot{Q}_{c,\mathrm{id}}'$) ולכל מקרר ממשי יש $\mathrm{COP} < \mathrm{COP}_R$, ולכן $\dot{W}_{\mathrm{fridge}} > \Delta\dot{W}_{\mathrm{eng}}$ והתכנית גורמת להפסד נטו מובהק של הספק.
+          - kind: formula
+            text: >-
+              $\Delta\dot{W}_{\mathrm{eng}} = \dot{Q}_h\frac{T_c - T_c'}{T_h} = \dot{W}_{\mathrm{fridge,min}}^{\mathrm{id}} \qquad \eta_{\mathrm{CA}} = 1 - \sqrt{\frac{T_c}{T_h}}$
+          - kind: substitution
+            text: >-
+              עבור $T_h = 811\,\text{K}$, $T_c = 311\,\text{K}$, $T_c' = 280\,\text{K}$, $\dot{Q}_h = 2.40\,\text{GW}$: $\mathrm{COP}_R = 280/(311 - 280) = 280/31 = 9.032$. תוספת ההספק המרבית במנוע היא $\Delta\dot{W}_{\mathrm{eng}} = 2.40 \times (31/811) = 0.0917\,\text{GW}$ ($91.7\,\text{MW}$). עבור עומס המנוע האידיאלי $\dot{Q}_{c,\mathrm{id}}' = 2.40 \times (280/811) = 0.829\,\text{GW}$, מתקבל $\dot{W}_{\mathrm{fridge,min}}^{\mathrm{id}} = 0.829/9.032 = 0.0917\,\text{GW}$ (איזון מדויק לכל היותר). עבור עומס המעבה של התחנה הממשית $\dot{Q}_c = 1.45\,\text{GW}$, אפילו מקרר אידיאלי צורך $\dot{W}_{\mathrm{fridge,min}} = 1.45/9.032 = 0.161\,\text{GW}$ (או $1.358/9.032 = 0.150\,\text{GW}$ גם אילו העומס היה קטן במלוא $0.0917\,\text{GW}$), הרבה מעל החסם העליון $0.0917\,\text{GW}$ על תוספת הספק הטורבינה. קורזון–אלבורן: $\eta_{\mathrm{CA}} = 1 - \sqrt{311/811} = 0.381$, קרוב אל $\eta_{\mathrm{act}} = 0.396$ והרבה מתחת ל-$\eta_C = 0.617$. שימו לב ש-$\eta_{\mathrm{act}} > \eta_{\mathrm{CA}}$: $\eta_{\mathrm{CA}}$ *אינה* חסם תרמודינמי (בשונה מ-$\eta_C$); היא הנצילות של מודל אנדו-הפיך המופעל בהספק מרבי, והיא מסבירה מדוע תחנות כוח ממשיות הפועלות בקצב סופי יושבות סביב $38\text{--}40\%$ ולא סביב $62\%$, תוך שהיא מאפשרת לתחנות הממוטבות לחיסכון בדלק לוותר על מעט הספק לטובת נצילות גבוהה מעט מ-$\eta_{\mathrm{CA}}$.
+          - kind: limit
+            text: >-
+              כאשר $T_c \to T_h$, גם $\eta_C \to 0$ וגם $\eta_{\mathrm{CA}} \to 0$ (כאשר $\eta_{\mathrm{CA}}/\eta_C \to \tfrac{1}{2}$ עבור $\Delta T = T_h - T_c$ קטן): סביבה בעלת טמפרטורה אחידה אינה מפיקה עבודה מחזורית (ניסוח קלווין–פלנק). כאשר $T_c \to 0^+$, גם $\eta_C \to 1$ וגם $\eta_{\mathrm{CA}} \to 1$ (נהר באפס המוחלט היה מאפשר המרה מלאה של חום לעבודה). בנפרד, כאשר $T_c' \to 0^+$ ב-$T_c > 0$ קבוע, מתקיים $\mathrm{COP}_R = T_c'/(T_c - T_c') \to 0$ — התקרבות לאפס המוחלט הופכת את הקירור ליקר במידה אינסופית לכל ג'אול המוסר — בעוד $\Delta\dot{W}_{\mathrm{eng}} = \dot{W}_{\mathrm{fridge,min}}^{\mathrm{id}} \to \dot{Q}_h T_c/T_h$ עדיין מתבטלים זהותית.
+          - kind: units
+            text: >-
+              יחסי הטמפרטורות $T_c/T_h$ ו-$\mathrm{COP}_R$ חסרי ממד; $[\dot{Q}_h] = \text{GW}$ נותן את $\Delta\dot{W}_{\mathrm{eng}}$ ואת $\dot{W}_{\mathrm{fridge,min}}$ ביחידות $\text{GW}$.
+          - kind: result
+            text: >-
+              $\mathrm{COP}_R = 9.03$, $\Delta\dot{W}_{\mathrm{eng}} = \dot{W}_{\mathrm{fridge,min}}^{\mathrm{id}} = 0.0917\,\text{GW}$ (איזון מדויק במכונות הפיכות), בעוד עומס המעבה הממשי של $1.45\,\text{GW}$ דורש לפחות $0.161\,\text{GW}$ של עבודת קירור — הפסד נטו מובטח; $\eta_{\mathrm{CA}} = 0.381$ עוקבת מקרוב אחר $\eta_{\mathrm{act}} = 0.396$ כאמת מידה לקצב סופי, ולא כחסם עליון אוניברסלי.
+        rubric:
+          - text: >-
+              הוכחה סמלית ש-$\Delta\dot{W}_{\mathrm{eng}} = \dot{Q}_h(T_c - T_c')/T_h$ שווה זהותית ל-$\dot{W}_{\mathrm{fridge,min}}^{\mathrm{id}}$, כך שההספק נטו נותר חסום ב-$\dot{Q}_h(1 - T_c/T_h)$.
+            weight: 4
+          - text: >-
+              חישוב $\mathrm{COP}_R = 9.03$, $\Delta\dot{W}_{\mathrm{eng}} = 0.0917\,\text{GW}$ ועבודת הקירור בעומס הממשי $\dot{W}_{\mathrm{fridge,min}} = 0.161\,\text{GW} > 0.0917\,\text{GW}$, והסקת המסקנה שהתכנית הממשית מפסידה הספק נטו.
+            weight: 3
+          - text: >-
+              חישוב $\eta_{\mathrm{CA}} = 0.381$, השוואה אל $\eta_{\mathrm{act}} = 0.396$ ואל $\eta_C = 0.617$, והבחנה בין אמת מידה של מודל זמן-סופי לבין חסם של החוק השני.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($T_c \to T_h$ ו-$T_c \to 0^+$) ועקביות ממדית.
+            weight: 3
+
+  - id: Q-7-bagrut-2
+    type: bagrut
+    title: >-
+      לאן נעלמה העבודה: מנוע אנדו-הפיך
+    prompt: >-
+      מנוע חום אנדו-הפיך פועל בין מאגר חום חם ב-$T_h = 600\,\text{K}$ לבין מאגר קר ב-$T_c = 300\,\text{K}$. מבפנים כל שלב של גז העבודה הפיך, כך שהגז עצמו מבצע מחזור קרנו, אך מחליפי חום הפועלים בקצב סופי יוצרים פערי טמפרטורה $\Delta T_h = \Delta T_c = 40\,\text{K}$: הגז נמצא ב-$T_h' = 560\,\text{K}$ בעת קליטת החום וב-$T_c' = 340\,\text{K}$ בעת פליטתו. בכל מחזור המנוע קולט $Q_h = 1000\,\text{J}$ מן המאגר החם.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-7.1-6, OBJ-7.1-7]
+        prompt: >-
+          חשבו את הנצילות התרמית $\eta$ של מנוע אנדו-הפיך זה (הזינו מספר עשרוני חסר ממד).
+        answer: 0.393
+        unit: ''
+        tolerance: 0.02
+        correctFeedback: >-
+          מכיוון שהשלבים הפנימיים יוצרים מחזור קרנו הפיך בין $T_h' = 560\,\text{K}$ ל-$T_c' = 340\,\text{K}$, מתקבל $\eta = 1 - T_c'/T_h' = 1 - 340/560 = 11/28 = 0.393$ (לעומת חסם קרנו החיצוני $\eta_C = 1 - 300/600 = 0.500$).
+        wrongFeedback: >-
+          למחזור גז הפיך פנימית בין טמפרטורות עבודה $T_h'$ ו-$T_c'$ יש יחס חומים $Q_c/Q_h = T_c'/T_h'$ ונצילות $\eta = 1 - T_c'/T_h'$.
+        commonWrong:
+          - value: 0.5
+            feedback: >-
+              $0.500$ הוא חסם קרנו $1 - 300/600$ עבור המאגרים החיצוניים. מאחר שהגז משתרע רק מ-$560\,\text{K}$ עד $340\,\text{K}$, נצילותו היא $1 - 340/560 = 0.393$.
+          - value: 0.607
+            feedback: >-
+              $0.607 = 340/560$ הוא חלק החום הנפלט $Q_c/Q_h$; חסרו מ-$1$ כדי לקבל $\eta = 0.393$.
+          - value: 0.433
+            feedback: >-
+              כללו את שני הפערים: האיזותרמה הקרה יושבת ב-$340\,\text{K}$ והאיזותרמה החמה ב-$560\,\text{K}$, מה שנותן $1 - 340/560 = 0.393$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-7.1-7]
+        prompt: >-
+          לכל $Q_h = 1000\,\text{J}$ הנקלטים מן המאגר ב-$600\,\text{K}$, חשבו את סכום הלולאה של קלאוזיוס $\oint \dbar Q/T_{\mathrm{res}}$ המחושב באמצעות טמפרטורות **המאגרים**, ב-$\text{J/K}$ (כללו את הסימן).
+        answer: -0.357
+        unit: J/K
+        tolerance: 0.02
+        correctFeedback: >-
+          המנוע פולט $Q_c = 1000 \times (340/560) = 607.1\,\text{J}$ אל המאגר ב-$300\,\text{K}$, ולכן $\oint \dbar Q/T_{\mathrm{res}} = \frac{+1000}{600} + \frac{-607.14}{300} = 1.667 - 2.024 = -0.357\,\text{J/K}$.
+        wrongFeedback: >-
+          חשבו תחילה $Q_c = Q_h(T_c'/T_h') = 607.1\,\text{J}$, ואז חשבו את $Q_h/T_h - Q_c/T_c$ בטמפרטורות המאגרים החיצוניים $600\,\text{K}$ ו-$300\,\text{K}$.
+        commonWrong:
+          - value: 0.357
+            feedback: >-
+              הסימן הפוך: סכום הלולאה של קלאוזיוס $\oint \dbar Q/T_{\mathrm{res}} = -0.357\,\text{J/K}$ שלילי במחזור בלתי הפיך; $+0.357\,\text{J/K}$ היא האנטרופיה המיוצרת $S_{\mathrm{gen}} = -\oint \dbar Q/T_{\mathrm{res}}$.
+          - value: 0
+            feedback: >-
+              אפס הוא מה שמקבלים בטמפרטורות *הגז* ($1000/560 - 607.1/340 = 0$), מה שנותן $\Delta S_{\mathrm{gas}} = 0$. אי-שוויון קלאוזיוס משתמש בטמפרטורות *המאגרים* על הגבול.
+            misconception: MC-slow-means-reversible
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-7.1-5, OBJ-7.1-6, OBJ-7.1-7]
+        prompt: >-
+          במנוע זה, $Q_h/T_h' - Q_c/T_c' = 0$ בטמפרטורות הגז ($560\,\text{K}, 340\,\text{K}$), ואילו $Q_h/T_h - Q_c/T_c = -0.357\,\text{J/K}$ בטמפרטורות המאגרים ($600\,\text{K}, 300\,\text{K}$). איזו פרשנות נכונה?
+        choices:
+          - text: >-
+              הגז מבצע מחזור סגור הפיך פנימית ולכן $\Delta S_{\mathrm{gas}} = 0$, בעוד שחום החוצה את שני הפערים של $40\,\text{K}$ מייצר $S_{\mathrm{gen}} = +0.357\,\text{J/K}$ במאגרים; היפוך המערכת למקרר מחייב באופן דומה פערים הפוכים ($T_c - \Delta T$ ו-$T_h + \Delta T$), מה שמוריד את מקדם הביצועים $\mathrm{COP}$ שלה מתחת ל-$T_c/(T_h - T_c)$.
+            correct: true
+            feedback: >-
+              נכון. כל אי-ההפיכות יושב בשתי העברות החום על פני הפרשי טמפרטורה סופיים $\Delta T$ במחליפי החום, ואותו קנס של פערי טמפרטורה פוגע גם במקרר או במשאבת חום בקצב סופי כשהמכונה מורצת לאחור.
+          - text: >-
+              מכיוון ש-$Q_h/T_h' - Q_c/T_c' = 0$, המחזור הפיך לחלוטין ואינו מייצר שום אנטרופיה ביקום.
+            feedback: >-
+              הפיכות פנימית מבטיחה רק $\Delta S_{\mathrm{gas}} = 0$. חום הזורם ספונטנית מ-$600\,\text{K}$ ל-$560\,\text{K}$ ומ-$340\,\text{K}$ ל-$300\,\text{K}$ מייצר בהכרח $0.357\,\text{J/K}$ של אנטרופיה במאגרים.
+            misconception: MC-slow-means-reversible
+          - text: >-
+              הסכום השלילי $-0.357\,\text{J/K}$ פירושו שגז העבודה מאבד $0.357\,\text{J/K}$ של אנטרופיה בכל מחזור.
+            feedback: >-
+              האנטרופיה היא פונקציית מצב, ולכן אחרי כל מחזור סגור מתקיים $\Delta S_{\mathrm{gas}} = 0$ זהותית. הערך $-0.357\,\text{J/K}$ שווה ל-$-\Delta S_{\mathrm{reservoirs}}$: המאגרים צוברים $+0.357\,\text{J/K}$.
+          - text: >-
+              החלפת גז העבודה בחומר אחר באותן טמפרטורות $560\,\text{K}$ ו-$340\,\text{K}$ תשנה את $Q_c/Q_h$ ותעלים את ייצור האנטרופיה.
+            feedback: >-
+              לפי סולם הטמפרטורה התרמודינמי, לכל מחזור הפיך פנימית בין $560\,\text{K}$ ל-$340\,\text{K}$ יש אותו יחס חומים $Q_c/Q_h = 340/560$ בלי תלות בחומר העבודה.
+            misconception: MC-carnot-depends-on-substance
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-7.1-6, OBJ-7.1-7]
+        prompt: >-
+          התבוננו במאגרים כלליים $(T_h, T_c)$ ובפערי מחליפי חום סימטריים $\Delta T_h = \Delta T_c = \Delta T > 0$, כך שהגז ההפיך פנימית פועל בין $T_h' = T_h - \Delta T$ לבין $T_c' = T_c + \Delta T$ וקולט חום $Q_h$ בכל מחזור. (1) גזרו נוסחה סמלית מדויקת לאנטרופיה המיוצרת במחזור $S_{\mathrm{gen}} = -\oint \dbar Q/T_{\mathrm{res}}$, והוכיחו את זהות העבודה האבודה של משפט גואי–סטודולה $W_{\mathrm{lost}} \equiv Q_h\eta_C - W_{\mathrm{out}} = T_c S_{\mathrm{gen}}$. חשבו את $W_{\mathrm{lost}}$ עבור $T_h = 600\,\text{K}$, $T_c = 300\,\text{K}$, $\Delta T = 40\,\text{K}$, $Q_h = 1000\,\text{J}$. (2) פתחו את $S_{\mathrm{gen}}(\Delta T)$ לסדר המוביל עבור פערים קטנים $\Delta T \ll T_c, T_h$ כדי למצוא את חוק החזקה שלו ב-$\Delta T$. (3) בדקו את הגבולות $\Delta T \to 0^+$ (תוך הסבר על מה מוותרים אם מנסים לסגור את הפערים) ו-$\Delta T \to (T_h - T_c)/2$.
+        solution:
+          - kind: law
+            text: >-
+              סולם הטמפרטורה התרמודינמי עבור המחזור ההפיך פנימית $Q_c/Q_h = T_c'/T_h'$; החוק הראשון $W_{\mathrm{out}} = Q_h - Q_c$; ייצור אנטרופיה $S_{\mathrm{gen}} = \Delta S_{\mathrm{res}} = Q_c/T_c - Q_h/T_h = -\oint \dbar Q/T_{\mathrm{res}}$.
+          - kind: manipulation
+            text: >-
+              עם $Q_c = Q_h(T_c + \Delta T)/(T_h - \Delta T)$, האנטרופיה המיוצרת היא $S_{\mathrm{gen}} = Q_h\left[\frac{T_c + \Delta T}{T_c(T_h - \Delta T)} - \frac{1}{T_h}\right] = Q_h\frac{T_h(T_c + \Delta T) - T_c(T_h - \Delta T)}{T_h T_c(T_h - \Delta T)} = Q_h\frac{\Delta T(T_h + T_c)}{T_h T_c(T_h - \Delta T)}$. במקביל, ביחס למנוע קרנו הפיך הקולט אותו $Q_h$, העבודה האבודה היא $W_{\mathrm{lost}} = Q_h(1 - T_c/T_h) - (Q_h - Q_c) = Q_c - Q_h(T_c/T_h) = T_c(Q_c/T_c - Q_h/T_h) = T_c S_{\mathrm{gen}}$ זהותית עבור *כל* מחזור בין שני מאגרים. פיתוח $(T_h - \Delta T)^{-1} = T_h^{-1}[1 + \Delta T/T_h + O((\Delta T/T_h)^2)]$ עבור $\Delta T \ll T_c, T_h$ נותן את החוק הליניארי לפער קטן $S_{\mathrm{gen}} \approx Q_h\frac{T_h + T_c}{T_h^2 T_c}\,\Delta T \propto \Delta T^1$.
+          - kind: formula
+            text: >-
+              $S_{\mathrm{gen}} = Q_h\frac{\Delta T(T_h + T_c)}{T_h T_c(T_h - \Delta T)} \qquad W_{\mathrm{lost}} = T_c S_{\mathrm{gen}} \qquad S_{\mathrm{gen}} \approx Q_h\frac{T_h + T_c}{T_h^2 T_c}\,\Delta T \;\; (\Delta T \ll T_c)$
+          - kind: substitution
+            text: >-
+              עבור $T_h = 600\,\text{K}$, $T_c = 300\,\text{K}$, $\Delta T = 40\,\text{K}$, $Q_h = 1000\,\text{J}$: $S_{\mathrm{gen}} = 1000 \times \frac{40 \times 900}{600 \times 300 \times 560} = \frac{5}{14} = 0.3571\,\text{J/K}$. משפט גואי–סטודולה נותן $W_{\mathrm{lost}} = (300\,\text{K})(0.3571\,\text{J/K}) = 107.1\,\text{J}$, בהתאמה מדויקת אל $Q_h\eta_C - W_{\mathrm{out}} = 500.0 - 392.9 = 107.1\,\text{J}$. הקירוב הליניארי לפער קטן נותן $1000 \times \frac{900}{600^2 \times 300} \times 40 = 0.333\,\text{J/K}$, בטווח של $7\%$ מן הערך המדויק $0.357\,\text{J/K}$.
+          - kind: limit
+            text: >-
+              עבור $\Delta T \to 0^+$: $S_{\mathrm{gen}} \to 0$, $W_{\mathrm{lost}} \to 0$, ו-$\eta \to 1 - T_c/T_h = \eta_C$. אולם קצב מעבר החום במחליף חום ממשי פרופורציוני ל-$\dot{Q} \propto \Delta T$, ולכן הקטנת $\Delta T \to 0$ הופכת כל מחזור לאיטי במידה אינסופית ומאפסת את ההספק המסופק $\dot{W} = \eta\dot{Q} \to 0$: סגירת הפערים מוותרת על כל ההספק. עבור $\Delta T \to (T_h - T_c)/2$: מתקבל $T_h' = T_c' = (T_h + T_c)/2$, ולכן $\eta \to 0$, $W_{\mathrm{out}} \to 0$, $Q_c \to Q_h$, $S_{\mathrm{gen}} \to Q_h(1/T_c - 1/T_h)$ (כאן $= 1.667\,\text{J/K}$), ו-$W_{\mathrm{lost}} \to Q_h(1 - T_c/T_h) = Q_h\eta_C$ ($500\,\text{J}$): כל העבודה הזמינה מתבזבזת להולכת חום טהורה מ-$T_h$ אל $T_c$.
+          - kind: units
+            text: >-
+              $[Q_h] = \text{J}$, $[\Delta T(T_h + T_c)/(T_h T_c(T_h - \Delta T))] = \text{K}^2/\text{K}^3 = \text{K}^{-1}$, ולכן $[S_{\mathrm{gen}}] = \text{J/K}$ ו-$[T_c S_{\mathrm{gen}}] = \text{K}\cdot(\text{J/K}) = \text{J} = [W_{\mathrm{lost}}]$.
+          - kind: result
+            text: >-
+              $S_{\mathrm{gen}} = Q_h\Delta T(T_h + T_c)/[T_h T_c(T_h - \Delta T)] = 0.357\,\text{J/K}$, $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}} = 107.1\,\text{J}$, בגידול ליניארי $S_{\mathrm{gen}} \propto \Delta T$ בפערים קטנים, תוך מעבר רציף מקרנו בהספק אפס ($\Delta T \to 0^+$) אל דליפת חום טהורה ($\Delta T \to (T_h - T_c)/2$).
+        rubric:
+          - text: >-
+              גזירת הביטוי המדויק ל-$S_{\mathrm{gen}}(\Delta T)$ מתוך $Q_c/Q_h = (T_c + \Delta T)/(T_h - \Delta T)$ והוכחת משפט גואי–סטודולה $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$.
+            weight: 4
+          - text: >-
+              חישוב $S_{\mathrm{gen}} = 0.357\,\text{J/K}$ ו-$W_{\mathrm{lost}} = 107.1\,\text{J}$, ואימות ההתאמה אל $Q_h\eta_C - W_{\mathrm{out}} = 500 - 392.9\,\text{J}$.
+            weight: 3
+          - text: >-
+              פיתוח $S_{\mathrm{gen}}$ עבור $\Delta T \ll T_c, T_h$ להדגמת תלות ליניארית $S_{\mathrm{gen}} \approx Q_h\frac{T_h + T_c}{T_h^2 T_c}\Delta T$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($\Delta T \to 0^+$ והוויתור על הספק, ו-$\Delta T \to (T_h - T_c)/2$ כדליפת הולכה טהורה) וכן יחידות.
+            weight: 3
+
+  - id: Q-7-bagrut-3
+    type: bagrut
+    title: >-
+      שני גושים סופיים: מגע ישיר מול מנוע הפיך
+    prompt: >-
+      שני גושים מוצקים זהים, שלכל אחד מהם קיבול חום קבוע $C = 500\,\text{J/K}$, מתחילים בטמפרטורות $T_1 = 400\,\text{K}$ ו-$T_2 = 200\,\text{K}$ בתוך תא מבודד תרמית. אנו משווים שתי דרכים להביא את הגושים לטמפרטורה סופית משותפת: ⁦(I)⁩ הצמדתם במגע תרמי ישיר עד שיגיעו לשיווי משקל ב-$T_{\mathrm{eq}}$; ⁦(II)⁩ הפעלת מנוע קרנו הפיך ביניהם, המפיק עבודה מחזור אחר מחזור בזמן שהטמפרטורות שלהם מתכנסות, עד ששניהם מגיעים לטמפרטורה משותפת $T_f$.
+    parts:
+      - label: א
+        type: numeric
+        points: 3
+        objectives: [OBJ-7.1-8]
+        prompt: >-
+          בתהליך ⁦(I)⁩ (מגע תרמי ישיר בתוך התא המבודד), מצאו את טמפרטורת שיווי המשקל הסופית $T_{\mathrm{eq}}$, בקלווין.
+        answer: 300
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          ללא חום או עבודה החוצים את התא המבודד, $C(T_{\mathrm{eq}} - T_1) + C(T_{\mathrm{eq}} - T_2) = 0$, ומתקבל הממוצע החשבוני $T_{\mathrm{eq}} = (400 + 200)/2 = 300\,\text{K}$.
+        wrongFeedback: >-
+          השתמשו בשימור האנרגיה הכוללת של הזוג המבודד: $C(T_{\mathrm{eq}} - 400\,\text{K}) + C(T_{\mathrm{eq}} - 200\,\text{K}) = 0$.
+        commonWrong:
+          - value: 282.8
+            feedback: >-
+              $282.8\,\text{K} = \sqrt{T_1 T_2}$ היא הטמפרטורה הסופית ההפיכה כשמפיקים עבודה. במגע ישיר לא יוצאת עבודה מן התא, ולכן $T_{\mathrm{eq}} = (T_1 + T_2)/2 = 300\,\text{K}$.
+      - label: ב
+        type: numeric
+        points: 3
+        objectives: [OBJ-7.1-8, OBJ-7.1-9]
+        prompt: >-
+          בתהליך ⁦(I)⁩ (מגע תרמי ישיר), חשבו את שינוי האנטרופיה הכולל $\Delta S = \Delta S_1 + \Delta S_2$ של שני הגושים, ב-$\text{J/K}$.
+        answer: 58.89
+        unit: J/K
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S_1 = 500\ln(300/400) = -143.84\,\text{J/K}$ ו-$\Delta S_2 = 500\ln(300/200) = +202.73\,\text{J/K}$, ולכן $\Delta S = 500\ln(9/8) = +58.89\,\text{J/K} > 0$.
+        wrongFeedback: >-
+          מכיוון שהאנטרופיה היא פונקציית מצב, חשבו $\Delta S_1 = C\ln(T_{\mathrm{eq}}/T_1)$ ו-$\Delta S_2 = C\ln(T_{\mathrm{eq}}/T_2)$ לאורך מסלולים הפיכים וחברו אותם.
+        commonWrong:
+          - value: 0
+            feedback: >-
+              אפס חום נכנס אל התא, אך חום זורם בפנים על פני הפרש טמפרטורות סופי ($400\,\text{K} \to 200\,\text{K}$), תהליך בלתי הפיך המייצר $+58.89\,\text{J/K}$ של אנטרופיה.
+          - value: -143.8
+            feedback: >-
+              $-143.8\,\text{J/K}$ הוא רק $\Delta S_1$ של הגוש החם; צרפו גם את $\Delta S_2 = +202.7\,\text{J/K}$ של הגוש הקר כדי לקבל $+58.89\,\text{J/K}$.
+          - value: 202.7
+            feedback: >-
+              $+202.7\,\text{J/K}$ הוא רק $\Delta S_2$ של הגוש הקר; חברו את $\Delta S_1 = -143.8\,\text{J/K}$ של הגוש החם כדי לקבל $+58.89\,\text{J/K}$.
+      - label: ג
+        type: numeric
+        points: 3
+        objectives: [OBJ-7.1-9]
+        prompt: >-
+          בתהליך ⁦(II)⁩, המנוע ההפיך פועל בין הגושים עד ששניהם מגיעים לטמפרטורה סופית משותפת $T_f$ עם $\Delta S_{\mathrm{total}} = 0$. מצאו את $T_f$, בקלווין.
+        answer: 282.8
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          הדרישה $\Delta S_1 + \Delta S_2 = C\ln(T_f/T_1) + C\ln(T_f/T_2) = C\ln(T_f^2 / T_1 T_2) = 0$ נותנת את הממוצע ההנדסי $T_f = \sqrt{T_1 T_2} = \sqrt{400 \times 200} = 282.8\,\text{K}$.
+        wrongFeedback: >-
+          השוו $\Delta S_{\mathrm{total}} = C\ln(T_f/T_1) + C\ln(T_f/T_2) = 0$ ופתרו עבור $T_f$.
+        commonWrong:
+          - value: 300
+            feedback: >-
+              $300\,\text{K}$ היא טמפרטורת המגע הישיר כאשר שום אנרגיה אינה יוצאת כעבודה. הפקת עבודה מוציאה אנרגיה מן הגושים ומשאירה אותם קרים יותר, ב-$T_f = \sqrt{T_1 T_2} = 282.8\,\text{K}$.
+      - label: ד
+        type: numeric
+        points: 3
+        objectives: [OBJ-7.1-7, OBJ-7.1-9]
+        prompt: >-
+          חשבו את העבודה הכוללת $W_{\mathrm{out}}$ שמספק המנוע ההפיך בתהליך ⁦(II)⁩, בקילו-ג'אול ($\text{kJ}$).
+        answer: 17.16
+        unit: kJ
+        tolerance: 0.02
+        correctFeedback: >-
+          המנוע משלים מחזורים מלאים ($\Delta U_{\mathrm{eng}} = 0$), ולכן $W_{\mathrm{out}} = -\Delta U_{\mathrm{blocks}} = C(T_1 + T_2 - 2T_f) = 500(600 - 565.69) = 17\,157\,\text{J} = 17.16\,\text{kJ}$.
+        wrongFeedback: >-
+          לפי שימור האנרגיה על הזוג המבודד והמנוע המחזורי יחד, $W_{\mathrm{out}} = C(T_1 - T_f) + C(T_2 - T_f) = 2C(T_{\mathrm{eq}} - T_f)$. המירו ג'אול לקילו-ג'אול.
+        commonWrong:
+          - value: 17157
+            feedback: >-
+              שימו לב ליחידות: השאלה מבקשת קילו-ג'אול ($\text{kJ}$), ולכן $17\,157\,\text{J} = 17.16\,\text{kJ}$.
+          - value: 25
+            feedback: >-
+              $25\,\text{kJ}$ מניחים נצילות קרנו קבועה $1 - 200/400 = 0.5$ על $50\,\text{kJ}$ של חום. מאחר ששני הגושים משנים טמפרטורה עם זרימת החום, הנצילות הרגעית יורדת ברציפות לאפס ונותנת $17.16\,\text{kJ}$.
+          - value: 50
+            feedback: >-
+              $50\,\text{kJ}$ הם החום העובר בין הגושים במגע ישיר; החוק השני מתיר להמיר לעבודה רק $17.16\,\text{kJ}$ מתוכם.
+      - label: ה
+        type: open
+        points: 13
+        objectives: [OBJ-7.1-7, OBJ-7.1-8, OBJ-7.1-9]
+        prompt: >-
+          עבור שני גושים זהים בעלי קיבול חום קבוע $C$ המתחילים בטמפרטורות שרירותיות $T_1 > T_2 > 0$: (1) הוכיחו שמגע תרמי ישיר מייצר $\Delta S = C\ln\frac{(T_1 + T_2)^2}{4 T_1 T_2} \ge 0$, עם שוויון אם ורק אם $T_1 = T_2$; (2) הוכיחו שהמנוע ההפיך מסיים ב-$T_f = \sqrt{T_1 T_2}$ ומספק $W_{\mathrm{out}} = C(\sqrt{T_1} - \sqrt{T_2})^2$, והסבירו במשפט אחד מדוע $T_f < T_{\mathrm{eq}}$; (3) בדקו את הגבולות $T_1 \to T_2$ (בפיתוח לסדר המוביל שאינו מתאפס ב-$\epsilon = (T_1 - T_2)/T_2$) ו-$T_2 \to 0^+$.
+        solution:
+          - kind: law
+            text: >-
+              לגוף בעל קיבול חום קבוע מתקיים $\Delta U = C\Delta T$ ו-$\Delta S = \int_{T_i}^{T_f} (C/T)\,\mathrm{d}T = C\ln(T_f/T_i)$ (בלתי תלוי במסלול משום ש-$S$ היא פונקציית מצב). במערכת מבודדת, $\Delta S_{\mathrm{total}} \ge 0$ עם שוויון בתהליך הפיך.
+          - kind: manipulation
+            text: >-
+              (1) מגע ישיר: שום עבודה או חום חיצוני אינם חוצים את התא, ולכן $\Delta U_1 + \Delta U_2 = 0 \implies T_{\mathrm{eq}} = (T_1 + T_2)/2$. חיבור שינויי האנטרופיה נותן $\Delta S = C\ln(T_{\mathrm{eq}}/T_1) + C\ln(T_{\mathrm{eq}}/T_2) = C\ln\frac{T_{\mathrm{eq}}^2}{T_1 T_2} = C\ln\frac{(T_1 + T_2)^2}{4 T_1 T_2}$. מכיוון ש-$(T_1 + T_2)^2 - 4 T_1 T_2 = (T_1 - T_2)^2 \ge 0$ (אי-שוויון הממוצעים $\frac{T_1 + T_2}{2} \ge \sqrt{T_1 T_2}$), ארגומנט הלוגריתם הוא $\ge 1$, ולכן $\Delta S \ge 0$ עם שוויון אם ורק אם $T_1 = T_2$. (2) מנוע הפיך: המנוע המחזורי חוזר למצבו ההתחלתי ($\Delta S_{\mathrm{eng}} = 0$, $\Delta U_{\mathrm{eng}} = 0$), ולכן הפיכות דורשת $\Delta S_{\mathrm{total}} = C\ln(T_f/T_1) + C\ln(T_f/T_2) = C\ln(T_f^2 / T_1 T_2) = 0 \implies T_f = \sqrt{T_1 T_2}$. שימור האנרגיה נותן אז $W_{\mathrm{out}} = -\Delta U_{\mathrm{blocks}} = C(T_1 + T_2 - 2\sqrt{T_1 T_2}) = C(\sqrt{T_1} - \sqrt{T_2})^2$. הטמפרטורה הסופית $T_f$ נמוכה ממש מ-$T_{\mathrm{eq}}$ (בכל פעם ש-$T_1 \neq T_2$) משום שהעבודה $W_{\mathrm{out}} = 2C(T_{\mathrm{eq}} - T_f) > 0$ עזבה את הגושים והקטינה את האנרגיה הפנימית שנותרה בהם.
+          - kind: formula
+            text: >-
+              $\Delta S = C\ln\frac{(T_1 + T_2)^2}{4 T_1 T_2} \ge 0 \qquad T_f = \sqrt{T_1 T_2} \qquad W_{\mathrm{out}} = C\big(\sqrt{T_1} - \sqrt{T_2}\big)^2$
+          - kind: substitution
+            text: >-
+              עבור $C = 500\,\text{J/K}$, $T_1 = 400\,\text{K}$, $T_2 = 200\,\text{K}$: $\Delta S = 500\ln\frac{600^2}{4(400)(200)} = 500\ln(9/8) = 58.89\,\text{J/K}$; $T_f = \sqrt{80\,000} = 282.8\,\text{K} < 300\,\text{K}$; $W_{\mathrm{out}} = 500(20 - 14.142)^2 = 17.16\,\text{kJ}$. (שימו לב ש-$T_{\mathrm{eq}}\Delta S = 300 \times 58.89 = 17.67\,\text{kJ} \neq 17.16\,\text{kJ}$ משום שהגוף הקר הוא גוף סופי שהטמפרטורה שלו עולה ולא מאגר קבוע ב-$T_c$.)
+          - kind: limit
+            text: >-
+              נסמן $T_1 = T_2(1 + \epsilon)$ עם $\epsilon \to 0^+$: $\frac{(T_1 + T_2)^2}{4 T_1 T_2} = 1 + \frac{\epsilon^2}{4(1 + \epsilon)}$, ולכן $\Delta S \approx \frac{C}{4}\epsilon^2$, ואילו $\sqrt{T_1} - \sqrt{T_2} = \sqrt{T_2}(\sqrt{1 + \epsilon} - 1) \approx \frac{1}{2}\sqrt{T_2}\,\epsilon$, מה שנותן $W_{\mathrm{out}} \approx \frac{C T_2}{4}\epsilon^2 \approx T_2\Delta S$: שניהם מתאפסים באופן ריבועי בשיווי משקל, וקשר גואי–סטודולה בטמפרטורה יחידה $W_{\mathrm{out}} \approx T_2\Delta S$ מתקבל מחדש עבור פער קטן. עבור $T_2 \to 0^+$ ב-$T_1$ קבוע: $T_{\mathrm{eq}} \to T_1/2$ ו-$\Delta S \to +\infty$ (הזרמת חום סופי לגוף קר במידה שרירותית מייצרת אנטרופיה לא חסומה), בעוד $T_f = \sqrt{T_1 T_2} \to 0$ ו-$W_{\mathrm{out}} = C(\sqrt{T_1} - \sqrt{T_2})^2 \to C T_1$ (גוף באפס המוחלט מאפשר למנוע הפיך להמיר את כל האנרגיה התרמית של גוש $1$ לעבודה).
+          - kind: units
+            text: >-
+              $(T_1 + T_2)^2/(4 T_1 T_2)$ חסר ממד ולכן $[C\ln(\cdots)] = \text{J/K} = [\Delta S]$; $[\sqrt{T_1 T_2}] = \text{K}$; $[C(\sqrt{T_1} - \sqrt{T_2})^2] = (\text{J/K})\cdot\text{K} = \text{J} = [W_{\mathrm{out}}]$.
+          - kind: result
+            text: >-
+              מגע ישיר מייצר $\Delta S = C\ln[(T_1 + T_2)^2/(4 T_1 T_2)] \ge 0$ (כאן $58.89\,\text{J/K}$, אי-שלילי לפי אי-שוויון הממוצעים); הגעה הפיכה לשיווי משקל מסתיימת בטמפרטורה נמוכה יותר, $T_f = \sqrt{T_1 T_2} = 282.8\,\text{K}$, ומספקת $W_{\mathrm{out}} = C(\sqrt{T_1} - \sqrt{T_2})^2 = 17.16\,\text{kJ}$.
+        rubric:
+          - text: >-
+              גזירת $T_{\mathrm{eq}} = (T_1 + T_2)/2$ ו-$\Delta S = C\ln[(T_1 + T_2)^2/(4 T_1 T_2)]$, והוכחה ש-$\Delta S \ge 0$ עם שוויון אם ורק אם $T_1 = T_2$ באמצעות אי-שוויון הממוצעים / $(T_1 - T_2)^2 \ge 0$.
+            weight: 4
+          - text: >-
+              גזירת $T_f = \sqrt{T_1 T_2}$ מתוך $\Delta S_{\mathrm{total}} = 0$ ו-$W_{\mathrm{out}} = C(\sqrt{T_1} - \sqrt{T_2})^2$ מתוך שימור אנרגיה, וחישוב $282.8\,\text{K}$ ו-$17.16\,\text{kJ}$.
+            weight: 4
+          - text: >-
+              הסבר ברור מדוע $T_f < T_{\mathrm{eq}}$ (העבודה המופקת מוציאה אנרגיה מן הגושים).
+            weight: 2
+          - text: >-
+              בדיקת שני הגבולות ($T_1 \to T_2$ עם תלות ריבועית ב-$\epsilon$, ו-$T_2 \to 0^+$ הנותן $\Delta S \to \infty$, $T_f \to 0$, $W_{\mathrm{out}} \to C T_1$) ויחידות.
+            weight: 3
+
+  - id: Q-7-bagrut-4
+    type: bagrut
+    title: >-
+      מנוע אוטו האידיאלי וטמפרטורות הממוצע הלוגריתמי
+    prompt: >-
+      מנוע אוטו אידיאלי (במודל האוויר התקני) יונק גז אידיאלי דו-אטומי ($\gamma = 7/5$, $f = 5$) בטמפרטורה $T_1 = 300\,\text{K}$ ודוחס אותו באופן הפיך ואדיאבטי ביחס דחיסה $r = V_1/V_2 = 10$ אל מצב $2$. לאחר מכן בעירה בנפח קבוע מחממת את הגז באופן הפיך עד $T_3 = 2200\,\text{K}$ במצב $3$; הגז מתפשט באופן הפיך ואדיאבטי חזרה אל $V_1$ (מצב $4$) ומתקרר בנפח קבוע חזרה למצב $1$.
+    parts:
+      - label: א
+        type: numeric
+        points: 3
+        objectives: [OBJ-7.1-4]
+        prompt: >-
+          חשבו את הנצילות התרמית $\eta_{\mathrm{Otto}}$ של מנוע זה עבור $r = 10$ ו-$\gamma = 7/5$ (הזינו מספר עשרוני חסר ממד).
+        answer: 0.6019
+        unit: ''
+        tolerance: 0.02
+        correctFeedback: >-
+          $\eta_{\mathrm{Otto}} = 1 - r^{1 - \gamma} = 1 - 10^{-0.4} = 1 - 0.3981 = 0.6019$.
+        wrongFeedback: >-
+          השתמשו ב-$\eta_{\mathrm{Otto}} = 1 - r^{1 - \gamma}$ עם $r = 10$ ו-$\gamma = 7/5 = 1.4$.
+        commonWrong:
+          - value: 0.864
+            feedback: >-
+              $0.864 = 1 - 300/2200$ היא נצילות קרנו בין $T_1$ ל-$T_3$, ולא נצילות אוטו $1 - 10^{-0.4} = 0.6019$.
+          - value: 0.398
+            feedback: >-
+              $0.398 = 10^{-0.4}$ הוא חלק החום הנפלט $Q_{\mathrm{out}}/Q_{\mathrm{in}}$; חסרו מ-$1$ כדי לקבל $\eta_{\mathrm{Otto}} = 0.6019$.
+          - value: 0.785
+            feedback: >-
+              $0.785 = 1 - 10^{-2/3}$ משתמש ב-$\gamma = 5/3$ חד-אטומי; לאוויר דו-אטומי $\gamma = 7/5$, מה שנותן $0.6019$.
+      - label: ב
+        type: numeric
+        points: 3
+        objectives: [OBJ-7.1-4]
+        prompt: >-
+          חשבו את טמפרטורת הגז $T_2$ בסוף שלב הדחיסה האדיאבטית ($1 \to 2$), בקלווין.
+        answer: 753.6
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          לאורך אדיאבטה הפיכה מתקיים $T V^{\gamma - 1} = \text{const}$, ולכן $T_2 = T_1 r^{\gamma - 1} = 300 \times 10^{0.4} = 753.6\,\text{K}$.
+        wrongFeedback: >-
+          השתמשו בקשר האדיאבטי $T_2 V_2^{\gamma - 1} = T_1 V_1^{\gamma - 1}$ עם $V_1/V_2 = r = 10$ ו-$\gamma - 1 = 0.4$.
+        commonWrong:
+          - value: 119.4
+            feedback: >-
+              סימן המעריך הפוך: דחיסה אדיאבטית *מחממת* את הגז, ולכן $T_2 = T_1 r^{\gamma - 1} = 753.6\,\text{K}$, ולא $T_1 r^{1 - \gamma}$.
+          - value: 3000
+            feedback: >-
+              $3000\,\text{K}$ מכפיל ב-$r = 10$; לאורך אדיאבטה הטמפרטורה גדלה פי $r^{\gamma - 1} = 10^{0.4} = 2.512$, ונותנת $753.6\,\text{K}$.
+      - label: ג
+        type: numeric
+        points: 3
+        objectives: [OBJ-7.1-4]
+        prompt: >-
+          חשבו את טמפרטורת הגז $T_4$ בסוף שלב העבודה האדיאבטי ($3 \to 4$), בקלווין.
+        answer: 875.8
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          התפשטות אדיאבטית מ-$V_2$ חזרה אל $V_1 = r V_2$ מקררת את הגז באותו גורם $r^{1 - \gamma} = 10^{-0.4}$: $T_4 = T_3 r^{1 - \gamma} = 2200 \times 10^{-0.4} = 875.8\,\text{K}$.
+        wrongFeedback: >-
+          הפעילו את $T_4 V_1^{\gamma - 1} = T_3 V_2^{\gamma - 1}$, ולכן $T_4 = T_3 r^{1 - \gamma}$.
+        commonWrong:
+          - value: 220
+            feedback: >-
+              $220\,\text{K}$ מחלק את $T_3$ ב-$r = 10$; התפשטות אדיאבטית מורידה את $T$ בגורם $r^{1 - \gamma} = 10^{-0.4}$, ונותנת $875.8\,\text{K}$.
+          - value: 5526
+            feedback: >-
+              סימן המעריך הפוך: התפשטות אדיאבטית *מקררת* את הגז, ולכן $T_4 = T_3 r^{1 - \gamma} = 875.8\,\text{K}$.
+      - label: ד
+        type: mc
+        points: 3
+        objectives: [OBJ-7.1-4, OBJ-7.1-9]
+        prompt: >-
+          כל שלב במחזור אוטו האידיאלי הזה הפיך לחלוטין, ובכל זאת הנצילות שלו ($0.6019$) נמוכה בהרבה מנצילות קרנו בין הטמפרטורות הקיצוניות שלו ($1 - T_1/T_3 = 0.864$). מדוע?
+        choices:
+          - text: >-
+              חום נקלט ברציפות לאורך הטווח העולה $T_2 \to T_3$ ($754\,\text{K}$ עד $2200\,\text{K}$) ונפלט לאורך הטווח היורד $T_4 \to T_1$ ($876\,\text{K}$ עד $300\,\text{K}$); חיתוך המחזור בעזרת אדיאבטות צפופות מראה שהוא ערימה של מחזורי קרנו זעירים הפועלים על יחסי טמפרטורות קטנים יותר מ-$T_3/T_1$.
+            correct: true
+            feedback: >-
+              נכון. רק מחזור שקולט את *כל* החום שלו ב-$T_{\max}$ ופולט את *כל* החום שלו ב-$T_{\min}$ מגיע ל-$1 - T_{\min}/T_{\max}$. כאן רוב החום נכנס הרבה מתחת ל-$2200\,\text{K}$ ויוצא הרבה מעל $300\,\text{K}$.
+          - text: >-
+              משום שחימום וקירור בנפח קבוע הם מטבעם תהליכים בלתי הפיכים המייצרים אנטרופיה פנימית.
+            feedback: >-
+              העברת חום איזוכורית כמו-סטטית מול שורה רציפה של מאגרים תואמים היא הפיכה; פער הנצילות נובע מן *הטמפרטורות* שבהן החום נכנס ויוצא, ולא מאי-הפיכות.
+          - text: >-
+              משום שאוויר הוא דו-אטומי ($\gamma = 7/5$); גז אידיאלי חד-אטומי באותו מחזור אוטו היה מגיע לנצילות קרנו $0.864$.
+            feedback: >-
+              אפילו עם $\gamma = 5/3$, מתקבל $\eta_{\mathrm{Otto}} = 1 - 10^{-2/3} = 0.785 < 0.864$. הפער הוא גאומטרי (העברת חום איזוכורית במקום איזותרמית), ולא ייחודי ל-$\gamma = 7/5$.
+            misconception: MC-carnot-depends-on-substance
+          - text: >-
+              משום שדחיסה אדיאבטית פי $r = 10$ תמיד מגדילה את האנטרופיה של הגז.
+            feedback: >-
+              שתי האדיאבטות במחזור אוטו האידיאלי הפיכות ואיזנטרופיות ($\Delta S_{12} = \Delta S_{34} = 0$).
+      - label: ה
+        type: open
+        points: 13
+        objectives: [OBJ-7.1-4, OBJ-7.1-9]
+        prompt: >-
+          (1) גזרו את $\eta_{\mathrm{Otto}} = 1 - r^{1 - \gamma}$ מתוך החוק הראשון והקשרים האדיאבטיים, והראו מדוע $T_3$ מתבטלת. (2) חשבו את שינויי האנטרופיה של הגז $\Delta S_{23}$ בשלב החימום ($2 \to 3$) ו-$\Delta S_{41}$ בשלב הקירור ($4 \to 1$) באמצעות $C_V$ (וגם מספרית עבור $1\,\text{mol}$ אוויר, $C_V = \tfrac{5}{2}R = 20.79\,\text{J/K}$), ואמתו כי $\Delta S_{\mathrm{cycle}} = 0$. (3) הגדירו את טמפרטורות הממוצע הלוגריתמי (המשוקללות באנטרופיה) $\bar{T}_h \equiv Q_{23}/\Delta S_{23}$ ו-$\bar{T}_c \equiv |Q_{41}|/|\Delta S_{41}|$; חשבו את שתיהן למנוע זה והוכיחו אלגברית ש-$1 - \bar{T}_c/\bar{T}_h = \eta_{\mathrm{Otto}}$ זהותית. (4) בדקו את הגבולות $r \to 1^+$ ו-$r \to \infty$, וציינו את האילוץ הפיזיקלי המגביל את $r$ במנועי בנזין ממשיים.
+        solution:
+          - kind: law
+            text: >-
+              חום איזוכורי $Q_V = C_V\Delta T$ ושינוי אנטרופיה $\Delta S_V = C_V\ln(T_f/T_i)$; אדיאבטה הפיכה $T V^{\gamma - 1} = \text{const}$ ($\Delta S = 0$); נצילות מנוע $\eta = 1 - |Q_{\mathrm{out}}|/Q_{\mathrm{in}}$.
+          - kind: manipulation
+            text: >-
+              (1) בשתי האיזוכורות, $Q_{23} = C_V(T_3 - T_2) > 0$ ו-$|Q_{41}| = C_V(T_4 - T_1) > 0$. משתי האדיאבטות, $T_2 = T_1 r^{\gamma - 1}$ ו-$T_3 = T_4 r^{\gamma - 1}$, ולכן $T_3 - T_2 = r^{\gamma - 1}(T_4 - T_1)$. מכאן $\eta_{\mathrm{Otto}} = 1 - \frac{C_V(T_4 - T_1)}{C_V(T_3 - T_2)} = 1 - r^{1 - \gamma}$, ללא תלות ב-$T_3$ משום שהגורם $(T_4 - T_1)$ מתבטל זהותית. (2) שתי האדיאבטות מקיימות $\Delta S_{12} = \Delta S_{34} = 0$. באיזוכורות, $\Delta S_{23} = C_V\ln(T_3/T_2)$ ו-$\Delta S_{41} = C_V\ln(T_1/T_4) = -C_V\ln(T_4/T_1)$. מאחר ש-$T_3/T_2 = (T_4 r^{\gamma - 1})/(T_1 r^{\gamma - 1}) = T_4/T_1$, מתקיים $\Delta S_{23} + \Delta S_{41} = 0$, מה שמאמת ש-$S$ היא פונקציית מצב סביב המחזור הסגור. (3) חלוקת החום של כל שלב בשינוי האנטרופיה שלו נותנת את טמפרטורות הממוצע הלוגריתמי $\bar{T}_h = \frac{Q_{23}}{\Delta S_{23}} = \frac{T_3 - T_2}{\ln(T_3/T_2)}$ ו-$\bar{T}_c = \frac{|Q_{41}|}{|\Delta S_{41}|} = \frac{T_4 - T_1}{\ln(T_4/T_1)}$. משום ש-$\ln(T_4/T_1) = \ln(T_3/T_2)$ ו-$T_4 - T_1 = r^{1 - \gamma}(T_3 - T_2)$, הלוגריתמים מתבטלים ומתקבל $\bar{T}_c/\bar{T}_h = r^{1 - \gamma}$, ולכן $1 - \bar{T}_c/\bar{T}_h = 1 - r^{1 - \gamma} = \eta_{\mathrm{Otto}}$.
+          - kind: formula
+            text: >-
+              $\eta_{\mathrm{Otto}} = 1 - r^{1 - \gamma} = 1 - \frac{\bar{T}_c}{\bar{T}_h} \qquad \bar{T}_h = \frac{T_3 - T_2}{\ln(T_3/T_2)} \qquad \bar{T}_c = \frac{T_4 - T_1}{\ln(T_4/T_1)}$
+          - kind: substitution
+            text: >-
+              עבור $r = 10$, $\gamma = 7/5$, $T_1 = 300\,\text{K}$, $T_3 = 2200\,\text{K}$: $T_2 = 753.6\,\text{K}$, $T_4 = 875.8\,\text{K}$, ו-$T_3/T_2 = T_4/T_1 = 2.9195$, ולכן $\ln(T_3/T_2) = 1.0714$. לפיכך $\Delta S_{23} = +1.0714\,C_V$ ו-$\Delta S_{41} = -1.0714\,C_V$; עבור $1\,\text{mol}$ אוויר ($C_V = 20.79\,\text{J/K}$), $\Delta S_{23} = +22.27\,\text{J/K}$ ו-$\Delta S_{41} = -22.27\,\text{J/K}$. טמפרטורות הממוצע הלוגריתמי הן $\bar{T}_h = (2200 - 753.6)/1.0714 = 1350\,\text{K}$ (הרבה מתחת ל-$T_3 = 2200\,\text{K}$) ו-$\bar{T}_c = (875.8 - 300)/1.0714 = 537.5\,\text{K}$ (הרבה מעל $T_1 = 300\,\text{K}$), והן נותנות $1 - 537.5/1350 = 0.6019 = \eta_{\mathrm{Otto}}$.
+          - kind: limit
+            text: >-
+              נסמן $r = 1 + \epsilon \to 1^+$: $r^{1 - \gamma} = 1 - (\gamma - 1)\epsilon + O(\epsilon^2)$, ולכן $\eta_{\mathrm{Otto}} \approx (\gamma - 1)\epsilon \to 0$; במקביל $T_2 \to T_1$, $T_4 \to T_3$, $\bar{T}_c \to \bar{T}_h$, והמחזור קורס לקו אנכי בעל שטח אפס. עבור $r \to \infty$: מאחר ש-$\gamma > 1$, $r^{1 - \gamma} \to 0$ כך ש-$\eta_{\mathrm{Otto}} \to 1$ מתמטית, אך $T_2 = T_1 r^{\gamma - 1} \to \infty$ (עבור $T_3 = 2200\,\text{K}$ קבוע, $T_2$ כבר הייתה עוברת את $T_3$ ב-$r = (T_3/T_1)^{1/(\gamma - 1)} \approx 146$, ומותירה אפס כניסת חום). במנועי בנזין ממשיים תערובת הדלק והאוויר הדחוסה עוברת הצתה עצמית ("נקישות") הרבה לפני כן, מה שמגביל את $r$ לסביבות $10\text{--}12$; מנועי דיזל נמנעים מנקישות על ידי דחיסת אוויר נקי תחילה והזרקת הדלק רק בקרבת הנקודה המתה העליונה.
+          - kind: units
+            text: >-
+              $r$, $\gamma$ ו-$\ln(T_3/T_2)$ חסרי ממד; $[C_V] = \text{J/K}$ נותן $[\Delta S] = \text{J/K}$; $[Q/\Delta S] = \text{J}/(\text{J/K}) = \text{K} = [\bar{T}_h] = [\bar{T}_c]$.
+          - kind: result
+            text: >-
+              $\eta_{\mathrm{Otto}} = 1 - r^{1 - \gamma} = 0.6019$, ללא תלות ב-$T_3$; $\Delta S_{23} = -\Delta S_{41} = C_V\ln(T_3/T_2) = 22.27\,\text{J/K}$ למול; $\bar{T}_h = 1350\,\text{K}$ ו-$\bar{T}_c = 537.5\,\text{K}$ משחזרות זהותית $1 - \bar{T}_c/\bar{T}_h = 0.6019$.
+        rubric:
+          - text: >-
+              גזירת $\eta_{\mathrm{Otto}} = 1 - r^{1 - \gamma}$ מחומי האיזוכורות ויחסי הטמפרטורות האדיאבטיים, תוך הדגמה מדוע $T_3$ מתבטלת.
+            weight: 3
+          - text: >-
+              חישוב $\Delta S_{23} = C_V\ln(T_3/T_2)$ ו-$\Delta S_{41} = -C_V\ln(T_4/T_1)$, אימות $\Delta S_{\mathrm{cycle}} = 0$, וחישוב מספרי של $\pm 22.27\,\text{J/K}$ למול.
+            weight: 3
+          - text: >-
+              חישוב $\bar{T}_h = 1350\,\text{K}$ ו-$\bar{T}_c = 537.5\,\text{K}$ והוכחה אלגברית ש-$1 - \bar{T}_c/\bar{T}_h = \eta_{\mathrm{Otto}}$.
+            weight: 4
+          - text: >-
+              בדיקת שני הגבולות ($r \to 1^+$ ו-$r \to \infty$, כולל תקרת $T_2 \le T_3$ / הצתה עצמית) וכן יחידות.
+            weight: 3

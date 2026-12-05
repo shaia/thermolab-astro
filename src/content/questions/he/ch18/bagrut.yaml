@@ -1,0 +1,494 @@
+# שאלות החזרה של מודול 18 (ברמת בחינה, 25 נקודות כל אחת, 4 סעיפים: א/ב/ג מדורגים בני 4 נקודות + ד פתוח בן 13 נקודות
+# במבנה הפתרון המלא של הקורס: law -> manipulation -> formula -> substitution -> limit -> units -> result
+# ומחוון שסכום משקליו 13).
+#   Q-18-bagrut-1: קיבול חום מרעש קנוני ושקילות צברים (OBJ-18.1-1, OBJ-18.1-2)
+#   Q-18-bagrut-2: הילוכים אקראיים, חזיתות דיפוזיה וזיכרון גרין–קובו (OBJ-18.1-3, OBJ-18.1-4, OBJ-18.1-5)
+#   Q-18-bagrut-3: תנועה בראונית, יחס סטוקס–איינשטיין ומדידת N_A של פרן (OBJ-18.1-8)
+#   Q-18-bagrut-4: שלישיית ההובלה של גז דליל, פרדוקס הצמיגות של מקסוול ושיווי משקל מקומי (OBJ-18.1-6, OBJ-18.1-7)
+lang: he
+chapter: 18
+questions:
+  - id: Q-18-bagrut-1
+    type: bagrut
+    title: >-
+      קיבול חום מרעש קנוני ושקילות צברים
+    prompt: >-
+      חוקרים שתי מערכות הנמצאות במגע עם מאגר חום בטמפרטורה $T$: ⁦(I)⁩ $N$ מערכות דו-רמתיות בלתי תלויות בעלות רמות אנרגיה $0$ ו-$\Delta = 1.0 \times 10^{-21}\,\mathrm{J}$ (הסתברות למצב מעורר $p = 1/(e^x + 1)$ כאשר $x = \Delta/(\kB T)$); ו-⁦(II)⁩ $N$ אטומים של גז אידיאלי חד-אטומי שמסת כל אחד מהם $m$, הנדגמים בצבר הקנוני, בהשוואה לדגימה מיקרו-קנונית (אנרגיה קבועה במדויק) ולדגימה קנונית שבה הוסר תנע מרכז המסה של כל עותק. השתמשו ב-$\kB = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ וב-$N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-1]
+        prompt: >-
+          סימולציה קנונית ארוכה של $N = 1000$ מערכות דו-רמתיות בטמפרטורה $T = 30.4\,\mathrm{K}$ ($x = \Delta/(\kB T) = 2.38$) מתעדת סטיית תקן של האנרגיה $\sigma_E = 8.80\,\Delta$. בעזרת $\sigma_E^2 = \kB T^2 C_V$, חשבו את קיבול החום למערכת $C_V/(N\kB)$.
+        answer: 0.44
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $C_V = \sigma_E^2/(\kB T^2) = (8.80 \times 10^{-21}\,\mathrm{J})^2 / (1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}} \times 30.4^2\,\mathrm{K}^2) = 6.07 \times 10^{-21}\,\mathrm{J\,K^{-1}}$, מה שנותן $C_V/(N\kB) = 0.440$ — בהתאמה לערך שוטקי הסגור $0.439$ סמוך לשיא.
+        wrongFeedback: >-
+          חשבו את $C_V = \sigma_E^2/(\kB T^2)$ עם $\sigma_E = 8.80 \times 10^{-21}\,\mathrm{J}$, ואז חלקו ב-$N\kB$ ($N = 1000$).
+        commonWrong:
+          - value: 440
+            feedback: >-
+              זהו קיבול החום הכולל $C_V/\kB$ לכל $1000$ המערכות יחד; חלקו ב-$N = 1000$ לקבלת הערך למערכת $0.44$.
+          - value: 13.4
+            feedback: >-
+              חילקתם ב-$\kB T$ במקום ב-$\kB T^2$, וכך נותר גורם עודף של $T = 30.4$.
+          - value: 0
+            feedback: >-
+              פיזור האנרגיה הקנוני הוא מדידה פיזיקלית של $C_V$, לא שגיאה נומרית שיש לזרוק.
+            misconception: MC-fluctuations-are-error
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-2, OBJ-18.1-1]
+        prompt: >-
+          במערכת ⁦(II)⁩, $N = 6$ אטומים של גז אידיאלי חד-אטומי נדגמים בצבר הקנוני בטמפרטורה $T$, ותנע מרכז המסה של כל עותק מאופס לפני תיעוד האנרגיה הקינטית שלו. איזה ערך של $C_V/(N\kB)$ תיתן נוסחת הפלוקטואציה $\sigma_E^2/(N\kB^2 T^2)$?
+        answer: 1.25
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          איפוס התנע הכולל התלת-ממדי מקפיא $3$ מתוך $3N = 18$ דרגות החופש הריבועיות ומשאיר $15$. כל אחת תורמת $\tfrac{1}{2}\kB$ ל-$C_V$, ולכן $C_V/(N\kB) = \tfrac{3}{2}(N - 1)/N = \tfrac{15}{12} = 1.25$.
+        wrongFeedback: >-
+          החסירו את $3$ רכיבי המהירות המוקפאים של מרכז המסה מ-$3N = 18$, כפלו ב-$\tfrac{1}{2}\kB$, וחלקו ב-$N\kB$.
+        commonWrong:
+          - value: 1.5
+            feedback: >-
+              ערך זה מתעלם מ-$3$ רכיבי המהירות המוקפאים של מרכז המסה, המקטינים את $C_V/(N\kB)$ ל-$\tfrac{3}{2}(N - 1)/N = 1.25$.
+          - value: 7.5
+            feedback: >-
+              זהו $C_V/\kB = 15/2$ הכולל לכל ששת האטומים; חלקו ב-$N = 6$ כדי לקבל $1.25$.
+          - value: 0
+            feedback: >-
+              סילוק הסחיפה הכוללת אינו מקבע את האנרגיה הכוללת: $15$ דרגות החופש הפנימיות עדיין מתנודדות קנונית.
+            misconception: MC-microcanonical-cv-zero
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-18.1-1, OBJ-18.1-2]
+        prompt: >-
+          בשני ניסויים נומריים: ⁦(i)⁩ הרצת הסימולציה הקנונית של $1000$ המערכות פי $1000$ יותר זמן משאירה את $\sigma_E$ ללא שינוי על $8.80\,\Delta$; ו-⁦(ii)⁩ דגימת $100$ אטומי ארגון באופן מיקרו-קנוני נותנת $\sigma_E^2/(N\kB^2 T^2) = 9 \times 10^{-30}$. איזו טענה מפרשת נכונה את שני הניסויים?
+        choices:
+          - text: >-
+              שני הניסויים מתנהגים כמצופה: ב-⁦(i)⁩ הגודל $\sigma_E = \sqrt{\kB T^2 C_V}$ הוא רוחב פיזיקלי שהרצות ארוכות יותר רק מודדות בדיוק רב יותר, וב-⁦(ii)⁩ קיבוע האנרגיה $E$ מבטל את שונות האנרגיה כך שזהות הפלוקטואציה הקנונית אינה חלה, אף שלגז עדיין יש $C_V = \tfrac{3}{2}N\kB$.
+            correct: true
+            feedback: >-
+              נכון. הרצה קנונית ארוכה יותר מקטינה את פס השגיאה על $\langle E \rangle$ ועל $\hat{C}_V$ בלי להקטין את $\sigma_E$; להרצה מיקרו-קנונית יש שונות אנרגיה אפס מתוקף האילוץ, מה שלעולם אינו גורר $C_V = 0$.
+          - text: >-
+              ניסוי ⁦(i)⁩ חושף באג במחולל המספרים האקראיים, מפני שפיזור סטטיסטי אמיתי חייב לקטון פי $\sqrt{1000}$ בהרצה ארוכה פי אלף.
+            feedback: >-
+              שגיאת התקן של **הממוצע** קטנה פי $\sqrt{1000}$ (מ-$0.96\,\Delta$ ל-$0.028\,\Delta$), לא סטיית התקן $\sigma_E$ של ההתפלגות הקנונית עצמה.
+            misconception: MC-fluctuations-are-error
+          - text: >-
+              ניסוי ⁦(ii)⁩ מוכיח שלגז חד-אטומי מבודד יש קיבול חום אפס, בסתירה לתוצאה הקנונית $C_V = \tfrac{3}{2}N\kB$.
+            feedback: >-
+              הזהות $\sigma_E^2 = \kB T^2 C_V$ מתקיימת רק כשהאנרגיה מתנודדת במגע עם מאגר חום. לגז מבודד עדיין יש $C_V = \tfrac{3}{2}N\kB$ כשמחממים אותו.
+            misconception: MC-microcanonical-cv-zero
+          - text: >-
+              ניסוי ⁦(ii)⁩ מראה שהצבר הקנוני והצבר המיקרו-קנוני אינם מסכימים לעולם, אפילו עבור $N$ מאקרוסקופי.
+            feedback: >-
+              עבור $N$ מאקרוסקופי, $\sigma_E/\langle E \rangle \sim N^{-1/2} \sim 10^{-12}$, כך שהתכונות התרמודינמיות הקנוניות והמיקרו-קנוניות ($U$, $P$ ו-$C_V = \partial U/\partial T$) מסכימות עד כדי חלק אחד ל-$10^{12}$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-18.1-1, OBJ-18.1-2]
+        prompt: >-
+          מתוך פונקציית החלוקה הקנונית $Z = \sum_s e^{-\beta E_s}$ ($\beta = 1/(\kB T)$), גזרו את $\sigma_E^2 = \kB T^2 C_V$. לאחר מכן, עבור $N$ מערכות דו-רמתיות בלתי תלויות בעלות פער אנרגיה $\Delta$, גזרו ביטויים מפורשים עבור $\langle E \rangle$, $\sigma_E^2$, $C_V$ ופלוקטואציית האנרגיה היחסית $\sigma_E/\langle E \rangle$ באמצעות $N$ ו-$x = \Delta/(\kB T)$ (או $p = 1/(e^x + 1)$). חשבו את $\sigma_E/\langle E \rangle$ ב-$\kB T = \Delta$ ($x = 1$) עבור $N = 16$, $N = 4096$ ו-$N = N_A$, והסבירו מדוע הדבר מיישב בין שקילות הצברים לבין כישלון נוסחת הפלוקטואציה בצבר המיקרו-קנוני. בדקו את הגבולות $x \to 0$, $x \to \infty$ ו-$N \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              הצבר הקנוני: $p_s = e^{-\beta E_s}/Z$ עם $Z = \sum_s e^{-\beta E_s}$ ו-$\beta = 1/(\kB T)$; קיבול החום $C_V = (\partial U/\partial T)_V$ כאשר $U = \langle E \rangle$.
+          - kind: manipulation
+            text: >-
+              גזירת $\ln Z$ לפי $\beta$ נותנת $-\partial\ln Z/\partial\beta = \sum_s E_s e^{-\beta E_s}/Z = \langle E \rangle = U$, ונגזרת שנייה נותנת $\partial^2\ln Z/\partial\beta^2 = \langle E^2 \rangle - \langle E \rangle^2 = \sigma_E^2$. בעזרת $\partial/\partial\beta = -\kB T^2\,\partial/\partial T$ מקבלים $\sigma_E^2 = -\partial U/\partial\beta = \kB T^2 (\partial U/\partial T)_V = \kB T^2 C_V$. עבור $N$ מערכות דו-רמתיות בלתי תלויות, $Z = (1 + e^{-\beta\Delta})^N$, כך שכל מערכת היא משתנה ברנולי בלתי תלוי ($0$ או $\Delta$ בהסתברות $p = 1/(e^x + 1)$). חיבור תוחלות ושונויות על פני $N$ עותקים בלתי תלויים נותן $\langle E \rangle = N\Delta p$ ו-$\sigma_E^2 = N\Delta^2 p(1 - p)$.
+          - kind: formula
+            text: >-
+              $\sigma_E^2 = \kB T^2 C_V \qquad C_V = N\kB \frac{x^2 e^x}{(e^x + 1)^2} \qquad \frac{\sigma_E}{\langle E \rangle} = \sqrt{\frac{1 - p}{N p}} = \frac{e^{x/2}}{\sqrt{N}}$
+          - kind: substitution
+            text: >-
+              מאחר ש-$1 - p = e^x/(e^x + 1)$, מתקיים $(1 - p)/p = e^x$ ו-$\sigma_E^2/(\kB T^2) = N\kB x^2 p(1 - p) = N\kB x^2 e^x/(e^x + 1)^2$, המשחזר את שיא שוטקי. ב-$x = 1$ ($\kB T = \Delta$), מתקיים $e^{1/2} = 1.6487$: עבור $N = 16$, $\sigma_E/\langle E \rangle = 1.649/4 = 0.412$; עבור $N = 4096$, $\sigma_E/\langle E \rangle = 1.649/64 = 0.0258$; עבור $N = 6.022 \times 10^{23}$, $\sigma_E/\langle E \rangle = 1.649 / (7.760 \times 10^{11}) = 2.12 \times 10^{-12}$. משום שהפיזור היחסי של מול הוא בסדר גודל של $10^{-12}$, אנרגיית גוף קנוני אינה ניתנת להבחנה מאנרגיה מיקרו-קנונית קבועה בכל גודל מדיד מאקרוסקופי — וזה מיישב בין שקילות הצברים לבין העובדה שהזהות $\sigma_E^2 = \kB T^2 C_V$ עצמה דורשת מאגר חום.
+          - kind: limit
+            text: >-
+              כאשר $x \to 0$ ($\kB T \gg \Delta$), $p \to \tfrac{1}{2}$, $C_V \approx N\kB x^2/4 \to 0$ (הרמות מגיעות לרוויה ב-$\langle E \rangle \to N\Delta/2$), ו-$\sigma_E/\langle E \rangle \to 1/\sqrt{N}$. כאשר $x \to \infty$ ($\kB T \ll \Delta$), $p \approx e^{-x} \to 0$, $C_V \approx N\kB x^2 e^{-x} \to 0$ (המערכת קפואה במצב היסוד), בעוד $\sigma_E/\langle E \rangle \approx e^{x/2}/\sqrt{N}$ נעשה גדול ב-$N$ קבוע מפני שעירורים בודדים נדירים גורמים ל-$\langle E \rangle$ להתאפס מהר יותר מ-$\sigma_E$. כאשר $N \to \infty$ בכל טמפרטורה קבועה $T > 0$, מתקיים $\sigma_E/\langle E \rangle \propto N^{-1/2} \to 0$.
+          - kind: units
+            text: >-
+              $[\kB T^2 C_V] = (\mathrm{J\,K^{-1}})\mathrm{K}^2(\mathrm{J\,K^{-1}}) = \mathrm{J}^2 = [\sigma_E^2]$; הגדלים $x = \Delta/(\kB T)$, $p$ ו-$\sigma_E/\langle E \rangle$ כולם חסרי ממד.
+          - kind: result
+            text: >-
+              $\sigma_E^2 = \kB T^2 C_V$; $C_V = N\kB x^2 e^x/(e^x + 1)^2$; $\sigma_E/\langle E \rangle = e^{x/2}/\sqrt{N} = 0.412$ ($N = 16$), $0.0258$ ($N = 4096$) ו-$2.12 \times 10^{-12}$ ($N = N_A$) ב-$\kB T = \Delta$.
+        rubric:
+          - text: >-
+              גזירת $\langle E \rangle = -\partial\ln Z/\partial\beta$, $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2$ והמעבר אל $\sigma_E^2 = \kB T^2 C_V$.
+            weight: 3
+          - text: >-
+              קבלת $\langle E \rangle = N\Delta p$, $\sigma_E^2 = N\Delta^2 p(1 - p)$, קיבול החום של שוטקי $C_V$, והיחס $\sigma_E/\langle E \rangle = \sqrt{(1 - p)/(Np)} = e^{x/2}/\sqrt{N}$.
+            weight: 4
+          - text: >-
+              חישוב $\sigma_E/\langle E \rangle$ ב-$x = 1$ עבור $N = 16$, $4096$ ו-$N_A$, ויישוב שקילות הצברים עם $\sigma_E^2 = 0$ בצבר המיקרו-קנוני.
+            weight: 3
+          - text: >-
+              בדיקת כל שלושת הגבולות ($x \to 0$, $x \to \infty$, $N \to \infty$) ואימות יחידות.
+            weight: 3
+
+  - id: Q-18-bagrut-2
+    type: bagrut
+    title: >-
+      הילוכים אקראיים, חזיתות דיפוזיה וזיכרון גרין–קובו
+    prompt: >-
+      צבר של הלכים מתמידים על ישר צועד צעדים של $\pm\ell$ בכל פרק זמן $\tau$ (ביחידות ההלך $\ell = 1$, $\tau = 1$, כך ש-$D_0 = \ell^2/(2\tau) = 0.5$). כל צעד חוזר על הצעד הקודם בהסתברות $q = 0.9$, ואחרת נבחר צעד חדש שמאלה או ימינה בהסתברות שווה. בהרצה אחת של $5000$ הלכים, שלושה אומדים בלתי תלויים עם שגיאות אצווה נותנים: שיפוע ההעתק הריבועי הממוצע (⁦MSD⁩) של $9.98 \pm 0.18$, התאמת היסטוגרמה גאוסית של $10.06 \pm 0.37$, ואינטגרל מהירות גרין–קובו של $9.51 \pm 0.06$. שש חזרות בלתי תלויות של $2000$ הלכים נותנות בממוצע $9.37 \pm 0.19$, $9.34 \pm 0.15$ ו-$9.49 \pm 0.04$. בנפרד, שכבת צבע בתחתית צנצנת של ג'לטין קרוש מצייתת ל-$c(x, t)/c_0 = \tfrac{1}{2}\,\mathrm{erfc}(x/(2\sqrt{Dt}))$ וצובעת את הג'לטין עד לגובה $1.0\,\mathrm{cm}$ לאחר $1.0$ יום.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-3, OBJ-18.1-5]
+        prompt: >-
+          חשבו את מקדם הדיפוזיה המדויק $D = (\ell^2/(2\tau))(1 + q)/(1 - q)$ של ההלכים המתמידים ב-$q = 0.9$ (ביחידות ההלך $\ell = 1$, $\tau = 1$).
+        answer: 9.5
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $D = 0.5 \times (1 + 0.9)/(1 - 0.9) = 0.5 \times 19 = 9.5$, גדול פי תשעה-עשר מן הערך של צעדים בלתי תלויים $D_0 = 0.5$.
+        wrongFeedback: >-
+          הציבו $\ell = 1$, $\tau = 1$ ו-$q = 0.9$ בנוסחה $D = (\ell^2/(2\tau))(1 + q)/(1 - q)$.
+        commonWrong:
+          - value: 0.5
+            feedback: >-
+              $0.5$ הוא הערך לצעדים בלתי תלויים $\ell^2/(2\tau)$. עם התמדה $q = 0.9$, מתאמי המהירות מנפחים את $D$ בגורם $(1 + q)/(1 - q) = 19$ אל $9.5$.
+            misconception: MC-persistent-d-independent
+          - value: 19
+            feedback: >-
+              $19$ הוא גורם הניפוח $(1 + q)/(1 - q)$; כפלו ב-$D_0 = \ell^2/(2\tau) = 0.5$ כדי לקבל $D = 9.5$.
+          - value: 5
+            feedback: >-
+              זהו $0.5/(1 - q)$, ללא המונה $(1 + q) = 1.9$ מסכום גרין–קובו $\tfrac{1}{2} + q + q^2 + \dots$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-4]
+        prompt: >-
+          עבור שכבת הצבע בג'לטין הקרוש המגיעה לגובה $1.0\,\mathrm{cm}$ לאחר $1.0$ יום, לאיזה גובה (ב-$\mathrm{cm}$) יגיע אותו גוון לאחר $9.0$ ימים?
+        answer: 3
+        unit: cm
+        tolerance: 0.02
+        correctFeedback: >-
+          כל קו שווה-גוון נמצא במכפלה קבועה של $\sqrt{Dt}$, ולכן לאחר $9$ ימים הגובה הוא $1.0\,\mathrm{cm} \times \sqrt{9} = 3.0\,\mathrm{cm}$.
+        wrongFeedback: >-
+          מכיוון ש-$c/c_0$ תלוי רק ב-$x/\sqrt{Dt}$, הגובה של גוון נתון גדל כמו $\sqrt{t}$.
+        commonWrong:
+          - value: 9
+            feedback: >-
+              $9\,\mathrm{cm}$ מניח מהירות קבועה של $1\,\mathrm{cm}$ ליום. חזית דיפוזיה מאטה כמו $\sqrt{t}$, ומגיעה רק ל-$\sqrt{9} = 3.0\,\mathrm{cm}$.
+            misconception: MC-diffusion-steady-speed
+          - value: 81
+            feedback: >-
+              המרחק גדל כמו $\sqrt{t}$, לא כמו $t^2$.
+          - value: 2.08
+            feedback: >-
+              זהו $9^{1/3}$; מרחק דיפוזיבי גדל כמו השורש הריבועי $t^{1/2}$, הנותן $3.0\,\mathrm{cm}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-18.1-5]
+        prompt: >-
+          בהרצה היחידה של $5000$ הלכים ב-$q = 0.9$, אומד ⁦MSD⁩ ($9.98 \pm 0.18$) מרוחק $2.7$ שגיאות תקן מעל הערך המדויק $9.50$, ואילו אינטגרל גרין–קובו נותן $9.51 \pm 0.06$. מהו השיפוט המדעי הנכון?
+        choices:
+          - text: >-
+              חריגה יחידה של $2.7\sigma$ היא נדירה (כ-$1$ ל-$100$) אך אינה הוכחה לבאג; חזרה עם זרעים אקראיים בלתי תלויים ($9.37 \pm 0.19$, $9.34 \pm 0.15$, $9.49 \pm 0.04$) מאשרת שכל שלוש השיטות בלתי מוטות, כאשר גרין–קובו היא המדויקת ביותר משום ש-$C(0)$ חסר רעש.
+            correct: true
+            feedback: >-
+              נכון. פער של שתיים עד שלוש שגיאות תקן בהרצה אחת הוא סיבה לחזור עם זרעים חדשים, לא לפסול שיטה תקינה. על פני שש חזרות כל שלושת האומדים מסכימים עם $9.50$.
+          - text: >-
+              גם אומד ⁦MSD⁩ וגם אומד ההיסטוגרמה שבורים, ויש לחשב תמיד רק את גרין–קובו.
+            feedback: >-
+              כל השלושה מסכימים עם $9.50$ על פני חזרות בלתי תלויות. אומדים מדויקים פחות עדיין חשובים מפני שהם בודקים הנחות שונות (זנבות וצורה גאוסית) שמהירויות לבדן אינן יכולות לבדוק.
+          - text: >-
+              כל שלושת האומדים שגויים שיטתית פי $19$, מפני שהערך האמיתי של $D$ עבור צעדי $\pm 1$ הוא $0.5$.
+            feedback: >-
+              $D = 0.5$ מניח צעדים בלתי תלויים. ב-$q = 0.9$, מקדם הדיפוזיה המדויק הוא $9.50$, וכל שלושת האומדים מודדים אותו בדיוק.
+            misconception: MC-persistent-d-independent
+          - text: >-
+              פסי השגיאה של האצוות גדולים מדי; החלפתם בשאריות ריבועים פחותים של $\langle x^2 \rangle$ כתלות ב-$t$ הייתה גורמת להרצה היחידה להסכים עם $9.50$.
+            feedback: >-
+              שאריות ריבועים פחותים על נקודות זמן בעלות מתאם **מקטינות** את פס השגיאה המדומה באופן מלאכותי, וגורמות לחריגה של $2.7\sigma$ להיראות חמורה הרבה יותר במקום לתקן אותה.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-18.1-3, OBJ-18.1-4, OBJ-18.1-5]
+        prompt: >-
+          בעזרת $\langle x(t)^2 \rangle = 2\int_0^t (t - s)\,C(s)\,\mathrm{d}s$ עם מתאם עצמי מעריכי של המהירות $C(s) = \langle v^2 \rangle e^{-s/\tau_c}$ (המקבילה הרציפה ל-$C(k) = (\ell/\tau)^2 q^{|k|}$ של ההילוך המתמיד), גזרו את הביטוי הסגור עבור $\langle x(t)^2 \rangle$ לכל $t \ge 0$. חלצו הן את ההתנהגות בזמנים קצרים ($t \ll \tau_c$) והן את ההתנהגות בזמנים ארוכים ($t \gg \tau_c$), ציינו את שיפוע הלוג–לוג בכל משטר ואת הסטת החיתוך האנכי בזמנים ארוכים. הסבירו מדוע אומד ⁦MSD⁩ מתאים את שיפוע הזמנים הארוכים עם חיתוך חופשי במקום לחשב $\langle x^2 \rangle/(2t)$, וחשבו את ההסטה הבדידה של ההילוך המתמיד $2q\ell^2/(1 - q)^2$ עבור $q = 0.9$, $\ell = 1$. בדקו את הגבולות $q \to 0$ (וכן $\tau_c \to 0$ ב-$D$ קבוע) ו-$q \to 1^-$ (וכן $\tau_c \to \infty$).
+        solution:
+          - kind: law
+            text: >-
+              מתוך $x(t) = \int_0^t v(t')\,\mathrm{d}t'$ בתהליך סטציונרי עם $C(s) = \langle v(0)\,v(s) \rangle$, מתקיים $\langle x(t)^2 \rangle = 2\int_0^t (t - s)\,C(s)\,\mathrm{d}s$, ויחס גרין–קובו הוא $D = \int_0^\infty C(s)\,\mathrm{d}s$.
+          - kind: manipulation
+            text: >-
+              מציבים $C(s) = \langle v^2 \rangle e^{-s/\tau_c}$ ומבצעים אינטגרציה בחלקים: $\int_0^t e^{-s/\tau_c}\,\mathrm{d}s = \tau_c(1 - e^{-t/\tau_c})$ ו-$\int_0^t s\,e^{-s/\tau_c}\,\mathrm{d}s = \tau_c^2(1 - e^{-t/\tau_c}) - \tau_c t\,e^{-t/\tau_c}$. החיסור של האינטגרל השני מ-$t$ פעמים האינטגרל הראשון מבטל את האיבר $t\,e^{-t/\tau_c}$ ומשאיר $\int_0^t (t - s)e^{-s/\tau_c}\,\mathrm{d}s = \tau_c t - \tau_c^2(1 - e^{-t/\tau_c})$. כאן $D = \int_0^\infty \langle v^2 \rangle e^{-s/\tau_c}\,\mathrm{d}s = \langle v^2 \rangle \tau_c$.
+          - kind: formula
+            text: >-
+              $\langle x(t)^2 \rangle = 2\langle v^2 \rangle \tau_c \big[t - \tau_c(1 - e^{-t/\tau_c})\big] = 2Dt - 2D\tau_c(1 - e^{-t/\tau_c})$
+          - kind: substitution
+            text: >-
+              עבור $t \ll \tau_c$, פיתוח $1 - e^{-t/\tau_c} = t/\tau_c - t^2/(2\tau_c^2) + \dots$ מניב $\langle x(t)^2 \rangle \approx \langle v^2 \rangle t^2$ (התפשטות בליסטית, שיפוע לוג–לוג $2$). עבור $t \gg \tau_c$, $e^{-t/\tau_c} \to 0$ מניב $\langle x(t)^2 \rangle \approx 2Dt - 2D\tau_c$ (התפשטות דיפוזיבית, שיפוע לוג–לוג $1$, הסטה מתחת לראשית בגודל $2D\tau_c$). בגלל ההסטה השלילית הזו, $\langle x^2 \rangle/(2t) \approx D(1 - \tau_c/t)$ נותן הערכת חסר שיטתית של $D$, ואילו התאמת השיפוע של $\langle x^2 \rangle$ כתלות ב-$t$ עם חיתוך חופשי משחזרת את $2D$ ללא הטיה. עבור ההילוך המתמיד הבדיד עם $q = 0.9$, $\ell = 1$, ההסטה המדויקת היא $2q\ell^2/(1 - q)^2 = 2(0.9)/(0.1)^2 = 180$ (המטה את $\langle x_n^2 \rangle/(2n)$ כלפי מטה בכ-$5\%$ ב-$n = 200$ ובכ-$1\%$ גם ב-$n = 1000$).
+          - kind: limit
+            text: >-
+              כאשר $q \to 0$ (או $\tau_c \to 0$ עם $D = \langle v^2 \rangle\tau_c$ קבוע), זמן הזיכרון וההסטה האנכית מתאפסים ומתקבלת דיפוזיה טהורה $\langle x^2 \rangle = 2Dt$ עם $D = \ell^2/(2\tau)$ כבר מ-$t = 0$. כאשר $q \to 1^-$ (או $\tau_c \to \infty$ ב-$\langle v^2 \rangle$ קבוע), מתקיים $1 - e^{-t/\tau_c} \to t/\tau_c - t^2/(2\tau_c^2)$ לכל $t$ סופי, כך ש-$\langle x^2 \rangle \to \langle v^2 \rangle t^2$ (תנועה בליסטית נצחית, $D \to \infty$, כמו גז נטול התנגשויות במרחב פתוח).
+          - kind: units
+            text: >-
+              $[\langle v^2 \rangle\tau_c t] = (\mathrm{m^2\,s^{-2}})\mathrm{s}\cdot\mathrm{s} = \mathrm{m}^2 = [\langle x^2 \rangle]$; $[D\tau_c] = (\mathrm{m^2\,s^{-1}})\mathrm{s} = \mathrm{m}^2$; היחס $t/\tau_c$ חסר ממד.
+          - kind: result
+            text: >-
+              $\langle x(t)^2 \rangle = 2Dt - 2D\tau_c(1 - e^{-t/\tau_c})$ עם $D = \langle v^2 \rangle\tau_c$; שיפוע בליסטי $2$ עבור $t \ll \tau_c$, שיפוע דיפוזיבי $1$ עם הסטה שלילית $2D\tau_c$ עבור $t \gg \tau_c$; הסטה בדידה של $180$ ב-$q = 0.9$, $\ell = 1$, המחייבת התאמת שיפוע עם חיתוך חופשי.
+        rubric:
+          - text: >-
+              חישוב נקי של $2\int_0^t (t - s)\langle v^2 \rangle e^{-s/\tau_c}\,\mathrm{d}s$ לקבלת $2Dt - 2D\tau_c(1 - e^{-t/\tau_c})$ עם $D = \langle v^2 \rangle\tau_c$.
+            weight: 4
+          - text: >-
+              חילוץ מדויק של המשטר הבליסטי ($t \ll \tau_c$, שיפוע $2$) ושל המשטר הדיפוזיבי ($t \gg \tau_c$, שיפוע $1$, הסטה $-2D\tau_c$).
+            weight: 3
+          - text: >-
+              הסבר מדוע $\langle x^2 \rangle/(2t)$ מוטה וחישוב ההסטה הבדידה של ההילוך המתמיד $180$ ב-$q = 0.9$, $\ell = 1$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($q \to 0$ / $\tau_c \to 0$ ו-$q \to 1^-$ / $\tau_c \to \infty$) ואימות יחידות.
+            weight: 3
+
+  - id: Q-18-bagrut-3
+    type: bagrut
+    title: >-
+      תנועה בראונית, יחס סטוקס–איינשטיין ומדידת מספר אבוגדרו של פרן
+    prompt: >-
+      בשנת 1909 דיווח ז'אן פרן על $221$ היטלים אופקיים בני $30\,\mathrm{s}$ של העתקים של כדוריות שרף גמבוג' ברדיוס $a = 0.212\,\mu\mathrm{m}$ במים בטמפרטורה $T = 17\,^\circ\mathrm{C}$ ($290.15\,\mathrm{K}$) שצמיגותם $\eta = 1.10 \times 10^{-3}\,\mathrm{Pa\,s}$ ($0.011\,\mathrm{poise}$), שנספרו על ידי שודסג. התאמה גאוסית לנתונים המקובצים מניבה $\langle x^2 \rangle = 50.4 \pm 6.7\,\mu\mathrm{m}^2$. בנפרד, נתונה כדורית פוליסטירן מודרנית ברדיוס $a_1 = 0.50\,\mu\mathrm{m}$ ובצפיפות $\rho = 1200\,\mathrm{kg\,m^{-3}}$ במים ($\eta_1 = 1.00 \times 10^{-3}\,\mathrm{Pa\,s}$, $T_1 = 293\,\mathrm{K}$). השתמשו ב-$R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$ וב-$\kB = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-8]
+        prompt: >-
+          מתוך התאמת הסדרה הראשונה של פרן $\langle x^2 \rangle = 50.4\,\mu\mathrm{m}^2$ על פני $t = 30\,\mathrm{s}$, חשבו את מקדם הדיפוזיה החד-ממדי $D$ של כדוריות הגמבוג', ביחידות $\mu\mathrm{m}^2/\mathrm{s}$.
+        answer: 0.84
+        unit: µm²/s
+        tolerance: 0.02
+        correctFeedback: >-
+          $D = \langle x^2 \rangle/(2t) = 50.4\,\mu\mathrm{m}^2 / (2 \times 30\,\mathrm{s}) = 0.840\,\mu\mathrm{m}^2/\mathrm{s} = 8.40 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$ (אי-ודאות $\pm 0.11\,\mu\mathrm{m}^2/\mathrm{s}$).
+        wrongFeedback: >-
+          השתמשו ביחס הדיפוזיה החד-ממדי $\langle x^2 \rangle = 2Dt$ עם $t = 30\,\mathrm{s}$.
+        commonWrong:
+          - value: 1.68
+            feedback: >-
+              חילקתם ב-$t$ במקום ב-$2t$, והשמטתם את הגורם $2$ ב-$\langle x^2 \rangle = 2Dt$.
+          - value: 0.28
+            feedback: >-
+              חילקתם ב-$6t$, המתאים למרחק הריבועי התלת-ממדי $\langle r^2 \rangle$, ולא להיטל האופקי החד-ממדי $\langle x^2 \rangle$.
+          - value: 0.237
+            feedback: >-
+              זהו $\sqrt{\langle x^2 \rangle}/t$ (מהירות ממוצעת ב-$\mu\mathrm{m/s}$), ולא $D = \langle x^2 \rangle/(2t)$ ב-$\mu\mathrm{m}^2/\mathrm{s}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-8]
+        prompt: >-
+          בעזרת $D = 8.40 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, $a = 0.212\,\mu\mathrm{m}$, $\eta = 1.10 \times 10^{-3}\,\mathrm{Pa\,s}$, $T = 290.15\,\mathrm{K}$ ו-$R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$, חשבו את מספר אבוגדרו $N_A = RT/(6\pi\eta a D)$ ביחידות של $10^{23}\,\mathrm{mol^{-1}}$.
+        answer: 6.53
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $6\pi\eta a = 4.396 \times 10^{-9}\,\mathrm{kg\,s^{-1}}$, ולכן $\kB = 6\pi\eta a D/T = 1.273 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ ו-$N_A = R/\kB = 6.53 \times 10^{23}\,\mathrm{mol^{-1}}$ (בתוך $1\sigma$ מהערך המדויק $6.022 \times 10^{23}\,\mathrm{mol^{-1}}$ בהתחשב בשגיאת הספירה $\pm 0.9 \times 10^{23}$).
+        wrongFeedback: >-
+          המירו $a = 2.12 \times 10^{-7}\,\mathrm{m}$, חשבו $N_A = RT/(6\pi\eta a D)$, ובטאו את התשובה בכפולות של $10^{23}\,\mathrm{mol^{-1}}$.
+        commonWrong:
+          - value: 3.27
+            feedback: >-
+              סטייה פי שניים: בדקו שהשתמשתם ברדיוס $a = 0.212\,\mu\mathrm{m}$ (לא בקוטר) וב-$D = \langle x^2 \rangle/(2t)$.
+          - value: 19.6
+            feedback: >-
+              גדול פי שלושה: בדקו שהשתמשתם ב-$D = \langle x^2 \rangle/(2t)$ ולא ב-$\langle x^2 \rangle/(6t)$.
+          - value: 1.27
+            feedback: >-
+              $1.27 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ הוא $\kB$; חלקו את $R = 8.314$ ב-$\kB$ לקבלת $N_A$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-18.1-8]
+        prompt: >-
+          על אותה טבלה בדיוק של $221$ ספירות אצל פרן, ההתאמה הגאוסית נותנת $\langle x^2 \rangle = 50.4 \pm 6.7\,\mu\mathrm{m}^2$ ($N_A = (6.5 \pm 0.9) \times 10^{23}\,\mathrm{mol^{-1}}$), ואילו חישוב המומנט השני ישירות ממרכזי התאים נותן $42\,\mu\mathrm{m}^2$ ($N_A \approx 7.8 \times 10^{23}\,\mathrm{mol^{-1}}$). מדוע פס השגיאה $\pm 0.9 \times 10^{23}$ אינו מכסה כל קריאה הוגנת של נתוני פרן?
+        choices:
+          - text: >-
+              הערך $\pm 0.9 \times 10^{23}$ משקף רק את רעש הספירה הסטטיסטי של $221$ היטלים; הוא אינו כולל את רגישות האומד לתא עמוס יתר על המידה, וכן אי-ודאויות שיטתיות ברדיוס הכדורית $a$, בצמיגות $\eta$, בטמפרטורה $T$ ובהשפעות דפנות.
+            correct: true
+            feedback: >-
+              נכון. דגימה מחדש של הטבלה אומדת שונות דגימה בלבד. ניתוח שגיאות אמין מציין גם תלות באומד והנחות פיזיקליות (רדיוס כדורי אחיד, גרר סטוקס רחוק מדפנות, $T$ ו-$\eta$ קבועים).
+          - text: >-
+              מכיוון ש-$221$ ספירות הן מספר קטן מדי כדי שמשפט הגבול המרכזי יתקיים, יחס סטוקס–איינשטיין אינו תקף לכדוריות גמבוג'.
+            feedback: >-
+              משפט הגבול המרכזי שולט במיליוני הפגיעות של מולקולות מים במהלך כל צעד של $30\,\mathrm{s}$, לא ב-$221$ הצעדים המתועדים. סטוקס–איינשטיין עובד כאן היטב; הפיזור משקף רעש מדגם סופי יחד עם אי-ודאויות שיטתיות.
+          - text: >-
+              ההבדל מוכיח שכדוריות הגמבוג' עדיין היו במשטר הבליסטי במהלך פרקי הזמן של $30\,\mathrm{s}$.
+            feedback: >-
+              זמן זיכרון המהירות של כדורית ברדיוס $0.21\,\mu\mathrm{m}$ הוא כ-$10\,\mathrm{ns}$, קצר במיליארדי מונים מ-$30\,\mathrm{s}$.
+          - text: >-
+              היה צריך לחשב את פס השגיאה מן ההגדרה המדויקת משנת 2019 של $N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}}$ במקום מן הטבלה.
+            feedback: >-
+              אי-ודאות ניסיונית חייבת לנבוע מן הניסוי עצמו, לעולם לא מהשוואה לתשובה ידועה מספר הלימוד.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-18.1-8]
+        prompt: >-
+          גזרו את יחס איינשטיין $D = \kB T/\zeta$ ב**שתי דרכים בלתי תלויות**: (1) מאיזון סחיפת כבידה כלפי מטה מול דיפוזיית פיק כלפי מעלה בשיווי משקל שיקוע ברומטרי; ו-(2) מיחס גרין–קובו עם דעיכת מהירות מעריכית $C(s) = (\kB T/m)e^{-\zeta s/m}$, תוך הסבר פיזיקלי מדוע מסת הכדורית מצטמצמת. לאחר מכן שלבו עם גרר סטוקס $\zeta = 6\pi\eta a$ כדי לחשב את זמן זיכרון המהירות $\tau_c = m/\zeta$, את מקדם הדיפוזיה $D_1$, ואת העתק ⁦RMS⁩ החד-ממדי ב-$30\,\mathrm{s}$ שהוא $\sqrt{2D_1 t}$ עבור כדורית הפוליסטירן שברדיוס $a_1 = 0.50\,\mu\mathrm{m}$ ($\rho = 1200\,\mathrm{kg\,m^{-3}}$, $\eta_1 = 1.00 \times 10^{-3}\,\mathrm{Pa\,s}$, $T_1 = 293\,\mathrm{K}$), וקבעו אם פרן יכול היה להבחין במשטר הבליסטי שלה. בדקו את הגבולות $a \to \infty$ (כדור מאקרוסקופי) ו-$T \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              שיווי משקל שיקוע (חוק בולצמן הברומטרי $n(z) = n_0 e^{-Fz/(\kB T)}$ עבור כוח הכבידה האפקטיבי $F = m^* g$); חוק פיק $j_{\mathrm{diff}} = -D\,\mathrm{d}n/\mathrm{d}z$; גרר ליניארי $v_{\mathrm{drift}} = F/\zeta$ עם גרר סטוקס $\zeta = 6\pi\eta a$; יחס גרין–קובו $D = \int_0^\infty C(s)\,\mathrm{d}s$ וחלוקה שווה של האנרגיה $\langle v_x^2 \rangle = \kB T/m$.
+          - kind: manipulation
+            text: >-
+              שיטה 1 (מאזן שיקוע): שטף הסחיפה כלפי מטה הוא $-nF/\zeta$ ושטף הדיפוזיה כלפי מעלה הוא $-D\,\mathrm{d}n/\mathrm{d}z = +D(F/(\kB T))n$. איפוס השטף נטו בשיווי משקל נותן $-nF/\zeta + D(F/(\kB T))n = 0$, המצמצם את $n$ ואת $F$ ומניב $D = \kB T/\zeta$. שיטה 2 (גרין–קובו): כדורית המואטת על ידי $-\zeta v$ שוכחת את מהירותה עם קבוע זמן $\tau_c = m/\zeta$, ולכן $D = \int_0^\infty (\kB T/m)e^{-\zeta s/m}\,\mathrm{d}s = (\kB T/m)(m/\zeta) = \kB T/\zeta$. המסה מצטמצמת מפני שלכדורית כבדה יותר יש ממוצע ריבוע מהירות תרמית קטן יותר ($\propto 1/m$) אך היא שומרת על מהירותה זמן ארוך יותר ($\propto m$) בקיזוז מדויק. עבור כדור שמסתו $m = \tfrac{4}{3}\pi a^3 \rho$ ו-$\zeta = 6\pi\eta a$, מתקבל $\tau_c = m/\zeta = 2\rho a^2/(9\eta)$.
+          - kind: formula
+            text: >-
+              $D = \frac{\kB T}{\zeta} = \frac{\kB T}{6\pi\eta a} \qquad \tau_c = \frac{m}{\zeta} = \frac{2\rho a^2}{9\eta}$
+          - kind: substitution
+            text: >-
+              עבור כדורית הפוליסטירן שברדיוס $a_1 = 0.50\,\mu\mathrm{m}$: $\zeta_1 = 6\pi(1.00 \times 10^{-3})(5.0 \times 10^{-7}) = 9.42 \times 10^{-9}\,\mathrm{kg\,s^{-1}}$; $\tau_c = 2(1200)(5.0 \times 10^{-7})^2 / (9 \times 1.00 \times 10^{-3}) = 6.67 \times 10^{-8}\,\mathrm{s} = 67\,\mathrm{ns}$; $D_1 = (1.381 \times 10^{-23} \times 293)/(9.425 \times 10^{-9}) = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$; וב-$t = 30\,\mathrm{s}$, $\sqrt{2D_1 t} = \sqrt{2(4.29 \times 10^{-13})(30)} = 5.07\,\mu\mathrm{m}$ (כ-$5$ קטרי כדורית). מאחר ש-$30\,\mathrm{s} / \tau_c = 4.5 \times 10^8 \gg 1$, פרן לא היה יכול לראות לעולם את המשטר הבליסטי בפרקי זמן של $30\,\mathrm{s}$.
+          - kind: limit
+            text: >-
+              כאשר $a \to \infty$ (גולה מאקרוסקופית), $D \propto 1/a \to 0$ (השוטטות התרמית נעשית זעירה ובלתי ניתנת לצפייה) בעוד $\tau_c \propto a^2$ נעשה גדול (התמד גובר על הריסון הצמיג). כאשר $T \to 0$ (קלאסית, ב-$\eta$ קבועה), $D \to 0$: ללא תנועה תרמית, השוטטות הבראונית נעצרת לחלוטין.
+          - kind: units
+            text: >-
+              $[\kB T / (6\pi\eta a)] = \mathrm{J} / ((\mathrm{Pa\,s})\mathrm{m}) = (\mathrm{kg\,m^2\,s^{-2}})/(\mathrm{kg\,s^{-1}}) = \mathrm{m^2\,s^{-1}} = [D]$; $[\rho a^2/\eta] = (\mathrm{kg\,m^{-3}})\mathrm{m}^2 / (\mathrm{kg\,m^{-1}\,s^{-1}}) = \mathrm{s} = [\tau_c]$.
+          - kind: result
+            text: >-
+              $D = \kB T/\zeta$ (הן ממאזן שיקוע והן מגרין–קובו); עבור כדורית $0.50\,\mu\mathrm{m}$, $\tau_c = 67\,\mathrm{ns}$, $D_1 = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, $\sqrt{2D_1(30\,\mathrm{s})} = 5.07\,\mu\mathrm{m}$; היחס $30\,\mathrm{s} \gg \tau_c$ שולל צפייה בתנועה בליסטית.
+        rubric:
+          - text: >-
+              גזירה נקייה של $D = \kB T/\zeta$ הן ממאזן שיקוע והן מגרין–קובו, כולל הסבר קיזוז המסה המדויק.
+            weight: 4
+          - text: >-
+              גזירת $\tau_c = 2\rho a^2/(9\eta)$ וחישוב $\tau_c = 67\,\mathrm{ns}$, $D_1 = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$ ו-$\sqrt{2D_1 t} = 5.07\,\mu\mathrm{m}$.
+            weight: 3
+          - text: >-
+              הסקה מ-$30\,\mathrm{s} / \tau_c \sim 4.5 \times 10^8$ מדוע פרן לא יכול היה לצפות בתנועה בליסטית.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($a \to \infty$ ו-$T \to 0$) ואימות יחידות ⁦SI⁩ של $D$ ושל $\tau_c$.
+            weight: 3
+
+  - id: Q-18-bagrut-4
+    type: bagrut
+    title: >-
+      הובלה בגז דליל, פרדוקס הצמיגות של מקסוול ושיווי משקל מקומי
+    prompt: >-
+      חוקרים ארגון חד-אטומי דליל ($m = 6.63 \times 10^{-26}\,\mathrm{kg}$, $c_v = \tfrac{3}{2}\kB$ לאטום $= 312.4\,\mathrm{J\,kg^{-1}\,K^{-1}}$, קוטר ואן דר ואלס $d = 0.294\,\mathrm{nm}$) בטמפרטורה $T = 300\,\mathrm{K}$. ערכי הייחוס של ⁦NIST⁩ ב-$0.1\,\mathrm{MPa}$ הם $\eta_{\mathrm{NIST}} = 22.74\,\mu\mathrm{Pa\,s}$ ו-$\kappa_{\mathrm{NIST}} = 17.84\,\mathrm{mW\,m^{-1}\,K^{-1}}$ ($\kappa/(\eta c_v) = 2.51$); העלאת הלחץ פי עשרה מ-$0.1$ ל-$1.0\,\mathrm{MPa}$ משנה את $\eta_{\mathrm{NIST}}$ ב-$+0.70\%$ בלבד, ואילו העלאתו ל-$10\,\mathrm{MPa}$ מגדילה את $\eta_{\mathrm{NIST}}$ ב-$+12\%$. בנפרד, חנקן ($d_{\mathrm{N}_2} = 0.31\,\mathrm{nm}$) ב-$300\,\mathrm{K}$ מקיף תיל חם של מד פיראני שקוטרו $L = 10\,\mu\mathrm{m}$. השתמשו ב-$\kB = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-6]
+        prompt: >-
+          חשבו את אומדן הצמיגות מהתאוריה הקינטית $\eta = m\bar{v}/(3\sqrt{2}\,\sigma)$ עבור ארגון ב-$T = 300\,\mathrm{K}$ (עם $\bar{v} = \sqrt{8\kB T/(\pi m)}$ ו-$\sigma = \pi d^2$), ביחידות $\mu\mathrm{Pa\,s}$.
+        answer: 23.0
+        unit: µPa·s
+        tolerance: 0.03
+        correctFeedback: >-
+          $\bar{v} = \sqrt{8(1.381 \times 10^{-23})(300)/(\pi \times 6.63 \times 10^{-26})} = 399\,\mathrm{m\,s^{-1}}$ ו-$\sigma = \pi(2.94 \times 10^{-10})^2 = 2.715 \times 10^{-19}\,\mathrm{m}^2$, מה שנותן $\eta = 2.30 \times 10^{-5}\,\mathrm{Pa\,s} = 23.0\,\mu\mathrm{Pa\,s}$ ($1.01$ פעמים ערך ⁦NIST⁩).
+        wrongFeedback: >-
+          חשבו את $\bar{v} = \sqrt{8\kB T/(\pi m)}$ ואת $\sigma = \pi d^2$, ואז העריכו את $m\bar{v}/(3\sqrt{2}\,\sigma)$ והמירו ל-$\mu\mathrm{Pa\,s}$ ($1\,\mathrm{Pa\,s} = 10^6\,\mu\mathrm{Pa\,s}$).
+        commonWrong:
+          - value: 32.5
+            feedback: >-
+              השמטתם את גורם המהירות היחסית $\sqrt{2}$ ממכנה המהלך החופשי הממוצע $\lambda = 1/(\sqrt{2}\,n\sigma)$.
+          - value: 68.9
+            feedback: >-
+              השמטתם את גורם הכיוון $1/3$ בנוסחה $\eta = \tfrac{1}{3}nm\bar{v}\lambda$.
+          - value: 91.8
+            feedback: >-
+              השתמשתם ב-$\pi(d/2)^2$ במקום בחתך הפעולה להתנגשות $\sigma = \pi d^2$, מה שהגדיל את $\eta$ פי ארבעה.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-7, OBJ-18.1-6]
+        prompt: >-
+          אמדו את הלחץ (ב-$\mathrm{Pa}$) שמתחתיו חנקן ($d_{\mathrm{N}_2} = 0.31\,\mathrm{nm}$, $T = 300\,\mathrm{K}$) סביב תיל מד פיראני שקוטרו $L = 10\,\mu\mathrm{m}$ נכנס למשטר $\mathrm{Kn} = \lambda/L \ge 1$, שבו איבוד החום נעשה רגיש ללחץ.
+        answer: 970
+        unit: Pa
+        tolerance: 0.05
+        correctFeedback: >-
+          השוואת $\lambda = \kB T/(\sqrt{2}\,P\pi d_{\mathrm{N}_2}^2) = L = 1.0 \times 10^{-5}\,\mathrm{m}$ נותנת $P = 4.143 \times 10^{-21} / (1.414 \times 10^{-5} \times 3.019 \times 10^{-19}) = 970\,\mathrm{Pa}$ ($\approx 1\,\mathrm{kPa}$, בערך $1\%$ מלחץ אטמוספירי).
+        wrongFeedback: >-
+          הציבו $\lambda = 1/(\sqrt{2}\,n\pi d_{\mathrm{N}_2}^2) = L$ עם $n = P/(\kB T)$ ופתרו עבור $P = \kB T/(\sqrt{2}\,L\pi d_{\mathrm{N}_2}^2)$.
+        commonWrong:
+          - value: 1370
+            feedback: >-
+              השמטתם את גורם המהירות היחסית $\sqrt{2}$ ב-$\lambda = 1/(\sqrt{2}\,n\sigma)$.
+          - value: 3880
+            feedback: >-
+              השתמשתם ב-$\pi(d/2)^2$ במקום ב-$\sigma = \pi d^2$, מה שהעלה את לחץ הסף פי ארבעה.
+          - value: 9.7
+            feedback: >-
+              בדקו את יחידות קוטר התיל: $L = 10\,\mu\mathrm{m} = 10^{-5}\,\mathrm{m}$, לא $10^{-3}\,\mathrm{m}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-18.1-6, OBJ-18.1-7]
+        prompt: >-
+          מדוע יחס אויקן חסר הממד של ארגון $\kappa/(\eta c_v) = 2.51$ הוא מבחן נקי יותר לתאוריה הקינטית מאשר ההתאמה של $1\%$ בין האומדן הגס מסעיף א' ($23.0\,\mu\mathrm{Pa\,s}$) לבין ⁦NIST⁩ ($22.74\,\mu\mathrm{Pa\,s}$)?
+        choices:
+          - text: >-
+              חתך הפעולה המולקולרי הלא-ודאי $\sigma$ מצטמצם מתוך $\kappa/(\eta c_v)$, ומבחין באופן נקי בין הערך $5/2$ של צ'פמן–אנסקוג לבין האומדן הגס $1.0$, ואילו ההתאמה של $1\%$ בצמיגות נשענת על קיזוז מקרי בין המקדם הגס לבין קוטר ואן דר ואלס.
+            correct: true
+            feedback: >-
+              נכון. צ'פמן–אנסקוג מעלה את מקדם הצמיגות פי $1.47$, בעוד קוטר ואן דר ואלס ($0.294\,\mathrm{nm}$) קטן במקרה מקוטר הצמיגות ($0.358\,\mathrm{nm}$) בשיעור מקזז. לקיחת היחס $\kappa/(\eta c_v)$ מסלקת את $d$ לגמרי ומבודדת את הפיזיקה שלפיה מולקולות מהירות יותר נושאות יותר אנרגיה ועפות רחוק יותר.
+          - text: >-
+              מפני שהצמיגות מתאפסת בגז דליל, אי-אפשר לבדוק את $\eta$ ישירות ב-$0.1\,\mathrm{MPa}$ ואילו את $\kappa$ אפשר.
+            feedback: >-
+              צמיגות של גז דליל אינה מתאפסת: ב-$0.1\,\mathrm{MPa}$ היא נמצאת על הרמה הבלתי תלויה בלחץ של מקסוול ($22.74\,\mu\mathrm{Pa\,s}$).
+            misconception: MC-viscosity-vanishes-dilute
+          - text: >-
+              מפני שחימום ארגון מוריד את $\eta$ ומעלה את $\kappa$, היחס ביניהן רגיש פחות לשגיאות טמפרטורה.
+            feedback: >-
+              חימום גז דליל מעלה את **שתיהן**, גם את $\eta$ וגם את $\kappa$, כמו $\sqrt{T}$; רק נוזלים מאבדים מצמיגותם בחימום.
+            misconception: MC-gas-viscosity-like-liquid
+          - text: >-
+              מפני שב-$0.1\,\mathrm{MPa}$ מספר קנודסן כבר קרוב ל-$1$, כך ששיווי משקל מקומי נכשל עבור $\eta$ אך לא עבור $\kappa$.
+            feedback: >-
+              ב-$0.1\,\mathrm{MPa}$, מתקיים $\lambda \sim 70\,\mathrm{nm} \ll L$, כך ששיווי משקל מקומי מתקיים מצוין לכל שלושת מקדמי ההובלה.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-18.1-6, OBJ-18.1-7]
+        prompt: >-
+          מתוך מודל שטף המהלך החופשי הממוצע $J_Q = -\tfrac{1}{3}n\bar{v}\lambda\,\mathrm{d}Q/\mathrm{d}z$ עם $\lambda = 1/(\sqrt{2}\,n\sigma)$, גזרו את שלושת מקדמי ההובלה של גז דליל $D$, $\eta$ ו-$\kappa$, הראו במפורש כיצד הצפיפות $n$ מצטמצמת מ-$\eta$ ומ-$\kappa$ בעוד $D \propto 1/n$, וכיצד שלושתם תלויים בטמפרטורה $T$ ובמסה המולקולרית $m$. בעזרת תוצאות אלה, הסבירו פיזיקלית: ⁦(i)⁩ מדוע צמיגות הארגון לפי ⁦NIST⁩ משתנה ב-$+0.70\%$ בלבד מ-$0.1$ ל-$1\,\mathrm{MPa}$ אך עולה ב-$+12\%$ עד $10\,\mathrm{MPa}$; ⁦(ii)⁩ מדוע צמיגות של גז עולה בחימום בעוד צמיגות של נוזל יורדת; ⁦(iii)⁩ מדוע ארגון מבודד טוב יותר מחנקן בזיגוג כפול ($\kappa_{\mathrm{Ar}} = 17.8$ לעומת $\kappa_{\mathrm{N}_2} = 26.0\,\mathrm{mW\,m^{-1}\,K^{-1}}$); ו-⁦(iv)⁩ מדוע מד פיראני פועל רק מתחת לכ-$1\,\mathrm{kPa}$. בדקו את גבול הלחץ הנמוך $P \to 0$ (ב-$L$ קבוע) ואת הגבול הצפוף $nd^3 \sim 1$.
+        solution:
+          - kind: law
+            text: >-
+              שטף המהלך החופשי הממוצע $J_Q = -\tfrac{1}{3}n\bar{v}\lambda\,\mathrm{d}Q/\mathrm{d}z$, המהלך החופשי הממוצע של כדורים קשיחים $\lambda = 1/(\sqrt{2}\,n\sigma)$ עם $\sigma = \pi d^2$, המהירות הממוצעת $\bar{v} = \sqrt{8\kB T/(\pi m)}$, ושיווי משקל מקומי ($\mathrm{Kn} = \lambda/L \ll 1$).
+          - kind: manipulation
+            text: >-
+              בוחרים את הגודל המובל $Q$ למולקולה בשלוש דרכים: (1) השבר המסומן $Q = n^*/n$ נותן $j = -\tfrac{1}{3}\bar{v}\lambda\,\mathrm{d}n^*/\mathrm{d}z$, ולכן $D = \tfrac{1}{3}\bar{v}\lambda = \bar{v}/(3\sqrt{2}\,n\sigma)$; (2) תנע הסחיפה $Q = m u_x(z)$ נותן מאמץ גזירה $-\eta\,\mathrm{d}u_x/\mathrm{d}z$, ולכן $\eta = \tfrac{1}{3}nm\bar{v}\lambda$; (3) אנרגיה תרמית $Q = c_v^{\mathrm{mol}} T(z)$ נותנת את חוק פורייה $-\kappa\,\mathrm{d}T/\mathrm{d}z$, ולכן $\kappa = \tfrac{1}{3}nc_v^{\mathrm{mol}}\bar{v}\lambda$. הצבת $\lambda = 1/(\sqrt{2}\,n\sigma)$ מצמצמת את $n$ זהותית מ-$\eta$ ומ-$\kappa$: הקטנת צפיפות הנושאים בחצי מכפילה את מרחק המעוף של כל נושא.
+          - kind: formula
+            text: >-
+              $D \approx \frac{\bar{v}}{3\sqrt{2}\,n\sigma} \propto \frac{\sqrt{T}}{n\sqrt{m}} \qquad \eta \approx \frac{m\bar{v}}{3\sqrt{2}\,\sigma} \propto \sqrt{mT} \qquad \kappa \approx \frac{c_v^{\mathrm{mol}}\bar{v}}{3\sqrt{2}\,\sigma} \propto c_v^{\mathrm{mol}}\sqrt{\frac{T}{m}}$
+          - kind: substitution
+            text: >-
+              ⁦(i)⁩ מ-$0.1$ עד $1\,\mathrm{MPa}$ הגז דליל ($\lambda \gg d$) ונמצא בשיווי משקל מקומי ($\lambda \ll L$), כך ש-$n$ מצטמצמת ו-$\eta$ משתנה ב-$+0.70\%$ בלבד; ב-$10\,\mathrm{MPa}$ המולקולות צפופות מספיק כדי שהעברת תנע התנגשותית על פני קטרים סופיים תצטרף למעוף הבליסטי ותעלה את $\eta$ ב-$+12\%$. ⁦(ii)⁩ העלאת $T$ מגדילה את $\bar{v} \propto \sqrt{T}$ ומאיצה את חילוף התנע הבליסטי בגז דליל, ואילו בנוזל חימום מסייע למולקולות להיחלץ מכלובים בין-מולקולריים כך ש-$\eta$ יורדת. ⁦(iii)⁩ ארגון כבד מחנקן ($40\,\mathrm{u}$ לעומת $28\,\mathrm{u}$, ולכן $\bar{v}$ איטית יותר) וחד-אטומי ($c_v^{\mathrm{mol}} = \tfrac{3}{2}\kB$ לעומת $\tfrac{5}{2}\kB$, ללא קיבול חום סיבובי), מה שהופך את $\kappa_{\mathrm{Ar}}$ לנמוכה בכ-$30\%$ מ-$\kappa_{\mathrm{N}_2}$. ⁦(iv)⁩ מעל כ-$1\,\mathrm{kPa}$, מתקיים $\lambda \ll L_{\mathrm{wire}} = 10\,\mu\mathrm{m}$ כך ש-$\kappa$ אינה תלויה בלחץ והתיל החם אינו יכול לחוש את $P$; מתחת לכ-$1\,\mathrm{kPa}$, $\lambda \gtrsim L_{\mathrm{wire}}$ ואיבוד החום יורד עם $P$.
+          - kind: limit
+            text: >-
+              כאשר $P \to 0$ בגודל מתקן קבוע $L$, המהלך החופשי $\lambda \propto 1/P$ עובר את $L$ ($\mathrm{Kn} \gg 1$): שיווי המשקל המקומי נכשל, מולקולות עפות ישירות מדופן לדופן בלי להתנגש, והן הגרר והן העברת החום יורדים ליניארית לאפס עם $P$ במקום להישאר על הרמה של מקסוול. כאשר $n d^3 \to 1$ (זורם צפוף), המהלכים החופשיים מתכווצים לגודל מולקולרי, נוסחת הכדורים הקשיחים הדלילה נשברת, וכוחות בין-מולקולריים והעברה התנגשותית גורמים ל-$\eta$ לעלות בחדות עם $n$ (ובסופו של דבר לרדת עם $T$ כמו בנוזל).
+          - kind: units
+            text: >-
+              $[D] = (\mathrm{m\,s^{-1}})\mathrm{m} = \mathrm{m^2\,s^{-1}}$; $[\eta] = \mathrm{kg}(\mathrm{m\,s^{-1}})/\mathrm{m}^2 = \mathrm{kg\,m^{-1}\,s^{-1}} = \mathrm{Pa\,s}$; $[\kappa] = (\mathrm{J\,K^{-1}})(\mathrm{m\,s^{-1}})/\mathrm{m}^2 = \mathrm{W\,m^{-1}\,K^{-1}}$.
+          - kind: result
+            text: >-
+              $D \approx \bar{v}/(3\sqrt{2}\,n\sigma) \propto \sqrt{T}/(n\sqrt{m})$, $\eta \approx m\bar{v}/(3\sqrt{2}\,\sigma) \propto \sqrt{mT}$, $\kappa \approx c_v^{\mathrm{mol}}\bar{v}/(3\sqrt{2}\,\sigma) \propto c_v^{\mathrm{mol}}\sqrt{T/m}$; הרמה הבלתי תלויה בלחץ של מקסוול מתקיימת עבור $d \ll \lambda \ll L$ ונכשלת בצפיפות גבוהה ($nd^3 \sim 1$, $\eta$ עולה) ובריק ($\lambda \gtrsim L$, הובלה מולקולרית חופשית $\propto P$).
+        rubric:
+          - text: >-
+              גזירת $D$, $\eta$ ו-$\kappa$ מתוך $J_Q = -\tfrac{1}{3}n\bar{v}\lambda\,\mathrm{d}Q/\mathrm{d}z$, כולל הצגת הצטמצמות הצפיפות ב-$\eta$ וב-$\kappa$ והתלות ב-$T$ וב-$m$.
+            weight: 4
+          - text: >-
+              הסבר הרמה של $0.1$–$1\,\mathrm{MPa}$ מול העלייה ב-$10\,\mathrm{MPa}$ וכן התלות ההפוכה בטמפרטורה של צמיגות גז מול צמיגות נוזל.
+            weight: 3
+          - text: >-
+              הסבר מדוע ארגון מבודד טוב יותר מחנקן ($m$ גדול יותר, $c_v^{\mathrm{mol}}$ קטן יותר) וכן מדוע מד פיראני דורש $\lambda \gtrsim L_{\mathrm{wire}}$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($P \to 0$ ב-$L$ קבוע ו-$nd^3 \sim 1$) ואימות יחידות ⁦SI⁩ של $D$, $\eta$ ו-$\kappa$.
+            weight: 3

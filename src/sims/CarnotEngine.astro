@@ -1,0 +1,7 @@
+---
+/** The Carnot, reversed Carnot (refrigerator/heat pump), and Otto cycle figure for lesson 7.1 MDX. */
+import CarnotEngine, { type CarnotEngineProps } from './CarnotEngine';
+type Props = CarnotEngineProps;
+---
+
+<CarnotEngine client:visible {...Astro.props} />

@@ -1,0 +1,579 @@
+# Lesson 7.1 workbook: the second law, Carnot's theorem, refrigerators & heat pumps,
+# thermodynamic temperature, irreversibility, Clausius inequality, and entropy.
+# Every problem is fresh and does not repeat lesson 7.1's six worked examples.
+# Every numerical value was verified against src/physics/engines.ts (R_GAS = 8.314462618 J/(mol K),
+# carnotEfficiency, copRefrigerator, copHeatPump, curzonAhlbornEfficiency, heatLeakEntropy,
+# endoreversibleCycle, twoBodyEntropy).
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Problem Set 7, Problems 2 and 3,
+# downloaded and read on 2026-12-04.
+lang: en
+lesson: '7.1'
+practice:
+  - id: W-7.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    prompt: >-
+      The Kelvin and Clausius statements, and why "cyclic" matters.
+      (a) State the Kelvin (Kelvin–Planck) and Clausius forms of the second law of thermodynamics, and explain the exact work done by the phrases "cyclic process" and "sole result" in each statement.
+      (b) An inventor claims a cyclic device that absorbs $500\,\text{J}$ per cycle from a single reservoir at $400\,\text{K}$ and delivers $500\,\text{J}$ of mechanical work, returning to its initial state each cycle. Combine this device with an ordinary refrigerator operating between $300\,\text{K}$ and $400\,\text{K}$ (say with $\mathrm{COP} = 2.0$, removing $1000\,\text{J}$ from $300\,\text{K}$ per $500\,\text{J}$ of work input) and trace the energy flows into and out of each reservoir to prove that the composite machine violates the Clausius statement. Sketch in words how the converse coupling (a Clausius violator driving a heat engine) violates the Kelvin statement.
+      (c) One mole of ideal gas at $300\,\text{K}$ undergoes a single quasistatic isothermal expansion from $V_1$ to $2V_1$, absorbing $Q = RT\ln 2 = 1729\,\text{J}$ from a single $300\,\text{K}$ reservoir and delivering $W = -\Won = 1729\,\text{J}$ of work with $\Delta U = 0$. Explain why this $100\%$ heat-to-work conversion does not violate the Kelvin statement, and why attempting to close the process into a cycle forces a second, colder reservoir.
+    answer: >-
+      (a) Kelvin: no cyclic process can have as its sole result the complete conversion of heat from a single reservoir into work. Clausius: no cyclic process can have as its sole result the transfer of heat from a colder body to a hotter one. "Cyclic" prevents hiding the cost in a permanent change of the working substance; "sole result" allows work-assisted cooling (refrigerators) and single-stroke expansions that change volume. (b) Feeding the $500\,\text{J}$ work output into the refrigerator removes $1000\,\text{J}$ from $300\,\text{K}$ and dumps $1500\,\text{J}$ into $400\,\text{K}$; netting out the $500\,\text{J}$ drawn from $400\,\text{K}$ leaves a cyclic machine whose sole net effect is moving $1000\,\text{J}$ from $300\,\text{K}$ to $400\,\text{K}$ (Clausius violation). Conversely, a Clausius violator returning $Q_c$ from $T_c$ to $T_h$ lets a normal engine between $T_h$ and $T_c$ net $(Q_h - Q_c)$ from $T_h$ alone into work $W = Q_h - Q_c$ (Kelvin violation). (c) The gas ends at $2V_1$, not $V_1$: it is not a cycle, so work is not the sole result. Recompressing at $300\,\text{K}$ costs back the entire $1729\,\text{J}$; netting positive work requires compressing at a lower temperature $T_c < 300\,\text{K}$ where pressure is lower, which requires rejecting heat to a colder reservoir.
+    solution:
+      - kind: law
+        text: >-
+          Kelvin statement: it is impossible to construct a device operating in a cycle whose sole effect is to absorb heat from a single thermal reservoir and produce an equal amount of work. Clausius statement: it is impossible to construct a device operating in a cycle whose sole effect is to transfer heat from a colder body to a hotter body. First law over any closed cycle: $\Delta U = 0$, so $W_{\mathrm{out}} = Q_{\mathrm{net}}$.
+      - kind: reasoning
+        text: >-
+          (a) Without "cyclic", a working substance can absorb heat and expand once, leaving its final volume larger than its initial volume; without "sole result", a refrigerator can move heat from cold to hot because external electrical work is also consumed. Both qualifiers isolate the true physical prohibition: sustainable, zero-side-effect conversion of single-temperature heat into work, or spontaneous uphill heat flow.
+      - kind: reasoning
+        text: >-
+          (b) Forward equivalence ($\neg\text{Kelvin} \implies \neg\text{Clausius}$): couple the claimed Kelvin violator $K$ (which draws $500\,\text{J}$ from $400\,\text{K}$ and outputs $500\,\text{J}$ of work) directly to the drive shaft of an ordinary refrigerator $R$ between $300\,\text{K}$ and $400\,\text{K}$ with $\mathrm{COP} = 2.0$. Using the $500\,\text{J}$ of shaft work, $R$ removes $Q_c = 2.0 \times 500\,\text{J} = 1000\,\text{J}$ from the $300\,\text{K}$ reservoir and by the first law rejects $Q_h = 1000 + 500 = 1500\,\text{J}$ to the $400\,\text{K}$ reservoir. Treat $K + R$ as one composite cyclic box: net shaft work is $500 - 500 = 0$; the $300\,\text{K}$ reservoir loses $1000\,\text{J}$; the $400\,\text{K}$ reservoir gains $1500 - 500 = 1000\,\text{J}$; both devices return to their initial states. The sole result is $1000\,\text{J}$ moving from $300\,\text{K}$ to $400\,\text{K}$ — violating Clausius.
+      - kind: reasoning
+        text: >-
+          Converse equivalence ($\neg\text{Clausius} \implies \neg\text{Kelvin}$): suppose a Clausius violator $C$ moves $Q_c$ per cycle from $T_c$ to $T_h$ with no work. Couple it to an ordinary engine $E$ that absorbs $Q_h > Q_c$ from $T_h$, delivers work $W = Q_h - Q_c > 0$, and rejects $Q_c$ to $T_c$. For the composite cyclic machine $C + E$, the cold reservoir has net heat transfer $Q_c - Q_c = 0$ (it can be sealed off), while the hot reservoir supplies net heat $Q_h - Q_c = W$, all of which emerges as work — violating Kelvin.
+      - kind: reasoning
+        text: >-
+          (c) In a single quasistatic isothermal expansion at $300\,\text{K}$, $\Delta U = 0$, so $W = Q = RT\ln 2 = 1729\,\text{J}$ — $100\%$ of the absorbed heat becomes work. This violates nothing because the gas has not returned to its initial state: its volume doubled, so work is not the sole result (and you cannot repeat the stroke indefinitely without an infinitely long cylinder). To close the loop, the piston must return from $2V_1$ to $V_1$. Pushing it back isothermally at $300\,\text{K}$ retraces the same curve $P = RT/V$ and consumes all $1729\,\text{J}$ back ($W_{\mathrm{net}} = 0$). To spend *less* compression work than the expansion yielded, the gas must be compressed at lower pressure — hence at a lower temperature $T_c < 300\,\text{K}$ — which requires dumping heat into a cold reservoir during compression.
+      - kind: limit
+        text: >-
+          In the limit $T_c \to T_h$, the two reservoirs merge into a single reservoir: the compression isotherm coincides with the expansion isotherm, the enclosed $P$–$V$ area shrinks to zero, and any cyclic engine's net work vanishes — recovering the Kelvin prohibition directly.
+      - kind: result
+        text: >-
+          (a) Kelvin forbids cyclic conversion of single-reservoir heat solely into work; Clausius forbids cyclic uphill heat flow as a sole result; "cyclic" and "sole result" rule out one-shot state changes and work-driven refrigerators. (b) Coupling the $500\,\text{J}$ Kelvin violator to a $\mathrm{COP}=2.0$ refrigerator moves $1000\,\text{J}$ net from $300\,\text{K}$ to $400\,\text{K}$ with zero net work, violating Clausius; conversely, feeding a Clausius violator's uphill $Q_c$ back into an engine nets $W = Q_h - Q_c$ from $T_h$ alone, violating Kelvin. (c) Single isothermal expansion leaves the gas at $2V_1$ (not a cycle); closing the cycle with positive net work requires compressing along a colder isotherm, forcing heat rejection to a second reservoir.
+
+  - id: W-7.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-3, OBJ-7.1-6]
+    prompt: >-
+      Carnot's theorem and the material-free temperature scale.
+      (a) Two reversible cyclic engines operate between the same hot and cold reservoirs, one using monatomic helium and the other using steam (which boils and condenses during the cycle). Prove, using only the Kelvin or Clausius statement and without assuming any equation of state, that they must have identical efficiencies $\eta_{\mathrm{He}} = \eta_{\mathrm{steam}}$. Pinpoint the exact step in the proof where the working substance drops out.
+      (b) Now let $I$ be an irreversible engine and $R$ a reversible engine between the same two reservoirs. Show why the same coupling proves $\eta_I \le \eta_R$, and explain why the argument cannot be reversed to prove $\eta_R \le \eta_I$.
+      (c) Explain how Carnot's theorem lets you define the thermodynamic (Kelvin) temperature $T$ of an unknown reservoir solely from the heat ratio $Q/Q_{\mathrm{tp}}$ of a reversible engine operating against a water triple-point cell ($T_{\mathrm{tp}} = 273.16\,\text{K}$). Why does this temperature scale depend on no material property, and give one practical reason why laboratories do not actually build Carnot engines to measure temperature.
+    answer: >-
+      (a) Assume $\eta_A > \eta_B$; scale the reversible engine $B$ run backwards (as a refrigerator) so it consumes the exact work $W$ produced by $A$, or rejects the exact heat $Q_h$ that $A$ draws. The composite cyclic machine either transfers net heat uphill with zero work (Clausius violation) or draws net heat from a single reservoir to produce work (Kelvin violation). Swapping $A$ and $B$ rules out $\eta_B > \eta_A$, forcing $\eta_A = \eta_B$. The working substance drops out because the proof treats each machine as a black box defined solely by $(Q_h, Q_c, W)$ and reversibility, never referencing an equation of state. (b) Replacing $A$ by $I$ still forbids $\eta_I > \eta_R$ because only $R$ is run backwards; reversing the swap would require running $I$ backwards, which is impossible since $I$ is irreversible. (c) Setting $T = T_{\mathrm{tp}}(Q/Q_{\mathrm{tp}})$ is well-defined because $Q/Q_{\mathrm{tp}}$ is identical for every reversible engine between those two temperatures regardless of working substance. Practically, a true frictionless, zero-temperature-gap Carnot engine takes infinitely long per cycle and is impossible to build; real precision thermometry uses calibrated gas, acoustic, or noise thermometers traceable to the same Kelvin scale.
+    solution:
+      - kind: law
+        text: >-
+          Carnot's theorem: between two fixed thermal reservoirs, no engine can exceed the efficiency of a reversible engine ($\eta_I \le \eta_R$), and all reversible engines have the same efficiency ($\eta_{R_1} = \eta_{R_2}$). Thermodynamic temperature definition: for any reversible engine between reservoirs at $T_h$ and $T_c$, $T_h / T_c \equiv Q_h / Q_c$.
+      - kind: reasoning
+        text: >-
+          (a) Suppose for contradiction that reversible engine $A$ (helium) beats reversible engine $B$ (steam): $\eta_A > \eta_B$. Scale the size (or cycle count) of $A$ and $B$ so both deliver the same work $W$ per cycle in forward operation. Because $\eta = W/Q_h$ and $\eta_A > \eta_B$, engine $A$ absorbs strictly less heat than $B$: $Q_{h,A} < Q_{h,B}$, and by the first law $Q_c = Q_h - W$ it rejects strictly less heat: $Q_{c,A} < Q_{c,B}$. Now reverse $B$ (valid because $B$ is reversible) and drive it with the entire work output $W$ of $A$. Reversed $B$ lifts $Q_{c,B}$ from the cold reservoir and delivers $Q_{h,B}$ to the hot reservoir. For the composite cyclic machine $A + B_{\mathrm{rev}}$: net work is $W - W = 0$, the cold reservoir loses net heat $Q_{c,B} - Q_{c,A} > 0$, and the hot reservoir gains the exact same net heat $Q_{h,B} - Q_{h,A} = Q_{c,B} - Q_{c,A} > 0$ — violating Clausius. Hence $\eta_A \le \eta_B$. Since $A$ is also reversible, swapping the roles of $A$ and $B$ gives $\eta_B \le \eta_A$, forcing $\eta_{\mathrm{He}} = \eta_{\mathrm{steam}}$.
+      - kind: reasoning
+        text: >-
+          The working substance drops out at the very first step: neither engine's internal $P$–$V$ diagram, heat capacity, phase change, nor equation of state ever enters the argument. Only conservation of energy ($W = Q_h - Q_c$), the black-box definition $\eta = W/Q_h$, and the ability to run a reversible machine backwards are used.
+      - kind: reasoning
+        text: >-
+          (b) Let $A = I$ (irreversible) and $B = R$ (reversible). Running $I$ forward and $R$ backwards is still completely valid, so the identical contradiction proves $\eta_I \le \eta_R$. However, we cannot swap their roles to prove $\eta_R \le \eta_I$, because $I$ is irreversible and cannot be run backwards with all heats and work simply negated. Therefore $\eta_I < \eta_R$ is permitted (and generic).
+      - kind: reasoning
+        text: >-
+          (c) Because every reversible engine between a reservoir of unknown temperature $T$ and a reference reservoir at the triple point of water ($T_{\mathrm{tp}} = 273.16\,\text{K}$) has the exact same heat ratio $Q/Q_{\mathrm{tp}}$ — whether it uses helium, steam, a magnetic salt, or thermal radiation — defining $T \equiv 273.16\,\text{K}\cdot(Q/Q_{\mathrm{tp}})$ assigns a unique absolute temperature independent of any thermometric substance (unlike mercury expansion or platinum resistance, which differ slightly across materials). Practically, laboratories do not measure $T$ with Carnot engines because eliminating friction, heat leaks, and finite temperature gaps is impossible (a truly reversible cycle has zero power); instead, primary thermometers (ideal-gas, acoustic-gas, or Johnson-noise thermometers) realize the same Kelvin scale directly via statistical laws proven equivalent to the thermodynamic scale.
+      - kind: limit
+        text: >-
+          In the limit $Q_c \to 0$ at finite $Q_h > 0$, $T_c = T_h(Q_c/Q_h) \to 0$: absolute zero is the natural lower endpoint of the thermodynamic scale, where a reversible engine would convert $100\%$ of $Q_h$ into work without rejecting heat (which would violate Kelvin if a $T_c = 0$ reservoir were reachable).
+      - kind: result
+        text: >-
+          (a) Coupling $A$ forward with $B$ reversed rules out $\eta_A > \eta_B$, and symmetry rules out $\eta_B > \eta_A$, proving $\eta_{\mathrm{He}} = \eta_{\mathrm{steam}}$; the working substance drops out because the proof uses only black-box energy balance and reversibility. (b) The same proof gives $\eta_I \le \eta_R$, while the reverse swap fails because $I$ cannot be reversed. (c) $T = 273.16\,\text{K}\cdot(Q/Q_{\mathrm{tp}})$ is substance-independent by Carnot's theorem, though impractical to build directly because frictionless zero-gap reversible cycles deliver zero power.
+
+  - id: W-7.1-03
+    level: basic
+    objectives: [OBJ-7.1-4]
+    prompt: >-
+      Testing two inventor claims, and the Celsius trap. Two inventors propose cyclic heat engines operating between a hot reservoir at $T_h = 500\,\text{K}$ and a cold reservoir at $T_c = 300\,\text{K}$, each absorbing $Q_h = 1000\,\text{J}$ per cycle.
+      (a) Inventor A claims a work output of $W_A = 450\,\text{J}$ per cycle. Compute the Carnot bound $\eta_{\mathrm{C}}$, the claimed efficiency $\eta_A$, the heat rejected $Q_{c,A}$, and the entropy produced per cycle $S_{\mathrm{gen},A}$. Is this claim possible? State precisely which law it violates.
+      (b) Inventor B claims $W_B = 380\,\text{J}$ per cycle from the same $1000\,\text{J}$ between the same reservoirs. Compute $\eta_B$, $Q_{c,B}$, $S_{\mathrm{gen},B}$, and the lost work $W_{\mathrm{lost},B} = T_c S_{\mathrm{gen},B}$. Is the claim allowed by the second law, and is "allowed" the same as "achievable in practice"?
+      (c) A student converts the reservoir temperatures to Celsius ($t_h = 226.85\,^\circ\text{C}$, $t_c = 26.85\,^\circ\text{C}$), substitutes them directly into $1 - t_c/t_h$, and declares Inventor A's $45\%$ claim modest and safe. Compute the bogus Celsius figure, explain why Celsius breaks the Carnot formula, and note what happens to that formula if $t_c = 0\,^\circ\text{C}$ or $t_c = -10\,^\circ\text{C}$.
+    answer: >-
+      (a) $\eta_{\mathrm{C}} = 0.400$ ($40.0\%$); $\eta_A = 0.450 > \eta_{\mathrm{C}}$, $Q_{c,A} = 550\,\text{J}$, $S_{\mathrm{gen},A} = -0.167\,\text{J/K} < 0$. Impossible: it obeys the first law but violates the second law (Carnot's theorem / Clausius inequality). (b) $\eta_B = 0.380 < \eta_{\mathrm{C}}$, $Q_{c,B} = 620\,\text{J}$, $S_{\mathrm{gen},B} = +0.0667\,\text{J/K} > 0$, $W_{\mathrm{lost},B} = 20.0\,\text{J}$. Allowed by both laws, but not automatically achievable: $38\%$ is $95\%$ of Carnot, requiring extraordinarily small temperature gaps and negligible friction (slow, low-power operation). (c) $1 - 26.85/226.85 = 0.882$ ($88.2\%$), grossly inflated because shifting zero by $273.15\,\text{K}$ destroys ratios; at $t_c = 0\,^\circ\text{C}$ it predicts an impossible $100\%$, and at $t_c = -10\,^\circ\text{C}$ it predicts $>100\%$ (violating energy conservation).
+    solution:
+      - kind: given
+        text: >-
+          $T_h = 500\,\text{K}$, $T_c = 300\,\text{K}$, $Q_h = 1000\,\text{J}$; Claim A: $W_A = 450\,\text{J}$; Claim B: $W_B = 380\,\text{J}$.
+      - kind: law
+        text: >-
+          First law over a cycle: $Q_c = Q_h - W$. Carnot bound: $\eta = W/Q_h \le \eta_{\mathrm{C}} = 1 - T_c/T_h$ (with $T$ strictly on the absolute Kelvin scale). Entropy produced per cycle: $S_{\mathrm{gen}} = Q_c/T_c - Q_h/T_h \ge 0$; Gouy–Stodola lost work: $W_{\mathrm{lost}} = Q_h\eta_{\mathrm{C}} - W = T_c S_{\mathrm{gen}}$.
+      - kind: formula
+        text: >-
+          $\eta_{\mathrm{C}} = 1 - \dfrac{T_c}{T_h} \qquad S_{\mathrm{gen}} = \dfrac{Q_h - W}{T_c} - \dfrac{Q_h}{T_h} \qquad W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$
+      - kind: substitution
+        text: >-
+          Carnot ceiling: $\eta_{\mathrm{C}} = 1 - 300/500 = 1 - 0.600 = 0.400$ ($40.0\%$), so the maximum work from $1000\,\text{J}$ is $W_{\max} = 400\,\text{J}$.
+          (a) Claim A: $\eta_A = 450/1000 = 0.450$ ($45.0\%$) $> 40.0\%$, $Q_{c,A} = 1000 - 450 = 550\,\text{J}$, and $S_{\mathrm{gen},A} = 550/300 - 1000/500 = 1.8333 - 2.0000 = -0.1667\,\text{J/K} < 0$.
+          (b) Claim B: $\eta_B = 380/1000 = 0.380$ ($38.0\%$) $< 40.0\%$, $Q_{c,B} = 1000 - 380 = 620\,\text{J}$, $S_{\mathrm{gen},B} = 620/300 - 1000/500 = 2.0667 - 2.0000 = +0.0667\,\text{J/K}$ ($+1/15\,\text{J/K}$), and $W_{\mathrm{lost},B} = 300 \times (1/15) = 20.0\,\text{J}$ (matching $W_{\max} - W_B = 400 - 380 = 20.0\,\text{J}$).
+          (c) Celsius substitution: $1 - 26.85/226.85 = 1 - 0.1184 = 0.8816$ ($88.2\%$).
+      - kind: reasoning
+        text: >-
+          (a) Inventor A satisfies energy conservation ($450 + 550 = 1000\,\text{J}$), so the first law raises no objection; the claim fails the second law because it exceeds $\eta_{\mathrm{C}}$ and would destroy $0.167\,\text{J/K}$ of entropy every cycle. (b) Inventor B is thermodynamically permitted ($S_{\mathrm{gen}} > 0$), but thermodynamics only sets a ceiling, not an engineering guarantee: reaching $38\%$ when the absolute ceiling is $40\%$ means tolerating at most $20\,\text{J}$ of total losses per $1000\,\text{J}$ absorbed — leaving almost no temperature gap for finite-rate heat transfer (for comparison, the Curzon–Ahlborn maximum-power benchmark here is $1 - \sqrt{300/500} = 22.5\%$). (c) Carnot's formula comes from $Q_c/Q_h = T_c/T_h$, which holds only on a ratio scale whose zero is absolute zero; adding an arbitrary offset of $-273.15$ changes the ratio completely.
+      - kind: limit
+        text: >-
+          In the bogus Celsius formula $1 - t_c/t_h$, setting $t_c = 0\,^\circ\text{C}$ yields $\eta = 1$ ($100\%$ efficiency at the ice point, violating Kelvin), and setting $t_c = -10\,^\circ\text{C}$ yields $\eta = 1 + 10/t_h > 1$ (delivering more work than heat absorbed, violating the first law!). On the true Kelvin scale, $\eta_{\mathrm{C}} \to 0$ as $T_c \to T_h$ and approaches $1$ only as $T_c \to 0\,\text{K}$.
+      - kind: units
+        text: >-
+          $\eta$ is dimensionless; $[Q/T] = \text{J/K} = [S_{\mathrm{gen}}]$; $[T_c S_{\mathrm{gen}}] = \text{K}\cdot(\text{J/K}) = \text{J} = [W_{\mathrm{lost}}]$.
+      - kind: result
+        text: >-
+          (a) Impossible: $\eta_A = 45.0\% > \eta_{\mathrm{C}} = 40.0\%$ ($S_{\mathrm{gen}} = -0.167\,\text{J/K} < 0$), violating the second law. (b) Allowed: $\eta_B = 38.0\%$, $Q_c = 620\,\text{J}$, $S_{\mathrm{gen}} = +0.0667\,\text{J/K}$, $W_{\mathrm{lost}} = 20.0\,\text{J}$, though very difficult to realize at practical power. (c) Celsius gives a bogus $88.2\%$, and breaks catastrophically at $t_c \le 0\,^\circ\text{C}$ because Celsius is not an absolute scale.
+
+  - id: W-7.1-04
+    level: mid
+    objectives: [OBJ-7.1-5]
+    prompt: >-
+      The kitchen freezer and the winter heat pump.
+      (a) A kitchen freezer maintains its interior at $T_c = 255\,\text{K}$ ($-18\,^\circ\text{C}$) in a kitchen at $T_h = 295\,\text{K}$ ($22\,^\circ\text{C}$). Compute the maximum possible coefficient of performance $\mathrm{COP}_{\mathrm{ref,max}}$. The actual unit achieves $\mathrm{COP}_{\mathrm{ref}} = 2.50$ and removes heat from the freezer compartment at $\dot{Q}_c = 200\,\text{W}$. Compute the electrical power $\dot{W}$ it draws, and explain why $\mathrm{COP}_{\mathrm{ref}} = 2.50 > 1$ violates neither the first nor the second law.
+      (b) Compute the rate $\dot{Q}_h$ at which the freezer dumps heat into the kitchen. On a hot summer day, a student leaves the freezer door wide open inside a well-insulated kitchen to cool the room. State quantitatively what happens to the kitchen's thermal energy and temperature, and why.
+      (c) An air-source heat pump warms a house at $T_h = 294\,\text{K}$ ($21\,^\circ\text{C}$) by drawing heat from chilly outdoor air at $T_c = 276\,\text{K}$ ($3\,^\circ\text{C}$). Compute $\mathrm{COP}_{\mathrm{hp,max}}$ and the minimum electrical power needed to deliver $\dot{Q}_h = 6.00\,\text{kW}$ of heating. Compare this with an electric resistive space heater, and explain in one sentence where the extra heating power comes from.
+      (d) A cold snap drops the outdoor air to $T_c = 258\,\text{K}$ ($-15\,^\circ\text{C}$), doubling the temperature lift from $18\,\text{K}$ to $36\,\text{K}$. Recompute $\mathrm{COP}_{\mathrm{hp,max}}$ and the minimum electrical power for the same $6.00\,\text{kW}$ heating load, and comment on why air-source heat pumps face a double penalty in very cold climates.
+    answer: >-
+      (a) $\mathrm{COP}_{\mathrm{ref,max}} = 255/40 = 6.38$; $\dot{W} = 200/2.50 = 80.0\,\text{W}$. A COP is not a conversion efficiency: the compressor transports existing thermal energy rather than creating energy, so $\mathrm{COP} > 1$ is completely normal as long as $\mathrm{COP} \le T_c/(T_h - T_c)$. (b) $\dot{Q}_h = 280\,\text{W}$; leaving the door open in an insulated kitchen adds a net $+80.0\,\text{W}$ of thermal power (the electrical power drawn from the wall), so the kitchen warms steadily. (c) $\mathrm{COP}_{\mathrm{hp,max}} = 294/18 = 16.33$; $\dot{W}_{\min} = 367\,\text{W}$ versus $6.00\,\text{kW}$ for a resistive heater — $16.3\times$ less electricity, because $5.63\,\text{kW}$ is pumped in from the outdoor air. (d) At $258\,\text{K}$, $\mathrm{COP}_{\mathrm{hp,max}} = 294/36 = 8.17$ (halved) and $\dot{W}_{\min} = 735\,\text{W}$ (doubled per kW of heat, at the exact moment the house also leaks heat twice as fast across the doubled $36\,\text{K}$ wall gradient).
+    solution:
+      - kind: given
+        text: >-
+          Freezer: $T_c = 255\,\text{K}$, $T_h = 295\,\text{K}$, $\mathrm{COP}_{\mathrm{ref}} = 2.50$, $\dot{Q}_c = 200\,\text{W}$. Heat pump: $T_h = 294\,\text{K}$, $\dot{Q}_h = 6.00\,\text{kW}$, outdoor $T_c = 276\,\text{K}$ (part c) and $258\,\text{K}$ (part d).
+      - kind: law
+        text: >-
+          First law for a reversed cycle: $\dot{Q}_h = \dot{Q}_c + \dot{W}$. Reversible Carnot bounds: $\mathrm{COP}_{\mathrm{ref}} = \dot{Q}_c/\dot{W} \le T_c/(T_h - T_c)$ and $\mathrm{COP}_{\mathrm{hp}} = \dot{Q}_h/\dot{W} \le T_h/(T_h - T_c) = \mathrm{COP}_{\mathrm{ref,max}} + 1$.
+      - kind: formula
+        text: >-
+          $\mathrm{COP}_{\mathrm{ref,max}} = \dfrac{T_c}{T_h - T_c} \qquad \mathrm{COP}_{\mathrm{hp,max}} = \dfrac{T_h}{T_h - T_c} \qquad \dot{Q}_h = \dot{Q}_c + \dot{W}$
+      - kind: substitution
+        text: >-
+          (a) $\mathrm{COP}_{\mathrm{ref,max}} = 255/(295 - 255) = 255/40 = 6.375 \approx 6.38$. With actual $\mathrm{COP}_{\mathrm{ref}} = 2.50$, $\dot{W} = \dot{Q}_c/\mathrm{COP}_{\mathrm{ref}} = 200/2.50 = 80.0\,\text{W}$.
+          (b) $\dot{Q}_h = \dot{Q}_c + \dot{W} = 200 + 80.0 = 280\,\text{W}$.
+          (c) At $T_c = 276\,\text{K}$ ($\Delta T = 18\,\text{K}$): $\mathrm{COP}_{\mathrm{hp,max}} = 294/(294 - 276) = 294/18 = 49/3 = 16.33$. Minimum electrical power for $6000\,\text{W}$ of heating: $\dot{W}_{\min} = 6000/(49/3) = 18\,000/49 = 367.3\,\text{W} \approx 0.367\,\text{kW}$, with $\dot{Q}_c = 6000 - 367.3 = 5633\,\text{W} \approx 5.63\,\text{kW}$ drawn from outside. A resistive heater converts $100\%$ of electricity to heat ($\mathrm{COP} = 1$), requiring the full $6.00\,\text{kW}$.
+          (d) At $T_c = 258\,\text{K}$ ($\Delta T = 36\,\text{K}$, twice as large): $\mathrm{COP}_{\mathrm{hp,max}} = 294/36 = 49/6 = 8.167$ (exactly half). Minimum electrical power: $\dot{W}_{\min} = 6000/(49/6) = 36\,000/49 = 734.7\,\text{W} \approx 0.735\,\text{kW}$, exactly double the electricity needed at $3\,^\circ\text{C}$.
+      - kind: reasoning
+        text: >-
+          (a) An engine's efficiency $\eta = W/Q_h$ is bounded by $1$ because $W$ is a *part* of $Q_h$. By contrast, a refrigerator's COP is the ratio of heat *moved* ($\dot{Q}_c$) to work *spent* ($\dot{W}$); pushing thermal energy up a modest $40\,\text{K}$ hill takes less work than the heat itself. Since $2.50 < 6.38$, entropy increases overall ($\dot{S}_{\mathrm{gen}} = 280/295 - 200/255 = +0.165\,\text{W/K} > 0$). (b) Draw the system boundary around the entire insulated kitchen: the only energy crossing the boundary is the electrical cord supplying $+80.0\,\text{W}$. Inside the room, the evaporator absorbs $200\,\text{W}$ while the rear condenser coils reject $280\,\text{W}$, so the net heating rate of the kitchen air is $280 - 200 = +80.0\,\text{W}$, steadily warming the room! (d) In sub-zero weather, two effects multiply: doubling $T_h - T_c$ from $18\,\text{K}$ to $36\,\text{K}$ doubles the electricity required per kilowatt of heating, AND doubles the house's conductive heat loss through its walls — quadrupling the minimum electrical power needed to hold the house at $21\,^\circ\text{C}$!
+      - kind: limit
+        text: >-
+          As $T_c \to T_h$, both $\mathrm{COP}_{\mathrm{ref,max}}$ and $\mathrm{COP}_{\mathrm{hp,max}}$ diverge as $1/(T_h - T_c) \to \infty$ (moving heat across a zero temperature step costs zero work). As $T_c \to 0\,\text{K}$, $\mathrm{COP}_{\mathrm{ref,max}} \to 0$ (refrigerating near absolute zero costs diverging work per joule removed), while $\mathrm{COP}_{\mathrm{hp,max}} \to 1$ (a heat pump can never drop below a resistive heater, because every watt of work at least becomes a watt of heat).
+      - kind: units
+        text: >-
+          COP is dimensionless ($\text{W}/\text{W} = \text{K}/\text{K}$); $[\dot{Q}] = [\dot{W}] = \text{W}$.
+      - kind: result
+        text: >-
+          (a) $\mathrm{COP}_{\mathrm{ref,max}} = 6.38$; $\dot{W} = 80.0\,\text{W}$; $\mathrm{COP} > 1$ is ordinary because heat is transported, not created. (b) $\dot{Q}_h = 280\,\text{W}$; an open freezer warms an insulated kitchen at a net rate of $+80.0\,\text{W}$. (c) $\mathrm{COP}_{\mathrm{hp,max}} = 16.33$, needing $\dot{W}_{\min} = 367\,\text{W}$ vs $6.00\,\text{kW}$ for resistive heating, because $5.63\,\text{kW}$ is pumped from outside air. (d) At $258\,\text{K}$, $\mathrm{COP}_{\mathrm{hp,max}} = 8.17$ and $\dot{W}_{\min} = 735\,\text{W}$ (doubled per kW, compounding the doubled heat loss from the house).
+
+  - id: W-7.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-8]
+    prompt: >-
+      Four archetypes of irreversibility proved directly from Kelvin and Clausius. Without invoking entropy, prove by explicit cyclic-machine constructions that undoing each of the following processes *without leaving any trace in the surroundings* would violate either the Kelvin or the Clausius statement:
+      (a) **Sliding friction:** a block slides to rest on a table at temperature $T$, converting kinetic energy $K$ into heat $Q = K$ absorbed by the table.
+      (b) **Finite-$\Delta T$ heat conduction:** heat $Q$ conducts along a metal bar from a hot reservoir at $T_h$ to a cold reservoir at $T_c$ ($T_h > T_c$).
+      (c) **Unrestrained free expansion:** an ideal gas inside rigid, thermally insulated walls expands freely into an evacuated chamber from $V_1$ to $2V_1$ at temperature $T$.
+      (d) **Isothermal mixing of two distinct gases:** $N$ molecules of helium and $N$ molecules of argon sit in equal adjacent volumes $V$ at the same $(T, P)$; the partition is removed so both gases mix uniformly across $2V$. (Hint: use two semipermeable membranes — one passing only He, one passing only Ar — to extract work isothermally from the mixing.)
+    answer: >-
+      (a) Hypothetically undoing friction turns heat $Q = K$ from the single table reservoir back into kinetic energy $K$ of the block with no other change; using the moving block to lift a weight and return to rest closes a cycle that converts single-reservoir heat entirely into work, violating Kelvin. (b) Undoing finite-$\Delta T$ conduction moves $Q$ from $T_c$ to $T_h$ with no other effect — a literal Clausius violation. (c) Follow a reversible isothermal expansion $V_1 \to 2V_1$ at $T$ (absorbing $Q = N\kB T\ln 2$ and delivering work $W = N\kB T\ln 2$) by the hypothetical zero-trace undoer of free expansion ($2V_1 \to V_1$ with $Q = 0, \Won = 0$); the closed cycle violates Kelvin. (d) Expand each gas reversibly through its own semipermeable piston from $V$ to $2V$ in contact with a reservoir at $T$ (extracting $W = 2N\kB T\ln 2$ while mixing them), then apply the hypothetical zero-trace unmixer to restore the separated gases; the closed cycle violates Kelvin.
+    solution:
+      - kind: law
+        text: >-
+          A process $A \to B$ is reversible if and only if there exists a return process $B \to A$ that restores both the system and the entire surroundings to their initial states. If assuming such a zero-trace undoer $U$ lets us assemble a closed cycle violating Kelvin or Clausius, then $A \to B$ is provably irreversible.
+      - kind: reasoning
+        text: >-
+          (a) **Sliding friction.** Forward process: block loses kinetic energy $K$ and stops; table reservoir at $T$ gains heat $Q = K$. Suppose an undoer $U$ restores the block's speed (kinetic energy $K$) while removing $Q = K$ from the table, leaving everything else unchanged. Couple $U$ with a lossless mechanical hoist that brings the moving block back to rest by raising a weight by $\Delta E_{\mathrm{grav}} = K$. The block and mechanism have returned to their exact initial states, while the sole net effect of the cycle is taking heat $K$ from the single reservoir at $T$ and turning it completely into mechanical work lifting the weight — directly violating the Kelvin statement.
+      - kind: reasoning
+        text: >-
+          (b) **Finite-$\Delta T$ heat conduction.** Forward process: bar unchanged, hot reservoir loses $Q$ at $T_h$, cold reservoir gains $Q$ at $T_c < T_h$. A zero-trace undoer $U$ would leave the bar unchanged, remove $Q$ from $T_c$, and deposit $Q$ at $T_h$ with zero work and no other change. That is word-for-word a cyclic process whose sole result is moving heat from a colder body to a hotter one — directly violating the Clausius statement.
+      - kind: reasoning
+        text: >-
+          (c) **Unrestrained free expansion.** Forward process: insulated gas goes from $(V_1, T)$ to $(2V_1, T)$ with $Q = 0$ and $\Won = 0$. Suppose a zero-trace undoer $U$ returns the gas from $(2V_1, T)$ to $(V_1, T)$ with $Q = 0$ and $\Won = 0$. Now build a two-step cycle: (1) expand the gas reversibly and isothermally from $V_1$ to $2V_1$ in contact with a single reservoir at $T$, absorbing $Q = N\kB T\ln 2$ and delivering work $W = N\kB T\ln 2$ to an external weight; (2) apply $U$ to compress the gas back to $(V_1, T)$ with no heat and no work. The gas has completed a closed cycle, and the sole net effect is extracting $N\kB T\ln 2$ of heat from a single reservoir and turning it completely into work — violating Kelvin.
+      - kind: reasoning
+        text: >-
+          (d) **Mixing of two distinct ideal gases.** Forward process: removing the partition mixes $N$ He and $N$ Ar atoms from separate chambers of volume $V$ at $(T, P)$ into a uniform mixture of volume $2V$ at $(T, P)$ with $Q = 0$ and $\Won = 0$. Suppose a zero-trace unmixer $U$ separates the mixture back into the two unmixed chambers with $Q = 0$ and $\Won = 0$. Now build a cycle using a cylinder in contact with a single reservoir at $T$, fitted with two coupled semipermeable pistons (one transparent to He and impermeable to Ar; the other transparent to Ar and impermeable to He). Moving the pistons slowly lets each gas expand independently and isothermally from $V$ to $2V$, absorbing total heat $Q = 2N\kB T\ln 2$ from the reservoir and delivering work $W = 2N\kB T\ln 2$ while producing the exact same uniform mixture. Applying $U$ restores the separated gases at zero cost, completing a cycle that converts $2N\kB T\ln 2$ of single-reservoir heat wholly into work — violating Kelvin.
+      - kind: limit
+        text: >-
+          Notice how each proof vanishes in the reversible limit: send the friction force to zero ($K_{\mathrm{diss}} \to 0$); send $T_h - T_c \to 0$ (no temperature gap); replace free expansion by quasistatic expansion against $P_{\mathrm{ext}} = P$ (zero unextracted work); or make the two gases *identical* (both He, so no semipermeable membrane can distinguish them and removing the partition changes nothing — Gibbs's paradox previewed, with zero reversible work extractable and $\Delta S_{\mathrm{mix}} = 0$).
+      - kind: result
+        text: >-
+          Every one of the four processes is provably irreversible by the second law: undoing friction, free expansion, or distinct-gas mixing without trace lets you construct a Kelvin-violating cycle, while undoing finite-$\Delta T$ heat conduction directly violates Clausius.
+
+  - id: W-7.1-06
+    level: mid
+    objectives: [OBJ-7.1-7]
+    prompt: >-
+      Locating irreversibility and pricing lost work.
+      (a) On a winter day, $Q = 500\,\text{J}$ of heat leaks directly through a windowpane from a warm room at $T_h = 293\,\text{K}$ to outside air at $T_c = 263\,\text{K}$. Compute $\Delta S_{\mathrm{room}}$, $\Delta S_{\mathrm{out}}$, and the entropy produced $S_{\mathrm{gen}}$. Then compute the work $W_{\max}$ that a Carnot engine placed across the window could have delivered from the same $500\,\text{J}$, and verify the Gouy–Stodola relation $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$.
+      (b) A sliding block decelerates to rest on a table at $T = 300\,\text{K}$, converting $50.0\,\text{J}$ of kinetic energy into heat in the table. Compute $S_{\mathrm{gen}}$ and $W_{\mathrm{lost}} = T S_{\mathrm{gen}}$, and interpret the result.
+      (c) An internally reversible (endoreversible) heat engine operates between a boiler at $T_h = 700\,\text{K}$ and a river at $T_c = 300\,\text{K}$, but finite heat-exchanger conductance forces the working gas to sit at $T_h' = 630\,\text{K}$ while absorbing heat and at $T_c' = 350\,\text{K}$ while rejecting it. Compute the Carnot bound $\eta_{\mathrm{C}}$ and the engine's actual efficiency $\eta$. Per $Q_h = 900\,\text{J}$ absorbed from the boiler, compute the work output $W$, the heat rejected $Q_c$, the total entropy produced $S_{\mathrm{gen}} = -\oint \dbar Q/T_{\mathrm{res}}$, and the lost work $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$. Decompose $S_{\mathrm{gen}}$ into the separate contributions of the hot heat exchanger and the cold heat exchanger, and say which exchanger wastes more work.
+    answer: >-
+      (a) $\Delta S_{\mathrm{room}} = -1.706\,\text{J/K}$, $\Delta S_{\mathrm{out}} = +1.901\,\text{J/K}$, $S_{\mathrm{gen}} = +0.1947\,\text{J/K}$; $W_{\max} = T_c S_{\mathrm{gen}} = 51.2\,\text{J}$. (b) $S_{\mathrm{gen}} = +0.1667\,\text{J/K}$; $W_{\mathrm{lost}} = 50.0\,\text{J}$ (all $50.0\,\text{J}$ of ordered kinetic energy was lost as ambient heat). (c) $\eta_{\mathrm{C}} = 4/7 = 57.1\%$, $\eta = 4/9 = 44.4\%$; per $900\,\text{J}$: $W = 400\,\text{J}$, $Q_c = 500\,\text{J}$, $S_{\mathrm{gen}} = 8/21 = +0.3810\,\text{J/K}$, $W_{\mathrm{lost}} = 800/7 = 114.3\,\text{J}$. Hot exchanger produces $S_{\mathrm{gen,h}} = 1/7 = 0.1429\,\text{J/K}$ ($42.9\,\text{J}$ lost); cold exchanger produces $S_{\mathrm{gen,c}} = 5/21 = 0.2381\,\text{J/K}$ ($71.4\,\text{J}$ lost) — the cold exchanger wastes more work despite its smaller $50\,\text{K}$ gap because $1/T$ is steeper at lower temperature.
+    solution:
+      - kind: given
+        text: >-
+          (a) $Q = 500\,\text{J}$, $T_h = 293\,\text{K}$, $T_c = 263\,\text{K}$. (b) $K = Q = 50.0\,\text{J}$, $T = 300\,\text{K}$. (c) Reservoirs $T_h = 700\,\text{K}$, $T_c = 300\,\text{K}$; working gas $T_h' = 630\,\text{K}$ (hot gap $70\,\text{K}$), $T_c' = 350\,\text{K}$ (cold gap $50\,\text{K}$); $Q_h = 900\,\text{J}$.
+      - kind: law
+        text: >-
+          Heat leak entropy generation: $S_{\mathrm{gen}} = Q(1/T_{\mathrm{low}} - 1/T_{\mathrm{high}})$. Endoreversible efficiency: $\eta = 1 - T_c'/T_h'$. Clausius loop sum with reservoir temperatures: $S_{\mathrm{gen}} = -\oint \dbar Q/T_{\mathrm{res}} = Q_c/T_c - Q_h/T_h$. Gouy–Stodola theorem: $W_{\mathrm{lost}} = Q_h\eta_{\mathrm{C}} - W = T_c S_{\mathrm{gen}}$.
+      - kind: formula
+        text: >-
+          $S_{\mathrm{gen}} = \dfrac{Q_c}{T_c} - \dfrac{Q_h}{T_h} = Q_h\!\left(\dfrac{1}{T_h'} - \dfrac{1}{T_h}\right) + Q_c\!\left(\dfrac{1}{T_c} - \dfrac{1}{T_c'}\right) \qquad W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$
+      - kind: substitution
+        text: >-
+          (a) $\Delta S_{\mathrm{room}} = -500/293 = -1.7065\,\text{J/K}$; $\Delta S_{\mathrm{out}} = +500/263 = +1.9011\,\text{J/K}$; $S_{\mathrm{gen}} = 1.9011 - 1.7065 = +0.19466\,\text{J/K}$. Carnot engine across the window: $W_{\max} = 500(1 - 263/293) = 500 \times 30/293 = 51.195\,\text{J}$. Gouy–Stodola check: $T_c S_{\mathrm{gen}} = 263 \times 0.19466 = 51.195\,\text{J}$ — exact agreement.
+          (b) Table absorbs $50.0\,\text{J}$ at $300\,\text{K}$ while the block's internal state is unchanged: $S_{\mathrm{gen}} = 50.0/300 = +0.1667\,\text{J/K}$ ($1/6\,\text{J/K}$), and $W_{\mathrm{lost}} = 300 \times (1/6) = 50.0\,\text{J}$ — $100\%$ of the mechanical energy was destroyed as work potential.
+      - kind: substitution
+        text: >-
+          (c) Carnot ceiling: $\eta_{\mathrm{C}} = 1 - 300/700 = 4/7 = 0.5714$ ($57.1\%$). Internally reversible core: $\eta = 1 - 350/630 = 1 - 5/9 = 4/9 = 0.4444$ ($44.4\%$). Per $Q_h = 900\,\text{J}$: $W = 900 \times (4/9) = 400\,\text{J}$ and $Q_c = 900 - 400 = 500\,\text{J}$. Notice the internal cycle has $Q_h/T_h' = 900/630 = 10/7\,\text{J/K}$ and $Q_c/T_c' = 500/350 = 10/7\,\text{J/K}$ (zero internal entropy production!). Total entropy produced across the outer reservoirs: $S_{\mathrm{gen}} = 500/300 - 900/700 = 5/3 - 9/7 = 8/21 = +0.3810\,\text{J/K}$. Lost work: $W_{\mathrm{lost}} = 300 \times (8/21) = 800/7 = 114.29\,\text{J}$. Direct check: $Q_h\eta_{\mathrm{C}} - W = 900(4/7) - 400 = 3600/7 - 2800/7 = 800/7 = 114.29\,\text{J}$.
+      - kind: manipulation
+        text: >-
+          Decomposing $S_{\mathrm{gen}}$ by heat exchanger (using $Q_h/T_h' = Q_c/T_c'$ to add and subtract $10/7\,\text{J/K}$):
+          Hot exchanger ($700\,\text{K} \to 630\,\text{K}$): $S_{\mathrm{gen,h}} = 900(1/630 - 1/700) = 10/7 - 9/7 = 1/7 = 0.1429\,\text{J/K}$, costing $T_c S_{\mathrm{gen,h}} = 300/7 = 42.86\,\text{J}$.
+          Cold exchanger ($350\,\text{K} \to 300\,\text{K}$): $S_{\mathrm{gen,c}} = 500(1/300 - 1/350) = 5/3 - 10/7 = 5/21 = 0.2381\,\text{J/K}$, costing $T_c S_{\mathrm{gen,c}} = 500/7 = 71.43\,\text{J}$.
+          Sum: $1/7 + 5/21 = 8/21\,\text{J/K}$ and $42.86 + 71.43 = 114.29\,\text{J}$. Even though the cold gap ($50\,\text{K}$) is smaller than the hot gap ($70\,\text{K}$) and carries less heat ($500\,\text{J}$ vs $900\,\text{J}$), it sits at roughly half the absolute temperature, so $\Delta(1/T) \approx \Delta T/T^2$ is much larger — making the cold heat exchanger responsible for $62.5\%$ ($5/8$) of the lost work!
+      - kind: limit
+        text: >-
+          Shrink both temperature gaps to zero ($T_h' \to T_h$ and $T_c' \to T_c$): both $S_{\mathrm{gen,h}}$ and $S_{\mathrm{gen,c}}$ vanish linearly in the gaps, $W_{\mathrm{lost}} \to 0$, and $\eta \to \eta_{\mathrm{C}}$. Widen the gaps until $T_h' = T_c'$: then $W \to 0$, $Q_c \to Q_h$, and $S_{\mathrm{gen}} \to Q_h(1/T_c - 1/T_h)$ — the entire engine degenerates into a direct heat leak like part (a), losing $100\%$ of $Q_h\eta_{\mathrm{C}}$.
+      - kind: units
+        text: >-
+          $[Q/T] = \text{J/K} = [S_{\mathrm{gen}}]$; $[T_c S_{\mathrm{gen}}] = \text{K}\cdot(\text{J/K}) = \text{J} = [W_{\mathrm{lost}}]$.
+      - kind: result
+        text: >-
+          (a) $S_{\mathrm{gen}} = +0.1947\,\text{J/K}$, $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}} = 51.2\,\text{J}$. (b) $S_{\mathrm{gen}} = +0.1667\,\text{J/K}$, $W_{\mathrm{lost}} = 50.0\,\text{J}$. (c) $\eta_{\mathrm{C}} = 57.1\%$, $\eta = 44.4\%$; per $900\,\text{J}$, $W = 400\,\text{J}$, $Q_c = 500\,\text{J}$, $S_{\mathrm{gen}} = 8/21 = 0.3810\,\text{J/K}$, $W_{\mathrm{lost}} = 114.3\,\text{J}$, with $62.5\%$ ($71.4\,\text{J}$) lost at the cold exchanger and $37.5\%$ ($42.9\,\text{J}$) at the hot exchanger.
+
+  - id: W-7.1-07
+    level: mid
+    objectives: [OBJ-7.1-9]
+    prompt: >-
+      Entropy of an ideal gas: path independence across three routes. One mole ($n = 1.00\,\text{mol}$, $N\kB = R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$) of monatomic ideal gas ($f = 3$, $C_V = \tfrac32 R$, $C_P = \tfrac52 R$) moves from equilibrium state $A = (V_1, T_1)$ with $T_1 = 300\,\text{K}$ to equilibrium state $B = (2V_1, 600\,\text{K})$.
+      (a) Starting from $\dbar Q_{\mathrm{rev}} = \mathrm{d}U + P\,\mathrm{d}V = C_V\,\mathrm{d}T + (N\kB T/V)\,\mathrm{d}V$, derive the general entropy-change formula $\Delta S = N\kB\ln(V_2/V_1) + C_V\ln(T_2/T_1)$, and verify that $\Delta S = 0$ along any quasistatic adiabat $TV^{\gamma - 1} = \text{const}$ (where $\gamma = 1 + N\kB/C_V$).
+      (b) Compute the heat $Q$ absorbed by the gas and its entropy change $\Delta S_{\mathrm{gas}}$ from $A$ to $B$ along three different routes, both symbolically in terms of $R$ and $T_1$ and numerically:
+      Route 1: a single reversible isobaric expansion from $(V_1, 300\,\text{K})$ to $(2V_1, 600\,\text{K})$ (check first that $P_B = P_A$).
+      Route 2: reversible isochoric heating from $A$ to $C = (V_1, 600\,\text{K})$, followed by reversible isothermal expansion from $C$ to $B = (2V_1, 600\,\text{K})$.
+      Route 3: an irreversible insulated free expansion from $A$ to $D = (2V_1, 300\,\text{K})$, followed by reversible isochoric heating from $D$ to $B = (2V_1, 600\,\text{K})$.
+      (c) Explain why $Q$ differs on all three routes whereas $\Delta S_{\mathrm{gas}}$ is identical on all three, why $\int \dbar Q/T$ fails to give $\Delta S_{\mathrm{gas}}$ on the free-expansion leg of Route 3, and how much entropy $S_{\mathrm{gen}}$ is generated in the universe along Route 3 (assuming the isochoric heating leg $D \to B$ is carried out reversibly).
+    answer: >-
+      (a) Dividing $\dbar Q_{\mathrm{rev}}$ by $T$ separates the variables into $\mathrm{d}S = C_V\,\mathrm{d}T/T + N\kB\,\mathrm{d}V/V$, integrating to $\Delta S = N\kB\ln(V_2/V_1) + C_V\ln(T_2/T_1)$; along $TV^{\gamma - 1} = \text{const}$, $\ln(T_2/T_1) = -(\gamma - 1)\ln(V_2/V_1) = -(N\kB/C_V)\ln(V_2/V_1)$, making $\Delta S = 0$. (b) $\Delta S_{\mathrm{gas}} = \tfrac52 R\ln 2 = +14.41\,\text{J/K}$ on all three routes, while $Q$ differs: Route 1 gives $Q^{(1)} = \tfrac52 RT_1 = +6236\,\text{J}$; Route 2 gives $Q^{(2)} = (\tfrac32 + 2\ln 2)RT_1 = +7199\,\text{J}$; Route 3 gives $Q^{(3)} = \tfrac32 RT_1 = +3742\,\text{J}$. (c) $S$ is a state function ($\oint \dbar Q_{\mathrm{rev}}/T = 0$), whereas $Q$ is path-dependent. On $A \to D$, $Q = 0$ but the expansion is irreversible, so $\int \dbar Q/T = 0 < \Delta S_{AD} = R\ln 2$; the universe gains $S_{\mathrm{gen}} = R\ln 2 = +5.76\,\text{J/K}$ during $A \to D$ and $0$ during reversible $D \to B$.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\text{mol}$, $f = 3$, $C_V = \tfrac32 R$, $C_P = \tfrac52 R$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$; $A = (V_1, 300\,\text{K})$, $B = (2V_1, 600\,\text{K})$, so $V_2/V_1 = 2$ and $T_2/T_1 = 2$.
+      - kind: law
+        text: >-
+          Clausius definition of entropy: $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$, path-independent by the Clausius equality $\oint \dbar Q_{\mathrm{rev}}/T = 0$. For an ideal gas, $PV = N\kB T = nRT$ and $\mathrm{d}U = C_V\,\mathrm{d}T$.
+      - kind: manipulation
+        text: >-
+          (a) For any reversible infinitesimal step of an ideal gas, $\dbar Q_{\mathrm{rev}} = \mathrm{d}U - \dbar\Won = C_V\,\mathrm{d}T + P\,\mathrm{d}V = C_V\,\mathrm{d}T + (N\kB T/V)\,\mathrm{d}V$. Dividing by $T$ separates $T$ and $V$ completely: $\mathrm{d}S = C_V\,\mathrm{d}T/T + N\kB\,\mathrm{d}V/V$. Integrating from $(V_1, T_1)$ to $(V_2, T_2)$ gives $\Delta S = C_V\ln(T_2/T_1) + N\kB\ln(V_2/V_1)$. Along a reversible adiabat, $T_2 V_2^{\gamma - 1} = T_1 V_1^{\gamma - 1}$ with $\gamma - 1 = N\kB/C_V$, so $T_2/T_1 = (V_1/V_2)^{N\kB/C_V}$; substituting yields $C_V\ln(T_2/T_1) = -N\kB\ln(V_2/V_1)$, hence $\Delta S = 0$ identically (a reversible adiabat is an isentrope).
+      - kind: formula
+        text: >-
+          $\Delta S_{\mathrm{gas}} = N\kB\ln\dfrac{V_2}{V_1} + C_V\ln\dfrac{T_2}{T_1} \qquad \Delta S_{A \to B} = C_P\ln 2 = \dfrac{5}{2}R\ln 2$
+      - kind: manipulation
+        text: >-
+          (b) Check pressure at $A$ and $B$: $P_B = R(2T_1)/(2V_1) = RT_1/V_1 = P_A$, so an isobar connects $A$ and $B$.
+          Route 1 (reversible isobar): $\dbar Q_{\mathrm{rev}} = C_P\,\mathrm{d}T$, so $Q^{(1)} = C_P(2T_1 - T_1) = \tfrac52 RT_1$ and $\Delta S^{(1)} = \int_{T_1}^{2T_1} C_P\,\mathrm{d}T/T = C_P\ln 2 = \tfrac52 R\ln 2$.
+          Route 2 (isochore $A \to C$ then isotherm $C \to B$): on $A \to C$ ($V = V_1$), $Q_{AC} = C_V(2T_1 - T_1) = \tfrac32 RT_1$ and $\Delta S_{AC} = C_V\ln(2T_1/T_1) = \tfrac32 R\ln 2$. On $C \to B$ ($T = 2T_1$), $Q_{CB} = R(2T_1)\ln(2V_1/V_1) = 2RT_1\ln 2$ and $\Delta S_{CB} = Q_{CB}/(2T_1) = R\ln 2$. Totals: $Q^{(2)} = (\tfrac32 + 2\ln 2)RT_1$ and $\Delta S^{(2)} = (\tfrac32 + 1)R\ln 2 = \tfrac52 R\ln 2$.
+          Route 3 (free expansion $A \to D$ then reversible isochore $D \to B$): on $A \to D$, $Q_{AD} = 0$, $\Won = 0$, $\Delta U = 0$, so $T_D = T_1 = 300\,\text{K}$; using the state function (evaluated along a reversible isothermal surrogate from $V_1$ to $2V_1$ at $T_1$), $\Delta S_{AD} = R\ln 2$. On $D \to B$ ($V = 2V_1$), $Q_{DB} = C_V(2T_1 - T_1) = \tfrac32 RT_1$ and $\Delta S_{DB} = \tfrac32 R\ln 2$. Totals: $Q^{(3)} = \tfrac32 RT_1$ and $\Delta S^{(3)} = R\ln 2 + \tfrac32 R\ln 2 = \tfrac52 R\ln 2$.
+      - kind: substitution
+        text: >-
+          With $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$ and $RT_1 = 2494.3\,\text{J}$:
+          $\Delta S_{\mathrm{gas}} = 2.5 \times 8.3145 \times \ln 2 = +14.41\,\text{J/K}$ on all three routes (with $R\ln 2 = 5.763\,\text{J/K}$ and $\tfrac32 R\ln 2 = 8.645\,\text{J/K}$).
+          Heat absorbed: $Q^{(1)} = 2.5 \times 2494.3 = +6236\,\text{J}$; $Q^{(2)} = (1.5 + 2\ln 2)(2494.3) = 2.8863 \times 2494.3 = +7199\,\text{J}$; $Q^{(3)} = 1.5 \times 2494.3 = +3742\,\text{J}$.
+      - kind: reasoning
+        text: >-
+          (c) Because $\Delta U = \tfrac32 RT_1$ is the same on all three routes, $Q = \Delta U - \Won$ varies directly with the expansion work done ($|\Won^{(2)}| > |\Won^{(1)}| > |\Won^{(3)}| = 0$). By contrast, $S$ is a state function, so $\Delta S_{\mathrm{gas}} = S(B) - S(A)$ depends solely on endpoints $A$ and $B$. On the irreversible leg $A \to D$, the Clausius inequality gives $\Delta S_{AD} > \int \dbar Q/T = 0$: you must replace the irreversible leg by *any* reversible surrogate sharing its endpoints to compute $\Delta S_{\mathrm{gas}}$. Because no heat leaves the surroundings during $A \to D$ ($\Delta S_{\mathrm{surr},AD} = 0$), the universe gains $S_{\mathrm{gen}} = \Delta S_{AD} + 0 = R\ln 2 = +5.763\,\text{J/K}$ during free expansion and $0$ during the reversible isochoric leg $D \to B$.
+      - kind: limit
+        text: >-
+          In the limit $T_2 \to T_1$ and $V_2 \to V_1$, $\Delta S_{\mathrm{gas}} \to 0$ and all three heats vanish. If $V_2/V_1 = (T_1/T_2)^{f/2}$ (so $B$ lies on the same adiabat as $A$), then $\Delta S_{\mathrm{gas}} = 0$ on every route between $A$ and $B$ — even an irreversible route — though an irreversible route between two states on the same adiabat would still require $S_{\mathrm{gen}} = \Delta S_{\mathrm{surr}} > 0$ (dumping heat into the surroundings).
+      - kind: units
+        text: >-
+          $[R] = [C_V] = [C_P] = \text{J/K}$ (for $1\,\text{mol}$); logarithms of dimensionless ratios are dimensionless; $[RT_1] = \text{J}$.
+      - kind: result
+        text: >-
+          (a) $\Delta S = N\kB\ln(V_2/V_1) + C_V\ln(T_2/T_1)$, vanishing identically along $TV^{\gamma - 1} = \text{const}$. (b) $\Delta S_{\mathrm{gas}} = \tfrac52 R\ln 2 = +14.41\,\text{J/K}$ along all three routes, whereas $Q^{(1)} = +6236\,\text{J}$, $Q^{(2)} = +7199\,\text{J}$, and $Q^{(3)} = +3742\,\text{J}$. (c) $\Delta S$ is path-independent while $Q$ is path-dependent; on Route 3's irreversible free expansion $\int \dbar Q/T = 0 < \Delta S_{AD} = R\ln 2$, producing $S_{\mathrm{gen}} = +5.76\,\text{J/K}$ in the universe.
+
+  - id: W-7.1-08
+    level: bagrut
+    objectives: [OBJ-7.1-2, OBJ-7.1-3, OBJ-7.1-4]
+    prompt: >-
+      The Stirling engine, with and without a regenerator. One mole ($n = 1.00\,\text{mol}$) of monatomic ideal gas ($f = 3$, $C_V = \tfrac32 R$) operates in a Stirling cycle between $T_h = 600\,\text{K}$ and $T_c = 300\,\text{K}$ and volumes $V_1$ and $V_2 = rV_1$ ($r = 2.00$):
+      stroke $1 \to 2$: quasistatic isothermal expansion at $T_h$ from $V_1$ to $V_2$;
+      stroke $2 \to 3$: isochoric cooling at $V_2$ from $T_h$ to $T_c$;
+      stroke $3 \to 4$: quasistatic isothermal compression at $T_c$ from $V_2$ to $V_1$;
+      stroke $4 \to 1$: isochoric heating at $V_1$ from $T_c$ to $T_h$.
+      (a) Express $Q$ and $\Won$ on all four strokes symbolically in terms of $n, R, f, T_h, T_c, r$, and find the net work output $W_{\mathrm{out}} = -\Won^{\mathrm{net}}$. Why must the cycle still reject heat on stroke $3 \to 4$?
+      (b) **Without a regenerator:** stroke $4 \to 1$ draws its heat directly from the $T_h$ reservoir, and stroke $2 \to 3$ dumps its heat directly into the $T_c$ reservoir. Derive the efficiency $\eta_{\mathrm{no\text{-}reg}}$ in terms of $\eta_{\mathrm{C}} = 1 - T_c/T_h$, $f$, and $r$, prove $\eta_{\mathrm{no\text{-}reg}} < \eta_{\mathrm{C}}$, compute $S_{\mathrm{gen}}$ per cycle, and verify $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$. Evaluate $\eta_{\mathrm{no\text{-}reg}}$ and $S_{\mathrm{gen}}$ numerically for $1\,\text{mol}$ of helium with $T_h = 600\,\text{K}$, $T_c = 300\,\text{K}$, $r = 2$.
+      (c) **With an ideal regenerator:** the gas passes through a graded wire-mesh matrix spanning $T_h$ to $T_c$, storing heat during $2 \to 3$ and recovering it layer by layer at matching temperature during $4 \to 1$. Show why the two isochoric heats cancel *identically* for an ideal gas, prove that the resulting efficiency equals $\eta_{\mathrm{C}} = 1 - T_c/T_h$, and reconcile this with Carnot's theorem — why does a non-Carnot shape attain the Carnot bound without violating it?
+    answer: >-
+      (a) $Q_{12} = -\Won^{(12)} = nRT_h\ln r$; $Q_{23} = -C_V(T_h - T_c)$, $\Won^{(23)} = 0$; $Q_{34} = -\Won^{(34)} = -nRT_c\ln r$; $Q_{41} = +C_V(T_h - T_c)$, $\Won^{(41)} = 0$; $W_{\mathrm{out}} = nR(T_h - T_c)\ln r$ ($1729\,\text{J}$). Stroke $3 \to 4$ must reject $nRT_c\ln r$ so the gas returns to $V_1$ at lower pressure than on $1 \to 2$. (b) $\eta_{\mathrm{no\text{-}reg}} = \eta_{\mathrm{C}} / \big(1 + \frac{f}{2\ln r}\eta_{\mathrm{C}}\big) < \eta_{\mathrm{C}}$; $S_{\mathrm{gen}} = C_V(T_h - T_c)^2/(T_h T_c) = 6.24\,\text{J/K}$; $T_c S_{\mathrm{gen}} = 1871\,\text{J} = Q_{h,\mathrm{tot}}\eta_{\mathrm{C}} - W_{\mathrm{out}}$. Numerically $\eta_{\mathrm{no\text{-}reg}} = 24.0\%$ vs $\eta_{\mathrm{C}} = 50.0\%$. (c) Because $C_V$ of an ideal gas depends only on $T$ (not $V$), $Q_{41} = -Q_{23}$ exactly, so the regenerator handles both isochores reversibly with zero net external heat; external heat crosses only on the two isotherms at $T_h$ and $T_c$, giving $\eta_{\mathrm{reg}} = W_{\mathrm{out}}/Q_{12} = 1 - T_c/T_h = \eta_{\mathrm{C}}$ — confirming Carnot's theorem, which says *every* reversible two-reservoir engine reaches $\eta_{\mathrm{C}}$.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\text{mol}$, $f = 3$, $C_V = \tfrac{f}{2}nR = \tfrac32 R$, $T_h = 600\,\text{K}$, $T_c = 300\,\text{K}$ ($\eta_{\mathrm{C}} = 0.500$), $r = V_2/V_1 = 2.00$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.
+      - kind: law
+        text: >-
+          Isothermal ideal-gas stroke: $\Delta U = 0$, $Q = -\Won = nRT\ln(V_{\mathrm{end}}/V_{\mathrm{start}})$. Isochoric stroke: $\Won = 0$, $Q = \Delta U = C_V\Delta T$. Carnot's theorem: any reversible cycle exchanging net external heat only with reservoirs at $T_h$ and $T_c$ has efficiency $\eta_{\mathrm{C}} = 1 - T_c/T_h$.
+      - kind: manipulation
+        text: >-
+          (a) Stroke by stroke:
+          $1 \to 2$ ($T_h$, $V_1 \to rV_1$): $Q_{12} = +nRT_h\ln r$, $\Won^{(12)} = -nRT_h\ln r$.
+          $2 \to 3$ ($V_2$, $T_h \to T_c$): $Q_{23} = -C_V(T_h - T_c)$, $\Won^{(23)} = 0$.
+          $3 \to 4$ ($T_c$, $rV_1 \to V_1$): $Q_{34} = -nRT_c\ln r$, $\Won^{(34)} = +nRT_c\ln r$.
+          $4 \to 1$ ($V_1$, $T_c \to T_h$): $Q_{41} = +C_V(T_h - T_c)$, $\Won^{(41)} = 0$.
+          Net work delivered: $W_{\mathrm{out}} = -\Won^{\mathrm{net}} = nR(T_h - T_c)\ln r$. Notice $Q_{23} + Q_{41} = 0$, so $Q_{\mathrm{net}} = Q_{12} + Q_{34} = W_{\mathrm{out}}$ (first law verified). Rejecting $|Q_{34}| = nRT_c\ln r$ on the cold isotherm is essential to compress the gas back to $V_1$ at $T_c < T_h$, leaving a positive enclosed $P$–$V$ area.
+      - kind: manipulation
+        text: >-
+          (b) Without a regenerator, the hot reservoir must supply both positive-heat strokes: $Q_{h,\mathrm{tot}} = Q_{12} + Q_{41} = nRT_h\ln r + \tfrac{f}{2}nR(T_h - T_c)$, and the cold reservoir absorbs $|Q_{c,\mathrm{tot}}| = |Q_{34}| + |Q_{23}| = nRT_c\ln r + \tfrac{f}{2}nR(T_h - T_c)$. Dividing $W_{\mathrm{out}}$ by $Q_{h,\mathrm{tot}}$ and dividing numerator and denominator by $nRT_h\ln r$ yields $\eta_{\mathrm{no\text{-}reg}} = \eta_{\mathrm{C}} / \big(1 + \tfrac{f}{2\ln r}\eta_{\mathrm{C}}\big)$, which is strictly less than $\eta_{\mathrm{C}}$ because $f/(2\ln r) > 0$.
+          Entropy produced per cycle: $S_{\mathrm{gen}} = |Q_{c,\mathrm{tot}}|/T_c - Q_{h,\mathrm{tot}}/T_h$. The isothermal pieces cancel ($nR\ln r - nR\ln r = 0$), leaving $S_{\mathrm{gen}} = C_V(T_h - T_c)(1/T_c - 1/T_h) = C_V(T_h - T_c)^2/(T_h T_c) > 0$ — produced entirely because heat $C_V(T_h - T_c)$ crosses finite temperature differences with the two reservoirs on the isochores!
+          Gouy–Stodola check: $T_c S_{\mathrm{gen}} = C_V(T_h - T_c)(1 - T_c/T_h) = C_V(T_h - T_c)\eta_{\mathrm{C}}$, while $Q_{h,\mathrm{tot}}\eta_{\mathrm{C}} - W_{\mathrm{out}} = \big(nRT_h\ln r + C_V(T_h - T_c)\big)\eta_{\mathrm{C}} - nRT_h\ln r\,\eta_{\mathrm{C}} = C_V(T_h - T_c)\eta_{\mathrm{C}}$ — exact match!
+      - kind: formula
+        text: >-
+          $\eta_{\mathrm{no\text{-}reg}} = \dfrac{\eta_{\mathrm{C}}}{1 + \dfrac{f}{2\ln r}\,\eta_{\mathrm{C}}} \qquad S_{\mathrm{gen}}^{\mathrm{no\text{-}reg}} = \dfrac{C_V(T_h - T_c)^2}{T_h T_c} \qquad \eta_{\mathrm{reg}} = \dfrac{W_{\mathrm{out}}}{Q_{12}} = 1 - \dfrac{T_c}{T_h} = \eta_{\mathrm{C}}$
+      - kind: substitution
+        text: >-
+          For $n = 1\,\text{mol}$, $f = 3$, $T_h = 600\,\text{K}$, $T_c = 300\,\text{K}$, $r = 2$:
+          $Q_{12} = (8.3145)(600)\ln 2 = 3458\,\text{J}$; $|Q_{34}| = 1729\,\text{J}$; $W_{\mathrm{out}} = 1729\,\text{J}$; $Q_{41} = |Q_{23}| = 1.5(8.3145)(300) = 3742\,\text{J}$.
+          Without regenerator: $Q_{h,\mathrm{tot}} = 3458 + 3742 = 7199\,\text{J}$; $\eta_{\mathrm{no\text{-}reg}} = 1729/7199 = 0.2402$ ($24.0\%$, less than half of $\eta_{\mathrm{C}} = 50.0\%$; check formula: $0.5 / (1 + \frac{1.5}{\ln 2}\cdot 0.5) = 0.5 / 2.0820 = 0.2402$).
+          $S_{\mathrm{gen}} = 3741.5(1/300 - 1/600) = 6.236\,\text{J/K}$, and $W_{\mathrm{lost}} = 300 \times 6.236 = 1871\,\text{J}$ (check: $7199.4 \times 0.5 - 1728.9 = 1871\,\text{J}$).
+      - kind: reasoning
+        text: >-
+          (c) Because an ideal gas has $U = U(T)$ independent of volume, $C_V$ is the same at $V_1$ and $V_2$, so the heat $C_V(T_h - T_c)$ deposited into the regenerator on $2 \to 3$ equals the heat needed on $4 \to 1$ to the last joule, at every infinitesimal temperature slice $[T, T + \mathrm{d}T]$. Hence the regenerator returns to its exact initial temperature profile every cycle with zero entropy production, and the only external heat transfers are $Q_{12}$ at $T_h$ and $Q_{34}$ at $T_c$, giving $\eta_{\mathrm{reg}} = W_{\mathrm{out}}/Q_{12} = 1 - T_c/T_h = \eta_{\mathrm{C}} = 50.0\%$. This does not contradict Carnot's theorem; it *illustrates* it! Carnot's theorem states that *any* reversible cycle exchanging net external heat only at $T_h$ and $T_c$ achieves $\eta_{\mathrm{C}}$ — a Carnot shape (two isotherms + two adiabats) is only forced when the working gas cannot store heat internally in a regenerator.
+      - kind: limit
+        text: >-
+          As $r \to \infty$ (huge expansion ratio), $\ln r \to \infty$ makes the isothermal heat dwarf the isochoric penalty, so $\eta_{\mathrm{no\text{-}reg}} \to \eta_{\mathrm{C}}$ even without a regenerator. Conversely, as $r \to 1^+$, $\ln r \to 0$ drives $\eta_{\mathrm{no\text{-}reg}} \to 0$ (all input heat is wasted cycling the gas temperature up and down), whereas $\eta_{\mathrm{reg}}$ stays identically $\eta_{\mathrm{C}}$. Also, larger $f$ (polyatomic gases with larger $C_V$) worsens $\eta_{\mathrm{no\text{-}reg}}$ because more heat is trapped in internal modes on each isochore.
+      - kind: units
+        text: >-
+          $f$, $\ln r$, and $\eta$ are dimensionless; $[C_V(T_h - T_c)^2/(T_h T_c)] = (\text{J/K})\cdot\text{K}^2/\text{K}^2 = \text{J/K} = [S_{\mathrm{gen}}]$.
+      - kind: result
+        text: >-
+          (a) $W_{\mathrm{out}} = nR(T_h - T_c)\ln r = 1729\,\text{J}$; cold-isotherm rejection $|Q_{34}| = 1729\,\text{J}$ is required to close the cycle at lower pressure. (b) Without regenerator, $\eta_{\mathrm{no\text{-}reg}} = \eta_{\mathrm{C}}/(1 + \frac{f}{2\ln r}\eta_{\mathrm{C}}) = 24.0\%$ ($< 50.0\%$), generating $S_{\mathrm{gen}} = 6.24\,\text{J/K}$ and losing $W_{\mathrm{lost}} = 1871\,\text{J}$ across the isochoric temperature gaps. (c) With an ideal regenerator, $Q_{41} = -Q_{23}$ cancels externally, eliminating $S_{\mathrm{gen}}$ and attaining $\eta_{\mathrm{reg}} = \eta_{\mathrm{C}} = 50.0\%$ in full agreement with Carnot's theorem.
+
+  - id: W-7.1-09
+    level: bagrut
+    objectives: [OBJ-7.1-4, OBJ-7.1-7]
+    prompt: >-
+      Maximum power versus maximum efficiency: deriving the Curzon–Ahlborn benchmark. Consider a steady-state endoreversible power plant operating between a hot reservoir at $T_h$ and a cold reservoir at $T_c$. Its working fluid runs an internally reversible Carnot engine between working temperatures $T_1$ (hot side, $T_1 < T_h$) and $T_2$ (cold side, $T_2 > T_c$), coupled to the two outer reservoirs through heat exchangers of equal thermal conductance $\kappa$ (units $\text{W/K}$):
+      $\dot{Q}_h = \kappa(T_h - T_1)$ and $\dot{Q}_c = \kappa(T_2 - T_c)$.
+      (a) Use internal reversibility ($\dot{Q}_h/T_1 = \dot{Q}_c/T_2$) to relate $T_1$ and $T_2$, and express $T_1$, $\dot{Q}_h$, and the power output $\dot{W} = \dot{Q}_h - \dot{Q}_c$ solely in terms of $\kappa$, $T_h$, $T_c$, and the ratio $x \equiv T_2/T_1 = 1 - \eta$.
+      (b) Maximize $\dot{W}(x)$ with respect to $x$ to prove that maximum power occurs at $x^* = \sqrt{T_c/T_h}$, giving the Curzon–Ahlborn efficiency $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h}$ (independent of $\kappa$!). Find closed-form expressions for the optimal working temperatures $T_1^*$ and $T_2^*$ and the maximum power $\dot{W}_{\max}$.
+      (c) Derive the rate of entropy production $\dot{S}_{\mathrm{gen}}^*$ at maximum power, verify the Gouy–Stodola theorem $\dot{W}_{\mathrm{lost}}^* = \dot{Q}_h^*\eta_{\mathrm{C}} - \dot{W}_{\max} = T_c\dot{S}_{\mathrm{gen}}^*$, and show that the ratio $\dot{W}_{\mathrm{lost}}^*/\dot{W}_{\max} = \sqrt{T_c/T_h}$.
+      (d) Evaluate $\eta_{\mathrm{C}}$, $\eta_{\mathrm{CA}}$, $T_1^*$, $T_2^*$, $\dot{W}_{\max}$, $\dot{S}_{\mathrm{gen}}^*$, and $\dot{W}_{\mathrm{lost}}^*$ for a plant with $T_h = 900\,\text{K}$, $T_c = 400\,\text{K}$, and $\kappa = 2.00\,\text{MW/K}$. Also compute $\eta_{\mathrm{C}}$ and $\eta_{\mathrm{CA}}$ for a steam power station between $811\,\text{K}$ and $311\,\text{K}$, and explain why real plants typically land near $\eta_{\mathrm{CA}}$ rather than $\eta_{\mathrm{C}}$ — without calling $\eta_{\mathrm{CA}}$ a fundamental bound.
+    answer: >-
+      (a) $T_h/T_1 + T_c/T_2 = 2$; $T_1 = \tfrac12(T_h + T_c/x)$, $\dot{Q}_h = \tfrac{\kappa}{2}(T_h - T_c/x)$, and $\dot{W}(x) = \tfrac{\kappa}{2}(T_h + T_c - T_h x - T_c/x)$. (b) $x^* = \sqrt{T_c/T_h}$, so $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h}$; $T_1^* = \tfrac12(T_h + \sqrt{T_h T_c})$, $T_2^* = \tfrac12(T_c + \sqrt{T_h T_c})$, and $\dot{W}_{\max} = \tfrac{\kappa}{2}(\sqrt{T_h} - \sqrt{T_c})^2$. (c) $\dot{S}_{\mathrm{gen}}^* = \dfrac{\kappa(\sqrt{T_h} - \sqrt{T_c})^2}{2\sqrt{T_h T_c}}$; $T_c\dot{S}_{\mathrm{gen}}^* = \dot{W}_{\max}\sqrt{T_c/T_h} = \dot{W}_{\mathrm{lost}}^*$. (d) For $900\,\text{K}/400\,\text{K}$ with $\kappa = 2.00\,\text{MW/K}$: $\eta_{\mathrm{C}} = 55.6\%$, $\eta_{\mathrm{CA}} = 33.3\%$, $T_1^* = 750\,\text{K}$, $T_2^* = 500\,\text{K}$, $\dot{W}_{\max} = 100\,\text{MW}$, $\dot{S}_{\mathrm{gen}}^* = 0.167\,\text{MW/K}$, $\dot{W}_{\mathrm{lost}}^* = 66.7\,\text{MW}$. For $811\,\text{K}/311\,\text{K}$: $\eta_{\mathrm{C}} = 61.7\%$, $\eta_{\mathrm{CA}} = 38.1\%$. Real plants trade efficiency for finite power; $\eta_{\mathrm{CA}}$ is not a universal ceiling (you can beat it by running slower at lower power), whereas $\eta_{\mathrm{C}}$ is an unbreakable law.
+    solution:
+      - kind: given
+        text: >-
+          $\dot{Q}_h = \kappa(T_h - T_1)$, $\dot{Q}_c = \kappa(T_2 - T_c)$, internal Carnot core $\dot{Q}_h/T_1 = \dot{Q}_c/T_2$, $x \equiv T_2/T_1 \in (T_c/T_h, 1)$; numerical case $T_h = 900\,\text{K}$, $T_c = 400\,\text{K}$, $\kappa = 2.00\,\text{MW/K}$; steam plant $811\,\text{K}/311\,\text{K}$.
+      - kind: law
+        text: >-
+          First law: $\dot{W} = \dot{Q}_h - \dot{Q}_c = \dot{Q}_h(1 - x)$. Internal reversibility: $\dot{Q}_h/T_1 = \dot{Q}_c/T_2$. Entropy generation rate: $\dot{S}_{\mathrm{gen}} = \dot{Q}_c/T_c - \dot{Q}_h/T_h$. Gouy–Stodola theorem: $\dot{W}_{\mathrm{lost}} = \dot{Q}_h\eta_{\mathrm{C}} - \dot{W} = T_c\dot{S}_{\mathrm{gen}}$.
+      - kind: manipulation
+        text: >-
+          (a) Substitute the two heat-transfer laws into $\dot{Q}_h/T_1 = \dot{Q}_c/T_2$: $\kappa(T_h/T_1 - 1) = \kappa(1 - T_c/T_2)$, so $T_h/T_1 + T_c/T_2 = 2$. Setting $T_2 = x T_1$ gives $(T_h + T_c/x)/T_1 = 2$, hence $T_1 = \tfrac12(T_h + T_c/x)$ and $T_2 = \tfrac12(x T_h + T_c)$. Then $\dot{Q}_h = \kappa(T_h - T_1) = \tfrac{\kappa}{2}(T_h - T_c/x)$, and the power output is $\dot{W}(x) = \dot{Q}_h(1 - x) = \tfrac{\kappa}{2}(T_h - T_c/x)(1 - x) = \tfrac{\kappa}{2}(T_h + T_c - T_h x - T_c/x)$.
+      - kind: manipulation
+        text: >-
+          (b) Differentiate $\dot{W}(x)$ with respect to $x$: $\mathrm{d}\dot{W}/\mathrm{d}x = \tfrac{\kappa}{2}(-T_h + T_c/x^2) = 0 \implies x^* = \sqrt{T_c/T_h}$. Since $\mathrm{d}^2\dot{W}/\mathrm{d}x^2 = -\kappa T_c/x^3 < 0$, this is the unique global maximum. Therefore $\eta_{\mathrm{CA}} = 1 - x^* = 1 - \sqrt{T_c/T_h}$. Substituting $x^* = \sqrt{T_c/T_h}$ gives $T_1^* = \tfrac12(T_h + \sqrt{T_h T_c})$, $T_2^* = \tfrac12(T_c + \sqrt{T_h T_c})$, and $\dot{W}_{\max} = \tfrac{\kappa}{2}(T_h + T_c - 2\sqrt{T_h T_c}) = \tfrac{\kappa}{2}(\sqrt{T_h} - \sqrt{T_c})^2$.
+      - kind: manipulation
+        text: >-
+          (c) At $x^*$: $\dot{Q}_h^* = \tfrac{\kappa}{2}\sqrt{T_h}(\sqrt{T_h} - \sqrt{T_c})$ and $\dot{Q}_c^* = \tfrac{\kappa}{2}\sqrt{T_c}(\sqrt{T_h} - \sqrt{T_c})$. Hence $\dot{S}_{\mathrm{gen}}^* = \dot{Q}_c^*/T_c - \dot{Q}_h^*/T_h = \tfrac{\kappa}{2}(\sqrt{T_h} - \sqrt{T_c})(1/\sqrt{T_c} - 1/\sqrt{T_h}) = \tfrac{\kappa}{2}(\sqrt{T_h} - \sqrt{T_c})^2 / \sqrt{T_h T_c}$. Multiplying by $T_c$ gives $T_c\dot{S}_{\mathrm{gen}}^* = \tfrac{\kappa}{2}(\sqrt{T_h} - \sqrt{T_c})^2\sqrt{T_c/T_h} = \dot{W}_{\max}\sqrt{T_c/T_h}$. Direct check of lost power: $\dot{Q}_h^*\eta_{\mathrm{C}} - \dot{W}_{\max} = \tfrac{\kappa}{2}\sqrt{T_h}(\sqrt{T_h} - \sqrt{T_c})\cdot\frac{(\sqrt{T_h} - \sqrt{T_c})(\sqrt{T_h} + \sqrt{T_c})}{T_h} - \dot{W}_{\max} = \dot{W}_{\max}\big(\frac{\sqrt{T_h} + \sqrt{T_c}}{\sqrt{T_h}} - 1\big) = \dot{W}_{\max}\sqrt{T_c/T_h} = T_c\dot{S}_{\mathrm{gen}}^*$ — exact agreement!
+      - kind: formula
+        text: >-
+          $\eta_{\mathrm{CA}} = 1 - \sqrt{\dfrac{T_c}{T_h}} \qquad \dot{W}_{\max} = \dfrac{\kappa}{2}\left(\sqrt{T_h} - \sqrt{T_c}\right)^2 \qquad \dot{S}_{\mathrm{gen}}^* = \dfrac{\dot{W}_{\max}}{\sqrt{T_h T_c}} \qquad \dfrac{\dot{W}_{\mathrm{lost}}^*}{\dot{W}_{\max}} = \sqrt{\dfrac{T_c}{T_h}}$
+      - kind: substitution
+        text: >-
+          (d) For $T_h = 900\,\text{K}$, $T_c = 400\,\text{K}$ ($\sqrt{T_h} = 30$, $\sqrt{T_c} = 20$, $\sqrt{T_h T_c} = 600\,\text{K}$), $\kappa = 2.00\,\text{MW/K}$:
+          $\eta_{\mathrm{C}} = 1 - 400/900 = 5/9 = 55.6\%$; $\eta_{\mathrm{CA}} = 1 - 20/30 = 1/3 = 33.3\%$.
+          $T_1^* = \tfrac12(900 + 600) = 750\,\text{K}$ (hot gap $150\,\text{K}$); $T_2^* = \tfrac12(400 + 600) = 500\,\text{K}$ (cold gap $100\,\text{K}$).
+          $\dot{Q}_h^* = 2.00 \times 150 = 300\,\text{MW}$; $\dot{Q}_c^* = 2.00 \times 100 = 200\,\text{MW}$; $\dot{W}_{\max} = 300 - 200 = 100\,\text{MW}$ (check: $\tfrac12(2.00)(30 - 20)^2 = 100\,\text{MW}$).
+          $\dot{S}_{\mathrm{gen}}^* = 100/600 = 1/6 = 0.1667\,\text{MW/K}$, and $\dot{W}_{\mathrm{lost}}^* = 400 \times (1/6) = 66.7\,\text{MW}$ (check: $300 \times 5/9 - 100 = 166.7 - 100 = 66.7\,\text{MW}$, and $\dot{W}_{\mathrm{lost}}^*/\dot{W}_{\max} = 2/3 = \sqrt{400/900}$).
+          For the $811\,\text{K}/311\,\text{K}$ steam station: $\eta_{\mathrm{C}} = 1 - 311/811 = 0.6165$ ($61.7\%$), while $\eta_{\mathrm{CA}} = 1 - \sqrt{311/811} = 0.3807$ ($38.1\%$), remarkably close to the $\sim 39$–$40\%$ achieved by real coal and steam turbines.
+      - kind: reasoning
+        text: >-
+          Notice the crucial conceptual distinction: $\eta_{\mathrm{C}}$ is a hard physical *bound* derived from the second law alone, whereas $\eta_{\mathrm{CA}}$ is a model-dependent *operating point* that maximizes power under Newtonian heat transfer. An engine can readily operate between $\eta_{\mathrm{CA}}$ and $\eta_{\mathrm{C}}$ (for instance at $x = 0.50$ in the $900/400\,\text{K}$ plant, $\eta = 50\%$ with $\dot{W} = 50\,\text{MW}$, half the peak power) by running with smaller temperature gaps and accepting lower output.
+      - kind: limit
+        text: >-
+          Check the two endpoints of the operating interval $x \in [T_c/T_h, 1]$: at the Carnot limit $x \to T_c/T_h$, $T_1 \to T_h$, $T_2 \to T_c$, $\dot{Q}_h \to 0$, $\dot{S}_{\mathrm{gen}} \to 0$, and $\dot{W} \to 0$ (maximum efficiency gives zero power!). At the short-circuit limit $x \to 1$, $T_1 = T_2 = \tfrac12(T_h + T_c)$, $\eta \to 0$, $\dot{W} \to 0$, and heat simply leaks straight through both exchangers in series at rate $\tfrac{\kappa}{2}(T_h - T_c)$. For small temperature differences $\eta_{\mathrm{C}} \ll 1$, expanding $1 - \sqrt{1 - \eta_{\mathrm{C}}} \approx \tfrac12\eta_{\mathrm{C}}$ shows that maximum-power operation delivers roughly half the Carnot efficiency.
+      - kind: units
+        text: >-
+          $[\kappa] = \text{W/K}$, so $[\kappa(\sqrt{T_h} - \sqrt{T_c})^2] = (\text{W/K})\cdot\text{K} = \text{W} = [\dot{W}]$ and $[\dot{W}/\sqrt{T_h T_c}] = \text{W/K} = [\dot{S}_{\mathrm{gen}}]$.
+      - kind: result
+        text: >-
+          (a) $\dot{W}(x) = \tfrac{\kappa}{2}(T_h + T_c - T_h x - T_c/x)$. (b) Peak power $\dot{W}_{\max} = \tfrac{\kappa}{2}(\sqrt{T_h} - \sqrt{T_c})^2$ occurs at $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h}$ with $T_1^* = \tfrac12(T_h + \sqrt{T_h T_c})$ and $T_2^* = \tfrac12(T_c + \sqrt{T_h T_c})$. (c) $\dot{S}_{\mathrm{gen}}^* = \dot{W}_{\max}/\sqrt{T_h T_c}$ and $\dot{W}_{\mathrm{lost}}^* = T_c\dot{S}_{\mathrm{gen}}^* = \dot{W}_{\max}\sqrt{T_c/T_h}$. (d) For $900/400\,\text{K}$ ($\kappa = 2\,\text{MW/K}$): $\eta_{\mathrm{C}} = 55.6\%$, $\eta_{\mathrm{CA}} = 33.3\%$, $T_1^* = 750\,\text{K}$, $T_2^* = 500\,\text{K}$, $\dot{W}_{\max} = 100\,\text{MW}$, $\dot{S}_{\mathrm{gen}}^* = 0.167\,\text{MW/K}$, $\dot{W}_{\mathrm{lost}}^* = 66.7\,\text{MW}$; for $811/311\,\text{K}$, $\eta_{\mathrm{C}} = 61.7\%$ vs $\eta_{\mathrm{CA}} = 38.1\%$.
+
+  - id: W-7.1-10
+    level: bagrut
+    objectives: [OBJ-7.1-6, OBJ-7.1-9]
+    prompt: >-
+      From stacked Carnot engines to the multi-reservoir Clausius inequality.
+      (a) Carnot's theorem implies that for any reversible engine between reservoirs at empirical temperatures $t_h > t_c$, the ratio of heat rejected to heat absorbed depends only on those two temperatures: $Q_c/Q_h = f(t_c, t_h)$. Stack two reversible engines: $E_1$ absorbs $Q_1$ at $t_1$ and rejects $Q_2$ at $t_2$, while $E_2$ absorbs the exact same $Q_2$ at $t_2$ and rejects $Q_3$ at $t_3$ ($t_1 > t_2 > t_3$). Derive the functional equation $f(t_3, t_1) = f(t_3, t_2)\,f(t_2, t_1)$, and prove from it (without using the ideal gas law!) that $f(t_c, t_h) = \theta(t_c)/\theta(t_h)$ for a unique positive function $\theta(t)$ up to one overall multiplicative constant.
+      (b) Now apply the first law and the three-reservoir Clausius inequality $\sum_i Q_i/T_i \le 0$ to a **heat-driven absorption refrigerator** (such as a solar- or propane-powered chiller) that uses *zero* net work ($W = 0$): each cycle it absorbs $Q_h > 0$ from a high-temperature heat source at $T_h$, removes $Q_c > 0$ from a cold box at $T_c$, and rejects $Q_m > 0$ to the ambient room at $T_m$ ($T_h > T_m > T_c$). Define its thermal coefficient of performance $\mathrm{COP}_{\mathrm{abs}} \equiv Q_c/Q_h$, and prove that
+      $\mathrm{COP}_{\mathrm{abs}} \le \left(1 - \dfrac{T_m}{T_h}\right)\left(\dfrac{T_c}{T_m - T_c}\right)$.
+      Interpret this product physically as two coupled Carnot machines.
+      (c) Evaluate $\mathrm{COP}_{\mathrm{abs,max}}$ for a solar absorption chiller with $T_h = 400\,\text{K}$, $T_m = 300\,\text{K}$, and $T_c = 270\,\text{K}$. If a real unit achieves $\mathrm{COP}_{\mathrm{abs}} = 0.75$ while drawing $Q_h = 1000\,\text{J}$ from the solar collector, compute $Q_c$, $Q_m$, and the entropy generated per cycle $S_{\mathrm{gen}}$.
+    answer: >-
+      (a) The stacked pair $E_1 + E_2$ is a reversible engine between $t_1$ and $t_3$ leaving $t_2$ untouched, so $Q_3/Q_1 = (Q_3/Q_2)(Q_2/Q_1)$ gives $f(t_3, t_1) = f(t_3, t_2)f(t_2, t_1)$. Fixing a reference temperature $t_0$ and setting $\theta(t) \equiv c / f(t_0, t)$ (for $t > t_0$) gives $f(t_c, t_h) = f(t_0, t_h)/f(t_0, t_c) = \theta(t_c)/\theta(t_h)$, fixing thermodynamic temperature up to one scale factor $c$. (b) Combining $Q_m = Q_h + Q_c$ with $Q_h/T_h + Q_c/T_c - Q_m/T_m \le 0$ yields $Q_c/Q_h \le (1/T_m - 1/T_h)/(1/T_c - 1/T_m) = \eta_{\mathrm{C}}(T_h, T_m)\cdot\mathrm{COP}_{\mathrm{ref}}(T_m, T_c)$ — a Carnot engine between $T_h$ and $T_m$ driving a Carnot refrigerator between $T_m$ and $T_c$. (c) $\mathrm{COP}_{\mathrm{abs,max}} = 0.25 \times 9.0 = 2.25$; at $\mathrm{COP}_{\mathrm{abs}} = 0.75$ and $Q_h = 1000\,\text{J}$: $Q_c = 750\,\text{J}$, $Q_m = 1750\,\text{J}$, and $S_{\mathrm{gen}} = 5/9 = +0.556\,\text{J/K}$.
+    solution:
+      - kind: given
+        text: >-
+          Stacked reversible engines across $t_1 > t_2 > t_3$; absorption chiller with $W = 0$, $T_h > T_m > T_c$; numerical case $T_h = 400\,\text{K}$, $T_m = 300\,\text{K}$, $T_c = 270\,\text{K}$, actual $\mathrm{COP}_{\mathrm{abs}} = 0.75$, $Q_h = 1000\,\text{J}$.
+      - kind: law
+        text: >-
+          Carnot's theorem: $(Q_c/Q_h)_{\mathrm{rev}} = f(t_c, t_h)$ depends only on the two reservoir temperatures. First law over a cycle with $W = 0$: $\sum Q_i = 0$. Multi-reservoir Clausius inequality: $\sum Q_i/T_i \le 0$ (where $Q_i > 0$ means heat entering the machine from reservoir $i$), with $S_{\mathrm{gen}} = -\sum Q_i/T_i \ge 0$.
+      - kind: manipulation
+        text: >-
+          (a) For $E_1$, $Q_2/Q_1 = f(t_2, t_1)$; for $E_2$, $Q_3/Q_2 = f(t_3, t_2)$. Because $E_2$ absorbs the exact heat $Q_2$ that $E_1$ rejects, the reservoir at $t_2$ suffers zero net change and can be eliminated: the composite $E_1 + E_2$ is itself a single reversible engine between $t_1$ and $t_3$, so $Q_3/Q_1 = f(t_3, t_1)$. Since identically $Q_3/Q_1 = (Q_3/Q_2)(Q_2/Q_1)$, we obtain $f(t_3, t_1) = f(t_3, t_2)\,f(t_2, t_1)$.
+          Now fix $t_3 = t_0$ at any chosen cold reference temperature (below both $t_c$ and $t_h$) and solve for $f(t_c, t_h)$ with $t_1 = t_h, t_2 = t_c$: $f(t_c, t_h) = f(t_0, t_h)/f(t_0, t_c)$. Define $\theta(t) \equiv c / f(t_0, t)$ for any positive constant $c$ (extending to $t < t_0$ by putting $t_0$ in the middle slot, $\theta(t) \equiv c\,f(t, t_0)$). Then $f(t_c, t_h) = \theta(t_c)/\theta(t_h)$ for every pair of temperatures! Choosing $c$ so that $\theta(t_{\mathrm{tp}}) = 273.16\,\text{K}$ uniquely fixes the Kelvin scale without ever touching an ideal gas.
+      - kind: manipulation
+        text: >-
+          (b) For the absorption refrigerator with $W = 0$, the heats *entering* the machine are $+Q_h$ at $T_h$, $+Q_c$ at $T_c$, and $-Q_m$ at $T_m$. The first law gives $Q_h + Q_c - Q_m = 0 \implies Q_m = Q_h + Q_c$. The Clausius inequality gives $Q_h/T_h + Q_c/T_c - Q_m/T_m \le 0$. Substitute $Q_m = Q_h + Q_c$ and collect $Q_c$ and $Q_h$:
+          $Q_c\left(\dfrac{1}{T_c} - \dfrac{1}{T_m}\right) \le Q_h\left(\dfrac{1}{T_m} - \dfrac{1}{T_h}\right)$.
+          Because $T_h > T_m > T_c$, both parentheses are strictly positive. Dividing by $Q_h(1/T_c - 1/T_m)$ gives
+          $\mathrm{COP}_{\mathrm{abs}} = \dfrac{Q_c}{Q_h} \le \dfrac{(T_h - T_m)/(T_m T_h)}{(T_m - T_c)/(T_c T_m)} = \left(1 - \dfrac{T_m}{T_h}\right)\left(\dfrac{T_c}{T_m - T_c}\right) = \eta_{\mathrm{C}}(T_h, T_m)\cdot\mathrm{COP}_{\mathrm{ref}}(T_m, T_c)$.
+      - kind: formula
+        text: >-
+          $f(t_3, t_1) = f(t_3, t_2)\,f(t_2, t_1) \implies f(t_c, t_h) = \dfrac{\theta(t_c)}{\theta(t_h)} \qquad \mathrm{COP}_{\mathrm{abs}} \le \left(1 - \dfrac{T_m}{T_h}\right)\!\left(\dfrac{T_c}{T_m - T_c}\right)$
+      - kind: reasoning
+        text: >-
+          Physically, an ideal absorption refrigerator is thermodynamically equivalent to running a reversible Carnot engine between the solar collector $T_h$ and the room $T_m$ — turning $Q_h$ into work $W = Q_h(1 - T_m/T_h)$ — and feeding that internal work straight into a reversible Carnot refrigerator between $T_c$ and $T_m$, which lifts $Q_c = W \cdot T_c/(T_m - T_c)$ out of the cold box. No external shaft work enters or leaves the box.
+      - kind: substitution
+        text: >-
+          (c) With $T_h = 400\,\text{K}$, $T_m = 300\,\text{K}$, $T_c = 270\,\text{K}$: $\eta_{\mathrm{C}}(400, 300) = 1 - 300/400 = 0.250$ and $\mathrm{COP}_{\mathrm{ref}}(300, 270) = 270/(300 - 270) = 9.00$, so $\mathrm{COP}_{\mathrm{abs,max}} = 0.250 \times 9.00 = 2.25$.
+          For the real chiller at $\mathrm{COP}_{\mathrm{abs}} = 0.75$ and $Q_h = 1000\,\text{J}$: $Q_c = 0.75 \times 1000 = 750\,\text{J}$ and $Q_m = Q_h + Q_c = 1750\,\text{J}$.
+          Entropy generated per cycle: $S_{\mathrm{gen}} = \dfrac{1750}{300} - \dfrac{1000}{400} - \dfrac{750}{270} = \dfrac{35}{6} - \dfrac{5}{2} - \dfrac{25}{9} = \dfrac{105 - 45 - 50}{18} = \dfrac{10}{18} = \dfrac{5}{9} = +0.556\,\text{J/K} > 0$.
+      - kind: limit
+        text: >-
+          Check two revealing limits of $\mathrm{COP}_{\mathrm{abs,max}}$: (i) send $T_h \to T_m$ (the hot source cools to room temperature): $\eta_{\mathrm{C}}(T_h, T_m) \to 0$, so $\mathrm{COP}_{\mathrm{abs,max}} \to 0$ — with only two distinct temperatures $T_m > T_c$ and $W = 0$, Clausius forbids any cooling at all! (ii) Send $T_h \to \infty$: $\eta_{\mathrm{C}}(T_h, T_m) \to 1$, so $\mathrm{COP}_{\mathrm{abs,max}} \to T_c/(T_m - T_c) = \mathrm{COP}_{\mathrm{ref}}$ — heat at infinite temperature carries zero entropy ($Q_h/T_h \to 0$) and is thermodynamically equivalent to pure mechanical work!
+      - kind: units
+        text: >-
+          $f(t_c, t_h)$ and $\mathrm{COP}_{\mathrm{abs}}$ are dimensionless; $[Q/T] = \text{J/K} = [S_{\mathrm{gen}}]$.
+      - kind: result
+        text: >-
+          (a) Stacking two reversible engines forces $f(t_3, t_1) = f(t_3, t_2)f(t_2, t_1)$, which uniquely factorizes $Q_c/Q_h = \theta(t_c)/\theta(t_h)$ up to one constant. (b) For a zero-work three-reservoir absorption chiller, $\mathrm{COP}_{\mathrm{abs}} \le (1 - T_m/T_h)\big(T_c/(T_m - T_c)\big)$, the product of a Carnot engine and a Carnot refrigerator. (c) For $400/300/270\,\text{K}$, $\mathrm{COP}_{\mathrm{abs,max}} = 2.25$; at $\mathrm{COP}_{\mathrm{abs}} = 0.75$ and $Q_h = 1000\,\text{J}$, $Q_c = 750\,\text{J}$, $Q_m = 1750\,\text{J}$, and $S_{\mathrm{gen}} = 5/9 = +0.556\,\text{J/K}$.
+
+challenge:
+  - id: W-7.1-c1
+    stars: 2
+    objectives: [OBJ-7.1-4, OBJ-7.1-7, OBJ-7.1-9]
+    prompt: >-
+      Maximum work from two finite bodies of unequal heat capacity. Two thermally isolated bodies have temperature-independent heat capacities $C_1$ and $C_2$ and initial temperatures $T_H$ and $T_C$ ($T_H > T_C$). An infinitesimal reversible Carnot engine runs between them until both bodies reach a common final temperature $T_F$.
+      (a) Consider first the symmetric case $C_1 = C_2 = C_0$ (the original MIT problem). By requiring zero total entropy production ($\mathrm{d}S_1 + \mathrm{d}S_2 = 0$, or equivalently $\Delta S_1 + \Delta S_2 = 0$), derive $T_F$ in terms of $T_H$ and $T_C$.
+      (b) For $C_1 = C_2 = C_0$, find the total work $W_{\mathrm{out}}$ delivered to the outside world, show that $W_{\mathrm{out}} = C_0(\sqrt{T_H} - \sqrt{T_C})^2 > 0$, and compare $T_F$ with the equilibrium temperature $T_{\mathrm{eq}} = \tfrac12(T_H + T_C)$ reached when the two bodies are placed in direct thermal contact. Explain physically why $T_F < T_{\mathrm{eq}}$.
+      (c) Generalize parts (a) and (b) to arbitrary unequal constant heat capacities $C_1$ and $C_2$: prove that the reversible final temperature is the weighted geometric mean $T_F = T_H^{w_1} T_C^{w_2}$ with $w_1 = C_1/(C_1 + C_2)$ and $w_2 = C_2/(C_1 + C_2)$, and that the total work delivered is $W_{\mathrm{out}} = (C_1 + C_2)(T_{\mathrm{eq}} - T_F)$, where $T_{\mathrm{eq}} = w_1 T_H + w_2 T_C$ is the direct-contact equilibrium temperature. Verify that $W_{\mathrm{out}} > 0$ for all $T_H \ne T_C$ by the weighted AM–GM inequality.
+      (d) Evaluate both direct thermal contact ($T_{\mathrm{eq}}$ and $S_{\mathrm{gen,contact}}$) and reversible Carnot extraction ($T_F$ and $W_{\mathrm{out}}$) numerically for $C_1 = 400\,\text{J/K}$ at $T_H = 400\,\text{K}$ and $C_2 = 800\,\text{J/K}$ at $T_C = 200\,\text{K}$. Finally, take the reservoir limit $C_2 \to \infty$ at fixed $C_1, T_H, T_C$, and verify that $W_{\mathrm{out}}$ reduces to $T_C S_{\mathrm{gen,contact}}$ (the Gouy–Stodola theorem for a body cooling to a cold reservoir).
+    answer: >-
+      (a) $T_F = \sqrt{T_H T_C}$. (b) $W_{\mathrm{out}} = C_0(T_H + T_C - 2\sqrt{T_H T_C}) = C_0(\sqrt{T_H} - \sqrt{T_C})^2 > 0$; $T_F = \sqrt{T_H T_C} < \tfrac12(T_H + T_C) = T_{\mathrm{eq}}$ because the extracted work left the two-body system, lowering its final total internal energy by $2C_0(T_{\mathrm{eq}} - T_F)$. (c) $T_F = T_H^{C_1/(C_1 + C_2)} T_C^{C_2/(C_1 + C_2)}$ and $W_{\mathrm{out}} = (C_1 + C_2)(T_{\mathrm{eq}} - T_F) > 0$ by weighted AM–GM. (d) For $C_1 = 400\,\text{J/K}$ ($400\,\text{K}$) and $C_2 = 800\,\text{J/K}$ ($200\,\text{K}$): $T_{\mathrm{eq}} = 266.7\,\text{K}$, $S_{\mathrm{gen,contact}} = +68.0\,\text{J/K}$, $T_F = 252.0\,\text{K}$, and $W_{\mathrm{out}} = +17.62\,\text{kJ}$. As $C_2 \to \infty$, $T_F \to T_C$ and $W_{\mathrm{out}} \to C_1\big[(T_H - T_C) - T_C\ln(T_H/T_C)\big] = T_C S_{\mathrm{gen,contact}}$.
+    solution:
+      - kind: given
+        text: >-
+          Two isolated bodies with constant heat capacities $C_1, C_2$ at initial temperatures $T_H > T_C$; infinitesimal reversible Carnot cycles until common final temperature $T_F$; numerical case $C_1 = 400\,\text{J/K}$, $T_H = 400\,\text{K}$, $C_2 = 800\,\text{J/K}$, $T_C = 200\,\text{K}$.
+      - kind: law
+        text: >-
+          For a reversible cycle running between two bodies whose temperatures evolve continuously, the engine returns to its initial state after each infinitesimal cycle ($\Delta S_{\mathrm{eng}} = 0$, $\Delta U_{\mathrm{eng}} = 0$), so total entropy is conserved: $\Delta S_1 + \Delta S_2 = 0$, with $\Delta S_i = \int_{T_i}^{T_F} C_i\,\mathrm{d}T/T = C_i\ln(T_F/T_i)$. By the first law for the combined isolated system + engine, the work delivered to the outside world is $W_{\mathrm{out}} = -(\Delta U_1 + \Delta U_2) = C_1(T_H - T_F) + C_2(T_C - T_F)$.
+      - kind: manipulation
+        text: >-
+          (a)–(c) Solve the general case $(C_1, C_2)$ first (then set $C_1 = C_2 = C_0$ for parts a and b). Setting $\Delta S_1 + \Delta S_2 = 0$:
+          $C_1\ln\dfrac{T_F}{T_H} + C_2\ln\dfrac{T_F}{T_C} = 0 \implies (C_1 + C_2)\ln T_F = C_1\ln T_H + C_2\ln T_C$.
+          Dividing by $C_1 + C_2$ and defining the weights $w_1 = C_1/(C_1 + C_2)$ and $w_2 = C_2/(C_1 + C_2)$ (with $w_1 + w_2 = 1$) gives $\ln T_F = w_1\ln T_H + w_2\ln T_C$, so $T_F = T_H^{w_1} T_C^{w_2}$.
+          When $C_1 = C_2 = C_0$, $w_1 = w_2 = \tfrac12$, recovering $T_F = \sqrt{T_H T_C}$.
+          For the total work output:
+          $W_{\mathrm{out}} = C_1(T_H - T_F) + C_2(T_C - T_F) = (C_1 T_H + C_2 T_C) - (C_1 + C_2)T_F = (C_1 + C_2)(T_{\mathrm{eq}} - T_F)$,
+          where $T_{\mathrm{eq}} = (C_1 T_H + C_2 T_C)/(C_1 + C_2) = w_1 T_H + w_2 T_C$ is the equilibrium temperature when the two bodies touch directly with $W_{\mathrm{out}} = 0$.
+          When $C_1 = C_2 = C_0$, this becomes $W_{\mathrm{out}} = C_0(T_H + T_C - 2\sqrt{T_H T_C}) = C_0(\sqrt{T_H} - \sqrt{T_C})^2 > 0$.
+          In general, concavity of $\ln T$ gives $\ln(w_1 T_H + w_2 T_C) > w_1\ln T_H + w_2\ln T_C = \ln T_F$ whenever $T_H \ne T_C$ (the weighted AM–GM inequality), proving $T_{\mathrm{eq}} > T_F$ and therefore $W_{\mathrm{out}} > 0$ — the engine delivers positive work to the outside world.
+      - kind: formula
+        text: >-
+          $T_F = T_H^{\frac{C_1}{C_1 + C_2}}\,T_C^{\frac{C_2}{C_1 + C_2}} \qquad W_{\mathrm{out}} = (C_1 + C_2)(T_{\mathrm{eq}} - T_F) \qquad \stackrel{C_1 = C_2 = C_0}{\Longrightarrow} \quad T_F = \sqrt{T_H T_C},\;\; W_{\mathrm{out}} = C_0\!\left(\sqrt{T_H} - \sqrt{T_C}\right)^2$
+      - kind: reasoning
+        text: >-
+          Physically, in direct thermal contact no energy leaves the pair, so all thermal energy lost by the hot body stays inside the cold body and they settle at the energy-weighted arithmetic mean $T_{\mathrm{eq}}$. When a Carnot engine sits between them, only part of the heat leaving the hot body reaches the cold body — the remainder leaves the pair permanently as mechanical work $W_{\mathrm{out}}$ — so the cold body warms less and the two bodies meet at the strictly lower temperature $T_F$. Notice also that in direct contact between two *finite* bodies, $S_{\mathrm{gen,contact}} = C_1\ln(T_{\mathrm{eq}}/T_H) + C_2\ln(T_{\mathrm{eq}}/T_C) = (C_1 + C_2)\ln(T_{\mathrm{eq}}/T_F) > 0$, whereas $W_{\mathrm{out}} = (C_1 + C_2)(T_{\mathrm{eq}} - T_F)$ is strictly less than $T_{\mathrm{eq}} S_{\mathrm{gen,contact}}$ and strictly greater than $T_F S_{\mathrm{gen,contact}}$ (specifically $W_{\mathrm{out}} = T_{\mathrm{lm}} S_{\mathrm{gen,contact}}$ with the logarithmic mean $T_{\mathrm{lm}} = (T_{\mathrm{eq}} - T_F)/\ln(T_{\mathrm{eq}}/T_F)$ between $T_F$ and $T_{\mathrm{eq}}$!).
+      - kind: substitution
+        text: >-
+          (d) For $C_1 = 400\,\text{J/K}$ at $T_H = 400\,\text{K}$ and $C_2 = 800\,\text{J/K}$ at $T_C = 200\,\text{K}$ ($C_1 + C_2 = 1200\,\text{J/K}$, $w_1 = 1/3$, $w_2 = 2/3$):
+          Direct contact: $T_{\mathrm{eq}} = (400 \times 400 + 800 \times 200)/1200 = 320\,000/1200 = 800/3 = 266.67\,\text{K}$;
+          $\Delta S_1 = 400\ln(266.67/400) = 400\ln(2/3) = -162.19\,\text{J/K}$;
+          $\Delta S_2 = 800\ln(266.67/200) = 800\ln(4/3) = +230.15\,\text{J/K}$;
+          $S_{\mathrm{gen,contact}} = 230.15 - 162.19 = +67.96\,\text{J/K}$.
+          Reversible Carnot extraction: $T_F = 400^{1/3}\cdot 200^{2/3} = 200 \cdot 2^{1/3} = 251.98\,\text{K}$;
+          $W_{\mathrm{out}} = 1200(266.667 - 251.984) = 1200 \times 14.6825 = +17\,619\,\text{J} \approx +17.62\,\text{kJ}$.
+      - kind: limit
+        text: >-
+          Take the reservoir limit $C_2 \to \infty$ at fixed $C_1, T_H, T_C$, writing $\epsilon \equiv C_1/(C_1 + C_2) \to 0$:
+          $T_F = T_C(T_H/T_C)^\epsilon = T_C\big(1 + \epsilon\ln(T_H/T_C) + O(\epsilon^2)\big) \to T_C$, while $T_{\mathrm{eq}} = T_C + \epsilon(T_H - T_C)$.
+          Substituting into $W_{\mathrm{out}} = (C_1 + C_2)(T_{\mathrm{eq}} - T_F) = \frac{C_1}{\epsilon}\big[\epsilon(T_H - T_C) - \epsilon T_C\ln(T_H/T_C) + O(\epsilon^2)\big]$ cancels $\epsilon$ cleanly and yields
+          $W_{\mathrm{out}} \to C_1\big[(T_H - T_C) - T_C\ln(T_H/T_C)\big] = T_C\left[\dfrac{C_1(T_H - T_C)}{T_C} + C_1\ln\dfrac{T_C}{T_H}\right] = T_C S_{\mathrm{gen,contact}}$ — recovering the exact Gouy–Stodola lost-work theorem for a finite body cooling to a reservoir at $T_C$! Also, as $T_H \to T_C$, $T_F \to T_{\mathrm{eq}} \to T_C$ and $W_{\mathrm{out}} \propto (T_H - T_C)^2 \to 0$.
+      - kind: units
+        text: >-
+          $w_1, w_2$ are dimensionless, so $[T_F] = \text{K}^{w_1 + w_2} = \text{K}$; $[(C_1 + C_2)(T_{\mathrm{eq}} - T_F)] = (\text{J/K})\cdot\text{K} = \text{J} = [W_{\mathrm{out}}]$.
+      - kind: result
+        text: >-
+          (a) For $C_1 = C_2 = C_0$: $T_F = \sqrt{T_H T_C}$. (b) $W_{\mathrm{out}} = C_0(\sqrt{T_H} - \sqrt{T_C})^2 > 0$, positive (delivered to the outside world), leaving $T_F < T_{\mathrm{eq}} = \tfrac12(T_H + T_C)$ because energy left as work. (c) In general, $T_F = T_H^{w_1} T_C^{w_2}$ and $W_{\mathrm{out}} = (C_1 + C_2)(T_{\mathrm{eq}} - T_F) > 0$. (d) For $C_1 = 400\,\text{J/K}$ ($400\,\text{K}$) and $C_2 = 800\,\text{J/K}$ ($200\,\text{K}$): $T_{\mathrm{eq}} = 266.7\,\text{K}$, $S_{\mathrm{gen,contact}} = +68.0\,\text{J/K}$, $T_F = 252.0\,\text{K}$, $W_{\mathrm{out}} = +17.62\,\text{kJ}$; as $C_2 \to \infty$, $W_{\mathrm{out}} \to T_C S_{\mathrm{gen,contact}}$ identically.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 7, Problem 2 (Use of a Carnot Cycle)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/4b8216d85ee237ced6a506e854798507_MIT8_044S13_ps7.pdf'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-7.1-c2
+    stars: 2
+    objectives: [OBJ-7.1-7, OBJ-7.1-9]
+    prompt: >-
+      Cooling liquid helium with a paramagnetic salt. In a low-temperature experiment, liquid helium at an initial temperature $T_L = 1.00\,\text{K}$ is cooled by direct thermal contact with a paramagnetic salt initially at a lower temperature $T_0$. At these cryogenic temperatures neither heat capacity is constant: the liquid helium obeys the Debye phonon law $C_L(T) = a T^3$ with $a = 0.128\,\text{J}\cdot\text{K}^{-4}$ ($128 \times 10^4\,\text{ergs}\cdot\text{K}^{-4}$), and the paramagnetic salt obeys the Schottky tail $C_S(T) = b T^{-2}$ with $b = 0.0150\,\text{J}\cdot\text{K}$ ($15 \times 10^4\,\text{ergs}\cdot\text{K}$). The combined helium–salt system is thermally and mechanically isolated from the rest of the universe, and no work is done.
+      (a) Find the initial temperature $T_0$ of the salt (both symbolically in terms of $a, b, T_L, T_f$ and numerically in kelvin) so that the isolated mixture equilibrates at $T_f = 0.500\,\text{K}$, and compute the heat $Q$ transferred from the helium to the salt.
+      (b) Compute the entropy change of the liquid helium $\Delta S_L$, the entropy change of the salt $\Delta S_S$, and the net entropy change of the universe $\Delta S_{\mathrm{univ}} = \Delta S_L + \Delta S_S$, both symbolically in terms of $a$ and $b$ alone (with $T_L = 1.0\,\text{K}$, $T_f = 0.5\,\text{K}$) and numerically in $\text{J/K}$. Verify from your symbolic formula that $\Delta S_{\mathrm{univ}} > 0$ for every $a > 0, b > 0$.
+      (c) Suppose instead that an infinitesimal reversible Carnot engine runs between the helium (starting at $1.00\,\text{K}$) and the same salt (starting at $T_0 = 0.250\,\text{K}$) until they reach a common temperature $T_{f,\mathrm{rev}}$. Write the exact equation determining $T_{f,\mathrm{rev}}$, bracket $T_{f,\mathrm{rev}}$ between $0.30\,\text{K}$ and $0.31\,\text{K}$ by evaluating $\Delta S_{\mathrm{univ}}(T)$, and explain physically why $T_{f,\mathrm{rev}} \approx 0.309\,\text{K}$ is dramatically lower than $0.500\,\text{K}$ (yielding $W_{\mathrm{out}} \approx 20.3\,\text{mJ}$ of extractable work).
+    answer: >-
+      (a) $1/T_0 = 1/T_f + \dfrac{a}{4b}(T_L^4 - T_f^4)$; numerically $Q = 0.0300\,\text{J}$ and $T_0 = 0.250\,\text{K}$. (b) $\Delta S_L = -\dfrac{7}{24}a = -0.0373\,\text{J/K}$; $\Delta S_S = \dfrac{15}{32}a + \dfrac{225\,a^2}{8192\,b}$ (which evaluates here at $T_0 = 0.250\,\text{K}$ to $6b = +0.0900\,\text{J/K}$); $\Delta S_{\mathrm{univ}} = \dfrac{17}{96}a + \dfrac{225\,a^2}{8192\,b} = +0.0527\,\text{J/K}$ ($52.7\,\text{mJ/K}$), manifestly positive because both coefficients are positive for all $a, b > 0$. (c) $\dfrac{a}{3}(T_{f,\mathrm{rev}}^3 - T_L^3) + \dfrac{b}{2}(T_0^{-2} - T_{f,\mathrm{rev}}^{-2}) = 0$; at $T = 0.30\,\text{K}$ the sum is $-4.85\,\text{mJ/K} < 0$ and at $T = 0.31\,\text{K}$ it is $+0.56\,\text{mJ/K} > 0$, giving $T_{f,\mathrm{rev}} = 0.309\,\text{K}$ and $W_{\mathrm{out}} = 20.3\,\text{mJ}$ — much colder than $0.500\,\text{K}$ because extracting work removes two-thirds of the helium's heat, and $C_S \propto T^{-2}$ absorbs the remaining entropy near $0.31\,\text{K}$ with far less warming.
+    solution:
+      - kind: given
+        text: >-
+          $C_L(T) = a T^3$ with $a = 0.128\,\text{J}\cdot\text{K}^{-4}$, $T_L = 1.00\,\text{K}$; $C_S(T) = b T^{-2}$ with $b = 0.0150\,\text{J}\cdot\text{K}$, initial $T_0$; isolated system ($Q_{\mathrm{ext}} = 0$, $W = 0$), final temperature $T_f = 0.500\,\text{K}$.
+      - kind: law
+        text: >-
+          First law for an isolated composite with no work: $\Delta U_L + \Delta U_S = \int_{T_L}^{T_f} C_L(T)\,\mathrm{d}T + \int_{T_0}^{T_f} C_S(T)\,\mathrm{d}T = 0$. Entropy is a state function, so each subsystem's $\Delta S$ equals $\int C(T)\,\mathrm{d}T/T$ evaluated along a reversible temperature-change surrogate between the same endpoints, and $\Delta S_{\mathrm{univ}} = \Delta S_L + \Delta S_S \ge 0$.
+      - kind: manipulation
+        text: >-
+          (a) Integrate internal energy changes for both subsystems:
+          $\Delta U_L = \int_{T_L}^{T_f} a T^3\,\mathrm{d}T = \dfrac{a}{4}\left(T_f^4 - T_L^4\right) < 0$,
+          $\Delta U_S = \int_{T_0}^{T_f} b T^{-2}\,\mathrm{d}T = \left[-\dfrac{b}{T}\right]_{T_0}^{T_f} = b\left(\dfrac{1}{T_0} - \dfrac{1}{T_f}\right) > 0$.
+          Setting $\Delta U_L + \Delta U_S = 0$ gives
+          $\dfrac{1}{T_0} = \dfrac{1}{T_f} + \dfrac{a}{4b}\left(T_L^4 - T_f^4\right)$.
+          With $T_L = 1.0\,\text{K}$ and $T_f = 0.5\,\text{K}$, $T_L^4 - T_f^4 = 1 - \tfrac{1}{16} = \tfrac{15}{16}$, so $\dfrac{1}{T_0} = 2 + \dfrac{15a}{64b}$ (in units of $\text{K}^{-1}$ when $T_L = 1\,\text{K}$).
+      - kind: manipulation
+        text: >-
+          (b) Integrate $\mathrm{d}S = C(T)\,\mathrm{d}T/T$ for each subsystem (remembering the extra factor of $1/T$!):
+          $\Delta S_L = \int_{T_L}^{T_f} a T^2\,\mathrm{d}T = \dfrac{a}{3}\left(T_f^3 - T_L^3\right) = \dfrac{a}{3}\left(\dfrac{1}{8} - 1\right) = -\dfrac{7}{24}a$.
+          $\Delta S_S = \int_{T_0}^{T_f} b T^{-3}\,\mathrm{d}T = \left[-\dfrac{b}{2T^2}\right]_{T_0}^{T_f} = \dfrac{b}{2}\left(\dfrac{1}{T_0^2} - \dfrac{1}{T_f^2}\right)$.
+          Substituting $1/T_0 = 2 + 15a/(64b)$ and $1/T_f = 2$:
+          $\Delta S_S = \dfrac{b}{2}\left[\left(2 + \dfrac{15a}{64b}\right)^2 - 4\right] = \dfrac{b}{2}\left[\dfrac{15a}{16b} + \dfrac{225\,a^2}{4096\,b^2}\right] = \dfrac{15}{32}a + \dfrac{225\,a^2}{8192\,b}$.
+          Summing $\Delta S_L + \Delta S_S$ combines the two $a$-terms cleanly ($\tfrac{15}{32} - \tfrac{7}{24} = \tfrac{45 - 28}{96} = \tfrac{17}{96}$):
+          $\Delta S_{\mathrm{univ}} = \dfrac{17}{96}a + \dfrac{225\,a^2}{8192\,b}$.
+          Because both $\tfrac{17}{96}a$ and $\tfrac{225\,a^2}{8192\,b}$ are strictly positive for every $a > 0$ and $b > 0$, the second law $\Delta S_{\mathrm{univ}} > 0$ is guaranteed automatically for any sample sizes!
+      - kind: formula
+        text: >-
+          $\dfrac{1}{T_0} = \dfrac{1}{T_f} + \dfrac{a}{4b}\!\left(T_L^4 - T_f^4\right) \qquad \Delta S_{\mathrm{univ}} = \dfrac{17}{96}a + \dfrac{225\,a^2}{8192\,b} > 0 \quad (T_L = 1\,\text{K},\; T_f = 0.5\,\text{K})$
+      - kind: substitution
+        text: >-
+          (a) With $a = 0.128\,\text{J}\cdot\text{K}^{-4}$ and $b = 0.0150\,\text{J}\cdot\text{K}$: heat released by helium is $Q = -\Delta U_L = \frac{0.128}{4}(1 - \frac{1}{16}) = 0.032 \times \frac{15}{16} = 0.0300\,\text{J}$. Then $1/T_0 = 2 + 0.0300/0.0150 = 2 + 2 = 4.00\,\text{K}^{-1}$, giving $T_0 = 0.250\,\text{K}$.
+          (b) $\Delta S_L = -\frac{7}{24}(0.128) = -0.03733\,\text{J/K}$. From $T_0 = 0.250\,\text{K}$: $\Delta S_S = \frac{0.0150}{2}(16 - 4) = 6b = +0.09000\,\text{J/K}$ (cross-check via symbolic form: $\frac{15}{32}(0.128) + \frac{225(0.128)^2}{8192(0.0150)} = 0.06000 + 0.03000 = +0.09000\,\text{J/K}$).
+          Net universe entropy change: $\Delta S_{\mathrm{univ}} = +0.09000 - 0.03733 = +0.05267\,\text{J/K} \approx +52.7\,\text{mJ/K}$ (cross-check: $\frac{17}{96}(0.128) + 0.03000 = 0.02267 + 0.03000 = +0.05267\,\text{J/K}$).
+      - kind: manipulation
+        text: >-
+          (c) For reversible Carnot equilibration between $T_L = 1.00\,\text{K}$ and $T_0 = 0.250\,\text{K}$, set $\Delta S_{\mathrm{univ}}(T_{f,\mathrm{rev}}) = 0$:
+          $f(T) \equiv \dfrac{a}{3}\left(T^3 - T_L^3\right) + \dfrac{b}{2}\left(\dfrac{1}{T_0^2} - \dfrac{1}{T^2}\right) = 0$.
+          Notice $f'(T) = a T^2 + b T^{-3} > 0$, so $f(T)$ increases strictly with $T$ and has a unique root. Testing two values:
+          at $T = 0.30\,\text{K}$: $f(0.30) = \frac{0.128}{3}(0.027 - 1) + 0.0075(16 - 11.111) = -0.04151 + 0.03667 = -0.00485\,\text{J/K} < 0$;
+          at $T = 0.31\,\text{K}$: $f(0.31) = \frac{0.128}{3}(0.02979 - 1) + 0.0075(16 - 10.406) = -0.04140 + 0.04196 = +0.00056\,\text{J/K} > 0$.
+          Thus $0.30\,\text{K} < T_{f,\mathrm{rev}} < 0.31\,\text{K}$ (root $T_{f,\mathrm{rev}} = 0.3089\,\text{K}$). The reversible work extracted is $W_{\mathrm{out}} = -(\Delta U_L + \Delta U_S) = -\big[\frac{0.128}{4}(0.3089^4 - 1) + 0.0150(4 - 1/0.3089)\big] = -(-0.03171 + 0.01144) = +0.02027\,\text{J} = +20.3\,\text{mJ}$.
+      - kind: reasoning
+        text: >-
+          The dramatic drop from $0.500\,\text{K}$ (direct contact) to $0.309\,\text{K}$ (Carnot extraction) reflects both energy extraction and the strongly contrasting temperature dependences of the two heat capacities: by $0.5\,\text{K}$ the helium has already surrendered $94\%$ of its thermal energy ($C_L \propto T^3$ plunges), whereas the salt's heat capacity $C_S \propto T^{-2}$ rises sharply toward lower $T$. A reversible engine converts $20.3\,\text{mJ}$ (about $64\%$ of the helium's released $31.7\,\text{mJ}$) into work and rejects only $11.4\,\text{mJ}$ to the salt, leaving both much colder.
+      - kind: limit
+        text: >-
+          Check two limits on $\Delta S_{\mathrm{univ}} = \frac{17}{96}a + \frac{225\,a^2}{8192\,b}$: (i) If $b \to \infty$ (massive salt bath), $1/T_0 \to 2 \implies T_0 \to 0.500\,\text{K} = T_f$ (the salt behaves as a constant-$0.5\,\text{K}$ reservoir), the second term vanishes, and $\Delta S_{\mathrm{univ}} \to \frac{17}{96}a = \frac{15}{32}a - \frac{7}{24}a = \frac{Q}{0.5\,\text{K}} + \Delta S_L$ — the exact entropy generated by helium cooling from $1.0\,\text{K}$ to a $0.5\,\text{K}$ reservoir! (ii) If $b \to 0^+$ (tiny salt), reaching $0.5\,\text{K}$ requires $T_0 \to 0^+$, across a diverging initial temperature ratio $T_L/T_0 \to \infty$, so $\Delta S_{\mathrm{univ}} \propto a^2/b \to \infty$!
+      - kind: units
+        text: >-
+          $[a T^4] = (\text{J}\cdot\text{K}^{-4})\cdot\text{K}^4 = \text{J}$, $[b/T] = (\text{J}\cdot\text{K})\cdot\text{K}^{-1} = \text{J}$, $[a T^3] = \text{J/K}$, $[b/T^2] = \text{J/K}$; in the symbolic formula with $T_L = 1\,\text{K}$ and $T_f = 0.5\,\text{K}$, the numerical coefficients carry implicit factors of $\text{K}^3$ and $\text{K}^7$ respectively so both terms have dimensions $\text{J/K}$.
+      - kind: result
+        text: >-
+          (a) $Q = 0.0300\,\text{J}$ and $T_0 = 0.250\,\text{K}$. (b) $\Delta S_L = -\tfrac{7}{24}a = -0.0373\,\text{J/K}$, $\Delta S_S = \tfrac{15}{32}a + \tfrac{225\,a^2}{8192\,b} = +0.0900\,\text{J/K}$, and $\Delta S_{\mathrm{univ}} = \tfrac{17}{96}a + \tfrac{225\,a^2}{8192\,b} = +0.0527\,\text{J/K} > 0$ for all $a, b > 0$. (c) Reversible Carnot equilibration solves $\tfrac{a}{3}(T_{f,\mathrm{rev}}^3 - T_L^3) + \tfrac{b}{2}(T_0^{-2} - T_{f,\mathrm{rev}}^{-2}) = 0$, giving $T_{f,\mathrm{rev}} = 0.309\,\text{K}$ (bracketed between $0.30\,\text{K}$ and $0.31\,\text{K}$) and $W_{\mathrm{out}} = 20.3\,\text{mJ}$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 7, Problem 3 (Cooling Liquid Helium)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/4b8216d85ee237ced6a506e854798507_MIT8_044S13_ps7.pdf'
+      verified: '2026-12-04'
+      adapted: true
