@@ -1,0 +1,563 @@
+---
+lang: en
+id: '18.1'
+chapter: 18
+order: 1
+title: 'Fluctuations and transport: the noise that carries heat'
+subtitle: Equilibrium energy noise measures heat capacity and shrinks as N^(−1/2), while random flights with velocity memory govern diffusion, Brownian motion, dilute-gas viscosity, and thermal conductivity
+minutes: 120
+objectives:
+  - id: OBJ-18.1-1
+    text: Use Var(E) = k_B T² C_V to measure a heat capacity from the energy fluctuations of canonical samples alone, and explain why a longer run measures the fluctuation more precisely but never makes it smaller.
+  - id: OBJ-18.1-2
+    text: Show that σ_E/⟨E⟩ ~ N^(−1/2) follows from Var(E) = k_B T² C_V for any system whose U and C_V are extensive, and explain why canonical and microcanonical descriptions therefore agree for macroscopic N although the identity itself holds only when energy is free to fluctuate.
+  - id: OBJ-18.1-3
+    text: Derive the diffusion equation ∂P/∂t = D ∂²P/∂x² as the continuum limit of an unbiased random walk, with D = ℓ²/(2τ) in one dimension, stating the hypotheses (independent steps, finite variance) and naming what breaks under correlated steps.
+  - id: OBJ-18.1-4
+    text: Use the Green’s function P(x, t) = (4π D t)^(−1/2) exp(−x²/(4 D t)) to predict ⟨x²⟩ = 2 D t and the √t advance of a diffusion front, and distinguish diffusive spreading (slope 1 on a log–log MSD plot) from ballistic spreading (slope 2).
+  - id: OBJ-18.1-5
+    text: Measure D three independent ways — the slope of the mean squared displacement, a Green’s-function fit to the histogram, and the integral of the velocity autocorrelation (Green–Kubo) — quote each as value ± error, and judge whether they are consistent.
+  - id: OBJ-18.1-6
+    text: Estimate the mean free path λ = 1/(√2 n σ), the collision rate, and the transport trio D ~ (1/3) v̄ λ, η ~ (1/3) n m v̄ λ, κ ~ (1/3) n c_v v̄ λ as order-of-magnitude estimates, and explain why the viscosity of a dilute gas does not depend on its density.
+  - id: OBJ-18.1-7
+    text: State the local-equilibrium assumption behind every transport coefficient, and identify when it fails (temperature or flow speed changing appreciably over a mean free path, Knudsen number λ/L not small).
+  - id: OBJ-18.1-8
+    text: Derive the Einstein relation D = k_B T / ζ from the balance of drift and diffusion in sedimentation equilibrium, and use it with Stokes drag ζ = 6π η a to obtain Avogadro’s number from the Brownian motion of a bead.
+prerequisites: ['3.1', '4.1', '5.1', '15.1']
+figures: [fig-18-1a, fig-18-1b]
+---
+
+import DiffusionGreenKubo from '~/sims/DiffusionGreenKubo.astro';
+import FluctuationTransport from '~/sims/FluctuationTransport.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-18-1a"
+  n="18.1a"
+  caption="Random-walker diffusion, velocity memory, and spreading fronts. Walkers mode: left shows the position histogram of an ensemble of walkers released at the origin at step time $t$, overlaid with the analytical Gaussian Green's function computed from $D = (\ell^2/2\tau)(1 + q)/(1 - q)$ rather than fitted; right switches between the log–log mean squared displacement (showing the crossover from slope $2$ ballistic flight to slope $1$ diffusive spreading $2Dt$) and the running Green–Kubo integral of the velocity autocorrelation $C(k) = (\ell/\tau)^2 q^k$ approaching the exact $D$ far above the independent-step baseline $\ell^2/2\tau$. Fronts mode: top/left shows the diffusing concentration profile $c(x,t)/c_0 = \tfrac12\,\mathrm{erfc}(x/2\sqrt{Dt})$ with its quarter-strength contour beside a steady-speed front matched at $t = 1$; bottom/right tracks both front positions against time, showing the $\sqrt{t}$ diffusive advance falling behind linear travel at $t = 4$ and $t = 9$."
+  figure={DiffusionGreenKubo}
+  figureProps={{ mode: 'walkers', persistence: 0, stepT: 400, rightView: 'msd', frontT: 4 }}
+>
+
+<Hook title="The noise we kept throwing away">
+
+For seventeen modules this course has treated fluctuations as noise around the signal. The walkers of <LessonLink id="3.1">lesson 3.1</LessonLink> scattered about their average, the pressure gauge of <LessonLink id="4.1">lesson 4.1</LessonLink> jittered, and the energy of module 11's small system on a heat bath wandered up and down. Each time the moral looked the same: relative scatter falls as $N^{-1/2}$, so for anything macroscopic you average it away and forget it.
+
+Now put a drop of ink into a glass of perfectly still water, warm one end of a metal rod, or stir honey and feel it drag. Ink spreads with no current carrying it. Heat crosses the rod with nothing flowing. Honey resists being sheared. Nothing pushes in any of these: there is no pressure difference behind the ink and no wind across the rod. The only thing moving is the molecules, at random, in the very thermal motion we spent seventeen modules averaging away.
+
+And the numbers look backwards at first glance. A dye molecule in water darts at more than a hundred metres per second, yet a dye cloud needs roughly a day to spread across a centimetre and decades to cross a metre. Module 12 adds a stranger fact still: for a system on a heat bath, the size of its energy noise is fixed by its heat capacity, $\sigma_E^2 = \kB T^2 C_V$. The noise is not a nuisance; it is a property of the material.
+
+How can random molecular chaos carry dye, momentum, and heat? Why does it carry them so slowly when the molecules themselves are so fast? And if equilibrium noise is a material property, can you read off a heat capacity from noise alone? The answer adds one central idea to the course: **memory**. How far a cloud spreads, how strongly a gas resists shear, and how well it conducts heat are all fixed by how long a molecule remembers its velocity before a collision makes it forget.
+
+</Hook>
+
+<Predict
+  id="pred-18-1"
+  prompt="You pump half of the gas out of a sealed container at fixed temperature. What happens to the viscosity of the dilute gas that remains?"
+  choices={[
+    'It halves, because there are half as many molecules rubbing against each other.',
+    'It stays the same, because half as many carriers each fly twice as far between collisions.',
+    'It doubles, because each molecule has twice as much empty room to accelerate.',
+    'It drops to a quarter, because both density and collision rate halve.',
+  ]}
+  answer={1}
+>
+
+Commit to an answer before reading on — James Clerk Maxwell predicted this result in 1860 and found it so surprising that he built an apparatus to test it himself. Keep three more puzzles in mind as you explore: doubling $N$ for systems on a bath, letting a dye front spread in gelatin for four days instead of one, and running a canonical simulation ten times longer. Spread 18.1a builds diffusion and velocity memory first; spread 18.1b then tests canonical fluctuations, Brownian motion, and gas viscosity.
+
+</Predict>
+
+<Explore title="Spreading clouds, memory, and fronts">
+
+<Step fig="fig-18-1a" set={{ mode: 'walkers', persistence: 0, stepT: 100, rightView: 'msd', frontT: 4 }} id="explore-cloud">
+
+Start figure 18.1a with independent walkers ($q = 0$) at $t = 100$ steps, then step forward to $t = 400$. The histogram of positions spreads and flattens while its total area stays $1$, tracked throughout by the computed Gaussian curve. Compare the cloud at $100$ and $400$ steps: quadrupling the time only *doubles* the width and *halves* the peak height. On the right, the log–log plot of mean squared displacement follows the slope-$1$ dashed line $2Dt$ from start to finish.
+
+</Step>
+
+<Step fig="fig-18-1a" set={{ mode: 'walkers', persistence: 0.9, stepT: 400, rightView: 'msd', frontT: 4 }} id="explore-memory">
+
+Now give the walkers memory by raising the persistence to $q = 0.9$: each walker repeats its last step with probability $0.9$ and otherwise picks left or right at random, so it remembers its direction for roughly $10$ steps. Look at the log–log mean squared displacement on the right: at early times it hugs the red slope-$2$ line ($\langle x^2 \rangle \propto t^2$, ballistic flight), then bends smoothly onto a blue slope-$1$ line $2Dt$ that sits **nineteen times higher** than the independent-step line $\ell^2 t/\tau$.
+
+</Step>
+
+<Step fig="fig-18-1a" set={{ mode: 'walkers', persistence: 0.9, stepT: 400, rightView: 'gk', frontT: 4 }} id="explore-gk">
+
+Switch the right panel of figure 18.1a to the Green–Kubo view while keeping $q = 0.9$. Instead of positions, this curve integrates the velocity autocorrelation $C(k) = \langle v(0)\,v(k)\rangle$ up to a cut-off lag $K$, plotted normalised as $D(K)/D_{\mathrm{exact}}$ so that convergence hits $1$. It climbs steeply over the correlation time and levels off at $1$, while the readout reports the true $D = 9.5\,\ell^2/\tau$ — nineteen times above the independent-step baseline $0.5\,\ell^2/\tau$.
+
+</Step>
+
+<Step fig="fig-18-1a" set={{ mode: 'fronts', persistence: 0, stepT: 400, rightView: 'msd', frontT: 4 }} id="explore-fronts">
+
+Finally switch figure 18.1a to the fronts mode and scrub time from $t = 1$ to $t = 4$ and $t = 9$. A dye layer diffusing into clear gelatin races a steady-speed front chosen to tie it at $t = 1$. At early times the diffusing front actually leads, because its initial gradient is sharp; by $t = 4$ it has gone only twice as far while the steady front has gone four times as far, and by $t = 9$ it is three times as far against nine.
+
+</Step>
+
+<Lab notebook="18-fluctuations-transport" />
+
+</Explore>
+
+<Explain title="From random walk to diffusion and memory" id="diffusion-and-memory">
+
+<Step fig="fig-18-1a" set={{ mode: 'walkers', persistence: 0, stepT: 400, rightView: 'msd', frontT: 4 }} id="diffusion-eq">
+
+**System, units, and route.** For transport, we follow tagged particles that do not interact with one another — either random walkers on an unbounded line (one dimension, $\langle x^2\rangle = 2Dt$) or molecules of a dilute gas in three dimensions ($\langle r^2\rangle = 6Dt$, three independent one-dimensional walks with the same $D$). All units are SI with $\kB$ explicit, and the sign convention $\mathrm{d}U = \dbar Q + \dbar\Won$ of <LessonLink id="5.1" anchor="sign-convention">lesson 5.1</LessonLink> holds throughout.
+
+**From discrete jumps to a PDE.** Consider the unbiased walker of <LessonLink id="3.1">lesson 3.1</LessonLink>, stepping $\pm\ell$ with equal probability every time $\tau$. Let $P(x, t)$ be the probability of finding it at site $x$ at time $t$. To arrive at $x$ at time $t + \tau$, it must have stood one step to the left or right at time $t$ and stepped inward:
+
+$$
+P(x, t + \tau) = \tfrac12 P(x - \ell, t) + \tfrac12 P(x + \ell, t)
+$$
+
+This bookkeeping identity is a <Term id="master-equation">master equation</Term>. On length scales much larger than $\ell$ and times much longer than $\tau$, $P(x, t)$ varies smoothly; expanding both sides by Taylor's theorem gives
+
+$$
+P + \tau\,\frac{\partial P}{\partial t} + \cdots = P + \frac{\ell^2}{2}\,\frac{\partial^2 P}{\partial x^2} + \cdots
+$$
+
+The first-derivative terms $\pm\ell\,\partial_x P$ cancel because the walk is unbiased. Dividing by $\tau$ and taking the continuum limit $\ell, \tau \to 0$ with $\ell^2/(2\tau)$ held fixed drops the higher-order terms and leaves the <Term id="diffusion-equation">diffusion equation</Term> with one-dimensional <Term id="diffusion-coefficient">diffusion coefficient</Term> $D$:
+
+<Formula tex="\frac{\partial P}{\partial t} = D\,\frac{\partial^2 P}{\partial x^2} \qquad D = \frac{\ell^2}{2\tau} \qquad j = -D\,\frac{\partial n}{\partial x}" label="The one-dimensional diffusion equation, random-walk diffusion coefficient, and Fick's law" />
+
+For any zero-mean step distribution with finite step variance $\langle s^2 \rangle$, the exact same expansion gives $D = \langle s^2 \rangle / (2\tau)$. The same equation governs the number density $n(x, t)$ of many independent walkers. Across a plane separating two adjacent sites, half the walkers on the left jump right and half on the right jump left; the net particle flux per unit time is $j = -D\,\partial n/\partial x$, which is <Term id="ficks-law">Fick's law</Term>. Nothing pushes walkers away from the crowded side — there are simply more of them there to step across. (For interacting particles, module 13 shows that the true driving gradient is the chemical potential $\partial\mu/\partial x$, not concentration alone.) Combining Fick's law with particle conservation $\partial n/\partial t = -\partial j/\partial x$ recovers the diffusion equation.
+
+**Hypotheses and what breaks.** The derivation rests on the same two hypotheses as the central limit theorem of <LessonLink id="3.1">lesson 3.1</LessonLink>: **independent steps** and **finite step variance**. If successive steps are correlated (as in a persistent walk), the probability at $t + \tau$ depends on which direction the walker was already moving, so the single-variable master equation fails and $D = \ell^2/(2\tau)$ is wrong by the full velocity-memory factor. If steps have infinite variance (like a Cauchy walker), the second-order Taylor term does not exist and there is no diffusion equation at all.
+
+</Step>
+
+<Step fig="fig-18-1a" set={{ mode: 'fronts', persistence: 0, stepT: 400, rightView: 'msd', frontT: 4 }} id="spreading-fronts">
+
+**The spreading cloud.** Releasing a cloud of walkers at $x = 0$ at $t = 0$ produces the point-source solution of the diffusion equation — its <Term id="greens-function">Green's function</Term>:
+
+<Formula tex="P(x, t) = \frac{1}{\sqrt{4\pi D t}}\,\exp\!\left(-\frac{x^2}{4Dt}\right) \qquad \langle x^2 \rangle = 2Dt" label="Gaussian Green's function and mean squared displacement in one dimension" />
+
+You can verify by direct differentiation that $\partial_t P$ and $D\,\partial_x^2 P$ both equal $P\,[x^2/(4Dt^2) - 1/(2t)]$. It is a normalised Gaussian of variance $2Dt$ and width $\sqrt{2Dt}$ — the central limit theorem dressed in physical units.
+
+**Why diffusion has no steady speed.** The diffusion equation carries a single parameter $D$, with dimensions $\mathrm{m^2\,s^{-1}}$. Whenever the initial profile introduces no length scale of its own — a point release, or a sharp boundary between dye and clear gelatin — every length in the solution must be a pure multiple of $\sqrt{Dt}$. For a dye layer filling $x < 0$ at $t = 0$ with concentration $c_0$, the solution is
+
+$$
+\frac{c(x, t)}{c_0} = \frac12\,\mathrm{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right)
+$$
+
+which depends on $x$ and $t$ only through the dimensionless combination $x/\sqrt{Dt}$. The quarter-strength contour sits at $x = 0.954\sqrt{Dt}$: **four times as long takes the colour only twice as far**. If a dye front in set gelatin (where convection cannot stir it) climbs $1\,\mathrm{cm}$ in one day, after four days it reaches $2\,\mathrm{cm}$, not $4\,\mathrm{cm}$.
+
+That $\sqrt{t}$ law explains why diffusion is blazingly fast at microscopic scales and painfully slow at human scales. The time to cross a distance $L$ scales as $t \sim L^2/(2D)$. For a small molecule in water ($D \approx 10^{-9}\,\mathrm{m^2\,s^{-1}}$), crossing a $10\,\mu\mathrm{m}$ cell takes $0.05\,\mathrm{s}$, crossing $1\,\mathrm{cm}$ takes about fourteen hours, and crossing $1\,\mathrm{m}$ takes fifteen years. Cells can live on diffusion; any animal thicker than a few millimetres needs a circulatory system.
+
+</Step>
+
+<Step fig="fig-18-1a" set={{ mode: 'walkers', persistence: 0.9, stepT: 400, rightView: 'gk', frontT: 4 }} id="memory-green-kubo">
+
+**Ballistic start, diffusive finish.** Real molecules do not teleport by discrete jumps; they fly with velocity $v(t)$, so $x(t) = \int_0^t v(t')\,\mathrm{d}t'$. Squaring and averaging introduces the <Term id="velocity-autocorrelation">velocity autocorrelation</Term> $C(s) = \langle v(0)\,v(s)\rangle$, measuring how strongly a particle's velocity at lag $s$ remembers its velocity at time $0$. Two regimes separate immediately:
+
+- **Short times ($t \ll \tau_c$):** the velocity has not changed yet, so $x \approx v(0)\,t$ and $\langle x^2\rangle = \langle v^2\rangle t^2$. This is the <Term id="ballistic-regime">ballistic regime</Term>, with **slope $2$** on a log–log plot of mean squared displacement against time.
+- **Long times ($t \gg \tau_c$):** once $C(s)$ decays fast enough, the double integral grows linearly as $2Dt$ (**slope $1$** on a log–log plot), with $D$ fixed by the total area under the velocity memory — the <Term id="green-kubo-relation">Green–Kubo relation</Term>:
+
+<Formula tex="D = \int_0^\infty \langle v(0)\,v(s)\rangle\,\mathrm{d}s \qquad D_{\mathrm{pers}} = \frac{\ell^2}{2\tau}\,\frac{1 + q}{1 - q}" label="One-dimensional Green–Kubo relation and its exact value for a persistent random walk" />
+
+Check three cases. First, an independent walker keeps $\pm\ell/\tau$ for one step and then forgets: the discrete trapezoid sum $\tau[\tfrac12 C(0) + C(1) + \cdots]$ leaves $\tfrac12\tau(\ell/\tau)^2 = \ell^2/(2\tau)$. Second, a persistent walker that repeats its previous step with probability $q$ and otherwise picks afresh has $C(k) = (\ell/\tau)^2 q^k$, summing to $D = (\ell^2/2\tau)(1 + q)/(1 - q)$ — the exact variance inflation of <LessonLink id="3.1">lesson 3.1</LessonLink>, now read as velocity memory. At $q = 0.9$, $D$ is $19$ times $\ell^2/(2\tau)$; at $q = 0.95$, $39$ times. Third, a molecule with exponential memory $C(s) = \langle v_x^2\rangle e^{-s/\tau_c}$ has $D = \langle v_x^2\rangle \tau_c = (\kB T/m)\tau_c$. That solves the speed paradox from the hook: a dye molecule in water moves at $>100\,\mathrm{m\,s^{-1}}$, yet neighbours scramble its velocity in $\tau_c \sim 10^{-13}\,\mathrm{s}$, leaving $D \sim 10^{-9}\,\mathrm{m^2\,s^{-1}}$.
+
+**Three independent measurements of $D$, and a gas that cannot diffuse.** In the laboratory notebook, $D$ is measured three independent ways on the same ensemble — from the late-time slope of $\langle x^2\rangle(t)$, from a Green's-function fit to the position histogram, and from the Green–Kubo integral of $C(k)$ — with standard errors computed from independent batches, never fit residuals:
+
+- **Independent walkers ($10^4$ walkers, exact $D = 0.500$):** MSD slope gives $0.507 \pm 0.008$, histogram fit gives $0.496 \pm 0.014$, and Green–Kubo gives $0.502 \pm 0.004$. All three agree within two combined standard errors and read different aspects of the trajectory (tails, bulk shape, and velocities alone). The log–log MSD slope from $10$ to $1000$ steps is $1.004$, and the width at $1000$ steps is $1.986$ times the width at $250$.
+- **Persistent walkers ($q = 0.9$, exact $D = 9.50$):** log–log MSD slope drops from $1.92$ over the first three steps to $1.04$ from $300$ to $1000$ steps, while $C(k)$ tracks $q^k$ within $0.002$. A single run of $5000$ walkers yields $9.98 \pm 0.18$ (MSD), $10.06 \pm 0.37$ (histogram), and $9.51 \pm 0.06$ (Green–Kubo) — a $2.7\sigma$ fluctuation on the MSD that disappears across six independent repeats ($9.37 \pm 0.19$, $9.34 \pm 0.15$, and $9.49 \pm 0.04$).
+- **Collisionless gas in a box (<LessonLink id="4.1">lesson 4.1</LessonLink>):** with no interparticle collisions, velocities never randomise. In open space $C(s)$ would stay constant and spreading would stay ballistic forever; in a $1\,\mu\mathrm{m}$ box, wall bounces flip velocity so $C(s)$ swings negative ($-0.44\,C(0)$ after one crossing time of $2.4\,\mathrm{ns}$), the running Green–Kubo integral rises and collapses back to $-0.01\,\bar v L$, and $\langle x^2\rangle$ saturates at $0.96\,L^2/6$. No collisions, no diffusion.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-18-1b"
+  n="18.1b"
+  caption="Canonical energy fluctuations, Brownian motion, and dilute-gas transport. Fluctuations mode: an ensemble of $N$ two-level systems on a heat bath at $\kB T/\Delta$, showing the energy distribution and heat capacity $C_V = \sigma_E^2/(\kB T^2)$ read off equilibrium noise alone alongside the $N^{-1/2}$ decay of relative energy fluctuations $\sigma_E/\langle E\rangle$ from $N = 16$ to $4096$. Transport mode: left compares NIST $300\,\mathrm{K}$ viscosity $\eta(P)$ of $\mathrm{He}$, $\mathrm{N}_2$, or $\mathrm{Ar}$ against the flat hard-sphere kinetic estimate (shading the $0.1$–$1\,\mathrm{MPa}$ decade where viscosity changes by under $1\%$); right plots the mean free path $\lambda(P)$ against $100\,\mathrm{nm}$ pore and $1\,\mathrm{cm}$ pipe ($\mathrm{Kn} = 1$) guides. Toggling Perrin replaces the right panel with Chaudesaigues's 1909 histogram of $30\,\mathrm{s}$ gamboge-granule displacements, its Gaussian fit, Perrin's published calculated counts, and the inferred $N_A$."
+  figure={FluctuationTransport}
+  figureProps={{ mode: 'fluctuations', nSystems: 1024, tOverDelta: 0.42, gas: 'N2', pressureMPa: 0.1, showPerrin: false }}
+>
+
+<Explain title="Fluctuations as a heat capacity and why big systems look steady" id="fluctuations-section">
+
+<Step fig="fig-18-1b" set={{ mode: 'fluctuations', nSystems: 1024, tOverDelta: 0.42, gas: 'N2', pressureMPa: 0.1, showPerrin: false }} id="fluctuation-cv">
+
+**The noise is an instrument.** Module 12 proved in three lines that in the canonical ensemble, where a system of fixed volume and particle number exchanges energy with a heat bath at temperature $T$ ($\beta = 1/\kB T$), the second derivative of $\ln Z$ gives the energy variance:
+
+$$
+\sigma_E^2 = \langle E^2 \rangle - \langle E \rangle^2 = \frac{\partial^2 \ln Z}{\partial \beta^2} = -\frac{\partial U}{\partial \beta} = \kB T^2 C_V
+$$
+
+Read this <Term id="fluctuation-response">fluctuation–response relation</Term> backwards: the left side is measured at a *single* temperature by watching a system sit quietly on a bath, while the right side is how much energy it absorbs when you warm it. Solving for $C_V$ turns equilibrium noise into a calorimeter:
+
+<Formula tex="\sigma_E^2 = \kB T^2 C_V \qquad C_V = \frac{\sigma_E^2}{\kB T^2}" label="Canonical fluctuation–response identity read as an equilibrium measurement of heat capacity" />
+
+Test it on an ideal gas drawn canonically. Each of its $f$ quadratic degrees of freedom per atom carries $\tfrac12 m v_x^2$ with variance $\tfrac12(\kB T)^2$; variances of independent degrees of freedom add, so $\sigma_E^2 = \tfrac{f}{2} N (\kB T)^2$ and the noise instrument reads $C_V = \tfrac{f}{2} N\kB$ — equipartition from fluctuations alone. In the laboratory, $100$ canonical argon atoms sampled $10^4$ times at $300\,\mathrm{K}$ read $C_V = (1.469 \pm 0.021)\,N\kB$ against $1.5\,N\kB$; for $4$ atoms with net momentum removed, the noise reads $(1.126 \pm 0.015)\,N\kB$, counting out the three frozen centre-of-mass modes ($\tfrac32 (4-1)/4 = 1.125$). For $1000$ two-level systems (in units of $N\kB$):
+
+| $\kB T/\Delta$ | $0.25$ | $0.42$ | $1$ | $3$ |
+|---|---|---|---|---|
+| from noise at one $T$ | $0.273 \pm 0.006$ | $0.440 \pm 0.009$ | $0.200 \pm 0.004$ | $0.0279 \pm 0.0006$ |
+| by heating, $\Delta U/\Delta T$ ($\pm 5\%$) | $0.288 \pm 0.003$ | $0.446 \pm 0.004$ | $0.198 \pm 0.003$ | $0.0274 \pm 0.0011$ |
+| exact closed form (module 12) | $0.283$ | $0.439$ | $0.197$ | $0.0270$ |
+
+**Why a longer run never shrinks the fluctuation.** Students often treat $\sigma_E$ in a simulation as numerical error that fades if you sample longer. It does not. Running $100$, $10^3$, $10^4$, and $10^5$ canonical samples of $1000$ two-level systems at $\kB T = 0.42\,\Delta$ yields sample standard deviations $\sigma_E = 9.64$, $8.98$, $8.80$, and $8.81\,\Delta$ — locking onto the exact physical value $\sqrt{\kB T^2 C_V} = 8.80\,\Delta$. What *does* shrink as $n^{-1/2}$ is the **standard error of the mean** (falling from $0.96\,\Delta$ to $0.028\,\Delta$) and the error bar on the estimated $C_V$ (tightening from $1.20 \pm 0.16$ to $1.001 \pm 0.005$ times the exact value). A longer run measures the fluctuation more precisely; it never removes it.
+
+</Step>
+
+<Step fig="fig-18-1b" set={{ mode: 'fluctuations', nSystems: 4096, tOverDelta: 1.0, gas: 'N2', pressureMPa: 0.1, showPerrin: false }} id="ensembles-and-n">
+
+**Why large systems look steady.** For any system whose mean energy $U = \langle E \rangle$ and heat capacity $C_V$ are extensive — both growing in proportion to $N$ — the fluctuation identity immediately fixes the relative scatter:
+
+<Formula tex="\frac{\sigma_E}{\langle E \rangle} = \frac{\sqrt{\kB T^2 C_V}}{U} \propto \frac{\sqrt{N}}{N} = N^{-1/2}" label="Relative energy fluctuations vanish as 1/sqrt(N) for any extensive canonical system" />
+
+Doubling $N$ divides $\sigma_E/\langle E\rangle$ by $\sqrt{2}$; quadrupling $N$ halves it. Step figure 18.1b from $N = 16$ to $N = 4096$ two-level systems at $\kB T = \Delta$ (excited fraction $p = 1/(e + 1) = 0.269$): the ratio $\sqrt{(1 - p)/(Np)}$ drops from $0.41$ at $N = 16$ to $0.026$ at $N = 4096$ (fitted slope $-0.502$ in the notebook), and down to $2 \times 10^{-12}$ for a mole.
+
+**Ensemble equivalence and the microcanonical trap.** At two parts in $10^{12}$, no thermometer or calorimeter can distinguish an isolated body of strictly fixed energy (microcanonical) from a body on a heat bath whose energy fluctuates by $10^{-12}$ (canonical). That is why the two ensembles yield the same macroscopic thermodynamics for large $N$. Yet the fluctuation identity itself holds **only** when energy is free to fluctuate: apply $C_V = \sigma_E^2/(\kB T^2)$ to an isolated microcanonical gas — like <LessonLink id="4.1">lesson 4.1</LessonLink>'s atoms rescaled to an exact energy — and $\sigma_E^2 = 0$ returns $C_V = 9 \times 10^{-30}\,N\kB \approx 0$, which is completely wrong. The bath is part of the measurement, and the isolated gas still has $C_V = \tfrac32 N\kB$ if you warm it.
+
+</Step>
+
+</Explain>
+
+<Explain title="Brownian motion, gas collisions, and local equilibrium" id="transport-section">
+
+<Step fig="fig-18-1b" set={{ mode: 'transport', nSystems: 1024, tOverDelta: 1.0, gas: 'N2', pressureMPa: 0.1, showPerrin: true }} id="einstein-perrin">
+
+**Drift against diffusion.** In 1905 Einstein turned <Term id="brownian-motion">Brownian motion</Term> — the incessant thermal jiggling of microscopic grains in water — into a direct scale for weighing atoms, using only equilibrium and two cancelling fluxes. Suspend beads of buoyant mass $m^*$ in a fluid: gravity pulls each downward with force $F = m^* g$, balanced by viscous drag $\zeta v$ (with friction coefficient $\zeta$), producing a downward drift speed $F/\zeta$ and downward particle flux $-nF/\zeta$. Meanwhile, diffusion pushes beads upward out of the crowded bottom with flux $-D\,\mathrm{d}n/\mathrm{d}z$. In sedimentation equilibrium the net flux vanishes, while the equilibrium density follows the Boltzmann barometric profile $n(z) = n_0\exp(-Fz/\kB T)$ (modules 11 and 13), so $\mathrm{d}n/\mathrm{d}z = -(F/\kB T)\,n$:
+
+$$
+-\frac{nF}{\zeta} + D\,\frac{F}{\kB T}\,n = 0 \quad\Longrightarrow\quad D = \frac{\kB T}{\zeta}
+$$
+
+This is the <Term id="einstein-relation">Einstein relation</Term>, the oldest and cleanest fluctuation–dissipation relation in physics: how wildly a bead wanders left alone ($D$) is fixed by how strongly the fluid resists a steady push ($\zeta$), with $\kB T$ as the exchange rate. Green–Kubo gives the same identity in one line: viscous drag erases velocity in time $\tau_c = m/\zeta$, and equipartition gives $\langle v_x^2\rangle = \kB T/m$, so $D = (\kB T/m)(m/\zeta) = \kB T/\zeta$ — the bead's mass cancels completely.
+
+For a sphere of radius $a$ moving slowly and smoothly (low Reynolds number) through a fluid of viscosity $\eta$, <Term id="stokes-drag">Stokes drag</Term> gives $\zeta = 6\pi\eta a$, yielding the Stokes–Einstein relation and a direct measurement of Avogadro's number from the macroscopic gas constant $R$:
+
+<Formula tex="D = \frac{\kB T}{\zeta} = \frac{\kB T}{6\pi\eta a} \qquad N_A = \frac{R}{\kB} = \frac{RT}{6\pi\eta a D}" label="Einstein relation, Stokes–Einstein diffusion coefficient, and Perrin's route to Avogadro's number" />
+
+Toggle Perrin's data in figure 18.1b. In 1908–1909 Jean Perrin and his student Chaudesaigues recorded $221$ horizontal $30\,\mathrm{s}$ displacements of gamboge resin granules ($a = 0.212\,\mu\mathrm{m}$) in water at $17\,^\circ\mathrm{C}$ ($\eta = 0.011\,\mathrm{poise} = 1.1 \times 10^{-3}\,\mathrm{Pa\,s}$). Fitting a Gaussian to the binned histogram gives $\langle x^2\rangle = 50.4 \pm 6.7\,\mu\mathrm{m}^2$, $D = (8.4 \pm 1.1) \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, and $N_A = (6.5 \pm 0.9) \times 10^{23}\,\mathrm{mol^{-1}}$ (other honest estimators from the same table span $6.5$ to $7.8 \times 10^{23}$, and Perrin's seven series across a $15\,000$-fold range in particle mass averaged $7.0 \times 10^{23}$ with $12\%$ scatter — within $\sim 15\%$ of the modern exact $6.022 \times 10^{23}\,\mathrm{mol^{-1}}$). Agreement across Brownian motion, gas viscosity, radioactivity, and blue-sky scattering settled the reality of atoms and won Perrin the 1926 Nobel Prize.
+
+</Step>
+
+<Step fig="fig-18-1b" set={{ mode: 'transport', nSystems: 1024, tOverDelta: 1.0, gas: 'N2', pressureMPa: 0.1, showPerrin: false }} id="transport-trio">
+
+**Counting collisions in a dilute gas.** In a gas, collisions supply the forgetting. Model molecules as hard spheres of diameter $d$: two collide whenever their centres pass within $d$, sweeping out a collision cross-section $\sigma = \pi d^2$. Because target molecules are moving too, the mean relative speed of Maxwell–Boltzmann molecules is $\sqrt{2}\,\bar v$, where $\bar v = \sqrt{8\kB T/(\pi m)}$. A molecule therefore suffers $\nu = \sqrt{2}\,n\sigma\bar v$ collisions per second and travels an average distance between collisions called the <Term id="mean-free-path">mean free path</Term>:
+
+<Formula tex="\lambda = \frac{\bar v}{\nu} = \frac{1}{\sqrt{2}\,n\sigma} \qquad \sigma = \pi d^2 \qquad \bar v = \sqrt{\frac{8\kB T}{\pi m}}" label="Hard-sphere mean free path, collision cross-section, and Maxwell–Boltzmann mean speed" />
+
+Using the excluded volume $b = \tfrac{2\pi}{3}d^3$ from <LessonLink id="2.1">lesson 2.1</LessonLink>'s van der Waals critical point for nitrogen ($d = 0.31\,\mathrm{nm}$) at $0\,^\circ\mathrm{C}$ and $1\,\mathrm{atm}$ ($n = 2.69 \times 10^{25}\,\mathrm{m^{-3}}$) gives $\lambda = 86\,\mathrm{nm}$ — about $270$ molecular diameters and $26$ mean intermolecular spacings — with $\nu = 5.3 \times 10^9\,\mathrm{s^{-1}}$. Collisions are rare on the molecular scale (dilute gas) yet relentless on the human scale.
+
+**One random flight, three transport coefficients.** Across a plane at height $z$, molecules arriving from below carry whatever property $Q$ they held at their last collision near $z - \lambda$, while those from above bring $Q(z + \lambda)$. In a crude three-dimensional flux count ($\tfrac16 n\bar v$ crossing up and $\tfrac16 n\bar v$ down), the net flux of $Q$ is
+
+$$
+J_Q = \tfrac16 n\bar v\,\big[Q(z - \lambda) - Q(z + \lambda)\big] = -\tfrac13 n\bar v\lambda\,\frac{\mathrm{d}Q}{\mathrm{d}z}
+$$
+
+Choosing $Q$ three ways produces the entire transport trio from one random flight:
+- **Tagged fraction ($Q = n^*/n$):** Fick's law with self-diffusion $D \approx \tfrac13 \bar v\lambda$ (also matching $\langle s_x^2\rangle/(2\tau)$ for exponential free-flight lengths where $\langle s^2\rangle = 2\lambda^2$).
+- **Shear momentum ($Q = m u_x(z)$):** momentum flux across a velocity gradient gives the <Term id="viscosity">viscosity</Term> $\eta \approx \tfrac13 n m \bar v \lambda$.
+- **Thermal energy ($Q = c_v T(z)$):** heat flux $j = -\kappa\,\mathrm{d}T/\mathrm{d}z$ is <Term id="fouriers-law">Fourier's law</Term>, with <Term id="thermal-conductivity">thermal conductivity</Term> $\kappa \approx \tfrac13 n c_v \bar v \lambda$ (where $c_v$ is heat capacity per molecule, $\tfrac32\kB$ for a monatomic gas). In our sign convention (<LessonLink id="5.1" anchor="sign-convention">lesson 5.1</LessonLink>), heat flowing into a rigid cold slab does no work ($\dbar\Won = 0$), so $\mathrm{d}U = \dbar Q > 0$: Fourier's law sets the rate and direction, and the first law tells us it warms the slab.
+
+<Formula tex="D \approx \tfrac13 \bar v\lambda \qquad \eta \approx \tfrac13 n m\bar v\lambda = \frac{m\bar v}{3\sqrt{2}\,\sigma} \qquad \kappa \approx \tfrac13 n c_v\bar v\lambda = \frac{c_v\bar v}{3\sqrt{2}\,\sigma}" label="Order-of-magnitude kinetic estimates for diffusion, viscosity, and thermal conductivity of a dilute gas" />
+
+**Your prediction gets its answer here.** Substitute $\lambda = 1/(\sqrt{2}\,n\sigma)$ into $\eta$ and $\kappa$: **the number density $n$ cancels completely**. Pump half the gas out of a sealed container at fixed temperature and the viscosity stays the same — half as many molecules cross the shear plane, but each flies twice as far between collisions, carrying momentum from twice as far away. Maxwell derived this in 1860, doubted it, and in 1866 measured swinging discs in air across wide pressure ranges to watch the damping stay flat. Moreover, because $\bar v \propto \sqrt{T}$, dilute-gas viscosity **rises** as $\sqrt{T}$ when heated — the exact opposite of a liquid like honey, where warming lets molecules escape intermolecular cages so viscosity falls.
+
+Check figure 18.1b against the NIST Chemistry WebBook correlations at $300\,\mathrm{K}$ and $0.1\,\mathrm{MPa}$:
+
+| Quantity | $\mathrm{He}$ | $\mathrm{N}_2$ | $\mathrm{Ar}$ |
+|---|---|---|---|
+| van der Waals diameter ($\mathrm{nm}$) | $0.266$ | $0.313$ | $0.294$ |
+| viscosity, kinetic estimate $\div$ NIST | $0.45$ | $0.95$ | $1.01$ |
+| thermal conductivity, estimate $\div$ NIST | $0.18$ | $0.49$ | $0.40$ |
+| NIST $\kappa/(\eta c_v)$ ($c_v$ per $\mathrm{kg}$) | $2.51$ | $1.95$ | $2.51$ |
+| NIST viscosity shift, $0.1 \to 1\,\mathrm{MPa}$ | $+0.16\%$ | $+0.69\%$ | $+0.70\%$ |
+
+Read this honestly. Density independence is rock-solid: a tenfold jump in pressure from $0.1$ to $1\,\mathrm{MPa}$ shifts viscosity by under $0.7\%$ (and only above $1\,\mathrm{MPa}$, where the gas ceases to be dilute, do $\mathrm{N}_2$ and $\mathrm{Ar}$ climb by $\sim 12\%$ by $10\,\mathrm{MPa}$). The near-exact $0.95$ and $1.01$ for $\mathrm{N}_2$ and $\mathrm{Ar}$ are partly lucky cancellation between the crude prefactor and van der Waals diameters; for $\mathrm{He}$ both errors add and the estimate is low by half. The diameter-free ratio $\kappa/(\eta c_v)$ exposes the crude model cleanly: our naive trio predicts $1$, whereas both monatomic gases measure $2.51$ — matching the careful Chapman–Enskog factor $\tfrac52$ because the fastest molecules carry both the most energy and the longest flights. Measured self-diffusion coefficients at $0\,^\circ\mathrm{C}$ and $1\,\mathrm{atm}$ ($1.56 \times 10^{-5}\,\mathrm{m^2\,s^{-1}}$ for $\mathrm{Ar}$, $1.72$–$1.85 \times 10^{-5}\,\mathrm{m^2\,s^{-1}}$ for $\mathrm{N}_2$) are $1.3$–$1.4$ times our crude $\tfrac13\bar v\lambda$.
+
+</Step>
+
+<Step fig="fig-18-1b" set={{ mode: 'transport', nSystems: 1024, tOverDelta: 1.0, gas: 'N2', pressureMPa: 0.001, showPerrin: false }} id="local-equilibrium">
+
+**The hidden assumption behind every coefficient.** Talking about "the temperature $T(z)$" or "the flow speed $u_x(z)$" inside a gas that is out of global equilibrium assumes <Term id="local-equilibrium">local equilibrium</Term>: every small parcel of gas must be nearly in thermal equilibrium with its own smoothly varying $T$, $n$, and flow velocity. That requires a molecule to suffer many collisions before it encounters an appreciable change in conditions — the mean free path $\lambda$ must be much smaller than the length $L$ over which temperature, flow, or walls vary. Their ratio is the dimensionless <Term id="knudsen-number">Knudsen number</Term>:
+
+<Formula tex="\mathrm{Kn} = \frac{\lambda}{L} \ll 1" label="Local-equilibrium criterion: the Knudsen number must be small for continuum transport laws to hold" />
+
+Lower the pressure in figure 18.1b and watch $\lambda$ climb. At $1\,\mathrm{atm}$ and $300\,\mathrm{K}$, $\lambda \approx 0.1\,\mu\mathrm{m}$, so any laboratory gradient has $\mathrm{Kn} \ll 1$. Pump a chamber down to $10^{-4}\,\mathrm{Pa}$ and nitrogen's mean free path stretches to nearly $100\,\mathrm{m}$ — far larger than the chamber. Maxwell's pressure-independent plateau ends right there: once $\lambda$ reaches the apparatus size, molecules fly straight from wall to wall, and drag and heat loss fall in proportion to pressure (the operating principle of Pirani and spinning-rotor vacuum gauges).
+
+**Model specification** in the <LessonLink id="0.1" anchor="model-spec">seven fields of lesson 0.1</LessonLink>:
+- **System:** independent random walkers on a line (or hard-sphere tagged molecules in a dilute gas, and canonical two-level systems on a heat bath).
+- **Dynamics:** discrete jumps $\pm\ell$ every $\tau$ (independent, or repeating with persistence $q$), or ballistic hard-sphere flights between binary collisions.
+- **Boundary:** unbounded line for free diffusion; rigid walls or heat bath at $T$ for canonical fluctuations.
+- **Ensemble:** many independent walkers realise the ensemble average directly; canonical ensemble for energy fluctuations.
+- **Ignored:** walker–walker interactions, fluid convection/backflow, multi-step memory beyond $q$, real intermolecular attraction/soft cores.
+- **Valid when:** $t \gg \tau_c$ (diffusive regime), finite step variance, dilute gas ($n d^3 \ll 1$), and local equilibrium ($\mathrm{Kn} = \lambda/L \ll 1$).
+- **Failure modes:** correlated steps (breaks $D = \ell^2/2\tau$), early times $t \lesssim \tau_c$ (ballistic slope $2$), walls or convection, microcanonical energy conservation (makes $\sigma_E^2 = 0$), high density ($P \gtrsim 1\,\mathrm{MPa}$), and rarefied/shock regimes ($\mathrm{Kn} \gtrsim 1$).
+
+**The falsifying experiments and links across physics.** Every major trap in this module collapses against one measurement above: a thousandfold longer run left $\sigma_E$ pinned at $8.80\,\Delta$ (fluctuations are not numerical error); quadrupling time grew the cloud width by $1.99\times$ (diffusion has no steady speed); a tenfold pressure jump shifted nitrogen viscosity by only $0.7\%$ (dilute-gas viscosity does not scale with density). The same memory arithmetic links back to <LessonLink id="3.1">lesson 3.1</LessonLink>'s persistent walk, <LessonLink id="4.1" anchor="derive">lesson 4.1</LessonLink>'s missing collisions, module 08's growing Gaussian entropy $\tfrac12\kB\ln(4\pi e Dt)$, modules 11–12's ensembles, module 13's chemical-potential flux $j = -(Dn/\kB T)\,\partial\mu/\partial x$, <LessonLink id="15.1">lesson 15.1</LessonLink>'s autocorrelation time $N_{\mathrm{eff}} = n/(2\tau_{\mathrm{int}})$ (a Green–Kubo sum in disguise), and module 17's electronic thermal conductivity $\kappa \approx \tfrac13 c_{\mathrm{el}} v_F \lambda$ ($\lambda \approx 40\,\mathrm{nm}$ in copper). Outside the course, the same fluctuation–dissipation physics produces Johnson–Nyquist resistor voltage noise $\langle V^2\rangle = 4\kB T R\,\Delta f$, explains why double-glazed windows are filled with heavy monatomic argon ($\kappa = 17.8$ vs nitrogen's $26.0\,\mathrm{mW\,m^{-1}\,K^{-1}}$ at $300\,\mathrm{K}$), and explains why multicellular organisms need lungs and blood vessels.
+
+<Note kind="warn">
+
+**Model limits and the door to nonequilibrium physics.** Local equilibrium ($\mathrm{Kn} = \lambda/L \ll 1$) fails inside vacuum chambers, nanometre pores, and shock waves only a few mean free paths thick — there, viscosity and conductivity cease to be material constants of the gas, and you must step beyond this course to **nonequilibrium statistical mechanics**: Boltzmann's transport equation for the full velocity distribution, Onsager's reciprocal relations for coupled flows, and Kubo's linear-response theory, of which Green–Kubo for $D$ is the simplest case.
+
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-18-1-1" title="A heat capacity from the noise">
+
+A cluster of $N = 1000$ atoms in thermal contact with a gas at $T = 300\,\mathrm{K}$ has an energy that fluctuates with standard deviation $\sigma_E = 2.27 \times 10^{-19}\,\mathrm{J}$.
+
+(a) Find its heat capacity per atom, in units of $\kB$, from the energy noise alone.
+
+(b) Assuming its mean internal energy is $U = 3N\kB T$, find its relative energy fluctuation $\sigma_E/U$, and estimate $\sigma_E/U$ for a macroscopic gram of the same solid ($N \sim 10^{22}$).
+
+<Solution>
+
+**Given:** $N = 1000$, $T = 300\,\mathrm{K}$, $\sigma_E = 2.27 \times 10^{-19}\,\mathrm{J}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, $U = 3N\kB T$.
+
+**General law:** canonical fluctuation–response identity $\sigma_E^2 = \kB T^2 C_V$; relative fluctuation $\sigma_E/U$.
+
+**Symbolic result:**
+
+$$
+\frac{C_V}{N\kB} = \frac{\sigma_E^2}{N(\kB T)^2} \qquad \frac{\sigma_E}{U} = \frac{\sqrt{\kB T^2 C_V}}{3N\kB T} = \frac{1}{\sqrt{3N}}
+$$
+
+(with the final equality holding when $C_V = 3N\kB$).
+
+**Limit check:** as $N \to \infty$, $C_V/(N\kB)$ approaches a finite material constant while $\sigma_E/U \propto N^{-1/2} \to 0$. As $T \to 0$ at fixed $C_V$, $\sigma_E \propto T \to 0$.
+
+**Units:** $[\sigma_E^2/(\kB T^2)] = \mathrm{J^2}/(\mathrm{J\,K^{-1}\,K^2}) = \mathrm{J\,K^{-1}}$, matching heat capacity; dividing by $N\kB$ is dimensionless.
+
+**Substitution:** (a) $\sigma_E^2 = (2.27 \times 10^{-19})^2 = 5.15 \times 10^{-38}\,\mathrm{J^2}$ and $\kB T^2 = 1.3806 \times 10^{-23} \times 300^2 = 1.243 \times 10^{-18}\,\mathrm{J\,K}$, giving $C_V = 4.15 \times 10^{-20}\,\mathrm{J\,K^{-1}}$. Per atom, $C_V/N = 4.15 \times 10^{-23}\,\mathrm{J\,K^{-1}} = 3.00\,\kB$. (b) $U = 3 \times 1000 \times 1.3806 \times 10^{-23} \times 300 = 1.243 \times 10^{-17}\,\mathrm{J}$, so $\sigma_E/U = 2.27 \times 10^{-19}/(1.243 \times 10^{-17}) = 0.0183 = 1.8\%$. For $N \sim 10^{22}$, $1/\sqrt{3N} \approx 6 \times 10^{-12} \sim 10^{-11}$.
+
+**Result:** (a) $C_V/N = 3.0\,\kB$ per atom — the Dulong–Petit law measured purely from equilibrium noise. (b) $\sigma_E/U = 1.8\%$ for the $1000$-atom cluster, shrinking to $\sim 10^{-11}$ for a gram of solid.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-18-1-2" title="What diffusion can supply">
+
+Dissolved oxygen in water has a diffusion coefficient $D \approx 2.0 \times 10^{-9}\,\mathrm{m^2\,s^{-1}}$. Estimate the time required for oxygen to spread by diffusion across:
+
+(a) a single biological cell of width $L_1 = 10\,\mu\mathrm{m}$;
+
+(b) a millimetre of tissue, $L_2 = 1.0\,\mathrm{mm}$;
+
+(c) a one-metre body scale, $L_3 = 1.0\,\mathrm{m}$.
+
+<Solution>
+
+**Given:** $D = 2.0 \times 10^{-9}\,\mathrm{m^2\,s^{-1}}$; $L_1 = 1.0 \times 10^{-5}\,\mathrm{m}$, $L_2 = 1.0 \times 10^{-3}\,\mathrm{m}$, $L_3 = 1.0\,\mathrm{m}$.
+
+**General law:** one-dimensional diffusive spreading $\langle x^2\rangle = 2Dt$, giving characteristic diffusion time $t \approx L^2/(2D)$.
+
+**Symbolic result:**
+
+$$
+t(L) \approx \frac{L^2}{2D} \qquad \frac{t(10\,L)}{t(L)} = 100
+$$
+
+**Limit check:** as $L \to 0$, $t \to 0$ quadratically (diffusion dominates at tiny scales); doubling $L$ quadruples $t$, and tenfold distance costs a hundredfold time.
+
+**Units:** $[L^2/D] = \mathrm{m^2}/(\mathrm{m^2\,s^{-1}}) = \mathrm{s}$.
+
+**Substitution:** $2D = 4.0 \times 10^{-9}\,\mathrm{m^2\,s^{-1}}$. (a) $t_1 = (1.0 \times 10^{-5})^2/(4.0 \times 10^{-9}) = 0.025\,\mathrm{s}$. (b) $t_2 = (1.0 \times 10^{-3})^2/(4.0 \times 10^{-9}) = 250\,\mathrm{s} \approx 4.2\,\mathrm{min}$. (c) $t_3 = 1.0^2/(4.0 \times 10^{-9}) = 2.5 \times 10^8\,\mathrm{s} \approx 7.9\,\mathrm{yr}$.
+
+**Result:** (a) $0.025\,\mathrm{s}$ across a cell; (b) $250\,\mathrm{s}$ (about four minutes) across a millimetre; (c) $2.5 \times 10^8\,\mathrm{s}$ (about eight years) across a metre. Because time grows as $L^2$, cells rely on diffusion while large organisms must pump blood.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-18-1-3" title="A vacuum chamber">
+
+Nitrogen gas sits inside a vacuum chamber of width $L = 30\,\mathrm{cm}$ at $T = 300\,\mathrm{K}$ and pressure $P = 1.0 \times 10^{-4}\,\mathrm{Pa}$. Taking the molecular diameter as $d = 0.31\,\mathrm{nm}$:
+
+(a) Estimate the number density $n$ and the mean free path $\lambda$.
+
+(b) Compute the Knudsen number $\mathrm{Kn} = \lambda/L$, and state whether continuum viscosity describes the gas inside the chamber.
+
+<Solution>
+
+**Given:** $T = 300\,\mathrm{K}$, $P = 1.0 \times 10^{-4}\,\mathrm{Pa}$, $d = 3.1 \times 10^{-10}\,\mathrm{m}$, $L = 0.30\,\mathrm{m}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$.
+
+**General law:** ideal-gas equation of state $n = P/(\kB T)$; hard-sphere cross-section $\sigma = \pi d^2$; mean free path $\lambda = 1/(\sqrt{2}\,n\sigma)$; Knudsen number $\mathrm{Kn} = \lambda/L$.
+
+**Symbolic result:**
+
+$$
+\lambda = \frac{\kB T}{\sqrt{2}\,\pi d^2 P} \qquad \mathrm{Kn} = \frac{\kB T}{\sqrt{2}\,\pi d^2 P L}
+$$
+
+**Limit check:** as $P \to 0$, $\lambda \to \infty$ and $\mathrm{Kn} \to \infty$ (free-molecular wall-to-wall flight); at atmospheric pressure ($P \sim 10^5\,\mathrm{Pa}$, $10^9$ times higher), $\lambda$ shrinks by $10^9$ to $\sim 10^{-7}\,\mathrm{m}$ and $\mathrm{Kn} \sim 3 \times 10^{-7} \ll 1$, restoring local equilibrium.
+
+**Units:** $[\kB T/P] = \mathrm{J}/\mathrm{Pa} = \mathrm{m^3}$, so $[1/(n\sigma)] = \mathrm{m^3}/\mathrm{m^2} = \mathrm{m}$; $\mathrm{Kn} = \lambda/L$ is dimensionless.
+
+**Substitution:** (a) $n = 1.0 \times 10^{-4}/(1.3806 \times 10^{-23} \times 300) = 2.41 \times 10^{16}\,\mathrm{m^{-3}}$; $\sigma = \pi(3.1 \times 10^{-10})^2 = 3.02 \times 10^{-19}\,\mathrm{m^2}$; $\lambda = 1/(\sqrt{2} \times 2.41 \times 10^{16} \times 3.02 \times 10^{-19}) = 97\,\mathrm{m}$. (b) $\mathrm{Kn} = 97/0.30 \approx 320$ (order $300$).
+
+**Result:** (a) $n = 2.4 \times 10^{16}\,\mathrm{m^{-3}}$ and $\lambda = 97\,\mathrm{m}$. (b) $\mathrm{Kn} \approx 300 \gg 1$: a molecule bounces between chamber walls hundreds of times before hitting another molecule. Local equilibrium fails completely, and the gas has no continuum viscosity.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-18-1-4" title="The viscosity of argon">
+
+Estimate the viscosity of dilute argon gas at $T = 300\,\mathrm{K}$ from the hard-sphere kinetic expression $\eta \approx \tfrac13 n m\bar v\lambda$, given atomic mass $m = 6.63 \times 10^{-26}\,\mathrm{kg}$ and van der Waals diameter $d = 0.294\,\mathrm{nm}$. Compare your estimate with the NIST reference value $22.7\,\mu\mathrm{Pa\,s}$ and comment on the agreement.
+
+<Solution>
+
+**Given:** $T = 300\,\mathrm{K}$, $m = 6.63 \times 10^{-26}\,\mathrm{kg}$, $d = 2.94 \times 10^{-10}\,\mathrm{m}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, $\eta_{\mathrm{NIST}} = 22.7\,\mu\mathrm{Pa\,s}$.
+
+**General law:** $\bar v = \sqrt{8\kB T/(\pi m)}$, $\sigma = \pi d^2$, $\lambda = 1/(\sqrt{2}\,n\sigma)$, and $\eta \approx \tfrac13 n m\bar v\lambda$.
+
+**Symbolic result:** substituting $\lambda$ eliminates $n$:
+
+$$
+\eta \approx \frac{m\bar v}{3\sqrt{2}\,\sigma} = \frac{2}{3\pi d^2}\sqrt{\frac{m\kB T}{\pi}}
+$$
+
+**Limit check:** $\eta$ is independent of density $n$ and pressure $P$; it scales as $\sqrt{T}$ (increasing on heating, opposite to a liquid) and as $\sqrt{m}/d^2$. As $d \to 0$ (no collisions), $\lambda \to \infty$ and the dilute formula diverges because local equilibrium breaks down once $\lambda$ reaches the container size.
+
+**Units:** $[m\bar v/\sigma] = (\mathrm{kg\,m\,s^{-1}})/\mathrm{m^2} = \mathrm{kg\,m^{-1}\,s^{-1}} = \mathrm{N\,s\,m^{-2}} = \mathrm{Pa\,s}$.
+
+**Substitution:** $\bar v = \sqrt{8 \times 1.3806 \times 10^{-23} \times 300/(\pi \times 6.63 \times 10^{-26})} = 399\,\mathrm{m\,s^{-1}}$; $\sigma = \pi(2.94 \times 10^{-10})^2 = 2.72 \times 10^{-19}\,\mathrm{m^2}$; $m\bar v = 2.65 \times 10^{-23}\,\mathrm{kg\,m\,s^{-1}}$; $3\sqrt{2}\,\sigma = 1.15 \times 10^{-18}\,\mathrm{m^2}$; $\eta = 2.65 \times 10^{-23}/(1.15 \times 10^{-18}) = 2.30 \times 10^{-5}\,\mathrm{Pa\,s} = 23.0\,\mu\mathrm{Pa\,s}$.
+
+**Result:** $\eta \approx 23.0\,\mu\mathrm{Pa\,s}$, within about $1\%$ of NIST's $22.7\,\mu\mathrm{Pa\,s}$. That closeness is partly fortunate cancellation: the exact hard-sphere Chapman–Enskog coefficient is $1.47\times$ larger, while the van der Waals diameter $0.294\,\mathrm{nm}$ is smaller than the collision diameter $0.358\,\mathrm{nm}$ by an offsetting factor.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-18-1-5" title="A bead under the microscope">
+
+A spherical bead of radius $a = 0.50\,\mu\mathrm{m}$ undergoes Brownian motion in water at $T = 293\,\mathrm{K}$, where the viscosity is $\eta = 1.00 \times 10^{-3}\,\mathrm{Pa\,s}$.
+
+(a) Calculate its diffusion coefficient $D$.
+
+(b) Find its root-mean-square displacement along one horizontal axis in $t = 30\,\mathrm{s}$.
+
+(c) How long does it take, on average, for the bead to wander $L = 1.0\,\mathrm{mm}$ along that axis?
+
+<Solution>
+
+**Given:** $a = 5.0 \times 10^{-7}\,\mathrm{m}$, $T = 293\,\mathrm{K}$, $\eta = 1.00 \times 10^{-3}\,\mathrm{Pa\,s}$, $t = 30\,\mathrm{s}$, $L = 1.0 \times 10^{-3}\,\mathrm{m}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$.
+
+**General law:** Stokes–Einstein relation $D = \kB T/(6\pi\eta a)$; 1D diffusive spreading $\langle x^2\rangle = 2Dt$.
+
+**Symbolic result:**
+
+$$
+D = \frac{\kB T}{6\pi\eta a} \qquad x_{\mathrm{rms}}(t) = \sqrt{2Dt} = \sqrt{\frac{\kB T t}{3\pi\eta a}} \qquad t_L = \frac{L^2}{2D} = \frac{3\pi\eta a L^2}{\kB T}
+$$
+
+**Limit check:** larger beads ($a \to \infty$) or thicker fluids ($\eta \to \infty$) suppress $D \to 0$ and freeze Brownian motion; warming the liquid ($T$ up, $\eta$ down) speeds it up; $D$ is independent of the bead's mass.
+
+**Units:** $[\kB T/(\eta a)] = \mathrm{J}/(\mathrm{Pa\,s\,m}) = (\mathrm{N\,m})/(\mathrm{N\,s\,m^{-1}}) = \mathrm{m^2\,s^{-1}}$; $[\sqrt{2Dt}] = \mathrm{m}$; $[L^2/(2D)] = \mathrm{s}$.
+
+**Substitution:** (a) $\kB T = 1.3806 \times 10^{-23} \times 293 = 4.05 \times 10^{-21}\,\mathrm{J}$ and $\zeta = 6\pi(1.00 \times 10^{-3})(5.0 \times 10^{-7}) = 9.42 \times 10^{-9}\,\mathrm{N\,s\,m^{-1}}$, giving $D = 4.05 \times 10^{-21}/(9.42 \times 10^{-9}) = 4.3 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$. (b) $x_{\mathrm{rms}} = \sqrt{2 \times 4.3 \times 10^{-13} \times 30} = 5.1 \times 10^{-6}\,\mathrm{m} = 5.1\,\mu\mathrm{m}$. (c) $t_L = (1.0 \times 10^{-3})^2/(2 \times 4.3 \times 10^{-13}) = 1.2 \times 10^6\,\mathrm{s}$ (about $14$ days).
+
+**Result:** (a) $D = 4.3 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$. (b) $x_{\mathrm{rms}} = 5.1\,\mu\mathrm{m}$ in $30\,\mathrm{s}$ — five bead diameters, readily tracked under a microscope. (c) $t_L \approx 1.2 \times 10^6\,\mathrm{s}$ (about two weeks) to wander a single millimetre.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-18-1-6" title="Persistent random walk and the Green–Kubo factor">
+
+A walker steps $\pm\ell$ every interval $\tau$. Each step repeats its predecessor with probability $q = 0.90$ and otherwise chooses left or right with equal probability.
+
+(a) Express the velocity autocorrelation $C(k) = \langle v_0 v_k\rangle$ at lag $k \ge 0$, and use the discrete Green–Kubo sum to find $D$ in units of $D_0 = \ell^2/(2\tau)$.
+
+(b) Compute the memory time $\tau_c = \tau/(1 - q)$ and the ratio $D/D_0$ at $q = 0.90$. What would an analyst who naively divided $\langle x_n^2\rangle$ by $2 n \tau$ at $n = 20$ steps get compared with the true late-time $D$?
+
+<Solution>
+
+**Given:** step length $\ell$, step time $\tau$, persistence $q = 0.90$, $D_0 = \ell^2/(2\tau)$, snapshot $n = 20$ steps.
+
+**General law:** discrete Green–Kubo trapezoid sum $D = \tau\bigl[\tfrac12 C(0) + \sum_{k=1}^\infty C(k)\bigr]$ and exact persistent-walk mean squared displacement $\langle x_n^2\rangle = \ell^2\bigl[n(1+q)/(1-q) - 2q(1 - q^n)/(1-q)^2\bigr]$.
+
+**Symbolic result:** since a fresh step is uncorrelated with earlier steps, $C(k) = (\ell/\tau)^2 q^k$, so
+
+$$
+D = \frac{\ell^2}{\tau}\left(\frac12 + \sum_{k=1}^{\infty} q^k\right) = \frac{\ell^2}{2\tau}\,\frac{1 + q}{1 - q} = D_0\,\frac{1 + q}{1 - q}
+$$
+
+**Limit check:** at $q = 0$ (independent steps), $D/D_0 = 1$ and $\tau_c = \tau$. As $q \to 1^-$ (perfect memory), $\tau_c \to \infty$ and $D/D_0 \to \infty$, matching purely ballistic motion with no forgetting.
+
+**Units:** $q$ is dimensionless, so $D/D_0$ is dimensionless and $[D] = [\ell^2/\tau] = \mathrm{m^2\,s^{-1}}$; $[\tau_c] = \mathrm{s}$.
+
+**Substitution:** (a)–(b) At $q = 0.90$, $D/D_0 = (1 + 0.90)/(1 - 0.90) = 1.90/0.10 = 19$, so $D = 19\,D_0 = 9.5\,\ell^2/\tau$, and $\tau_c = \tau/0.10 = 10\,\tau$. At $n = 20$ steps ($q^{20} = 0.1216$), $\langle x_{20}^2\rangle = \ell^2[20 \times 19 - 1.8(1 - 0.1216)/0.01] = \ell^2(380 - 158.1) = 221.9\,\ell^2$. Dividing by $2n\tau = 40\tau$ yields $5.55\,\ell^2/\tau$ — $42\%$ below the true $D = 9.5\,\ell^2/\tau$ because the negative ballistic intercept has not yet become negligible.
+
+**Result:** At $q = 0.90$, velocity memory persists for $\tau_c = 10\,\tau$ and inflates $D$ by a factor of $19$ over the independent-step formula; fitting the late-time *slope* of $\langle x^2\rangle$ (or integrating the velocity autocorrelation) is essential to avoid the early-time intercept bias.
+
+</Solution>
+
+</Example>
+
+<Note kind="note" id="advanced">
+
+**Advanced — safe to skip on a first pass: proof of Green–Kubo, the exact persistent walk, and Chapman–Enskog coefficients.**
+
+1. **Proving Green–Kubo.** Squaring $x(t) = \int_0^t v(t')\,\mathrm{d}t'$ in a stationary state where $\langle v(t_1)\,v(t_2)\rangle = C(t_1 - t_2)$ is even lets us collapse diagonals of length $t - s$ in the square $[0, t]^2$:
+
+$$
+\langle x(t)^2\rangle = 2\int_0^t (t - s)\,C(s)\,\mathrm{d}s \qquad \frac{\mathrm{d}\langle x^2\rangle}{\mathrm{d}t} = 2\int_0^t C(s)\,\mathrm{d}s
+$$
+
+At short times $C(s) \approx \langle v^2\rangle$ gives $\langle x^2\rangle \approx \langle v^2\rangle t^2$; at late times the slope approaches $2D = 2\int_0^\infty C(s)\,\mathrm{d}s$, provided $C(s)$ decays faster than $1/s$. (In a dense $d$-dimensional fluid, Alder and Wainwright discovered in 1970 that hydrodynamic vortex backflow leaves a power-law tail $C(s) \propto s^{-d/2}$: integrable in $3\mathrm{D}$, but logarithmically divergent in $2\mathrm{D}$, where a strict $D$ does not exist!) For piecewise-constant discrete steps of duration $\tau$, the exact discrete sum is $D = \tau[\tfrac12 C(0) + C(1) + C(2) + \cdots]$ — the trapezoid rule is exact, not an approximation.
+
+2. **Exact persistent walk.** With $C(k) = (\ell/\tau)^2 q^{|k|}$, summing the double series yields
+
+$$
+\langle x_n^2\rangle = \ell^2\left[n\,\frac{1 + q}{1 - q} - \frac{2q(1 - q^n)}{(1 - q)^2}\right]
+$$
+
+This starts ballistically as $n^2\ell^2$ for $n \ll 1/(1 - q)$ and settles onto a straight line of slope $2D\tau$ offset below the origin by $2q\ell^2/(1 - q)^2$ — which is why fitting the *slope* (with a free intercept) or variance *growth* between snapshots avoids systematic bias, whereas dividing $\langle x^2\rangle$ by $2t$ does not. The crossover from slope $2$ to slope $1$ sits near $2\tau/(1 - q)$ ($21$ steps at $q = 0.9$).
+
+3. **Careful Chapman–Enskog coefficients.** Solving Boltzmann's equation to first order for hard spheres replaces our crude $\tfrac13$ prefactors with
+
+$$
+\eta = \frac{5}{16 d^2}\sqrt{\frac{m\kB T}{\pi}} \qquad \kappa = \frac52\,\eta\,\frac{c_v}{m} \qquad D = \frac{3}{8 n d^2}\sqrt{\frac{\kB T}{\pi m}}
+$$
+
+At fixed $d$, these are $1.47$, $3.7$, and $1.77$ times the naive trio. Density independence of $\eta$ and $\kappa$ survives intact, and $\kappa/(\eta c_v) = \tfrac52$ matches monatomic $\mathrm{He}$ and $\mathrm{Ar}$ ($2.51$). Fitting $\eta$ at $300\,\mathrm{K}$ yields collision diameters $0.215\,\mathrm{nm}$ ($\mathrm{He}$), $0.370\,\mathrm{nm}$ ($\mathrm{N}_2$), and $0.358\,\mathrm{nm}$ ($\mathrm{Ar}$) — differing from van der Waals $d$ because real molecules are not hard spheres and different experiments probe attraction versus short-range repulsion.
+
+</Note>
+
+<Check
+  title="Questions on the lesson"
+  ids={[
+    'Q-18.1-fluctuation-longer-run',
+    'Q-18.1-relative-fluctuation-double-n',
+    'Q-18.1-persistent-walk-d-factor',
+    'Q-18.1-gelatin-dye-front',
+    'Q-18.1-msd-log-log-slopes',
+    'Q-18.1-viscosity-half-pressure',
+    'Q-18.1-local-equilibrium-knudsen',
+    'Q-18.1-two-beads-stokes-einstein',
+  ]}
+/>
+
+<Summary title="What we learned">
+
+- **Noise measures response:** in the canonical ensemble $\sigma_E^2 = \kB T^2 C_V$, so equilibrium energy fluctuations at a single temperature measure heat capacity. A longer simulation tightens the error bar on $\sigma_E$ and $\langle E\rangle$ without shrinking $\sigma_E$ itself.
+- **Macroscopic steadiness and ensemble equivalence:** whenever $U$ and $C_V$ are extensive, $\sigma_E/\langle E\rangle \propto N^{-1/2}$. That makes canonical and microcanonical thermodynamics agree for large $N$, even though $\sigma_E^2 = \kB T^2 C_V$ holds only on a bath where energy can fluctuate.
+- **Diffusion from a random walk:** the continuum limit of an unbiased random walk with independent, finite-variance steps is $\partial_t P = D\,\partial_x^2 P$ with $D = \ell^2/(2\tau)$ and Fick's law $j = -D\,\partial n/\partial x$.
+- **Green's function and $\sqrt{t}$ spreading:** a point source spreads as a Gaussian of variance $\langle x^2\rangle = 2Dt$, and any diffusion front advances as $\sqrt{Dt}$ (four times as long, twice as far; crossing distance $L$ takes time $\sim L^2/2D$).
+- **Memory and Green–Kubo:** on a log–log MSD plot, motion starts ballistic (slope $2$) for $t \ll \tau_c$ and turns diffusive (slope $1$) for $t \gg \tau_c$, with $D = \int_0^\infty \langle v(0)\,v(s)\rangle\,\mathrm{d}s$. Persistent steps inflate $D$ by $(1 + q)/(1 - q)$; MSD slope, histogram fit, and Green–Kubo give three independent consistency checks of $D$.
+- **Einstein, Stokes, and Perrin:** balancing sedimentation drift against diffusion gives $D = \kB T/\zeta$; with Stokes drag $\zeta = 6\pi\eta a$, measuring Brownian motion of a sphere yields $N_A = RT/(6\pi\eta a D)$.
+- **Collisions and the transport trio:** hard-sphere mean free path $\lambda = 1/(\sqrt{2}\,n\sigma)$ gives $D \approx \tfrac13\bar v\lambda$, $\eta \approx \tfrac13 n m\bar v\lambda$, and $\kappa \approx \tfrac13 n c_v\bar v\lambda$. Density cancels from $\eta$ and $\kappa$, so dilute-gas viscosity is pressure-independent and rises as $\sqrt{T}$.
+- **Local equilibrium:** every continuum transport coefficient assumes $\mathrm{Kn} = \lambda/L \ll 1$; in vacuum chambers, nanopores, or shock fronts where $\mathrm{Kn} \gtrsim 1$, continuum viscosity and conductivity break down.
+
+<Revisit id="pred-18-1" />
+
+</Summary>
+
+</Page>

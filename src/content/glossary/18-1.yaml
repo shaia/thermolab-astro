@@ -1,0 +1,240 @@
+- id: fluctuation-response
+  lesson: '18.1'
+  term:
+    en: fluctuation–response relation
+    he: יחס פלוקטואציה–תגובה
+  definition:
+    en: >-
+      An identity linking equilibrium noise at fixed temperature to a macroscopic response; in the
+      canonical ensemble, energy variance fixes heat capacity via $\sigma_E^2 = \kB T^2 C_V$.
+    he: >-
+      זהות הקושרת בין רעש בשיווי משקל בטמפרטורה קבועה לבין תגובה מאקרוסקופית; בצבר הקנוני, שונות
+      האנרגיה קובעת את קיבול החום באמצעות $\sigma_E^2 = \kB T^2 C_V$.
+
+- id: master-equation
+  lesson: '18.1'
+  term:
+    en: master equation
+    he: משוואת אב
+  definition:
+    en: >-
+      A probability bookkeeping equation relating the distribution at the next step to transitions
+      from neighbouring states, such as $P(x, t + \tau) = \tfrac12 P(x - \ell, t) + \tfrac12 P(x + \ell, t)$.
+    he: >-
+      משוואת מאזן להסתברות הקושרת את ההתפלגות בצעד הבא למעברים ממצבים שכנים, כגון
+      $P(x, t + \tau) = \tfrac12 P(x - \ell, t) + \tfrac12 P(x + \ell, t)$.
+
+- id: diffusion-equation
+  lesson: '18.1'
+  term:
+    en: diffusion equation
+    he: משוואת הדיפוזיה
+  definition:
+    en: >-
+      The continuum partial differential equation $\partial P/\partial t = D\,\partial^2 P/\partial x^2$
+      governing unbiased random spreading of probability or concentration on scales long compared with
+      a single step.
+    he: >-
+      המשוואה הדיפרנציאלית החלקית בגבול הרצף $\partial P/\partial t = D\,\partial^2 P/\partial x^2$
+      המתארת התפשטות אקראית בלתי מוטה של הסתברות או ריכוז בקני מידה גדולים לעומת צעד יחיד.
+
+- id: diffusion-coefficient
+  lesson: '18.1'
+  term:
+    en: diffusion coefficient
+    he: מקדם דיפוזיה
+  definition:
+    en: >-
+      The transport constant $D$ (units $\mathrm{m^2\,s^{-1}}$) setting both Fick's flux
+      $j = -D\,\partial n/\partial x$ and the late-time spreading rate $\langle x^2 \rangle = 2Dt$
+      in one dimension ($\langle r^2 \rangle = 6Dt$ in three).
+    he: >-
+      קבוע ההובלה $D$ (ביחידות $\mathrm{m^2\,s^{-1}}$) הקובע הן את שטף פיק
+      $j = -D\,\partial n/\partial x$ והן את קצב ההתפשטות בזמנים ארוכים $\langle x^2 \rangle = 2Dt$
+      בממד אחד ($\langle r^2 \rangle = 6Dt$ בשלושה ממדים).
+
+- id: ficks-law
+  lesson: '18.1'
+  term:
+    en: Fick's law
+    he: חוק פיק
+  definition:
+    en: >-
+      The linear transport law $j = -D\,\partial n/\partial x$ stating that independent random walkers
+      produce a net particle flux down a concentration gradient without any force pushing them.
+    he: >-
+      חוק ההובלה הליניארי $j = -D\,\partial n/\partial x$ הקובע שהלכים אקראיים בלתי תלויים יוצרים
+      שטף חלקיקים נטו במורד גרדיאנט הריכוז ללא שום כוח הדוחף אותם.
+
+- id: greens-function
+  lesson: '18.1'
+  term:
+    en: Green's function
+    he: פונקציית גרין
+  definition:
+    en: >-
+      The point-source solution of the diffusion equation, $P(x, t) = (4\pi Dt)^{-1/2} e^{-x^2/(4Dt)}$:
+      a normalised Gaussian whose variance grows linearly as $2Dt$ and whose width grows as $\sqrt{t}$.
+    he: >-
+      פתרון המקור הנקודתי של משוואת הדיפוזיה, $P(x, t) = (4\pi Dt)^{-1/2} e^{-x^2/(4Dt)}$: גאוסיאן
+      מנורמל ששונותו גדלה ליניארית כמו $2Dt$ ורוחבו גדל כמו $\sqrt{t}$.
+
+- id: ballistic-regime
+  lesson: '18.1'
+  term:
+    en: ballistic regime
+    he: משטר בליסטי
+  definition:
+    en: >-
+      Short-time motion ($t \ll \tau_c$) before a particle forgets its velocity, where $x = vt$ and
+      $\langle x^2 \rangle = \langle v^2 \rangle t^2$ (slope $2$ on a log–log plot, rather than slope $1$).
+    he: >-
+      תנועה בזמנים קצרים ($t \ll \tau_c$) לפני שהחלקיק שוכח את מהירותו, שבה $x = vt$ ו-$\langle x^2 \rangle = \langle v^2 \rangle t^2$
+      (שיפוע $2$ בגרף לוג–לוג, ולא שיפוע $1$).
+
+- id: velocity-autocorrelation
+  lesson: '18.1'
+  term:
+    en: velocity autocorrelation
+    he: מתאם עצמי של המהירות
+  definition:
+    en: >-
+      The stationary correlation function $C(s) = \langle v(0)\,v(s) \rangle$ measuring how strongly a
+      particle's velocity at lag $s$ remembers its velocity at time $0$.
+    he: >-
+      פונקציית המתאם הסטציונרית $C(s) = \langle v(0)\,v(s) \rangle$ המודדת עד כמה מהירות החלקיק
+      בהשהיה $s$ זוכרת את מהירותו בזמן $0$.
+
+- id: green-kubo-relation
+  lesson: '18.1'
+  term:
+    en: Green–Kubo relation
+    he: יחס גרין–קובו
+  definition:
+    en: >-
+      The exact link $D = \int_0^\infty \langle v(0)\,v(s) \rangle\,\mathrm{d}s$ (in 1D) expressing a
+      transport coefficient as the time integral of an equilibrium fluctuation correlation.
+    he: >-
+      הקשר המדויק $D = \int_0^\infty \langle v(0)\,v(s) \rangle\,\mathrm{d}s$ (בממד אחד) המבטא מקדם
+      הובלה כאינטגרל לפי הזמן של מתאם פלוקטואציות בשיווי משקל.
+
+- id: brownian-motion
+  lesson: '18.1'
+  term:
+    en: Brownian motion
+    he: תנועה בראונית
+  definition:
+    en: >-
+      The incessant random wandering of a microscopic particle suspended in a fluid, driven by thermal
+      impacts from surrounding molecules and governed by $\langle x^2 \rangle = 2Dt$.
+    he: >-
+      השוטטות האקראית הבלתי פוסקת של חלקיק מיקרוסקופי המורחף בנוזל, המונעת על ידי פגיעות תרמיות של
+      מולקולות הסביבה ונשלטת על ידי $\langle x^2 \rangle = 2Dt$.
+
+- id: einstein-relation
+  lesson: '18.1'
+  term:
+    en: Einstein relation
+    he: יחס איינשטיין
+  definition:
+    en: >-
+      The fluctuation–dissipation identity $D = \kB T/\zeta$ tying a Brownian particle's diffusion
+      coefficient $D$ to its viscous drag coefficient $\zeta$ through the thermal energy $\kB T$.
+    he: >-
+      זהות הפלוקטואציה–דיסיפציה $D = \kB T/\zeta$ הקושרת את מקדם הדיפוזיה $D$ של חלקיק בראוני למקדם
+      הגרר הצמיג $\zeta$ שלו באמצעות האנרגיה התרמית $\kB T$.
+
+- id: stokes-drag
+  lesson: '18.1'
+  term:
+    en: Stokes drag
+    he: גרר סטוקס
+  definition:
+    en: >-
+      The viscous friction coefficient $\zeta = 6\pi\eta a$ resisting slow, smooth (low-Reynolds-number)
+      motion of a sphere of radius $a$ through a fluid of viscosity $\eta$.
+    he: >-
+      מקדם החיכוך הצמיג $\zeta = 6\pi\eta a$ המתנגד לתנועה איטית וחלקה (במספר ריינולדס נמוך) של כדור
+      ברדיוס $a$ דרך זורם בעל צמיגות $\eta$.
+
+- id: mean-free-path
+  lesson: '18.1'
+  term:
+    en: mean free path
+    he: מהלך חופשי ממוצע
+  definition:
+    en: >-
+      The average distance $\lambda = 1/(\sqrt{2}\,n\sigma)$ a gas molecule flies between successive
+      collisions, where $n$ is number density and $\sigma = \pi d^2$ is the hard-sphere cross-section.
+    he: >-
+      המרחק הממוצע $\lambda = 1/(\sqrt{2}\,n\sigma)$ שמולקולת גז עפה בין התנגשויות עוקבות, כאשר $n$
+      היא הצפיפות המספרית ו-$\sigma = \pi d^2$ הוא חתך הפעולה של כדורים קשיחים.
+
+- id: viscosity
+  lesson: '18.1'
+  term:
+    en: viscosity
+    he: צמיגות
+  definition:
+    en: >-
+      The transport coefficient $\eta$ (units $\mathrm{Pa\,s}$) measuring momentum flux across a velocity
+      gradient; in a dilute hard-sphere gas, $\eta \approx \tfrac13 n m \bar{v}\lambda = m\bar{v}/(3\sqrt{2}\,\sigma)$
+      is independent of density.
+    he: >-
+      מקדם ההובלה $\eta$ (ביחידות $\mathrm{Pa\,s}$) המודד את שטף התנע לרוחב גרדיאנט מהירות; בגז דליל
+      של כדורים קשיחים, $\eta \approx \tfrac13 n m \bar{v}\lambda = m\bar{v}/(3\sqrt{2}\,\sigma)$ אינה
+      תלויה בצפיפות.
+
+- id: thermal-conductivity
+  lesson: '18.1'
+  term:
+    en: thermal conductivity
+    he: מוליכות תרמית
+  definition:
+    en: >-
+      The transport coefficient $\kappa$ (units $\mathrm{W\,m^{-1}\,K^{-1}}$) in Fourier's law
+      $j = -\kappa\,\mathrm{d}T/\mathrm{d}z$; in a dilute gas, $\kappa \approx \tfrac13 n c_v \bar{v}\lambda$
+      is independent of density.
+    he: >-
+      מקדם ההובלה $\kappa$ (ביחידות $\mathrm{W\,m^{-1}\,K^{-1}}$) בחוק פורייה
+      $j = -\kappa\,\mathrm{d}T/\mathrm{d}z$; בגז דליל, $\kappa \approx \tfrac13 n c_v \bar{v}\lambda$
+      אינה תלויה בצפיפות.
+
+- id: fouriers-law
+  lesson: '18.1'
+  term:
+    en: Fourier's law
+    he: חוק פורייה
+  definition:
+    en: >-
+      The linear heat-conduction law $j = -\kappa\,\mathrm{d}T/\mathrm{d}z$ stating that heat flux
+      flows down a temperature gradient in proportion to the thermal conductivity $\kappa$.
+    he: >-
+      חוק הולכת החום הליניארי $j = -\kappa\,\mathrm{d}T/\mathrm{d}z$ הקובע ששטף החום זורם במורד
+      גרדיאנט הטמפרטורה ביחס ישר למוליכות התרמית $\kappa$.
+
+- id: local-equilibrium
+  lesson: '18.1'
+  term:
+    en: local equilibrium
+    he: שיווי משקל מקומי
+  definition:
+    en: >-
+      The assumption behind every transport coefficient that every small parcel of fluid is nearly in
+      thermal equilibrium with its own smoothly varying temperature, density, and flow speed.
+    he: >-
+      ההנחה העומדת מאחורי כל מקדם הובלה שלפיה כל מנת זורם קטנה נמצאת כמעט בשיווי משקל תרמי עם
+      טמפרטורה, צפיפות ומהירות זרימה המשתנות באופן חלק.
+
+- id: knudsen-number
+  lesson: '18.1'
+  term:
+    en: Knudsen number
+    he: מספר קנודסן
+  definition:
+    en: >-
+      The dimensionless ratio $\mathrm{Kn} = \lambda/L$ of mean free path to the scale $L$ over which
+      conditions vary; continuum transport laws hold when $\mathrm{Kn} \ll 1$ and fail when $\mathrm{Kn} \gtrsim 1$.
+    he: >-
+      היחס חסר הממד $\mathrm{Kn} = \lambda/L$ בין המהלך החופשי הממוצע לבין קנה המידה $L$ שבו התנאים
+      משתנים; חוקי ההובלה הרציפים תקפים כאשר $\mathrm{Kn} \ll 1$ ונכשלים כאשר $\mathrm{Kn} \gtrsim 1$.

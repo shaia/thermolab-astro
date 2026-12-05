@@ -1,0 +1,56 @@
+---
+lang: en
+chapter: 18
+title: 'Module 18 in one page: fluctuations and transport'
+---
+
+## The big idea
+
+The thermal noise this course spent seventeen modules averaging away is not numerical error: it is a material property, and it is what carries dye, momentum, and heat. In the canonical ensemble, equilibrium energy variance at a single temperature directly measures heat capacity ($\sigma_E^2 = \kB T^2 C_V$), while extensivity shrinks relative fluctuations as $N^{-1/2}$ so macroscopic canonical and microcanonical descriptions agree. When molecules move at random, one additional idea — **velocity memory** — governs all transport: the diffusion coefficient is the time integral of the velocity autocorrelation (Green–Kubo), clouds and fronts spread as $\sqrt{Dt}$ rather than at a steady speed, Brownian wandering balances against Stokes drag to weigh atoms ($D = \kB T/\zeta$), and hard-sphere collisions produce one random-flight transport trio ($D, \eta, \kappa$) in which density cancels from dilute-gas viscosity and thermal conductivity until the mean free path rivals the apparatus size.
+
+## What to remember
+
+<Formula tex="\sigma_E^2 = \kB T^2 C_V \qquad C_V = \frac{\sigma_E^2}{\kB T^2} \qquad \frac{\sigma_E}{\langle E \rangle} = \frac{\sqrt{\kB T^2 C_V}}{U} \propto N^{-1/2}" label="Canonical fluctuation–response identity, noise calorimetry, and 1/sqrt(N) macroscopic steadiness" />
+
+<Formula tex="\frac{\partial P}{\partial t} = D\,\frac{\partial^2 P}{\partial x^2} \qquad \langle x^2 \rangle = 2Dt \qquad D = \int_0^\infty \langle v(0)\,v(s)\rangle\,\mathrm{d}s = \frac{\ell^2}{2\tau}\,\frac{1 + q}{1 - q}" label="Diffusion equation, one-dimensional spreading, Green–Kubo relation, and persistent-walk diffusivity" />
+
+<Formula tex="D = \frac{\kB T}{\zeta} = \frac{\kB T}{6\pi\eta a} \qquad N_A = \frac{R}{\kB} = \frac{RT}{6\pi\eta a D}" label="Einstein and Stokes–Einstein relations linking Brownian diffusion to viscous drag and Avogadro's number" />
+
+<Formula tex="\lambda = \frac{1}{\sqrt{2}\,n\sigma} \qquad D \approx \tfrac13\bar v\lambda \qquad \eta \approx \frac{m\bar v}{3\sqrt{2}\,\sigma} \qquad \kappa \approx \frac{c_v\bar v}{3\sqrt{2}\,\sigma} \qquad \mathrm{Kn} = \frac{\lambda}{L} \ll 1" label="Hard-sphere mean free path, dilute-gas transport trio, and the local-equilibrium Knudsen criterion" />
+
+- **Noise measures $C_V$ at one temperature.** On a heat bath, $\sigma_E = \sqrt{\kB T^2 C_V}$ is a physical property: sampling longer reduces the uncertainty on $\langle E\rangle$ and $\sigma_E$, never $\sigma_E$ itself. See <LessonLink id="18.1" anchor="fluctuation-cv">fluctuations as a heat capacity</LessonLink> and <LessonLink id="18.1" anchor="ex-18-1-1">worked example 1</LessonLink>.
+- **Ensembles agree at large $N$, but the bath matters.** Extensivity of $U$ and $C_V$ forces $\sigma_E/\langle E\rangle \propto N^{-1/2}$ (doubling $N$ divides it by $\sqrt{2}$), making canonical and microcanonical thermodynamics identical for macroscopic bodies; yet $\sigma_E^2 = \kB T^2 C_V$ fails on an isolated system where energy cannot fluctuate. See <LessonLink id="18.1" anchor="ensembles-and-n">ensembles and large N</LessonLink>.
+- **Continuum random walk and Fick's law.** Independent, finite-variance steps of $\pm\ell$ every $\tau$ satisfy the master equation and reduce on long scales to $\partial_t P = D\,\partial_x^2 P$ with $D = \ell^2/(2\tau)$ and $j = -D\,\partial n/\partial x$. See <LessonLink id="18.1" anchor="diffusion-eq">from random walk to diffusion</LessonLink>.
+- **Green's function and $\sqrt{t}$ spreading.** A point source forms a Gaussian of variance $2Dt$ ($6Dt$ in 3D); any diffusion front ($c/c_0 = \tfrac12\,\mathrm{erfc}(x/2\sqrt{Dt})$) advances as $\sqrt{Dt}$, so crossing distance $L$ takes $t \sim L^2/(2D)$ — milliseconds across a cell, years across a metre. See <LessonLink id="18.1" anchor="spreading-fronts">spreading fronts</LessonLink> and <LessonLink id="18.1" anchor="ex-18-1-2">worked example 2</LessonLink>.
+- **Ballistic to diffusive, and three ways to measure $D$.** On a log–log MSD plot, motion starts ballistic (slope $2$, $t \ll \tau_c$) and turns diffusive (slope $1$, $t \gg \tau_c$). MSD late-time slope, Gaussian histogram fit, and the Green–Kubo velocity integral measure $D$ independently and must agree within combined batch standard errors; a collisionless box never diffuses. See <LessonLink id="18.1" anchor="memory-green-kubo">memory and Green–Kubo</LessonLink>.
+- **Fluctuation–dissipation and Perrin's atoms.** Balancing sedimentation drift $nF/\zeta$ against diffusion $-D\,\mathrm{d}n/\mathrm{d}z$ in a Boltzmann profile yields $D = \kB T/\zeta$; pairing with Stokes drag $\zeta = 6\pi\eta a$ turns microscope tracks of beads into $N_A = RT/(6\pi\eta a D)$. See <LessonLink id="18.1" anchor="einstein-perrin">Einstein and Perrin</LessonLink> and <LessonLink id="18.1" anchor="ex-18-1-5">worked example 5</LessonLink>.
+- **Dilute-gas transport trio.** With $\sigma = \pi d^2$ and $\bar v = \sqrt{8\kB T/(\pi m)}$, one random flight gives $D \approx \tfrac13\bar v\lambda$, $\eta \approx \tfrac13 n m\bar v\lambda$, and $\kappa \approx \tfrac13 n c_v\bar v\lambda$ (with Fourier's law $j = -\kappa\,\mathrm{d}T/\mathrm{d}z$ feeding $\mathrm{d}U = \dbar Q$ for a rigid slab). Density $n$ cancels from $\eta$ and $\kappa$, which are pressure-independent and scale as $\sqrt{T}$. See <LessonLink id="18.1" anchor="transport-trio">the transport trio</LessonLink> and <LessonLink id="18.1" anchor="ex-18-1-4">worked example 4</LessonLink>.
+- **Local equilibrium and Knudsen number.** Every transport law assumes each small parcel is nearly in equilibrium ($\mathrm{Kn} = \lambda/L \ll 1$). In vacuum chambers, nanopores, or shock waves where $\mathrm{Kn} \gtrsim 1$, continuum viscosity and conductivity fail. See <LessonLink id="18.1" anchor="local-equilibrium">local equilibrium</LessonLink> and <LessonLink id="18.1" anchor="ex-18-1-3">worked example 3</LessonLink>.
+
+## Common mistakes
+
+- **"Running a canonical simulation ten times longer shrinks the energy fluctuations."** A longer run shrinks the standard error of the mean ($\propto n^{-1/2}$) and sharpens your estimate of $\sigma_E$, but $\sigma_E = \sqrt{\kB T^2 C_V}$ is a fixed material property and never gets smaller. See <LessonLink id="18.1" anchor="fluctuation-cv">fluctuations and heat capacity</LessonLink>.
+- **"An isolated microcanonical gas has $C_V = 0$ because its energy variance is zero."** The identity $\sigma_E^2 = \kB T^2 C_V$ belongs strictly to the canonical ensemble on a heat bath. An isolated ideal gas still has $C_V = \tfrac32 N\kB$ when heated; you simply cannot measure it from variance without a bath. See <LessonLink id="18.1" anchor="ensembles-and-n">ensembles and large N</LessonLink>.
+- **"A dye front that moves $1\,\mathrm{cm}$ in one day moves $4\,\mathrm{cm}$ in four days."** Diffusion has no steady speed: fronts scale as $\sqrt{Dt}$, so four times as long moves the colour only twice as far ($2\,\mathrm{cm}$). See <LessonLink id="18.1" anchor="spreading-fronts">spreading fronts</LessonLink>.
+- **"$D = \ell^2/(2\tau)$ holds whenever steps have fixed length $\ell$, duration $\tau$, and zero drift."** That formula requires *independent* steps. With step persistence $q$, velocity memory inflates $D$ by $(1 + q)/(1 - q)$ ($19\times$ at $q = 0.9$). See <LessonLink id="18.1" anchor="memory-green-kubo">memory and Green–Kubo</LessonLink>.
+- **"Pumping out half the gas halves its viscosity."** Dilute-gas viscosity is momentum transport across layers, not rubbing: halving $n$ doubles $\lambda = 1/(\sqrt{2}\,n\sigma)$, so $n\lambda$ cancels and $\eta$ stays flat across decades of pressure until $\lambda \sim L$. See <LessonLink id="18.1" anchor="transport-trio">why viscosity is pressure-independent</LessonLink>.
+- **"Heating air lowers its viscosity, just like heating honey."** Liquids soften on heating as molecules escape cages; dilute gases transport momentum faster at higher $\bar v \propto \sqrt{T}$, so gas viscosity *increases* with temperature. See <LessonLink id="18.1" anchor="transport-trio">temperature scaling of gas viscosity</LessonLink>.
+
+## How to solve
+
+1. **Canonical fluctuation problems:** confirm the system is on a heat bath (not isolated), then use $C_V = \sigma_E^2/(\kB T^2)$ and $\sigma_E/U = \sqrt{\kB T^2 C_V}/U \propto N^{-1/2}$. Keep sample spread $\sigma_E$ distinct from the standard error of the mean $\sigma_E/\sqrt{n}$.
+2. **Diffusion and spreading problems:** check the dimension ($2Dt$ in 1D, $6Dt$ in 3D). Use $x_{\mathrm{rms}} = \sqrt{2Dt}$ and $t \approx L^2/(2D)$ for scaling; on log–log MSD data, fit only the late-time slope-$1$ regime ($t \gg \tau_c$) with a free intercept, or apply Green–Kubo $D = \int_0^\infty C(s)\,\mathrm{d}s$ (for persistent walks, multiply $\ell^2/(2\tau)$ by $(1 + q)/(1 - q)$).
+3. **Brownian motion and Perrin problems:** compute $\zeta = 6\pi\eta a$, then $D = \kB T/\zeta$ (independent of bead mass), or invert measured $D$ via $N_A = RT/(6\pi\eta a D)$.
+4. **Dilute-gas transport problems:** compute $n = P/(\kB T)$, $\sigma = \pi d^2$, $\bar v = \sqrt{8\kB T/(\pi m)}$, $\lambda = 1/(\sqrt{2}\,n\sigma)$, and $\nu = \bar v/\lambda$. Always check $\mathrm{Kn} = \lambda/L \ll 1$ and $n d^3 \ll 1$ before applying $D \approx \tfrac13\bar v\lambda$, $\eta \approx m\bar v/(3\sqrt{2}\,\sigma)$, or $\kappa \approx c_v\bar v/(3\sqrt{2}\,\sigma)$, and remember these are order-of-magnitude estimates.
+5. **Check limits and units:** verify $[D] = \mathrm{m^2\,s^{-1}}$, $[\eta] = \mathrm{Pa\,s}$, $[\kappa] = \mathrm{W\,m^{-1}\,K^{-1}}$, $[\lambda] = \mathrm{m}$, and dimensionless $\mathrm{Kn}$.
+
+## Checklist before an exam
+
+- I can compute $C_V$ from canonical energy fluctuations $\sigma_E^2 = \kB T^2 C_V$ and explain why a longer run sharpens the measurement without shrinking $\sigma_E$.
+- I can derive $\sigma_E/\langle E\rangle \propto N^{-1/2}$ from extensivity and reconcile macroscopic ensemble equivalence with the fact that $\sigma_E^2 = 0$ in a microcanonical system.
+- I can derive $\partial_t P = D\,\partial_x^2 P$ with $D = \ell^2/(2\tau)$ and Fick's law from the random-walk master equation, state both hypotheses, and explain what correlated steps break.
+- I can use the Gaussian Green's function to predict $\langle x^2\rangle = 2Dt$ and $\sqrt{t}$ front advance, and distinguish ballistic (slope $2$) from diffusive (slope $1$) spreading on a log–log MSD plot.
+- I can compare MSD slope, histogram Gaussian fit, and Green–Kubo velocity integral estimates of $D$ using batch error bars to judge consistency.
+- I can estimate $\lambda$, $\nu$, $D$, $\eta$, and $\kappa$ for a dilute hard-sphere gas and explain physically why $\eta$ and $\kappa$ are independent of pressure and increase as $\sqrt{T}$.
+- I can state the local-equilibrium assumption and use the Knudsen number $\mathrm{Kn} = \lambda/L$ to determine when continuum transport theory fails.
+- I can derive $D = \kB T/\zeta$ from sedimentation equilibrium and combine it with Stokes drag $\zeta = 6\pi\eta a$ to extract $N_A$ from Brownian displacements.
