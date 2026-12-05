@@ -445,7 +445,78 @@ export const chapters: Chapter[] = [
   },
   planned(16, 'advanced', 'Thermal radiation and the heat capacity of solids', 'קרינה תרמית וקיבול החום של מוצקים'),
   planned(17, 'advanced', 'Quantum gases', 'גזים קוונטיים'),
-  planned(18, 'advanced', 'Fluctuations and transport', 'פלוקטואציות והובלה'),
+  {
+    n: 18,
+    part: 'advanced',
+    title: { en: 'Fluctuations and transport', he: 'פלוקטואציות והובלה' },
+    lessons: [
+      {
+        id: '18.1',
+        title: {
+          en: 'Fluctuations and transport: the noise that carries heat',
+          he: 'פלוקטואציות והובלה: הרעש הנושא חום',
+        },
+        objectives: [
+          {
+            id: 'OBJ-18.1-1',
+            text: {
+              en: 'Use Var(E) = k_B T² C_V to measure a heat capacity from the energy fluctuations of canonical samples alone, and explain why a longer run measures the fluctuation more precisely but never makes it smaller.',
+              he: `להשתמש ב-${f('Var(E) = k_B T² C_V')} כדי למדוד קיבול חום מתוך פלוקטואציות האנרגיה של דגימות קנוניות בלבד, ולהסביר מדוע הרצה ארוכה יותר מודדת את הפלוקטואציה בדיוק גבוה יותר אך לעולם אינה מקטינה אותה.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-2',
+            text: {
+              en: 'Show that σ_E/⟨E⟩ ~ N^(−1/2) follows from Var(E) = k_B T² C_V for any system whose U and C_V are extensive, and explain why canonical and microcanonical descriptions therefore agree for macroscopic N although the identity itself holds only when energy is free to fluctuate.',
+              he: `להראות כי ${f('σ_E/⟨E⟩ ~ N^(−1/2)')} נובע מ-${f('Var(E) = k_B T² C_V')} עבור כל מערכת שבה ${f('U')} ו-${f('C_V')} אקסטנסיביים, ולהסביר מדוע התיאור הקנוני והמיקרו-קנוני מסכימים עבור ${f('N')} מאקרוסקופי אף שהזהות עצמה תקפה רק כשהאנרגיה חופשית להתנודד.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-3',
+            text: {
+              en: 'Derive the diffusion equation ∂P/∂t = D ∂²P/∂x² as the continuum limit of an unbiased random walk, with D = ℓ²/(2τ) in one dimension, stating the hypotheses (independent steps, finite variance) and naming what breaks under correlated steps.',
+              he: `לגזור את משוואת הדיפוזיה ${f('∂P/∂t = D ∂²P/∂x²')} כגבול הרצף של הילוך אקראי בלתי מוטה, עם ${f('D = ℓ²/(2τ)')} בממד אחד, לציין את ההנחות (צעדים בלתי תלויים, שונות סופית) ולזהות מה נשבר בצעדים בעלי מתאם.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-4',
+            text: {
+              en: 'Use the Green’s function P(x, t) = (4π D t)^(−1/2) exp(−x²/(4 D t)) to predict ⟨x²⟩ = 2 D t and the √t advance of a diffusion front, and distinguish diffusive spreading (slope 1 on a log–log MSD plot) from ballistic spreading (slope 2).',
+              he: `להשתמש בפונקציית גרין ${f('P(x, t) = (4π D t)^(−1/2) exp(−x²/(4 D t))')} כדי לחזות ${f('⟨x²⟩ = 2 D t')} ואת התקדמות חזית הדיפוזיה כמו ${f('√t')}, ולהבחין בין התפשטות דיפוזיבית (שיפוע ${f('1')} בגרף לוג–לוג של ${f('⟨x²⟩')}) לבין התפשטות בליסטית (שיפוע ${f('2')}).`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-5',
+            text: {
+              en: 'Measure D three independent ways — the slope of the mean squared displacement, a Green’s-function fit to the histogram, and the integral of the velocity autocorrelation (Green–Kubo) — quote each as value ± error, and judge whether they are consistent.',
+              he: `למדוד את ${f('D')} בשלוש דרכים בלתי תלויות — שיפוע ההעתק הריבועי הממוצע, התאמת פונקציית גרין להיסטוגרמה ואינטגרל המתאם העצמי של המהירות (גרין–קובו) — לדווח על כל אחת כערך עם פס שגיאה ולשפוט אם הן עקביות.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-6',
+            text: {
+              en: 'Estimate the mean free path λ = 1/(√2 n σ), the collision rate, and the transport trio D ~ (1/3) v̄ λ, η ~ (1/3) n m v̄ λ, κ ~ (1/3) n c_v v̄ λ as order-of-magnitude estimates, and explain why the viscosity of a dilute gas does not depend on its density.',
+              he: `להעריך את המהלך החופשי הממוצע ${f('λ = 1/(√2 n σ)')}, את קצב ההתנגשויות ואת שלישיית ההובלה ${f('D ~ (1/3) v̄ λ')}, ${f('η ~ (1/3) n m v̄ λ')} ו-${f('κ ~ (1/3) n c_v v̄ λ')} כהערכות סדר גודל, ולהסביר מדוע צמיגותו של גז דליל אינה תלויה בצפיפותו.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-7',
+            text: {
+              en: 'State the local-equilibrium assumption behind every transport coefficient, and identify when it fails (temperature or flow speed changing appreciably over a mean free path, Knudsen number λ/L not small).',
+              he: `לנסח את הנחת שיווי המשקל המקומי העומדת מאחורי כל מקדם הובלה, ולזהות מתי היא נכשלת (כשהטמפרטורה או מהירות הזרימה משתנות במידה ניכרת על פני מהלך חופשי ממוצע, כלומר מספר קנודסן ${f('λ/L')} אינו קטן).`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-8',
+            text: {
+              en: 'Derive the Einstein relation D = k_B T / ζ from the balance of drift and diffusion in sedimentation equilibrium, and use it with Stokes drag ζ = 6π η a to obtain Avogadro’s number from the Brownian motion of a bead.',
+              he: `לגזור את יחס איינשטיין ${f('D = k_B T / ζ')} מאיזון סחיפה ודיפוזיה בשיווי משקל שיקוע, ולהשתמש בו יחד עם גרר סטוקס ${f('ζ = 6π η a')} כדי להסיק את מספר אבוגדרו מתנועה בראונית של כדורית.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 /** "4.1" → "4-1", the lesson's path segment. */

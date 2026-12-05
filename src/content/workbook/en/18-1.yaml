@@ -1,0 +1,562 @@
+# Lesson 18.1 workbook: fluctuations, diffusion, Green–Kubo memory, kinetic transport,
+# local equilibrium, and Brownian motion / Einstein relation.
+# Includes all 8 ThermoLab module 18 problems (Problems 1–8) plus 2 conceptual diagnostic
+# problems (W-18.1-01 and W-18.1-04), giving 10 practice problems (3 qualitative: true).
+# Numerical values verified against src/physics/transport.ts, NIST 300 K correlations
+# (18-gas-transport.csv), Perrin 1909 Series 1 (18-perrin-projections.csv), and exact SI 2019
+# constants: k_B = 1.380649e-23 J/K, N_A = 6.02214076e23 mol^-1, R = 8.31446 J/(mol K),
+# m_u = 1.660539e-27 kg.
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Problem Set 9, Problems 3–5
+# (Thermal Noise in Circuits I–III) and Problem Set 7, Problem 4 (Torsional Pendulum),
+# downloaded and read on 2026-12-05.
+lang: en
+lesson: '18.1'
+practice:
+  - id: W-18.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-18.1-1, OBJ-18.1-2, OBJ-18.1-4, OBJ-18.1-6]
+    prompt: >-
+      Diagnosing four classic misconceptions on fluctuations and transport. Decide whether each statement is true or false, identify the error in every false statement, and name the scaling law or experiment that refutes it:
+      (a) "The energy fluctuations seen in a canonical Monte Carlo simulation are numerical noise; running the simulation ten times longer shrinks the standard deviation $\sigma_E$ by $\sqrt{10}$."
+      (b) "Doubling the number $N$ of independent two-level systems on a heat bath halves the relative energy fluctuation $\sigma_E/\langle E\rangle$."
+      (c) "A dye layer at the bottom of a tall jar of set gelatin has diffused $1\,\mathrm{cm}$ upward after one day, so after four days the dye front will reach $4\,\mathrm{cm}$."
+      (d) "Pumping half of a dilute gas out of a sealed container at fixed temperature halves the gas's viscosity, because half as many molecules are available to transfer momentum."
+    answer: >-
+      All four are false. (a) $\sigma_E = \sqrt{\kB T^2 C_V}$ is a physical property of the system on its bath; a longer run shrinks the standard error of the estimated mean $\langle E\rangle$ (and measures $\sigma_E$ more precisely), never $\sigma_E$ itself. (b) $\sigma_E/\langle E\rangle \propto N^{-1/2}$, so doubling $N$ divides it by $\sqrt{2}$, not $2$. (c) Diffusion spreads as $\sqrt{Dt}$, so four times the time moves the front twice as far, to $2\,\mathrm{cm}$. (d) In a dilute gas $\eta \approx m\bar v/(3\sqrt{2}\,\sigma)$ is independent of density: halving $n$ doubles the mean free path $\lambda$, and the two factors cancel.
+    solution:
+      - kind: law
+        text: >-
+          Four core laws of module 18: canonical energy variance $\sigma_E^2 = \kB T^2 C_V$; extensivity scaling $\sigma_E/\langle E\rangle \propto N^{-1/2}$; diffusive spreading $x_{\mathrm{front}} \propto \sqrt{Dt}$; and dilute-gas viscosity $\eta \approx \tfrac13 n m \bar v \lambda = m\bar v/(3\sqrt{2}\,\sigma)$ with $\lambda = 1/(\sqrt{2}\,n\sigma)$.
+      - kind: reasoning
+        text: >-
+          (a) False. A longer run increases the sample size $M$, which shrinks the statistical uncertainty of the estimated mean ($\sigma_E/\sqrt{M}$) and pins down $\sigma_E$ more tightly, but the true energy spread $\sigma_E = \sqrt{\kB T^2 C_V}$ is fixed by the material's heat capacity at temperature $T$. In the laboratory, increasing samples a thousandfold (from $10^2$ to $10^5$) leaves $\sigma_E$ steady near $8.80\,\Delta$ while shrinking the uncertainty of $\langle E\rangle$ by $30\times$.
+          (b) False. Because energies of independent subsystems add, $\langle E\rangle \propto N$ while variances add linearly ($\sigma_E^2 \propto N$, so $\sigma_E \propto \sqrt{N}$). Therefore $\sigma_E/\langle E\rangle \propto N^{-1/2}$: doubling $N$ reduces the relative fluctuation by $\sqrt{2}$ (quadrupling $N$ is required to halve it).
+      - kind: reasoning
+        text: >-
+          (c) False. The diffusion equation $\partial_t c = D\,\partial_x^2 c$ contains no velocity scale, only $D$ with units $\mathrm{m^2\,s^{-1}}$. Every contour of a step profile $c(x,t)/c_0 = \tfrac12\,\mathrm{erfc}(x/(2\sqrt{Dt}))$ sits at a fixed multiple of $\sqrt{Dt}$, so $4\times$ the time gives $\sqrt{4} = 2\times$ the height ($2\,\mathrm{cm}$, not $4\,\mathrm{cm}$). Gelatin suppresses bulk convection so pure diffusion is observed.
+          (d) False. Halving the number density $n$ halves the number of momentum carriers, but simultaneously doubles the mean free path $\lambda = 1/(\sqrt{2}\,n\sigma)$ so each molecule brings momentum from twice as far across the shear gradient. The product $n\lambda$ is constant, leaving $\eta$ unchanged — predicted by Maxwell in 1860, confirmed by his swinging-disc experiment in 1866, and seen in NIST data where a tenfold density jump ($0.1 \to 1\,\mathrm{MPa}$) shifts $\mathrm{N}_2$ viscosity by only $0.69\%$.
+      - kind: limit
+        text: >-
+          Statement (d) eventually breaks down at the two ends of the dilute regime: at very low pressure when $\lambda$ reaches the container size ($\mathrm{Kn} = \lambda/L \gtrsim 1$, where drag falls linearly with $P$), and at high pressure ($P \gtrsim 1\,\mathrm{MPa}$, where finite molecular volume makes the gas dense and $\eta$ rises with $P$).
+      - kind: result
+        text: >-
+          (a) False — $\sigma_E = \sqrt{\kB T^2 C_V}$ is fixed; longer runs only sharpen its estimate. (b) False — falls by $\sqrt{2}$, not $2$. (c) False — reaches $2\,\mathrm{cm}$, because fronts advance as $\sqrt{t}$. (d) False — dilute-gas viscosity stays constant because $n\lambda$ is independent of $n$.
+
+  - id: W-18.1-02
+    level: basic
+    objectives: [OBJ-18.1-1, OBJ-18.1-2]
+    prompt: >-
+      The noise is a heat capacity.
+      (a) Starting from $Z = \sum_s e^{-\beta E_s}$, show that $\langle E\rangle = -\partial\ln Z/\partial\beta$ and $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2$, and hence that $\sigma_E^2 = \kB T^2 C_V$.
+      (b) For $N$ atoms of a monatomic ideal gas drawn from the canonical distribution, each velocity component is Gaussian with variance $\kB T/m$. Compute $\sigma_E^2$ directly, without using (a), and show that it gives $C_V = \tfrac32 N\kB$. If every sample's net momentum is set to zero before its energy is recorded, what does the same calculation give, and why?
+      (c) For $N$ independent two-level systems with gap $\Delta$, show that $\sigma_E^2 = N\Delta^2 p(1 - p)$ with $p = 1/(e^{\Delta/(\kB T)} + 1)$, and that it reproduces module 12's Schottky heat capacity.
+      (d) Show that $\sigma_E/\langle E\rangle = \sqrt{(1 - p)/(Np)}$ for the systems of (c). Evaluate it at $\kB T = \Delta$ for $N = 100$ and for a mole ($N = N_A$).
+      (e) A gas drawn microcanonically has no energy fluctuation at all, so (a) would assign it $C_V = 0$. Explain what is wrong with that conclusion, and why it does not contradict the statement that canonical and microcanonical descriptions agree for a mole of gas.
+    answer: >-
+      (a) Differentiating $\ln Z$ once and twice with respect to $\beta = (\kB T)^{-1}$ gives $-\langle E\rangle$ and $\langle E^2\rangle - \langle E\rangle^2 = -\partial U/\partial\beta = \kB T^2 C_V$. (b) Each of $3N$ quadratic terms $\tfrac12 m v_\alpha^2$ has variance $\tfrac12(\kB T)^2$, giving $\sigma_E^2 = \tfrac32 N(\kB T)^2$ and $C_V = \tfrac32 N\kB$; zeroing net momentum freezes $3$ center-of-mass degrees of freedom, leaving $C_V = \tfrac32(N - 1)\kB$. (c) Each system is Bernoulli with energy $0$ or $\Delta$, so $\sigma_E^2 = N\Delta^2 p(1-p)$ and $C_V = N\kB(\Delta/(\kB T))^2 e^{\Delta/(\kB T)}/(e^{\Delta/(\kB T)} + 1)^2$. (d) At $\kB T = \Delta$, $(1-p)/p = e$, giving $\sigma_E/\langle E\rangle = \sqrt{e/N} = 0.165$ for $N = 100$ and $2.12 \times 10^{-12}$ for $N = N_A$. (e) $\sigma_E^2 = \kB T^2 C_V$ is strictly a canonical identity; ensembles agree on thermodynamic averages for large $N$ because $\sigma_E/\langle E\rangle \sim N^{-1/2} \to 0$, even though fluctuations themselves depend on the ensemble.
+    solution:
+      - kind: given
+        text: >-
+          Canonical partition function $Z = \sum_s e^{-\beta E_s}$ with $\beta = (\kB T)^{-1}$; $N$ monatomic ideal-gas atoms with $v_\alpha \sim \mathcal{N}(0, \kB T/m)$; $N$ independent two-level systems with energies $\{0, \Delta\}$; $N_A = 6.02214076 \times 10^{23}\,\mathrm{mol^{-1}}$.
+      - kind: law
+        text: >-
+          Canonical probability $p_s = e^{-\beta E_s}/Z$; heat capacity at constant volume $C_V = (\partial U/\partial T)_{V,N}$; additivity of variances for independent random variables.
+      - kind: manipulation
+        text: >-
+          (a) First derivative: $\frac{\partial\ln Z}{\partial\beta} = \frac{1}{Z}\sum_s (-E_s)e^{-\beta E_s} = -\langle E\rangle = -U$. Second derivative: $\frac{\partial^2\ln Z}{\partial\beta^2} = -\frac{\partial}{\partial\beta}\!\left(\frac{1}{Z}\sum_s E_s e^{-\beta E_s}\right) = \frac{1}{Z}\sum_s E_s^2 e^{-\beta E_s} - \left(\frac{1}{Z}\sum_s E_s e^{-\beta E_s}\right)^2 = \langle E^2\rangle - \langle E\rangle^2 = \sigma_E^2$. Meanwhile, $\frac{\partial^2\ln Z}{\partial\beta^2} = -\frac{\partial U}{\partial\beta} = -\frac{\partial U}{\partial T}\frac{\mathrm{d}T}{\mathrm{d}\beta}$. Since $\frac{\mathrm{d}\beta}{\mathrm{d}T} = -\frac{1}{\kB T^2}$, we get $\frac{\mathrm{d}T}{\mathrm{d}\beta} = -\kB T^2$ and therefore $\sigma_E^2 = \kB T^2 C_V$.
+      - kind: manipulation
+        text: >-
+          (b) Write each velocity component as $v_\alpha = \sqrt{\kB T/m}\,z$ with $z \sim \mathcal{N}(0,1)$, for which $\langle z^2\rangle = 1$ and $\langle z^4\rangle = 3$. One quadratic term $\varepsilon = \tfrac12 m v_\alpha^2 = \tfrac12\kB T z^2$ has $\mathrm{Var}(\varepsilon) = (\tfrac12\kB T)^2(\langle z^4\rangle - \langle z^2\rangle^2) = \tfrac14(\kB T)^2(3 - 1) = \tfrac12(\kB T)^2$. Summing $3N$ independent components gives $\sigma_E^2 = 3N \cdot \tfrac12(\kB T)^2 = \tfrac32 N(\kB T)^2$, so $C_V = \sigma_E^2/(\kB T^2) = \tfrac32 N\kB$. Setting net momentum to zero subtracts the sample mean $\bar v_\alpha$ along each of the $3$ axes; by an orthogonal change of coordinates to center-of-mass plus $N - 1$ relative velocities per axis, $3$ quadratic modes are frozen, leaving $3(N - 1)$ independent Gaussian modes with $\sigma_E^2 = \tfrac32(N - 1)(\kB T)^2$ and $C_V = \tfrac32(N - 1)\kB$.
+      - kind: manipulation
+        text: >-
+          (c) One two-level system has excited-state probability $p = e^{-\beta\Delta}/(1 + e^{-\beta\Delta}) = 1/(e^{\Delta/(\kB T)} + 1)$, mean $\langle\varepsilon\rangle = p\Delta$, and variance $\langle\varepsilon^2\rangle - \langle\varepsilon\rangle^2 = p\Delta^2 - (p\Delta)^2 = \Delta^2 p(1 - p)$. For $N$ independent copies, $\sigma_E^2 = N\Delta^2 p(1 - p)$. With $x = \Delta/(\kB T)$, $p(1 - p) = e^x/(e^x + 1)^2$, so $C_V = \sigma_E^2/(\kB T^2) = N\kB x^2 e^x/(e^x + 1)^2$, matching module 12's Schottky formula. (d) Dividing $\sigma_E = \Delta\sqrt{Np(1 - p)}$ by $\langle E\rangle = Np\Delta$ cancels $\Delta$ and yields $\sigma_E/\langle E\rangle = \sqrt{(1 - p)/(Np)}$.
+      - kind: formula
+        text: >-
+          $\sigma_E^2 = \kB T^2 C_V \qquad C_V^{\mathrm{Schottky}} = N\kB\left(\dfrac{\Delta}{\kB T}\right)^2 \dfrac{e^{\Delta/(\kB T)}}{(e^{\Delta/(\kB T)} + 1)^2} \qquad \dfrac{\sigma_E}{\langle E\rangle} = \sqrt{\dfrac{1 - p}{Np}}$
+      - kind: limit
+        text: >-
+          For the two-level system as $T \to 0$ ($x \to \infty$), $p \approx e^{-x} \to 0$ so $C_V \to 0$ exponentially while $\sigma_E/\langle E\rangle \approx e^{x/2}/\sqrt{N}$ grows large because excited particles become rare Poisson events. As $T \to \infty$ ($x \to 0$), $p \to \tfrac12$, $C_V \propto T^{-2} \to 0$, and $\sigma_E/\langle E\rangle \to N^{-1/2}$.
+      - kind: units
+        text: >-
+          $[\kB T^2 C_V] = (\mathrm{J\,K^{-1}})\,\mathrm{K^2}\,(\mathrm{J\,K^{-1}}) = \mathrm{J^2} = [\sigma_E^2]$; $\sigma_E/\langle E\rangle$ is dimensionless.
+      - kind: substitution
+        text: >-
+          (d) At $\kB T = \Delta$ ($x = 1$), $p = 1/(e + 1) = 0.26894$, and $(1 - p)/p = e = 2.71828$, so $\sqrt{(1 - p)/p} = \sqrt{e} = 1.64872$. For $N = 100$: $\sigma_E/\langle E\rangle = 1.64872/10 = 0.1649 \approx 0.165$ ($16.5\%$). For one mole ($N = 6.02214 \times 10^{23}$, $\sqrt{N_A} = 7.76025 \times 10^{11}$): $\sigma_E/\langle E\rangle = 1.64872/(7.76025 \times 10^{11}) = 2.125 \times 10^{-12} \approx 2.12 \times 10^{-12}$.
+      - kind: reasoning
+        text: >-
+          (e) The formula $\sigma_E^2 = \kB T^2 C_V$ uses the canonical distribution $p_s \propto e^{-\beta E_s}$ of a system exchanging energy with a heat bath; applying it to a microcanonical system (where the wall forbids energy exchange so $\sigma_E^2 \equiv 0$) misuses an identity outside its ensemble. This does not contradict ensemble equivalence for a mole of gas: equivalence says that for macroscopic $N$ the canonical distribution is so sharp ($\sigma_E/\langle E\rangle \sim 10^{-12}$) that mean thermodynamic properties ($U$, $P$, $S$, $C_V$) match the microcanonical ones, even though fluctuations about the mean depend on which boundary constraints are imposed.
+      - kind: result
+        text: >-
+          (a) $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2 = \kB T^2 C_V$. (b) $C_V = \tfrac32 N\kB$, dropping to $\tfrac32(N - 1)\kB$ when net momentum is zeroed. (c) $\sigma_E^2 = N\Delta^2 p(1 - p)$ reproduces the Schottky $C_V$. (d) At $\kB T = \Delta$, $\sigma_E/\langle E\rangle = 0.165$ ($N = 100$) and $2.12 \times 10^{-12}$ ($N = N_A$). (e) Fluctuation identities are ensemble-specific, whereas thermodynamic averages agree for macroscopic $N$ because $\sigma_E/\langle E\rangle \propto N^{-1/2} \to 0$.
+
+  - id: W-18.1-03
+    level: basic
+    objectives: [OBJ-18.1-3, OBJ-18.1-4]
+    prompt: >-
+      From random walk to the diffusion equation.
+      (a) A walker steps $\pm\ell$ with equal probability every $\tau$. Write the master equation for $P(x, t)$ and, by expanding both sides, derive $\partial_t P = D\,\partial_x^2 P$ with $D = \ell^2/(2\tau)$. State the order of the terms you neglect and the limit in which they vanish.
+      (b) Verify by substitution that $P(x,t) = (4\pi Dt)^{-1/2} e^{-x^2/(4Dt)}$ solves the diffusion equation, that it stays normalised, and that its variance is $2Dt$.
+      (c) On a lattice of spacing $\ell$, derive Fick's law $j = -D\,\partial n/\partial x$ by counting walkers crossing a plane between two sites in one step. Explain why there is a net flux down the gradient although no force acts on any walker.
+      (d) Show that a step distribution with zero mean and variance $\langle s^2\rangle$ gives $D = \langle s^2\rangle/(2\tau)$. What happens to the derivation for steps drawn from a Cauchy distribution, and what would you expect a cloud of such walkers to look like?
+      (e) Oxygen in water has $D \approx 2 \times 10^{-9}\,\mathrm{m^2\,s^{-1}}$. Estimate the time for it to diffuse across a cell $10\,\mu\mathrm{m}$ wide, across $1\,\mathrm{mm}$ of tissue, and across $1\,\mathrm{m}$. What does this say about the size of an animal that could do without a circulation?
+    answer: >-
+      (a) $P(x,t+\tau) = \tfrac12 P(x-\ell,t) + \tfrac12 P(x+\ell,t)$ expands to $\partial_t P = D\,\partial_x^2 P$ with $D = \ell^2/(2\tau)$, neglecting $O(\tau\,\partial_t^2 P)$ and $O((\ell^4/\tau)\,\partial_x^4 P) = O(D\ell^2\,\partial_x^4 P)$, which vanish as $\ell, \tau \to 0$ with $D$ fixed. (b) Both $\partial_t P$ and $D\,\partial_x^2 P$ equal $P[x^2/(4Dt^2) - 1/(2t)]$; $\int P\,\mathrm{d}x = 1$ and $\int x^2 P\,\mathrm{d}x = 2Dt$. (c) $j = \tfrac{\ell}{2\tau}[n(x-\ell/2) - n(x+\ell/2)] \approx -D\,\partial n/\partial x$; net flow arises because more walkers sit on the denser side, not from any force. (d) $D = \langle s^2\rangle/(2\tau)$; for Cauchy steps $\langle s^2\rangle = \infty$, the expansion fails, and the cloud spreads linearly in $t$ with heavy $x^{-2}$ tails dominated by rare giant jumps. (e) $t \approx L^2/(2D)$ gives $0.025\,\mathrm{s}$ ($10\,\mu\mathrm{m}$), $250\,\mathrm{s} \approx 4.2\,\mathrm{min}$ ($1\,\mathrm{mm}$), and $2.5 \times 10^8\,\mathrm{s} \approx 8\,\mathrm{yr}$ ($1\,\mathrm{m}$): animals thicker than roughly $1\,\mathrm{mm}$ need convective circulation.
+    solution:
+      - kind: given
+        text: >-
+          1D unbiased random walk with step $\pm\ell$ every $\tau$; Gaussian kernel $P(x,t) = (4\pi Dt)^{-1/2}e^{-x^2/(4Dt)}$; $\int_0^\infty e^{-u^2}\,\mathrm{d}u = \sqrt{\pi}/2$; oxygen in water $D \approx 2 \times 10^{-9}\,\mathrm{m^2\,s^{-1}}$, distances $L = 10\,\mu\mathrm{m}, 1\,\mathrm{mm}, 1\,\mathrm{m}$.
+      - kind: law
+        text: >-
+          Master equation for independent steps; Taylor expansion in the diffusive scaling limit; Fick's first law $j = -D\,\partial n/\partial x$; diffusive time scale $t \approx L^2/(2D)$.
+      - kind: manipulation
+        text: >-
+          (a) Master equation: $P(x, t + \tau) = \tfrac12 P(x - \ell, t) + \tfrac12 P(x + \ell, t)$. Expanding both sides: $P + \tau\,\partial_t P + \tfrac12\tau^2\,\partial_t^2 P + O(\tau^3) = P + \tfrac12\ell^2\,\partial_x^2 P + \tfrac{1}{24}\ell^4\,\partial_x^4 P + O(\ell^6)$, where odd spatial derivatives cancel because left and right steps have equal probability. Subtracting $P$ and dividing by $\tau$ gives $\partial_t P + O(\tau\,\partial_t^2 P) = \frac{\ell^2}{2\tau}\,\partial_x^2 P + O\big(\frac{\ell^4}{\tau}\,\partial_x^4 P\big)$. Taking $\ell \to 0$ and $\tau \to 0$ while holding $D = \ell^2/(2\tau)$ fixed sends $\tau \to 0$ and $\ell^4/\tau = 2D\ell^2 \to 0$, leaving $\partial_t P = D\,\partial_x^2 P$.
+      - kind: manipulation
+        text: >-
+          (b) Differentiating $P(x,t) = (4\pi Dt)^{-1/2}e^{-x^2/(4Dt)}$: $\partial_t P = P\left(-\frac{1}{2t} + \frac{x^2}{4Dt^2}\right)$, while $\partial_x P = -\frac{x}{2Dt}P$ and $\partial_x^2 P = P\left(-\frac{1}{2Dt} + \frac{x^2}{4D^2 t^2}\right)$, so $D\,\partial_x^2 P = \partial_t P$. Substituting $u = x/\sqrt{4Dt}$ ($\mathrm{d}x = \sqrt{4Dt}\,\mathrm{d}u$) gives $\int_{-\infty}^\infty P(x,t)\,\mathrm{d}x = \frac{1}{\sqrt{\pi}}\int_{-\infty}^\infty e^{-u^2}\,\mathrm{d}u = 1$ for all $t > 0$. Integrating by parts, $\int_{-\infty}^\infty u^2 e^{-u^2}\,\mathrm{d}u = \tfrac12\sqrt{\pi}$, so $\langle x^2\rangle = \frac{4Dt}{\sqrt{\pi}}\int_{-\infty}^\infty u^2 e^{-u^2}\,\mathrm{d}u = 2Dt$.
+      - kind: manipulation
+        text: >-
+          (c) Place a plane at $x$ midway between sites at $x - \ell/2$ and $x + \ell/2$, holding $\ell\,n(x - \ell/2)$ and $\ell\,n(x + \ell/2)$ walkers respectively. In time $\tau$, half the walkers on the left cross right and half on the right cross left, so the net rightward flux is $j = \frac{1}{\tau}\left[\tfrac12\ell\,n(x - \ell/2) - \tfrac12\ell\,n(x + \ell/2)\right] = \frac{\ell}{2\tau}\left(-\ell\,\frac{\partial n}{\partial x} + O(\ell^3)\right) = -\frac{\ell^2}{2\tau}\frac{\partial n}{\partial x} = -D\frac{\partial n}{\partial x}$. No force pushes any walker; each jumps left or right symmetrically, and the net current is purely statistical because more walkers occupy the denser side.
+      - kind: manipulation
+        text: >-
+          (d) For a general step density $w(s)$ with $\int w(s)\,\mathrm{d}s = 1$, $\langle s\rangle = 0$, and $\langle s^2\rangle < \infty$: $P(x, t + \tau) = \int P(x - s, t)w(s)\,\mathrm{d}s = \int [P - s\,\partial_x P + \tfrac12 s^2\,\partial_x^2 P + \ldots]w(s)\,\mathrm{d}s = P + \tfrac12\langle s^2\rangle\,\partial_x^2 P + \ldots$, yielding $D = \langle s^2\rangle/(2\tau)$. For Cauchy steps $w(s) = a/[\pi(s^2 + a^2)]$, the second moment $\langle s^2\rangle$ diverges, so the Taylor expansion breaks down and there is no diffusion equation; the sum of $n$ steps remains Cauchy with width $\propto n \propto t$ (ballistic-like linear width growth) and heavy $P \sim x^{-2}$ power-law tails produced by rare giant jumps (a Lévy flight).
+      - kind: formula
+        text: >-
+          $\dfrac{\partial P}{\partial t} = D\,\dfrac{\partial^2 P}{\partial x^2} \qquad D = \dfrac{\langle s^2\rangle}{2\tau} \qquad j = -D\,\dfrac{\partial n}{\partial x} \qquad t \approx \dfrac{L^2}{2D}$
+      - kind: limit
+        text: >-
+          As $t \to 0^+$, the Green's function narrows to a Dirac delta $\delta(x)$ while keeping unit area; as $t \to \infty$, its peak falls as $(4\pi Dt)^{-1/2}$ and its width grows as $\sqrt{2Dt}$. Because $t \propto L^2$, multiplying distance by $10$ multiplies diffusion time by $100$.
+      - kind: units
+        text: >-
+          $[D] = [\ell^2/\tau] = \mathrm{m^2\,s^{-1}}$; $[j] = (\mathrm{m^2\,s^{-1}})(\mathrm{m^{-3}}/\mathrm{m}) = \mathrm{m^{-2}\,s^{-1}}$ (or $\mathrm{s^{-1}}$ in 1D); $[L^2/(2D)] = \mathrm{m^2}/(\mathrm{m^2\,s^{-1}}) = \mathrm{s}$.
+      - kind: substitution
+        text: >-
+          (e) With $2D = 4 \times 10^{-9}\,\mathrm{m^2\,s^{-1}}$: across $L = 10\,\mu\mathrm{m} = 10^{-5}\,\mathrm{m}$, $t = 10^{-10}/(4 \times 10^{-9}) = 0.025\,\mathrm{s}$; across $L = 1\,\mathrm{mm} = 10^{-3}\,\mathrm{m}$, $t = 10^{-6}/(4 \times 10^{-9}) = 250\,\mathrm{s} \approx 4.2\,\mathrm{min}$; across $L = 1\,\mathrm{m}$, $t = 1/(4 \times 10^{-9}) = 2.5 \times 10^8\,\mathrm{s} \approx 7.9\,\mathrm{yr}$ (about $8\,\mathrm{years}$). Thus organisms without circulatory systems are restricted to millimeter scales or thinner (single cells, flatworms, thin membranes).
+      - kind: result
+        text: >-
+          (a) $\partial_t P = D\,\partial_x^2 P$ with $D = \ell^2/(2\tau)$, neglecting $O(\tau\,\partial_t^2 P)$ and $O(D\ell^2\,\partial_x^4 P)$. (b) Verified: satisfies PDE, normalized to $1$, variance $2Dt$. (c) $j = -D\,\partial n/\partial x$ from pure population imbalance, with no force. (d) $D = \langle s^2\rangle/(2\tau)$; fails for Cauchy steps ($\langle s^2\rangle = \infty$), which give heavy-tailed clouds spreading as $t$. (e) $0.025\,\mathrm{s}$, $250\,\mathrm{s}$ ($\approx 4\,\mathrm{min}$), and $2.5 \times 10^8\,\mathrm{s}$ ($\approx 8\,\mathrm{yr}$); animals larger than $\sim 1\,\mathrm{mm}$ require circulation.
+
+  - id: W-18.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-18.1-3, OBJ-18.1-4, OBJ-18.1-7, OBJ-18.1-8]
+    prompt: >-
+      Memory, confinement, mass cancellation, and local equilibrium. Evaluate each statement as true or false and justify your answer from the physics of this module:
+      (a) "A persistent walker that repeats its previous step with probability $q = 0.9$ still takes steps of $\pm\ell$ every $\tau$, so at long times its diffusion coefficient is still $D = \ell^2/(2\tau)$."
+      (b) "A collisionless ideal gas sealed inside a reflecting box diffuses normally because wall bounces randomize the particles' velocities."
+      (c) "If two spherical beads of the same radius $a$ — one made of plastic, the other of solid gold (ten times denser) — undergo Brownian motion in the same water at temperature $T$, the gold bead has the same diffusion coefficient $D$ as the plastic bead, though it remembers its velocity ten times longer."
+      (d) "Because dilute-gas viscosity does not depend on pressure, Newton's viscous drag law with the same constant $\eta$ applies inside a vacuum chamber at $10^{-4}\,\mathrm{Pa}$."
+    answer: >-
+      (a) False: step correlations violate independence and inflate $D$ to $(\ell^2/(2\tau))(1 + q)/(1 - q) = 19\,\ell^2/(2\tau)$. (b) False: wall reflections reverse velocity so $C(s)$ turns negative, the Green–Kubo integral returns to $0$, and $\langle x^2\rangle$ saturates at $L^2/6$ rather than growing linearly. (c) True: $D = \kB T/(6\pi\eta a)$ is independent of mass $m$; the gold bead has $10\times$ smaller $\langle v_x^2\rangle = \kB T/m$ and $10\times$ longer memory time $\tau_c = m/\zeta$, which cancel in $D = \langle v_x^2\rangle\tau_c$. (d) False: at $10^{-4}\,\mathrm{Pa}$, $\lambda \sim 100\,\mathrm{m} \gg L$, so $\mathrm{Kn} \gg 1$, local equilibrium fails, and drag becomes proportional to pressure.
+    solution:
+      - kind: law
+        text: >-
+          Green–Kubo relation $D = \int_0^\infty \langle v(0)v(s)\rangle\,\mathrm{d}s$ (discrete: $D = \tau[\tfrac12 C(0) + \sum_{k=1}^\infty C(k)]$); Stokes–Einstein relation $D = \kB T/(6\pi\eta a)$ with velocity memory time $\tau_c = m/\zeta$; local-equilibrium criterion $\mathrm{Kn} = \lambda/L \ll 1$.
+      - kind: reasoning
+        text: >-
+          (a) False. The derivation $D = \ell^2/(2\tau)$ requires independent steps. When each step repeats the previous one with probability $q$, the velocity autocorrelation decays as $C(k) = (\ell/\tau)^2 q^k$, and the Green–Kubo geometric sum gives $D = (\ell^2/(2\tau))(1 + q)/(1 - q)$. For $q = 0.9$, $(1 + q)/(1 - q) = 19$, so $D$ is nineteen times larger than $\ell^2/(2\tau)$.
+          (b) False. Specular walls reverse $v_x \to -v_x$ periodically rather than erasing velocity memory through random intermolecular collisions. Consequently $C(s)$ swings sharply negative near one crossing time, making $\int_0^\infty C(s)\,\mathrm{d}s = 0$, and confinement caps $\langle x^2\rangle$ at $L^2/6$. No intermolecular collisions means no diffusion.
+      - kind: reasoning
+        text: >-
+          (c) True. Both Stokes drag $\zeta = 6\pi\eta a$ and the Einstein relation $D = \kB T/\zeta$ depend on radius $a$, viscosity $\eta$, and temperature $T$, never on bead mass $m$. Microscopically, the $10\times$ heavier gold bead has $10\times$ smaller mean-square thermal speed ($\langle v_x^2\rangle = \kB T/m$) and $10\times$ larger inertial memory time ($\tau_c = m/\zeta$); in Green–Kubo $D = \langle v_x^2\rangle\tau_c$, the factor of $10$ cancels identically. (Its faster settling under gravity is a separate drift effect, not a change in $D$.)
+          (d) False. Density independence of $\eta$ relies on local equilibrium ($\mathrm{Kn} = \lambda/L \ll 1$), meaning molecules collide many times across the apparatus. At $10^{-4}\,\mathrm{Pa}$, $\lambda \approx 100\,\mathrm{m}$ vastly exceeds a laboratory chamber ($\mathrm{Kn} \gg 1$), so molecules fly ballistically from wall to wall, continuum viscosity ceases to exist, and surface drag falls in proportion to pressure $P$.
+      - kind: limit
+        text: >-
+          In (a), setting $q \to 0$ restores $D = \ell^2/(2\tau)$ while $q \to 1^-$ sends $D \to \infty$ (pure ballistic flight). In (c), mass enters only on the ultra-short ballistic timescale $t \lesssim \tau_c = m/\zeta$ (tens to hundreds of nanoseconds in water), never in late-time diffusion.
+      - kind: result
+        text: >-
+          (a) False ($D$ is $19\times$ larger for $q = 0.9$). (b) False (box walls cap MSD at $L^2/6$ and give $D = 0$). (c) True (mass cancels identically from $D = \kB T/(6\pi\eta a)$ while $\tau_c = m/\zeta$ scales linearly with mass). (d) False (at $\mathrm{Kn} \gg 1$ local equilibrium fails and drag scales with $P$).
+
+  - id: W-18.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-18.1-5]
+    prompt: >-
+      The diffusion coefficient, three ways. In the laboratory, $10^4$ independent walkers of $1000$ steps are generated with $\ell = 1$ and $\tau = 1$ (exact $D = \ell^2/(2\tau) = 0.5$).
+      (a) In the course's reference run, the three estimators give $D_{\mathrm{msd}} = 0.507 \pm 0.008$, $D_{\mathrm{hist}} = 0.496 \pm 0.014$ (with `lattice=2.0`), and $D_{\mathrm{vacf}} = 0.502 \pm 0.004$. Assess quantitatively whether the three are mutually consistent and consistent with $0.5$.
+      (b) Repeating (a) for $N = 10^2$, $10^3$, and $10^4$ walkers shrinks every error bar as $N^{-1/2}$. Explain why the error bar is computed by splitting the walkers into independent batches rather than taking the formal slope uncertainty from an ordinary least-squares fit of $\langle x^2(t)\rangle$ against $t$.
+      (c) `d_from_histogram` fits the cloud variance across four snapshot times. If you instead estimate $D$ from a single early snapshot at $t = 10\tau$ using `fit_gaussian_variance` divided by $2t$, and compare with a single late snapshot at $t = 1000\tau$, how does the estimate behave, and what is the histogram fit sensitive to that the raw mean squared displacement is not?
+      (d) Now give the walkers persistence $q = 0.9$ (exact $D = 9.5$) and evaluate `d_from_vacf` with the integral cut off at $K = 5, 10, 20, 50, 100$, and $500$ steps. Compute the expected truncated value $D(K)$ analytically and explain both the trend of the value and the trend of its error bar as $K$ increases.
+      (e) Which of the three estimators is the most precise, and why? Give one concrete reason why a less precise estimator is still worth computing.
+    answer: >-
+      (a) All three lie within $0.9\sigma$ of $0.5$ and every pair agrees within $0.7$ combined standard errors ($\sqrt{\sigma_i^2 + \sigma_j^2}$): fully consistent. (b) Successive points of $\langle x^2(t)\rangle$ come from the same walkers and are strongly correlated in time, so naive least-squares residuals grossly underestimate the error; independent walker batches give an honest standard error falling as $N^{-1/2}$. (c) At $t = 10\tau$ the discrete binomial cloud is slightly non-Gaussian (excess kurtosis $-0.2$, coarse lattice relative to $\sigma \approx 3.16\ell$), biasing a single-snapshot Gaussian fit, whereas by $t = 1000\tau$ ($\sigma \approx 31.6\ell$) it matches $0.5$; the histogram fit probes the full distribution shape and binning (plus any early ballistic offset), not just the second moment. (d) $D(K) = 9.5 - 9(0.9)^K$ gives $4.19, 6.36, 8.41, 9.45, 9.50, 9.50$ at $K = 5, 10, 20, 50, 100, 500$: small $K$ underestimates $D$ by truncating the exponential memory tail, while very large $K$ sums zero-signal noise with fewer time origins, making the error bar grow roughly as $\sqrt{K}$. (e) `d_from_vacf` is most precise because it averages over all stationary time origins (and $C(0) = 1$ is noiseless for $\pm 1$ steps); computing MSD and histogram fits remains vital as independent cross-checks against cutoff bias, drift, confinement, or non-Gaussianity.
+    solution:
+      - kind: given
+        text: >-
+          $N = 10^4$ independent walkers, $T = 1000$ steps, $\ell = 1$, $\tau = 1$, exact $D_0 = 0.5$; reference estimates $D_{\mathrm{msd}} = 0.507 \pm 0.008$, $D_{\mathrm{hist}} = 0.496 \pm 0.014$, $D_{\mathrm{vacf}} = 0.502 \pm 0.004$; persistent case $q = 0.9$ with exact $D = \tfrac12(1 + q)/(1 - q) = 9.5$ and $C(k) = q^k$.
+      - kind: law
+        text: >-
+          Consistency test $|D_i - D_j| \le 2\sqrt{\sigma_i^2 + \sigma_j^2}$; discrete Green–Kubo trapezoid sum $D(K) = \tau\big[\tfrac12 C(0) + \sum_{k=1}^K C(k)\big]$; batch standard error $\mathrm{SE} = s_{\mathrm{batch}}/\sqrt{B} \propto N^{-1/2}$.
+      - kind: substitution
+        text: >-
+          (a) Against exact $0.5$: $|0.507 - 0.5|/0.008 = 0.88\sigma$, $|0.496 - 0.5|/0.014 = 0.29\sigma$, $|0.502 - 0.5|/0.004 = 0.50\sigma$ — all within $1\sigma$. Pairwise differences versus combined error $\sigma_{ij} = \sqrt{\sigma_i^2 + \sigma_j^2}$: MSD vs histogram $|0.507 - 0.496| = 0.011$ against $\sqrt{0.008^2 + 0.014^2} = 0.0161$ ($0.68\sigma$); MSD vs VACF $|0.507 - 0.502| = 0.005$ against $\sqrt{0.008^2 + 0.004^2} = 0.0089$ ($0.56\sigma$); histogram vs VACF $|0.496 - 0.502| = 0.006$ against $\sqrt{0.014^2 + 0.004^2} = 0.0146$ ($0.41\sigma$). All three agree cleanly.
+      - kind: reasoning
+        text: >-
+          (b) Because batches contain disjoint groups of independent walkers, the batch estimates are truly independent draws whose sample variance scales as $B/N$, giving $\mathrm{SE} \propto N^{-1/2}$ (falling by $\sqrt{10} \approx 3.16$ per decade from $N = 10^2$ to $10^4$). By contrast, points $\langle x^2(t_1)\rangle, \langle x^2(t_2)\rangle, \ldots$ on the same MSD curve share the exact same walkers and cumulative paths, so their fluctuations are heavily correlated across time; treating residuals as independent in ordinary least squares yields an artificially tiny, dishonest error bar.
+          (c) At $t = 10\tau$, the exact position distribution is binomial over only $11$ reachable even sites with $\sigma = \sqrt{10}\,\ell \approx 3.16\ell$ and negative excess kurtosis $-2/10 = -0.2$ (flatter top and truncated tails beyond $\pm 10$). Because `fit_gaussian_variance` matches the shape of the binned density to a Gaussian, it is sensitive to non-Gaussian shape, discreteness, and bin alignment — and a single snapshot divided by $2t$ also inherits any early-time offset (critical for persistent walks) — whereas the raw MSD equals $\langle x^2\rangle = 10\ell^2$ identically even at $t = 10\tau$. By $t = 1000\tau$ ($\sigma = 31.6\ell$, kurtosis $-0.002$), the central limit theorem makes the Gaussian fit accurate.
+      - kind: manipulation
+        text: >-
+          (d) For $q = 0.9$ with $\ell = \tau = 1$, $C(k) = q^k$, so the truncated Green–Kubo integral is $D(K) = \tfrac12 + \sum_{k=1}^K q^k = \tfrac12 + \frac{q(1 - q^K)}{1 - q} = 9.5 - 9(0.9)^K$. Evaluating at the six cutoffs:
+          $K = 5$: $9.5 - 9(0.5905) = 4.19$;
+          $K = 10$: $9.5 - 9(0.3487) = 6.36$;
+          $K = 20$: $9.5 - 9(0.1216) = 8.41$;
+          $K = 50$: $9.5 - 9(0.00515) = 9.45$;
+          $K = 100$: $9.5 - 9(2.66 \times 10^{-5}) = 9.500$;
+          $K = 500$: $9.500$.
+          Thus $D(K)$ rises exponentially toward $9.5$ on the memory scale $\tau_c \sim 1/(1 - q) = 10$ steps, saturating by $K \approx 50$–$100$. Meanwhile the statistical error grows steadily with $K$: beyond $K \approx 50$, true $C(k)$ is negligible, so adding terms up to $K = 500$ adds only random sampling noise (amplified because each lag $k$ has fewer available time origins $T - k$), creating a classic bias–variance trade-off.
+      - kind: reasoning
+        text: >-
+          (e) `d_from_vacf` is the most precise estimator (error $0.004$ vs $0.008$ and $0.014$ for $q = 0$, and $0.06$ vs $0.18$ and $0.37$ for $q = 0.9$) because it exploits time-translation invariance, averaging over all $T - k$ time origins per walker, and for fixed-speed $\pm 1$ steps $C(0) = 1$ carries zero sampling variance. Less precise estimators are still worth computing because they probe completely different features of the data: the histogram fit verifies that the cloud actually has a Gaussian shape (catching heavy tails or multimodal artefacts), and the MSD slope directly confirms late-time slope-$1$ diffusive scaling without needing a cutoff choice $K$ (catching VACF truncation bias or long-time confinement).
+      - kind: result
+        text: >-
+          (a) All three estimators agree within $1\sigma$ of $0.5$ and within $0.7\sigma$ of each other. (b) Batching respects time-correlation along trajectories and gives honest $N^{-1/2}$ errors. (c) Single-snapshot Gaussian fits are sensitive to discrete non-Gaussianity at $t = 10\tau$ and to ballistic offsets. (d) $D(K) = 9.5 - 9(0.9)^K$ climbs from $4.19$ ($K = 5$) to $9.50$ ($K \ge 100$) while noise grows with $K$. (e) `d_from_vacf` is sharpest via time-origin averaging, while MSD and histogram fits guard against cutoff bias and non-Gaussianity.
+
+  - id: W-18.1-06
+    level: mid
+    objectives: [OBJ-18.1-3, OBJ-18.1-4, OBJ-18.1-5]
+    prompt: >-
+      Memory: from ballistic flight to diffusion.
+      (a) A particle's velocity autocorrelation is $C(s) = \langle v^2\rangle e^{-|s|/\tau_c}$. Using $\langle x(t)^2\rangle = 2\int_0^t (t - s)\,C(s)\,\mathrm{d}s$, show that $\langle x(t)^2\rangle = 2\langle v^2\rangle\tau_c\big[t - \tau_c(1 - e^{-t/\tau_c})\big]$. Find its limits for $t \ll \tau_c$ and $t \gg \tau_c$, and identify $D$.
+      (b) Describe $\langle x^2\rangle$ against $t$ on log–log axes and locate the crossover time in terms of $\tau_c$. Where does the crossover sit for a nitrogen molecule at room conditions, using $\nu \approx 5 \times 10^9\,\mathrm{s^{-1}}$?
+      (c) For persistent walkers with $q = 0.9$ and $q = 0.98$ (exact $\langle x_n^2\rangle = \ell^2\big[n(1+q)/(1-q) - 2q(1 - q^n)/(1 - q)^2\big]$), find the step $n$ where the log–log slope falls through $1.5$ and compare it with the memory time $\tau/(1 - q)$.
+      (d) Module 04's gas has no collisions between its particles. Show that in a box of side $L$ the mean squared displacement along one axis settles at $L^2/6$ at long times, by computing $\langle(x - x')^2\rangle$ for two independent positions uniform in $[0, L]$. Explain the negative dip in its velocity autocorrelation measured by `box_gas_trace`.
+      (e) What would the same collisionless gas do in open space? Explain why "no collisions, no diffusion" is true both with and without walls.
+    answer: >-
+      (a) Direct integration yields $\langle x(t)^2\rangle = 2\langle v^2\rangle\tau_c[t - \tau_c(1 - e^{-t/\tau_c})]$; for $t \ll \tau_c$, $\langle x^2\rangle \approx \langle v^2\rangle t^2$ (ballistic, slope $2$); for $t \gg \tau_c$, $\langle x^2\rangle \approx 2Dt$ (diffusive, slope $1$) with $D = \langle v^2\rangle\tau_c$. (b) On log–log axes the slope-$2$ and slope-$1$ asymptotes intersect at $t_\times = 2\tau_c$ (slope reaches $1.5$ at $2.15\,\tau_c$); for $\mathrm{N}_2$ with $\tau_c \sim 1/\nu \approx 0.2\,\mathrm{ns}$, the crossover is at $t_\times \approx 0.4\,\mathrm{ns}$. (c) The log–log slope passes $1.5$ at $n \approx 21$ steps for $q = 0.9$ (vs memory time $10$ steps) and $n \approx 106$ steps for $q = 0.98$ (vs $50$ steps) — about $2.1$ times $\tau/(1 - q)$ in both cases. (d) $\langle(x - x')^2\rangle = 2\,\mathrm{Var}(x) = 2(L^2/12) = L^2/6$; wall reflections invert $v_x \to -v_x$, driving $C(s)$ negative near one crossing time so $\int_0^\infty C(s)\,\mathrm{d}s = 0$. (e) In open space, $C(s) = \langle v_x^2\rangle$ never decays, so $\langle x^2\rangle = \langle v_x^2\rangle t^2$ forever ($D = \infty$); with walls $D = 0$, without walls $D = \infty$ — neither is diffusive.
+    solution:
+      - kind: given
+        text: >-
+          $C(s) = \langle v^2\rangle e^{-|s|/\tau_c}$; nitrogen collision rate $\nu \approx 5 \times 10^9\,\mathrm{s^{-1}}$; persistent walk $q = 0.9$ and $q = 0.98$; collisionless box of side $L$.
+      - kind: law
+        text: >-
+          Double-integral MSD identity $\langle x(t)^2\rangle = 2\int_0^t (t - s)C(s)\,\mathrm{d}s$; Green–Kubo $D = \int_0^\infty C(s)\,\mathrm{d}s$; uniform distribution on $[0, L]$ has $\langle x\rangle = L/2$ and $\langle x^2\rangle = L^2/3$.
+      - kind: manipulation
+        text: >-
+          (a) Split the integral: $\int_0^t t\,e^{-s/\tau_c}\,\mathrm{d}s = t\tau_c(1 - e^{-t/\tau_c})$, and integrating by parts gives $\int_0^t s\,e^{-s/\tau_c}\,\mathrm{d}s = \left[-s\tau_c e^{-s/\tau_c} - \tau_c^2 e^{-s/\tau_c}\right]_0^t = \tau_c^2 - (t\tau_c + \tau_c^2)e^{-t/\tau_c}$. Subtracting cancels the $\pm t\tau_c e^{-t/\tau_c}$ terms, leaving $\tau_c[t - \tau_c(1 - e^{-t/\tau_c})]$. Multiplying by $2\langle v^2\rangle$ proves $\langle x(t)^2\rangle = 2\langle v^2\rangle\tau_c\big[t - \tau_c(1 - e^{-t/\tau_c})\big]$.
+      - kind: limit
+        text: >-
+          Short times ($t \ll \tau_c$): expand $1 - e^{-t/\tau_c} = \frac{t}{\tau_c} - \frac{t^2}{2\tau_c^2} + O(t^3/\tau_c^3)$, so the bracket equals $\frac{t^2}{2\tau_c}$ and $\langle x(t)^2\rangle \approx \langle v^2\rangle t^2$ (ballistic flight, log–log slope $2$). Long times ($t \gg \tau_c$): $e^{-t/\tau_c} \to 0$, giving $\langle x(t)^2\rangle \approx 2\langle v^2\rangle\tau_c(t - \tau_c) \approx 2Dt$ (diffusive spreading, log–log slope $1$) with $D = \langle v^2\rangle\tau_c = \int_0^\infty C(s)\,\mathrm{d}s$.
+      - kind: formula
+        text: >-
+          $\langle x(t)^2\rangle = 2\langle v^2\rangle\tau_c\left[t - \tau_c\left(1 - e^{-t/\tau_c}\right)\right] \qquad D = \langle v^2\rangle\tau_c \qquad t_\times = 2\tau_c \qquad \langle(x - x')^2\rangle_{\mathrm{box}} = \dfrac{L^2}{6}$
+      - kind: substitution
+        text: >-
+          (b) On log–log axes, $\ln\langle x^2\rangle$ rises with slope $2$ along $\langle v^2\rangle t^2$, bends smoothly over, and follows slope $1$ along $2\langle v^2\rangle\tau_c t$. The two asymptotes meet at $\langle v^2\rangle t_\times^2 = 2\langle v^2\rangle\tau_c t_\times$, giving $t_\times = 2\tau_c$ (the instantaneous log–log slope $\alpha(u) = u(1 - e^{-u})/(u - 1 + e^{-u})$ crosses $1.5$ at $u = t/\tau_c = 2.15$). For room-temperature $\mathrm{N}_2$ with $\nu \approx 5 \times 10^9\,\mathrm{s^{-1}}$, $\tau_c \sim 1/\nu \approx 2 \times 10^{-10}\,\mathrm{s} = 0.2\,\mathrm{ns}$, placing the crossover at $t_\times \approx 0.4\,\mathrm{ns}$.
+      - kind: substitution
+        text: >-
+          (c) For the persistent walk, the memory time is $\tau/(1 - q)$ ($10$ steps for $q = 0.9$ and $50$ steps for $q = 0.98$, or $-1/\ln q = 9.49$ and $49.5$ steps). Evaluating the exact log–log slope $n\,\frac{\mathrm{d}}{\mathrm{d}n}\ln\langle x_n^2\rangle$: for $q = 0.9$ it falls through $1.5$ at $n = 21$ steps ($2.1\times$ the memory time $10$); for $q = 0.98$, with $(1+q)/(1-q) = 99$ and $2q/(1-q)^2 = 4900$, at $n = 106$ we have $0.98^{106} = 0.1175$, giving $\langle x_{106}^2\rangle/\ell^2 = 6170$ and slope $1.50$, again $2.1\times$ the memory time $50$.
+      - kind: manipulation
+        text: >-
+          (d) For independent positions $x, x'$ uniform on $[0, L]$: $\langle x\rangle = \langle x'\rangle = L/2$, $\langle x^2\rangle = \langle x'^2\rangle = \frac{1}{L}\int_0^L x^2\,\mathrm{d}x = L^2/3$, and $\langle x x'\rangle = \langle x\rangle\langle x'\rangle = L^2/4$. Hence $\langle(x - x')^2\rangle = \frac{L^2}{3} + \frac{L^2}{3} - 2\cdot\frac{L^2}{4} = \frac{L^2}{6}$ (equivalently $2\,\mathrm{Var}(x) = 2(L^2/12) = L^2/6$). In `box_gas_trace` (200 Ar atoms in a $1\,\mu\mathrm{m}$ box), $\langle x^2\rangle$ levels off near $0.96\,L^2/6$, and $C(s)$ swings down to $-0.44\,C(0)$ after one crossing time ($\approx 2.4\,\mathrm{ns}$) because specular wall collisions flip $v_x \to -v_x$, making the running integral return to zero.
+      - kind: reasoning
+        text: >-
+          (e) Remove the walls and each collisionless particle flies at its initial velocity forever: $C(s) = \langle v_x^2\rangle$ stays constant, $\langle x^2\rangle = \langle v_x^2\rangle t^2$ stays ballistic forever, and $D = \int_0^\infty C(s)\,\mathrm{d}s = \infty$. With walls $D = 0$ (confined, negative VACF cancellation); without walls $D = \infty$ (unbroken ballistic flight). Finite diffusive transport requires intermolecular collisions to randomize velocities on a finite memory time $\tau_c$.
+      - kind: units
+        text: >-
+          $[\langle v^2\rangle\tau_c] = (\mathrm{m^2\,s^{-2}})\,\mathrm{s} = \mathrm{m^2\,s^{-1}} = [D]$; $[L^2/6] = \mathrm{m^2} = [\langle x^2\rangle]$.
+      - kind: result
+        text: >-
+          (a) $\langle x^2\rangle = 2\langle v^2\rangle\tau_c[t - \tau_c(1 - e^{-t/\tau_c})]$, ballistic $\langle v^2\rangle t^2$ for $t \ll \tau_c$, diffusive $2Dt$ with $D = \langle v^2\rangle\tau_c$ for $t \gg \tau_c$. (b) Crossover at $t_\times = 2\tau_c \approx 0.4\,\mathrm{ns}$ for $\mathrm{N}_2$. (c) Slope reaches $1.5$ at $n \approx 21$ ($q = 0.9$) and $n \approx 106$ ($q = 0.98$), about $2.1\,\tau/(1 - q)$. (d) Box saturates at $L^2/6$ with a negative VACF dip from wall reversals. (e) Without collisions, open space stays ballistic ($D = \infty$) and a box gives $D = 0$: no collisions, no diffusion.
+
+  - id: W-18.1-07
+    level: mid
+    objectives: [OBJ-18.1-6]
+    prompt: >-
+      The mean free path, and three transport coefficients.
+      (a) A molecule of a hard-sphere gas moves with speed $\bar v$ through a gas of stationary targets of diameter $d$ at number density $n$. Show that it collides $n\pi d^2\bar v$ times per second. Explain why the true rate is $\sqrt{2}$ times larger, and derive $\lambda = 1/(\sqrt{2}\,n\sigma)$.
+      (b) Module 02's van der Waals $b$ per molecule is $\kB T_c/(8P_c)$, and for hard spheres $b = \tfrac{2\pi}{3}d^3$. NIST gives $T_c = 126.192\,\mathrm{K}$, $P_c = 3.3958\,\mathrm{MPa}$ for $\mathrm{N}_2$ ($M = 28.013\,\mathrm{g\,mol^{-1}}$) and $T_c = 150.687\,\mathrm{K}$, $P_c = 4.863\,\mathrm{MPa}$ for $\mathrm{Ar}$ ($M = 39.948\,\mathrm{g\,mol^{-1}}$). Find $d$ for each, and find $\lambda$, $\bar v$, and $\nu$ for $\mathrm{N}_2$ at $0\,^\circ\mathrm{C}$ and $1\,\mathrm{atm}$ ($101\,325\,\mathrm{Pa}$). How many molecular diameters, and how many mean spacings $n^{-1/3}$, is $\lambda$?
+      (c) Using $\eta \approx \tfrac13 n m \bar v \lambda$ and $\kappa \approx \tfrac13 n c_v \bar v \lambda$, estimate $\eta$ and $\kappa$ of $\mathrm{N}_2$ ($c_v = \tfrac52\kB$ per molecule) and $\mathrm{Ar}$ ($c_v = \tfrac32\kB$) at $300\,\mathrm{K}$. Compare with NIST's reference values at $0.1\,\mathrm{MPa}$: $\eta = 17.89$ and $22.74\,\mu\mathrm{Pa\,s}$, $\kappa = 25.97$ and $17.84\,\mathrm{mW\,m^{-1}\,K^{-1}}$. Compute the ratios and comment.
+      (d) Show that $\eta$ and $\kappa$ do not depend on density. NIST gives $\eta(\mathrm{N}_2, 300\,\mathrm{K}) = 17.890$, $18.013$, and $19.961\,\mu\mathrm{Pa\,s}$ at $0.1$, $1.0$, and $10.0\,\mathrm{MPa}$. Find the fractional change across each decade and explain the second change. In what regime does viscosity fall as pressure is lowered, and why does the NIST file not show it?
+      (e) For argon at $300\,\mathrm{K}$ and $0.1\,\mathrm{MPa}$, NIST's $c_v = 0.3124\,\mathrm{J\,g^{-1}\,K^{-1}}$. Compute the Eucken ratio $\kappa/(\eta c_v)$ and compare with the elementary estimate's prediction. Why does this comparison test the theory more cleanly than (c) does?
+    answer: >-
+      (a) Swept volume per second is $\pi d^2\bar v$, containing $n\pi d^2\bar v$ targets; moving targets raise the mean relative speed to $\sqrt{2}\,\bar v$, giving $\nu = \sqrt{2}\,n\sigma\bar v$ and $\lambda = \bar v/\nu = 1/(\sqrt{2}\,n\sigma)$. (b) $d(\mathrm{N}_2) = 0.313\,\mathrm{nm}$, $d(\mathrm{Ar}) = 0.294\,\mathrm{nm}$; for $\mathrm{N}_2$ at STP, $\lambda = 85.6\,\mathrm{nm}$ ($\approx 274$ diameters, $\approx 26$ mean spacings), $\bar v = 454\,\mathrm{m\,s^{-1}}$, $\nu = 5.31 \times 10^9\,\mathrm{s^{-1}}$. (c) $\mathrm{N}_2$: $\eta_{\mathrm{est}} = 17.0\,\mu\mathrm{Pa\,s}$ (ratio $0.95$), $\kappa_{\mathrm{est}} = 12.6\,\mathrm{mW\,m^{-1}\,K^{-1}}$ ($0.49$); $\mathrm{Ar}$: $\eta_{\mathrm{est}} = 22.9\,\mu\mathrm{Pa\,s}$ ($1.01$), $\kappa_{\mathrm{est}} = 7.15\,\mathrm{mW\,m^{-1}\,K^{-1}}$ ($0.40$). (d) $n$ cancels in $n\lambda$; $\eta(\mathrm{N}_2)$ changes by $+0.69\%$ ($0.1 \to 1\,\mathrm{MPa}$) and $+10.8\%$ ($1 \to 10\,\mathrm{MPa}$, dense-gas finite-size collisions); viscosity falls only in the rarefied regime $\lambda \gtrsim L$, which NIST's bulk correlations omit. (e) $\kappa/(\eta c_v) = 2.51$ vs elementary prediction $1$ (Chapman–Enskog predicts $5/2$); molecular diameter $d$ cancels cleanly from the ratio.
+    solution:
+      - kind: given
+        text: >-
+          $\mathrm{N}_2$: $T_c = 126.192\,\mathrm{K}$, $P_c = 3.3958\,\mathrm{MPa}$, $m = 4.6517 \times 10^{-26}\,\mathrm{kg}$, $c_v = \tfrac52\kB$. $\mathrm{Ar}$: $T_c = 150.687\,\mathrm{K}$, $P_c = 4.863\,\mathrm{MPa}$, $m = 6.6335 \times 10^{-26}\,\mathrm{kg}$, $c_v = \tfrac32\kB$. STP: $T = 273.15\,\mathrm{K}$, $P = 101\,325\,\mathrm{Pa}$. NIST at $300\,\mathrm{K}, 0.1\,\mathrm{MPa}$: $\eta = 17.89, 22.74\,\mu\mathrm{Pa\,s}$; $\kappa = 25.97, 17.84\,\mathrm{mW\,m^{-1}\,K^{-1}}$; Ar $c_v = 312.4\,\mathrm{J\,kg^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          $\sigma = \pi d^2$; $\lambda = 1/(\sqrt{2}\,n\sigma)$; $\bar v = \sqrt{8\kB T/(\pi m)}$; $b = \kB T_c/(8P_c) = \tfrac{2\pi}{3}d^3$; $\eta \approx \tfrac13 n m\bar v\lambda = m\bar v/(3\sqrt{2}\,\sigma)$; $\kappa \approx \tfrac13 n c_v\bar v\lambda = c_v\bar v/(3\sqrt{2}\,\sigma)$.
+      - kind: manipulation
+        text: >-
+          (a) Two spheres of diameter $d$ collide whenever their centers pass within $d$, so a molecule moving at $\bar v$ sweeps out a collision cylinder of cross-section $\sigma = \pi d^2$ and volume $\pi d^2\bar v$ per second, striking $n\pi d^2\bar v$ stationary centers per second. When targets also obey the Maxwell–Boltzmann distribution, the relative velocity $\mathbf{v}_1 - \mathbf{v}_2$ is the difference of two independent zero-mean Gaussians of variance $\kB T/m$ per component, so its variance is $2\kB T/m$ and $\bar v_{\mathrm{rel}} = \sqrt{2}\,\bar v$. Thus $\nu = \sqrt{2}\,n\sigma\bar v$ and $\lambda = \bar v/\nu = 1/(\sqrt{2}\,n\sigma)$.
+          (b) Eliminating $b$ gives $d = \big(3\kB T_c/(16\pi P_c)\big)^{1/3}$.
+          (d) Substituting $\lambda = 1/(\sqrt{2}\,n\sigma)$ cancels $n$ identically in $\eta = m\bar v/(3\sqrt{2}\,\sigma)$ and $\kappa = c_v\bar v/(3\sqrt{2}\,\sigma)$.
+      - kind: formula
+        text: >-
+          $d = \left(\dfrac{3\kB T_c}{16\pi P_c}\right)^{1/3} \qquad \lambda = \dfrac{1}{\sqrt{2}\,n\pi d^2} \qquad \eta \approx \dfrac{m\bar v}{3\sqrt{2}\,\sigma} \qquad \kappa \approx \dfrac{c_v\bar v}{3\sqrt{2}\,\sigma}$
+      - kind: substitution
+        text: >-
+          (b) $\mathrm{N}_2$: $b = (1.38065 \times 10^{-23} \times 126.192)/(8 \times 3.3958 \times 10^6) = 6.413 \times 10^{-29}\,\mathrm{m^3}$, giving $d = (3b/(2\pi))^{1/3} = 0.3129\,\mathrm{nm} \approx 0.313\,\mathrm{nm}$ ($\sigma = 3.075 \times 10^{-19}\,\mathrm{m^2}$). $\mathrm{Ar}$: $b = (1.38065 \times 10^{-23} \times 150.687)/(8 \times 4.863 \times 10^6) = 5.348 \times 10^{-29}\,\mathrm{m^3}$, giving $d = 0.2945\,\mathrm{nm} \approx 0.294\,\mathrm{nm}$ ($\sigma = 2.724 \times 10^{-19}\,\mathrm{m^2}$).
+          For $\mathrm{N}_2$ at STP: $n = P/(\kB T) = 101\,325/(1.38065 \times 10^{-23} \times 273.15) = 2.687 \times 10^{25}\,\mathrm{m^{-3}}$ (mean spacing $n^{-1/3} = 3.34\,\mathrm{nm}$); $\lambda = 1/(\sqrt{2} \times 2.687 \times 10^{25} \times 3.075 \times 10^{-19}) = 85.6\,\mathrm{nm}$; $\bar v = \sqrt{8 \times 1.38065 \times 10^{-23} \times 273.15/(\pi \times 4.6517 \times 10^{-26})} = 454\,\mathrm{m\,s^{-1}}$; $\nu = \bar v/\lambda = 5.31 \times 10^9\,\mathrm{s^{-1}}$. Ratios: $\lambda/d = 85.6/0.3129 = 274$ diameters, and $\lambda/n^{-1/3} = 85.6/3.34 = 25.6 \approx 26$ mean spacings.
+      - kind: substitution
+        text: >-
+          (c) At $300\,\mathrm{K}$: for $\mathrm{N}_2$, $\bar v = 476.2\,\mathrm{m\,s^{-1}}$ and $3\sqrt{2}\,\sigma = 1.305 \times 10^{-18}\,\mathrm{m^2}$, so $\eta_{\mathrm{est}} = (4.652 \times 10^{-26} \times 476.2)/(1.305 \times 10^{-18}) = 17.0\,\mu\mathrm{Pa\,s}$ (ratio $17.0/17.89 = 0.95$) and $\kappa_{\mathrm{est}} = (3.452 \times 10^{-23} \times 476.2)/(1.305 \times 10^{-18}) = 12.6\,\mathrm{mW\,m^{-1}\,K^{-1}}$ (ratio $12.6/25.97 = 0.49$). For $\mathrm{Ar}$, $\bar v = 398.8\,\mathrm{m\,s^{-1}}$ and $3\sqrt{2}\,\sigma = 1.156 \times 10^{-18}\,\mathrm{m^2}$, so $\eta_{\mathrm{est}} = (6.634 \times 10^{-26} \times 398.8)/(1.156 \times 10^{-18}) = 22.9\,\mu\mathrm{Pa\,s}$ (ratio $22.9/22.74 = 1.01$) and $\kappa_{\mathrm{est}} = (2.071 \times 10^{-23} \times 398.8)/(1.156 \times 10^{-18}) = 7.15\,\mathrm{mW\,m^{-1}\,K^{-1}}$ (ratio $7.15/17.84 = 0.40$).
+          The $1\%$ viscosity match is partly lucky cancellation: Chapman–Enskog raises the prefactor by $1.47$, while the critical-point van der Waals $d$ is smaller than the room-temperature collision diameter ($0.313$ vs $0.370\,\mathrm{nm}$ for $\mathrm{N}_2$, $0.294$ vs $0.358\,\mathrm{nm}$ for $\mathrm{Ar}$).
+      - kind: substitution
+        text: >-
+          (d) For $\mathrm{N}_2$: from $0.1$ to $1.0\,\mathrm{MPa}$, $(18.013 - 17.890)/17.890 = +0.69\%$; from $1.0$ to $10.0\,\mathrm{MPa}$, $(19.961 - 18.013)/18.013 = +10.8\%$. At $10\,\mathrm{MPa}$ ($\rho = 111.7\,\mathrm{kg\,m^{-3}}$, mean spacing $\approx 2.4\,d$), the gas is no longer dilute and collisional momentum transfer across finite molecular diameters boosts viscosity. At the opposite extreme ($\lambda \gtrsim L$, rarefied vacuum), molecules fly wall-to-wall and drag falls with $P$; NIST omits this because its correlations describe bulk continuum fluids ($L \to \infty$).
+          (e) For $\mathrm{Ar}$ at $0.1\,\mathrm{MPa}$: $\kappa/(\eta c_v) = (17.84 \times 10^{-3})/(22.74 \times 10^{-6} \times 312.4) = 17.84/7.104 = 2.51$, versus the elementary prediction $\tfrac13 n c_v \bar v\lambda / (\tfrac13 n m\bar v\lambda \cdot c_v/m) = 1$. Because $\sigma$ (and the ambiguous diameter $d$) cancels completely, this ratio cleanly tests the kinetic approximation and reveals the Chapman–Enskog factor $\tfrac52 = 2.50$ caused by faster molecules carrying both higher kinetic energy and longer free paths.
+      - kind: units
+        text: >-
+          $[m\bar v/\sigma] = \mathrm{kg\,m\,s^{-1}\,m^{-2}} = \mathrm{Pa\,s}$; $[c_v\bar v/\sigma] = \mathrm{J\,K^{-1}\,m\,s^{-1}\,m^{-2}} = \mathrm{W\,m^{-1}\,K^{-1}}$; $[\kappa/(\eta c_{v,\mathrm{mass}})] = (\mathrm{W\,m^{-1}\,K^{-1}})/(\mathrm{Pa\,s}\cdot\mathrm{J\,kg^{-1}\,K^{-1}}) = 1$.
+      - kind: limit
+        text: >-
+          At fixed $T$, $\lambda \propto P^{-1}$ and $\nu \propto P$, while $\eta$ and $\kappa$ stay flat over the dilute plateau and grow as $\sqrt{T}$ through $\bar v$ (opposite to liquids, whose viscosity drops on heating).
+      - kind: result
+        text: >-
+          (a) $\nu = \sqrt{2}\,n\sigma\bar v$, $\lambda = 1/(\sqrt{2}\,n\sigma)$. (b) $d(\mathrm{N}_2) = 0.313\,\mathrm{nm}$, $d(\mathrm{Ar}) = 0.294\,\mathrm{nm}$; STP $\mathrm{N}_2$: $\lambda = 85.6\,\mathrm{nm}$ ($274\,d$, $26\,n^{-1/3}$), $\bar v = 454\,\mathrm{m\,s^{-1}}$, $\nu = 5.31 \times 10^9\,\mathrm{s^{-1}}$. (c) Ratios est/NIST: $\eta$ is $0.95$ ($\mathrm{N}_2$) and $1.01$ ($\mathrm{Ar}$); $\kappa$ is $0.49$ and $0.40$. (d) $\mathrm{N}_2$ viscosity shifts $+0.69\%$ ($0.1 \to 1\,\mathrm{MPa}$) and $+10.8\%$ ($1 \to 10\,\mathrm{MPa}$); rarefied drop ($\lambda \gtrsim L$) is outside bulk NIST data. (e) $\mathrm{Ar}$ has $\kappa/(\eta c_v) = 2.51$ vs elementary $1$ (Chapman–Enskog $5/2$), a diameter-free test.
+
+  - id: W-18.1-08
+    level: bagrut
+    objectives: [OBJ-18.1-8]
+    prompt: >-
+      Brownian motion and Avogadro's number.
+      (a) Beads of buoyant mass $m^*$ in water sink at a drift velocity $m^* g/\zeta$. In sedimentation equilibrium their number density is $n(z) = n_0 e^{-m^* g z/(\kB T)}$. By requiring that the drift flux and Fick's diffusion flux cancel, derive the Einstein relation $D = \kB T/\zeta$.
+      (b) Derive it again from the Green–Kubo relation, assuming a bead forgets its velocity as $C(s) = (\kB T/m)e^{-\zeta s/m}$. Why does the mass cancel?
+      (c) A bead of radius $a = 0.50\,\mu\mathrm{m}$ and density $\rho = 1200\,\mathrm{kg\,m^{-3}}$ is in water at $T = 293\,\mathrm{K}$, viscosity $\eta = 1.00 \times 10^{-3}\,\mathrm{Pa\,s}$. Find $D$ from the Stokes–Einstein relation, the root-mean-square displacement along one axis in $30\,\mathrm{s}$, and its memory time $m/\zeta$. Could Perrin, plotting positions every $30\,\mathrm{s}$, have seen the ballistic regime?
+      (d) In Perrin's 1909 table (`18-perrin-projections.csv`, first series: $221$ horizontal $30\,\mathrm{s}$ projections of gamboge granules of radius $a = 0.212\,\mu\mathrm{m}$ in water at $17\,^\circ\mathrm{C} = 290.15\,\mathrm{K}$ with $\eta = 0.011\,\mathrm{poise} = 1.1 \times 10^{-3}\,\mathrm{Pa\,s}$), `binned_variance_estimate` fits $\langle x^2\rangle = 50.4 \pm 6.7\,\mu\mathrm{m}^2$. Obtain $D$ and $N_A$, each with its uncertainty, and compare with the exact SI value $N_A = 6.02214076 \times 10^{23}\,\mathrm{mol^{-1}}$.
+      (e) Perrin's own values of $\langle x^2\rangle$ for the same series at $30$, $60$, $90$, and $120\,\mathrm{s}$ were $50.2$, $113.5$, $128$, and $144\,\mu\mathrm{m}^2$. Compute $N_A$ from each, explain why they scatter more than the error bar in (d) suggests, and list three assumptions behind Perrin's $N_A$ that no error bar computed from his table can include.
+    answer: >-
+      (a) Balancing $j_{\mathrm{drift}} = -n m^* g/\zeta$ against $j_{\mathrm{diff}} = -D\,\mathrm{d}n/\mathrm{d}z = (D m^* g/(\kB T))n$ gives $D = \kB T/\zeta$. (b) $D = \int_0^\infty (\kB T/m)e^{-\zeta s/m}\,\mathrm{d}s = \kB T/\zeta$; a heavier bead has smaller $\langle v_x^2\rangle \propto 1/m$ and proportionally longer $\tau_c = m/\zeta \propto m$. (c) $D = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, $x_{\mathrm{rms}}(30\,\mathrm{s}) = 5.07\,\mu\mathrm{m}$, $\tau_c = m/\zeta = 6.67 \times 10^{-8}\,\mathrm{s} = 67\,\mathrm{ns}$ — $4.5 \times 10^8$ times shorter than $30\,\mathrm{s}$, so Perrin could never see ballistic motion. (d) $D = (8.4 \pm 1.1) \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, $N_A = (6.5 \pm 0.9) \times 10^{23}\,\mathrm{mol^{-1}}$ (within $0.6\sigma$ of $6.022 \times 10^{23}$). (e) $N_A = 6.56, 5.80, 7.72, 9.15 \times 10^{23}\,\mathrm{mol^{-1}}$; longer intervals have far fewer non-overlapping samples (only $50$ at $120\,\mathrm{s}$) and suffer out-of-focus selection bias; unmodelled assumptions include uniform exact sphere radius $a$, exact uniform $T$ and $\eta$ without convection, and unbounded Stokes drag free of wall effects.
+    solution:
+      - kind: given
+        text: >-
+          Part (c): $a = 5.0 \times 10^{-7}\,\mathrm{m}$, $\rho = 1200\,\mathrm{kg\,m^{-3}}$, $T = 293\,\mathrm{K}$, $\eta = 1.00 \times 10^{-3}\,\mathrm{Pa\,s}$, $t = 30\,\mathrm{s}$. Part (d)–(e): $a = 2.12 \times 10^{-7}\,\mathrm{m}$, $T = 290.15\,\mathrm{K}$, $\eta = 1.1 \times 10^{-3}\,\mathrm{Pa\,s}$, $\langle x^2\rangle = 50.4 \pm 6.7\,\mu\mathrm{m}^2$ at $30\,\mathrm{s}$; $R = 8.31446\,\mathrm{J\,mol^{-1}\,K^{-1}}$, $\kB = 1.38065 \times 10^{-23}\,\mathrm{J\,K^{-1}}$.
+      - kind: law
+        text: >-
+          Fick's law $j_{\mathrm{diff}} = -D\,\mathrm{d}n/\mathrm{d}z$; Green–Kubo $D = \int_0^\infty C(s)\,\mathrm{d}s$; Stokes drag $\zeta = 6\pi\eta a$; Stokes–Einstein $D = \kB T/(6\pi\eta a)$; Avogadro's number $N_A = R/\kB = RT/(6\pi\eta a D)$.
+      - kind: manipulation
+        text: >-
+          (a) With $n(z) = n_0 e^{-m^* g z/(\kB T)}$, the density gradient is $\mathrm{d}n/\mathrm{d}z = -(m^* g/(\kB T))n$. Setting the sum of downward drift flux $-n m^* g/\zeta$ and upward diffusion flux $-D\,\mathrm{d}n/\mathrm{d}z$ to zero yields $-\frac{m^* g}{\zeta}n + D\frac{m^* g}{\kB T}n = 0$, so $D = \kB T/\zeta$.
+          (b) Integrating the exponential velocity autocorrelation gives $D = \int_0^\infty \frac{\kB T}{m} e^{-\zeta s/m}\,\mathrm{d}s = \frac{\kB T}{m}\cdot\frac{m}{\zeta} = \frac{\kB T}{\zeta}$. Mass cancels because equipartition sets $\langle v_x^2\rangle = \kB T/m \propto m^{-1}$ while inertia sets the braking time $\tau_c = m/\zeta \propto m$: heavier beads move more slowly but keep their velocity longer in exact compensation.
+          (c) For a sphere of mass $m = \tfrac43\pi a^3\rho$ and $\zeta = 6\pi\eta a$, the memory time simplifies to $\tau_c = m/\zeta = 2\rho a^2/(9\eta)$.
+      - kind: formula
+        text: >-
+          $D = \dfrac{\kB T}{6\pi\eta a} \qquad \tau_c = \dfrac{m}{\zeta} = \dfrac{2\rho a^2}{9\eta} \qquad N_A = \dfrac{RT}{6\pi\eta a D} = \dfrac{2RTt}{6\pi\eta a\,\langle x^2\rangle}$
+      - kind: substitution
+        text: >-
+          (c) $\zeta = 6\pi(1.00 \times 10^{-3})(5.0 \times 10^{-7}) = 9.425 \times 10^{-9}\,\mathrm{kg\,s^{-1}}$; $D = (1.38065 \times 10^{-23} \times 293)/(9.425 \times 10^{-9}) = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$. In $30\,\mathrm{s}$, $\sqrt{2Dt} = \sqrt{2 \times 4.292 \times 10^{-13} \times 30} = \sqrt{25.75 \times 10^{-12}} = 5.07\,\mu\mathrm{m}$. Memory time: $\tau_c = 2(1200)(5.0 \times 10^{-7})^2/(9 \times 1.00 \times 10^{-3}) = 6.67 \times 10^{-8}\,\mathrm{s} = 67\,\mathrm{ns}$. Since $30\,\mathrm{s}/\tau_c \approx 4.5 \times 10^8$, Perrin's $30\,\mathrm{s}$ snapshots were completely in the diffusive regime and could never resolve ballistic flight.
+      - kind: substitution
+        text: >-
+          (d) $D = \langle x^2\rangle/(2t) = (50.4 \pm 6.7) \times 10^{-12}/60 = (8.40 \pm 1.12) \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$. With $\zeta = 6\pi(1.1 \times 10^{-3})(2.12 \times 10^{-7}) = 4.396 \times 10^{-9}\,\mathrm{kg\,s^{-1}}$ and $RT = 8.31446 \times 290.15 = 2412.4\,\mathrm{J\,mol^{-1}}$, $N_A = 2412.4/(4.396 \times 10^{-9} \times 8.40 \times 10^{-13}) = 6.53 \times 10^{23}\,\mathrm{mol^{-1}}$. The $13.3\%$ relative error ($6.7/50.4$) gives $\delta N_A = 0.87 \times 10^{23}$, so $N_A = (6.5 \pm 0.9) \times 10^{23}\,\mathrm{mol^{-1}}$ — within $0.6\sigma$ ($+8.5\%$) of the exact $6.022 \times 10^{23}\,\mathrm{mol^{-1}}$.
+      - kind: substitution
+        text: >-
+          (e) Using $2RT/\zeta = 2(2412.4)/(4.396 \times 10^{-9}) = 1.0976 \times 10^{12}\,\mathrm{m^2\,s^{-1}\,mol^{-1}} = 1.0976 \times 10^{24}\,\mu\mathrm{m}^2\,\mathrm{s}^{-1}\,\mathrm{mol^{-1}}$, $N_A = (1.0976 \times 10^{24})\,t/\langle x^2\rangle$ gives:
+          at $30\,\mathrm{s}$ ($50.2\,\mu\mathrm{m}^2$): $6.56 \times 10^{23}\,\mathrm{mol^{-1}}$;
+          at $60\,\mathrm{s}$ ($113.5\,\mu\mathrm{m}^2$): $5.80 \times 10^{23}\,\mathrm{mol^{-1}}$;
+          at $90\,\mathrm{s}$ ($128\,\mu\mathrm{m}^2$): $7.72 \times 10^{23}\,\mathrm{mol^{-1}}$;
+          at $120\,\mathrm{s}$ ($144\,\mu\mathrm{m}^2$): $9.15 \times 10^{23}\,\mathrm{mol^{-1}}$.
+      - kind: reasoning
+        text: >-
+          (e) The values scatter more widely than the $30\,\mathrm{s}$ counting error suggests because each of the $50$ granules was tracked for only $2\,\mathrm{min}$: there are only $50$ non-overlapping $120\,\mathrm{s}$ intervals (doubling the statistical error relative to $200$ steps of $30\,\mathrm{s}$), and granules making large $90$–$120\,\mathrm{s}$ excursions were more likely to drift out of focus or out of the field of view, biasing $\langle x^2\rangle$ low and $N_A$ high. Three unmodelled systematic assumptions not captured by resampling the table: (1) every granule is an exact sphere of identical radius $a = 0.212\,\mu\mathrm{m}$; (2) water temperature ($17\,^\circ\mathrm{C}$) and bulk viscosity ($0.011\,\mathrm{poise}$) are exact and uniform, with zero lamp-induced convection or drift; (3) unbounded Stokes drag $\zeta = 6\pi\eta a$ applies with no hydrodynamic wall effect from the microscope slide or coverslip and no inter-granule interactions.
+      - kind: units
+        text: >-
+          $[\zeta] = (\mathrm{Pa\,s})\,\mathrm{m} = \mathrm{kg\,s^{-1}}$; $[\kB T/\zeta] = \mathrm{J}/(\mathrm{kg\,s^{-1}}) = \mathrm{m^2\,s^{-1}} = [D]$; $[RT/(\zeta D)] = \mathrm{J\,mol^{-1}}/((\mathrm{kg\,s^{-1}})(\mathrm{m^2\,s^{-1}})) = \mathrm{mol^{-1}}$.
+      - kind: limit
+        text: >-
+          Larger spheres ($a \to \infty$) diffuse more slowly ($D \propto a^{-1}$) and keep momentum longer ($\tau_c \propto a^2$); macroscopic objects have negligible Brownian displacement over human timescales, which is why Perrin needed sub-micrometre granules.
+      - kind: result
+        text: >-
+          (a)–(b) $D = \kB T/\zeta$ by sedimentation balance and by Green–Kubo (mass cancels). (c) $D = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, $x_{\mathrm{rms}}(30\,\mathrm{s}) = 5.07\,\mu\mathrm{m}$, $\tau_c = 67\,\mathrm{ns}$ (ballistic regime unobservable at $30\,\mathrm{s}$). (d) $D = (8.4 \pm 1.1) \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$ and $N_A = (6.5 \pm 0.9) \times 10^{23}\,\mathrm{mol^{-1}}$, consistent with $6.022 \times 10^{23}\,\mathrm{mol^{-1}}$. (e) $6.56, 5.80, 7.72, 9.15 \times 10^{23}\,\mathrm{mol^{-1}}$, inflated at long times by fewer samples and out-of-focus bias; radius, viscosity/convection, and wall-free Stokes drag remain outside the table's error bar.
+
+  - id: W-18.1-09
+    level: bagrut
+    objectives: [OBJ-18.1-7]
+    prompt: >-
+      Where transport theory stops.
+      (a) Compute the Knudsen number $\mathrm{Kn} = \lambda/L$ for nitrogen at $300\,\mathrm{K}$ (take $d = 0.31\,\mathrm{nm}$) in each of: a pipe of diameter $1\,\mathrm{cm}$ at $1\,\mathrm{atm}$ ($101\,325\,\mathrm{Pa}$); a pore of diameter $100\,\mathrm{nm}$ at $1\,\mathrm{atm}$; and a vacuum chamber $30\,\mathrm{cm}$ across at $10^{-4}\,\mathrm{Pa}$. In which can the gas be described by a viscosity?
+      (b) A strong shock wave in a gas is only a few mean free paths thick. Explain why the local-equilibrium assumption fails inside it, while it holds well on either side.
+      (c) When $\lambda$ is much larger than the gap between two parallel plates, one of them moving, the drag on the moving plate is proportional to the pressure. Explain why, by thinking about where a molecule that hits the moving plate last collided.
+      (d) A Pirani vacuum gauge measures the heat lost by a hot wire to the surrounding gas. Use (c)'s argument to explain why it can measure pressure only below some pressure. Taking the wire diameter $d_{\mathrm{wire}} = 10\,\mu\mathrm{m}$ as the relevant length scale, estimate that upper pressure for nitrogen at $300\,\mathrm{K}$.
+      (e) Local equilibrium also requires that conditions change slowly compared with the collision time. Estimate the collision time in air at room conditions ($300\,\mathrm{K}$, $1\,\mathrm{atm}$), and the frequency above which a sound wave is no longer described by the continuum equations of this module.
+    answer: >-
+      (a) At $1\,\mathrm{atm}$, $\lambda = 96\,\mathrm{nm}$, giving $\mathrm{Kn} = 9.6 \times 10^{-6}$ ($1\,\mathrm{cm}$ pipe) and $\mathrm{Kn} = 0.96$ ($100\,\mathrm{nm}$ pore); at $10^{-4}\,\mathrm{Pa}$, $\lambda = 97\,\mathrm{m}$, giving $\mathrm{Kn} = 323$ ($30\,\mathrm{cm}$ chamber). Only the $1\,\mathrm{cm}$ pipe can be described by viscosity. (b) Inside a shock of width $L$ of a few $\lambda$, $\mathrm{Kn} \sim 0.3$–$1$: fast upstream and slow downstream populations interpenetrate without enough collisions to establish a local Maxwell–Boltzmann distribution, whereas far upstream and downstream gradients are tiny ($\mathrm{Kn} \ll 1$). (c) In free-molecular flow, molecules hitting the moving plate last collided with the stationary plate, bringing zero mean drift momentum and carrying away $m u$ at an impact rate $\propto n\bar v \propto P$, so drag $\propto P$. (d) Above $P_{\max}$ where $\lambda \ll d_{\mathrm{wire}}$, bulk thermal conductivity $\kappa$ is pressure-independent; below $P_{\max} \approx \kB T/(\sqrt{2}\,\sigma d_{\mathrm{wire}}) \approx 970\,\mathrm{Pa}$ ($\sim 1\,\mathrm{kPa}$), heat loss becomes proportional to $P$. (e) $\tau_{\mathrm{coll}} = \lambda/\bar v \approx 0.20\,\mathrm{ns}$, so continuum acoustics breaks down near $f \sim 1/(2\pi\tau_{\mathrm{coll}}) \approx 0.8\,\mathrm{GHz}$ (order $1$–$5\,\mathrm{GHz}$).
+    solution:
+      - kind: given
+        text: >-
+          Nitrogen at $T = 300\,\mathrm{K}$, $d = 0.31\,\mathrm{nm}$, $\sigma = \pi d^2 = 3.019 \times 10^{-19}\,\mathrm{m^2}$, $\sqrt{2}\,\sigma = 4.270 \times 10^{-19}\,\mathrm{m^2}$, $\bar v \approx 476\,\mathrm{m\,s^{-1}}$; lengths $L = 1\,\mathrm{cm}, 100\,\mathrm{nm}, 30\,\mathrm{cm}$; wire $d_{\mathrm{wire}} = 10\,\mu\mathrm{m}$.
+      - kind: law
+        text: >-
+          Ideal gas $n = P/(\kB T)$; mean free path $\lambda = 1/(\sqrt{2}\,n\sigma) = \kB T/(\sqrt{2}\,P\sigma)$; Knudsen number $\mathrm{Kn} = \lambda/L$; collision time $\tau_{\mathrm{coll}} = \lambda/\bar v$; local equilibrium requires $\mathrm{Kn} \ll 1$ and $\omega\tau_{\mathrm{coll}} \ll 1$.
+      - kind: formula
+        text: >-
+          $\lambda = \dfrac{\kB T}{\sqrt{2}\,P\sigma} \qquad \mathrm{Kn} = \dfrac{\lambda}{L} \qquad P_{\max} \approx \dfrac{\kB T}{\sqrt{2}\,\sigma d_{\mathrm{wire}}} \qquad \tau_{\mathrm{coll}} = \dfrac{\lambda}{\bar v}$
+      - kind: substitution
+        text: >-
+          (a) With $\kB T = 1.38065 \times 10^{-23} \times 300 = 4.142 \times 10^{-21}\,\mathrm{J}$ and $\sqrt{2}\,\sigma = 4.270 \times 10^{-19}\,\mathrm{m^2}$:
+          At $P = 101\,325\,\mathrm{Pa}$: $\lambda = 4.142 \times 10^{-21}/(101\,325 \times 4.270 \times 10^{-19}) = 9.57 \times 10^{-8}\,\mathrm{m} \approx 96\,\mathrm{nm}$.
+          For the $1\,\mathrm{cm}$ pipe ($L = 10^{-2}\,\mathrm{m}$): $\mathrm{Kn} = 9.57 \times 10^{-8}/10^{-2} = 9.6 \times 10^{-6} \ll 1$ (viscosity applies).
+          For the $100\,\mathrm{nm}$ pore ($L = 1.0 \times 10^{-7}\,\mathrm{m}$): $\mathrm{Kn} = 95.7/100 = 0.96 \sim 1$ (transitional regime — continuum viscosity fails).
+          At $P = 10^{-4}\,\mathrm{Pa}$: $\lambda = 4.142 \times 10^{-21}/(10^{-4} \times 4.270 \times 10^{-19}) = 97.0\,\mathrm{m}$, so in the $30\,\mathrm{cm}$ chamber ($L = 0.30\,\mathrm{m}$), $\mathrm{Kn} = 97.0/0.30 = 323 \gg 1$ (free-molecular regime — no viscosity).
+      - kind: reasoning
+        text: >-
+          (b) Local equilibrium requires molecules to collide many times before macroscopic $T$, $P$, or flow velocity changes appreciably. Across a strong shock of thickness only a few $\lambda$ ($\mathrm{Kn} \sim 0.3$–$1$), cold supersonic molecules from upstream and hot subsonic molecules from downstream mix in a bimodal, strongly non-Maxwellian velocity distribution: no single local temperature or linear transport coefficient exists inside the shock. Far on either side, gradients are gentle ($\mathrm{Kn} \ll 1$) and local equilibrium holds.
+          (c) When $\lambda \gg d_{\mathrm{gap}}$, gas–gas collisions in the gap are negligible: a molecule hitting the moving plate (speed $u$) almost certainly last collided with the stationary plate, arriving with zero mean tangential velocity and leaving with mean momentum $\sim m u$. Because the molecular flux striking the plate scales as $n\bar v \propto P/\sqrt{T}$, the shear stress is $\tau_{\mathrm{drag}} \propto n m \bar v u \propto P u$, linear in pressure and independent of gap width.
+      - kind: substitution
+        text: >-
+          (d) In a Pirani gauge, when $\lambda \ll d_{\mathrm{wire}}$ (high pressure), heat leaves the wire by continuum conduction with $\kappa$ independent of $P$, so the wire cannot sense pressure. When $\lambda \gtrsim d_{\mathrm{wire}}$, molecules fly directly from the hot wire across the steep gradient zone to colder gas or walls, so heat loss becomes proportional to $n \propto P$. Setting $\lambda = d_{\mathrm{wire}} = 10^{-5}\,\mathrm{m}$ gives $P_{\max} \approx 4.142 \times 10^{-21}/(4.270 \times 10^{-19} \times 10^{-5}) = 970\,\mathrm{Pa} \approx 1.0\,\mathrm{kPa}$ (about $0.01\,\mathrm{atm}$).
+          (e) For air ($\approx \mathrm{N}_2$) at $300\,\mathrm{K}$ and $1\,\mathrm{atm}$: $\tau_{\mathrm{coll}} = \lambda/\bar v = 9.57 \times 10^{-8}/476.2 = 2.01 \times 10^{-10}\,\mathrm{s} \approx 0.20\,\mathrm{ns}$ ($\nu \approx 5.0 \times 10^9\,\mathrm{s^{-1}}$). Local equilibrium fails when the sound wave oscillates faster than collisions can re-equilibrate the gas: $\omega\tau_{\mathrm{coll}} \sim 1 \implies f = \omega/(2\pi) \sim 1/(2\pi\tau_{\mathrm{coll}}) \approx 0.8\,\mathrm{GHz}$ (order $1$–$5\,\mathrm{GHz}$, where the acoustic wavelength $c_s/f$ shrinks to a few mean free paths).
+      - kind: units
+        text: >-
+          $[\kB T/(P\sigma)] = \mathrm{J}/((\mathrm{N\,m^{-2}})\,\mathrm{m^2}) = \mathrm{m} = [\lambda]$; $\mathrm{Kn}$ is dimensionless; $[\lambda/\bar v] = \mathrm{s}$; $[1/\tau_{\mathrm{coll}}] = \mathrm{Hz}$.
+      - kind: limit
+        text: >-
+          As $P \to 0$, $\lambda \to \infty$ and $\mathrm{Kn} \to \infty$ for any finite container, guaranteeing that Maxwell's pressure-independent viscosity always breaks down in a sufficiently good vacuum.
+      - kind: result
+        text: >-
+          (a) $\mathrm{Kn} = 9.6 \times 10^{-6}$ (pipe — valid), $0.96$ (pore — fails), $323$ (vacuum chamber — fails). (b) Shock thickness of a few $\lambda$ prevents local equilibration inside, while both sides stay in local equilibrium. (c) Free-molecular molecules jump directly from the stationary plate at rate $\propto P$, making drag $\propto P$. (d) Pirani gauge works below $P_{\max} \approx 1\,\mathrm{kPa}$ ($\lambda \gtrsim 10\,\mu\mathrm{m}$). (e) $\tau_{\mathrm{coll}} \approx 0.20\,\mathrm{ns}$; continuum sound breaks down near $f \sim 1$–$5\,\mathrm{GHz}$.
+
+  - id: W-18.1-10
+    level: bagrut
+    objectives: [OBJ-18.1-1, OBJ-18.1-2]
+    prompt: >-
+      One gas, the whole course (closing synthesis). A cylinder closed by a piston holds $N$ atoms of a monatomic ideal gas, of mass $m$, in contact with a heat bath at temperature $T$.
+      (a) Following module 04, derive the pressure on the piston from the momentum the atoms deliver to it, and show that $PV = N\kB T$.
+      (b) The gas is compressed slowly and isothermally from $V$ to $V/2$. Using $\mathrm{d}U = \dbar Q + \dbar\Won$, find $\Won$ and $Q$, and the entropy changes $\Delta S_{\mathrm{gas}}$, $\Delta S_{\mathrm{bath}}$, and $\Delta S_{\mathrm{tot}}$ (modules 05 and 08). What would change if the compression were sudden?
+      (c) In contact with the bath the gas is in the canonical ensemble (module 11). Write its partition function $Z = z^N/N!$ with $z = V/\lambda_{\mathrm{th}}^3$ ($\lambda_{\mathrm{th}} = h/\sqrt{2\pi m\kB T}$), and obtain $U$ and $C_V$ from $\ln Z$ (module 12).
+      (d) For canonical energy samples from `transport.gas_energy_samples` ($M = 10^4$ samples) at $N = 10$, $100$, and $1000$, state the theoretical $C_V/(N\kB)$ and typical statistical uncertainty read from $\sigma_E^2/(\kB T^2)$, and compute the exact relative energy fluctuation $\sigma_E/\langle E\rangle = \sqrt{2/(3N)}$ for each $N$ to verify $N^{-1/2}$ scaling.
+      (e) In one paragraph: what single idea connects (a), (b), (c), and (d)? Explain why the steadiness of the pressure in (a) and the noise in (d) are the same fact seen from two sides.
+    answer: >-
+      (a) Wall impacts transfer $2mv_x$ at rate $\tfrac12(N/V)A v_x$, yielding $P = (N/V)m\langle v_x^2\rangle = N\kB T/V$. (b) $\Delta U = 0$, $\Won = +N\kB T\ln 2$, $Q = -N\kB T\ln 2$, $\Delta S_{\mathrm{gas}} = -N\kB\ln 2$, $\Delta S_{\mathrm{bath}} = +N\kB\ln 2$, $\Delta S_{\mathrm{tot}} = 0$; sudden compression leaves $\Delta U$ and $\Delta S_{\mathrm{gas}}$ unchanged, increases $\Won$ and $|Q|$, and yields $\Delta S_{\mathrm{tot}} > 0$. (c) $\ln Z = -\tfrac32 N\ln\beta + \mathrm{const}(V,N) \implies U = -\partial\ln Z/\partial\beta = \tfrac32 N\kB T$ and $C_V = \tfrac32 N\kB$. (d) $C_V/(N\kB) = 1.50 \pm 0.02$ for all three $N$ ($M = 10^4$); $\sigma_E/\langle E\rangle = \sqrt{2/(3N)} = 0.258$ ($N = 10$), $0.0816$ ($N = 100$), and $0.0258$ ($N = 1000$), falling by $\sqrt{10}$ per decade. (e) Independent microscopic degrees of freedom at temperature $T$ make means grow as $N$ and variances grow as $N$; the same microscopic scatter that directly measures $C_V$ in (d) shrinks relative to the mean as $N^{-1/2}$, producing the smooth, steady macroscopic pressure in (a).
+    solution:
+      - kind: given
+        text: >-
+          $N$ monatomic ideal-gas atoms of mass $m$ in volume $V$ on a heat bath at temperature $T$; isothermal compression $V \to V/2$; canonical $Z = z^N/N!$ with $z = V/\lambda_{\mathrm{th}}^3$; sample sizes $N = 10, 100, 1000$ ($M = 10^4$ draws).
+      - kind: law
+        text: >-
+          Kinetic impulse $P = (N/V)m\langle v_x^2\rangle$ with $\tfrac12 m\langle v_x^2\rangle = \tfrac12\kB T$; first law $\mathrm{d}U = \dbar Q + \dbar\Won$ with $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$; Clausius $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$; canonical $U = -\partial\ln Z/\partial\beta$ and $\sigma_E^2 = \kB T^2 C_V$.
+      - kind: manipulation
+        text: >-
+          (a) An atom with $v_x > 0$ rebounding elastically from a piston of area $A$ delivers impulse $\Delta p_x = 2mv_x$. In time $\Delta t$, all atoms with $v_x > 0$ inside volume $A v_x \Delta t$ strike the piston, giving force per area $P = \frac{1}{A\Delta t}\int_0^\infty (2mv_x)\frac{N}{V}(A v_x \Delta t)f(v_x)\,\mathrm{d}v_x = \frac{N}{V}m\int_{-\infty}^\infty v_x^2 f(v_x)\,\mathrm{d}v_x = \frac{N}{V}m\langle v_x^2\rangle$. By equipartition $m\langle v_x^2\rangle = \kB T$, hence $PV = N\kB T$.
+          (b) At constant $T$, $\Delta U = 0$. Quasistatic work on the gas: $\Won = -\int_V^{V/2}\frac{N\kB T}{V'}\,\mathrm{d}V' = -N\kB T\ln(1/2) = +N\kB T\ln 2$. By the first law, $Q = \Delta U - \Won = -N\kB T\ln 2$ (heat leaves into the bath). Reversible entropy changes: $\Delta S_{\mathrm{gas}} = Q/T = -N\kB\ln 2$, $\Delta S_{\mathrm{bath}} = -Q/T = +N\kB\ln 2$, and $\Delta S_{\mathrm{tot}} = 0$. In a sudden compression (constant external pressure $P_{\mathrm{ext}} \ge 2N\kB T/V$), the state functions $\Delta U = 0$ and $\Delta S_{\mathrm{gas}} = -N\kB\ln 2$ are unchanged, but $\Won = P_{\mathrm{ext}}(V/2) \ge N\kB T > N\kB T\ln 2$, so more heat $|Q| = \Won$ enters the bath, raising $\Delta S_{\mathrm{bath}}$ and making $\Delta S_{\mathrm{tot}} = \Won/T - N\kB\ln 2 \ge N\kB(1 - \ln 2) > 0$.
+      - kind: manipulation
+        text: >-
+          (c) Write $\lambda_{\mathrm{th}} = h\sqrt{\beta/(2\pi m)}$, so $z = V(2\pi m/h^2)^{3/2}\beta^{-3/2}$. Then $\ln Z = N\ln z - \ln(N!) = -\tfrac32 N\ln\beta + N\ln V + \tfrac32 N\ln(2\pi m/h^2) - \ln(N!)$. Differentiating with respect to $\beta$: $U = -\partial\ln Z/\partial\beta = \frac{3N}{2\beta} = \tfrac32 N\kB T$, and $C_V = (\partial U/\partial T)_{V,N} = \tfrac32 N\kB$.
+          (d) From $\sigma_E^2 = \kB T^2 C_V = \tfrac32 N(\kB T)^2$ and $\langle E\rangle = \tfrac32 N\kB T$, the relative fluctuation is $\sigma_E/\langle E\rangle = \sqrt{\tfrac32 N}/(\tfrac32 N) = \sqrt{2/(3N)}$.
+      - kind: formula
+        text: >-
+          $PV = N\kB T \qquad \Won = -Q = N\kB T\ln 2 \qquad U = \dfrac32 N\kB T \qquad C_V = \dfrac32 N\kB \qquad \dfrac{\sigma_E}{\langle E\rangle} = \sqrt{\dfrac{2}{3N}}$
+      - kind: substitution
+        text: >-
+          (d) Evaluating $\sqrt{2/(3N)}$:
+          for $N = 10$: $\sqrt{2/30} = \sqrt{1/15} = 0.2582 \approx 0.258$ ($25.8\%$);
+          for $N = 100$: $\sqrt{2/300} = 0.08165 \approx 0.0816$ ($8.16\%$);
+          for $N = 1000$: $\sqrt{2/3000} = 0.02582 \approx 0.0258$ ($2.58\%$).
+          Every tenfold rise in $N$ cuts $\sigma_E/\langle E\rangle$ by $\sqrt{10} = 3.162$. With $M = 10^4$ canonical samples in `gas_energy_samples`, the variance estimator has relative standard error $\approx \sqrt{2/M} \approx 1.4\%$, yielding $C_V/(N\kB) \approx 1.50 \pm 0.02$ at all three $N$ (consistent with the course's benchmark $1.469 \pm 0.021$ at $N = 100$).
+      - kind: reasoning
+        text: >-
+          (e) One unifying idea connects the entire course: statistical emergence from $N$ independent microscopic degrees of freedom sharing thermal energy $\sim \kB T$. Each quadratic velocity mode carries random kinetic energy of mean $\tfrac12\kB T$ and variance $\tfrac12(\kB T)^2$. Adding $N$ independent atoms makes total averages ($P$, $U$, $S$, $W$, $Q$ in (a)–(c)) scale cleanly with $N$, while adding variances linearly makes $\sigma_E^2 = \kB T^2 C_V$ directly measure the macroscopic heat capacity in (d). Because the relative spread $\sigma/\mathrm{mean} \propto N^{-1/2}$ shrinks to parts in $10^{12}$ for a mole, the exact same microscopic molecular randomness that appears as measurable thermal noise in (d) averages into the rock-steady thermodynamic pressure in (a).
+      - kind: limit
+        text: >-
+          For $N = 1$, $\sigma_E/\langle E\rangle = \sqrt{2/3} = 0.816$ (the energy of a single atom fluctuates wildly); as $N \to \infty$, $\sigma_E/\langle E\rangle \to 0$ and deterministic thermodynamics becomes exact.
+      - kind: units
+        text: >-
+          $[PV] = [N\kB T] = [U] = \mathrm{J}$; $[S] = [C_V] = [N\kB] = \mathrm{J\,K^{-1}}$; $\sigma_E/\langle E\rangle$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) $PV = N\kB T$. (b) $\Won = +N\kB T\ln 2$, $Q = -N\kB T\ln 2$, $\Delta S_{\mathrm{gas}} = -N\kB\ln 2$, $\Delta S_{\mathrm{bath}} = +N\kB\ln 2$, $\Delta S_{\mathrm{tot}} = 0$ (sudden compression increases $\Won$, $|Q|$, and $\Delta S_{\mathrm{tot}} > 0$). (c) $U = \tfrac32 N\kB T$, $C_V = \tfrac32 N\kB$. (d) $C_V/(N\kB) = 1.50 \pm 0.02$; $\sigma_E/\langle E\rangle = 0.258, 0.0816, 0.0258$ for $N = 10, 100, 1000$. (e) Steady pressure and measurable energy noise are both consequences of summing $N$ independent thermal degrees of freedom (means $\propto N$, variances $\propto N$, relative scatter $\propto N^{-1/2}$).
+
+challenge:
+  - id: W-18.1-c1
+    stars: 1
+    objectives: [OBJ-18.1-1, OBJ-18.1-5, OBJ-18.1-8]
+    prompt: >-
+      Thermal noise in an electrical circuit (Johnson–Nyquist fluctuation–dissipation). A passive network of electronic components sits in thermal equilibrium with a heat bath at temperature $T$, with no external power sources.
+      (a) Treating a capacitor $C$ (stored energy $\tfrac12 C V^2$) and an inductor $L$ (stored energy $\tfrac12 L I^2$) each as a canonical subsystem, find the equilibrium probability densities $p(V)$ and $p(I)$ and the root-mean-square fluctuations $\sqrt{\langle V^2\rangle}$ and $\sqrt{\langle I^2\rangle}$. Evaluate $\sqrt{\langle V^2\rangle}$ in $\mu\mathrm{V}$ for $C = 100\,\mathrm{pF}$ and $\sqrt{\langle I^2\rangle}$ in $\mathrm{nA}$ for $L = 1\,\mathrm{mH}$ at $T = 300\,\mathrm{K}$. Why does this equilibrium-energy argument fail to give the voltage fluctuation of a resistor?
+      (b) To find the resistor's noise spectrum, attach a resistor $R$ to a lossless 1D coaxial transmission line of length $L_{\mathrm{line}}$ (TEM waves with $\omega = ck$, shorted ends $k_n = n\pi/L_{\mathrm{line}}$, single polarization, $\omega > 0$) matched to $R$. Find the mode density $D(\omega)$, the classical ($\kB T \gg \hbar\omega$) energy per unit length per unit angular frequency $u_1(\omega, T)$, and — by detailed balance of the half-flux of waves absorbed by the matched resistor — the white-noise power spectrum $P(\omega)\,\mathrm{d}\omega$ emitted by the resistor. Compute the total noise power emitted in a $\Delta f = 10\,\mathrm{MHz}$ bandwidth at $T = 300\,\mathrm{K}$.
+      (c) Model the real resistor as a noiseless resistance $R$ in series with a random noise voltage $V_N$. Connected to the matched transmission line (effective load $R$), find the power dissipated in the line in terms of $\langle V_N^2\rangle$, and equate it to (b) to derive the one-sided Nyquist voltage spectral density $S_V(\omega) = 2R\kB T/\pi$ in angular frequency, or $S_V(f) = 4\kB T R$ in linear frequency $f = \omega/(2\pi)$.
+      (d) Connect the real resistor $R$ in series with a capacitor $C$ (an $RC$ low-pass filter with relaxation time $\tau = RC$ and power transfer factor $|H(\omega)|^2 = 1/[1 + (RC\omega)^2]$). Find the capacitor voltage power spectrum $S_{V_C}(\omega)$, integrate $\langle V_C^2\rangle = \int_0^\infty S_{V_C}(\omega)\,\mathrm{d}\omega$ to verify agreement with (a) independently of $R$, and use the cosine transform $\langle V_C(0)V_C(t)\rangle = \int_0^\infty S_{V_C}(\omega)\cos(\omega t)\,\mathrm{d}\omega$ to recover the Langevin $RC$ autocorrelation $\langle V_C(0)V_C(t)\rangle = (\kB T/C)e^{-|t|/(RC)}$.
+    answer: >-
+      (a) $p(V) = \sqrt{C/(2\pi\kB T)}\,e^{-CV^2/(2\kB T)}$, $V_{\mathrm{rms}} = \sqrt{\kB T/C} = 6.44\,\mu\mathrm{V}$ ($100\,\mathrm{pF}$, $300\,\mathrm{K}$); $p(I) = \sqrt{L/(2\pi\kB T)}\,e^{-LI^2/(2\kB T)}$, $I_{\mathrm{rms}} = \sqrt{\kB T/L} = 2.04\,\mathrm{nA}$ ($1\,\mathrm{mH}$, $300\,\mathrm{K}$); a resistor stores no reactive energy in $V$ or $I$. (b) $D(\omega) = L_{\mathrm{line}}/(\pi c)$, $u_1(\omega, T) = \kB T/(\pi c)$, $P(\omega)\,\mathrm{d}\omega = \frac{\kB T}{2\pi}\,\mathrm{d}\omega = \kB T\,\mathrm{d}f$; in $10\,\mathrm{MHz}$ at $300\,\mathrm{K}$, $P_{\mathrm{tot}} = 4.14 \times 10^{-14}\,\mathrm{W} = 41.4\,\mathrm{fW}$. (c) $P_{\mathrm{load}} = \langle V_N^2\rangle/(4R) \implies S_V(\omega) = 2R\kB T/\pi$, or $S_V(f) = 4\kB T R$. (d) $S_{V_C}(\omega) = (2R\kB T/\pi)/[1 + (RC\omega)^2]$, integrating to $\langle V_C^2\rangle = \kB T/C$ (independent of $R$), and its cosine transform yields $\langle V_C(0)V_C(t)\rangle = (\kB T/C)e^{-|t|/(RC)}$.
+    solution:
+      - kind: given
+        text: >-
+          $T = 300\,\mathrm{K}$, $\kB = 1.380649 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ ($\kB T = 4.14195 \times 10^{-21}\,\mathrm{J}$); $C = 100\,\mathrm{pF} = 1.00 \times 10^{-10}\,\mathrm{F}$; $L = 1\,\mathrm{mH} = 1.00 \times 10^{-3}\,\mathrm{H}$; $\Delta f = 10\,\mathrm{MHz} = 1.0 \times 10^7\,\mathrm{Hz}$; $RC$ transfer $|H(\omega)|^2 = 1/[1 + (RC\omega)^2]$.
+      - kind: law
+        text: >-
+          Canonical Boltzmann factor $p \propto e^{-E/(\kB T)}$ (equipartition); 1D blackbody mode counting and detailed balance; Ohm's law for a matched load; Wiener–Khinchin cosine transform for a one-sided power spectrum.
+      - kind: manipulation
+        text: >-
+          (a) For the capacitor, $E(V) = \tfrac12 C V^2$, so normalizing $p(V) \propto e^{-CV^2/(2\kB T)}$ gives $p(V) = \sqrt{\frac{C}{2\pi\kB T}}\exp\!\left(-\frac{CV^2}{2\kB T}\right)$, a zero-mean Gaussian with variance $\langle V^2\rangle = \kB T/C$ and $V_{\mathrm{rms}} = \sqrt{\kB T/C}$. Identically, $E(I) = \tfrac12 L I^2$ gives $p(I) = \sqrt{\frac{L}{2\pi\kB T}}\exp\!\left(-\frac{LI^2}{2\kB T}\right)$ and $I_{\mathrm{rms}} = \sqrt{\kB T/L}$. This method fails for an ideal resistor because a resistor only dissipates power $V^2/R$ and has no reactive stored-energy term $E(V)$ in the equilibrium Hamiltonian; without a reactive cutoff or quantum factor, its classical total mean-square voltage diverges over infinite bandwidth.
+      - kind: manipulation
+        text: >-
+          (b) Standing waves with shorted ends satisfy $k_n = n\pi/L_{\mathrm{line}}$ ($n = 1, 2, \ldots$), so $n(\omega) = L_{\mathrm{line}}\omega/(\pi c)$ and the mode density is $D(\omega) = \mathrm{d}n/\mathrm{d}\omega = L_{\mathrm{line}}/(\pi c)$. Each mode has thermal mean energy $\hbar\omega/(e^{\hbar\omega/(\kB T)} - 1) \to \kB T$ in the classical limit $\kB T \gg \hbar\omega$, so the energy per unit length per unit $\omega$ is $u_1(\omega, T) = \frac{D(\omega)}{L_{\mathrm{line}}}\kB T = \frac{\kB T}{\pi c}$. Half of this energy travels toward the matched resistor at speed $c$ and is completely absorbed; by detailed balance in equilibrium, the resistor emits equal power back into the line: $P(\omega)\,\mathrm{d}\omega = \tfrac12 c\,u_1(\omega, T)\,\mathrm{d}\omega = \frac{\kB T}{2\pi}\,\mathrm{d}\omega = \kB T\,\mathrm{d}f$, independent of both $f$ and $R$.
+      - kind: manipulation
+        text: >-
+          (c) With the real resistor modeled as a noiseless $R$ in series with $V_N$ driving a matched load $R$, the loop resistance is $2R$, the current is $I = V_N/(2R)$, and the power dissipated in the line is $P_{\mathrm{load}} = \langle I^2\rangle R = \langle V_N^2\rangle/(4R)$. Equating power per angular-frequency interval to (b): $\frac{S_V(\omega)}{4R} = \frac{\kB T}{2\pi} \implies S_V(\omega) = \frac{2R\kB T}{\pi}$. Converting to linear frequency $f = \omega/(2\pi)$ via $S_V(f)\,\mathrm{d}f = S_V(\omega)\,\mathrm{d}\omega$ yields $S_V(f) = 2\pi S_V(\omega) = 4\kB T R$, so $\langle V_N^2\rangle_{\Delta f} = 4\kB T R\,\Delta f$.
+          (d) Passing $V_N$ through the $RC$ low-pass filter gives the Lorentzian spectrum $S_{V_C}(\omega) = \frac{2R\kB T}{\pi}\frac{1}{1 + (RC\omega)^2}$. Substituting $u = RC\omega$ ($\mathrm{d}\omega = \mathrm{d}u/(RC)$): $\langle V_C^2\rangle = \frac{2R\kB T}{\pi RC}\int_0^\infty \frac{\mathrm{d}u}{1 + u^2} = \frac{2\kB T}{\pi C}\cdot\frac{\pi}{2} = \frac{\kB T}{C}$, matching (a) with $R$ canceling identically. Taking the cosine transform with $\int_0^\infty \frac{\cos(\omega t)}{1 + (\tau\omega)^2}\,\mathrm{d}\omega = \frac{\pi}{2\tau}e^{-|t|/\tau}$ ($\tau = RC$) yields $\langle V_C(0)V_C(t)\rangle = \frac{2\tau\kB T}{\pi C}\cdot\frac{\pi}{2\tau}e^{-|t|/\tau} = \frac{\kB T}{C}e^{-|t|/(RC)}$.
+      - kind: formula
+        text: >-
+          $S_V(f) = 4\kB T R \qquad S_{V_C}(\omega) = \dfrac{2R\kB T/\pi}{1 + (RC\omega)^2} \qquad \langle V_C(0)V_C(t)\rangle = \dfrac{\kB T}{C}\,e^{-|t|/(RC)}$
+      - kind: substitution
+        text: >-
+          (a) For $C = 100\,\mathrm{pF}$ at $300\,\mathrm{K}$: $\langle V^2\rangle = 4.14195 \times 10^{-21}/(1.00 \times 10^{-10}) = 41.4195 \times 10^{-12}\,\mathrm{V^2}$, so $V_{\mathrm{rms}} = \sqrt{41.4195}\,\mu\mathrm{V} = 6.44\,\mu\mathrm{V}$. For $L = 1\,\mathrm{mH}$ at $300\,\mathrm{K}$: $\langle I^2\rangle = 4.14195 \times 10^{-21}/(1.00 \times 10^{-3}) = 4.14195 \times 10^{-18}\,\mathrm{A^2}$, so $I_{\mathrm{rms}} = \sqrt{4.14195}\,\mathrm{nA} = 2.04\,\mathrm{nA}$.
+          (b) In $\Delta f = 10\,\mathrm{MHz}$ at $300\,\mathrm{K}$: $P_{\mathrm{tot}} = \kB T\,\Delta f = 4.14195 \times 10^{-21} \times 1.0 \times 10^7 = 4.14 \times 10^{-14}\,\mathrm{W} = 41.4\,\mathrm{fW}$.
+      - kind: limit
+        text: >-
+          Raising $R$ increases the resistor's white-noise spectral density ($S_V \propto R$) while simultaneously narrowing the $RC$ filter's cutoff frequency ($\omega_c = 1/(RC) \propto 1/R$): the area under the Lorentzian stays fixed at $\kB T/C$. At very high frequencies $\hbar\omega \gtrsim \kB T$ ($\approx 6\,\mathrm{THz}$ at $300\,\mathrm{K}$), the Planck factor $\hbar\omega/(e^{\hbar\omega/(\kB T)} - 1)$ rolls off the white spectrum exponentially and prevents an ultraviolet divergence.
+      - kind: units
+        text: >-
+          $[\sqrt{\kB T/C}] = (\mathrm{J}/\mathrm{F})^{1/2} = \mathrm{V}$; $[\sqrt{\kB T/L}] = (\mathrm{J}/\mathrm{H})^{1/2} = \mathrm{A}$; $[4\kB T R] = \mathrm{J}\cdot\Omega = \mathrm{V^2\,s} = \mathrm{V^2\,Hz^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $V_{\mathrm{rms}} = 6.44\,\mu\mathrm{V}$, $I_{\mathrm{rms}} = 2.04\,\mathrm{nA}$; equilibrium energy alone cannot bound a purely dissipative resistor. (b) $P(\omega) = \kB T/(2\pi)$, giving $41.4\,\mathrm{fW}$ in $10\,\mathrm{MHz}$. (c) $S_V(\omega) = 2R\kB T/\pi$ and $S_V(f) = 4\kB T R$. (d) $S_{V_C}(\omega) = (2R\kB T/\pi)/[1 + (RC\omega)^2]$ integrates to $\kB T/C$ and transforms to $\langle V_C(0)V_C(t)\rangle = (\kB T/C)e^{-|t|/(RC)}$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 9, Problems 3–5 (Thermal Noise in Circuits I–III)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/72fb67e2358b965dee7738ec720b6ec2_MIT8_044S13_ps9.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-18.1-c2
+    stars: 2
+    objectives: [OBJ-18.1-1, OBJ-18.1-5, OBJ-18.1-8]
+    prompt: >-
+      Brownian fluctuations of a torsional pendulum (Kappler's 1931 experiment). A torsional pendulum with moment of inertia $I$ and torsion constant $\kappa_{\mathrm{tor}}$ has potential energy $V(\theta) = \tfrac12\kappa_{\mathrm{tor}}(\theta - \theta_0)^2$ and kinetic energy $T_{\mathrm{kin}} = \tfrac12 I\dot\theta^2$. It is suspended in a gas at temperature $T$, which exerts viscous damping torque $-\gamma_{\mathrm{rot}}\dot\theta$ and random molecular bombardment torque $\tau_{\mathrm{th}}(t)$ with $\langle\tau_{\mathrm{th}}(t)\rangle = 0$.
+      (a) From the canonical phase-space distribution $p(\theta, \dot\theta)$, find the root-mean-square thermal uncertainty $\sqrt{\langle(\theta - \theta_0)^2\rangle}$ in measuring $\theta_0$, find $\sqrt{\langle\dot\theta^2\rangle}$, and prove that $\langle\theta\dot\theta\rangle = 0$ both from $p(\theta, \dot\theta)$ and from equilibrium stationarity.
+      (b) In the overdamped regime ($I\ddot\theta$ negligible, so $\gamma_{\mathrm{rot}}\delta\dot\theta + \kappa_{\mathrm{tor}}\delta\theta = \tau_{\mathrm{th}}(t)$ with $\delta\theta = \theta - \theta_0$), show that an initial deflection relaxes as $\langle\delta\theta(t)\rangle_{\delta\theta(0)} = \delta\theta(0)e^{-t/\tau_{\mathrm{r}}}$ with $\tau_{\mathrm{r}} = \gamma_{\mathrm{rot}}/\kappa_{\mathrm{tor}}$, and deduce the equilibrium autocorrelation $\langle\delta\theta(0)\delta\theta(t)\rangle = (\kB T/\kappa_{\mathrm{tor}})e^{-|t|/\tau_{\mathrm{r}}}$. Taking the limit $\kappa_{\mathrm{tor}} \to 0$ (no restoring fiber), show that the angular MSD grows as $2D_{\mathrm{rot}} t$ and identify the rotational Einstein relation $D_{\mathrm{rot}} = \kB T/\gamma_{\mathrm{rot}}$.
+      (c) In Eugen Kappler's 1931 experiment, a tiny mirror hung on a quartz fiber with $\kappa_{\mathrm{tor}} = 9.4 \times 10^{-16}\,\mathrm{N\cdot m\,rad^{-1}}$ at $T = 287\,\mathrm{K}$. Compute the expected RMS angular deflection $\theta_{\mathrm{rms}}$ in $\mathrm{mrad}$ (and in degrees), and express $\kB$ and $N_A$ in terms of $\langle(\delta\theta)^2\rangle$, $\kappa_{\mathrm{tor}}$, $T$, and $R$. Why did Kappler not need to know the gas pressure or viscosity?
+      (d) Explain why $\theta_{\mathrm{rms}}$ is independent of the air pressure (damping $\gamma_{\mathrm{rot}}$), whereas changing the air pressure alters the correlation time and therefore the observation time needed to average Kappler's thermal variance $\langle(\delta\theta)^2\rangle$ accurately (distinguishing the overdamped and underdamped limits, and noting why averaging the *mean* equilibrium angle $\theta_0$ behaves differently when underdamped). Connect this cancellation to Brownian mass cancellation and $RC$ Johnson–Nyquist noise.
+    answer: >-
+      (a) $\sqrt{\langle(\theta - \theta_0)^2\rangle} = \sqrt{\kB T/\kappa_{\mathrm{tor}}}$, $\sqrt{\langle\dot\theta^2\rangle} = \sqrt{\kB T/I}$, and $\langle\theta\dot\theta\rangle = 0$ (by factorization/evenness in $\dot\theta$, and by $\tfrac{\mathrm{d}}{\mathrm{d}t}\langle\theta^2\rangle = 2\langle\theta\dot\theta\rangle = 0$). (b) $\tau_{\mathrm{r}} = \gamma_{\mathrm{rot}}/\kappa_{\mathrm{tor}}$, $\langle\delta\theta(0)\delta\theta(t)\rangle = (\kB T/\kappa_{\mathrm{tor}})e^{-|t|/\tau_{\mathrm{r}}}$; as $\kappa_{\mathrm{tor}} \to 0$, $\langle[\delta\theta(t) - \delta\theta(0)]^2\rangle = 2(\kB T/\kappa_{\mathrm{tor}})(1 - e^{-\kappa_{\mathrm{tor}} t/\gamma_{\mathrm{rot}}}) \to 2(\kB T/\gamma_{\mathrm{rot}})t$, giving $D_{\mathrm{rot}} = \kB T/\gamma_{\mathrm{rot}}$. (c) $\theta_{\mathrm{rms}} = 2.05\,\mathrm{mrad}$ ($0.118^\circ$); $\kB = \kappa_{\mathrm{tor}}\langle(\delta\theta)^2\rangle/T$ and $N_A = RT/(\kappa_{\mathrm{tor}}\langle(\delta\theta)^2\rangle)$, independent of pressure and viscosity. (d) Gas pressure scales both random torque noise and damping $\gamma_{\mathrm{rot}}$ equally, canceling from $\theta_{\mathrm{rms}}$; averaging the variance $\langle(\delta\theta)^2\rangle$ is fastest near critical damping because $(\delta\theta)^2 \ge 0$ relaxes slowly on $\tau_{\mathrm{r}}/2 = \gamma_{\mathrm{rot}}/(2\kappa_{\mathrm{tor}})$ when heavily overdamped and on the energy-envelope time $I/\gamma_{\mathrm{rot}}$ when lightly underdamped (whereas averaging the *mean* $\theta_0$ improves at lower damping because oscillations cancel) — the exact rotational counterpart of mass cancellation in $D = \kB T/\zeta$ and $R$-cancellation in $\langle V_C^2\rangle = \kB T/C$.
+    solution:
+      - kind: given
+        text: >-
+          $H(\theta, \dot\theta) = \tfrac12\kappa_{\mathrm{tor}}(\theta - \theta_0)^2 + \tfrac12 I\dot\theta^2$; Kappler's fiber $\kappa_{\mathrm{tor}} = 9.4 \times 10^{-16}\,\mathrm{N\cdot m\,rad^{-1}}$, $T = 287\,\mathrm{K}$; $\kB = 1.380649 \times 10^{-23}\,\mathrm{J\,K^{-1}}$.
+      - kind: law
+        text: >-
+          Canonical phase-space distribution $p(\theta, \dot\theta) \propto e^{-H/(\kB T)}$; overdamped rotational Langevin equation $\gamma_{\mathrm{rot}}\delta\dot\theta + \kappa_{\mathrm{tor}}\delta\theta = \tau_{\mathrm{th}}(t)$; fluctuation–dissipation balance.
+      - kind: manipulation
+        text: >-
+          (a) The Boltzmann weight factorizes into independent Gaussians: $p(\theta, \dot\theta) = \sqrt{\frac{\kappa_{\mathrm{tor}}}{2\pi\kB T}}\exp\!\left(-\frac{\kappa_{\mathrm{tor}}(\theta - \theta_0)^2}{2\kB T}\right)\sqrt{\frac{I}{2\pi\kB T}}\exp\!\left(-\frac{I\dot\theta^2}{2\kB T}\right)$. Reading off the two variances gives $\langle(\theta - \theta_0)^2\rangle = \kB T/\kappa_{\mathrm{tor}}$ and $\langle\dot\theta^2\rangle = \kB T/I$. Because $p$ factorizes and is even in $\dot\theta$, $\langle\theta\dot\theta\rangle = \langle\theta\rangle\langle\dot\theta\rangle = \theta_0 \cdot 0 = 0$. Independently, in stationary equilibrium $\langle\theta(t)^2\rangle$ is time-independent, so $0 = \frac{\mathrm{d}}{\mathrm{d}t}\langle\theta^2\rangle = 2\langle\theta\dot\theta\rangle \implies \langle\theta\dot\theta\rangle = 0$ (which holds even for an anharmonic potential).
+      - kind: manipulation
+        text: >-
+          (b) Averaging the overdamped Langevin equation conditioned on $\delta\theta(0)$ (using $\langle\tau_{\mathrm{th}}(t)\rangle = 0$) gives $\gamma_{\mathrm{rot}}\frac{\mathrm{d}}{\mathrm{d}t}\langle\delta\theta(t)\rangle + \kappa_{\mathrm{tor}}\langle\delta\theta(t)\rangle = 0$, whose solution for $t \ge 0$ is $\langle\delta\theta(t)\rangle_{\delta\theta(0)} = \delta\theta(0)e^{-t/\tau_{\mathrm{r}}}$ with $\tau_{\mathrm{r}} = \gamma_{\mathrm{rot}}/\kappa_{\mathrm{tor}}$. Multiplying by $\delta\theta(0)$, averaging over the equilibrium distribution of $\delta\theta(0)$, and using time-reversal symmetry ($t \to -t$) gives $\langle\delta\theta(0)\delta\theta(t)\rangle = \langle(\delta\theta)^2\rangle e^{-|t|/\tau_{\mathrm{r}}} = \frac{\kB T}{\kappa_{\mathrm{tor}}}e^{-|t|/\tau_{\mathrm{r}}}$. The angular mean squared displacement is therefore $\langle[\delta\theta(t) - \delta\theta(0)]^2\rangle = 2\langle(\delta\theta)^2\rangle - 2\langle\delta\theta(0)\delta\theta(t)\rangle = \frac{2\kB T}{\kappa_{\mathrm{tor}}}\big(1 - e^{-\kappa_{\mathrm{tor}} t/\gamma_{\mathrm{rot}}}\big)$. As $\kappa_{\mathrm{tor}} \to 0$, $1 - e^{-\kappa_{\mathrm{tor}} t/\gamma_{\mathrm{rot}}} \approx \kappa_{\mathrm{tor}} t/\gamma_{\mathrm{rot}}$, leaving $\langle[\theta(t) - \theta(0)]^2\rangle = 2\frac{\kB T}{\gamma_{\mathrm{rot}}}t$, which identifies $D_{\mathrm{rot}} = \kB T/\gamma_{\mathrm{rot}}$.
+      - kind: formula
+        text: >-
+          $\theta_{\mathrm{rms}} = \sqrt{\dfrac{\kB T}{\kappa_{\mathrm{tor}}}} \qquad \langle\delta\theta(0)\delta\theta(t)\rangle = \dfrac{\kB T}{\kappa_{\mathrm{tor}}}\,e^{-|t|/\tau_{\mathrm{r}}} \qquad D_{\mathrm{rot}} = \dfrac{\kB T}{\gamma_{\mathrm{rot}}} \qquad N_A = \dfrac{RT}{\kappa_{\mathrm{tor}}\langle(\delta\theta)^2\rangle}$
+      - kind: substitution
+        text: >-
+          (c) At $T = 287\,\mathrm{K}$, $\kB T = 1.380649 \times 10^{-23} \times 287 = 3.9625 \times 10^{-21}\,\mathrm{J}$. Dividing by $\kappa_{\mathrm{tor}} = 9.4 \times 10^{-16}\,\mathrm{N\cdot m\,rad^{-1}}$ gives $\langle(\delta\theta)^2\rangle = 4.215 \times 10^{-6}\,\mathrm{rad^2}$, so $\theta_{\mathrm{rms}} = \sqrt{4.215} \times 10^{-3}\,\mathrm{rad} = 2.05\,\mathrm{mrad}$ ($2.053 \times 10^{-3} \times 180/\pi = 0.118^\circ$). Inverting $\langle(\delta\theta)^2\rangle = \kB T/\kappa_{\mathrm{tor}}$ gives $\kB = \kappa_{\mathrm{tor}}\langle(\delta\theta)^2\rangle/T$ and $N_A = R/\kB = RT/(\kappa_{\mathrm{tor}}\langle(\delta\theta)^2\rangle)$. Unlike Perrin's Brownian diffusion method (which required fluid viscosity $\eta$ and sphere radius $a$), Kappler needed only the mechanical stiffness $\kappa_{\mathrm{tor}}$ (calibrated from the oscillation period $2\pi\sqrt{I/\kappa_{\mathrm{tor}}}$) and $T$; neither air pressure nor viscosity enters the equilibrium variance.
+      - kind: reasoning
+        text: >-
+          (d) The surrounding gas is simultaneously the source of random molecular kicks (white-noise correlator $\langle\tau_{\mathrm{th}}(t)\tau_{\mathrm{th}}(t')\rangle = 2\gamma_{\mathrm{rot}}\kB T\,\delta(t - t')$, or one-sided spectral density $S_\tau(f) = 4\gamma_{\mathrm{rot}}\kB T \propto \gamma_{\mathrm{rot}}$ matching `W-18.1-c1`) and of viscous damping ($\propto \gamma_{\mathrm{rot}}$). Lowering air pressure reduces both by the same factor, leaving $\theta_{\mathrm{rms}} = \sqrt{\kB T/\kappa_{\mathrm{tor}}}$ strictly unchanged. However, estimating Kappler's variance $\langle(\delta\theta)^2\rangle$ accurately over an observation window $T_{\mathrm{obs}}$ requires many independent relaxation times of the nonnegative quantity $(\delta\theta)^2$: in the overdamped limit, lowering pressure shortens its correlation time $\tau_{\mathrm{r}}/2 = \gamma_{\mathrm{rot}}/(2\kappa_{\mathrm{tor}})$ and speeds up variance averaging; once underdamped ($\gamma_{\mathrm{rot}} < 2\sqrt{I\kappa_{\mathrm{tor}}}$), the energy-envelope correlation time $I/\gamma_{\mathrm{rot}}$ grows as pressure falls, so the oscillation amplitude stays correlated over many cycles and variance averaging slows down — fastest variance estimation (and fastest settling of perturbations) sits near critical damping. (By contrast, averaging the *mean* equilibrium angle $\theta_0$ actually improves at lower damping because oscillatory deflections cancel across cycles: $\mathrm{Var}(\bar\theta) \approx 2\gamma_{\mathrm{rot}}\kB T/(\kappa_{\mathrm{tor}}^2 T_{\mathrm{obs}})$.) This exact parameter cancellation in $\theta_{\mathrm{rms}}$ is the same fluctuation–dissipation unity seen in Brownian motion ($m$ cancels between $\langle v_x^2\rangle = \kB T/m$ and $\tau_c = m/\zeta$ in $D = \kB T/\zeta$) and $RC$ circuits ($R$ cancels between white noise $S_V(f) = 4\kB T R$ and bandwidth $1/(RC)$ in $\langle V_C^2\rangle = \kB T/C$).
+      - kind: limit
+        text: >-
+          Stiffening the fiber ($\kappa_{\mathrm{tor}} \to \infty$) suppresses thermal angle jitter ($\theta_{\mathrm{rms}} \to 0$) at the cost of reduced sensitivity to tiny external torques; removing the fiber ($\kappa_{\mathrm{tor}} \to 0$) converts bounded harmonic fluctuations into unbounded rotational Brownian diffusion.
+      - kind: units
+        text: >-
+          $[\kB T/\kappa_{\mathrm{tor}}] = \mathrm{J}/(\mathrm{N\cdot m\,rad^{-1}}) = \mathrm{rad^2}$; $[\gamma_{\mathrm{rot}}/\kappa_{\mathrm{tor}}] = (\mathrm{N\cdot m\,s\,rad^{-1}})/(\mathrm{N\cdot m\,rad^{-1}}) = \mathrm{s}$; $[D_{\mathrm{rot}}] = \mathrm{rad^2\,s^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $\theta_{\mathrm{rms}} = \sqrt{\kB T/\kappa_{\mathrm{tor}}}$, $\dot\theta_{\mathrm{rms}} = \sqrt{\kB T/I}$, $\langle\theta\dot\theta\rangle = 0$. (b) $\langle\delta\theta(0)\delta\theta(t)\rangle = (\kB T/\kappa_{\mathrm{tor}})e^{-|t|/\tau_{\mathrm{r}}}$ with $\tau_{\mathrm{r}} = \gamma_{\mathrm{rot}}/\kappa_{\mathrm{tor}}$, reducing to $D_{\mathrm{rot}} = \kB T/\gamma_{\mathrm{rot}}$ as $\kappa_{\mathrm{tor}} \to 0$. (c) Kappler's $\theta_{\mathrm{rms}} = 2.05\,\mathrm{mrad}$ ($0.118^\circ$); $N_A = RT/(\kappa_{\mathrm{tor}}\langle(\delta\theta)^2\rangle)$ requires no pressure or viscosity. (d) Damping $\gamma_{\mathrm{rot}}$ cancels from $\theta_{\mathrm{rms}}$ via fluctuation–dissipation balance while setting the correlation time (fastest variance averaging near critical damping, whereas mean-angle averaging improves at lower damping).
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 7, Problem 4 (Torsional Pendulum)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/4b8216d85ee237ced6a506e854798507_MIT8_044S13_ps7.pdf'
+      verified: '2026-12-05'
+      adapted: true

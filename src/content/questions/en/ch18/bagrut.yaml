@@ -1,0 +1,494 @@
+# Module 18 review problems (exam-level, 25 points each, 4 parts: a/b/c graded 4 pts + d open 13 pts with
+# full course solution format law -> manipulation -> formula -> substitution -> limit -> units -> result
+# and rubric summing to 13).
+#   Q-18-bagrut-1: Heat capacity from canonical noise & ensemble equivalence (OBJ-18.1-1, OBJ-18.1-2)
+#   Q-18-bagrut-2: Random walks, diffusion fronts, and Green-Kubo memory (OBJ-18.1-3, OBJ-18.1-4, OBJ-18.1-5)
+#   Q-18-bagrut-3: Brownian motion, Stokes-Einstein, and Perrin's measurement of N_A (OBJ-18.1-8)
+#   Q-18-bagrut-4: Dilute-gas transport trio, Maxwell's viscosity paradox, and local equilibrium (OBJ-18.1-6, OBJ-18.1-7)
+lang: en
+chapter: 18
+questions:
+  - id: Q-18-bagrut-1
+    type: bagrut
+    title: >-
+      Heat capacity from canonical noise and ensemble equivalence
+    prompt: >-
+      Two systems are studied in contact with a heat bath at temperature $T$: (I) $N$ independent two-level systems with energy levels $0$ and $\Delta = 1.0 \times 10^{-21}\,\mathrm{J}$ (excited-state probability $p = 1/(e^x + 1)$ with $x = \Delta/(\kB T)$); and (II) $N$ monatomic ideal-gas atoms of mass $m$ sampled canonically, compared against microcanonical sampling (exact fixed energy) and canonical sampling with each copy's centre-of-mass momentum removed. Take $\kB = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ and $N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-1]
+        prompt: >-
+          A long canonical simulation of $N = 1000$ two-level systems at $T = 30.4\,\mathrm{K}$ ($x = \Delta/(\kB T) = 2.38$) records an energy standard deviation $\sigma_E = 8.80\,\Delta$. Using $\sigma_E^2 = \kB T^2 C_V$, compute the heat capacity per system $C_V/(N\kB)$.
+        answer: 0.44
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $C_V = \sigma_E^2/(\kB T^2) = (8.80 \times 10^{-21}\,\mathrm{J})^2 / (1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}} \times 30.4^2\,\mathrm{K}^2) = 6.07 \times 10^{-21}\,\mathrm{J\,K^{-1}}$, giving $C_V/(N\kB) = 0.440$ — matching the closed-form Schottky value $0.439$ near the peak.
+        wrongFeedback: >-
+          Evaluate $C_V = \sigma_E^2/(\kB T^2)$ with $\sigma_E = 8.80 \times 10^{-21}\,\mathrm{J}$, then divide by $N\kB$ ($N = 1000$).
+        commonWrong:
+          - value: 440
+            feedback: >-
+              That is total $C_V/\kB$ for all $1000$ systems; divide by $N = 1000$ for the per-system value $0.44$.
+          - value: 13.4
+            feedback: >-
+              You divided by $\kB T$ instead of $\kB T^2$, leaving an extra factor of $T = 30.4$.
+          - value: 0
+            feedback: >-
+              Canonical energy scatter is a physical measurement of $C_V$, not numerical error to discard.
+            misconception: MC-fluctuations-are-error
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-2, OBJ-18.1-1]
+        prompt: >-
+          In system (II), $N = 6$ monatomic ideal-gas atoms are drawn canonically at temperature $T$, and each copy's centre-of-mass momentum is set to zero before its kinetic energy is recorded. What value of $C_V/(N\kB)$ does the fluctuation formula $\sigma_E^2/(N\kB^2 T^2)$ read?
+        answer: 1.25
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          Setting the 3D net momentum to zero freezes $3$ of the $3N = 18$ quadratic degrees of freedom, leaving $15$. Each contributes $\tfrac{1}{2}\kB$ to $C_V$, so $C_V/(N\kB) = \tfrac{3}{2}(N - 1)/N = \tfrac{15}{12} = 1.25$.
+        wrongFeedback: >-
+          Subtract the $3$ frozen centre-of-mass velocity components from $3N = 18$, multiply by $\tfrac{1}{2}\kB$, and divide by $N\kB$.
+        commonWrong:
+          - value: 1.5
+            feedback: >-
+              That ignores the $3$ frozen centre-of-mass velocity components, which reduce $C_V/(N\kB)$ to $\tfrac{3}{2}(N - 1)/N = 1.25$.
+          - value: 7.5
+            feedback: >-
+              That is the total $C_V/\kB = 15/2$ for all six atoms; divide by $N = 6$ to get $1.25$.
+          - value: 0
+            feedback: >-
+              Removing net drift does not fix the total energy: the $15$ internal degrees of freedom still fluctuate canonically.
+            misconception: MC-microcanonical-cv-zero
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-18.1-1, OBJ-18.1-2]
+        prompt: >-
+          In two tests, (i) running the $1000$-system canonical simulation $1000$ times longer leaves $\sigma_E$ unchanged at $8.80\,\Delta$, and (ii) drawing $100$ argon atoms microcanonically yields $\sigma_E^2/(N\kB^2 T^2) = 9 \times 10^{-30}$. Which statement interprets both tests correctly?
+        choices:
+          - text: >-
+              Both tests behave as expected: in (i) $\sigma_E = \sqrt{\kB T^2 C_V}$ is a physical width that longer runs only measure more precisely, and in (ii) fixing $E$ removes energy variance so the canonical fluctuation identity does not apply, even though the gas still has $C_V = \tfrac{3}{2}N\kB$.
+            correct: true
+            feedback: >-
+              Right. A longer canonical run shrinks the error bar on $\langle E \rangle$ and on $\hat{C}_V$ without shrinking $\sigma_E$; a microcanonical run has zero energy variance by constraint, which never implies $C_V = 0$.
+          - text: >-
+              Test (i) reveals a bug in the random-number generator, because genuine statistical scatter must shrink by $\sqrt{1000}$ in a thousandfold longer run.
+            feedback: >-
+              The standard error of the **mean** shrinks by $\sqrt{1000}$ (from $0.96\,\Delta$ to $0.028\,\Delta$), not the standard deviation $\sigma_E$ of the canonical distribution itself.
+            misconception: MC-fluctuations-are-error
+          - text: >-
+              Test (ii) proves that an isolated monatomic gas has zero heat capacity, contradicting the canonical result $C_V = \tfrac{3}{2}N\kB$.
+            feedback: >-
+              $\sigma_E^2 = \kB T^2 C_V$ holds only when energy fluctuates on a heat bath. An isolated gas still has $C_V = \tfrac{3}{2}N\kB$ when heated.
+            misconception: MC-microcanonical-cv-zero
+          - text: >-
+              Test (ii) shows that the canonical and microcanonical ensembles never agree, even for macroscopic $N$.
+            feedback: >-
+              At macroscopic $N$, $\sigma_E/\langle E \rangle \sim N^{-1/2} \sim 10^{-12}$, so canonical and microcanonical thermodynamic properties ($U$, $P$, $C_V = \partial U/\partial T$) agree to a part in $10^{12}$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-18.1-1, OBJ-18.1-2]
+        prompt: >-
+          Starting from the canonical partition function $Z = \sum_s e^{-\beta E_s}$ ($\beta = 1/(\kB T)$), derive $\sigma_E^2 = \kB T^2 C_V$. Then, for $N$ independent two-level systems with gap $\Delta$, derive explicit formulas for $\langle E \rangle$, $\sigma_E^2$, $C_V$, and the relative energy fluctuation $\sigma_E/\langle E \rangle$ in terms of $N$ and $x = \Delta/(\kB T)$ (or $p = 1/(e^x + 1)$). Evaluate $\sigma_E/\langle E \rangle$ at $\kB T = \Delta$ ($x = 1$) for $N = 16$, $N = 4096$, and $N = N_A$, and explain why this reconciles ensemble equivalence with the failure of the fluctuation formula in the microcanonical ensemble. Check the limits $x \to 0$, $x \to \infty$, and $N \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              Canonical ensemble: $p_s = e^{-\beta E_s}/Z$ with $Z = \sum_s e^{-\beta E_s}$ and $\beta = 1/(\kB T)$; heat capacity $C_V = (\partial U/\partial T)_V$ with $U = \langle E \rangle$.
+          - kind: manipulation
+            text: >-
+              Differentiating $\ln Z$ with respect to $\beta$ gives $-\partial\ln Z/\partial\beta = \sum_s E_s e^{-\beta E_s}/Z = \langle E \rangle = U$, and a second derivative gives $\partial^2\ln Z/\partial\beta^2 = \langle E^2 \rangle - \langle E \rangle^2 = \sigma_E^2$. Using $\partial/\partial\beta = -\kB T^2\,\partial/\partial T$, we obtain $\sigma_E^2 = -\partial U/\partial\beta = \kB T^2 (\partial U/\partial T)_V = \kB T^2 C_V$. For $N$ independent two-level systems, $Z = (1 + e^{-\beta\Delta})^N$, so each system is an independent Bernoulli variable ($0$ or $\Delta$ with probability $p = 1/(e^x + 1)$). Adding means and variances across $N$ independent copies gives $\langle E \rangle = N\Delta p$ and $\sigma_E^2 = N\Delta^2 p(1 - p)$.
+          - kind: formula
+            text: >-
+              $\sigma_E^2 = \kB T^2 C_V \qquad C_V = N\kB \frac{x^2 e^x}{(e^x + 1)^2} \qquad \frac{\sigma_E}{\langle E \rangle} = \sqrt{\frac{1 - p}{N p}} = \frac{e^{x/2}}{\sqrt{N}}$
+          - kind: substitution
+            text: >-
+              Since $1 - p = e^x/(e^x + 1)$, $(1 - p)/p = e^x$ and $\sigma_E^2/(\kB T^2) = N\kB x^2 p(1 - p) = N\kB x^2 e^x/(e^x + 1)^2$, reproducing the Schottky peak. At $x = 1$ ($\kB T = \Delta$), $e^{1/2} = 1.6487$: for $N = 16$, $\sigma_E/\langle E \rangle = 1.649/4 = 0.412$; for $N = 4096$, $1.649/64 = 0.0258$; for $N = 6.022 \times 10^{23}$, $1.649 / (7.760 \times 10^{11}) = 2.12 \times 10^{-12}$. Because the relative scatter for a mole is $\sim 10^{-12}$, a canonical body's energy is indistinguishable from a fixed microcanonical energy for every macroscopic observable, reconciling ensemble equivalence with the fact that $\sigma_E^2 = \kB T^2 C_V$ itself requires a bath.
+          - kind: limit
+            text: >-
+              As $x \to 0$ ($\kB T \gg \Delta$), $p \to \tfrac{1}{2}$, $C_V \approx N\kB x^2/4 \to 0$ (levels saturated at $\langle E \rangle \to N\Delta/2$), and $\sigma_E/\langle E \rangle \to 1/\sqrt{N}$. As $x \to \infty$ ($\kB T \ll \Delta$), $p \approx e^{-x} \to 0$, $C_V \approx N\kB x^2 e^{-x} \to 0$ (frozen in the ground state), while $\sigma_E/\langle E \rangle \approx e^{x/2}/\sqrt{N}$ grows large at fixed $N$ because rare single excitations make $\langle E \rangle$ vanish faster than $\sigma_E$. As $N \to \infty$ at any fixed $T > 0$, $\sigma_E/\langle E \rangle \propto N^{-1/2} \to 0$.
+          - kind: units
+            text: >-
+              $[\kB T^2 C_V] = (\mathrm{J\,K^{-1}})\mathrm{K}^2(\mathrm{J\,K^{-1}}) = \mathrm{J}^2 = [\sigma_E^2]$; $x = \Delta/(\kB T)$, $p$, and $\sigma_E/\langle E \rangle$ are all dimensionless.
+          - kind: result
+            text: >-
+              $\sigma_E^2 = \kB T^2 C_V$; $C_V = N\kB x^2 e^x/(e^x + 1)^2$; $\sigma_E/\langle E \rangle = e^{x/2}/\sqrt{N} = 0.412$ ($N = 16$), $0.0258$ ($N = 4096$), and $2.12 \times 10^{-12}$ ($N = N_A$) at $\kB T = \Delta$.
+        rubric:
+          - text: >-
+              Derives $\langle E \rangle = -\partial\ln Z/\partial\beta$, $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2$, and converts to $\sigma_E^2 = \kB T^2 C_V$.
+            weight: 3
+          - text: >-
+              Obtains $\langle E \rangle = N\Delta p$, $\sigma_E^2 = N\Delta^2 p(1 - p)$, the Schottky $C_V$, and $\sigma_E/\langle E \rangle = \sqrt{(1 - p)/(Np)} = e^{x/2}/\sqrt{N}$.
+            weight: 4
+          - text: >-
+              Evaluates $\sigma_E/\langle E \rangle$ at $x = 1$ for $N = 16$, $4096$, and $N_A$, and reconciles ensemble equivalence with microcanonical $\sigma_E^2 = 0$.
+            weight: 3
+          - text: >-
+              Checks all three limits ($x \to 0$, $x \to \infty$, $N \to \infty$) and verifies units.
+            weight: 3
+
+  - id: Q-18-bagrut-2
+    type: bagrut
+    title: >-
+      Random walks, diffusion fronts, and Green–Kubo memory
+    prompt: >-
+      An ensemble of persistent walkers on a line takes steps of $\pm\ell$ every time $\tau$ (in walker units $\ell = 1$, $\tau = 1$, so $D_0 = \ell^2/(2\tau) = 0.5$). Each step repeats the previous step with probability $q = 0.9$ and otherwise takes a fresh step left or right with equal probability. In a single run of $5000$ walkers, three independent estimators with batch errors give: MSD slope $9.98 \pm 0.18$, Gaussian histogram fit $10.06 \pm 0.37$, and Green–Kubo velocity integral $9.51 \pm 0.06$. Six independent repeats of $2000$ walkers average $9.37 \pm 0.19$, $9.34 \pm 0.15$, and $9.49 \pm 0.04$. Separately, a dye layer at the bottom of a jar of set gelatin obeys $c(x, t)/c_0 = \tfrac{1}{2}\,\mathrm{erfc}(x/(2\sqrt{Dt}))$ and colours the gelatin to $1.0\,\mathrm{cm}$ after $1.0\,\mathrm{day}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-3, OBJ-18.1-5]
+        prompt: >-
+          Compute the exact diffusion coefficient $D = (\ell^2/(2\tau))(1 + q)/(1 - q)$ of the persistent walkers at $q = 0.9$ (in walker units $\ell = 1$, $\tau = 1$).
+        answer: 9.5
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $D = 0.5 \times (1 + 0.9)/(1 - 0.9) = 0.5 \times 19 = 9.5$, nineteen times the independent-step value $D_0 = 0.5$.
+        wrongFeedback: >-
+          Substitute $\ell = 1$, $\tau = 1$, and $q = 0.9$ into $D = (\ell^2/(2\tau))(1 + q)/(1 - q)$.
+        commonWrong:
+          - value: 0.5
+            feedback: >-
+              $0.5$ is the independent-step value $\ell^2/(2\tau)$. With persistence $q = 0.9$, velocity correlations inflate $D$ by $(1 + q)/(1 - q) = 19$ to $9.5$.
+            misconception: MC-persistent-d-independent
+          - value: 19
+            feedback: >-
+              $19$ is the inflation factor $(1 + q)/(1 - q)$; multiply by $D_0 = \ell^2/(2\tau) = 0.5$ to obtain $D = 9.5$.
+          - value: 5
+            feedback: >-
+              That is $0.5/(1 - q)$, missing the numerator $(1 + q) = 1.9$ from the Green–Kubo sum $\tfrac{1}{2} + q + q^2 + \dots$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-4]
+        prompt: >-
+          For the dye layer in set gelatin that reaches $1.0\,\mathrm{cm}$ after $1.0\,\mathrm{day}$, how high (in $\mathrm{cm}$) will the same shade reach after $9.0\,\mathrm{days}$?
+        answer: 3
+        unit: cm
+        tolerance: 0.02
+        correctFeedback: >-
+          Every fixed-shade contour sits at a fixed multiple of $\sqrt{Dt}$, so $x(9\,\mathrm{days}) = 1.0\,\mathrm{cm} \times \sqrt{9} = 3.0\,\mathrm{cm}$.
+        wrongFeedback: >-
+          Because $c/c_0$ depends only on $x/\sqrt{Dt}$, the height of a fixed shade scales as $\sqrt{t}$.
+        commonWrong:
+          - value: 9
+            feedback: >-
+              $9\,\mathrm{cm}$ assumes a steady speed of $1\,\mathrm{cm}$ per day. A diffusion front slows down as $\sqrt{t}$, reaching only $\sqrt{9} = 3.0\,\mathrm{cm}$.
+            misconception: MC-diffusion-steady-speed
+          - value: 81
+            feedback: >-
+              Distance grows as $\sqrt{t}$, not $t^2$.
+          - value: 2.08
+            feedback: >-
+              That is $9^{1/3}$; diffusive distance scales as the square root $t^{1/2}$, giving $3.0\,\mathrm{cm}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-18.1-5]
+        prompt: >-
+          In the single run of $5000$ walkers at $q = 0.9$, the MSD estimator ($9.98 \pm 0.18$) lies $2.7$ standard errors above the exact $9.50$, whereas the Green–Kubo integral gives $9.51 \pm 0.06$. What is the right scientific judgment?
+        choices:
+          - text: >-
+              A single $2.7\sigma$ excursion is rare ($\sim 1$ in $100$) but not proof of a bug; repeating under independent seeds ($9.37 \pm 0.19$, $9.34 \pm 0.15$, $9.49 \pm 0.04$) confirms all three methods are unbiased, with Green–Kubo most precise because $C(0)$ is noiseless.
+            correct: true
+            feedback: >-
+              Right. A two-to-three-sigma mismatch in one run is a prompt to repeat with new seeds, not to discard a valid method. Across six repeats all three estimators agree with $9.50$.
+          - text: >-
+              The MSD and histogram estimators are both broken, and only Green–Kubo should ever be computed.
+            feedback: >-
+              All three agree with $9.50$ across independent repeats. Less precise estimators are still valuable because they test different assumptions (tails and Gaussian shape) that velocities alone cannot check.
+          - text: >-
+              All three estimators are systematically wrong by a factor of $19$, because the true $D$ for steps of $\pm 1$ is $0.5$.
+            feedback: >-
+              $D = 0.5$ assumes independent steps. At $q = 0.9$, the exact diffusion coefficient is $9.50$, and all three estimators measure it accurately.
+            misconception: MC-persistent-d-independent
+          - text: >-
+              The batch error bars are too large; replacing them with least-squares residuals of $\langle x^2 \rangle$ vs $t$ would make the single run agree with $9.50$.
+            feedback: >-
+              Least-squares residuals on correlated time points **shrink** the apparent error bar artificially, making a $2.7\sigma$ excursion look much worse rather than fixing it.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-18.1-3, OBJ-18.1-4, OBJ-18.1-5]
+        prompt: >-
+          Using $\langle x(t)^2 \rangle = 2\int_0^t (t - s)\,C(s)\,\mathrm{d}s$ with exponential velocity autocorrelation $C(s) = \langle v^2 \rangle e^{-s/\tau_c}$ (the continuum analogue of the persistent walk's $C(k) = (\ell/\tau)^2 q^{|k|}$), derive the closed-form expression for $\langle x(t)^2 \rangle$ at all $t \ge 0$. Extract both the short-time ($t \ll \tau_c$) and long-time ($t \gg \tau_c$) behaviour, giving the log–log slope in each regime and the late-time vertical intercept offset. Explain why the MSD estimator fits the late-time slope with a free intercept rather than computing $\langle x^2 \rangle/(2t)$, and evaluate the discrete persistent-walk offset $2q\ell^2/(1 - q)^2$ for $q = 0.9$, $\ell = 1$. Check the limits $q \to 0$ (and $\tau_c \to 0$ at fixed $D$) and $q \to 1^-$ (and $\tau_c \to \infty$).
+        solution:
+          - kind: law
+            text: >-
+              From $x(t) = \int_0^t v(t')\,\mathrm{d}t'$ in a stationary process with $C(s) = \langle v(0)\,v(s) \rangle$, $\langle x(t)^2 \rangle = 2\int_0^t (t - s)\,C(s)\,\mathrm{d}s$, and the Green–Kubo relation is $D = \int_0^\infty C(s)\,\mathrm{d}s$.
+          - kind: manipulation
+            text: >-
+              Substitute $C(s) = \langle v^2 \rangle e^{-s/\tau_c}$ and integrate by parts: $\int_0^t e^{-s/\tau_c}\,\mathrm{d}s = \tau_c(1 - e^{-t/\tau_c})$ and $\int_0^t s\,e^{-s/\tau_c}\,\mathrm{d}s = \tau_c^2(1 - e^{-t/\tau_c}) - \tau_c t\,e^{-t/\tau_c}$. Combining $t$ times the first minus the second cancels the $t\,e^{-t/\tau_c}$ term and leaves $\int_0^t (t - s)e^{-s/\tau_c}\,\mathrm{d}s = \tau_c t - \tau_c^2(1 - e^{-t/\tau_c})$. Here $D = \int_0^\infty \langle v^2 \rangle e^{-s/\tau_c}\,\mathrm{d}s = \langle v^2 \rangle \tau_c$.
+          - kind: formula
+            text: >-
+              $\langle x(t)^2 \rangle = 2\langle v^2 \rangle \tau_c \big[t - \tau_c(1 - e^{-t/\tau_c})\big] = 2Dt - 2D\tau_c(1 - e^{-t/\tau_c})$
+          - kind: substitution
+            text: >-
+              For $t \ll \tau_c$, expanding $1 - e^{-t/\tau_c} = t/\tau_c - t^2/(2\tau_c^2) + \dots$ yields $\langle x(t)^2 \rangle \approx \langle v^2 \rangle t^2$ (ballistic flight, log–log slope $2$). For $t \gg \tau_c$, $e^{-t/\tau_c} \to 0$ yields $\langle x(t)^2 \rangle \approx 2Dt - 2D\tau_c$ (diffusive spreading, log–log slope $1$, offset below the origin by $2D\tau_c$). Because of this negative offset, $\langle x^2 \rangle/(2t) \approx D(1 - \tau_c/t)$ systematically underestimates $D$, whereas fitting the slope of $\langle x^2 \rangle$ vs $t$ with a free intercept recovers $2D$ without bias. For the discrete persistent walk with $q = 0.9$, $\ell = 1$, the exact offset is $2q\ell^2/(1 - q)^2 = 2(0.9)/(0.1)^2 = 180$ (biasing $\langle x_n^2 \rangle/(2n)$ low by $\sim 5\%$ at $n = 200$ and $\sim 1\%$ even at $n = 1000$).
+          - kind: limit
+            text: >-
+              As $q \to 0$ (or $\tau_c \to 0$ with $D = \langle v^2 \rangle\tau_c$ fixed), the memory time and vertical offset vanish, giving pure diffusion $\langle x^2 \rangle = 2Dt$ with $D = \ell^2/(2\tau)$ from $t = 0$ onward. As $q \to 1^-$ (or $\tau_c \to \infty$ at fixed $\langle v^2 \rangle$), $1 - e^{-t/\tau_c} \to t/\tau_c - t^2/(2\tau_c^2)$ for every finite $t$, so $\langle x^2 \rangle \to \langle v^2 \rangle t^2$ (eternal ballistic motion, $D \to \infty$, like a collisionless gas in open space).
+          - kind: units
+            text: >-
+              $[\langle v^2 \rangle\tau_c t] = (\mathrm{m^2\,s^{-2}})\mathrm{s}\cdot\mathrm{s} = \mathrm{m}^2 = [\langle x^2 \rangle]$; $[D\tau_c] = (\mathrm{m^2\,s^{-1}})\mathrm{s} = \mathrm{m}^2$; $t/\tau_c$ is dimensionless.
+          - kind: result
+            text: >-
+              $\langle x(t)^2 \rangle = 2Dt - 2D\tau_c(1 - e^{-t/\tau_c})$ with $D = \langle v^2 \rangle\tau_c$; ballistic slope $2$ for $t \ll \tau_c$, diffusive slope $1$ with negative offset $2D\tau_c$ for $t \gg \tau_c$; discrete offset $180$ at $q = 0.9$, $\ell = 1$, requiring a free-intercept slope fit.
+        rubric:
+          - text: >-
+              Evaluates $2\int_0^t (t - s)\langle v^2 \rangle e^{-s/\tau_c}\,\mathrm{d}s$ cleanly to obtain $2Dt - 2D\tau_c(1 - e^{-t/\tau_c})$ with $D = \langle v^2 \rangle\tau_c$.
+            weight: 4
+          - text: >-
+              Extracts the ballistic ($t \ll \tau_c$, slope $2$) and diffusive ($t \gg \tau_c$, slope $1$, offset $-2D\tau_c$) regimes accurately.
+            weight: 3
+          - text: >-
+              Explains why $\langle x^2 \rangle/(2t)$ is biased and computes the discrete persistent-walk offset $180$ at $q = 0.9$, $\ell = 1$.
+            weight: 3
+          - text: >-
+              Checks both limits ($q \to 0$ / $\tau_c \to 0$ and $q \to 1^-$ / $\tau_c \to \infty$) and verifies units.
+            weight: 3
+
+  - id: Q-18-bagrut-3
+    type: bagrut
+    title: >-
+      Brownian motion, Stokes–Einstein, and Perrin's measurement of Avogadro's number
+    prompt: >-
+      In 1909 Jean Perrin reported $221$ horizontal $30\,\mathrm{s}$ displacement projections of gamboge resin granules of radius $a = 0.212\,\mu\mathrm{m}$ in water at $T = 17\,^\circ\mathrm{C}$ ($290.15\,\mathrm{K}$) with viscosity $\eta = 1.10 \times 10^{-3}\,\mathrm{Pa\,s}$ ($0.011\,\mathrm{poise}$), counted by Chaudesaigues. A binned Gaussian fit yields $\langle x^2 \rangle = 50.4 \pm 6.7\,\mu\mathrm{m}^2$. Separately, consider a modern polystyrene bead of radius $a_1 = 0.50\,\mu\mathrm{m}$ and density $\rho = 1200\,\mathrm{kg\,m^{-3}}$ in water ($\eta_1 = 1.00 \times 10^{-3}\,\mathrm{Pa\,s}$, $T_1 = 293\,\mathrm{K}$). Take $R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$ and $\kB = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-8]
+        prompt: >-
+          From Perrin's first-series fit $\langle x^2 \rangle = 50.4\,\mu\mathrm{m}^2$ over $t = 30\,\mathrm{s}$, compute the one-dimensional diffusion coefficient $D$ of the gamboge granules, in $\mu\mathrm{m}^2/\mathrm{s}$.
+        answer: 0.84
+        unit: µm²/s
+        tolerance: 0.02
+        correctFeedback: >-
+          $D = \langle x^2 \rangle/(2t) = 50.4\,\mu\mathrm{m}^2 / (2 \times 30\,\mathrm{s}) = 0.840\,\mu\mathrm{m}^2/\mathrm{s} = 8.40 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$ (uncertainty $\pm 0.11\,\mu\mathrm{m}^2/\mathrm{s}$).
+        wrongFeedback: >-
+          Use the one-dimensional diffusive relation $\langle x^2 \rangle = 2Dt$ with $t = 30\,\mathrm{s}$.
+        commonWrong:
+          - value: 1.68
+            feedback: >-
+              You divided by $t$ instead of $2t$, omitting the factor of $2$ in $\langle x^2 \rangle = 2Dt$.
+          - value: 0.28
+            feedback: >-
+              You divided by $6t$, which applies to the 3D squared distance $\langle r^2 \rangle$, not a 1D horizontal projection $\langle x^2 \rangle$.
+          - value: 0.237
+            feedback: >-
+              That is $\sqrt{\langle x^2 \rangle}/t$ (an average speed in $\mu\mathrm{m/s}$), not $D = \langle x^2 \rangle/(2t)$ in $\mu\mathrm{m}^2/\mathrm{s}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-8]
+        prompt: >-
+          Using $D = 8.40 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, $a = 0.212\,\mu\mathrm{m}$, $\eta = 1.10 \times 10^{-3}\,\mathrm{Pa\,s}$, $T = 290.15\,\mathrm{K}$, and $R = 8.314\,\mathrm{J\,mol^{-1}\,K^{-1}}$, compute Avogadro's number $N_A = RT/(6\pi\eta a D)$ in units of $10^{23}\,\mathrm{mol^{-1}}$.
+        answer: 6.53
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $6\pi\eta a = 4.396 \times 10^{-9}\,\mathrm{kg\,s^{-1}}$, so $\kB = 6\pi\eta a D/T = 1.273 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ and $N_A = R/\kB = 6.53 \times 10^{23}\,\mathrm{mol^{-1}}$ (within $1\sigma$ of the exact $6.022 \times 10^{23}\,\mathrm{mol^{-1}}$ given the $\pm 0.9 \times 10^{23}$ counting error).
+        wrongFeedback: >-
+          Convert $a = 2.12 \times 10^{-7}\,\mathrm{m}$, evaluate $N_A = RT/(6\pi\eta a D)$, and express the answer in multiples of $10^{23}\,\mathrm{mol^{-1}}$.
+        commonWrong:
+          - value: 3.27
+            feedback: >-
+              Off by a factor of $2$: check that you used radius $a = 0.212\,\mu\mathrm{m}$ (not diameter) and $D = \langle x^2 \rangle/(2t)$.
+          - value: 19.6
+            feedback: >-
+              Three times too large: check that you used $D = \langle x^2 \rangle/(2t)$ rather than $\langle x^2 \rangle/(6t)$.
+          - value: 1.27
+            feedback: >-
+              $1.27 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ is $\kB$; divide $R = 8.314$ by $\kB$ to obtain $N_A$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-18.1-8]
+        prompt: >-
+          On Perrin's exact same $221$-count table, the Gaussian fit yields $\langle x^2 \rangle = 50.4 \pm 6.7\,\mu\mathrm{m}^2$ ($N_A = (6.5 \pm 0.9) \times 10^{23}\,\mathrm{mol^{-1}}$), while computing the second moment directly from bin centres gives $42\,\mu\mathrm{m}^2$ ($N_A \approx 7.8 \times 10^{23}\,\mathrm{mol^{-1}}$). Why does the $\pm 0.9 \times 10^{23}$ error bar not encompass every honest reading of Perrin's data?
+        choices:
+          - text: >-
+              The $\pm 0.9 \times 10^{23}$ reflects only the statistical counting noise of $221$ projections; it excludes estimator sensitivity to one over-full bin as well as systematic uncertainties in granule radius $a$, viscosity $\eta$, temperature $T$, and wall effects.
+            correct: true
+            feedback: >-
+              Right. Resampling the table estimates sampling variance alone. Honest error analysis also notes estimator dependence and physical assumptions (uniform spherical radius, Stokes drag far from walls, constant $T$ and $\eta$).
+          - text: >-
+              Because $221$ counts is too small for the central limit theorem to hold, the Stokes–Einstein relation is invalid for gamboge granules.
+            feedback: >-
+              The central limit theorem governs the millions of water-molecule kicks during each $30\,\mathrm{s}$ step, not the $221$ recorded steps. Stokes–Einstein works well here; the spread reflects finite-sample noise plus systematic uncertainties.
+          - text: >-
+              The difference proves that gamboge granules were still in the ballistic regime during the $30\,\mathrm{s}$ intervals.
+            feedback: >-
+              A $0.21\,\mu\mathrm{m}$ granule's velocity memory time is $\sim 10\,\mathrm{ns}$, billions of times shorter than $30\,\mathrm{s}$.
+          - text: >-
+              The error bar should have been computed from the exact 2019 definition $N_A = 6.022 \times 10^{23}\,\mathrm{mol^{-1}}$ rather than from the table.
+            feedback: >-
+              An experimental uncertainty must come from the experiment itself, never from comparing against a known textbook answer.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-18.1-8]
+        prompt: >-
+          Derive the Einstein relation $D = \kB T/\zeta$ in **two independent ways**: (1) by balancing downward gravitational drift against upward Fick diffusion in barometric sedimentation equilibrium; and (2) from the Green–Kubo relation with exponential velocity decay $C(s) = (\kB T/m)e^{-\zeta s/m}$, explaining physically why the bead's mass cancels. Then combine with Stokes drag $\zeta = 6\pi\eta a$ to compute the velocity memory time $\tau_c = m/\zeta$, diffusion coefficient $D_1$, and $30\,\mathrm{s}$ RMS 1D displacement $\sqrt{2D_1 t}$ for the $a_1 = 0.50\,\mu\mathrm{m}$ polystyrene bead ($\rho = 1200\,\mathrm{kg\,m^{-3}}$, $\eta_1 = 1.00 \times 10^{-3}\,\mathrm{Pa\,s}$, $T_1 = 293\,\mathrm{K}$), and state whether Perrin could have observed its ballistic regime. Check the limits $a \to \infty$ (macroscopic sphere) and $T \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              Sedimentation equilibrium (Boltzmann barometric law $n(z) = n_0 e^{-Fz/(\kB T)}$ for buoyant force $F = m^* g$); Fick's law $j_{\mathrm{diff}} = -D\,\mathrm{d}n/\mathrm{d}z$; linear drag $v_{\mathrm{drift}} = F/\zeta$ with Stokes drag $\zeta = 6\pi\eta a$; Green–Kubo $D = \int_0^\infty C(s)\,\mathrm{d}s$ and equipartition $\langle v_x^2 \rangle = \kB T/m$.
+          - kind: manipulation
+            text: >-
+              Method 1 (sedimentation balance): downward drift flux is $-nF/\zeta$ and upward diffusive flux is $-D\,\mathrm{d}n/\mathrm{d}z = +D(F/(\kB T))n$. Zero net flux in equilibrium gives $-nF/\zeta + D(F/(\kB T))n = 0$, cancelling $n$ and $F$ to yield $D = \kB T/\zeta$. Method 2 (Green–Kubo): a bead slowed by $-\zeta v$ forgets its velocity with time constant $\tau_c = m/\zeta$, so $D = \int_0^\infty (\kB T/m)e^{-\zeta s/m}\,\mathrm{d}s = (\kB T/m)(m/\zeta) = \kB T/\zeta$. Mass cancels because a heavier bead has smaller mean squared thermal speed ($\propto 1/m$) yet retains its velocity longer ($\propto m$) in exact compensation. For a sphere of mass $m = \tfrac{4}{3}\pi a^3 \rho$ and $\zeta = 6\pi\eta a$, $\tau_c = m/\zeta = 2\rho a^2/(9\eta)$.
+          - kind: formula
+            text: >-
+              $D = \frac{\kB T}{\zeta} = \frac{\kB T}{6\pi\eta a} \qquad \tau_c = \frac{m}{\zeta} = \frac{2\rho a^2}{9\eta}$
+          - kind: substitution
+            text: >-
+              For the $a_1 = 0.50\,\mu\mathrm{m}$ polystyrene bead: $\zeta_1 = 6\pi(1.00 \times 10^{-3})(5.0 \times 10^{-7}) = 9.42 \times 10^{-9}\,\mathrm{kg\,s^{-1}}$; $\tau_c = 2(1200)(5.0 \times 10^{-7})^2 / (9 \times 1.00 \times 10^{-3}) = 6.67 \times 10^{-8}\,\mathrm{s} = 67\,\mathrm{ns}$; $D_1 = (1.381 \times 10^{-23} \times 293)/(9.425 \times 10^{-9}) = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$; and in $t = 30\,\mathrm{s}$, $\sqrt{2D_1 t} = \sqrt{2(4.29 \times 10^{-13})(30)} = 5.07\,\mu\mathrm{m}$ ($\sim 5$ bead diameters). Because $30\,\mathrm{s} / \tau_c = 4.5 \times 10^8 \gg 1$, Perrin could never see the ballistic regime at $30\,\mathrm{s}$ intervals.
+          - kind: limit
+            text: >-
+              As $a \to \infty$ (a macroscopic marble), $D \propto 1/a \to 0$ (thermal wandering becomes unobservably tiny) while $\tau_c \propto a^2$ grows large (inertia dominates over viscous damping). As $T \to 0$ (classically, at fixed $\eta$), $D \to 0$: without thermal agitation, Brownian wandering stops completely.
+          - kind: units
+            text: >-
+              $[\kB T / (6\pi\eta a)] = \mathrm{J} / ((\mathrm{Pa\,s})\mathrm{m}) = (\mathrm{kg\,m^2\,s^{-2}})/(\mathrm{kg\,s^{-1}}) = \mathrm{m^2\,s^{-1}} = [D]$; $[\rho a^2/\eta] = (\mathrm{kg\,m^{-3}})\mathrm{m}^2 / (\mathrm{kg\,m^{-1}\,s^{-1}}) = \mathrm{s} = [\tau_c]$.
+          - kind: result
+            text: >-
+              $D = \kB T/\zeta$ (by both sedimentation balance and Green–Kubo); for the $0.50\,\mu\mathrm{m}$ bead, $\tau_c = 67\,\mathrm{ns}$, $D_1 = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, $\sqrt{2D_1(30\,\mathrm{s})} = 5.07\,\mu\mathrm{m}$; $30\,\mathrm{s} \gg \tau_c$ rules out observing ballistic motion.
+        rubric:
+          - text: >-
+              Derives $D = \kB T/\zeta$ cleanly from sedimentation balance AND from Green–Kubo, explaining the exact mass cancellation.
+            weight: 4
+          - text: >-
+              Derives $\tau_c = 2\rho a^2/(9\eta)$ and evaluates $\tau_c = 67\,\mathrm{ns}$, $D_1 = 4.29 \times 10^{-13}\,\mathrm{m^2\,s^{-1}}$, and $\sqrt{2D_1 t} = 5.07\,\mu\mathrm{m}$.
+            weight: 3
+          - text: >-
+              Concludes from $30\,\mathrm{s} / \tau_c \sim 4.5 \times 10^8$ why Perrin could not observe ballistic flight.
+            weight: 3
+          - text: >-
+              Checks both limits ($a \to \infty$ and $T \to 0$) and verifies SI units of $D$ and $\tau_c$.
+            weight: 3
+
+  - id: Q-18-bagrut-4
+    type: bagrut
+    title: >-
+      Dilute-gas transport, Maxwell's viscosity paradox, and local equilibrium
+    prompt: >-
+      Dilute monatomic argon ($m = 6.63 \times 10^{-26}\,\mathrm{kg}$, $c_v = \tfrac{3}{2}\kB$ per atom $= 312.4\,\mathrm{J\,kg^{-1}\,K^{-1}}$, van der Waals diameter $d = 0.294\,\mathrm{nm}$) is studied at $T = 300\,\mathrm{K}$. NIST reference values at $0.1\,\mathrm{MPa}$ are $\eta_{\mathrm{NIST}} = 22.74\,\mu\mathrm{Pa\,s}$ and $\kappa_{\mathrm{NIST}} = 17.84\,\mathrm{mW\,m^{-1}\,K^{-1}}$ ($\kappa/(\eta c_v) = 2.51$); raising pressure tenfold from $0.1$ to $1.0\,\mathrm{MPa}$ changes $\eta_{\mathrm{NIST}}$ by only $+0.70\%$, whereas raising it to $10\,\mathrm{MPa}$ increases $\eta_{\mathrm{NIST}}$ by $+12\%$. Separately, nitrogen ($d_{\mathrm{N}_2} = 0.31\,\mathrm{nm}$) at $300\,\mathrm{K}$ surrounds a Pirani-gauge hot wire of diameter $L = 10\,\mu\mathrm{m}$. Take $\kB = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-6]
+        prompt: >-
+          Compute the kinetic-theory viscosity estimate $\eta = m\bar{v}/(3\sqrt{2}\,\sigma)$ for argon at $T = 300\,\mathrm{K}$ (with $\bar{v} = \sqrt{8\kB T/(\pi m)}$ and $\sigma = \pi d^2$), in $\mu\mathrm{Pa\,s}$.
+        answer: 23.0
+        unit: µPa·s
+        tolerance: 0.03
+        correctFeedback: >-
+          $\bar{v} = \sqrt{8(1.381 \times 10^{-23})(300)/(\pi \times 6.63 \times 10^{-26})} = 399\,\mathrm{m\,s^{-1}}$ and $\sigma = \pi(2.94 \times 10^{-10})^2 = 2.715 \times 10^{-19}\,\mathrm{m}^2$, giving $\eta = 2.30 \times 10^{-5}\,\mathrm{Pa\,s} = 23.0\,\mu\mathrm{Pa\,s}$ ($1.01$ times NIST).
+        wrongFeedback: >-
+          Compute $\bar{v} = \sqrt{8\kB T/(\pi m)}$ and $\sigma = \pi d^2$, then evaluate $m\bar{v}/(3\sqrt{2}\,\sigma)$ and convert to $\mu\mathrm{Pa\,s}$ ($1\,\mathrm{Pa\,s} = 10^6\,\mu\mathrm{Pa\,s}$).
+        commonWrong:
+          - value: 32.5
+            feedback: >-
+              You omitted the $\sqrt{2}$ relative-speed factor from the denominator of $\lambda = 1/(\sqrt{2}\,n\sigma)$.
+          - value: 68.9
+            feedback: >-
+              You omitted the directional factor $1/3$ in $\eta = \tfrac{1}{3}nm\bar{v}\lambda$.
+          - value: 91.8
+            feedback: >-
+              You used $\pi(d/2)^2$ instead of the collision cross-section $\sigma = \pi d^2$, making $\eta$ four times too large.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-18.1-7, OBJ-18.1-6]
+        prompt: >-
+          Estimate the pressure (in $\mathrm{Pa}$) below which nitrogen ($d_{\mathrm{N}_2} = 0.31\,\mathrm{nm}$, $T = 300\,\mathrm{K}$) around the $L = 10\,\mu\mathrm{m}$ Pirani wire enters the regime $\mathrm{Kn} = \lambda/L \ge 1$, where heat loss begins to depend sensitively on pressure.
+        answer: 970
+        unit: Pa
+        tolerance: 0.05
+        correctFeedback: >-
+          Setting $\lambda = \kB T/(\sqrt{2}\,P\pi d_{\mathrm{N}_2}^2) = L = 1.0 \times 10^{-5}\,\mathrm{m}$ gives $P = 4.143 \times 10^{-21} / (1.414 \times 10^{-5} \times 3.019 \times 10^{-19}) = 970\,\mathrm{Pa}$ ($\approx 1\,\mathrm{kPa}$, roughly $1\%$ of atmospheric pressure).
+        wrongFeedback: >-
+          Set $\lambda = 1/(\sqrt{2}\,n\pi d_{\mathrm{N}_2}^2) = L$ with $n = P/(\kB T)$ and solve for $P = \kB T/(\sqrt{2}\,L\pi d_{\mathrm{N}_2}^2)$.
+        commonWrong:
+          - value: 1370
+            feedback: >-
+              You omitted the $\sqrt{2}$ relative-speed factor in $\lambda = 1/(\sqrt{2}\,n\sigma)$.
+          - value: 3880
+            feedback: >-
+              You used $\pi(d/2)^2$ instead of $\sigma = \pi d^2$, raising the threshold pressure fourfold.
+          - value: 9.7
+            feedback: >-
+              Check units of the wire diameter: $L = 10\,\mu\mathrm{m} = 10^{-5}\,\mathrm{m}$, not $10^{-3}\,\mathrm{m}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-18.1-6, OBJ-18.1-7]
+        prompt: >-
+          Why is argon's dimensionless Eucken ratio $\kappa/(\eta c_v) = 2.51$ a cleaner test of kinetic theory than the $1\%$ match between part (a)'s crude estimate ($23.0\,\mu\mathrm{Pa\,s}$) and NIST ($22.74\,\mu\mathrm{Pa\,s}$)?
+        choices:
+          - text: >-
+              The uncertain molecular cross-section $\sigma$ cancels out of $\kappa/(\eta c_v)$, cleanly distinguishing Chapman–Enskog's $5/2$ from the crude $1.0$, whereas the $1\%$ viscosity match relies on accidental cancellation between the crude prefactor and the van der Waals diameter.
+            correct: true
+            feedback: >-
+              Right. Chapman–Enskog raises the viscosity prefactor by $1.47$, while the van der Waals diameter ($0.294\,\mathrm{nm}$) happens to be smaller than the viscosity diameter ($0.358\,\mathrm{nm}$) by a compensating amount. Taking $\kappa/(\eta c_v)$ eliminates $d$ completely and isolates the physics that faster molecules carry more energy and fly farther.
+          - text: >-
+              Because viscosity vanishes in a dilute gas, $\eta$ cannot be tested directly at $0.1\,\mathrm{MPa}$ while $\kappa$ can.
+            feedback: >-
+              Dilute-gas viscosity does not vanish: at $0.1\,\mathrm{MPa}$ it sits on Maxwell's pressure-independent plateau ($22.74\,\mu\mathrm{Pa\,s}$).
+            misconception: MC-viscosity-vanishes-dilute
+          - text: >-
+              Because heating argon lowers $\eta$ while raising $\kappa$, their ratio is less sensitive to temperature errors.
+            feedback: >-
+              Heating a dilute gas raises **both** $\eta$ and $\kappa$ as $\sqrt{T}$; only liquids lose viscosity on heating.
+            misconception: MC-gas-viscosity-like-liquid
+          - text: >-
+              Because at $0.1\,\mathrm{MPa}$ the Knudsen number is already near $1$, so local equilibrium fails for $\eta$ but not for $\kappa$.
+            feedback: >-
+              At $0.1\,\mathrm{MPa}$, $\lambda \sim 70\,\mathrm{nm} \ll L$, so local equilibrium holds excellently for all three transport coefficients.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-18.1-6, OBJ-18.1-7]
+        prompt: >-
+          From the mean-free-path flux model $J_Q = -\tfrac{1}{3}n\bar{v}\lambda\,\mathrm{d}Q/\mathrm{d}z$ with $\lambda = 1/(\sqrt{2}\,n\sigma)$, derive the three dilute-gas transport coefficients $D$, $\eta$, and $\kappa$, showing explicitly how density $n$ cancels from $\eta$ and $\kappa$ while $D \propto 1/n$, and how all three scale with $T$ and molecular mass $m$. Using these results, explain physically: (i) why argon's NIST viscosity changes by only $+0.70\%$ from $0.1$ to $1\,\mathrm{MPa}$ yet rises $+12\%$ by $10\,\mathrm{MPa}$; (ii) why gas viscosity rises on heating while liquid viscosity falls; (iii) why argon insulates better than nitrogen in double glazing ($\kappa_{\mathrm{Ar}} = 17.8$ vs $\kappa_{\mathrm{N}_2} = 26.0\,\mathrm{mW\,m^{-1}\,K^{-1}}$); and (iv) why a Pirani gauge works only below $\sim 1\,\mathrm{kPa}$. Check the low-pressure limit $P \to 0$ (fixed $L$) and the dense limit $nd^3 \sim 1$.
+        solution:
+          - kind: law
+            text: >-
+              Mean-free-path flux $J_Q = -\tfrac{1}{3}n\bar{v}\lambda\,\mathrm{d}Q/\mathrm{d}z$, hard-sphere mean free path $\lambda = 1/(\sqrt{2}\,n\sigma)$ with $\sigma = \pi d^2$, mean speed $\bar{v} = \sqrt{8\kB T/(\pi m)}$, and local equilibrium ($\mathrm{Kn} = \lambda/L \ll 1$).
+          - kind: manipulation
+            text: >-
+              Choose the transported quantity $Q$ per molecule three ways: (1) tagged fraction $Q = n^*/n$ gives $j = -\tfrac{1}{3}\bar{v}\lambda\,\mathrm{d}n^*/\mathrm{d}z$, so $D = \tfrac{1}{3}\bar{v}\lambda = \bar{v}/(3\sqrt{2}\,n\sigma)$; (2) drift momentum $Q = m u_x(z)$ gives shear stress $-\eta\,\mathrm{d}u_x/\mathrm{d}z$, so $\eta = \tfrac{1}{3}nm\bar{v}\lambda$; (3) thermal energy $Q = c_v^{\mathrm{mol}} T(z)$ gives Fourier's law $-\kappa\,\mathrm{d}T/\mathrm{d}z$, so $\kappa = \tfrac{1}{3}nc_v^{\mathrm{mol}}\bar{v}\lambda$. Substituting $\lambda = 1/(\sqrt{2}\,n\sigma)$ cancels $n$ identically from $\eta$ and $\kappa$: halving the carrier density doubles each carrier's flight distance.
+          - kind: formula
+            text: >-
+              $D \approx \frac{\bar{v}}{3\sqrt{2}\,n\sigma} \propto \frac{\sqrt{T}}{n\sqrt{m}} \qquad \eta \approx \frac{m\bar{v}}{3\sqrt{2}\,\sigma} \propto \sqrt{mT} \qquad \kappa \approx \frac{c_v^{\mathrm{mol}}\bar{v}}{3\sqrt{2}\,\sigma} \propto c_v^{\mathrm{mol}}\sqrt{\frac{T}{m}}$
+          - kind: substitution
+            text: >-
+              (i) From $0.1$ to $1\,\mathrm{MPa}$ the gas is dilute ($\lambda \gg d$) and in local equilibrium ($\lambda \ll L$), so $n$ cancels and $\eta$ changes by only $+0.70\%$; by $10\,\mathrm{MPa}$ molecules are crowded enough that collisional momentum transfer across finite diameters adds to ballistic flight, raising $\eta$ by $+12\%$. (ii) Raising $T$ increases $\bar{v} \propto \sqrt{T}$, speeding up ballistic momentum exchange in a dilute gas, whereas in a liquid heating helps molecules escape intermolecular cages so $\eta$ drops. (iii) Argon is heavier than nitrogen ($40\,\mathrm{u}$ vs $28\,\mathrm{u}$, so slower $\bar{v}$) and monatomic ($c_v^{\mathrm{mol}} = \tfrac{3}{2}\kB$ vs $\tfrac{5}{2}\kB$, no rotational heat capacity), making $\kappa_{\mathrm{Ar}}$ about $30\%$ lower than $\kappa_{\mathrm{N}_2}$. (iv) Above $\sim 1\,\mathrm{kPa}$, $\lambda \ll L_{\mathrm{wire}} = 10\,\mu\mathrm{m}$ so $\kappa$ is pressure-independent and the hot wire cannot sense $P$; below $\sim 1\,\mathrm{kPa}$, $\lambda \gtrsim L_{\mathrm{wire}}$ and heat loss falls with $P$.
+          - kind: limit
+            text: >-
+              As $P \to 0$ at fixed apparatus size $L$, $\lambda \propto 1/P$ exceeds $L$ ($\mathrm{Kn} \gg 1$): local equilibrium fails, molecules fly directly from wall to wall without colliding, and both drag and heat transfer drop linearly to zero with $P$ instead of staying on Maxwell's plateau. As $n d^3 \to 1$ (dense fluid), free flights shrink to molecular size, the hard-sphere dilute formula breaks down, and intermolecular forces and collisional transfer cause $\eta$ to rise sharply with $n$ (and eventually fall with $T$ like a liquid).
+          - kind: units
+            text: >-
+              $[D] = (\mathrm{m\,s^{-1}})\mathrm{m} = \mathrm{m^2\,s^{-1}}$; $[\eta] = \mathrm{kg}(\mathrm{m\,s^{-1}})/\mathrm{m}^2 = \mathrm{kg\,m^{-1}\,s^{-1}} = \mathrm{Pa\,s}$; $[\kappa] = (\mathrm{J\,K^{-1}})(\mathrm{m\,s^{-1}})/\mathrm{m}^2 = \mathrm{W\,m^{-1}\,K^{-1}}$.
+          - kind: result
+            text: >-
+              $D \approx \bar{v}/(3\sqrt{2}\,n\sigma) \propto \sqrt{T}/(n\sqrt{m})$, $\eta \approx m\bar{v}/(3\sqrt{2}\,\sigma) \propto \sqrt{mT}$, $\kappa \approx c_v^{\mathrm{mol}}\bar{v}/(3\sqrt{2}\,\sigma) \propto c_v^{\mathrm{mol}}\sqrt{T/m}$; Maxwell's pressure-independent plateau holds for $d \ll \lambda \ll L$ and fails at high density ($nd^3 \sim 1$, $\eta$ rises) and in vacuum ($\lambda \gtrsim L$, free-molecular transport $\propto P$).
+        rubric:
+          - text: >-
+              Derives $D$, $\eta$, and $\kappa$ from $J_Q = -\tfrac{1}{3}n\bar{v}\lambda\,\mathrm{d}Q/\mathrm{d}z$, showing density cancellation in $\eta, \kappa$ and $T, m$ scalings.
+            weight: 4
+          - text: >-
+              Explains the $0.1$–$1\,\mathrm{MPa}$ plateau vs $10\,\mathrm{MPa}$ rise AND the opposite $T$-dependence of gas vs liquid viscosity.
+            weight: 3
+          - text: >-
+              Explains why argon insulates better than nitrogen (larger $m$, smaller $c_v^{\mathrm{mol}}$) AND why the Pirani gauge requires $\lambda \gtrsim L_{\mathrm{wire}}$.
+            weight: 3
+          - text: >-
+              Checks both limits ($P \to 0$ at fixed $L$ and $nd^3 \sim 1$) and verifies SI units of $D$, $\eta$, and $\kappa$.
+            weight: 3
