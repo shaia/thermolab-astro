@@ -1,0 +1,867 @@
+# Lesson 17.1 check questions (Quantum gases: identical particles, Bose–Einstein and Fermi–Dirac gases).
+# 32 questions covering all 8 objectives (OBJ-17.1-1 .. OBJ-17.1-8, >= 4 each, >= 2 qualitative each),
+# all 3 difficulty levels (11 basic, 12 mid, 9 bagrut), mc / numeric / multi types, and all 6 misconceptions
+# in src/content/misconceptions/17-1.yaml (>= 3 tags each). Every number verified with src/physics/quantum.ts.
+lang: en
+chapter: 17
+questions:
+  # ---------------------------------------------------------------- OBJ-17.1-1: symmetry postulate & counting
+  - id: Q-17.1-two-particles-two-states
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      Two particles share two single-particle states, $a$ and $b$. How many distinct two-particle microstates exist if the particles are classical (labelled), identical bosons, or identical fermions?
+    choices:
+      - text: >-
+          $4$, $3$, and $1$ — labelled particles can be swapped to make a new microstate; identical ones cannot, and fermions may not share a state.
+        correct: true
+        feedback: >-
+          Right. Classically: $(a,a)$, $(b,b)$, $(a,b)$, and $(b,a)$ — $4$ states. Identical bosons: both in $a$, both in $b$, or one in each — $3$ states, because swapping identical particles yields the same state. Identical fermions: only one in each — $1$ state. With equal weights, the probability of finding both in the same state is $1/2$, $2/3$, and $0$: bosons bunch and fermions avoid one another with no force involved.
+      - text: >-
+          $4$ in every case — each particle still chooses one of two states independently.
+        feedback: >-
+          That counts identical particles as if they carried labels. The symmetry postulate states that a microstate of identical particles is fixed solely by its occupation numbers, so "particle 1 in $a$, particle 2 in $b$" and its swap are a single microstate, not two.
+      - text: >-
+          $3$, $3$, and $1$ — swapping never produces a new state, and fermions cannot share a state.
+        feedback: >-
+          For identical bosons and fermions that is right, but classical particles are labelled: $(a,b)$ and $(b,a)$ are distinct microstates, giving $4$ classical states. That discrepancy is what the dilute $1/N!$ factor in module 12 patched.
+      - text: >-
+          $4$, $2$, and $2$ — bosons must share a state and fermions must stay apart.
+        feedback: >-
+          Bosons are allowed to share a state, not forced to: one in $a$ and one in $b$ is a valid boson microstate, giving $3$ in total. Fermions exclude both doubly occupied states, leaving only $1$ microstate.
+
+  - id: Q-17.1-three-particles-three-states
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      Three identical bosons are distributed among three single-particle states. If every distinct microstate is equally likely, what is the probability that all three bosons occupy the same state?
+    answer: 0.3
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      There are $\binom{3+3-1}{3} = \binom{5}{3} = 10$ distinct boson microstates, and $3$ of them have all three bosons in the same state, giving $3/10 = 0.30$ — almost three times the classical probability $3/27 = 1/9 \approx 0.111$, purely from counting.
+    wrongFeedback: >-
+      Count the total boson microstates with $\binom{M+N-1}{N}$ for $M = 3$, $N = 3$, then divide the $3$ all-in-one-state configurations by that total.
+    commonWrong:
+      - value: 0.111
+        feedback: >-
+          That is $3/27 = 1/9$, the probability for labelled classical particles ($3^3 = 27$ states). Identical bosons have only $\binom{5}{3} = 10$ distinct microstates.
+      - value: 0.1
+        feedback: >-
+          That is $1/10$, the probability that all three sit in one **specific** state. There are $3$ states they could all share, so the probability is $3/10 = 0.30$.
+      - value: 0.333
+        feedback: >-
+          There are $10$ equally likely boson microstates, not $9$ or $3$; three of them have all three particles in one state, giving $3/10 = 0.30$.
+
+  - id: Q-17.1-gibbs-dilute-counting
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-1, OBJ-17.1-3]
+    prompt: >-
+      For $N$ particles distributed over $M$ single-particle states, identical bosons have $\binom{M+N-1}{N}$ microstates and identical fermions have $\binom{M}{N}$. Why do both approach the classical corrected count $M^N / N!$ when $M \gg N$?
+    choices:
+      - text: >-
+          When $M \gg N$, almost every configuration puts at most one particle in each state; erasing labels divides those $M(M-1)\cdots(M-N+1) \approx M^N$ labelled arrangements by $N!$, while multiply occupied states form a negligible fraction of order $N^2/M$.
+        correct: true
+        feedback: >-
+          Right. Both $\frac{M(M+1)\cdots(M+N-1)}{N!}$ and $\frac{M(M-1)\cdots(M-N+1)}{N!}$ equal $(M^N/N!)\left[1 + \mathcal{O}(N^2/M)\right]$. Module 12's $1/N!$ is simply quantum statistics in the dilute limit where no two particles ever compete for the same state.
+      - text: >-
+          Because the repulsive Pauli force between fermions weakens as the number of states $M$ grows, so fermions begin to share states like bosons.
+        feedback: >-
+          There is no Pauli force in the ideal gas, and fermions never share a state at any $M$. Instead, when $M \gg N$, multiple occupation becomes so rare that whether it is allowed or forbidden makes almost no difference to the total count.
+        misconception: MC-pauli-exclusion-force
+      - text: >-
+          Because at large $M$ identical quantum particles acquire classical labels and become distinguishable.
+        feedback: >-
+          Identical particles never acquire labels. That is why $1/N!$ survives in the classical limit: the count approaches $M^N/N!$, not $M^N$.
+      - text: >-
+          Because $\binom{M+N-1}{N}$ and $\binom{M}{N}$ are algebraically equal whenever $M > N$.
+        feedback: >-
+          They are never equal for $N \ge 2$: for $M = 100$ and $N = 3$, bosons give $1.03\,M^3/3!$ and fermions give $0.97\,M^3/3!$. They agree only asymptotically as $M/N^2 \to \infty$.
+
+  - id: Q-17.1-classify-bosons-fermions
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-1]
+    prompt: >-
+      Select **all** statements that follow directly from the symmetry postulate for identical noninteracting particles.
+    choices:
+      - text: >-
+          Two identical bosons in two states have probability $2/3$ of sharing a state (at equal microstate weights), exceeding the classical $1/2$ without any attractive force.
+        correct: true
+        feedback: >-
+          Correct: $2$ of the $3$ distinct boson states have both particles together, against $2$ of $4$ classically.
+      - text: >-
+          A neutral $^{4}\mathrm{He}$ atom ($2$ protons, $2$ neutrons, $2$ electrons — integer total spin) behaves as a boson, whereas $^{3}\mathrm{He}$ ($2$ protons, $1$ neutron, $2$ electrons — half-integer total spin) behaves as a fermion.
+        correct: true
+        feedback: >-
+          Correct: composite particles with an even number of spin-$1/2$ constituents have integer spin and obey Bose statistics; those with an odd number obey Fermi statistics.
+      - text: >-
+          Three identical fermions cannot be placed into two single-particle states: there are $\binom{2}{3} = 0$ allowed microstates.
+        correct: true
+        feedback: >-
+          Correct: at most one fermion may occupy each single-particle state, so $N$ fermions require at least $N$ single-particle states.
+      - text: >-
+          Identical fermions stay in separate states because a short-range repulsive Pauli force pushes them apart.
+        feedback: >-
+          Exclusion is a restriction on which occupation numbers are allowed, not a force between particles. The ideal Fermi gas omits all interactions and still forbids double occupation.
+        misconception: MC-pauli-exclusion-force
+      - text: >-
+          Exchanging two identical bosons sitting in different states creates a distinct microstate that must be counted separately.
+        feedback: >-
+          By the symmetry postulate, identical particles carry no labels: a state is completely specified by its occupation numbers, so exchanging two identical particles leaves the microstate unchanged.
+
+  # ---------------------------------------------------------------- OBJ-17.1-2: grand-canonical occupations & mu bound
+  - id: Q-17.1-boson-mu-bound
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      In an ideal gas of bosons, why must the chemical potential $\mu$ stay strictly below the energy $\varepsilon_0$ of the lowest single-particle state?
+    choices:
+      - text: >-
+          The lowest state's grand partition sum, $\sum_{n=0}^{\infty} e^{-n(\varepsilon_0 - \mu)/(k_B T)}$, is a geometric series that converges only if $\mu < \varepsilon_0$; as $\mu \to \varepsilon_0^-$, its mean occupation grows without limit.
+        correct: true
+        feedback: >-
+          Right. Bosons can pile up without bound, so each state's grand sum converges only when $e^{-(\varepsilon - \mu)/(k_B T)} < 1$, meaning $\mu < \varepsilon$ for every state and hence $\mu < \varepsilon_0$. Pressing $\mu$ against $\varepsilon_0$ is what triggers Bose–Einstein condensation.
+      - text: >-
+          It does not have to: in a sufficiently cold or dense Bose gas, $\mu$ climbs above $\varepsilon_0$ into positive values just as in a Fermi gas.
+        feedback: >-
+          Only fermions allow $\mu > \varepsilon_0$. For bosons, setting $\mu \ge \varepsilon_0$ makes the geometric grand sum diverge and turns $n_{\mathrm{BE}}(\varepsilon_0) = 1/\left(e^{(\varepsilon_0 - \mu)/(k_B T)} - 1\right)$ infinite or negative.
+        misconception: MC-boson-mu-positive
+      - text: >-
+          Because the chemical potential of every ideal gas — classical, Bose, or Fermi — is always negative.
+        feedback: >-
+          Not true: a degenerate Fermi gas has $\mu \approx \varepsilon_F > 0$ (about $7\,\mathrm{eV}$ above the bottom of the box in copper). The upper bound $\mu < \varepsilon_0$ is specific to bosons.
+      - text: >-
+          Because the Pauli principle forbids more than one boson from occupying the lowest state.
+        feedback: >-
+          The exclusion principle applies to fermions, not bosons, and fermion states need no bound on $\mu$ because their grand sum has only two terms, $1 + e^{-(\varepsilon - \mu)/(k_B T)}$.
+
+  - id: Q-17.1-be-occupation-at-2kbt
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-2, OBJ-17.1-3]
+    prompt: >-
+      A single-particle state lies $2\,k_B T$ above the chemical potential ($\varepsilon - \mu = 2\,k_B T$). What is its mean occupation $n_{\mathrm{BE}}$ in an ideal gas of bosons?
+    answer: 0.157
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $n_{\mathrm{BE}} = 1/(e^2 - 1) = 1/6.389 = 0.157$. At the same $x = 2$, $n_{\mathrm{MB}} = e^{-2} = 0.135$ and $n_{\mathrm{FD}} = 1/(e^2 + 1) = 0.119$, illustrating $n_{\mathrm{BE}} > n_{\mathrm{MB}} > n_{\mathrm{FD}}$.
+    wrongFeedback: >-
+      Use $n_{\mathrm{BE}} = 1/\left(e^{(\varepsilon - \mu)/(k_B T)} - 1\right)$ with $(\varepsilon - \mu)/(k_B T) = 2$.
+    commonWrong:
+      - value: 0.135
+        feedback: >-
+          That is $e^{-2}$, the classical Maxwell–Boltzmann occupation. Bosons have $1/(e^2 - 1)$, which is larger by $16\%$ at $x = 2$.
+      - value: 0.119
+        feedback: >-
+          That is $1/(e^2 + 1)$, the Fermi–Dirac occupation. Bosons have a minus sign in the denominator: $1/(e^2 - 1)$.
+      - value: 0.582
+        feedback: >-
+          That is $1/(e^1 - 1)$, evaluated at $\varepsilon - \mu = 1\,k_B T$ instead of $2\,k_B T$.
+
+  - id: Q-17.1-occupation-variance
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      In the grand canonical ensemble, a single-particle state's occupation variance is $\mathrm{Var}_{\mathrm{BE}}(n) = \langle n \rangle(1 + \langle n \rangle)$ for bosons and $\mathrm{Var}_{\mathrm{FD}}(n) = \langle n \rangle(1 - \langle n \rangle)$ for fermions. If a state has mean occupation $\langle n \rangle = 0.50$, what is the ratio $\mathrm{Var}_{\mathrm{BE}}(n) / \mathrm{Var}_{\mathrm{FD}}(n)$?
+    answer: 3
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\mathrm{Var}_{\mathrm{BE}} / \mathrm{Var}_{\mathrm{FD}} = (1 + \langle n \rangle)/(1 - \langle n \rangle) = 1.50 / 0.50 = 3$. Even at the same mean occupation, bosons fluctuate three times more in variance than fermions (bunching vs exclusion).
+    wrongFeedback: >-
+      Evaluate $\langle n \rangle(1 + \langle n \rangle)$ for bosons and $\langle n \rangle(1 - \langle n \rangle)$ for fermions at $\langle n \rangle = 0.50$, then divide.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          That assumes both variances equal the classical Poisson value $\langle n \rangle = 0.50$. Bosons are super-Poissonian ($0.75$) and fermions sub-Poissonian ($0.25$).
+      - value: 0.75
+        feedback: >-
+          That is $\mathrm{Var}_{\mathrm{BE}}(n) = 0.50 \times 1.50$ alone. Divide by $\mathrm{Var}_{\mathrm{FD}}(n) = 0.50 \times 0.50 = 0.25$.
+      - value: 1.5
+        feedback: >-
+          That divides $\mathrm{Var}_{\mathrm{BE}}$ by the classical variance $\langle n \rangle = 0.50$, instead of by $\mathrm{Var}_{\mathrm{FD}} = 0.25$.
+
+  - id: Q-17.1-fd-at-mu-symmetry
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-2]
+    prompt: >-
+      For an ideal Fermi gas at temperature $T > 0$, what is $n_{\mathrm{FD}}(\varepsilon)$ at $\varepsilon = \mu$, and why can $\mu$ lie far above the ground-state energy $\varepsilon_0$?
+    choices:
+      - text: >-
+          $n_{\mathrm{FD}}(\mu) = 1/2$ at every $T > 0$, and because a fermion state holds only $n \in \{0, 1\}$, its grand sum $\Xi_{\mathrm{FD}} = 1 + e^{-(\varepsilon - \mu)/(k_B T)}$ has just two finite terms for any real $\mu$.
+        correct: true
+        feedback: >-
+          Right. At $\varepsilon = \mu$, $e^0 = 1$ gives $1/(1 + 1) = 1/2$. For $\varepsilon < \mu$, the denominator stays larger than $1$, so $n_{\mathrm{FD}}$ approaches $1$ smoothly instead of diverging; no upper bound on $\mu$ exists.
+      - text: >-
+          $n_{\mathrm{FD}}(\mu) = 1/2$, and both fermions and bosons allow $\mu > \varepsilon_0$ smoothly whenever a gas becomes sufficiently dense.
+        feedback: >-
+          Only fermions allow $\mu > \varepsilon_0$. For bosons, $1/(e^{(\varepsilon_0 - \mu)/(k_B T)} - 1)$ diverges at $\mu = \varepsilon_0$ and becomes unphysically negative for $\mu > \varepsilon_0$.
+        misconception: MC-boson-mu-positive
+      - text: >-
+          $n_{\mathrm{FD}}(\mu)$ diverges just like $n_{\mathrm{BE}}(\mu)$ because $e^{(\varepsilon - \mu)/(k_B T)} = 1$.
+        feedback: >-
+          The plus sign in $1/(e^x + 1)$ prevents any pole: at $x = 0$ the denominator is $1 + 1 = 2$, not $1 - 1 = 0$.
+      - text: >-
+          $n_{\mathrm{FD}}(\mu) = 1$, because every state up to and including $\mu$ is completely filled at every temperature.
+        feedback: >-
+          Complete filling up to $\mu$ holds only in the $T \to 0$ step limit; at any $T > 0$, thermal broadening leaves the state right at $\varepsilon = \mu$ exactly half occupied.
+
+  # ---------------------------------------------------------------- OBJ-17.1-3: classical limit & degeneracy parameter
+  - id: Q-17.1-copper-degeneracy
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      Copper has $8.49 \times 10^{28}$ conduction electrons per cubic metre. At $300\,\mathrm{K}$, roughly what is the degeneracy parameter $n\lambda^3$ of this electron gas, and is it classical or quantum?
+    choices:
+      - text: >-
+          About $6800$ — deeply quantum. An electron's thermal wavelength at $300\,\mathrm{K}$ is $4.3\,\mathrm{nm}$, about nineteen times the spacing between electrons.
+        correct: true
+        feedback: >-
+          Right. $\lambda = h/\sqrt{2\pi m_e k_B T} = 4.30\,\mathrm{nm}$ because of the electron's tiny mass, so $n\lambda^3 = 6767 \gg 1$ (equivalently $T/T_F = 300/81\,740 \approx 0.0037$). Density, mass, and temperature together set degeneracy — not $T$ alone.
+      - text: >-
+          About $10^{-5}$ — at room temperature every gas is classical; quantum statistics matter only near absolute zero.
+        feedback: >-
+          Degeneracy is governed by $n\lambda^3$, not by $T$ alone. Helium gas at $300\,\mathrm{K}$ and $1\,\mathrm{atm}$ has $n\lambda^3 \approx 3.1 \times 10^{-6}$ and is classical, but conduction electrons in copper are $7300$ times lighter and $3500$ times denser, giving $n\lambda^3 \approx 6800$.
+        misconception: MC-quantum-only-cold
+      - text: >-
+          About $1$ — borderline; room temperature sits right at the classical–quantum crossover for metals.
+        feedback: >-
+          Copper's electrons are far past the crossover: because $n\lambda^3 \propto T^{-3/2}$, they would not reach $n\lambda^3 = 1$ until roughly $10^5\,\mathrm{K}$ — well above copper's boiling point.
+      - text: >-
+          It cannot be decided — the electrons' temperature is far above $300\,\mathrm{K}$ because they move at $1.57 \times 10^6\,\mathrm{m/s}$.
+        feedback: >-
+          The electrons are in thermal equilibrium with the lattice at $300\,\mathrm{K}$. Their high speeds are Fermi velocities forced by exclusion, not evidence of a high temperature.
+
+  - id: Q-17.1-occupation-ordering
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      Three single-particle states — one in a Bose gas, one in a classical gas, and one in a Fermi gas — all share the same positive value of $x = (\varepsilon - \mu)/(k_B T) > 0$. How do their mean occupations compare?
+    choices:
+      - text: >-
+          $n_{\mathrm{BE}} > n_{\mathrm{MB}} > n_{\mathrm{FD}}$ for every $x > 0$, because $e^x - 1 < e^x < e^x + 1$, and all three converge to $e^{-x}$ when $e^x \gg 1$.
+        correct: true
+        feedback: >-
+          Right. Subtracting $1$ from $e^x$ raises the boson occupation above $e^{-x}$, while adding $1$ lowers the fermion occupation below it. Once $e^x \ge 100$ ($x \ge 4.6$), all three agree within $1\%$.
+      - text: >-
+          $n_{\mathrm{FD}} > n_{\mathrm{MB}} > n_{\mathrm{BE}}$, because fermions fill low-energy states first.
+        feedback: >-
+          At the **same** $x = (\varepsilon - \mu)/(k_B T) > 0$, the fermion denominator $e^x + 1$ is the largest of the three, so $n_{\mathrm{FD}}$ is always the smallest. (Fermions fill high states at fixed density only because their $\mu$ climbs much higher.)
+      - text: >-
+          $n_{\mathrm{BE}} = n_{\mathrm{MB}} = n_{\mathrm{FD}}$ identically at room temperature ($300\,\mathrm{K}$), regardless of $x$.
+        feedback: >-
+          Whether the three distributions agree depends on the dimensionless combination $x = (\varepsilon - \mu)/(k_B T)$ (and globally on $n\lambda^3$), not on $T = 300\,\mathrm{K}$ alone.
+        misconception: MC-quantum-only-cold
+      - text: >-
+          $n_{\mathrm{BE}} > n_{\mathrm{FD}} > n_{\mathrm{MB}}$ whenever $0 < x < 1$.
+        feedback: >-
+          Since $e^x + 1 > e^x$ for every real $x$, $n_{\mathrm{FD}} = 1/(e^x + 1)$ is strictly smaller than $n_{\mathrm{MB}} = e^{-x}$ everywhere.
+
+  - id: Q-17.1-degeneracy-scaling
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      An atomic gas has degeneracy parameter $n\lambda^3 = 0.050$ at temperature $T_1$ and number density $n_1$. If the density is doubled ($n_2 = 2 n_1$) and the temperature is reduced to one quarter ($T_2 = T_1/4$), what is the new value of $n\lambda^3$?
+    answer: 0.8
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Since $\lambda = h/\sqrt{2\pi m k_B T} \propto T^{-1/2}$, we have $n\lambda^3 \propto n T^{-3/2}$. Doubling $n$ and dividing $T$ by $4$ multiplies $n\lambda^3$ by $2 \times 4^{3/2} = 2 \times 8 = 16$, giving $0.050 \times 16 = 0.80$ — pushing the gas to the edge of degeneracy.
+    wrongFeedback: >-
+      Use the scaling $\lambda \propto T^{-1/2}$, so $n\lambda^3 \propto n T^{-3/2}$.
+    commonWrong:
+      - value: 0.4
+        feedback: >-
+          That scales $\lambda^3$ as $T^{-1}$ instead of $T^{-3/2}$ (or omits the factor of $2$ from doubling $n$). With $T_2 = T_1/4$, $(T_1/T_2)^{3/2} = 4^{3/2} = 8$.
+      - value: 0.2
+        feedback: >-
+          That uses $\lambda \propto T^{-1/2}$ without cubing it: $\lambda^3$ grows by $2^3 = 8$, not $2$.
+      - value: 0.0125
+        feedback: >-
+          Cooling increases the thermal wavelength $\lambda$, so $n\lambda^3$ rises as $T$ falls rather than shrinking.
+
+  - id: Q-17.1-helium-vs-silicon
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-17.1-3]
+    prompt: >-
+      Liquid $^{4}\mathrm{He}$ ($m = 6.646 \times 10^{-27}\,\mathrm{kg}$) at $T = 2.20\,\mathrm{K}$ has number density $n = 2.198 \times 10^{28}\,\mathrm{m}^{-3}$. Using $h = 6.626 \times 10^{-34}\,\mathrm{J\cdot s}$ and $k_B = 1.381 \times 10^{-23}\,\mathrm{J/K}$, compute its degeneracy parameter $n\lambda^3$.
+    answer: 4.48
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\lambda = h/\sqrt{2\pi m k_B T} = 5.883 \times 10^{-10}\,\mathrm{m} = 0.588\,\mathrm{nm}$, so $n\lambda^3 = (2.198 \times 10^{28})(2.036 \times 10^{-28}) = 4.48 > 1$ (and above $\zeta(3/2) = 2.612$), placing liquid $^{4}\mathrm{He}$ squarely in the quantum regime.
+    wrongFeedback: >-
+      First compute $\lambda = h/\sqrt{2\pi m k_B T}$ in metres, cube it, and multiply by $n = 2.198 \times 10^{28}\,\mathrm{m}^{-3}$.
+    commonWrong:
+      - value: 0.588
+        feedback: >-
+          That is the thermal wavelength $\lambda$ in nanometres. Cube $\lambda$ in metres and multiply by $n$.
+      - value: 2.61
+        feedback: >-
+          That is $n\lambda^3 = \zeta(3/2)$ at the ideal-gas $T_c = 3.15\,\mathrm{K}$. At $2.20\,\mathrm{K}$, $n\lambda^3$ is larger by $(3.15/2.20)^{3/2} = 1.713$, giving $4.48$.
+      - value: 70.5
+        feedback: >-
+          You omitted the factor $2\pi$ inside $\sqrt{2\pi m k_B T}$, inflating $\lambda^3$ by $(2\pi)^{3/2} = 15.75$.
+      - value: 0.0181
+        feedback: >-
+          You used $\hbar$ instead of $h$ in $\lambda = h/\sqrt{2\pi m k_B T}$, which divides $\lambda^3$ by $(2\pi)^3 = 248$.
+
+  # ---------------------------------------------------------------- OBJ-17.1-4: 3D box g(eps) & mu(T) trajectory
+  - id: Q-17.1-mu-cooling-direction
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      An ideal gas is cooled at fixed density $n$, with energies measured from the bottom of the box ($\varepsilon_0 = 0$). Which way does its chemical potential $\mu$ move for a Fermi gas and for a Bose gas?
+    choices:
+      - text: >-
+          Both climb. The Fermi gas's $\mu$ rises toward $\varepsilon_F > 0$ and settles there as $T \to 0$; the Bose gas's rises toward $0$ and remains pinned at $0$ below $T_c$.
+        correct: true
+        feedback: >-
+          Right. As $T$ falls, $n\lambda^3 \propto T^{-3/2}$ increases, so $F(\mu/(k_B T))$ must grow and $\mu/(k_B T)$ climbs. Fermions climb past $0$ up to $\varepsilon_F$; bosons hit their ceiling $\mu = \varepsilon_0 = 0$ at $n\lambda^3 = g_s \zeta(3/2)$ and dump the surplus into the ground state.
+      - text: >-
+          Both climb past $0$ into positive values without stopping, because $n\lambda^3$ grows without limit as $T$ falls.
+        feedback: >-
+          Fermions climb to the finite value $\varepsilon_F > 0$, while bosons cannot cross $\mu = 0$ at all: the boson occupation integral stops at $F_{\mathrm{BE}}(0) = \zeta(3/2) = 2.612$, and the ground state absorbs any excess particles.
+        misconception: MC-boson-mu-positive
+      - text: >-
+          Both dive toward $-\infty$, as a classical gas's chemical potential does when cooled.
+        feedback: >-
+          Even for a classical gas, $\mu = k_B T \ln(n\lambda^3/g_s)$ is deeply negative when hot and dilute, and **rises** toward $0$ as it is cooled at fixed density because $n\lambda^3$ increases.
+      - text: >-
+          Both approach $0$ proportionally to $T$, because $\mu$ is proportional to $k_B T$.
+        feedback: >-
+          The ratio $\eta = \mu/(k_B T)$ is not constant as $T$ changes at fixed $n$: for fermions $\mu \to \varepsilon_F > 0$ (so $\eta \to +\infty$), while for bosons $\mu$ reaches $0$ at a nonzero temperature $T_c$.
+
+  - id: Q-17.1-dos-3d-scaling
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      In a 3D cubic box, the single-particle density of states is $g(\varepsilon) = \frac{g_s V}{4\pi^2}(2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$. Comparing two gases of the same volume $V$ and spin degeneracy $g_s$, one with particle mass $4m$ and the other with mass $m$, what is the ratio $g_{4m}(\varepsilon) / g_m(\varepsilon)$ at the same energy $\varepsilon$?
+    answer: 8
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $g(\varepsilon) \propto m^{3/2}$, so quadrupling the mass multiplies the density of states by $4^{3/2} = 8$: heavier particles have more closely spaced standing-wave energy levels $\varepsilon \propto \hbar^2/(m L^2)$.
+    wrongFeedback: >-
+      Read the power of $m$ in $g(\varepsilon) \propto (2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          That takes $\sqrt{4} = 2$. Because $g(\varepsilon) \propto m^{3/2}$, the factor is $4^{3/2} = 8$.
+      - value: 4
+        feedback: >-
+          That scales $g(\varepsilon)$ linearly with $m$ instead of as $m^{3/2}$.
+      - value: 0.125
+        feedback: >-
+          That is $4^{-3/2}$: heavier particles have smaller level spacing $\propto 1/m$, so they pack **more** states per unit energy, not fewer.
+
+  - id: Q-17.1-classical-mu-zero-crossing
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      For a spinless ($g_s = 1$) ideal gas at fixed density $n$, the Bose condensation temperature $T_c$ satisfies $n\lambda(T_c)^3 = \zeta(3/2) = 2.6124$. At what reduced temperature $T / T_c$ does the classical chemical potential $\mu_{\mathrm{MB}} = k_B T \ln(n\lambda^3)$ cross zero?
+    answer: 1.9
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\mu_{\mathrm{MB}} = 0$ occurs when $n\lambda(T)^3 = 1$. Since $n\lambda^3 \propto T^{-3/2}$, $(T/T_c)^{3/2} = 2.6124$, giving $T/T_c = 2.6124^{2/3} = 1.90$. Below this temperature, the classical formula predicts $\mu > 0$ and more than one particle per state — leaving its domain of validity.
+    wrongFeedback: >-
+      Set $n\lambda(T)^3 = 1$ and compare with $n\lambda(T_c)^3 = 2.6124$ using $\lambda^3 \propto T^{-3/2}$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $T = T_c$ is where the **boson** chemical potential hits zero ($n\lambda^3 = 2.612$). The classical formula crosses zero earlier, at $n\lambda^3 = 1$.
+      - value: 2.61
+        feedback: >-
+          That is $\zeta(3/2)$ itself. Because $n\lambda^3 \propto T^{-3/2}$, raise $2.6124$ to the power $2/3$.
+      - value: 4.22
+        feedback: >-
+          That is $2.6124^{3/2}$; you inverted the exponent. Since $(T/T_c)^{3/2} = 2.6124$, $T/T_c = 2.6124^{2/3} = 1.90$.
+
+  - id: Q-17.1-box-continuum-limit
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      Select **all** accurate statements about replacing the discrete sum over 3D box standing waves with the continuum integral $\int_0^\infty g(\varepsilon)\,n(\varepsilon)\,\mathrm{d}\varepsilon$, where $g(\varepsilon) = \frac{g_s V}{4\pi^2}(2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$.
+    choices:
+      - text: >-
+          The continuum approximation holds when the box's level spacing is far smaller than $k_B T$ (and far smaller than $\varepsilon_F$ for a degenerate Fermi gas).
+        correct: true
+        feedback: >-
+          Correct: when many levels lie inside an energy interval $k_B T$, the discrete sum is well approximated by a smooth integral.
+      - text: >-
+          Because $g(0) = 0$, the integral gives zero weight to the ground state, so below $T_c$ the macroscopic ground-state population $N_0$ of a Bose gas must be added back by hand.
+        correct: true
+        feedback: >-
+          Correct: $g(\varepsilon) \propto \sqrt{\varepsilon}$ vanishes at $\varepsilon = 0$, hiding the single state that holds the condensate.
+      - text: >-
+          In a finite hard-walled cube, the smooth octant volume slightly overcounts the discrete states because it misses the excluded boundary planes ($n_x = 0$, $n_y = 0$, $n_z = 0$).
+        correct: true
+        feedback: >-
+          Correct: that surface correction shifts the state count by a relative amount of order $1/|\mathbf{n}|$ and causes a finite box of bosons to condense slightly earlier than $T_c$.
+      - text: >-
+          In a macroscopic piece of copper at $300\,\mathrm{K}$, the box level spacing exceeds $k_B T$, which is why the continuum integral fails and electrons freeze out.
+        feedback: >-
+          In a macroscopic metal, the electron level spacing is orders of magnitude smaller than $k_B T$: the spectrum is a dense continuum. Conduction electrons freeze out because of Pauli exclusion, not level spacing.
+        misconception: MC-electrons-frozen-gap
+      - text: >-
+          At fixed $n$ and $T$, solving $n\lambda^3 = g_s F(\mu/(k_B T))$ gives the same chemical potential $\mu$ for bosons, fermions, and classical particles whenever $n\lambda^3 > 1$.
+        feedback: >-
+          The three curves agree only when $n\lambda^3 \ll 1$. Once $n\lambda^3 \gtrsim 1$, they diverge sharply: fermions climb above the classical curve while bosons flatten at $\mu = 0$.
+
+  # ---------------------------------------------------------------- OBJ-17.1-5: Bose–Einstein condensation
+  - id: Q-17.1-bec-pressure-below-tc
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-5]
+    prompt: >-
+      An ideal Bose gas in a 3D box is cooled to $T = T_c/2$, so $65\%$ of its atoms sit in the lowest single-particle state. Which statement describes the gas?
+    choices:
+      - text: >-
+          It still exerts a nonzero pressure, $P = \zeta(5/2)\,g_s k_B T / \lambda^3$, carried by the $35\%$ of atoms in excited states; adding more atoms at the same $T$ leaves $P$ unchanged.
+        correct: true
+        feedback: >-
+          Right. Below $T_c$, the excited states stay filled to their full thermal capacity $\zeta(3/2)\,g_s V/\lambda^3$ and keep colliding with the walls, yielding $P = \frac{2}{3} U/V = \zeta(5/2)\,g_s k_B T/\lambda^3$, independent of $n$. Any added atoms enter the zero-momentum condensate.
+      - text: >-
+          All the atoms have stopped moving, so the pressure drops to zero.
+        feedback: >-
+          Condensation is about occupation, not motion stopping. At $T = T_c/2$, $35\%$ of the atoms remain in excited states and exert a nonzero pressure $\propto T^{5/2}$; $P$ vanishes only as $T \to 0$.
+        misconception: MC-bec-atoms-stop
+      - text: >-
+          Its pressure is still $n k_B T$, as for any ideal gas at temperature $T$.
+        feedback: >-
+          $n k_B T$ is the classical ideal-gas pressure. Below $T_c$, condensed atoms contribute no momentum flux and excited bosons are crowded toward low energies, making $P$ independent of $n$ and smaller than $n k_B T$.
+      - text: >-
+          Its pressure is larger than $n k_B T$, because bosons bunch together and push harder on the walls.
+        feedback: >-
+          Bunching crowds bosons into lower-energy states (and into the zero-energy ground state below $T_c$), which lowers the pressure compared with a classical gas, not raises it.
+
+  - id: Q-17.1-rb87-tc
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-5]
+    prompt: >-
+      A uniform gas of $^{87}\mathrm{Rb}$ atoms ($m = 1.443 \times 10^{-25}\,\mathrm{kg}$, $g_s = 1$) has number density $n = 1.00 \times 10^{20}\,\mathrm{m}^{-3}$. Using $\zeta(3/2) = 2.6124$, what is its ideal Bose–Einstein condensation temperature $T_c$, in nanokelvin?
+    answer: 398
+    unit: nK
+    tolerance: 0.025
+    correctFeedback: >-
+      $k_B T_c = \frac{2\pi\hbar^2}{m}\left(\frac{n}{2.6124}\right)^{2/3} = (4.843 \times 10^{-43}\,\mathrm{J\cdot m^2})(1.136 \times 10^{13}\,\mathrm{m}^{-2}) = 5.50 \times 10^{-30}\,\mathrm{J}$, giving $T_c = 398\,\mathrm{nK}$.
+    wrongFeedback: >-
+      Use $k_B T_c = \frac{2\pi\hbar^2}{m}\left(\frac{n}{g_s \zeta(3/2)}\right)^{2/3}$ with $g_s = 1$ and $\zeta(3/2) = 2.6124$, then convert kelvin to nanokelvin ($1\,\mathrm{K} = 10^9\,\mathrm{nK}$).
+    commonWrong:
+      - value: 755
+        feedback: >-
+          You omitted $\zeta(3/2) = 2.6124$ from the denominator, multiplying $T_c$ by $2.6124^{2/3} = 1.90$.
+      - value: 251
+        feedback: >-
+          That uses $g_s = 2$ instead of $g_s = 1$, dividing $T_c$ by $2^{2/3} = 1.59$.
+      - value: 289
+        feedback: >-
+          You divided by $\zeta(3/2)$ outside the $2/3$ power rather than inside it: $(n/\zeta(3/2))^{2/3}$ is required.
+
+  - id: Q-17.1-bec-isothermal-compression
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-5]
+    prompt: >-
+      An ideal uniform-box Bose gas is already below $T_c$ (at $T = 0.60\,T_c$). While holding $T$ fixed, you slowly compress the box to half its volume, doubling the total density $n$. What happens to the pressure $P$ and to the number of atoms in excited states $N_{\mathrm{ex}}$?
+    choices:
+      - text: >-
+          $P$ stays constant (depending only on $T$), while $N_{\mathrm{ex}} = \zeta(3/2)\,g_s V/\lambda^3$ drops to half its value as the displaced excited atoms condense into the ground state.
+        correct: true
+        feedback: >-
+          Right. At fixed $T < T_c$, the excited-state density $n_{\mathrm{ex}}^{\max} = \zeta(3/2)\,g_s/\lambda^3$ is fixed, so halving $V$ halves $N_{\mathrm{ex}}$ and pushes those atoms into $N_0$, while $P = \zeta(5/2)\,g_s k_B T/\lambda^3$ never budges — just like compressing a saturated vapour into a liquid.
+      - text: >-
+          $P$ is zero both before and after compression, because condensed bosons are motionless.
+        feedback: >-
+          The atoms in excited states are still moving and exert a nonzero pressure $P = \zeta(5/2)\,g_s k_B T/\lambda^3$ both before and after compression.
+        misconception: MC-bec-atoms-stop
+      - text: >-
+          $P$ increases because halving the volume forces $\mu$ above the ground-state energy $\varepsilon_0$.
+        feedback: >-
+          For bosons, $\mu$ cannot rise above $\varepsilon_0 = 0$; it stays pinned at $0$ throughout the isothermal compression while the ground state absorbs the overflow.
+        misconception: MC-boson-mu-positive
+      - text: >-
+          $P$ doubles by Boyle's law ($PV = \mathrm{const}$), and $N_{\mathrm{ex}}$ stays unchanged.
+        feedback: >-
+          Boyle's law holds for a dilute classical gas. Below $T_c$, the isotherm in the $P$–$V$ plane is completely flat: $P$ is independent of $V$.
+
+  - id: Q-17.1-bec-pressure-ratio-at-tc
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-17.1-5]
+    prompt: >-
+      At the condensation threshold $T = T_c$, an ideal uniform 3D Bose gas has $n = \zeta(3/2)\,g_s / \lambda_c^3$ and $P = \zeta(5/2)\,g_s k_B T_c / \lambda_c^3$. Using $\zeta(3/2) = 2.6124$ and $\zeta(5/2) = 1.3415$, what is the dimensionless ratio $P / (n k_B T_c)$ at $T_c$?
+    answer: 0.514
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $P/(n k_B T_c) = \zeta(5/2)/\zeta(3/2) = 1.3415 / 2.6124 = 0.514$: even right at $T_c$, before any macroscopic condensate has formed, boson bunching into low-energy states cuts the pressure to $51\%$ of the classical value.
+    wrongFeedback: >-
+      Divide $P = \zeta(5/2)\,g_s k_B T_c/\lambda_c^3$ by $n k_B T_c = \zeta(3/2)\,g_s k_B T_c/\lambda_c^3$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          The pressure does not vanish at $T_c$ (nor below $T_c$ for any $T > 0$): all $N$ atoms are still in excited states at $T_c$ and strike the walls.
+        misconception: MC-bec-atoms-stop
+      - value: 1
+        feedback: >-
+          $P/(n k_B T) = 1$ holds in the classical limit $n\lambda^3 \ll 1$, not at $T_c$ where $n\lambda^3 = 2.6124\,g_s$.
+      - value: 1.95
+        feedback: >-
+          That is the inverted ratio $\zeta(3/2)/\zeta(5/2)$. Boson pressure is **smaller** than the classical pressure, not larger.
+
+  # ---------------------------------------------------------------- OBJ-17.1-6: degenerate Fermi gas
+  - id: Q-17.1-copper-fermi-energy
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-6]
+    prompt: >-
+      Copper has $n = 8.49 \times 10^{28}\,\mathrm{m}^{-3}$ conduction electrons ($g_s = 2$, $m_e = 9.109 \times 10^{-31}\,\mathrm{kg}$). What is their Fermi energy $\varepsilon_F$, in electronvolts?
+    answer: 7.04
+    unit: eV
+    tolerance: 0.02
+    correctFeedback: >-
+      $\varepsilon_F = \frac{\hbar^2}{2 m_e}(3\pi^2 n)^{2/3} = (6.104 \times 10^{-39}\,\mathrm{J\cdot m^2})(1.849 \times 10^{20}\,\mathrm{m}^{-2}) = 1.129 \times 10^{-18}\,\mathrm{J} = 7.04\,\mathrm{eV}$, corresponding to $T_F = 81\,740\,\mathrm{K}$.
+    wrongFeedback: >-
+      Compute $\varepsilon_F = \frac{\hbar^2}{2 m_e}(3\pi^2 n)^{2/3}$ in joules and divide by $1.602 \times 10^{-19}\,\mathrm{J/eV}$.
+    commonWrong:
+      - value: 11.2
+        feedback: >-
+          You omitted the electron spin degeneracy $g_s = 2$ (using $6\pi^2 n$ instead of $3\pi^2 n$), which multiplies $\varepsilon_F$ by $2^{2/3} = 1.59$.
+      - value: 4.23
+        feedback: >-
+          That is the mean energy per electron, $\frac{3}{5}\varepsilon_F = 4.23\,\mathrm{eV}$, rather than the Fermi energy $\varepsilon_F$ at the top of the sea.
+      - value: 14.1
+        feedback: >-
+          You dropped the factor $1/2$ in $\hbar^2/(2 m_e)$, doubling $\varepsilon_F$.
+
+  - id: Q-17.1-degeneracy-pressure-origin
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-6]
+    prompt: >-
+      The ideal Fermi gas model predicts a pressure of $38.3\,\mathrm{GPa}$ for copper's conduction electrons even at $T = 0$. In that model, what produces this pressure?
+    choices:
+      - text: >-
+          Kinetic energy. Exclusion forces electrons into high-momentum states up to $p_F = \hbar k_F$, and their wall impacts deliver $P = \frac{2}{3} U/V = \frac{2}{5} n\varepsilon_F$ with zero interparticle forces in the model.
+        correct: true
+        feedback: >-
+          Right. For any ideal nonrelativistic gas, $P = \frac{2}{3} U/V$, and at $T = 0$ the filled Fermi sea has $U = \frac{3}{5} N\varepsilon_F$. Compressing the box raises every standing-wave level ($\varepsilon \propto V^{-2/3}$), storing the work as kinetic energy.
+      - text: >-
+          A repulsive "Pauli force" between electrons that pushes any two fermions apart.
+        feedback: >-
+          The ideal Fermi gas omits every interaction between particles yet still predicts $38.3\,\mathrm{GPa}$. Exclusion restricts which states may be occupied; the pressure is pure kinetic energy from the high-momentum states it forces electrons into.
+        misconception: MC-pauli-exclusion-force
+      - text: >-
+          Electrostatic Coulomb repulsion between the negatively charged electrons.
+        feedback: >-
+          Real electrons do repel, but the ideal Fermi gas leaves Coulomb repulsion out completely and still gives $38.3\,\mathrm{GPa}$. In a metal, the positive ion lattice largely cancels the net electrostatic repulsion.
+      - text: >-
+          Thermal motion of the electrons, just like in a classical gas.
+        feedback: >-
+          At $T = 0$ there is zero thermal motion, and even at $300\,\mathrm{K}$ the classical pressure $n k_B T = 0.35\,\mathrm{GPa}$ is over a hundred times smaller than the degeneracy pressure.
+
+  - id: Q-17.1-fermi-pressure-scaling
+    type: numeric
+    level: mid
+    objectives: [OBJ-17.1-6]
+    prompt: >-
+      An ideal degenerate Fermi gas at $T = 0$ is compressed until its volume is cut in half ($V_2 = V_1/2$, so $n_2 = 2 n_1$). By what factor does its degeneracy pressure $P_0 = \frac{2}{5} n \varepsilon_F$ increase?
+    answer: 3.17
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Because $\varepsilon_F \propto n^{2/3}$, the degeneracy pressure scales as $P_0 \propto n \cdot n^{2/3} = n^{5/3}$. Doubling $n$ multiplies $P_0$ by $2^{5/3} = 3.17$ — stiffer than a classical isothermal gas ($P \propto n$).
+    wrongFeedback: >-
+      Combine $P_0 = \frac{2}{5} n \varepsilon_F$ with $\varepsilon_F \propto n^{2/3}$ to find the power of $n$ in $P_0$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          That treats $\varepsilon_F$ as fixed (or uses classical Boyle's law $P \propto n$). Compressing the box also raises $\varepsilon_F \propto n^{2/3}$.
+      - value: 1.59
+        feedback: >-
+          That is $2^{2/3}$, the factor by which $\varepsilon_F$ alone increases. Multiply by the factor of $2$ from $n$ in $P_0 = \frac{2}{5} n \varepsilon_F$.
+      - value: 4
+        feedback: >-
+          That assumes $P_0 \propto n^2$. The exact scaling is $P_0 \propto n^{5/3}$, giving $2^{5/3} = 3.17$.
+
+  - id: Q-17.1-white-dwarf-mass-radius
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-6]
+    prompt: >-
+      In a nonrelativistic white dwarf, electron degeneracy kinetic energy $U_{\mathrm{kin}} \propto M^{5/3}/R^2$ balances gravitational energy $U_{\mathrm{grav}} \propto -G M^2/R$. How does the equilibrium radius $R$ scale with mass $M$, and why do the carbon and oxygen nuclei contribute almost nothing to the supporting pressure?
+    choices:
+      - text: >-
+          $R \propto M^{-1/3}$ (more massive white dwarfs are smaller), and nuclei contribute negligible degeneracy pressure because $\varepsilon_F \propto 1/m$, making nuclear Fermi energies thousands of times smaller than the electrons'.
+        correct: true
+        feedback: >-
+          Right. Minimizing $E(R) = A M^{5/3}/R^2 - B M^2/R$ gives $R = 2A/(B M^{1/3}) \propto M^{-1/3}$: adding mass squeezes the star smaller so the electrons can climb to higher kinetic energies. Nuclei are over $20\,000$ times heavier than electrons, so their $\varepsilon_F$ is negligible.
+      - text: >-
+          $R \propto M^{1/3}$ (more massive white dwarfs are larger), because adding more electrons strengthens the repulsive Pauli force pushing the star outward.
+        feedback: >-
+          There is no repulsive Pauli force, and $R$ actually **shrinks** as $M^{-1/3}$: gravity grows as $M^2$ while degeneracy energy grows only as $M^{5/3}$, so a heavier white dwarf must compress to a smaller radius to balance gravity.
+        misconception: MC-pauli-exclusion-force
+      - text: >-
+          $R \propto M^{-1/3}$, and nuclei do not support the star because they are electrically neutral.
+        feedback: >-
+          Nuclei carry positive charge $+Ze$, not zero charge. Their pressure is negligible because their huge mass suppresses $\varepsilon_F = (\hbar^2/2m)(6\pi^2 n/g_s)^{2/3}$ by a factor $m_e/m_{\mathrm{nuc}} \sim 10^{-4}$.
+      - text: >-
+          $R$ is independent of $M$, because all degenerate matter at $T = 0$ compresses to the same fixed density.
+        feedback: >-
+          The equilibrium density is not fixed: since $R \propto M^{-1/3}$, the volume scales as $M^{-1}$ and the mean density rises sharply as $M^2$.
+
+  # ---------------------------------------------------------------- OBJ-17.1-7: electronic heat capacity of metals
+  - id: Q-17.1-metal-heat-capacity-why
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-7]
+    prompt: >-
+      A classical gas of conduction electrons would add $\frac{3}{2} R$ per mole to a metal's heat capacity. At room temperature, the measured electronic contribution is only about $1$–$2\%$ of that (and under $1\%$ of the lattice's $3R$). Why?
+    choices:
+      - text: >-
+          Only electrons within roughly $k_B T$ of the Fermi energy have empty states nearby to move into; they form a fraction of order $T/T_F$ (about $0.004$ in copper) of all conduction electrons.
+        correct: true
+        feedback: >-
+          Right. Deep inside the Fermi sea, every state within $k_B T$ is already taken, so those electrons cannot absorb thermal energy. Only the top shell responds, giving $C_{\mathrm{el}} = \frac{\pi^2}{2} N k_B (T/T_F)$ — linear in $T$ and tiny while $T \ll T_F$.
+      - text: >-
+          The electrons are frozen out like stiff crystal oscillators because the spacing between their discrete box energy levels exceeds $k_B T$.
+        feedback: >-
+          In a macroscopic metal, the electron levels form a dense continuum spaced far more finely than $k_B T$. Freeze-out here comes from Pauli exclusion (the neighbouring states are occupied), not from an energy-level gap.
+        misconception: MC-electrons-frozen-gap
+      - text: >-
+          Very few electrons are actually free — far fewer than one per atom — and each free electron still contributes $\frac{3}{2} k_B$.
+        feedback: >-
+          Hall measurements, conductivity, and the Fermi energy confirm that copper has one conduction electron per atom. Classical theory fails on the heat capacity per electron, not the electron count.
+      - text: >-
+          At $300\,\mathrm{K}$ the electrons are classical; their heat capacity drops below $\frac{3}{2} R$ only at cryogenic temperatures near absolute zero.
+        feedback: >-
+          Copper's Fermi temperature is $81\,740\,\mathrm{K}$, so $300\,\mathrm{K}$ is already deeply degenerate ($T/T_F = 0.0037$), suppressing $C_{\mathrm{el}}$ to $0.151\,\mathrm{J/(mol\cdot K)}$ — over $80$ times below $\frac{3}{2} R$.
+        misconception: MC-quantum-only-cold
+
+  - id: Q-17.1-copper-electronic-cv
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-7]
+    prompt: >-
+      Copper has $z = 1$ conduction electron per atom and Fermi temperature $T_F = 81\,740\,\mathrm{K}$. Using the Sommerfeld result $C_{\mathrm{el}} = \frac{\pi^2}{2} R (T/T_F)$ with $R = 8.314\,\mathrm{J/(mol\cdot K)}$, compute copper's free-electron molar heat capacity at $T = 300\,\mathrm{K}$, in $\mathrm{J/(mol\cdot K)}$.
+    answer: 0.151
+    unit: J/(mol·K)
+    tolerance: 0.02
+    correctFeedback: >-
+      $C_{\mathrm{el}} = 4.935 \times 8.314 \times (300 / 81\,740) = 0.151\,\mathrm{J/(mol\cdot K)}$ — only $0.6\%$ of the Dulong–Petit lattice value $3R = 24.9\,\mathrm{J/(mol\cdot K)}$ and $83$ times smaller than the classical $\frac{3}{2} R$.
+    wrongFeedback: >-
+      Substitute $R = 8.314\,\mathrm{J/(mol\cdot K)}$, $T = 300\,\mathrm{K}$, and $T_F = 81\,740\,\mathrm{K}$ into $C_{\mathrm{el}} = \frac{\pi^2}{2} R (T/T_F)$.
+    commonWrong:
+      - value: 12.5
+        feedback: >-
+          That is the classical value $\frac{3}{2} R$, which assumes room-temperature electrons are non-degenerate. At $T/T_F = 0.0037$, copper's electrons are deeply quantum.
+        misconception: MC-quantum-only-cold
+      - value: 0.0305
+        feedback: >-
+          That is $R(T/T_F)$, omitting the Sommerfeld prefactor $\pi^2/2 \approx 4.935$.
+      - value: 0.0458
+        feedback: >-
+          That uses $\frac{3}{2} R(T/T_F)$ instead of the Sommerfeld coefficient $\frac{\pi^2}{2} R(T/T_F)$.
+
+  - id: Q-17.1-silver-ct-crossover
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-17.1-7]
+    prompt: >-
+      Below $6\,\mathrm{K}$, silver's molar heat capacity follows $C = \gamma T + \beta T^3$, with NIST-fitted $\gamma = 0.651\,\mathrm{mJ/(mol\cdot K^2)}$ and $\beta = 0.1685\,\mathrm{mJ/(mol\cdot K^4)}$ ($\theta_D = 226.0\,\mathrm{K}$). At what temperature $T^*$ do the electrons and the lattice contribute equally to silver's heat capacity?
+    answer: 1.97
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      Setting $\gamma T^* = \beta (T^*)^3$ gives $T^* = \sqrt{\gamma/\beta} = \sqrt{0.651/0.1685} = 1.97\,\mathrm{K}$. Below $1.97\,\mathrm{K}$, the linear electronic term dominates the cubic Debye lattice term (carrying $80\%$ of $C$ at $1\,\mathrm{K}$).
+    wrongFeedback: >-
+      Set the electronic term $\gamma T$ equal to the lattice term $\beta T^3$ and solve for $T > 0$.
+    commonWrong:
+      - value: 3.87
+        feedback: >-
+          That is $\gamma/\beta = (T^*)^2$; take the square root to get $T^* = 1.97\,\mathrm{K}$.
+      - value: 1.57
+        feedback: >-
+          That is $(\gamma/\beta)^{1/3}$. Because $T$ cancels once from $\gamma T = \beta T^3$, you get $T^2 = \gamma/\beta$, not $T^3 = \gamma/\beta$.
+      - value: 0.509
+        feedback: >-
+          You inverted the ratio to $\sqrt{\beta/\gamma}$. Check units: $[\gamma/\beta] = \mathrm{K}^2$.
+
+  - id: Q-17.1-ct-plot-interpretation
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-7]
+    prompt: >-
+      At low temperatures ($T \ll \theta_D \ll T_F$), a metal's molar heat capacity $C = \gamma T + \beta T^3$ is plotted as $C/T$ versus $T^2$, giving a straight line. Select **all** correct interpretations of this plot.
+    choices:
+      - text: >-
+          The vertical intercept is $\gamma = \frac{\pi^2}{3} k_B^2 g(\varepsilon_F) / n_{\mathrm{mol}}$, measuring the electronic density of states at the Fermi energy.
+        correct: true
+        feedback: >-
+          Correct: $\gamma$ is the $T \to 0$ intercept of $C/T$, and any deviation from the free-electron value $\gamma_{\mathrm{free}}$ records the band-structure thermal effective mass.
+      - text: >-
+          The slope is the Debye coefficient $\beta = \frac{12\pi^4}{5} R/\theta_D^3$, which is smaller for stiffer lattices with higher Debye temperatures.
+        correct: true
+        feedback: >-
+          Correct: $C/T = \gamma + \beta T^2$ puts $\beta$ as the slope against $T^2$, and $\beta \propto \theta_D^{-3}$.
+      - text: >-
+          Below $T^* = \sqrt{\gamma/\beta}$, the electrons carry more of the heat capacity than the lattice does because $\gamma T$ decays more slowly than $\beta T^3$ as $T \to 0$.
+        correct: true
+        feedback: >-
+          Correct: the linear electronic term always beats the cubic phonon term at sufficiently low temperature.
+      - text: >-
+          If conduction electrons had a continuous energy spectrum instead of a level-spacing gap exceeding $k_B T$, the intercept $\gamma$ would equal $\frac{3}{2} R / T$ rather than a constant.
+        feedback: >-
+          Conduction electrons **do** have a nearly continuous spectrum; $\gamma$ is small and constant because Pauli exclusion blocks deep-sea electrons from absorbing heat, not because of a level-spacing gap.
+        misconception: MC-electrons-frozen-gap
+      - text: >-
+          At room temperature ($300\,\mathrm{K}$), the linear term $\gamma T$ overtakes the lattice contribution because $T$ is much larger than $1\,\mathrm{K}$.
+        feedback: >-
+          At $300\,\mathrm{K}$ the lattice saturates at Dulong–Petit ($3R \approx 24.9\,\mathrm{J/(mol\cdot K)}$), whereas $\gamma T$ is only $\sim 0.2\,\mathrm{J/(mol\cdot K)}$ — less than $1\%$ of the total.
+
+  # ---------------------------------------------------------------- OBJ-17.1-8: cavity photons as mu = 0 bosons
+  - id: Q-17.1-photons-mu-zero-planck
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-8]
+    prompt: >-
+      Why do thermal photons in an empty blackbody cavity have chemical potential $\mu = 0$, and what does this imply for Planck's law and Bose–Einstein condensation?
+    choices:
+      - text: >-
+          The cavity walls freely emit and absorb photons so photon number $N$ is not conserved; minimizing $F$ at fixed $(T, V)$ forces $\mu = (\partial F/\partial N)_{T,V} = 0$, turning $n_{\mathrm{BE}}$ into Planck's law and preventing BEC in an empty cavity.
+        correct: true
+        feedback: >-
+          Right. Multiplying the photon mode density $8\pi\nu^2/c^3$ by $h\nu$ and $n_{\mathrm{BE}}(h\nu; \mu = 0) = 1/(e^{h\nu/(k_B T)} - 1)$ recovers Planck's law identically. Without a conserved $N$ pushing $\mu$ against a ground-state ceiling, cooling simply lets the walls absorb surplus photons ($N \propto V T^3 \to 0$).
+      - text: >-
+          Because $\mu = 0$ already sits at the boson ceiling $\varepsilon_0 = 0$, cooling an empty cavity below a critical temperature forces macroscopic numbers of photons to condense into the lowest cavity mode.
+        feedback: >-
+          Condensation requires a **conserved** particle number $N$ whose excited-state capacity runs out. In an empty cavity, photons are not conserved: as $T$ drops, the walls absorb them so $N \propto V T^3 \to 0$ with no condensate forming.
+        misconception: MC-photons-can-condense
+      - text: >-
+          Because photons have zero rest mass, any massless particle must have $\mu = 0$ even when its number is strictly conserved.
+        feedback: >-
+          Zero chemical potential comes from non-conservation of particle number, not from zero mass. When photon number is effectively conserved (as in a dye-filled microcavity with a nonzero cutoff energy), photons develop $\mu \ne 0$ and can condense.
+      - text: >-
+          Because photons are classical distinguishable waves, their thermal occupation has no chemical potential.
+        feedback: >-
+          Photons are indistinguishable spin-$1$ bosons; Planck's factor $1/(e^{h\nu/(k_B T)} - 1)$ is specifically the quantum Bose–Einstein occupation, differing sharply from classical $e^{-h\nu/(k_B T)}$ at low frequencies.
+
+  - id: Q-17.1-photon-mode-occupation
+    type: numeric
+    level: basic
+    objectives: [OBJ-17.1-8]
+    prompt: >-
+      Inside a blackbody cavity at temperature $T$, what is the mean number of photons occupying a single electromagnetic mode whose photon energy is $h\nu = 0.50\,k_B T$?
+    answer: 1.54
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      With $\mu = 0$, $n_{\mathrm{BE}} = 1/(e^{0.50} - 1) = 1/0.6487 = 1.54$ photons per mode — well above $1$, showing boson bunching in low-frequency cavity modes.
+    wrongFeedback: >-
+      Use the Bose–Einstein occupation with $\mu = 0$: $n_{\mathrm{BE}} = 1/\left(e^{h\nu/(k_B T)} - 1\right)$.
+    commonWrong:
+      - value: 0.607
+        feedback: >-
+          That is $e^{-0.50}$, the classical Wien approximation, which fails badly when $h\nu \lesssim k_B T$.
+      - value: 0.378
+        feedback: >-
+          That is $1/(e^{0.50} + 1)$, the Fermi–Dirac occupation. Photons are bosons, so the denominator has a minus sign.
+      - value: 2
+        feedback: >-
+          That is the classical equipartition (Rayleigh–Jeans) limit $k_B T/(h\nu)$, which overestimates $n_{\mathrm{BE}}$ by $30\%$ already at $h\nu = 0.50\,k_B T$.
+
+  - id: Q-17.1-photon-pressure-vs-massive
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-8]
+    prompt: >-
+      An ideal gas of nonrelativistic massive particles obeys $P = \frac{2}{3} U/V$, whereas a cavity photon gas obeys $P = \frac{1}{3} U/V$. What causes this factor-of-two difference?
+    choices:
+      - text: >-
+          Every standing-wave energy scales as $\varepsilon = \hbar^2 k^2/(2m) \propto V^{-2/3}$ for massive nonrelativistic particles, but as $\varepsilon = \hbar c k \propto V^{-1/3}$ for photons; adiabatic compression $P = -(\partial U/\partial V)_S$ pulls down $2/3$ versus $1/3$.
+        correct: true
+        feedback: >-
+          Right. Equivalently, kinetic theory gives $P = \frac{1}{3} n\langle p v \rangle$: for massive nonrelativistic particles $p v = 2\varepsilon$ (giving $\frac{2}{3} U/V$), while for photons $p c = \varepsilon$ (giving $\frac{1}{3} U/V$).
+      - text: >-
+          Photons have $\mu = 0$ and half of them condense into the lowest mode, cutting their pressure in half.
+        feedback: >-
+          Empty-cavity photons do not condense; the factor of $1/3$ vs $2/3$ comes directly from the linear dispersion $\varepsilon = pc$ compared with $\varepsilon = p^2/(2m)$.
+        misconception: MC-photons-can-condense
+      - text: >-
+          Photons have only two polarization states, whereas massive particles move in three spatial dimensions.
+        feedback: >-
+          Polarization multiplies both $U$ and $P$ by the same factor $2$, so it cancels out of the ratio $P/(U/V)$.
+      - text: >-
+          Photons carry no momentum, so radiation pressure is weaker than gas pressure by a factor of two.
+        feedback: >-
+          Each photon carries momentum $p = h\nu/c = \varepsilon/c$; it is precisely that momentum flux at the walls that produces $P = \frac{1}{3} U/V$.
+
+  - id: Q-17.1-photon-bec-dye-cavity
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-8, OBJ-17.1-5]
+    prompt: >-
+      Blackbody photons in an empty cavity cannot undergo Bose–Einstein condensation, yet in 2010 Klaers and colleagues condensed photons inside a dye-filled optical microcavity. Select **all** correct explanations of what changes between the two systems.
+    choices:
+      - text: >-
+          In an empty blackbody cavity, cooling shrinks the total photon number $N \propto V T^3 \to 0$ as the walls absorb surplus photons, so $\mu$ stays pinned at $0$ without forcing a ground-state pile-up.
+        correct: true
+        feedback: >-
+          Correct: without particle conservation, there is no fixed $N$ to overwhelm the excited-state capacity.
+      - text: >-
+          In the dye-filled microcavity, closely spaced mirrors impose a nonzero cutoff energy $\varepsilon_0 > 0$, while rapid absorption–emission cycles with dye molecules thermalize the photons faster than they escape, keeping $N$ approximately conserved.
+        correct: true
+        feedback: >-
+          Correct: both a nonzero ground-state energy $\varepsilon_0$ (effective transverse mass) and approximate number conservation are needed so photons act like a conserved 2D/trapped Bose gas.
+      - text: >-
+          With $N$ conserved and $\varepsilon_0 > 0$, raising the photon density or lowering $T$ drives $\mu$ up toward $\varepsilon_0$ until the excited transverse modes saturate and surplus photons condense into the cutoff mode.
+        correct: true
+        feedback: >-
+          Correct: this restores the exact saturation mechanism of Bose–Einstein condensation while keeping $\mu < \varepsilon_0$.
+      - text: >-
+          Empty-cavity blackbody photons actually do form a Bose–Einstein condensate below a critical temperature, but zero-frequency condensed photons cannot be detected.
+        feedback: >-
+          No condensate forms in an empty cavity: the photon number simply vanishes as $T^3$ because the walls absorb photons instead of conserving them.
+        misconception: MC-photons-can-condense
+      - text: >-
+          The dye molecules push the photons' chemical potential above the cutoff energy ($\mu > \varepsilon_0$), forcing them into a degenerate Fermi-like sea.
+        feedback: >-
+          Photons are bosons, so their chemical potential must always obey $\mu < \varepsilon_0$; condensation occurs as $\mu \to \varepsilon_0^-$, never for $\mu > \varepsilon_0$.
+        misconception: MC-boson-mu-positive
