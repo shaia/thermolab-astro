@@ -278,6 +278,21 @@ when it is.
   and returning an unphysical huge pressure rather than raising `ValueError`). Writing the dimensionless denominator
   `volume_ratio * (f + 2) - 2` evaluates to `0.0` identically across $f = 3, 5, 6, 7$ and raises cleanly.
 
+## Module 07: the second law and heat engines
+
+- `CycleResult.__post_init__` (`src/thermolab/engines.py` line 203): checks loop closure only on `internal_energy`
+  ($|U_{\mathrm{end}} - U_{\mathrm{start}}| \le 10^{-9}|U_{\mathrm{start}}|$), so an open isothermal sequence
+  (same $T$, different $V$) silently passes closure. The port checks both `internalEnergy` and `volume` (plus
+  intermediate stroke junctions).
+- Verify, check 5 epistemic label (`content/en/thermodynamics/07-second-law.md` line 1026): "What a numerical sweep
+  can and cannot establish" is labelled *open-question*, though it states the scope of numerical falsification versus
+  mathematical proof, which is not an open question (same pattern as modules 01 and 03).
+- Worked example 4, cooling cup of coffee (`content/en/thermodynamics/07-second-law.md` lines 1258, 1265): for
+  $C = 1046\,\text{J/K}$ cooling from $353\,\text{K}$ to $293\,\text{K}$, $293 C \ln(353/293) = 57\,095.46\,\text{J}$
+  (not $57\,096\,\text{J}$) and $S_{\mathrm{gen}} = 19.3329\,\text{J/K}$, giving
+  $W_{\max} = T_{\mathrm{room}} S_{\mathrm{gen}} = 5664.54\,\text{J}$ (which rounds to $5665\,\text{J}$, not
+  $5664\,\text{J}$; a minor intermediate-rounding slip).
+
 ## Module 08: multiplicity
 
 - Verify, check 3 (English lines 313–314, Hebrew lines 308–309): claims that at $N = 4000$ the Gaussian approximation
@@ -303,4 +318,3 @@ when it is.
 - Verify, epistemic label (English line 337, Hebrew line 331): "A caution about what the simulation proves" is
   labelled `open-question`, though it states the scope of simulation evidence rather than an open physics question
   (same mislabelling as in modules 01 and 03).
-
