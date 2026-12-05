@@ -1,0 +1,146 @@
+# Misconceptions lesson 17.1 is built to catch. MC-quantum-only-cold, MC-bec-atoms-stop, and
+# MC-pauli-exclusion-force are ThermoLab's register entries for module 17 (assessment/misconceptions.yml).
+# MC-boson-mu-positive, MC-electrons-frozen-gap, and MC-photons-can-condense capture the other core traps.
+- id: MC-quantum-only-cold
+  title:
+    en: Quantum statistics matter only near absolute zero
+    he: סטטיסטיקה קוונטית חשובה רק בקרבת האפס המוחלט
+  belief:
+    en: At room temperature (300 K) every gas is classical; quantum degeneracy happens only at cryogenic temperatures.
+    he: בטמפרטורת החדר (⁦300 K⁩) כל גז הוא קלאסי; ניוון קוונטי מתרחש רק בטמפרטורות קריוגניות.
+  truth:
+    en: >-
+      Whether a gas is quantum or classical is set by the dimensionless degeneracy parameter
+      n λ³, not by T alone. Because electrons are 7300 times lighter than helium atoms and densely
+      packed in copper, copper's conduction electrons at 300 K have n λ³ ≈ 6800 and T/T_F ≈ 0.004 —
+      deeply quantum even at red-hot temperatures.
+    he: >-
+      השאלה אם גז הוא קוונטי או קלאסי נקבעת על ידי פרמטר הניוון חסר הממד ⁦n λ³⁩, ולא על ידי ⁦T⁩
+      בלבד. משום שאלקטרונים קלים פי 7300 מאטומי הליום וצפופים מאוד בנחושת, לאלקטרוני ההולכה בנחושת
+      ב-⁦300 K⁩ יש ⁦n λ³ ≈ 6800⁩ ו-⁦T/T_F ≈ 0.004⁩ — עמוק במשטר הקוונטי אפילו בטמפרטורות להט.
+  remedy:
+    lesson: '17.1'
+    anchor: chemical-potential-section
+    label:
+      en: Why n λ³ — not T alone — decides quantum degeneracy
+      he: מדוע ⁦n λ³⁩ — ולא ⁦T⁩ בלבד — קובע את הניוון הקוונטי
+
+- id: MC-bec-atoms-stop
+  title:
+    en: Below T_c, Bose–Einstein condensation stops the atoms and drops pressure to zero
+    he: מתחת ל-⁦T_c⁩, עיבוי בוז–איינשטיין עוצר את האטומים ומאפס את הלחץ
+  belief:
+    en: Once a Bose gas condenses into the zero-energy ground state, all its atoms sit motionless and the gas exerts zero pressure on its walls.
+    he: ברגע שגז בוז מתעבה אל מצב היסוד חסר האנרגיה, כל האטומים שלו נעצרים והגז מפעיל לחץ אפס על הדפנות.
+  truth:
+    en: >-
+      Condensation is a statement about occupation, not motion stopping. Below T_c the excited
+      states remain filled to their full thermal capacity N(T/T_c)^(3/2) and keep striking the
+      walls, producing a nonzero pressure P = ζ(5/2) g_s k_B T / λ³ that depends only on T and is
+      independent of total density n.
+    he: >-
+      עיבוי הוא טענה על אכלוס, לא על עצירת התנועה. מתחת ל-⁦T_c⁩ המצבים המעוררים נשארים מלאים עד
+      מלוא הקיבולת התרמית שלהם ⁦N(T/T_c)^(3/2)⁩ והאטומים שבהם ממשיכים להכות בדפנות, ויוצרים לחץ שונה מאפס
+      ⁦P = ζ(5/2) g_s k_B T / λ³⁩ התלוי ב-⁦T⁩ בלבד ואינו תלוי בצפיפות הכוללת ⁦n⁩.
+  remedy:
+    lesson: '17.1'
+    anchor: bec-section
+    label:
+      en: Why a condensed Bose gas still exerts pressure
+      he: מדוע גז בוז מעובה עדיין מפעיל לחץ
+
+- id: MC-pauli-exclusion-force
+  title:
+    en: Degeneracy pressure is caused by a repulsive Pauli force between fermions
+    he: לחץ ניוון נגרם מכוח דחייה של פאולי בין פרמיונים
+  belief:
+    en: Electrons in copper or a white dwarf resist compression because the Pauli exclusion principle creates a strong repulsive force pushing electrons apart.
+    he: אלקטרונים בנחושת או בננס לבן מתנגדים לדחיסה משום שעקרון האיסור של פאולי יוצר כוח דחייה חזק הדוחף אלקטרונים זה מזה.
+  truth:
+    en: >-
+      The ideal Fermi gas has zero interparticle forces — every interaction is omitted from the
+      model — yet still yields P = (2/5) n ε_F = 3.8 × 10¹⁰ Pa in copper. Exclusion restricts
+      which states may be occupied, forcing fermions into high-momentum kinetic states whose wall
+      impacts deliver P = (2/3) U/V.
+    he: >-
+      בגז פרמי אידיאלי אין שום כוחות בין-חלקיקיים — כל אינטראקציה מושמטת מהמודל — ובכל זאת הוא
+      מניב ⁦P = (2/5) n ε_F = 3.8 × 10¹⁰ Pa⁩ בנחושת. האיסור מגביל אילו מצבים מותר לאכלס, ומאלץ
+      פרמיונים להיכנס למצבים קינטיים בעלי תנע גבוה שפגיעותיהם בדפנות מספקות ⁦P = (2/3) U/V⁩.
+  remedy:
+    lesson: '17.1'
+    anchor: fermi-sea-section
+    label:
+      en: Degeneracy pressure is kinetic energy plus counting, not a force
+      he: לחץ ניוון הוא אנרגיה קינטית וספירה, לא כוח
+
+- id: MC-boson-mu-positive
+  title:
+    en: A Bose gas's chemical potential can rise above the ground-state energy like a Fermi gas's
+    he: הפוטנציאל הכימי של גז בוז יכול לעלות מעל אנרגיית מצב היסוד כמו בגז פרמי
+  belief:
+    en: As any gas gets denser or colder, its chemical potential μ climbs past zero into positive values without restriction.
+    he: ככל שגז כלשהו נעשה צפוף יותר או קר יותר, הפוטנציאל הכימי ⁦μ⁩ שלו מטפס מעבר לאפס לערכים חיוביים ללא הגבלה.
+  truth:
+    en: >-
+      Only fermions (whose occupation is capped at 1) allow μ > ε_0. For bosons, the grand sum
+      Σ exp(-n(ε_0 − μ)/(k_B T)) diverges if μ ≥ ε_0, and n_BE would turn negative for μ > ε_0.
+      In a conserved Bose gas, μ rises toward ε_0 = 0 and pins there at T_c while the ground state
+      absorbs the surplus.
+    he: >-
+      רק פרמיונים (שאכלוסם חסום ב-1) מאפשרים ⁦μ > ε_0⁩. עבור בוזונים, הטור הגרנד-קנוני
+      ⁦Σ exp(-n(ε_0 − μ)/(k_B T))⁩ מתבדר אם ⁦μ ≥ ε_0⁩, ו-⁦n_BE⁩ היה הופך לשלילי עבור ⁦μ > ε_0⁩.
+      בגז בוז שמספר חלקיקיו נשמר, ⁦μ⁩ מטפס אל ⁦ε_0 = 0⁩ וננעל שם ב-⁦T_c⁩ בעוד מצב היסוד קולט את העודף.
+  remedy:
+    lesson: '17.1'
+    anchor: grand-one-state
+    label:
+      en: Why bosons obey μ < ε_0 while fermions need no bound
+      he: מדוע בוזונים מקיימים ⁦μ < ε_0⁩ בעוד פרמיונים אינם מוגבלים
+
+- id: MC-electrons-frozen-gap
+  title:
+    en: Conduction electrons have tiny heat capacity because their energy-level spacing exceeds k_B T
+    he: קיבול החום של אלקטרוני הולכה זעיר משום שמרווח הרמות שלהם גדול מ-⁦k_B T⁩
+  belief:
+    en: Just like stiff crystal oscillators in an Einstein solid, electrons in a metal cannot absorb heat at room temperature because their discrete box levels are spaced farther apart than k_B T.
+    he: בדיוק כמו מתנדי גביש קשיחים במוצק איינשטיין, אלקטרונים במתכת אינם יכולים לקלוט חום בטמפרטורת החדר משום שמרווח הרמות הבדידות שלהם גדול מ-⁦k_B T⁩.
+  truth:
+    en: >-
+      In a macroscopic piece of metal, electron energy levels form a dense continuum spaced far
+      below k_B T. Deep-sea electrons are frozen out not by level spacing, but by Pauli exclusion:
+      every state within k_B T of their energy is already occupied, leaving only the top shell
+      of fraction ~ T/T_F able to absorb heat.
+    he: >-
+      בפיסת מתכת מאקרוסקופית, רמות האנרגיה של האלקטרונים יוצרות רצף צפוף במרווחים קטנים בהרבה
+      מ-⁦k_B T⁩. אלקטרונים בעומק ים פרמי קפואים לא בגלל מרווח הרמות, אלא בגלל איסור פאולי: כל מצב בטווח
+      ⁦k_B T⁩ מאנרגייתם כבר תפוס, כך שרק הקליפה העליונה בשיעור ⁦~ T/T_F⁩ יכולה לקלוט חום.
+  remedy:
+    lesson: '17.1'
+    anchor: metal-heat-capacity
+    label:
+      en: Why exclusion — not level spacing — freezes out the Fermi sea
+      he: מדוע האיסור — ולא מרווח הרמות — מקפיא את ים פרמי
+
+- id: MC-photons-can-condense
+  title:
+    en: Blackbody photons in an empty cavity undergo Bose–Einstein condensation when cooled
+    he: פוטונים של גוף שחור בחלל ריק עוברים עיבוי בוז–איינשטיין כשמקררים אותם
+  belief:
+    en: Because photons are bosons with μ = 0, cooling an empty cavity below a critical temperature forces macroscopic numbers of photons into the lowest cavity mode.
+    he: משום שפוטונים הם בוזונים בעלי ⁦μ = 0⁩, קירור חלל ריק מתחת לטמפרטורה קריטית מאלץ מספר מאקרוסקופי של פוטונים להתעבות אל אופן היסוד של החלל.
+  truth:
+    en: >-
+      Bose–Einstein condensation requires a conserved particle number N pushing μ against the
+      ground-state ceiling. Cavity walls freely absorb and emit photons, so photon number is not
+      conserved: cooling simply lets the walls absorb the surplus photons (n ∝ T³ → 0) with μ
+      identically zero at every temperature.
+    he: >-
+      עיבוי בוז–איינשטיין דורש מספר חלקיקים נשמר ⁦N⁩ הדוחף את ⁦μ⁩ אל תקרת מצב היסוד. דפנות חלל
+      בולעות ופולטות פוטונים בחופשיות, כך שמספר הפוטונים אינו נשמר: קירור פשוט מאפשר לדפנות לבלוע
+      את עודף הפוטונים (⁦n ∝ T³ → 0⁩) כש-⁦μ = 0⁩ זהותית בכל טמפרטורה.
+  remedy:
+    lesson: '17.1'
+    anchor: photons-mu-zero
+    label:
+      en: Why non-conserved cavity photons obey Planck's law instead of condensing
+      he: מדוע פוטוני חלל שמספרם אינו נשמר מצייתים לחוק פלאנק במקום להתעבות

@@ -1,0 +1,490 @@
+# שאלות החזרה של מודול 17 (ברמת בחינה, 25 נקודות לכל בעיה: 4 + 4 + 4 בדיקה אוטומטית, 13 שאלה פתוחה
+# עם פתרון ב-7 שלבים ומחוון בן 4 סעיפים שסכומם 13). מבוססות על דף הבעיות של מודול 17 ומאומתות מול src/physics/quantum.ts:
+#   Q-17-bagrut-1: ספירת חלקיקים זהים, אכלוסים גרנד-קנוניים ופלוקטואציות
+#   Q-17-bagrut-2: צפיפות מצבים בתיבה תלת-ממדית, מסלול mu(T), ועיבוי בוז–איינשטיין (תיבה אחידה, מלכודת הרמונית, הליום-4 נוזלי)
+#   Q-17-bagrut-3: גז פרמי מנוון בנחושת (eF, P, B) ורדיוס שיווי משקל של ננס לבן
+#   Q-17-bagrut-4: קיבול חום אלקטרוני במתכות (זומרפלד, כסף מנתוני NIST) ופוטוני חלל לעומת עיבוי פוטונים במיקרו-חלל צבען
+lang: he
+chapter: 17
+questions:
+  - id: Q-17-bagrut-1
+    type: bagrut
+    title: >-
+      ספירת חלקיקים זהים והפלוקטואציות של מצב אחד
+    prompt: >-
+      מצב חד-חלקיקי בעל אנרגיה $\varepsilon$ מחליף אנרגיה וחלקיקים עם מאגר בטמפרטורה $T$ ובפוטנציאל כימי $\mu$; נסמן $x = (\varepsilon - \mu)/(k_B T)$. בניסוי ספירה נפרד, $N = 3$ חלקיקים ממוקמים ב-$M = 2$ מצבים חד-חלקיקיים ($a$ ו-$b$), כאשר לכל מיקרו-מצב מותר הסתברות שווה.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-1]
+        prompt: >-
+          עבור $N = 3$ בוזונים זהים ב-$M = 2$ מצבים חד-חלקיקיים, מהי ההסתברות שכל שלושת החלקיקים מאכלסים את אותו מצב?
+        answer: 0.5
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          יש $\binom{2+3-1}{3} = \binom{4}{3} = 4$ מיקרו-מצבים בוזוניים נבדלים — $(3,0)$, $(2,1)$, $(1,2)$ ו-$(0,3)$ — וב-$2$ מהם כל שלושת הבוזונים במצב אחד, מה שנותן $2/4 = 0.50$ (פי שניים מהערך הקלאסי $2/8 = 0.25$).
+        wrongFeedback: >-
+          ספרו את המיקרו-מצבים הבוזוניים לפי $\binom{M+N-1}{N}$ עבור $M = 2$, $N = 3$, וחלקו את $2$ המיקרו-מצבים שבהם כולם במצב אחד בסך הכול הזה.
+        commonWrong:
+          - value: 0.25
+            feedback: >-
+              זהו $2/8 = 0.25$, ההסתברות עבור חלקיקים קלאסיים מסומנים ($2^3 = 8$ מיקרו-מצבים). לבוזונים זהים יש רק $4$ מיקרו-מצבים.
+          - value: 0.667
+            feedback: >-
+              זהו $2/3$, הסתברות ההתקבצות עבור $N = 2$ בוזונים ב-$2$ מצבים. כאן $N = 3$, ולכן ההסתברות היא $2/4 = 0.50$.
+          - value: 0.333
+            feedback: >-
+              יש $4$ מיקרו-מצבים בוזוניים שווי-הסתברות $(3,0), (2,1), (1,2), (0,3)$, וב-$2$ מהם שלושתם יחד, מה שנותן $2/4 = 0.50$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-2]
+        prompt: >-
+          עבור מצב חד-חלקיקי עם $x = (\varepsilon - \mu)/(k_B T) = 1.00$, חשבו את האכלוס הממוצע $n_{\mathrm{BE}}$ לבוזונים.
+        answer: 0.582
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $n_{\mathrm{BE}} = 1/(e^1 - 1) = 1/1.7183 = 0.582$, גדול מ-$n_{\mathrm{MB}} = e^{-1} = 0.368$ ומ-$n_{\mathrm{FD}} = 1/(e^1 + 1) = 0.269$.
+        wrongFeedback: >-
+          חשבו את $n_{\mathrm{BE}} = 1/(e^x - 1)$ ב-$x = 1.00$.
+        commonWrong:
+          - value: 0.368
+            feedback: >-
+              זהו $e^{-1}$, האכלוס הקלאסי של מקסוול–בולצמן. לבוזונים יש $1/(e - 1) = 0.582$.
+          - value: 0.269
+            feedback: >-
+              זהו $1/(e + 1)$, אכלוס פרמי–דיראק. לבוזונים יש סימן מינוס במכנה.
+          - value: 1.54
+            feedback: >-
+              זהו $1/(e^{0.5} - 1)$, המחושב ב-$x = 0.5$ במקום ב-$x = 1.00$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-2, OBJ-17.1-3]
+        prompt: >-
+          ב-$x = (\varepsilon - \mu)/(k_B T) = 1.00$, מה היחס בין שונויות האכלוס של מצב יחיד $\mathrm{Var}(n)$ בשלוש הסטטיסטיקות?
+        choices:
+          - text: >-
+              $\mathrm{Var}_{\mathrm{BE}} > \mathrm{Var}_{\mathrm{MB}} > \mathrm{Var}_{\mathrm{FD}}$: בוזונים מציגים פלוקטואציות על-פואסוניות $n(1 + n)$, חלקיקים קלאסיים הם פואסוניים ($n$), ופרמיונים הם תת-פואסוניים $n(1 - n)$.
+            correct: true
+            feedback: >-
+              נכון. ב-$x = 1$, מתקבלים $\mathrm{Var}_{\mathrm{BE}} = 0.582 \times 1.582 = 0.921$, $\mathrm{Var}_{\mathrm{MB}} = 0.368$ ו-$\mathrm{Var}_{\mathrm{FD}} = 0.269 \times 0.731 = 0.197$: התקבצות מגבירה פלוקטואציות לבוזונים בעוד איסור מדכא אותן לפרמיונים.
+          - text: >-
+              כל שלוש השונויות שוות לאכלוס הממוצע שלהן $\langle n \rangle$, משום שחילופים בלתי תלויים עם מאגר הם תמיד פואסוניים.
+            feedback: >-
+              רק חלקיקים קלאסיים (עם המשקל $1/n!$) הם פואסוניים. בוזונים זהים מתקבצים (שונות גדולה מהממוצע) ופרמיונים זהים שוללים אכלוס כפול (שונות קטנה מהממוצע).
+          - text: >-
+              $\mathrm{Var}_{\mathrm{FD}} > \mathrm{Var}_{\mathrm{MB}} > \mathrm{Var}_{\mathrm{BE}}$, משום שכוח הדחייה של פאולי פולט באלימות פרמיונים עודפים מהמצב.
+            feedback: >-
+              אין שום כוח של פאולי, והאיסור דווקא **מקטין** פלוקטואציות משום ש-$n$ יכול לקבל רק את הערכים $0$ ו-$1$, מה שנותן $\mathrm{Var}_{\mathrm{FD}} = n(1 - n) \le 1/4$.
+            misconception: MC-pauli-exclusion-force
+          - text: >-
+              $\mathrm{Var}_{\mathrm{BE}}$ אינה מוגדרת ב-$x = 1$, משום שבוזונים מוגדרים היטב רק עבור $x \gg 1$.
+            feedback: >-
+              הסכום הגרנד-קנוני הבוזוני מתכנס לכל $x > 0$ (כלומר $\mu < \varepsilon$), ולכן $n_{\mathrm{BE}}$ ו-$\mathrm{Var}_{\mathrm{BE}}$ סופיים לגמרי ב-$x = 1$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-17.1-1, OBJ-17.1-2, OBJ-17.1-3]
+        prompt: >-
+          מתוך פונקציית החלוקה הגרנד-קנונית של מצב יחיד $\Xi(x) = \sum_n w_n e^{-nx}$ (עם $w_n = 1$ עבור $n = 0,1,2,\dots$ לבוזונים, $w_n = 1$ עבור $n \in \{0,1\}$ לפרמיונים, ו-$w_n = 1/n!$ לחלקיקים קלאסיים), גזרו את $\langle n \rangle = -\partial \ln \Xi / \partial x$ ואת $\mathrm{Var}(n) = \partial^2 \ln \Xi / \partial x^2$ עבור כל שלוש הסטטיסטיקות, והראו כי $\mathrm{Var}(n) = n(1+n)$, $n$ ו-$n(1-n)$. הסבירו מדוע בוזונים דורשים $\mu < \varepsilon_0$ בעוד פרמיונים אינם זקוקים לשום חסם. חשבו את $\langle n \rangle$ ואת $\mathrm{Var}(n)$ ב-$x = 1$, אמתו את הגבול הדליל $x \gg 1$ (וקשרו אותו ל-$M \gg N$ ב-$\binom{M+N-1}{N}$ וב-$\binom{M}{N}$), בדקו את הגבולות המנוונים $x \to 0^+$ (בוזונים) ו-$x \to -\infty$ (פרמיונים), ואמתו יחידות.
+        solution:
+          - kind: law
+            text: >-
+              פונקציית החלוקה הגרנד-קנונית של מצב אחד עם $x = (\varepsilon - \mu)/(k_B T)$: $\Xi(x) = \sum_n w_n e^{-nx}$, המייצרת $\langle n \rangle = -\frac{\partial \ln \Xi}{\partial x}$ ו-$\mathrm{Var}(n) = \langle n^2 \rangle - \langle n \rangle^2 = \frac{\partial^2 \ln \Xi}{\partial x^2} = -\frac{\partial \langle n \rangle}{\partial x}$.
+          - kind: manipulation
+            text: >-
+              בוזונים: $\Xi_{\mathrm{BE}} = \sum_{n=0}^{\infty} e^{-nx} = (1 - e^{-x})^{-1}$ (מתכנס בדיוק עבור $x > 0$, כלומר $\mu < \varepsilon$ לכל מצב, ומכאן $\mu < \varepsilon_0$). לכן $\ln \Xi_{\mathrm{BE}} = -\ln(1 - e^{-x})$, $n_{\mathrm{BE}} = \frac{e^{-x}}{1 - e^{-x}} = \frac{1}{e^x - 1}$ ו-$\mathrm{Var}_{\mathrm{BE}} = -\frac{\partial n_{\mathrm{BE}}}{\partial x} = \frac{e^x}{(e^x - 1)^2} = n_{\mathrm{BE}}(1 + n_{\mathrm{BE}})$. פרמיונים: $\Xi_{\mathrm{FD}} = 1 + e^{-x}$ (שני איברים סופיים לכל $x$ ממשי, ולכן אין חסם על $\mu$), הנותן $n_{\mathrm{FD}} = \frac{1}{e^x + 1}$ ו-$\mathrm{Var}_{\mathrm{FD}} = \frac{e^x}{(e^x + 1)^2} = n_{\mathrm{FD}}(1 - n_{\mathrm{FD}})$. קלאסיים: $\Xi_{\mathrm{MB}} = \sum_{n=0}^{\infty} \frac{e^{-nx}}{n!} = \exp(e^{-x})$, כך ש-$\ln \Xi_{\mathrm{MB}} = e^{-x}$, $n_{\mathrm{MB}} = e^{-x}$ ו-$\mathrm{Var}_{\mathrm{MB}} = e^{-x} = n_{\mathrm{MB}}$.
+          - kind: formula
+            text: >-
+              $n_{\mathrm{BE}} = \dfrac{1}{e^x - 1}, \quad \mathrm{Var}_{\mathrm{BE}} = n(1 + n); \qquad n_{\mathrm{MB}} = e^{-x}, \quad \mathrm{Var}_{\mathrm{MB}} = n; \qquad n_{\mathrm{FD}} = \dfrac{1}{e^x + 1}, \quad \mathrm{Var}_{\mathrm{FD}} = n(1 - n)$
+          - kind: substitution
+            text: >-
+              ב-$x = 1$: $n_{\mathrm{BE}} = 0.582$ ו-$\mathrm{Var}_{\mathrm{BE}} = 0.582 \times 1.582 = 0.921$; $n_{\mathrm{MB}} = 0.368$ ו-$\mathrm{Var}_{\mathrm{MB}} = 0.368$; $n_{\mathrm{FD}} = 0.269$ ו-$\mathrm{Var}_{\mathrm{FD}} = 0.269 \times 0.731 = 0.197$. עבור $3$ פרמיונים ב-$2$ מצבים, $\binom{2}{3} = 0$ (אסור לפי עקרון האיסור), ואילו $3$ בוזונים נותנים $4$ מיקרו-מצבים והסתברות $2/4 = 0.50$ שכולם במצב אחד לעומת $2/8 = 0.25$ קלאסית.
+          - kind: limit
+            text: >-
+              גבול דליל $x \gg 1$: $e^x \gg 1$, ולכן $n_{\mathrm{BE}}, n_{\mathrm{FD}} \to e^{-x} \ll 1$ ו-$1 \pm n \to 1$, מה שמכנס את כל שלוש השונויות לשונות הפואסונית $\mathrm{Var}(n) \approx n$ — בהתאמה ל-$M \gg N$, שבו $\binom{M+N-1}{N} \approx \binom{M}{N} \approx M^N/N!$ משום שאכלוס כפול נעשה זניח. גבולות מנוונים: כש-$x \to 0^+$ ($\mu \to \varepsilon_0^-$), מתקבלים $n_{\mathrm{BE}} \approx 1/x \to \infty$ ו-$\mathrm{Var}_{\mathrm{BE}} \approx n_{\mathrm{BE}}^2$ (פלוקטואציות מאקרוסקופיות); כש-$x \to -\infty$ ($\varepsilon \ll \mu$), מתקבלים $n_{\mathrm{FD}} \to 1$ ו-$\mathrm{Var}_{\mathrm{FD}} \to 0$ (המצב נעול כמלא).
+          - kind: units
+            text: >-
+              $\varepsilon$, $\mu$ ו-$k_B T$ הן אנרגיות בג'אולים; $x$, $\Xi$, $\langle n \rangle$ ו-$\mathrm{Var}(n)$ הם כולם מספרים טהורים חסרי ממד.
+          - kind: result
+            text: >-
+              גזירה גרנד-קנונית מניבה $n_{\mathrm{BE}} = (e^x - 1)^{-1}$ עם $\mathrm{Var} = n(1+n)$ (המחייב $\mu < \varepsilon_0$ להתכנסות), $n_{\mathrm{FD}} = (e^x + 1)^{-1}$ עם $\mathrm{Var} = n(1-n)$ ($\mu$ ללא חסם), ו-$n_{\mathrm{MB}} = e^{-x}$ עם $\mathrm{Var} = n$. ב-$x = 1$, מתקיים $\mathrm{Var}_{\mathrm{BE}} = 0.921 > \mathrm{Var}_{\mathrm{MB}} = 0.368 > \mathrm{Var}_{\mathrm{FD}} = 0.197$; שלושתן מתלכדות כאשר $e^x \gg 1$.
+        rubric:
+          - text: >-
+              רישום נכון של שלוש פונקציות החלוקה $\Xi(x)$ וגזירת $n_{\mathrm{BE}}$, $n_{\mathrm{FD}}$, $n_{\mathrm{MB}}$ ושלוש השונויות $n(1+n)$, $n(1-n)$, $n$ באמצעות נגזרות של $\ln \Xi$.
+            weight: 4
+          - text: >-
+              הסבר מדוע בוזונים מחייבים $\mu < \varepsilon_0$ (התכנסות הטור ההנדסי) בעוד לפרמיונים אין חסם על $\mu$ (סכום בן שני איברים).
+            weight: 3
+          - text: >-
+              חישוב $\langle n \rangle$ ו-$\mathrm{Var}(n)$ ב-$x = 1$ ($0.582/0.921$, $0.368/0.368$, $0.269/0.197$) ופרשנות של פלוקטואציות על-פואסוניות לעומת תת-פואסוניות.
+            weight: 3
+          - text: >-
+              בדיקת הגבול הדליל ($x \gg 1$ ו-$M \gg N$ הנותנים $M^N/N!$), הגבולות המנוונים ($x \to 0^+$ ו-$x \to -\infty$), והיחידות חסרות הממד.
+            weight: 3
+
+  - id: Q-17-bagrut-2
+    type: bagrut
+    title: >-
+      עיבוי בוז–איינשטיין: תיבה, מלכודת הרמונית והליום-4 נוזלי
+    prompt: >-
+      לגז בוז אידיאלי חסר ספין ($g_s = 1$) של $N$ חלקיקים בעלי מסה $m$ בתיבה קובייתית תלת-ממדית בנפח $V$ (צפיפות $n = N/V$) יש צפיפות מצבים $g_{\mathrm{box}}(\varepsilon) = \frac{V}{4\pi^2}(2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$, עם $\zeta(3/2) = 2.6124$ ו-$\zeta(5/2) = 1.3415$. לעומת זאת, למלכודת הרמונית תלת-ממדית איזוטרופית יש רמות חד-חלקיקיות $\varepsilon = \hbar\omega(n_x + n_y + n_z)$, ספירת מצבים מצטברת $N(\varepsilon) \approx \varepsilon^3 / (6(\hbar\omega)^3)$ ו-$\zeta(3) = 1.2021$. להליום נוזלי $^{4}\mathrm{He}$ ($m = 6.646 \times 10^{-27}\,\mathrm{kg}$) בנקודת הלמבדה העל-נוזלית שלו ($T_\lambda = 2.177\,\mathrm{K}$) יש צפיפות $146.1\,\mathrm{kg/m^3}$ ($n = 2.198 \times 10^{28}\,\mathrm{m}^{-3}$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-5]
+        prompt: >-
+          חשבו את טמפרטורת עיבוי בוז–איינשטיין האידיאלית בתיבה אחידה $T_c$ עבור $^{4}\mathrm{He}$ נוזלי בצפיפות $n = 2.198 \times 10^{28}\,\mathrm{m}^{-3}$, בקלווין.
+        answer: 3.15
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $k_B T_c = \frac{2\pi\hbar^2}{m}(n/2.6124)^{2/3} = 4.35 \times 10^{-23}\,\mathrm{J}$, מה שנותן $T_c = 3.15\,\mathrm{K}$ — סדר הגודל הנכון, גבוה ב-$45\%$ מנקודת הלמבדה הנמדדת $2.177\,\mathrm{K}$.
+        wrongFeedback: >-
+          השתמשו ב-$k_B T_c = \frac{2\pi\hbar^2}{m}\left(\frac{n}{\zeta(3/2)}\right)^{2/3}$ עם $m = 6.646 \times 10^{-27}\,\mathrm{kg}$ ו-$\zeta(3/2) = 2.6124$.
+        commonWrong:
+          - value: 2.177
+            feedback: >-
+              זו טמפרטורת המעבר העל-נוזלי הנמדדת $T_\lambda$ של $^{4}\mathrm{He}$ נוזלי ממשי בעל אינטראקציות, לא ה-$T_c$ של הגז האידיאלי.
+          - value: 5.97
+            feedback: >-
+              השמטתם את $\zeta(3/2) = 2.6124$, מה שמכפיל את $T_c$ ב-$2.6124^{2/3} = 1.90$.
+          - value: 1.98
+            feedback: >-
+              השתמשתם ב-$g_s = 2$ במקום ב-$g_s = 1$. לאטום $^{4}\mathrm{He}$ במצב היסוד יש ספין $0$ ($g_s = 1$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-5]
+        prompt: >-
+          בתיבה תלת-ממדית אחידה ואידיאלית, מהו שבר העיבוי $N_0/N$ של הבוזונים המאכלסים את מצב היסוד ב-$T = 0.50\,T_c$?
+        answer: 0.646
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $N_0/N = 1 - (0.50)^{3/2} = 1 - 0.354 = 0.646$ ($65\%$ במצב היסוד היחיד, ו-$35\%$ עדיין במצבים מעוררים).
+        wrongFeedback: >-
+          השתמשו בשבר העיבוי בתיבה אחידה $N_0/N = 1 - (T/T_c)^{3/2}$ ב-$T/T_c = 0.50$.
+        commonWrong:
+          - value: 0.875
+            feedback: >-
+              זהו $1 - (0.50)^3$, שבר העיבוי במלכודת הרמונית תלת-ממדית ולא בתיבה אחידה.
+          - value: 0.5
+            feedback: >-
+              $N_0/N$ אינו ליניארי ב-$T/T_c$: המצבים המעוררים מכילים $N(T/T_c)^{3/2}$, מה שנותן $1 - 0.50^{3/2} = 0.646$.
+          - value: 0.354
+            feedback: >-
+              זהו $(T/T_c)^{3/2} = N_{\mathrm{ex}}/N$, החלק שנותר במצבים המעוררים. חסרו מ-$1$ לקבלת שבר העיבוי.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-4, OBJ-17.1-5]
+        prompt: >-
+          איזה היגד מתאר במדויק את הפוטנציאל הכימי $\mu(T)$ ואת הלחץ $P(T)$ של גז בוז אידיאלי בתיבה אחידה בעת קירור דרך $T_c$ בצפיפות קבועה $n$?
+        choices:
+          - text: >-
+              מעל $T_c$, $\mu < 0$ מטפס אל $0$; ב-$T_c$ הוא ננעל על $\mu = 0$ ונשאר שם לכל $T < T_c$, בעוד הלחץ נשאר שונה מאפס, $P = \zeta(5/2)\,k_B T/\lambda^3 \propto T^{5/2}$, ללא תלות ב-$n$.
+            correct: true
+            feedback: >-
+              נכון. מתחת ל-$T_c$, המצבים המעוררים מכילים $\zeta(3/2) V/\lambda^3$ אטומים נעים הממשיכים להפעיל $P = \frac{2}{3} U/V = \zeta(5/2)\,k_B T/\lambda^3$; אטומים נוספים מצטרפים לעיבוי חסר התנע בלי לשנות את $P$.
+          - text: >-
+              מתחת ל-$T_c$, $\mu$ נשאר ב-$0$ והלחץ צונח מיד לאפס משום שהאטומים מפסיקים לנוע במצב היסוד.
+            feedback: >-
+              העיבוי מציב חלק $N_0/N$ במצב היסוד, אך $N(T/T_c)^{3/2}$ האטומים המעוררים הנותרים ממשיכים לנוע ולהפעיל $P = \zeta(5/2)\,k_B T/\lambda^3 > 0$.
+            misconception: MC-bec-atoms-stop
+          - text: >-
+              מתחת ל-$T_c$, $\mu$ חוצה את האפס לערכים חיוביים ככל ש-$n\lambda^3$ גדל, ושומר על $P = n k_B T$.
+            feedback: >-
+              בגז בוז לעולם לא יכול להתקיים $\mu > 0$: הסכום הגרנד-קנוני של מצב היסוד היה מתבדר. במקום זאת $\mu$ ננעל על $0$ ומצב היסוד קולט את העודף.
+            misconception: MC-boson-mu-positive
+          - text: >-
+              ב-$T_c$, $\mu$ צונח באי-רציפות אל $-\infty$ בעוד כל המצבים המעוררים מתרוקנים באחת.
+            feedback: >-
+              $\mu(T)$ שואף ל-$0$ ברציפות מלמטה ונשאר $0$ מתחת ל-$T_c$; אוכלוסיית המצבים המעוררים מתרוקנת באופן חלק כמו $(T/T_c)^{3/2}$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-17.1-4, OBJ-17.1-5]
+        prompt: >-
+          (1) מתוך $g_{\mathrm{box}}(\varepsilon)$, גזרו את קיבולת הרוויה בתיבה אחידה $N_{\mathrm{ex}}^{\max} = \zeta(3/2)\,V/\lambda^3$, את טמפרטורת העיבוי $T_c$, את שבר העיבוי $N_0/N = 1 - (T/T_c)^{3/2}$ ואת הלחץ הבלתי תלוי בצפיפות $P = \zeta(5/2)\,k_B T/\lambda^3$ מתחת ל-$T_c$, והסבירו מדוע יש להחזיר את מצב היסוד בנפרד. (2) חזרו על גזירת הרוויה עבור המלכודת ההרמונית התלת-ממדית ($N(\varepsilon) \approx \varepsilon^3/(6(\hbar\omega)^3)$), תוך שימוש ב-$\int_0^\infty x^2/(e^x - 1)\,\mathrm{d}x = 2\zeta(3)$, כדי לקבל את $g_{\mathrm{trap}}(\varepsilon)$, את $N = \zeta(3)(k_B T_c/\hbar\omega)^3$ ואת $N_0/N = 1 - (T/T_c)^3$. (3) השוו את $T_c = 3.15\,\mathrm{K}$ של התיבה האידיאלית לנקודת הלמבדה של $^{4}\mathrm{He}$ נוזלי ($2.177\,\mathrm{K}$) והסבירו אילו הנחות של המודל נכשלות בהליום נוזלי. בדקו את הגבולות $T \to 0$ ו-$T \to T_c^-$ ואמתו יחידות ⁦SI⁩.
+        solution:
+          - kind: law
+            text: >-
+              ספירת חלקיקים $N = N_0 + \int_0^\infty g(\varepsilon)\,n_{\mathrm{BE}}(\varepsilon)\,\mathrm{d}\varepsilon$ עם $\mu \le 0$ (כאשר מודדים $\varepsilon_0 = 0$), ולחץ גז אידיאלי $P = \frac{2}{3} U/V$ לחלקיקים לא-יחסותיים בתיבה.
+          - kind: manipulation
+            text: >-
+              תיבה אחידה: $g_{\mathrm{box}}(0) = 0$ מעניק למצב היסוד משקל אפס באינטגרל, ולכן יש להוסיף את $N_0$ ביד. הצבת $\mu = 0$ ו-$x = \varepsilon/(k_B T)$ ממקסמת את ספירת המעוררים: $N_{\mathrm{ex}}^{\max} = \frac{V}{4\pi^2}(2m k_B T/\hbar^2)^{3/2}\int_0^\infty \frac{\sqrt{x}}{e^x - 1}\,\mathrm{d}x = \frac{V}{\lambda^3}\cdot \frac{2}{\sqrt{\pi}}\cdot \frac{\sqrt{\pi}}{2}\zeta(3/2) = \zeta(3/2)\,V/\lambda^3 \propto V T^{3/2}$. השוואת $N_{\mathrm{ex}}^{\max}(T_c) = N$ נותנת $n\lambda(T_c)^3 = \zeta(3/2)$ ו-$N_0/N = 1 - N_{\mathrm{ex}}^{\max}/N = 1 - (T/T_c)^{3/2}$. מתחת ל-$T_c$, רק אטומים מעוררים נושאים אנרגיה קינטית: $U = \frac{3}{2}\zeta(5/2)\,k_B T\,V/\lambda^3$, ולכן $P = \frac{2}{3} U/V = \zeta(5/2)\,k_B T/\lambda^3$, ללא תלות ב-$n$. מלכודת הרמונית: $g_{\mathrm{trap}}(\varepsilon) = \mathrm{d}N/\mathrm{d}\varepsilon = \frac{\varepsilon^2}{2(\hbar\omega)^3}$. ב-$\mu = 0$, מתקבל $N_{\mathrm{ex}}^{\max} = \frac{(k_B T)^3}{2(\hbar\omega)^3}\int_0^\infty \frac{x^2}{e^x - 1}\,\mathrm{d}x = \zeta(3)(k_B T/\hbar\omega)^3$, ולכן $N = \zeta(3)(k_B T_c/\hbar\omega)^3$ ו-$N_0/N = 1 - (T/T_c)^3$.
+          - kind: formula
+            text: >-
+              $k_B T_c^{\mathrm{box}} = \dfrac{2\pi\hbar^2}{m}\left(\dfrac{n}{\zeta(3/2)}\right)^{2/3}, \quad \dfrac{N_0}{N} = 1 - \left(\dfrac{T}{T_c}\right)^{3/2}, \quad P = \zeta(5/2)\dfrac{k_B T}{\lambda^3}; \qquad \dfrac{N_0^{\mathrm{trap}}}{N} = 1 - \left(\dfrac{T}{T_c}\right)^3$
+          - kind: substitution
+            text: >-
+              עבור $^{4}\mathrm{He}$ נוזלי ($n = 2.198 \times 10^{28}\,\mathrm{m}^{-3}$), נוסחת התיבה האידיאלית נותנת $T_c = 3.15\,\mathrm{K}$ לעומת $T_\lambda = 2.177\,\mathrm{K}$ הנמדדת (גבוה מדי ב-$45\%$). ב-$T_c$, מתקיים $P/(n k_B T_c) = \zeta(5/2)/\zeta(3/2) = 1.3415/2.6124 = 0.514$. ב-$T = T_c/2$, מתקבל $N_0/N = 0.646$ בתיבה לעומת $0.875$ במלכודת הרמונית. הליום נוזלי $^{4}\mathrm{He}$ מפר את מה שהמודל הזניח: האטומים שלו יושבים במרחק $0.36\,\mathrm{nm}$ זה מזה ומקיימים אינטראקציות חזקות (ליבה דוחה ומשיכת ואן דר ואלס), מה שמוריד את $T_c$ ומדלל את עיבוי התנע האפס ב-$T = 0$ לפחות מ-$10\%$ מהאטומים.
+          - kind: limit
+            text: >-
+              כש-$T \to 0$, שני שברי העיבוי שואפים ל-$1$, $N_{\mathrm{ex}} \to 0$ ו-$P \propto T^{5/2} \to 0$ (כל הבוזונים האידיאליים נכנסים למצב היסוד). כש-$T \to T_c^-$, $N_0/N \to 0$ ברציפות והלחץ מתחבר באופן חלק אל ערך הפאזה הנורמלית $0.514\,n k_B T_c$.
+          - kind: units
+            text: >-
+              $[\hbar^2 n^{2/3}/m] = (\mathrm{J\cdot s})^2 \mathrm{m}^{-2} \mathrm{kg}^{-1} = \mathrm{J} = [k_B T_c]$; $[k_B T/\lambda^3] = \mathrm{J}/\mathrm{m}^3 = \mathrm{Pa}$; $[k_B T_c / (\hbar\omega)] = 1$ בנוסחת המלכודת.
+          - kind: result
+            text: >-
+              רוויה של המצבים המעוררים ב-$\mu = 0$ נותנת $N_0/N = 1 - (T/T_c)^{3/2}$ ו-$P = \zeta(5/2)\,k_B T/\lambda^3$ בתיבה תלת-ממדית, לעומת $N_0/N = 1 - (T/T_c)^3$ ו-$k_B T_c = \hbar\omega(N/\zeta(3))^{1/3}$ במלכודת הרמונית תלת-ממדית. עבור $^{4}\mathrm{He}$, הגז האידיאלי מאתר את סדר הגודל של המעבר ($3.15\,\mathrm{K}$ מול $2.177\,\mathrm{K}$) בעוד אינטראקציות בין-אטומיות חזקות מסבירות את ההסטה של $45\%$ ואת דלדול העיבוי.
+        rubric:
+          - text: >-
+              גזירת $N_{\mathrm{ex}}^{\max}$, $T_c$, $N_0/N = 1 - (T/T_c)^{3/2}$ ו-$P = \zeta(5/2)\,k_B T/\lambda^3$ בתיבה אחידה, והסבר מדוע מחזירים את $N_0$ ביד.
+            weight: 4
+          - text: >-
+              גזירת $g_{\mathrm{trap}}(\varepsilon) = \varepsilon^2/(2(\hbar\omega)^3)$, $N = \zeta(3)(k_B T_c/\hbar\omega)^3$ ו-$N_0/N = 1 - (T/T_c)^3$ במלכודת הרמונית.
+            weight: 3
+          - text: >-
+              השוואת הערך האידיאלי $3.15\,\mathrm{K}$ ל-$2.177\,\mathrm{K}$ של $^{4}\mathrm{He}$ נוזלי (פער של $45\%$) וציון ההנחה המופרת של גז ללא אינטראקציות (דחייה/משיכה חזקות, עיבוי מדולדל).
+            weight: 3
+          - text: >-
+              אימות הגבולות $T \to 0$ ו-$T \to T_c^-$ ובדיקת יחידות ⁦SI⁩ של $T_c$ ושל $P$.
+            weight: 3
+
+  - id: Q-17-bagrut-3
+    type: bagrut
+    title: >-
+      אלקטרונים מנוונים מחוטי נחושת ועד ננסים לבנים
+    prompt: >-
+      גז פרמי אידיאלי לא-יחסותי של אלקטרונים בעלי ספין $1/2$ ($g_s = 2$, $m_e = 9.109 \times 10^{-31}\,\mathrm{kg}$) ב-$T = 0$ ממלא כל מצב של גל עומד עד $\varepsilon_F = \frac{\hbar^2}{2 m_e}(3\pi^2 n)^{2/3}$. בנחושת, $n = 8.49 \times 10^{28}\,\mathrm{m}^{-3}$, מה שנותן $\varepsilon_F = 7.04\,\mathrm{eV} = 1.129 \times 10^{-18}\,\mathrm{J}$. בננס לבן כדורי אחיד בעל מסה $M = 1.00\,M_\odot = 1.989 \times 10^{30}\,\mathrm{kg}$ העשוי מפחמן וחמצן ($Y_e = 0.5$ אלקטרונים לנוקלאון, כך ש-$N_e = M/(2 m_u)$ עם $m_u = 1.661 \times 10^{-27}\,\mathrm{kg}$ ו-$G = 6.674 \times 10^{-11}\,\mathrm{m^3/(kg\cdot s^2)}$), ניוון האלקטרונים תומך בכוכב כנגד הכבידה.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-6]
+        prompt: >-
+          חשבו את לחץ ניוון האלקטרונים ב-$T = 0$, $P_0 = \frac{2}{5} n \varepsilon_F$, בנחושת, בג'יגה-פסקל ($\mathrm{GPa}$).
+        answer: 38.3
+        unit: GPa
+        tolerance: 0.02
+        correctFeedback: >-
+          $P_0 = 0.4 \times (8.49 \times 10^{28}\,\mathrm{m}^{-3})(1.129 \times 10^{-18}\,\mathrm{J}) = 3.83 \times 10^{10}\,\mathrm{Pa} = 38.3\,\mathrm{GPa}$ ($380\,000\,\mathrm{atm}$), גדול ביותר מפי $100$ מהלחץ הקלאסי $n k_B T = 0.35\,\mathrm{GPa}$ ב-$300\,\mathrm{K}$.
+        wrongFeedback: >-
+          חשבו את $P_0 = \frac{2}{5} n \varepsilon_F$ בפסקלים עם $\varepsilon_F = 1.129 \times 10^{-18}\,\mathrm{J}$, וחלקו ב-$10^9\,\mathrm{Pa/GPa}$.
+        commonWrong:
+          - value: 57.5
+            feedback: >-
+              זהו $\frac{3}{5} n \varepsilon_F = U/V$, צפיפות האנרגיה הקינטית. הכפילו ב-$2/3$ כדי לקבל את הלחץ $P_0 = \frac{2}{5} n\varepsilon_F$.
+          - value: 95.8
+            feedback: >-
+              זהו $n \varepsilon_F$, ללא הגורם $2/5$ הנובע מהמיצוע על כדור פרמי המלא ומ-$P = \frac{2}{3} U/V$.
+          - value: 0.352
+            feedback: >-
+              זהו הלחץ הקלאסי בטמפרטורת החדר $n k_B T$, המתעלם מניוון האלקטרונים.
+            misconception: MC-quantum-only-cold
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-6]
+        prompt: >-
+          מודול הנפח הוא $B = -V\,\mathrm{d}P/\mathrm{d}V$. עבור גז האלקטרונים החופשיים של נחושת ($P_0 \propto V^{-5/3}$), חשבו את $B = \frac{5}{3} P_0$, בג'יגה-פסקל ($\mathrm{GPa}$).
+        answer: 63.9
+        unit: GPa
+        tolerance: 0.02
+        correctFeedback: >-
+          $B = \frac{5}{3} \times 38.3\,\mathrm{GPa} = 63.9\,\mathrm{GPa}$ — כמעט מחצית ממודול הנפח הנמדד של נחושת ($140\,\mathrm{GPa}$), מה שמראה שהניוון הקינטי של האלקטרונים הוא חלק מרכזי מהסיבה שמתכות מתנגדות לדחיסה.
+        wrongFeedback: >-
+          הכפילו את לחץ הניוון של נחושת $P_0 = 38.3\,\mathrm{GPa}$ ב-$5/3$.
+        commonWrong:
+          - value: 38.3
+            feedback: >-
+              $B = P$ מתקיים לגז אידיאלי קלאסי איזותרמי ($P \propto V^{-1}$). משום ש-$P_0 \propto V^{-5/3}$, מתקבל $B = \frac{5}{3} P_0$.
+          - value: 25.5
+            feedback: >-
+              זהו $\frac{2}{3} P_0$ במקום $\frac{5}{3} P_0$: גזירת $V^{-5/3}$ מורידה את הגורם $5/3$.
+          - value: 140
+            feedback: >-
+              $140\,\mathrm{GPa}$ הוא מודול הנפח הנמדד של נחושת (כולל ליבות יונים ואפקטים של פסים), לא תחזית האלקטרונים החופשיים $63.9\,\mathrm{GPa}$.
+      - label: ג
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-6]
+        prompt: >-
+          מזעור $E(R) = \frac{3}{5} N_e \varepsilon_F(R) - \frac{3}{5} G M^2/R$ עבור ננס לבן אחיד לא-יחסותי במסה $1.00\,M_\odot$ מניב $R = \frac{\hbar^2}{G m_e M^2}\left(\frac{9\pi}{4}\right)^{2/3} N_e^{5/3}$. חשבו את $R$, בקילומטרים ($\mathrm{km}$).
+        answer: 7250
+        unit: km
+        tolerance: 0.02
+        correctFeedback: >-
+          עם $N_e = 5.99 \times 10^{56}$, מתקבל $R = 7.25 \times 10^6\,\mathrm{m} = 7250\,\mathrm{km}$ — בר-השוואה לכדור הארץ ($6371\,\mathrm{km}$) וקרוב לסיריוס ⁦B⁩ ($1.018\,M_\odot$, $5630\,\mathrm{km}$).
+        wrongFeedback: >-
+          מצאו תחילה את $N_e = M/(2 m_u) = 5.99 \times 10^{56}$, הציבו בתוך $R = \frac{\hbar^2}{G m_e M^2}\left(\frac{9\pi}{4}\right)^{2/3} N_e^{5/3}$ ביחידות ⁦SI⁩ והמירו מטרים לקילומטרים.
+        commonWrong:
+          - value: 23000
+            feedback: >-
+              השתמשתם ב-$Y_e = 1$ ($N_e = M/m_u$) במקום ב-$Y_e = 0.5$ לפחמן/חמצן, מה שמנפח את $R$ פי $2^{5/3} = 3.17$.
+          - value: 3625
+            feedback: >-
+              סטיתם בגורם של $2$; בדקו את ה-$1/2$ ב-$\varepsilon_F = \hbar^2 k_F^2/(2 m_e)$ ואת הגורם $2$ מגזירת $R^{-2}$.
+          - value: 6371
+            feedback: >-
+              $6371\,\mathrm{km}$ הוא רדיוס כדור הארץ; חשבו ישירות את נוסחת הננס הלבן כדי לקבל $7250\,\mathrm{km}$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-17.1-6]
+        prompt: >-
+          (1) גזרו את $U = \frac{3}{5} N\varepsilon_F$ ואת $P_0 = \frac{2}{5} n\varepsilon_F$ ב-$T = 0$, אמתו את $P_0$ בדרך שנייה מתוך מוסכמת החוק הראשון של הקורס ($\delta Q = 0$, $\mathrm{d}U = \delta W_{\mathrm{on}} = -P\,\mathrm{d}V$, תוך שימוש ב-$\varepsilon \propto V^{-2/3}$), והוכיחו ש-$B = \frac{5}{3} P_0$, תוך הסבר מדוע קשיחות זו אינה מערבת שום "כוח פאולי". (2) גזרו את רדיוס שיווי המשקל של הננס הלבן $R(M)$ על ידי מזעור $E(R) = \frac{3}{5} N_e\varepsilon_F - \frac{3}{5} G M^2/R$ והראו ש-$R \propto M^{-1/3}$. (3) חשבו את פרמטר היחסותיות $p_F/(m_e c)$ עבור הננס הלבן בן $1.00\,M_\odot$ (והראו שהוא $0.86$), והסבירו מדוע אלקטרונים אולטרה-יחסותיים ($\varepsilon = pc$, $U_{\mathrm{kin}} \propto 1/R$) אינם יכולים לתמוך בכוכב מעל מסה מרבית (גבול צ'נדראסקר). בדקו את הגבולות $M \to 0$ ו-$p_F/(m_e c) \gg 1$ ואמתו יחידות ⁦SI⁩.
+        solution:
+          - kind: law
+            text: >-
+              ים פרמי מלא ב-$T = 0$ עם $g(\varepsilon) = C \sqrt{\varepsilon}$ עד $\varepsilon_F$; החוק הראשון $\mathrm{d}U = \delta Q + \delta W_{\mathrm{on}} = -P\,\mathrm{d}V$ עבור דחיסה אדיאבטית הפיכה ($\delta Q = 0$); שיווי משקל מכני $\mathrm{d}E/\mathrm{d}R = 0$ לכדור בעל כבידה עצמית.
+          - kind: manipulation
+            text: >-
+              מתוך $N = \int_0^{\varepsilon_F} C\sqrt{\varepsilon}\,\mathrm{d}\varepsilon = \frac{2}{3} C \varepsilon_F^{3/2}$ ו-$U = \int_0^{\varepsilon_F} C\varepsilon^{3/2}\,\mathrm{d}\varepsilon = \frac{2}{5} C \varepsilon_F^{5/2}$, מקבלים $U = \frac{3}{5} N\varepsilon_F$. התיאוריה הקינטית נותנת $P_0 = \frac{2}{3} U/V = \frac{2}{5} n\varepsilon_F$. באופן בלתי תלוי, כל רמת תיבה מתנהגת כמו $L^{-2} = V^{-2/3}$, ולכן $U(V) \propto V^{-2/3}$; שמירת מספרי האכלוס ב-$T = 0$ ($\delta Q = 0$) נותנת $P_0 = -\mathrm{d}U/\mathrm{d}V = +\frac{2}{3} U/V = \frac{2}{5} n\varepsilon_F$, שזו אנרגיה קינטית טהורה ללא שום כוחות בין-חלקיקיים במודל. משום ש-$P_0 \propto V^{-5/3}$, מתקבל $B = -V\,\mathrm{d}P_0/\mathrm{d}V = \frac{5}{3} P_0$. עבור הננס הלבן האחיד, $n_e = 3 N_e/(4\pi R^3)$ נותן $3\pi^2 n_e = \frac{9\pi}{4} N_e R^{-3}$ ו-$E(R) = \frac{3}{10}\frac{\hbar^2}{m_e}\left(\frac{9\pi}{4}\right)^{2/3} \frac{N_e^{5/3}}{R^2} - \frac{3}{5}\frac{G M^2}{R}$. הצבת $\mathrm{d}E/\mathrm{d}R = 0$ מצמצמת את $\frac{3}{5}$ ומניבה $R = \frac{\hbar^2}{G m_e M^2}\left(\frac{9\pi}{4}\right)^{2/3} N_e^{5/3} \propto M^{-1/3}$ (עם $\mathrm{d}^2 E/\mathrm{d}R^2 > 0$, כלומר מינימום אמיתי).
+          - kind: formula
+            text: >-
+              $U = \dfrac{3}{5} N\varepsilon_F, \quad P_0 = \dfrac{2}{5} n\varepsilon_F, \quad B = \dfrac{5}{3} P_0; \qquad R(M) = \dfrac{\hbar^2}{G m_e M^2}\left(\dfrac{9\pi}{4}\right)^{2/3} N_e^{5/3} \propto M^{-1/3}$
+          - kind: substitution
+            text: >-
+              נחושת: $P_0 = 38.3\,\mathrm{GPa}$, $B = 63.9\,\mathrm{GPa}$ (כמעט מחצית מהערך הנמדד $140\,\mathrm{GPa}$). ננס לבן ($1.00\,M_\odot$, $Y_e = 0.5$): $N_e = 5.99 \times 10^{56}$, $R = 7250\,\mathrm{km}$, $n_e = 3.76 \times 10^{35}\,\mathrm{m}^{-3}$, $k_F = (3\pi^2 n_e)^{1/3} = 2.23 \times 10^{12}\,\mathrm{m}^{-1}$, ולכן $p_F/(m_e c) = \hbar k_F/(m_e c) = 0.862$: האלקטרונים כבר יחסותיים באופן מתון, מה שמסביר מדוע סיריוס ⁦B⁩ ($5630\,\mathrm{km}$) קטן מההערכה הלא-יחסותית.
+          - kind: limit
+            text: >-
+              כש-$M \to 0$, $R \propto M^{-1/3}$ גדל ו-$p_F/(m_e c) \propto M^{2/3} \to 0$, כך שגז הפרמי הלא-יחסותי נעשה מדויק (עד שכוחות הסריג של קולון משתלטים במסות פלנטריות). בגבול האולטרה-יחסותי $p_F/(m_e c) \gg 1$, יחס הנפיצה $\varepsilon = pc$ נותן אנרגיה ממוצעת $\frac{3}{4} p_F c \propto N_e^{1/3}/R$, ולכן $E(R) = (A' M^{4/3} - B' M^2)/R$: האנרגיה הקינטית כבר אינה מנצחת ב-$R$ קטן, וברגע ש-$M$ עוברת את המסה הקריטית שבה $B' M^2 > A' M^{4/3}$ (גבול צ'נדראסקר, $\approx 1.4\,M_\odot$), לא קיים מינימום והכוכב קורס.
+          - kind: units
+            text: >-
+              $[P_0] = \mathrm{m}^{-3}\cdot\mathrm{J} = \mathrm{Pa} = [B]$; $[\hbar^2/(G m_e M^2)] = (\mathrm{J\cdot s})^2 / (\mathrm{m}^3\,\mathrm{kg}^{-1}\,\mathrm{s}^{-2}\cdot\mathrm{kg}^3) = \mathrm{m} = [R]$; $p_F/(m_e c)$ חסר ממד.
+          - kind: result
+            text: >-
+              גם התיאוריה הקינטית וגם $\mathrm{d}U = -P\,\mathrm{d}V$ מניבות $P_0 = \frac{2}{5} n\varepsilon_F$ ו-$B = \frac{5}{3} P_0$ ($63.9\,\mathrm{GPa}$ בנחושת) אך ורק מאנרגיה קינטית ומאיסור. איזון ניוון האלקטרונים מול הכבידה נותן $R \propto M^{-1/3}$ ($7250\,\mathrm{km}$ ב-$1\,M_\odot$, שם $p_F/(m_e c) = 0.86$); ריכוך יחסותי הופך את $U_{\mathrm{kin}}$ מ-$R^{-2}$ ל-$R^{-1}$, ויוצר את גבול המסה של צ'נדראסקר.
+        rubric:
+          - text: >-
+              גזירת $U = \frac{3}{5} N\varepsilon_F$, גזירת $P_0 = \frac{2}{5} n\varepsilon_F$ הן מ-$P = \frac{2}{3} U/V$ והן מ-$\mathrm{d}U = -P\,\mathrm{d}V$ ($\varepsilon \propto V^{-2/3}$), הוכחת $B = \frac{5}{3} P_0$, והסבר מדוע אין כאן שום כוח פאולי.
+            weight: 4
+          - text: >-
+              מזעור נקי של $E(R)$ לקבלת $R(M) \propto M^{-1/3}$ ואימות שמדובר במינימום.
+            weight: 3
+          - text: >-
+              חישוב $p_F/(m_e c) \approx 0.86$ ב-$1\,M_\odot$ ואבחון תחילת התיקונים היחסותיים.
+            weight: 3
+          - text: >-
+              ניתוח התלות האולטרה-יחסותית ב-$1/R$ (גבול צ'נדראסקר), בדיקת הגבול $M \to 0$ ובדיקת יחידות ⁦SI⁩.
+            weight: 3
+
+  - id: Q-17-bagrut-4
+    type: bagrut
+    title: >-
+      ים פרמי של כסף והתרמודינמיקה של פוטוני חלל
+    prompt: >-
+      לכסף טהור יש $z = 1$ אלקטרון הולכה לאטום, צפיפות מספרית $n = 5.856 \times 10^{28}\,\mathrm{m}^{-3}$, $\varepsilon_F = 5.50\,\mathrm{eV}$ ו-$T_F = 63\,814\,\mathrm{K}$. התאמת נתוני ⁦NIST⁩ לקיבול החום המולרי של כסף בין $1$ ל-$6\,\mathrm{K}$ אל $C/T = \gamma + \beta T^2$ נותנת $\gamma = 0.651\,\mathrm{mJ/(mol\cdot K^2)}$ ו-$\theta_D = 226.0\,\mathrm{K}$ ($\beta = 0.1685\,\mathrm{mJ/(mol\cdot K^4)}$); ב-$300\,\mathrm{K}$, קיבול החום המולרי הנמדד של כסף הוא $25.37\,\mathrm{J/(mol\cdot K)}$. בנפרד, קרינת גוף שחור בחלל ריק בנפח $V$ מורכבת מפוטונים עם $\varepsilon = \hbar c k$, צפיפות אופנים $g(\varepsilon) = 8\pi V \varepsilon^2 / (hc)^3$ ופוטנציאל כימי $\mu = 0$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-7]
+        prompt: >-
+          חשבו את מקדם זומרפלד של האלקטרונים החופשיים $\gamma_{\mathrm{free}} = \frac{\pi^2}{2}\frac{z R}{T_F}$ עבור כסף ($z = 1$, $T_F = 63\,814\,\mathrm{K}$, $R = 8.314\,\mathrm{J/(mol\cdot K)}$), ב-$\mathrm{mJ/(mol\cdot K^2)}$.
+        answer: 0.643
+        unit: mJ/(mol·K²)
+        tolerance: 0.02
+        correctFeedback: >-
+          $\gamma_{\mathrm{free}} = 4.935 \times 8.314 / 63\,814 = 6.43 \times 10^{-4}\,\mathrm{J/(mol\cdot K^2)} = 0.643\,\mathrm{mJ/(mol\cdot K^2)}$ — הסכמה עם הערך הנמדד של ⁦NIST⁩, $0.651\,\mathrm{mJ/(mol\cdot K^2)}$, בדיוק של $1.2\%$.
+        wrongFeedback: >-
+          חשבו את $\gamma_{\mathrm{free}} = (\pi^2/2) R / T_F$ ב-$\mathrm{J/(mol\cdot K^2)}$ והכפילו ב-$1000$ להמרה ל-$\mathrm{mJ/(mol\cdot K^2)}$.
+        commonWrong:
+          - value: 0.13
+            feedback: >-
+              השמטתם את מקדם זומרפלד $\pi^2/2 \approx 4.935$ וחישבתם רק $R/T_F$.
+          - value: 0.195
+            feedback: >-
+              השתמשתם ב-$\frac{3}{2} R/T_F$ במקום ב-$\frac{\pi^2}{2} R/T_F$.
+          - value: 0.502
+            feedback: >-
+              זהו $\gamma$ של אלקטרונים חופשיים בנחושת ($T_F = 81\,740\,\mathrm{K}$), לא בכסף ($T_F = 63\,814\,\mathrm{K}$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-17.1-7]
+        prompt: >-
+          באמצעות הערך של כסף מהתאמת ⁦NIST⁩, $\gamma = 0.651\,\mathrm{mJ/(mol\cdot K^2)}$, וקיבול החום המולרי הנמדד $C(300\,\mathrm{K}) = 25.37\,\mathrm{J/(mol\cdot K)}$, חשבו את השבר חסר הממד $\gamma T / C$ הנישא על ידי אלקטרוני ההולכה ב-$300\,\mathrm{K}$.
+        answer: 0.0077
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $\gamma T = (0.651 \times 10^{-3})(300) = 0.1953\,\mathrm{J/(mol\cdot K)}$, ולכן $\gamma T / C = 0.1953 / 25.37 = 0.00770$ ($0.77\%$) — כימות ישיר של קיבול החום האלקטרוני "החסר" בטמפרטורת החדר.
+        wrongFeedback: >-
+          המירו את $\gamma$ ל-$\mathrm{J/(mol\cdot K^2)}$, הכפילו ב-$T = 300\,\mathrm{K}$ וחלקו ב-$C = 25.37\,\mathrm{J/(mol\cdot K)}$.
+        commonWrong:
+          - value: 0.77
+            feedback: >-
+              זהו האחוז ($0.77\%$). הזינו את השבר חסר הממד ($0.00770$).
+          - value: 0.333
+            feedback: >-
+              זו הציפייה הקלאסית $\frac{3}{2} R / (\frac{3}{2} R + 3R) = 1/3$, המתעלמת מניוון פרמי ב-$300\,\mathrm{K}$.
+            misconception: MC-quantum-only-cold
+          - value: 0.0047
+            feedback: >-
+              זהו פשוט $T/T_F = 300/63\,814$. השתמשו ב-$\gamma T / C$ עם $\gamma = 0.651\,\mathrm{mJ/(mol\cdot K^2)}$ ו-$C = 25.37\,\mathrm{J/(mol\cdot K)}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-17.1-8]
+        prompt: >-
+          מדוע לפוטונים בחלל גוף שחור ריק יש $\mu = 0$ והם לעולם אינם עוברים עיבוי בוז–איינשטיין, ואילו פוטונים במיקרו-חלל אופטי ממולא צבען יכולים להתעבות?
+        choices:
+          - text: >-
+              דפנות חלל ריק פולטות ובולעות פוטונים בחופשיות כך ש-$N$ אינו נשמר ($\mu = 0$, $N \propto V T^3 \to 0$ בקירור); מיקרו-חלל ממולא צבען כופה סף מראות שונה מאפס $\varepsilon_0 > 0$ ומביא את הפוטונים לשיווי משקל תרמי תוך שימור מקורב של $N$, מה שמאפשר ל-$\mu \to \varepsilon_0^-$.
+            correct: true
+            feedback: >-
+              נכון. עיבוי דורש מספר חלקיקים נשמר העולה על קיבולת המצבים המעוררים. לחללים ריקים חסר שימור מספר; מיקרו-חללי צבען משיבים הן אנרגיית מצב יסוד שונה מאפס והן שימור מספר אפקטיבי.
+          - text: >-
+              פוטונים בחלל ריק אכן עוברים עיבוי בוז–איינשטיין ברגע ש-$T$ יורדת מתחת לטמפרטורה קריטית, משום ש-$\mu = 0$ כבר יושב באנרגיית מצב היסוד.
+            feedback: >-
+              ללא מספר חלקיקים קבוע $N$, קירור חלל ריק פשוט מאפשר לדפנות לבלוע פוטונים ($N \propto V T^3 \to 0$) במקום לצבור אותם באותו אופן תנודה.
+            misconception: MC-photons-can-condense
+          - text: >-
+              פוטונים בחלל ריק אינם יכולים להתעבות משום שרמות האנרגיה של התיבה שלהם מרווחות יותר מ-$k_B T$, מה שמקפיא אותם.
+            feedback: >-
+              בחלל מאקרוסקופי אופני הפוטונים הם רצף צפוף; המכשול לעיבוי בוז–איינשטיין הוא אי-שימור מספר הפוטונים, לא מרווח הרמות.
+          - text: >-
+              מולקולות הצבען הופכות פוטונים לפרמיונים עם $\mu > \varepsilon_0$, הממלאים ים מנוון עד אנרגיית הסף.
+            feedback: >-
+              פוטונים נשארים בוזונים עם $\mu < \varepsilon_0$; העלאת $\mu$ מעל $\varepsilon_0$ בלתי אפשרית עבור בוזונים.
+            misconception: MC-boson-mu-positive
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-17.1-7, OBJ-17.1-8]
+        prompt: >-
+          (1) גזרו את הערכת הקליפה בעובי $k_B T$, $C_{\mathrm{el}} \sim N k_B (T/T_F)$, הסבירו בבירור כיצד קיפאון עקב איסור פאולי נבדל מקיפאון עקב מרווח הרמות של מתנדי איינשטיין, ציינו את חוק זומרפלד $C_{\mathrm{el}} = \frac{\pi^2}{2} N k_B (T/T_F)$, ופרשו את ההסכמה בין כסף בנתוני ⁦NIST⁩ ($\gamma = 0.651\,\mathrm{mJ/(mol\cdot K^2)}$) לבין $\gamma_{\mathrm{free}} = 0.643\,\mathrm{mJ/(mol\cdot K^2)}$ לצד היחס של נחושת $0.695/0.502 = 1.38$. (2) מתוך $g(\varepsilon) = 8\pi V \varepsilon^2 / (hc)^3$ ו-$n_{\mathrm{BE}}(\varepsilon; \mu = 0)$, הראו באמצעות ההצבה $x = \varepsilon/(k_B T)$ כי $U \propto V T^4$, שחזרו את צפיפות האנרגיה הספקטרלית של פלאנק $u_\nu$, וגזרו את $P = U/(3V)$ מתוך $\varepsilon \propto V^{-1/3}$. בדקו את הגבולות $T \to 0$ ו-$T \gg T_F$ למתכת, ואת גבולות וין ($h\nu \gg k_B T$) וריילי–ג'ינס ($h\nu \ll k_B T$) לחוק פלאנק, וכן יחידות ⁦SI⁩.
+        solution:
+          - kind: law
+            text: >-
+              ים פרמי–דיראק ב-$T \ll T_F$ (רק מצבים בטווח $\sim k_B T$ מ-$\varepsilon_F$ יכולים להחליף אנרגיה) וקיבול חום של מתכת בטמפרטורה נמוכה $C = \gamma T + \beta T^3$; עבור פוטוני חלל שאינם נשמרים, $\mu = (\partial F/\partial N)_{T,V} = 0$ עם אכלוס בוז–איינשטיין $n_{\mathrm{BE}}(h\nu) = (e^{h\nu/(k_B T)} - 1)^{-1}$.
+          - kind: manipulation
+            text: >-
+              טיעון הקליפה במתכת: במתכת מאקרוסקופית, רמות התיבה יוצרות רצף צפוף (מרווח $\ll k_B T$), ולכן האלקטרונים **אינם** קפואים בגלל פער רמות כמו במוצק איינשטיין; במקום זאת, איסור פאולי חוסם אלקטרונים בעומק הים משום שהמצבים השכנים תפוסים. רק השבר העליון $\sim k_B T/\varepsilon_F = T/T_F$ יכול לקלוט אנרגיה $\sim k_B T$, מה שנותן $\Delta U \sim N (T/T_F) k_B T$ ו-$C_{\mathrm{el}} = \partial U/\partial T \sim N k_B (T/T_F)$; פיתוח זומרפלד מקבע את המקדם ל-$\pi^2/2$, כך ש-$C/T = \gamma + \beta T^2$ מפריד בין אלקטרונים (נקודת חיתוך $\gamma = \frac{\pi^2}{2} z R / T_F$) לפונונים (שיפוע $\beta$). פוטונים: עם $\mu = 0$ ו-$x = \varepsilon/(k_B T)$, מתקבל $U = \int_0^\infty \varepsilon\,\frac{8\pi V \varepsilon^2}{(hc)^3}\,\frac{\mathrm{d}\varepsilon}{e^{\varepsilon/(k_B T)} - 1} = \frac{8\pi V (k_B T)^4}{(hc)^3}\int_0^\infty \frac{x^3\,\mathrm{d}x}{e^x - 1} \propto V T^4$. החלפת משתנה ל-$\nu = \varepsilon/h$ ($\mathrm{d}\varepsilon = h\,\mathrm{d}\nu$) נותנת $u_\nu = \frac{U_\nu}{V} = \frac{8\pi h \nu^3}{c^3}\,\frac{1}{e^{h\nu/(k_B T)} - 1}$, חוק פלאנק. משום שכל אופן בחלל מקיים $\varepsilon = \hbar c k \propto L^{-1} = V^{-1/3}$, דחיסה אדיאבטית ($\delta Q = 0$, אכלוס אופנים קבוע) נותנת $P = -(\partial U/\partial V)_S = +\frac{1}{3} U/V$.
+          - kind: formula
+            text: >-
+              $C_{\mathrm{el}} = \dfrac{\pi^2}{2} N k_B \dfrac{T}{T_F}, \quad \dfrac{C}{T} = \gamma + \beta T^2; \qquad u_\nu = \dfrac{8\pi h \nu^3}{c^3}\,\dfrac{1}{e^{h\nu/(k_B T)} - 1}, \quad P = \dfrac{U}{3V}$
+          - kind: substitution
+            text: >-
+              כסף: $\gamma_{\mathrm{free}} = 0.643\,\mathrm{mJ/(mol\cdot K^2)}$ מול ⁦NIST⁩ $0.651\,\mathrm{mJ/(mol\cdot K^2)}$ (יחס $1.01$, בדיוק של $1.2\%$); האלקטרונים נושאים $80\%$ מ-$C$ ב-$1\,\mathrm{K}$, $50\%$ ב-$1.97\,\mathrm{K}$ ו-$0.77\%$ ב-$300\,\mathrm{K}$. לנחושת יש $\gamma_{\mathrm{meas}}/\gamma_{\mathrm{free}} = 0.695/0.502 = 1.38$: משום ש-$\gamma \propto g(\varepsilon_F)$, היחס הזה מודד את המסה האפקטיבית התרמית ממבנה הפסים שמודל האלקטרונים החופשיים בתיבה מתעלם ממנה.
+          - kind: limit
+            text: >-
+              מתכת: כש-$T \to 0$, מתקבל $C_{\mathrm{el}} = \gamma T \to 0$ (כמתחייב מהחוק השלישי) תוך שהוא גובר על $\beta T^3$; עבור $T \gg T_F$, הניוון מוסר ו-$C_{\mathrm{el}} \to \frac{3}{2} N k_B$ (חלוקת האנרגיה הקלאסית). פוטונים: עבור $h\nu \gg k_B T$, $e^{h\nu/(k_B T)} - 1 \approx e^{h\nu/(k_B T)}$ נותן את הזנב המעריכי של וין $u_\nu \approx \frac{8\pi h\nu^3}{c^3} e^{-h\nu/(k_B T)}$; עבור $h\nu \ll k_B T$, $e^{h\nu/(k_B T)} - 1 \approx h\nu/(k_B T)$ נותן את חוק ריילי–ג'ינס הקלאסי $u_\nu \approx \frac{8\pi\nu^2}{c^3} k_B T$.
+          - kind: units
+            text: >-
+              $[\gamma] = [R/T_F] = \mathrm{J/(mol\cdot K^2)}$; $[u_\nu] = [h\nu^3/c^3] = (\mathrm{J\cdot s})\,\mathrm{s}^{-3}/(\mathrm{m}^3\,\mathrm{s}^{-3}) = \mathrm{J/(m^3\cdot Hz)}$, כך של-$u_\nu\,\mathrm{d}\nu$ יש יחידות של $\mathrm{J/m^3}$; $[P] = [U/V] = \mathrm{Pa}$.
+          - kind: result
+            text: >-
+              עקרון האיסור של פאולי מגביל עירור תרמי לקליפה העליונה בשיעור $\sim T/T_F$, ומניב $C_{\mathrm{el}} = \frac{\pi^2}{2} N k_B T/T_F$ ואת $\gamma_{\mathrm{free}} = 0.643\,\mathrm{mJ/(mol\cdot K^2)}$ של כסף לעומת $0.651\,\mathrm{mJ/(mol\cdot K^2)}$ של ⁦NIST⁩ ($0.77\%$ מ-$C$ ב-$300\,\mathrm{K}$). עבור פוטוני חלל שאינם נשמרים ($\mu = 0$), מכפלת $n_{\mathrm{BE}}$ ב-$g(\varepsilon) \propto \varepsilon^2$ נותנת $U \propto V T^4$, את ספקטרום פלאנק $u_\nu$ ואת $P = U/(3V)$.
+        rubric:
+          - text: >-
+              גזירת הערכת הקליפה בעובי $k_B T$, $C_{\mathrm{el}} \sim N k_B T/T_F$, הנגדת קיפאון מאיסור פאולי מול קיפאון ממרווח רמות של מתנדים, ורישום $C_{\mathrm{el}} = \frac{\pi^2}{2} N k_B T/T_F$ ו-$C/T = \gamma + \beta T^2$.
+            weight: 4
+          - text: >-
+              השוואת הערך של כסף ב-⁦NIST⁩ ($0.651$) עם $\gamma$ של אלקטרונים חופשיים ($0.643\,\mathrm{mJ/(mol\cdot K^2)}$) ופרשנות היחס $1.38$ בנחושת כמסה אפקטיבית ממבנה הפסים.
+            weight: 3
+          - text: >-
+              גזירת $U \propto V T^4$, שחזור $u_\nu$ של פלאנק מתוך $g(\varepsilon)$ ו-$n_{\mathrm{BE}}(\mu = 0)$, וקבלת $P = U/(3V)$ מתוך $\varepsilon \propto V^{-1/3}$.
+            weight: 3
+          - text: >-
+              אימות הגבולות ($T \to 0$, $T \gg T_F$ למתכות; וין וריילי–ג'ינס לחוק פלאנק) ובדיקת יחידות ⁦SI⁩.
+            weight: 3

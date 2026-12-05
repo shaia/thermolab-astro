@@ -1,0 +1,55 @@
+---
+lang: en
+chapter: 17
+title: 'Module 17 on one page: Quantum gases'
+---
+
+## The big idea
+
+One counting rule — identical particles carry no labels, with any number of bosons per single-particle state and at most one fermion per state — splits the ideal gas into two opposite quantum worlds. When the thermal wavelength $\lambda = h/\sqrt{2\pi m\kB T}$ is much shorter than the spacing between particles ($n\lambda^3 \ll 1$), every state is sparsely occupied and both quantum gases collapse to classical Maxwell–Boltzmann physics. Once $n\lambda^3 \gtrsim 1$, statistics take over: conserved bosons saturate their excited states below $T_c$ and pile into the single ground state (Bose–Einstein condensation), while fermions stack up to a high Fermi energy $\varepsilon_F$, generating huge degeneracy pressure without any repulsive force and locking almost all electrons out of absorbing heat. Non-conserved cavity photons sit at $\mu = 0$, turning the Bose–Einstein occupation directly into Planck's law.
+
+## What to remember
+
+<Formula tex="n_{\mathrm{BE}}(\varepsilon) = \frac{1}{e^{(\varepsilon - \mu)/(\kB T)} - 1}\ (\mu < \varepsilon_0) \qquad n_{\mathrm{FD}}(\varepsilon) = \frac{1}{e^{(\varepsilon - \mu)/(\kB T)} + 1} \qquad n_{\mathrm{MB}}(\varepsilon) = e^{-(\varepsilon - \mu)/(\kB T)}" label="Quantum occupations from the grand-canonical sum over one state, and their common dilute limit" />
+
+<Formula tex="g(\varepsilon) = \frac{g_s V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon} \qquad n\lambda^3 = g_s\,F\!\left(\frac{\mu}{\kB T}\right) \qquad \lambda = \frac{h}{\sqrt{2\pi m\kB T}} \qquad P = \frac{2}{3}\,\frac{U}{V}" label="3D box density of states, particle-number equation fixing μ, thermal wavelength, and universal ideal-gas pressure" />
+
+<Formula tex="\kB T_c = \frac{2\pi\hbar^2}{m}\left(\frac{n}{2.612\,g_s}\right)^{2/3} \qquad \frac{N_0}{N} = 1 - \left(\frac{T}{T_c}\right)^{3/2} \qquad P = 1.341\,g_s\,\frac{\kB T}{\lambda^3}\ (T < T_c)" label="Ideal 3D Bose–Einstein condensation: T_c from ζ(3/2) = 2.612, condensate fraction, and density-independent pressure from ζ(5/2) = 1.341" />
+
+<Formula tex="\varepsilon_F = \frac{\hbar^2}{2m}\left(\frac{6\pi^2 n}{g_s}\right)^{2/3} \qquad U = \frac{3}{5}\,N\varepsilon_F \qquad P = \frac{2}{5}\,n\varepsilon_F \qquad C_{\mathrm{el}} = \frac{\pi^2}{2}\,N\kB\,\frac{T}{T_F}\ (T \ll T_F)" label="Degenerate Fermi sea (T = 0) and low-temperature Sommerfeld electronic heat capacity" />
+
+- **Counting $N$ particles in $M$ states:** classical labelled $M^N$, bosons $\binom{M+N-1}{N}$, fermions $\binom{M}{N}$; for $N = 2, M = 2$ the counts are $4 / 3 / 1$, and for $M \gg N$ both quantum counts approach Gibbs's $M^N/N!$. See <LessonLink id="17.1" anchor="counting-section">identical-particle counting</LessonLink>.
+- **Classical criterion:** $n\lambda^3 \ll 1$ (air at $300\,\mathrm{K}$: $2 \times 10^{-7}$; copper conduction electrons at $300\,\mathrm{K}$: $n\lambda^3 \approx 6800$, $T_F = 81\,700\,\mathrm{K}$ — deeply quantum). See <LessonLink id="17.1" anchor="chemical-potential-section">the degeneracy parameter and $\mu(T)$</LessonLink>.
+- **Low-temperature metals:** $C = \gamma T + \beta T^3$ per mole with $\gamma = (\pi^2/2) z R / T_F$. Plotting $C/T$ against $T^2$ gives intercept $\gamma$ (electrons) and slope $\beta$ (Debye lattice). For NIST silver ($1$–$6\,\mathrm{K}$), $\gamma = 0.651 \pm 0.001\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$ against $\gamma_{\mathrm{free}} = 0.643$. See <LessonLink id="17.1" anchor="silver-data">silver heat-capacity data</LessonLink>.
+- **Photons:** non-conserved cavity bosons have $\mu = 0$ identically, giving Planck's $u_\nu = (8\pi\nu^2/c^3)\,h\nu/(e^{h\nu/(\kB T)} - 1)$ and no condensation. See <LessonLink id="17.1" anchor="photons-mu-zero">photons at $\mu = 0$</LessonLink>.
+- **White dwarfs (advanced):** balancing electron degeneracy energy against gravity yields $R \propto M^{-1/3}$ ($R \approx 7200\,\mathrm{km}$ for $1\,M_\odot$, $Y_e = 0.5$), breaking down near the relativistic Chandrasekhar limit ($1.4\,M_\odot$). See <LessonLink id="17.1" anchor="white-dwarf-sommerfeld">white dwarfs and the Sommerfeld expansion</LessonLink>.
+
+## Common mistakes
+
+- **"Quantum statistics matter only near absolute zero."** Degeneracy is set by $n\lambda^3$, not $T$ alone. Light, dense conduction electrons in copper at $300\,\mathrm{K}$ have $n\lambda^3 \approx 6800$ and $T/T_F \approx 0.004$. See <LessonLink id="17.1" anchor="chemical-potential-section">why $n\lambda^3$ decides degeneracy</LessonLink>.
+- **"Below $T_c$, Bose–Einstein condensation stops the atoms and drops pressure to zero."** Condensation is about occupation, not motion stopping: the $N(T/T_c)^{3/2}$ excited atoms still strike the walls, maintaining $P = 1.341\,g_s\kB T/\lambda^3$ independent of total density $n$. See <LessonLink id="17.1" anchor="bec-section">condensate fraction and pressure</LessonLink>.
+- **"Degeneracy pressure is a repulsive Pauli force pushing fermions apart."** The ideal Fermi gas has zero interparticle forces yet gives $P = \tfrac25 n\varepsilon_F = 3.83 \times 10^{10}\,\mathrm{Pa}$ in copper. Exclusion restricts state occupancy, forcing fermions into high-momentum kinetic states whose wall impacts give $P = \tfrac23 U/V$. See <LessonLink id="17.1" anchor="fermi-sea-section">the degenerate Fermi sea</LessonLink>.
+- **"A Bose gas's $\mu$ can rise above $\varepsilon_0$ like a Fermi gas's."** For bosons, the geometric sum diverges at $\mu \ge \varepsilon_0$ and $n_{\mathrm{BE}}$ turns negative for $\mu > \varepsilon_0$. Only fermions allow $\mu > \varepsilon_0$; conserved bosons pin $\mu$ at $\varepsilon_0 = 0$ at $T_c$. See <LessonLink id="17.1" anchor="grand-one-state">one-state grand sums</LessonLink>.
+- **"Metal electrons have tiny heat capacity because box energy levels are spaced wider than $\kB T$."** Macroscopic box levels form a dense continuum far below $\kB T$. Deep-sea electrons are frozen out by Pauli exclusion because every nearby state is already taken, leaving only the $\sim T/T_F$ shell at $\varepsilon_F$. See <LessonLink id="17.1" anchor="metal-heat-capacity">electronic heat capacity</LessonLink>.
+- **"Blackbody cavity photons condense when cooled."** BEC requires a conserved particle number $N$ pressing $\mu$ against the ground energy. Cavity walls freely absorb and emit photons, so $\mu = 0$ at every $T$ and cooling simply depletes photon number ($n \propto T^3 \to 0$). See <LessonLink id="17.1" anchor="photons-mu-zero">why photons do not condense</LessonLink>.
+
+## How to solve
+
+1. **Check the regime first:** compute $\lambda = h/\sqrt{2\pi m\kB T}$ and $n\lambda^3$. If $n\lambda^3 \ll 1$, use classical Maxwell–Boltzmann formulas; if $n\lambda^3 \gtrsim 1$, identify whether the particles are bosons or fermions and note $g_s$.
+2. **State counting:** use $M^N$ (classical), $\binom{M+N-1}{N}$ (bosons), $\binom{M}{N}$ (fermions). Never divide $\binom{M+N-1}{N}$ or $\binom{M}{N}$ by $N!$ — indistinguishability is already built in.
+3. **Direction of $\mu(T)$:** on cooling at fixed $n$, $n\lambda^3 \propto T^{-3/2}$ increases, so $\mu/(\kB T)$ always climbs; bosons stop at $\mu = 0$ ($n\lambda^3 = 2.612\,g_s$), while fermions climb toward $\varepsilon_F/(\kB T)$.
+4. **Ideal 3D BEC problems:** compute $T_c$ from $n\lambda^3 = 2.612\,g_s$, check whether $T < T_c$, then evaluate $N_0/N = 1 - (T/T_c)^{3/2}$ and $P = 1.341\,g_s\kB T/\lambda^3$ (remembering $P$ does not depend on $n$).
+5. **Degenerate Fermi gas problems:** find $n = z N_A \rho / M$ for metals, set $g_s = 2$ for electrons, compute $\varepsilon_F$, $T_F = \varepsilon_F/\kB$, $U = \tfrac35 N\varepsilon_F$, $P = \tfrac25 n\varepsilon_F$, and check $T \ll T_F$ before applying $C_{\mathrm{el}} = (\pi^2/2) N\kB(T/T_F)$.
+6. **Low-$T$ metal data:** plot $C/T$ versus $T^2$; extract $\gamma$ from the intercept and $\beta$ (hence $\theta_D$) from the slope.
+7. **Always check limits and units:** verify $n_{\mathrm{BE}} > n_{\mathrm{MB}} > n_{\mathrm{FD}}$ at fixed $x > 0$, $P = \tfrac23 U/V$, and dimensionless arguments inside every exponential.
+
+## Checklist before an exam
+
+- I can state the symmetry postulate and count microstates for $N$ particles in $M$ states under classical, Bose, and Fermi rules ($4 / 3 / 1$ for $N = 2, M = 2$).
+- I can derive $n_{\mathrm{BE}}$ and $n_{\mathrm{FD}}$ from the single-state grand partition function $\Xi$, and explain why bosons require $\mu < \varepsilon_0$ while fermions do not.
+- I can show that both distributions reduce to $n_{\mathrm{MB}}$ when $e^{(\varepsilon - \mu)/(\kB T)} \gg 1$, and evaluate $n\lambda^3$ to decide whether a gas is classical or degenerate.
+- I can derive the 3D box density of states $g(\varepsilon) \propto \sqrt{\varepsilon}$ and predict how $\mu(T)$ moves on cooling for classical, Bose, and Fermi gases.
+- I can explain BEC as excited-state saturation, compute $T_c$, $N_0/N$, and $P$ below $T_c$, and explain why finite boxes round the transition.
+- I can compute $\varepsilon_F$, $T_F$, $U = \tfrac35 N\varepsilon_F$, and $P = \tfrac25 n\varepsilon_F$, and explain why degeneracy pressure is kinetic energy plus counting rather than a force.
+- I can explain why $C_{\mathrm{el}} = (\pi^2/2) N\kB (T/T_F)$ is tiny at room temperature and separate $\gamma T$ from $\beta T^3$ in $C/T$ vs $T^2$ data.
+- I can derive Planck's law from $n_{\mathrm{BE}}$ at $\mu = 0$ and explain why non-conserved cavity photons do not condense.
