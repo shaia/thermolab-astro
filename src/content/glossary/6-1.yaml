@@ -1,0 +1,72 @@
+# Terms lesson 6.1 introduces. Hebrew spellings and reject lists follow ThermoLab's glossary/terms.yml.
+# Terms already defined by earlier lessons (state-function, path-function: 0.1; heat-capacity: 1.1;
+# isotherm: 2.1; internal-energy, ideal-gas-law: 4.1; first-law, quasistatic, isobaric, isochoric,
+# adiabatic, adiabatic-index, reversible-process, irreversible-process, external-pressure,
+# dissipation, entropy: 5.1) are referenced via <Term> of those definitions.
+- id: free-expansion
+  term: { en: free expansion, he: התפשטות חופשית }
+  definition:
+    en: 'An irreversible adiabatic expansion of a gas into an evacuated space ($P_{\mathrm{ext}} = 0$). Because $Q = 0$ and $\Won = 0$, $\Delta U = 0$; for an ideal gas this forces $\Delta T = 0$ even though the process is adiabatic.'
+    he: 'התפשטות אדיאבטית בלתי הפיכה של גז לתוך חלל ריק ($P_{\mathrm{ext}} = 0$). מכיוון ש-$Q = 0$ ו-$\Won = 0$, מתקיים $\Delta U = 0$; עבור גז אידיאלי הדבר מאלץ $\Delta T = 0$ אף שהתהליך אדיאבטי.'
+  reject: ['התפשטות חינם']
+  lesson: '6.1'
+- id: mayer-relation
+  term: { en: "Mayer's relation", he: יחס מאייר }
+  definition:
+    en: 'The ideal-gas identity $C_P - C_V = N\kB$ (or $C_{P,m} - C_{V,m} = R$ per mole): heating at constant pressure requires extra heat equal to the expansion work per kelvin.'
+    he: 'הזהות של גז אידיאלי $C_P - C_V = N\kB$ (או $C_{P,m} - C_{V,m} = R$ למול): חימום בלחץ קבוע דורש תוספת חום השווה לעבודת ההתפשטות לכל קלווין.'
+  lesson: '6.1'
+- id: isothermal
+  term: { en: isothermal, he: איזותרמי }
+  definition:
+    en: 'At constant temperature ($\Delta T = 0$). Along a quasistatic isothermal process of an ideal gas, $\Delta U = 0$ and $Q = -\Won = N\kB T\ln(V_2/V_1)$.'
+    he: 'בטמפרטורה קבועה ($\Delta T = 0$). לאורך תהליך איזותרמי כמו-סטטי של גז אידיאלי, $\Delta U = 0$ ו-$Q = -\Won = N\kB T\ln(V_2/V_1)$.'
+  lesson: '6.1'
+- id: polytropic
+  term: { en: polytropic process, he: תהליך פוליטרופי }
+  definition:
+    en: 'A quasistatic process obeying $PV^n = \mathrm{const}$ for a real index $n$. It unifies the four named families: isobaric ($n = 0$), isothermal ($n = 1$), adiabatic ($n = \gamma$), and isochoric ($n \to \infty$).'
+    he: 'תהליך כמו-סטטי המקיים $PV^n = \mathrm{const}$ עבור מעריך ממשי $n$. הוא מאחד את ארבע המשפחות: איזוברי ($n = 0$), איזותרמי ($n = 1$), אדיאבטי ($n = \gamma$) ואיזוכורי ($n \to \infty$).'
+  lesson: '6.1'
+- id: degrees-of-freedom
+  term: { en: degrees of freedom, he: דרגות חופש }
+  definition:
+    en: 'The independent quadratic terms $f$ in a particle''s energy (such as translational, rotational, and active vibrational modes). By equipartition, an ideal gas has $U = \tfrac{f}{2}N\kB T$, $C_V = \tfrac{f}{2}N\kB$, and $\gamma = (f + 2)/f$.'
+    he: 'האיברים הריבועיים הבלתי תלויים $f$ באנרגיית חלקיק (כגון אופני תנועה קווית, סיבוב ותנודה פעילים). לפי משפט חלוקת האנרגיה השווה, לגז אידיאלי יש $U = \tfrac{f}{2}N\kB T$, $C_V = \tfrac{f}{2}N\kB$ ו-$\gamma = (f + 2)/f$.'
+  lesson: '6.1'
+- id: lapse-rate
+  term: { en: lapse rate, he: קצב הצינון עם הגובה }
+  definition:
+    en: 'The rate $-\mathrm{d}T/\mathrm{d}z$ at which atmospheric temperature falls with altitude. For a dry air parcel rising adiabatically in hydrostatic balance, $-\mathrm{d}T/\mathrm{d}z = g/c_p \approx 9.76\,\text{K/km}$.'
+    he: 'הקצב $-\mathrm{d}T/\mathrm{d}z$ שבו טמפרטורת האטמוספירה יורדת עם הגובה. עבור גוש אוויר יבש העולה אדיאבטית באיזון הידרוסטטי, $-\mathrm{d}T/\mathrm{d}z = g/c_p \approx 9.76\,\text{K/km}$.'
+  lesson: '6.1'
+- id: throttling
+  term: { en: throttling, he: חניקה }
+  definition:
+    en: 'Steady irreversible adiabatic flow of a fluid through a porous plug or valve from high pressure to low pressure. Enthalpy $H = U + PV$, rather than internal energy $U$, is conserved across the plug.'
+    he: 'זרימה אדיאבטית עמידה ובלתי הפיכה של זורם דרך פקק נקבובי או שסתום מלחץ גבוה ללחץ נמוך. משני צדי הפקק נשמרת האנתלפיה $H = U + PV$, ולא האנרגיה הפנימית $U$.'
+  lesson: '6.1'
+- id: enthalpy
+  term: { en: enthalpy, he: אנתלפיה }
+  definition:
+    en: 'The state function $H = U + PV$. Its change equals the heat transferred in a quasistatic isobaric process ($\Delta H = Q_P$) and vanishes across an adiabatic throttling valve.'
+    he: 'פונקציית המצב $H = U + PV$. השינוי בה שווה לחום המועבר בתהליך איזוברי כמו-סטטי ($\Delta H = Q_P$) ומתאפס במעבר דרך שסתום חניקה אדיאבטי.'
+  lesson: '6.1'
+- id: joule-coefficient
+  term: { en: Joule coefficient, he: מקדם ג'אול }
+  definition:
+    en: 'The partial derivative $(\partial T/\partial V)_U$ governing the temperature change in a free expansion. It is identically zero for an ideal gas and negative (slight cooling) for a real gas with attractive interactions.'
+    he: 'הנגזרת החלקית $(\partial T/\partial V)_U$ הקובעת את שינוי הטמפרטורה בהתפשטות חופשית. היא מתאפסת זהותית בגז אידיאלי ושלילית (קירור קל) בגז ממשי בעל משיכה בין-מולקולרית.'
+  lesson: '6.1'
+- id: joule-thomson
+  term: { en: Joule–Thomson effect, he: אפקט ג'אול-תומסון }
+  definition:
+    en: 'The temperature change of a real gas during adiabatic throttling at constant enthalpy, governed by $(\partial T/\partial P)_H$. It vanishes for an ideal gas and is used industrially to liquefy gases.'
+    he: 'שינוי הטמפרטורה של גז ממשי בחניקה אדיאבטית באנתלפיה קבועה, הנקבע לפי $(\partial T/\partial P)_H$. הוא מתאפס בגז אידיאלי ומשמש בתעשייה לניזול גזים.'
+  lesson: '6.1'
+- id: diathermal
+  term: { en: diathermal, he: דיאתרמי }
+  definition:
+    en: 'A wall or boundary that permits heat to cross freely between a system and its surroundings, the opposite of an adiabatic wall.'
+    he: 'דופן או גבול המאפשרים לחום לעבור דרכם בחופשיות בין מערכת לסביבתה, ההיפך מדופן אדיאבטית.'
+  lesson: '6.1'

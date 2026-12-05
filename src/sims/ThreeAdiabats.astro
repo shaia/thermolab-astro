@@ -1,0 +1,7 @@
+---
+/** The three adiabatic processes, staircase limit & microscopic free expansion figure for lesson 6.1 MDX: <Spread figure={ThreeAdiabats} figureProps={{ view: 'compare', mode: 'expand', tasks: ['three-routes'] }}>. */
+import ThreeAdiabats, { type ThreeAdiabatsProps } from './ThreeAdiabats';
+type Props = ThreeAdiabatsProps;
+---
+
+<ThreeAdiabats client:visible {...Astro.props} />
