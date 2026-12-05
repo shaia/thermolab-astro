@@ -1,0 +1,141 @@
+# Misconceptions lesson 7.1 is built to catch. The first four mirror ThermoLab's register entries
+# for module 07 (assessment/misconceptions.yml); MC-celsius-in-carnot and MC-cop-below-one target
+# two high-frequency errors surfaced by the module's worked examples and predictions.
+- id: MC-efficiency-is-engineering
+  title:
+    en: Engine efficiency is only limited by engineering quality
+    he: נצילות של מנוע מוגבלת רק על ידי איכות ההנדסה
+  belief:
+    en: A frictionless, perfectly insulated engine could convert 100% of the heat it absorbs into work; rejected heat is just avoidable waste.
+    he: מנוע נטול חיכוך ומבודד באופן מושלם יכול להמיר ⁦100%⁩ מן החום שהוא קולט לעבודה; החום הנפלט הוא רק בזבוז שאפשר למנוע.
+  truth:
+    en: >-
+      Even a completely frictionless, reversible cyclic engine must reject heat Q_c ≥ Q_h (T_c / T_h) to a colder
+      reservoir. Without a colder return stroke the gas retraces its outgoing curve and encloses zero area in the
+      P–V plane; the Kelvin statement forbids turning one reservoir's heat completely into work in a cycle.
+    he: >-
+      אפילו מנוע מחזורי הפיך ונטול חיכוך לחלוטין חייב לפלוט חום ⁦Q_c ≥ Q_h (T_c / T_h)⁩ אל מאגר קר יותר. בלי
+      שלב חזרה קר יותר הגז חוזר על אותה עקומה וכולא שטח אפס במישור ⁦P–V⁩; ניסוח קלווין אוסר להמיר חום ממאגר
+      יחיד לעבודה באופן מלא במחזור סגור.
+  remedy:
+    lesson: '7.1'
+    anchor: two-reservoirs
+    label:
+      en: Why every cyclic engine needs two reservoirs
+      he: מדוע כל מנוע מחזורי זקוק לשני מאגרים
+
+- id: MC-carnot-depends-on-substance
+  title:
+    en: A better working substance raises the maximum efficiency
+    he: חומר עבודה טוב יותר מעלה את הנצילות המרבית
+  belief:
+    en: Switching an engine from steam to helium or a specially chosen fluid increases the highest efficiency achievable between the same two reservoir temperatures.
+    he: החלפת חומר העבודה של מנוע מקיטור להליום או לנוזל מיוחד מגדילה את הנצילות המרבית האפשרית בין אותן שתי טמפרטורות מאגר.
+  truth:
+    en: >-
+      By Carnot's theorem, every reversible engine between T_h and T_c has the exact same efficiency 1 − T_c/T_h,
+      and no engine can exceed it. The proof couples a hypothetical superior engine to a reversed reversible engine
+      and produces a Clausius violation without ever mentioning what either machine is made of.
+    he: >-
+      לפי משפט קרנו, לכל מנוע הפיך בין ⁦T_h⁩ ל-⁦T_c⁩ יש בדיוק אותה נצילות ⁦1 − T_c/T_h⁩, ושום מנוע אינו יכול
+      לעבור אותה. ההוכחה מצמדת מנוע עדיף כביכול למנוע הפיך המורץ לאחור ומקבלת הפרה של ניסוח קלאוזיוס בלי להזכיר
+      כלל ממה עשויה מי משתי המכונות.
+  remedy:
+    lesson: '7.1'
+    anchor: carnot-theorem
+    label:
+      en: Where the working substance drops out of Carnot's proof
+      he: היכן חומר העבודה נושר מהוכחת קרנו
+
+- id: MC-refrigerator-lowers-total-entropy
+  title:
+    en: A refrigerator violates the second law by lowering entropy
+    he: מקרר מפר את החוק השני משום שהוא מוריד אנטרופיה
+  belief:
+    en: Because a refrigerator cools the food inside it and lowers its entropy, it breaks the second law of thermodynamics.
+    he: מכיוון שמקרר מצנן את המזון שבתוכו ומוריד את האנטרופיה שלו, הוא מפר את החוק השני של התרמודינמיקה.
+  truth:
+    en: >-
+      The second law constrains total entropy production S_gen = ΔS_system + Σ Q_i/T_i ≥ 0, never any single
+      subsystem. Removing Q_c from the interior at T_c lowers its entropy by Q_c/T_c, but the kitchen at T_h
+      receives Q_h = Q_c + W and gains (Q_c + W)/T_h ≥ Q_c/T_c, so the universe's entropy rises overall.
+    he: >-
+      החוק השני מגביל את ייצור האנטרופיה הכולל ⁦S_gen = ΔS_system + Σ Q_i/T_i ≥ 0⁩, ולא שום תת-מערכת בודדת.
+      הוצאת ⁦Q_c⁩ מן הפנים ב-⁦T_c⁩ מורידה את האנטרופיה שלו ב-⁦Q_c/T_c⁩, אך המטבח ב-⁦T_h⁩ קולט ⁦Q_h = Q_c + W⁩
+      והאנטרופיה שלו גדלה ב-⁦(Q_c + W)/T_h ≥ Q_c/T_c⁩, כך שהאנטרופיה הכוללת של היקום עולה.
+  remedy:
+    lesson: '7.1'
+    anchor: fridge-entropy
+    label:
+      en: The refrigerator's entropy balance sheet
+      he: מאזן האנטרופיה של המקרר
+
+- id: MC-slow-means-reversible
+  title:
+    en: Any infinitely slow process is reversible
+    he: כל תהליך איטי במידה אינסופית הוא הפיך
+  belief:
+    en: Carrying out a process slowly enough that the system stays in equilibrium at every instant automatically makes it reversible.
+    he: ביצוע תהליך באיטיות מספקת כך שהמערכת נשארת בשיווי משקל בכל רגע הופך אותו אוטומטית להפיך.
+  truth:
+    en: >-
+      Being quasistatic is only one of three requirements for reversibility; the process must also be free of
+      friction or dissipation and transfer no heat across a finite temperature difference. An endoreversible engine
+      whose gas runs infinitely slowly across a temperature gap ΔT still produces entropy S_gen > 0 and loses
+      work W_lost = T_c S_gen.
+    he: >-
+      כמו-סטטיות היא רק אחת משלוש דרישות להפיכות; התהליך חייב להיות גם נטול חיכוך או דיסיפציה וללא מעבר חום
+      על פני הפרש טמפרטורות סופי. מנוע אנדו-הפיך שהגז שלו נע באיטיות אינסופית על פני פער טמפרטורה ⁦ΔT⁩ עדיין
+      מייצר אנטרופיה ⁦S_gen > 0⁩ ומאבד עבודה ⁦W_lost = T_c S_gen⁩.
+  remedy:
+    lesson: '7.1'
+    anchor: reversibility
+    label:
+      en: Quasistatic versus reversible processes
+      he: תהליכים כמו-סטטיים מול תהליכים הפיכים
+
+- id: MC-celsius-in-carnot
+  title:
+    en: Celsius temperatures can be plugged into 1 − T_c/T_h
+    he: אפשר להציב טמפרטורות בצלזיוס בתוך ⁦1 − T_c/T_h⁩
+  belief:
+    en: The ratio T_c/T_h in the Carnot efficiency can be evaluated in degrees Celsius, giving 1 − 25/150 = 83.3% between 150 °C and 25 °C.
+    he: אפשר לחשב את היחס ⁦T_c/T_h⁩ בנצילות קרנו במעלות צלזיוס, ולקבל ⁦1 − 25/150 = 83.3%⁩ בין ⁦150 °C⁩ ל-⁦25 °C⁩.
+  truth:
+    en: >-
+      Only ratios of absolute (thermodynamic, Kelvin) temperatures satisfy Q_c/Q_h = T_c/T_h; shifting the zero
+      point breaks the ratio and even divides by zero at 0 °C. Converting 150 °C and 25 °C to 423.15 K and 298.15 K
+      gives η_Carnot = 1 − 298.15/423.15 = 29.54%, nearly three times lower.
+    he: >-
+      רק יחסים של טמפרטורות מוחלטות (תרמודינמיות, בקלווין) מקיימים ⁦Q_c/Q_h = T_c/T_h⁩; הזזת נקודת האפס שוברת
+      את היחס ואף מחלקת באפס ב-⁦0 °C⁩. המרת ⁦150 °C⁩ ו-⁦25 °C⁩ ל-⁦423.15 K⁩ ו-⁦298.15 K⁩ נותנת
+      ⁦η_Carnot = 1 − 298.15/423.15 = 29.54%⁩ — ערך נמוך כמעט פי שלושה.
+  remedy:
+    lesson: '7.1'
+    anchor: absolute-scale
+    label:
+      en: Kelvin's absolute temperature scale
+      he: סולם הטמפרטורה המוחלט של קלווין
+
+- id: MC-cop-below-one
+  title:
+    en: A coefficient of performance above 1 violates energy conservation
+    he: מקדם ביצועים הגדול מ-⁦1⁩ מפר את שימור האנרגיה
+  belief:
+    en: A refrigerator or heat pump with COP = 3 moves 300 J of heat using 100 J of electricity, which creates energy out of nothing and must be impossible.
+    he: מקרר או משאבת חום עם ⁦COP = 3⁩ מעבירים ⁦300 J⁩ של חום תמורת ⁦100 J⁩ של חשמל, כלומר יוצרים אנרגיה יש מאין ולכן אינם אפשריים.
+  truth:
+    en: >-
+      A coefficient of performance is not a conversion efficiency: the machine moves thermal energy that already
+      exists from cold to hot, and the work W is the price of lifting it uphill. Energy is conserved exactly
+      (Q_h = Q_c + W), and the Carnot ceiling T_c/(T_h − T_c) for a kitchen refrigerator is around 11–12.
+    he: >-
+      מקדם ביצועים אינו נצילות המרה: המכונה מעבירה אנרגיה תרמית שכבר קיימת מן הצד הקר אל החם, והעבודה ⁦W⁩ היא
+      המחיר של הרמתה במעלה הטמפרטורה. האנרגיה נשמרת במדויק (⁦Q_h = Q_c + W⁩), ותקרת קרנו ⁦T_c/(T_h − T_c)⁩ של
+      מקרר מטבח היא בערך ⁦11–12⁩.
+  remedy:
+    lesson: '7.1'
+    anchor: reversed-carnot
+    label:
+      en: Refrigerators, heat pumps, and why COP exceeds 1
+      he: מקררים, משאבות חום, ומדוע מקדם הביצועים גדול מ-⁦1⁩
