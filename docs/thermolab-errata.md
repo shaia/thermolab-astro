@@ -244,6 +244,40 @@ when it is.
   default `atol = 1e-8`, so at module 05's own microscopic scale ($N = 1000$, $P \approx 4.14 \times 10^{-15}\,\text{Pa}$),
   `is_closed` returns `True` for open isochores and `join` silently accepts disconnected paths.
 
+## Module 06: thermodynamic processes
+
+- Derive, "Why 'expanding gases cool' is true and irrelevant here" (English line 301): calls the slight residual cooling
+  of a real gas in a free expansion ($U = \text{const}$) "the Joule–Thomson effect". Constant-energy free-expansion
+  cooling is the **Joule effect**, governed by the Joule coefficient $(\partial T/\partial V)_U$ (which the lesson's own
+  Advanced section names correctly at line 518); the Joule–Thomson effect is constant-enthalpy ($H = U + PV$) throttling
+  through a porous plug (which Transfer line 430 states correctly).
+- Advanced, "Where the missing work went" (English line 514): writes "All three have the same $\Delta U$; they have
+  different $\Delta S$". This directly contradicts the table and the preceding sentence on the same page: the three
+  adiabatic expansions to $2V_1$ have $\Delta U = W_{\mathrm{on}} = -0.555$, $-0.375$, and $0\,P_1 V_1$ respectively.
+  All three share $Q = 0$ and the final volume $2V_1$, not $\Delta U$ (and they also have different $\Delta S$, with only
+  the quasistatic adiabat at $\Delta S = 0$).
+- Verify #4 staircase (`tests/test_convergence.py` line 346, lesson English line 371): dividing the expansion into $n$
+  steps that each expand against $P_{\mathrm{ext}} = P_{\mathrm{start}}$ (the pressure at the *start* of each step) is
+  an explicit-Euler discretisation: at $n = 1$ it gives $T_2 = 100\,\text{K}$ and extracts $P_1 V_1$ of work, colder
+  than the reversible adiabat ($189.0\,\text{K}$, $0.555\,P_1 V_1$), which is mechanically unachievable by spontaneous
+  expansion against a constant load and violates the second law for adiabatic expansion. Genuine spontaneous constant-load
+  steps using `external_pressure_for_equilibrium_at` start at $T_2 = 225.0\,\text{K}$ ($n = 1$), reach $192.2\,\text{K}$
+  ($n = 16$) and $189.2\,\text{K}$ ($n = 256$, $0.11\%$ above $189.0\,\text{K}$), and converge to $189.0\,\text{K}$ from
+  *above* as $O(1/n)$ (fitted order $0.99$).
+- Verify #6, epistemic label (English line 405): "What the simulation has and has not established" is labelled
+  *open-question*, though it states the scope of numerical evidence rather than an unresolved question (same pattern as
+  modules 01 and 03).
+- Transfer, diesel engine (English line 425): says adiabatic compression of air ($\gamma = 1.4$) by a factor of $20$
+  raises its temperature "past 700 K". Starting from $300\,\text{K}$, $T_2 = 300 \times 20^{0.4} = 994\,\text{K} \approx
+  721\,^\circ\text{C}$; "past 700 K" is true as a lower bound, but appears to mix up $721\,^\circ\text{C}$ and kelvins.
+  An imprecision; the port quotes $994\,\text{K}$ ($721\,^\circ\text{C}$).
+- `thermolab.processes.external_pressure_for_equilibrium_at` (`src/thermolab/processes.py` line 465): computes the
+  denominator as `volume_ratio * c_p - n_particles * K_B`, which suffers floating-point cancellation at the exact
+  single-step compression asymptote $r = 2/(f + 2) = 0.4$ for $f = 3$ (evaluating to $+1.78 \times 10^{-15}\,\text{J/K}$
+  at $N = N_A$ ($1\,\text{mol}$) and $+3.01 \times 10^{-36}\,\text{J/K}$ at $N = 1000$ — still $> 0$, triggering the bug
+  and returning an unphysical huge pressure rather than raising `ValueError`). Writing the dimensionless denominator
+  `volume_ratio * (f + 2) - 2` evaluates to `0.0` identically across $f = 3, 5, 6, 7$ and raises cleanly.
+
 ## Module 08: multiplicity
 
 - Verify, check 3 (English lines 313–314, Hebrew lines 308–309): claims that at $N = 4000$ the Gaussian approximation
