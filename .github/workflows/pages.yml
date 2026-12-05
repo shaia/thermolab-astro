@@ -20,10 +20,11 @@ permissions:
   pages: write
   id-token: write
 
-# Let a running deployment finish rather than publishing a half-uploaded site.
+# Let a running deployment finish rather than publishing a half-uploaded site,
+# while giving each pull request its own group so PR checks run in parallel.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # The end-to-end suite is split across shards: in one job, chapter 4 took it past Playwright's 25-minute
