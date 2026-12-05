@@ -19,6 +19,8 @@ const written = new Set(
   (await getCollection('lessons', (e) => e.data.lang === lang && (!e.data.draft || import.meta.env.DEV))).map((e) => e.data.id),
 );
 const firstLesson = chapters.flatMap((c) => c.lessons).find((l) => written.has(l.id));
+const liveModules = chapters.filter((c) => c.lessons.some((l) => written.has(l.id))).length;
+const totalModules = chapters.length;
 const withPractice = new Set(await chaptersWithQuestions(lang));
 const withSummary = await chaptersWithSummary(lang);
 const parts = (Object.keys(PARTS) as Part[]).map((p) => ({ part: p, chapters: chapters.filter((c) => c.part === p) }));
@@ -31,7 +33,7 @@ const parts = (Object.keys(PARTS) as Part[]).map((p) => ({ part: p, chapters: ch
         <p class="kicker">{s.home.kicker}</p>
         <h1>{s.siteName}</h1>
         <p class="cover-sub">{s.home.sub}</p>
-        <p class="hand cover-note">{s.home.note}</p>
+        {liveModules < totalModules && <p class="hand cover-note">{s.home.note(liveModules, totalModules)}</p>}
         <div class="cover-actions">
           {firstLesson && <a class="btn primary" href={langUrl(lang, `lessons/${lessonSlug(firstLesson.id)}/`)}>{s.home.open}</a>}
         </div>
