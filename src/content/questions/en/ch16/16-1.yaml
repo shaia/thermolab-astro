@@ -1,0 +1,837 @@
+# Lesson 16.1 check questions: thermal radiation and the heat capacity of solids.
+# Ported from ThermoLab's assessment/quizzes/16-radiation-solids.en.yml and extended to 32 questions
+# covering all 7 objectives OBJ-16.1-1..OBJ-16.1-7 (>= 4 each, >= 2 qualitative each), balanced across
+# basic (12), mid (11), and bagrut (9), tagging all 6 misconceptions in misconceptions/16-1.yaml
+# (>= 2 distractors each). Every numeric value verified against src/physics/radiation.ts.
+lang: en
+chapter: 16
+questions:
+  # ---------------------------------------------------------------- OBJ-16.1-1: quantized harmonic mode
+  - id: Q-16.1-mode-energy-3kbt
+    type: mc
+    level: basic
+    qualitative: false
+    objectives: [OBJ-16.1-1]
+    prompt: >-
+      A mode of the electromagnetic field has a quantum $h\nu = 3\kB T$. What is its mean energy above the ground state, in units of $\kB T$?
+    choices:
+      - text: >-
+          $3/(e^3 - 1) = 0.157$ — the mode is mostly in its ground state, because a whole quantum costs three times the typical thermal energy.
+        correct: true
+        feedback: >-
+          Right. $\langle E\rangle = h\nu / (e^{h\nu/(\kB T)} - 1) = 3\kB T / (e^3 - 1) = 0.157\,\kB T$. The mode is not frozen solid — about one time in twenty it holds a quantum — but it holds far less than the classical $\kB T$, and modes of higher frequency hold exponentially less.
+      - text: >-
+          $1$ — every mode carries $\kB T$ regardless of its frequency.
+        feedback: >-
+          That is classical equipartition, the assumption this module overturns. It is the limit of the quantum result when $h\nu \ll \kB T$; at $h\nu = 3\kB T$ it overestimates the energy more than six-fold, and applied to every cavity mode it produces the ultraviolet catastrophe.
+      - text: >-
+          $3$ — the mode holds exactly one quantum.
+        feedback: >-
+          The number of quanta is not fixed; it fluctuates, and its mean is $\langle n\rangle = 1/(e^3 - 1) = 0.052$. A mode holds one quantum only about $5\%$ of the time at this temperature, and zero quanta most of the time.
+      - text: >-
+          $0$ — a quantum larger than $\kB T$ can never be excited.
+        feedback: >-
+          Large quanta are exponentially suppressed, not forbidden. The Boltzmann factor for one quantum is $e^{-3} = 0.050$, small but nonzero; freeze-out is a smooth exponential, not a hard cut-off.
+
+  - id: Q-16.1-equipartition-limit
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-16.1-1]
+    prompt: >-
+      The mean thermal energy of a quantized harmonic mode is $\langle E\rangle = h\nu / (e^{h\nu/(\kB T)} - 1)$. In which limit does this formula recover classical equipartition $\kB T$, and why?
+    choices:
+      - text: >-
+          When $h\nu \ll \kB T$: the energy steps $h\nu$ are tiny compared with $\kB T$, so the discrete ladder looks continuous and $e^{x} - 1 \approx x$ gives $\langle E\rangle \approx \kB T$.
+        correct: true
+        feedback: >-
+          Right. Setting $x = h\nu/(\kB T) \ll 1$ gives $e^x - 1 = x + \tfrac12 x^2 + \cdots$, so $\langle E\rangle = \kB T \cdot x/(e^x - 1) \to \kB T$. Quantization only matters once the step size $h\nu$ is comparable to or larger than $\kB T$.
+      - text: >-
+          When $h\nu \gg \kB T$: large quanta make the numerator $h\nu$ dominate, driving $\langle E\rangle$ up to $\kB T$.
+        feedback: >-
+          When $h\nu \gg \kB T$, the exponential $e^{h\nu/(\kB T)}$ in the denominator grows far faster than the linear numerator, so $\langle E\rangle \approx h\nu\,e^{-h\nu/(\kB T)} \to 0$.
+      - text: >-
+          Only at $T = 0$, where thermal fluctuations vanish and every mode settles to the same value.
+        feedback: >-
+          At $T = 0$, both $\kB T$ and $\langle E\rangle$ vanish, but the ratio $\langle E\rangle/(\kB T)$ vanishes exponentially rather than approaching $1$. Equipartition is the **high**-temperature (small-$h\nu$) limit.
+      - text: >-
+          Never: quantization replaces $\kB T$ with $\tfrac12\kB T$ at all temperatures.
+        feedback: >-
+          A harmonic oscillator has two quadratic degrees of freedom (kinetic and potential, or electric and magnetic field), so its classical equipartition energy is $2 \times \tfrac12\kB T = \kB T$, which the quantum formula recovers exactly as $h\nu/(\kB T) \to 0$.
+
+  - id: Q-16.1-mode-energy-1kbt
+    type: numeric
+    level: mid
+    qualitative: false
+    objectives: [OBJ-16.1-1]
+    prompt: >-
+      A quantized harmonic mode has level spacing equal to the thermal energy scale, $h\nu = \kB T$. Compute its mean thermal energy above the ground state, $\langle E\rangle / (\kB T)$.
+    answer: 0.582
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      With $x = h\nu/(\kB T) = 1$, $\langle E\rangle/(\kB T) = 1/(e - 1) = 1/1.7183 = 0.582$: even at $h\nu = \kB T$, quantization already cuts the mode energy to $58\%$ of the classical $\kB T$.
+    wrongFeedback: >-
+      Evaluate $\langle E\rangle/(\kB T) = x/(e^x - 1)$ at $x = h\nu/(\kB T) = 1$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          That is classical equipartition, which holds only when $h\nu \ll \kB T$. At $h\nu = \kB T$, the denominator is $e - 1 = 1.718$, not $1$.
+      - value: 0.368
+        feedback: >-
+          That is $e^{-1}$, the Boltzmann factor for the first excited state relative to the ground state, not the full sum $\sum n\,e^{-n} / \sum e^{-n} = 1/(e - 1)$.
+
+  - id: Q-16.1-zero-point-freezeout
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-16.1-1, OBJ-16.1-6]
+    prompt: >-
+      The exact energy levels of a quantum harmonic oscillator are $E_n = (n + \tfrac12)h\nu$ for $n = 0, 1, 2, \dots$. How does the zero-point energy $\tfrac12 h\nu$ affect the oscillator's heat capacity $C = \partial\langle E\rangle/\partial T$ and its motion as $T \to 0$?
+    choices:
+      - text: >-
+          Adding the temperature-independent constant $\tfrac12 h\nu$ leaves $C = \partial\langle E\rangle/\partial T$ completely unchanged; as $T \to 0$, $C \to 0$ because quanta $h\nu$ become unaffordable, while the oscillator keeps its zero-point motion.
+        correct: true
+        feedback: >-
+          Right. Shifting every level by $\tfrac12 h\nu$ adds a constant to $\langle E\rangle$ whose temperature derivative is zero. The heat capacity measures how much extra energy the mode accepts when $T$ rises — not whether the oscillator is still moving in its ground state.
+      - text: >-
+          The zero-point energy keeps $C$ strictly positive even at $T = 0$, because a moving oscillator can always store heat.
+        feedback: >-
+          A constant energy independent of $T$ contributes zero to $\partial\langle E\rangle/\partial T$. Zero-point motion is locked in the ground state and cannot absorb or release thermal energy.
+      - text: >-
+          As $T \to 0$, the zero-point energy vanishes too, so the oscillator stops moving completely and that stillness is what makes $C \to 0$.
+        feedback: >-
+          Zero-point energy $\tfrac12 h\nu$ does not depend on $T$ and never vanishes: the uncertainty principle forbids a quantum oscillator from sitting motionless at its minimum. Heat capacity vanishes because excitations cost a full quantum $h\nu$, not because motion stops.
+        misconception: MC-cold-solid-motion-stops
+      - text: >-
+          Including $\tfrac12 h\nu$ doubles the high-temperature heat capacity from $\kB$ to $2\kB$.
+        feedback: >-
+          Adding a constant $\tfrac12 h\nu$ shifts $\langle E\rangle$ at every temperature by the same amount, so its slope with respect to $T$ is unchanged at both low and high temperatures.
+
+  # ---------------------------------------------------------------- OBJ-16.1-2: cavity mode counting & UV catastrophe
+  - id: Q-16.1-uv-catastrophe-cause
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-16.1-2]
+    prompt: >-
+      Classical physics predicts that the radiation in a warm cavity holds infinite energy. What, precisely, diverges?
+    choices:
+      - text: >-
+          The number of modes per unit frequency grows as $\nu^2$ without limit, and equipartition gives each one $\kB T$, so the integral of $8\pi\nu^2 \kB T / c^3$ over all frequencies is infinite.
+        correct: true
+        feedback: >-
+          Right. Mode counting in a cavity gives $g(\nu) = 8\pi V\nu^2 / c^3$: there is no shortest standing wave, so no last mode. Each mode is an oscillator holding $\kB T$ classically. The quantum fix keeps the mode count and changes the energy per mode, which falls exponentially once $h\nu$ exceeds a few $\kB T$.
+      - text: >-
+          Photons travel at the speed of light, so their energy is infinite.
+        feedback: >-
+          A photon's energy is $h\nu$, finite at every frequency. The divergence is a counting problem: infinitely many modes, each given the same finite classical energy $\kB T$.
+      - text: >-
+          The walls absorb and re-emit without limit, so energy accumulates forever.
+        feedback: >-
+          In equilibrium the walls emit exactly as much as they absorb; nothing accumulates. The classical catastrophe is a statement about the equilibrium state itself, not about a runaway process.
+      - text: >-
+          The energy of each mode grows with its frequency, so the highest modes carry infinite energy.
+        feedback: >-
+          Classically each mode carries the same $\kB T$, independent of its frequency. It is the number of modes per unit frequency, not the classical energy per mode, that grows without bound.
+
+  - id: Q-16.1-mode-count-scaling
+    type: numeric
+    level: basic
+    qualitative: false
+    objectives: [OBJ-16.1-2]
+    prompt: >-
+      In a cavity of fixed volume $V$, the continuum count of electromagnetic standing-wave modes with frequency at most $\nu_{\max}$ is $N(\nu_{\max}) = \frac{8\pi V}{3 c^3}\nu_{\max}^3$. If you double the cutoff frequency $\nu_{\max}$, by what factor does $N(\nu_{\max})$ increase?
+    answer: 8
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Because $N(\nu_{\max}) \propto \nu_{\max}^3$ — the volume of a sphere in three-dimensional wavevector space — doubling $\nu_{\max}$ multiplies the mode count by $2^3 = 8$.
+    wrongFeedback: >-
+      Count the power of $\nu_{\max}$ in $N(\nu_{\max}) = \frac{8\pi V}{3c^3}\nu_{\max}^3$: the wavevector lattice is three-dimensional.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          Linear scaling holds in one dimension (a stretched string). A three-dimensional cavity scales as the cube of the cutoff frequency, $2^3 = 8$.
+      - value: 4
+        feedback: >-
+          $2^2 = 4$ is the factor by which the mode **density** $g(\nu) \propto \nu^2$ increases at the top frequency, not the cumulative count $N(\nu) \propto \nu^3$.
+
+  - id: Q-16.1-cavity-polarization-factor
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-16.1-2]
+    prompt: >-
+      In counting standing waves inside a cubic cavity of side $L$, the positive-integer octant of radius $R = 2L\nu/c$ contains $\tfrac18 \cdot \tfrac43\pi R^3$ lattice points, yet the electromagnetic mode count is twice that, $\tfrac13\pi R^3 = \frac{8\pi V}{3c^3}\nu^3$. Where does the extra factor of $2$ come from?
+    choices:
+      - text: >-
+          Each standing wavevector supports two independent transverse polarizations of the electromagnetic field, and each polarization is its own harmonic oscillator.
+        correct: true
+        feedback: >-
+          Right. Light in vacuum is purely transverse, giving two orthogonal polarizations per wavevector $(n_x, n_y, n_z)$. (In an elastic solid, sound waves add a third, longitudinal polarization, changing the factor $2$ to $3$ for equal wave speeds.)
+      - text: >-
+          Every wave has both an electric field and a magnetic field, so you double the number of modes.
+        feedback: >-
+          The electric and magnetic fields of one standing wave are the conjugate coordinates of a **single** harmonic oscillator — just like position and momentum of a mass on a spring — giving one $\kB T$ classically, not two separate modes.
+      - text: >-
+          Standing waves travel both forward and backward along each axis, doubling the count.
+        feedback: >-
+          A standing wave is already the superposition of a forward and a backward travelling wave; restricting to positive integers $(n_x, n_y, n_z)$ avoids double-counting opposite wavevectors.
+      - text: >-
+          Each mode can hold either a photon or an antiphoton.
+        feedback: >-
+          The photon is its own antiparticle. The factor of $2$ is purely classical wave physics: two transverse polarizations.
+
+  - id: Q-16.1-rayleigh-jeans-domain
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-16.1-2, OBJ-16.1-3]
+    prompt: >-
+      At low frequencies ($h\nu \ll \kB T$), Planck's spectrum reduces to the classical Rayleigh–Jeans formula $u_\nu^{\mathrm{RJ}} = 8\pi\nu^2\kB T / c^3$, which is linear in $T$. If you double the cavity's temperature from $T$ to $2T$, what actually happens to $u_\nu$ across the whole spectrum?
+    choices:
+      - text: >-
+          Far below the peak ($h\nu \ll \kB T$) $u_\nu$ doubles, but at higher frequencies $u_\nu$ grows by far more than $2$ as previously frozen-out modes unlock, so the peak shifts to $2\nu_{\max}$ and total energy grows by $16$.
+        correct: true
+        feedback: >-
+          Right. Linear scaling with $T$ belongs solely to the Rayleigh–Jeans tail where modes already carry $\kB T$. At higher frequencies $e^{h\nu/(\kB T)} - 1$ drops steeply when $T$ doubles, unlocking whole bands of modes and giving $u \propto T^4$.
+      - text: >-
+          $u_\nu$ doubles at every frequency, keeping the same peak position and doubling the total energy density.
+        feedback: >-
+          Only the far low-frequency tail scales linearly with $T$. Across the full spectrum, doubling $T$ shifts the peak frequency by $2$, multiplies the peak height by $8$, and multiplies the total energy density by $2^4 = 16$.
+        misconception: MC-hotter-rescaled-spectrum
+      - text: >-
+          $u_\nu$ grows by a factor of $16$ at every frequency, including the far low-frequency Rayleigh–Jeans tail.
+        feedback: >-
+          The **integrated** energy density grows by $16$, not the density at every fixed frequency: in the Rayleigh–Jeans tail $u_\nu \propto T$ only doubles, while in the Wien tail $u_\nu$ grows by a huge exponential factor.
+      - text: >-
+          The Rayleigh–Jeans formula holds above the peak ($h\nu \gg \kB T$), where doubling $T$ halves $u_\nu$.
+        feedback: >-
+          Rayleigh–Jeans is the **low**-frequency ($h\nu \ll \kB T$) limit, not the high-frequency limit; raising $T$ strictly increases $u_\nu$ at every frequency.
+
+  # ---------------------------------------------------------------- OBJ-16.1-3: Planck's law, Jacobian, dual peaks
+  - id: Q-16.1-sun-dual-peaks
+    type: mc
+    level: basic
+    qualitative: false
+    objectives: [OBJ-16.1-3]
+    prompt: >-
+      Plotted per unit wavelength, the Sun's spectrum (a blackbody near $5772\,\mathrm{K}$) peaks at $502\,\mathrm{nm}$. Plotted per unit frequency, where does it peak?
+    choices:
+      - text: >-
+          At $339\,\mathrm{THz}$, the frequency of $883\,\mathrm{nm}$ near-infrared light — a different photon, because $u_\nu$ and $u_\lambda$ are densities related by the Jacobian $c/\lambda^2$, which shifts the maximum.
+        correct: true
+        feedback: >-
+          Right. $\nu_{\max} = 2.821\,\kB T/h = 339\,\mathrm{THz}$, and $c/\nu_{\max} = 883\,\mathrm{nm}$. The two peaks differ by $\nu_{\max}\lambda_{\max}/c = 0.568$ at every temperature. The energy in any band is the same in both descriptions; the location of the peak depends on the density variable.
+      - text: >-
+          At $c / 502\,\mathrm{nm} = 597\,\mathrm{THz}$ — same spectrum, same peak photon.
+        feedback: >-
+          That is the misconception that the peak is an axis-independent property of the radiation. $u_\nu$ and $u_\lambda$ are not the same function relabelled: $u_\lambda = u_\nu\,c/\lambda^2$, and the Jacobian $c/\lambda^2$ varies across the spectrum, moving the maximum to a different photon.
+        misconception: MC-blackbody-peak-absolute
+      - text: >-
+          At $1194\,\mathrm{THz}$, because frequency is inversely proportional to wavelength, so a peak at short wavelength doubles in frequency.
+        feedback: >-
+          Inversion converts one photon's wavelength to its frequency ($c/502\,\mathrm{nm} = 597\,\mathrm{THz}$, not $1194\,\mathrm{THz}$), and finding the peak of $u_\nu$ requires the Jacobian $c/\lambda^2$, which shifts the peak **down** in frequency to $339\,\mathrm{THz}$.
+      - text: >-
+          There is no peak per unit frequency; $u_\nu$ grows without bound.
+        feedback: >-
+          That is the classical Rayleigh–Jeans curve. Planck's $u_\nu$ reaches a maximum at $x = h\nu/(\kB T) = 2.821$ and decays exponentially beyond it.
+
+  - id: Q-16.1-jacobian-why-peaks-differ
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-16.1-3]
+    prompt: >-
+      A student objects: "The two Wien laws contradict each other, because the single brightest photon of a blackbody cannot simultaneously have wavelength $502\,\mathrm{nm}$ and wavelength $883\,\mathrm{nm}$." Which explanation resolves the paradox?
+    choices:
+      - text: >-
+          $u_\nu$ and $u_\lambda$ are densities per unit interval, not energies of a single photon; equal intervals $\Delta\lambda$ span vastly different frequency widths $\Delta\nu \approx (c/\lambda^2)\Delta\lambda$, so the two densities pile up at different places.
+        correct: true
+        feedback: >-
+          Right. Energy belongs to a **band**, $u_\nu\,\mathrm{d}\nu = u_\lambda\,\mathrm{d}\lambda$, never to a single point. Because a $1\,\mathrm{nm}$ slice at $500\,\mathrm{nm}$ spans more than three times as many hertz as a $1\,\mathrm{nm}$ slice at $883\,\mathrm{nm}$, $u_\lambda$ peaks at shorter wavelengths than $u_\nu$.
+      - text: >-
+          One of the two peaks is an experimental artefact; an ideal blackbody really peaks at $502\,\mathrm{nm}$ in both variables.
+        feedback: >-
+          Both peaks follow rigorously from the exact same Planck distribution. Converting $\nu \to c/\lambda$ without the Jacobian $|\mathrm{d}\nu/\mathrm{d}\lambda| = c/\lambda^2$ gives the wrong density.
+        misconception: MC-blackbody-peak-absolute
+      - text: >-
+          The discrepancy appears only because the Sun is not a perfect blackbody; for a cavity in equilibrium, $\nu_{\max}\lambda_{\max} = c$ holds exactly.
+        feedback: >-
+          For an exact blackbody at **every** temperature, $\nu_{\max}\lambda_{\max}/c = 2.8214 / 4.9651 = 0.5683$, never $1$. It is pure calculus of probability/energy densities.
+        misconception: MC-blackbody-peak-absolute
+      - text: >-
+          Photons change wavelength when you plot them against frequency instead of wavelength.
+        feedback: >-
+          Changing axes does not alter any photon; it changes how densely photons are binned per unit axis width.
+
+  - id: Q-16.1-band-energy-invariance
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-16.1-3]
+    prompt: >-
+      Two physicists compute the fraction of the Sun's blackbody energy inside the visible band ($400\,\mathrm{nm}$ to $700\,\mathrm{nm}$). Alice integrates $u_\lambda(\lambda)\,\mathrm{d}\lambda$ from $400\,\mathrm{nm}$ to $700\,\mathrm{nm}$; Bob integrates $u_\nu(\nu)\,\mathrm{d}\nu$ from $c/(700\,\mathrm{nm})$ to $c/(400\,\mathrm{nm})$. How do their answers compare?
+    choices:
+      - text: >-
+          They get the exact same fraction (about $37\%$): by construction $u_\lambda\,\mathrm{d}\lambda = u_\nu\,|\mathrm{d}\nu|$, so the energy in any spectral band is invariant under a change of variable.
+        correct: true
+        feedback: >-
+          Right. That invariance is the very definition of the Jacobian relation $u_\lambda = u_\nu\,|\mathrm{d}\nu/\mathrm{d}\lambda|$. Only the **peak of the density** shifts when you change coordinates; every measurable band energy is identical.
+      - text: >-
+          Alice gets a larger fraction, because $u_\lambda$ peaks inside the visible band ($502\,\mathrm{nm}$) while $u_\nu$ peaks in the infrared ($883\,\mathrm{nm}$).
+        feedback: >-
+          Even though the peaks sit in different bands, the integral over the physical band $[400\,\mathrm{nm}, 700\,\mathrm{nm}]$ is identically equal in both variables. Confusing the peak location with band energy is a form of treating the peak as an absolute property of the light.
+        misconception: MC-blackbody-peak-absolute
+      - text: >-
+          Bob's fraction is $0.568$ times Alice's fraction, matching the ratio of the two Wien peaks.
+        feedback: >-
+          The factor $0.568$ relates the two peak locations $\nu_{\max}\lambda_{\max}/c$, not the band integrals. The integrals match to every digit.
+      - text: >-
+          Bob gets a negative fraction unless he drops the Jacobian, because $\mathrm{d}\nu/\mathrm{d}\lambda < 0$.
+        feedback: >-
+          Bob integrates from the lower frequency $c/(700\,\mathrm{nm})$ to the higher frequency $c/(400\,\mathrm{nm})$, which reverses the limits and cancels the minus sign in $\mathrm{d}\nu = -(c/\lambda^2)\,\mathrm{d}\lambda$, giving the exact same positive energy.
+
+  - id: Q-16.1-dual-peak-ratio
+    type: numeric
+    level: mid
+    qualitative: false
+    objectives: [OBJ-16.1-3, OBJ-16.1-4]
+    prompt: >-
+      Planck's frequency density $u_\nu$ peaks at $x_\nu = h\nu_{\max}/(\kB T) = 2.8214$, and the wavelength density $u_\lambda$ peaks at $x_\lambda = hc/(\lambda_{\max}\kB T) = 4.9651$. Compute the temperature-independent ratio $\nu_{\max}\lambda_{\max}/c$.
+    answer: 0.568
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\nu_{\max}\lambda_{\max}/c = (x_\nu \kB T / h)\cdot(hc / (x_\lambda \kB T))/c = x_\nu / x_\lambda = 2.8214 / 4.9651 = 0.568$. Every factor of $T$, $h$, $\kB$, and $c$ cancels.
+    wrongFeedback: >-
+      Multiply $\nu_{\max} = x_\nu \kB T/h$ by $\lambda_{\max} = hc/(x_\lambda \kB T)$ and divide by $c$: the result is $x_\nu / x_\lambda$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\nu_{\max}\lambda_{\max}/c = 1$ would mean the two densities peak at the same photon. Because of the Jacobian $c/\lambda^2$, they never do: the ratio is $x_\nu/x_\lambda = 0.568$.
+        misconception: MC-blackbody-peak-absolute
+      - value: 1.76
+        feedback: >-
+          That is the inverted ratio $x_\lambda/x_\nu = (c/\nu_{\max})/\lambda_{\max} = 1.760$. The question asks for $\nu_{\max}\lambda_{\max}/c = x_\nu/x_\lambda = 0.568$.
+
+  - id: Q-16.1-log-spectral-density
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-16.1-3]
+    prompt: >-
+      Astrophysicists often plot a spectrum per unit logarithmic interval — either $\nu u_\nu$ against $\ln\nu$ or $\lambda u_\lambda$ against $\ln\lambda$. How do the two plots and their peaks compare?
+    choices:
+      - text: >-
+          The two functions are identical ($\nu u_\nu = \lambda u_\lambda$) and peak at the exact same photon ($x = 3.921$), because $|\mathrm{d}(\ln\nu)/\mathrm{d}(\ln\lambda)| = 1$.
+        correct: true
+        feedback: >-
+          Right. Since $\ln\nu = \ln c - \ln\lambda$, we have $|\mathrm{d}(\ln\nu)| = |\mathrm{d}(\ln\lambda)|$, so the Jacobian between $\ln\nu$ and $\ln\lambda$ is $1$ everywhere. Both curves peak at the root of $x = 4(1 - e^{-x})$, $x = 3.921$ (about $636\,\mathrm{nm}$ for the Sun).
+      - text: >-
+          They still peak at different photons with ratio $0.568$, because no change of variable can make $\nu$ and $\lambda$ agree.
+        feedback: >-
+          The shift came from the non-constant Jacobian $|\mathrm{d}\nu/\mathrm{d}\lambda| = c/\lambda^2$. In logarithmic coordinates the Jacobian is constant ($1$), so the peak is identical in both variables.
+      - text: >-
+          $\nu u_\nu$ peaks at $x_\nu = 2.821$ while $\lambda u_\lambda$ peaks at $x_\lambda = 4.965$, the same as before.
+        feedback: >-
+          Multiplying $u_\nu$ by $\nu$ raises the power of $x$ from $3$ to $4$; multiplying $u_\lambda$ by $\lambda$ lowers the power of $y$ from $5$ to $4$. Both meet at $x = 4(1 - e^{-x}) \implies x = 3.921$.
+      - text: >-
+          Multiplying by $\nu$ or $\lambda$ destroys energy conservation, so the area under $\nu u_\nu$ vs $\ln\nu$ is no longer the total energy density $u$.
+        feedback: >-
+          Because $\mathrm{d}(\ln\nu) = \mathrm{d}\nu/\nu$, we have $(\nu u_\nu)\,\mathrm{d}(\ln\nu) = u_\nu\,\mathrm{d}\nu$, so the area on a logarithmic axis still equals the exact total energy density $u = aT^4$.
+
+  # ---------------------------------------------------------------- OBJ-16.1-4: Wien peaks & Stefan-Boltzmann
+  - id: Q-16.1-oven-power-factor
+    type: numeric
+    level: basic
+    qualitative: false
+    objectives: [OBJ-16.1-4]
+    prompt: >-
+      The walls of an oven are heated from $300\,\mathrm{K}$ to $600\,\mathrm{K}$. By what factor does the total power they radiate increase?
+    answer: 16
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Radiated power scales as $\sigma T^4$, so doubling $T$ multiplies the power by $2^4 = 16$: $8$ times as many photons ($n \propto T^3$), each carrying twice the mean energy ($2.70\,\kB T$).
+    wrongFeedback: >-
+      Apply the Stefan–Boltzmann law $I = \sigma T^4$ to the temperature ratio $600/300 = 2$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          Answering $2$ assumes a hotter body radiates the same spectrum simply scaled up in proportion to $T$. That holds only in the far low-frequency Rayleigh–Jeans tail; across the full spectrum, new high-frequency modes unlock and power grows as $T^4$.
+        misconception: MC-hotter-rescaled-spectrum
+      - value: 8
+        feedback: >-
+          $2^3 = 8$ is the factor by which the **number** of photons grows ($n \propto T^3$). Each photon also carries twice as much energy on average ($2.70\,\kB T$), multiplying total power by $8 \times 2 = 16$.
+      - value: 4
+        feedback: >-
+          The Stefan–Boltzmann law scales as the **fourth** power of absolute temperature, $T^4$, not $T^2$.
+
+  - id: Q-16.1-sirius-wien-lambda
+    type: numeric
+    level: basic
+    qualitative: false
+    objectives: [OBJ-16.1-4]
+    prompt: >-
+      Sirius A has a surface temperature of $9940\,\mathrm{K}$. Treating it as a blackbody, at what wavelength (in $\mathrm{nm}$) does its spectrum per unit wavelength $u_\lambda$ peak? (Use $\lambda_{\max} T = 2.898 \times 10^{-3}\,\mathrm{m\cdot K}$.)
+    answer: 292
+    unit: nm
+    tolerance: 0.02
+    correctFeedback: >-
+      $\lambda_{\max} = 2.898 \times 10^{-3}\,\mathrm{m\cdot K} / 9940\,\mathrm{K} = 2.915 \times 10^{-7}\,\mathrm{m} = 292\,\mathrm{nm}$, in the ultraviolet.
+    wrongFeedback: >-
+      Use Wien's displacement law $\lambda_{\max} = b / T$ with $b = 2.898 \times 10^{-3}\,\mathrm{m\cdot K}$ and convert metres to nanometres ($1\,\mathrm{m} = 10^9\,\mathrm{nm}$).
+    commonWrong:
+      - value: 513
+        feedback: >-
+          $513\,\mathrm{nm}$ is $c/\nu_{\max}$, the wavelength corresponding to the **frequency** peak $\nu_{\max} = 584\,\mathrm{THz}$, not the peak of $u_\lambda$. Because of the Jacobian $c/\lambda^2$, $\lambda_{\max} = 0.568\,(c/\nu_{\max}) = 292\,\mathrm{nm}$.
+        misconception: MC-blackbody-peak-absolute
+      - value: 502
+        feedback: >-
+          $502\,\mathrm{nm}$ is the wavelength peak of the Sun ($5772\,\mathrm{K}$). Sirius A is hotter, so its peak shifts to a shorter wavelength: $292\,\mathrm{nm}$.
+
+  - id: Q-16.1-human-body-peak
+    type: numeric
+    level: mid
+    qualitative: false
+    objectives: [OBJ-16.1-4]
+    prompt: >-
+      A person's skin has temperature $310\,\mathrm{K}$. Modelling it as a blackbody, compute the peak wavelength $\lambda_{\max}$ of its emission spectrum $u_\lambda$, in $\mu\mathrm{m}$.
+    answer: 9.35
+    unit: μm
+    tolerance: 0.02
+    correctFeedback: >-
+      $\lambda_{\max} = 2.898 \times 10^{-3}\,\mathrm{m\cdot K} / 310\,\mathrm{K} = 9.35 \times 10^{-6}\,\mathrm{m} = 9.35\,\mu\mathrm{m}$, right in the thermal-infrared window where thermal cameras operate.
+    wrongFeedback: >-
+      Divide Wien's constant $b = 2.898 \times 10^{-3}\,\mathrm{m\cdot K}$ by $T = 310\,\mathrm{K}$ and express the result in micrometres ($1\,\mu\mathrm{m} = 10^{-6}\,\mathrm{m}$).
+    commonWrong:
+      - value: 16.45
+        feedback: >-
+          $16.45\,\mu\mathrm{m}$ is $c/\nu_{\max}$, computed from the peak of $u_\nu$ rather than $u_\lambda$. The wavelength density $u_\lambda$ peaks at $b/T = 9.35\,\mu\mathrm{m}$.
+        misconception: MC-blackbody-peak-absolute
+      - value: 9350
+        feedback: >-
+          Check the units: $9350\,\mathrm{nm}$ equals $9.35\,\mu\mathrm{m}$.
+
+  - id: Q-16.1-hotter-spectrum-nested
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-16.1-4]
+    prompt: >-
+      Two blackbody spectra $u_\nu(\nu, T_1)$ and $u_\nu(\nu, T_2)$ with $T_2 = 2T_1$ are plotted on the same frequency axis. How do the two curves compare?
+    choices:
+      - text: >-
+          The hotter curve lies strictly above the cooler curve at every frequency; its peak moves to $2\nu_{\max,1}$ and rises to $8$ times the height, enclosing $16$ times the area.
+        correct: true
+        feedback: >-
+          Right. At every fixed $\nu$, increasing $T$ shrinks $e^{h\nu/(\kB T)} - 1$, so $u_\nu$ increases everywhere — the curves never cross. Scaling $\nu \to 2\nu$ raises $\nu^3$ by $8$, and doubling the width times $8$ in height gives the factor $16$ in total energy $u = aT^4$.
+      - text: >-
+          The hotter curve has the same shape and the same peak frequency, just twice as tall everywhere.
+        feedback: >-
+          A hotter blackbody does not merely rescale its spectrum vertically: its peak shifts to higher frequency in proportion to $T$, and newly affordable high-frequency modes make the total area grow as $T^4$, not $T$.
+        misconception: MC-hotter-rescaled-spectrum
+      - text: >-
+          The hotter curve shifts to higher frequency, so it drops below the cooler curve in the low-frequency infrared tail.
+        feedback: >-
+          Blackbody curves at different temperatures never cross: even in the Rayleigh–Jeans tail, $u_\nu \approx 8\pi\nu^2\kB T/c^3$ is twice as high at $2T_1$ as at $T_1$.
+      - text: >-
+          The hotter curve holds the same number of photons as the cooler curve, each shifted to twice the frequency, so the total area only doubles.
+        feedback: >-
+          Cavity walls create new photons on heating ($n \propto T^3$, so $8$ times as many at $2T_1$), while each photon's mean energy doubles ($2.70\,\kB T$), giving $8 \times 2 = 16$ times the energy.
+        misconception: MC-photon-number-conserved
+
+  - id: Q-16.1-greenhouse-layer-qual
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-16.1-4]
+    prompt: >-
+      In the single-layer planetary greenhouse model, the atmosphere is treated as transparent to sunlight yet opaque to the planet's own thermal emission. What justifies this asymmetry, and what happens to the equilibrium surface temperature $T_s$ when one infrared-black layer is placed above a bare planet of effective temperature $T_e = 255\,\mathrm{K}$?
+    choices:
+      - text: >-
+          Wien's law puts solar radiation near $0.5\,\mu\mathrm{m}$ and terrestrial emission near $10\,\mu\mathrm{m}$ — a $20$-fold separation in wavelength where atmospheric molecules absorb strongly in the infrared; the layer radiates equally up and down, doubling the flux absorbed by the surface so $T_s = 2^{1/4} T_e = 303\,\mathrm{K}$.
+        correct: true
+        feedback: >-
+          Right. Because $T_{\mathrm{Sun}}/T_{\mathrm{Earth}} \approx 20$, the incoming and outgoing spectra barely overlap, allowing greenhouse gases to absorb outgoing infrared while passing visible light. Radiating $\sigma T_e^4$ upward to space forces the layer to radiate an equal $\sigma T_e^4$ back to the surface, giving $\sigma T_s^4 = 2\sigma T_e^4 \implies T_s = 2^{1/4} T_e = 303\,\mathrm{K}$.
+      - text: >-
+          The layer doubles the total power leaving the planet to space, so $T_s$ must double to $510\,\mathrm{K}$.
+        feedback: >-
+          In steady state, the flux leaving the **top** of the atmosphere must still equal the absorbed solar flux $\sigma T_e^4$. Inside, the surface receives twice that flux (sunlight plus downward atmospheric radiation), raising $T_s$ by $2^{1/4} \approx 1.19$, not $2$.
+      - text: >-
+          Solar and terrestrial radiation peak at nearly the same wavelength, so the layer absorbs half of each and leaves $T_s = T_e = 255\,\mathrm{K}$ unchanged.
+        feedback: >-
+          Wien's law places the $5772\,\mathrm{K}$ solar peak at $0.50\,\mu\mathrm{m}$ and the $255\,\mathrm{K}$ terrestrial peak at $11.4\,\mu\mathrm{m}$ — completely separate spectral bands.
+      - text: >-
+          The layer acts like a mirror that traps heat permanently, so the surface temperature rises without bound even with a single layer.
+        feedback: >-
+          The layer warms until its own upward emission matches the absorbed sunlight ($\sigma T_a^4 = \sigma T_e^4$), reaching a finite steady state at $T_s = 2^{1/4} T_e = 303\,\mathrm{K}$.
+
+  # ---------------------------------------------------------------- OBJ-16.1-5: photon gas & CMB
+  - id: Q-16.1-photon-mu-zero
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-16.1-5]
+    prompt: >-
+      Why is the chemical potential $\mu$ of the photon gas in a thermal cavity equal to zero?
+    choices:
+      - text: >-
+          The walls absorb and emit photons freely, so photon number $N$ is not conserved; it adjusts to minimize Helmholtz free energy at fixed $T$ and $V$, setting $(\partial F/\partial N)_{T,V} = \mu = 0$.
+        correct: true
+        feedback: >-
+          Right. A conserved particle number is a constraint whose chemical potential is the free-energy price of adding one more particle; an unconserved number is an internal variable that relaxes to the minimum of $F$. As a result, $n \propto T^3$ and $U = TS - PV$ holds with no $\mu N$ term.
+      - text: >-
+          Photon number is conserved in a closed cavity, so $\mu$ is fixed by $N$ and happens to equal zero.
+        feedback: >-
+          Photon number is **not** conserved in a cavity with emitting and absorbing walls: heating creates photons ($n \propto T^3$) and cooling destroys them. If $N$ were conserved, $\mu$ would take whatever nonzero value enforced that constraint.
+        misconception: MC-photon-number-conserved
+      - text: >-
+          Photons are massless, and chemical potential is an energy of rest mass.
+        feedback: >-
+          Chemical potential is $(\partial F/\partial N)_{T,V}$, the free-energy cost of adding a particle, not a rest mass. Masslessness alone does not set $\mu = 0$ — non-conservation of photon number does.
+        misconception: MC-photon-mu-zero-massless
+      - text: >-
+          Photons do not interact with one another, and $\mu$ measures interparticle interactions.
+        feedback: >-
+          A non-interacting classical ideal gas of conserved atoms has a nonzero chemical potential $\mu = \kB T\ln(n/n_Q)$. Zero chemical potential comes from non-conservation, not the absence of interactions.
+
+  - id: Q-16.1-photon-number-doubled
+    type: numeric
+    level: basic
+    qualitative: false
+    objectives: [OBJ-16.1-5]
+    prompt: >-
+      The temperature of a closed thermal cavity is doubled (at fixed volume). By what factor does the equilibrium number of photons inside it change?
+    answer: 8
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Equilibrium photon density is $n = 16\pi\zeta(3)(\kB T/(hc))^3 \propto T^3$, so doubling $T$ multiplies the photon count by $2^3 = 8$. The cavity walls create the extra photons as the temperature rises.
+    wrongFeedback: >-
+      Use the photon number density scaling $n \propto T^3$ at fixed cavity volume $V$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          Answering $1$ treats photons like gas molecules in a sealed jar. Because the walls emit and absorb light freely, photon number is not conserved and grows as $T^3$, multiplying by $8$.
+        misconception: MC-photon-number-conserved
+      - value: 2
+        feedback: >-
+          $2$ is the factor by which the mean energy **per photon** ($2.70\,\kB T$) increases; the number of photons grows as $T^3$, a factor of $8$.
+      - value: 16
+        feedback: >-
+          $2^4 = 16$ is the factor by which the total **energy** ($u = aT^4$) grows; dividing by the factor of $2$ in mean energy per photon leaves $2^3 = 8$ for the photon count.
+
+  - id: Q-16.1-photon-vs-monatomic-p
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-16.1-5]
+    prompt: >-
+      Both a photon gas and a nonrelativistic monatomic ideal gas are isotropic and non-interacting, yet the photon gas obeys $P = \tfrac13 u$ whereas the monatomic gas obeys $P = \tfrac23 u$. Which physical difference produces this factor of $2$?
+    choices:
+      - text: >-
+          Both obey the kinetic identity $P = \tfrac13 n \langle p v\rangle$; for a photon $E = pc$ and $v = c$ so $pv = E$, whereas for a nonrelativistic atom $E = p^2/(2m)$ and $v = p/m$ so $pv = 2E$.
+        correct: true
+        feedback: >-
+          Right. The dispersion relation $E(p)$ fixes the ratio $pv/E$: linear dispersion $E = pc$ gives $pv/E = 1$ and $P = u/3$, while quadratic dispersion $E = p^2/(2m)$ gives $pv/E = 2$ and $P = 2u/3$.
+      - text: >-
+          Photons have $\mu = 0$ because they are massless, which cuts their pressure in half relative to massive particles.
+        feedback: >-
+          First, $\mu = 0$ comes from non-conservation, not masslessness; second, $P = u/3$ holds for **any** ultrarelativistic gas with $E = pc$, even if particle number were conserved and $\mu \ne 0$.
+        misconception: MC-photon-mu-zero-massless
+      - text: >-
+          Photons have only two transverse polarizations instead of three translational directions, reducing the pressure factor.
+        feedback: >-
+          Polarization multiplies both $n$ (and hence $u$) and $P$ by the same factor of $2$, so it cancels out of the ratio $P/u$.
+      - text: >-
+          Atoms collide elastically with walls and transfer momentum $2p_x$, whereas photons are absorbed and transfer only $p_x$.
+        feedback: >-
+          In thermal equilibrium, an absorbing wall also **emits** an isotropic outgoing photon flux of equal magnitude, giving the same net momentum transfer $2p_x$ as specular reflection. The factor of $2$ comes from $E = pc$ vs $E = p^2/(2m)$.
+
+  - id: Q-16.1-cmb-photon-density
+    type: numeric
+    level: mid
+    qualitative: false
+    objectives: [OBJ-16.1-5, OBJ-16.1-4]
+    prompt: >-
+      The cosmic microwave background is a near-perfect blackbody at $T = 2.725\,\mathrm{K}$. Using $n = 16\pi\zeta(3)\,(\kB T/(hc))^3$ with $\zeta(3) = 1.202$ and $hc/\kB = 1.4388 \times 10^{-2}\,\mathrm{m\cdot K}$, compute the CMB photon number density in $\mathrm{cm}^{-3}$.
+    answer: 411
+    unit: cm^-3
+    tolerance: 0.02
+    correctFeedback: >-
+      $\kB T/(hc) = 2.725 / (1.4388 \times 10^{-2}) = 189.4\,\mathrm{m}^{-1}$, so $n = 16\pi(1.202)(189.4)^3 = 4.11 \times 10^8\,\mathrm{m}^{-3} = 411\,\mathrm{cm}^{-3}$ — over four hundred primordial photons in every cubic centimetre of space.
+    wrongFeedback: >-
+      Evaluate $16\pi(1.202)\,(2.725 / 0.014388)^3$ in $\mathrm{m}^{-3}$, then divide by $10^6$ to convert to $\mathrm{cm}^{-3}$.
+    commonWrong:
+      - value: 205
+        feedback: >-
+          That is half the true density — you omitted the factor of $2$ for the two transverse polarizations of light.
+      - value: 152
+        feedback: >-
+          Check the prefactor $16\pi\zeta(3) = 60.42$: dividing by $2.701$ once too often gives $152\,\mathrm{cm}^{-3}$.
+
+  - id: Q-16.1-photon-adiabatic-temp
+    type: numeric
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-16.1-5]
+    prompt: >-
+      A cavity with perfectly reflecting walls holds thermal radiation at $T_1 = 600\,\mathrm{K}$. It expands slowly, reversibly, and adiabatically to $8$ times its initial volume ($V_2 = 8V_1$). What is its final temperature $T_2$, in kelvins?
+    answer: 300
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      Photon-gas entropy is $S = \tfrac43 a V T^3$, so a reversible adiabatic process keeps $V T^3$ constant. Thus $T_2 = T_1 (V_1/V_2)^{1/3} = 600 / 8^{1/3} = 300\,\mathrm{K}$ (and the photon count $N \propto V T^3$ stays constant while every photon's wavelength stretches by $2$).
+    wrongFeedback: >-
+      Hold the photon-gas entropy $S = \tfrac43 a V T^3$ constant during a reversible adiabatic expansion: $T_2/T_1 = (V_1/V_2)^{1/3}$.
+    commonWrong:
+      - value: 150
+        feedback: >-
+          $150\,\mathrm{K}$ uses the monatomic ideal-gas adiabat $V T^{3/2} = \mathrm{const}$ ($600/8^{2/3} = 150$). For photons $\gamma = 4/3$, so $V T^3 = \mathrm{const}$ gives $300\,\mathrm{K}$.
+      - value: 75
+        feedback: >-
+          $75\,\mathrm{K}$ assumes $VT = \mathrm{const}$. Photon-gas entropy scales as $VT^3$, so $T$ falls as $V^{-1/3}$, not $V^{-1}$.
+
+  # ---------------------------------------------------------------- OBJ-16.1-6: Einstein solid
+  - id: Q-16.1-einstein-half-theta
+    type: numeric
+    level: basic
+    qualitative: false
+    objectives: [OBJ-16.1-6]
+    prompt: >-
+      In the Einstein model of a solid, what is the heat capacity at $T = \theta_E / 2$, in units of the Dulong–Petit value $3N\kB$?
+    answer: 0.724
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      With $x = \theta_E / T = 2$, $C/(3N\kB) = x^2 e^x / (e^x - 1)^2 = 4 e^2 / (e^2 - 1)^2 = 0.724$. Even at half the Einstein temperature, the solid still retains nearly three-quarters of its classical heat capacity.
+    wrongFeedback: >-
+      Substitute $x = \theta_E / T = 2$ into $C/(3N\kB) = x^2 e^x / (e^x - 1)^2$.
+    commonWrong:
+      - value: 0.541
+        feedback: >-
+          $0.541$ is $x^2 e^{-x} = 4e^{-2}$, the low-temperature asymptotic approximation, used outside its domain ($x = 2$ is not yet large enough to drop the $-1$ in $e^x - 1$).
+      - value: 1
+        feedback: >-
+          $1$ is the high-temperature Dulong–Petit limit ($T \gg \theta_E$). At $T = \theta_E/2$, quantization has already reduced $C$ to $0.724$ of $3N\kB$.
+
+  - id: Q-16.1-einstein-zero-point-myth
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-16.1-6]
+    prompt: >-
+      As an Einstein crystal is cooled far below $\theta_E$, its heat capacity drops rapidly toward zero. Which statement accurately describes what is happening to the atoms?
+    choices:
+      - text: >-
+          The atoms never stop moving — each mode retains its zero-point energy $\tfrac12\hbar\omega_E$ — but thermal fluctuations of size $\kB T \ll \hbar\omega_E$ can almost never afford a whole vibrational quantum, so the crystal cannot absorb small increments of heat.
+        correct: true
+        feedback: >-
+          Right. Freeze-out is a **price** barrier, not stillness. Heat capacity measures $\partial U/\partial T$, the ability to accept energy when warmed slightly, and a gapped oscillator with $\hbar\omega_E \gg \kB T$ rejects almost every thermal offer.
+      - text: >-
+          The atoms gradually slow down until they sit completely motionless at their lattice sites, leaving no motion left to store heat.
+        feedback: >-
+          Quantum oscillators never sit motionless: even at $T = 0$ every mode retains $\tfrac12\hbar\omega_E$ of zero-point motion. What vanishes is the probability of jumping up by a full quantum $\hbar\omega_E$.
+        misconception: MC-cold-solid-motion-stops
+      - text: >-
+          Because $C \to 0$ as $T \to 0$, the Einstein model reproduces the measured low-temperature heat capacity of any insulating crystal once $\theta_E$ is tuned.
+        feedback: >-
+          Vanishing as $T \to 0$ is not enough: Einstein vanishes **exponentially** ($x^2 e^{-x}$), whereas real crystals vanish as a power law $T^3$ because of low-frequency acoustic phonons.
+        misconception: MC-einstein-fits-low-t
+      - text: >-
+          The number of atoms participating in the solid drops exponentially as it cools.
+        feedback: >-
+          Every atom remains in the crystal with all $3$ spatial coordinates; what drops is the thermal occupancy $\langle n\rangle$ of each oscillator's excited states.
+
+  - id: Q-16.1-einstein-high-t-error
+    type: numeric
+    level: mid
+    qualitative: false
+    objectives: [OBJ-16.1-6]
+    prompt: >-
+      Compute the exact Einstein heat capacity ratio $C/(3N\kB) = x^2 e^x / (e^x - 1)^2$ at $T = \theta_E$ (where $x = 1$).
+    answer: 0.921
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      At $x = 1$, $C/(3N\kB) = e / (e - 1)^2 = 2.7183 / 2.9525 = 0.921$ (already within $8\%$ of Dulong–Petit, and close to the high-$T$ series $1 - 1/12 = 0.917$).
+    wrongFeedback: >-
+      Evaluate $x^2 e^x / (e^x - 1)^2$ at $x = 1$, i.e. $e/(e - 1)^2$.
+    commonWrong:
+      - value: 0.582
+        feedback: >-
+          $0.582 = 1/(e - 1)$ is the mean **energy** ratio $\langle E\rangle/(\kB T)$, not the **heat capacity** $\partial\langle E\rangle/\partial(\kB T) = x^2 e^x/(e^x - 1)^2 = 0.921$.
+      - value: 0.368
+        feedback: >-
+          $0.368 = e^{-1}$ is the low-$T$ approximation $x^2 e^{-x}$, which is far too crude at $x = 1$.
+      - value: 1
+        feedback: >-
+          $1$ is the classical Dulong–Petit value; at $T = \theta_E$ quantization still lowers $C$ by about $8\%$.
+
+  - id: Q-16.1-einstein-diamond-room-t
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-16.1-6]
+    prompt: >-
+      At room temperature ($300\,\mathrm{K}$), silver and lead already have molar heat capacities near the Dulong–Petit value $3R \approx 24.9\,\mathrm{J/(mol\cdot K)}$, whereas diamond has only $6.1\,\mathrm{J/(mol\cdot K)}$. How does the Einstein model explain diamond's low room-temperature heat capacity?
+    choices:
+      - text: >-
+          Diamond's light carbon atoms and stiff covalent bonds give a very high vibrational frequency ($\theta_E \approx 1300\,\mathrm{K} \gg 300\,\mathrm{K}$), so most vibrational quanta cost several $\kB T$ and are frozen out at room temperature.
+        correct: true
+        feedback: >-
+          Right. Oscillator frequency scales as $\sqrt{k/m}$: small atomic mass $m$ and stiff bonds $k$ push $\hbar\omega_E$ well above room-temperature $\kB T$, putting diamond deep in the quantum regime where silver and lead are already classical.
+      - text: >-
+          Carbon atoms in diamond are locked completely motionless by covalent bonds at $300\,\mathrm{K}$, so they cannot vibrate until heated above $1000\,\mathrm{K}$.
+        feedback: >-
+          Even at $T = 0$, diamond's atoms vibrate vigorously with large zero-point energy $\tfrac12\hbar\omega$ (in fact, higher $\omega$ means **larger** zero-point motion energy!). Room temperature simply cannot afford many thermal quanta above that ground state.
+        misconception: MC-cold-solid-motion-stops
+      - text: >-
+          Diamond is an electrical insulator, and the missing $18.8\,\mathrm{J/(mol\cdot K)}$ in silver and lead comes from conduction electrons.
+        feedback: >-
+          Conduction electrons in silver contribute only $\gamma T \approx 0.19\,\mathrm{J/(mol\cdot K)}$ at $300\,\mathrm{K}$ — less than $1\%$ of $3R$. Nearly all of silver's $25\,\mathrm{J/(mol\cdot K)}$ is lattice vibration.
+      - text: >-
+          Diamond has only one vibrational degree of freedom per atom instead of three.
+        feedback: >-
+          Every atom in a three-dimensional crystal has $3$ vibrational degrees of freedom; diamond approaches the exact same $3R$ limit once $T$ rises well above $\theta_D \approx 2230\,\mathrm{K}$.
+
+  # ---------------------------------------------------------------- OBJ-16.1-7: Debye solid & calorimetric data
+  - id: Q-16.1-cold-crystal-slope
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-16.1-7]
+    prompt: >-
+      The heat capacity of an insulating crystal, measured below $10\,\mathrm{K}$, falls with a log–log slope of $3$. Which model survives, and why does $C$ fall at all?
+    choices:
+      - text: >-
+          Debye — the crystal has sound modes of arbitrarily low frequency whose quanta remain affordable; as $T$ falls, fewer modes (roughly $V(\kB T/(\hbar c_s))^3$ of them) can accept energy, so $C$ falls as $T^3$.
+        correct: true
+        feedback: >-
+          Right. Debye's acoustic spectrum always contains long-wavelength modes with $\hbar\omega < \kB T$, and counting those affordable modes in three dimensions gives $T^3$ — the exact same geometry that gives $n \propto T^3$ for cavity photons. $C$ falls because modes drop out one by one as quanta become unaffordable, while atoms keep their zero-point motion.
+      - text: >-
+          Einstein — both models predict $C \to 0$ as $T \to 0$, so either fits the data.
+        feedback: >-
+          Both vanish, but **how** they vanish separates them sharply: Einstein falls as $x^2 e^{-x}$, exponentially faster than any power law (its log–log slope is not constant and reaches nearly $20$ between $\theta/40$ and $\theta/10$). A constant slope of $3$ selects Debye.
+        misconception: MC-einstein-fits-low-t
+      - text: >-
+          Neither — the atoms are frozen still at low temperature, so no energy can be stored and $C$ drops to zero abruptly.
+        feedback: >-
+          Cold atoms never stop moving: every oscillator keeps its zero-point energy $\tfrac12\hbar\omega$ at $T = 0$. Moreover, $C$ falls smoothly as $T^3$, not abruptly, because fewer modes can afford a full quantum.
+        misconception: MC-cold-solid-motion-stops
+      - text: >-
+          Einstein, provided $\theta_E$ is chosen small enough to match the $10\,\mathrm{K}$ point.
+        feedback: >-
+          Lowering $\theta_E$ only delays the exponential collapse; below about $\theta_E/5$ the Einstein curve still plunges exponentially. No single frequency can produce a $T^3$ power law.
+        misconception: MC-einstein-fits-low-t
+
+  - id: Q-16.1-debye-halve-temp
+    type: numeric
+    level: mid
+    qualitative: false
+    objectives: [OBJ-16.1-7]
+    prompt: >-
+      An insulating crystal sits well inside its low-temperature Debye regime ($T \ll \theta_D$). If its absolute temperature is cut in half, by what factor $C(T)/C(T/2)$ does its heat capacity decrease?
+    answer: 8
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      In the Debye $T^3$ regime, $C = \frac{12\pi^4}{5} N\kB (T/\theta_D)^3 \propto T^3$, so halving $T$ reduces $C$ by a factor of $2^3 = 8$.
+    wrongFeedback: >-
+      Use Debye's low-temperature law $C \propto T^3$: evaluate $T^3 / (T/2)^3$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          Linear scaling ($C \propto T$) describes conduction electrons in a metal ($\gamma T$), not the acoustic phonon lattice of an insulator ($C \propto T^3$).
+      - value: 4
+        feedback: >-
+          $2^2 = 4$ would correspond to a two-dimensional solid ($C \propto T^2$). A three-dimensional crystal obeys $C \propto T^3$, giving a factor of $8$.
+      - value: 16
+        feedback: >-
+          $2^4 = 16$ is the Stefan–Boltzmann factor for radiation energy ($u \propto T^4$), whereas heat capacity is the **derivative** $\partial U/\partial T \propto T^3$ (factor $8$).
+
+  - id: Q-16.1-silver-4k-total
+    type: numeric
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-16.1-7]
+    prompt: >-
+      Pure silver has low-temperature Debye temperature $\theta_D = 226\,\mathrm{K}$ and electronic Sommerfeld coefficient $\gamma = 0.641\,\mathrm{mJ/(mol\cdot K^2)}$. Using $C = \gamma T + \frac{12\pi^4}{5} R (T/\theta_D)^3$ with $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, compute silver's total molar heat capacity at $T = 4.0\,\mathrm{K}$, in $\mathrm{J/(mol\cdot K)}$.
+    answer: 0.0133
+    unit: J/(mol·K)
+    tolerance: 0.03
+    correctFeedback: >-
+      Lattice term: $\frac{12\pi^4}{5}(8.3145)(4/226)^3 = 1943.8 \times 5.544 \times 10^{-6} = 0.0108\,\mathrm{J/(mol\cdot K)}$. Electronic term: $(0.641 \times 10^{-3})(4) = 0.00256\,\mathrm{J/(mol\cdot K)}$. Total: $0.0133\,\mathrm{J/(mol\cdot K)}$ (matching NIST's measured $0.0134\,\mathrm{J/(mol\cdot K)}$).
+    wrongFeedback: >-
+      Add the electronic term $\gamma T$ (converting $\mathrm{mJ}$ to $\mathrm{J}$) and the Debye lattice term $\frac{12\pi^4}{5} R (T/\theta_D)^3$ at $T = 4.0\,\mathrm{K}$.
+    commonWrong:
+      - value: 0.0108
+        feedback: >-
+          $0.0108\,\mathrm{J/(mol\cdot K)}$ is the lattice $T^3$ contribution alone; in a metal at $4\,\mathrm{K}$, conduction electrons already add another $0.00256\,\mathrm{J/(mol\cdot K)}$ (about $19\%$ of the total).
+      - value: 0.00256
+        feedback: >-
+          $0.00256\,\mathrm{J/(mol\cdot K)}$ is only the electronic term $\gamma T$. Add the Debye lattice term $0.0108\,\mathrm{J/(mol\cdot K)}$ to get $0.0133\,\mathrm{J/(mol\cdot K)}$.
+
+  - id: Q-16.1-silver-einstein-vs-debye-fit
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-16.1-7]
+    prompt: >-
+      Fitting NIST silver lattice heat capacity over $4$–$100\,\mathrm{K}$ by minimizing squared **fractional** residuals gives $\theta_D = 218.4\,\mathrm{K}$ (RMS $6.4\%$) for Debye versus $\theta_E = 122.7\,\mathrm{K}$ (RMS $55.3\%$) for Einstein. Why are fractional residuals used instead of absolute residuals?
+    choices:
+      - text: >-
+          Because $C$ spans three orders of magnitude from $0.011\,\mathrm{J/(mol\cdot K)}$ at $4\,\mathrm{K}$ to $20\,\mathrm{J/(mol\cdot K)}$ at $100\,\mathrm{K}$; fractional residuals weight every temperature decade equally and expose Einstein's exponential collapse at low $T$, whereas absolute residuals would effectively ignore every point below $20\,\mathrm{K}$.
+        correct: true
+        feedback: >-
+          Right. A $100\%$ error at $4\,\mathrm{K}$ is only $0.01\,\mathrm{J/(mol\cdot K)}$ in absolute terms — invisible next to a $1\%$ error ($0.2\,\mathrm{J/(mol\cdot K)}$) at $100\,\mathrm{K}$. Fractional residuals test whether a model gets the physics right across the entire temperature range.
+      - text: >-
+          Because Einstein actually matches silver accurately below $15\,\mathrm{K}$, and fractional residuals are needed to penalize its high-temperature error near $100\,\mathrm{K}$.
+        feedback: >-
+          The opposite is true: both models approach $3R$ smoothly at high temperature, while Einstein fails catastrophically **below** $15\,\mathrm{K}$ where its exponential decay misses silver's $T^3$ lattice law by orders of magnitude.
+        misconception: MC-einstein-fits-low-t
+      - text: >-
+          Because the Debye integral has no units, so it can only be compared with fractional residuals.
+        feedback: >-
+          Both models predict $C(T)$ in $\mathrm{J/(mol\cdot K)}$; the choice of fractional residuals is about equal weighting across decades of magnitude, not units.
+      - text: >-
+          Because minimizing fractional residuals forces $\theta_D$ and $\theta_E$ to equal each other.
+        feedback: >-
+          Even at high temperature they differ by $\theta_E/\theta_D = \sqrt{3/5} \approx 0.775$, and over $4$–$100\,\mathrm{K}$ the fractional fit pushes $\theta_E$ down to $122.7\,\mathrm{K}$ trying desperately to keep up with the cold data.
+
+  - id: Q-16.1-debye-cutoff-why
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-16.1-7, OBJ-16.1-2]
+    prompt: >-
+      Select **all** true statements comparing thermal cavity radiation (Planck) with lattice vibrations in a crystal (Debye).
+    choices:
+      - text: >-
+          Both count three-dimensional standing waves with density $g(\omega) \propto \omega^2$, which is why photon density $n$ and cold-solid heat capacity $C$ both scale as $T^3$.
+        correct: true
+        feedback: >-
+          Correct: the same three-dimensional mode counting $g(\omega) \propto \omega^2$ and Bose–Einstein thermal weighting underlie both $T^3$ laws.
+      - text: >-
+          A crystal of $N$ atoms has only $3N$ normal modes, so Debye enforces a finite upper cutoff $\omega_D$ that empty-cavity electromagnetic radiation does not have.
+        correct: true
+        feedback: >-
+          Correct: the atomic spacing sets a shortest possible lattice wavelength, capping the total mode count at $3N$, whereas electromagnetic waves in vacuum have no shortest wavelength.
+      - text: >-
+          Because of that $3N$ mode cap, Debye's heat capacity saturates at $3N\kB$ for $T \gg \theta_D$, whereas cavity radiation energy density keeps growing as $aT^4$ without bound.
+        correct: true
+        feedback: >-
+          Correct: once $T \gg \theta_D$, all $3N$ crystal modes reach classical equipartition $\kB T$ and no new modes remain to unlock; a cavity always has higher-frequency modes waiting to be excited.
+      - text: >-
+          At low temperature ($T \ll \theta_D$), choosing a smaller $\theta_E$ lets Einstein's single-frequency model reproduce Debye's $T^3$ power law.
+        feedback: >-
+          No single frequency can yield a $T^3$ power law: Einstein always collapses exponentially below $\theta_E/5$.
+        misconception: MC-einstein-fits-low-t
+      - text: >-
+          Both photons and phonons have $\mu = 0$ solely because they are massless particles.
+        feedback: >-
+          Zero chemical potential for both photons and phonons follows from **non-conservation** of quantum number (modes freely gain and lose quanta in thermal equilibrium), not from masslessness.
+        misconception: MC-photon-mu-zero-massless
