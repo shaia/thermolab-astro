@@ -1,0 +1,133 @@
+# Terms lesson 7.1 introduces. Hebrew spellings and reject lists follow ThermoLab's glossary/terms.yml.
+# Terms already defined by earlier lessons (state-function, inexact-differential, integrating-factor: 0.1;
+# heat, temperature, heat-capacity, isolated-system: 1.1; isotherm: 2.1; first-law, work, quasistatic,
+# adiabatic, isochoric, thermodynamic-cycle, reversible-process, irreversible-process, dissipation,
+# entropy: 5.1) are referenced via <Term> of those definitions.
+- id: second-law
+  term: { en: second law of thermodynamics, he: החוק השני של התרמודינמיקה }
+  definition:
+    en: The empirical law that restricts the direction of thermal processes and the conversion of heat into work, stated equivalently by Kelvin, by Clausius, or as $S_{\mathrm{gen}} \ge 0$ for every process.
+    he: החוק האמפירי המגביל את כיוונם של תהליכים תרמיים ואת המרת החום לעבודה, המנוסח באופן שקול בידי קלווין, בידי קלאוזיוס, או כ-$S_{\mathrm{gen}} \ge 0$ לכל תהליך.
+  lesson: '7.1'
+- id: kelvin-statement
+  term: { en: Kelvin statement, he: ניסוח קלווין }
+  definition:
+    en: No cyclic process can have as its sole result the complete conversion of heat drawn from a single reservoir into work.
+    he: שום תהליך מחזורי אינו יכול להביא כתוצאה יחידה להמרה מלאה של חום שנלקח ממאגר חום יחיד לעבודה.
+  lesson: '7.1'
+- id: clausius-statement
+  term: { en: Clausius statement, he: ניסוח קלאוזיוס }
+  definition:
+    en: No cyclic process can have as its sole result the transfer of heat from a colder body to a hotter one. Logically equivalent to the Kelvin statement.
+    he: שום תהליך מחזורי אינו יכול להביא כתוצאה יחידה להעברת חום מגוף קר יותר לגוף חם יותר. שקול לוגית לניסוח קלווין.
+  lesson: '7.1'
+- id: heat-engine
+  term: { en: heat engine, he: מנוע חום }
+  definition:
+    en: A working substance carried round a closed thermodynamic cycle between a hot reservoir and a cold one, absorbing heat $Q_h$, delivering net work $W_{\mathrm{out}} = Q_h - Q_c$, and rejecting heat $Q_c$.
+    he: חומר עבודה המובל סביב מחזור תרמודינמי סגור בין מאגר חום חם למאגר קר, קולט חום $Q_h$, מספק עבודה נטו $W_{\mathrm{out}} = Q_h - Q_c$, ופולט חום $Q_c$.
+  lesson: '7.1'
+- id: heat-reservoir
+  term: { en: heat reservoir, he: מאגר חום }
+  definition:
+    en: An idealised body so large that exchanging the heat of a cycle leaves its own temperature fixed, so every heat transfer is reversible from the reservoir's side with $\Delta S_{\mathrm{res}} = Q/T$.
+    he: גוף אידיאלי גדול כל כך שהחלפת החום של מחזור מותירה את הטמפרטורה שלו קבועה, ולכן כל העברת חום הפיכה מצדו של המאגר עם $\Delta S_{\mathrm{res}} = Q/T$.
+  lesson: '7.1'
+- id: efficiency
+  term: { en: efficiency, he: נצילות }
+  definition:
+    en: The fraction of heat absorbed from the hot reservoir that a heat engine delivers as net work per cycle, $\eta = W_{\mathrm{out}}/Q_h = 1 - Q_c/Q_h$.
+    he: החלק מן החום הנבלע מן המאגר החם שמנוע חום מספק כעבודה נטו בכל מחזור, $\eta = W_{\mathrm{out}}/Q_h = 1 - Q_c/Q_h$.
+  reject: ['יעילות']
+  lesson: '7.1'
+- id: carnot-cycle
+  term: { en: Carnot cycle, he: מחזור קרנו }
+  definition:
+    en: A reversible four-stroke cycle between two reservoirs consisting of a hot isothermal expansion, an adiabatic expansion, a cold isothermal compression, and an adiabatic compression back to the starting state.
+    he: מחזור הפיך בן ארבעה שלבים בין שני מאגרי חום, המורכב מהתפשטות איזותרמית חמה, התפשטות אדיאבטית, דחיסה איזותרמית קרה ודחיסה אדיאבטית חזרה למצב ההתחלתי.
+  lesson: '7.1'
+- id: carnot-theorem
+  term: { en: "Carnot's theorem", he: משפט קרנו }
+  definition:
+    en: No heat engine operating between two given reservoirs can be more efficient than a reversible engine between the same two, and all reversible engines between them share the same efficiency regardless of working substance.
+    he: שום מנוע חום הפועל בין שני מאגרים נתונים אינו יכול להיות נציל יותר ממנוע הפיך בין אותם שניים, ולכל המנועים ההפיכים ביניהם אותה נצילות בלי תלות בחומר העבודה.
+  lesson: '7.1'
+- id: carnot-efficiency
+  term: { en: Carnot efficiency, he: נצילות קרנו }
+  definition:
+    en: The upper bound on the efficiency of any heat engine between reservoirs at absolute temperatures $T_h$ and $T_c$, $\eta_{\mathrm{Carnot}} = 1 - T_c/T_h$, attained only by a reversible engine.
+    he: החסם העליון על הנצילות של כל מנוע חום בין מאגרים בטמפרטורות מוחלטות $T_h$ ו-$T_c$, $\eta_{\mathrm{Carnot}} = 1 - T_c/T_h$, המושג רק במנוע הפיך.
+  reject: ['יעילות קרנו']
+  lesson: '7.1'
+- id: thermodynamic-temperature
+  term: { en: thermodynamic temperature, he: טמפרטורה תרמודינמית }
+  definition:
+    en: Kelvin's substance-independent absolute temperature scale, defined by setting the temperature ratio $T_c/T_h$ of two reservoirs equal to the heat ratio $Q_c/Q_h$ of any reversible engine running between them.
+    he: סולם הטמפרטורה המוחלט של קלווין שאינו תלוי בשום חומר, המוגדר על ידי השוואת יחס הטמפרטורות $T_c/T_h$ של שני מאגרים ליחס החומים $Q_c/Q_h$ של כל מנוע הפיך הפועל ביניהם.
+  lesson: '7.1'
+- id: refrigerator
+  term: { en: refrigerator, he: מקרר }
+  definition:
+    en: A cyclic machine driven by work input $W$ to remove heat $Q_c$ from a cold reservoir and reject $Q_h = Q_c + W$ to a warmer one, rated by $\mathrm{COP}_{\mathrm{fridge}} = Q_c/W \le T_c/(T_h - T_c)$.
+    he: מכונה מחזורית המונעת בהשקעת עבודה $W$ כדי להוציא חום $Q_c$ ממאגר קר ולפלוט $Q_h = Q_c + W$ למאגר חם יותר, המדורגת לפי $\mathrm{COP}_{\mathrm{fridge}} = Q_c/W \le T_c/(T_h - T_c)$.
+  lesson: '7.1'
+- id: heat-pump
+  term: { en: heat pump, he: משאבת חום }
+  definition:
+    en: A reversed heat engine driven by work $W$ whose desired output is the heat $Q_h = Q_c + W$ delivered to the warm reservoir, rated by $\mathrm{COP}_{\mathrm{pump}} = Q_h/W = \mathrm{COP}_{\mathrm{fridge}} + 1 \le T_h/(T_h - T_c)$.
+    he: מנוע חום הפוך המונע בעבודה $W$ שהתפוקה הרצויה שלו היא החום $Q_h = Q_c + W$ הנמסר למאגר החם, ומדורג לפי $\mathrm{COP}_{\mathrm{pump}} = Q_h/W = \mathrm{COP}_{\mathrm{fridge}} + 1 \le T_h/(T_h - T_c)$.
+  lesson: '7.1'
+- id: coefficient-of-performance
+  term: { en: coefficient of performance, he: מקדם ביצועים }
+  definition:
+    en: The ratio of desired heat moved ($Q_c$ for a refrigerator, $Q_h$ for a heat pump) to the work $W$ consumed. Unlike efficiency, it measures heat moved rather than converted and routinely exceeds $1$.
+    he: היחס בין החום הרצוי המועבר ($Q_c$ למקרר, $Q_h$ למשאבת חום) לבין העבודה $W$ הנצרכת. בשונה מנצילות, הוא מודד העברת חום ולא המרה ולרוב גדול מ-$1$.
+  lesson: '7.1'
+- id: clausius-inequality
+  term: { en: Clausius inequality, he: אי-שוויון קלאוזיוס }
+  definition:
+    en: For any device carried round a closed cycle, $\oint \dbar Q / T_{\mathrm{res}} \le 0$, where $\dbar Q$ is heat into the device from a reservoir at $T_{\mathrm{res}}$; equality holds if and only if the cycle is reversible.
+    he: לכל מתקן העובר מחזור סגור מתקיים $\oint \dbar Q / T_{\mathrm{res}} \le 0$, כאשר $\dbar Q$ הוא החום הנכנס למתקן ממאגר בטמפרטורה $T_{\mathrm{res}}$; שוויון מתקיים אם ורק אם המחזור הפיך.
+  lesson: '7.1'
+- id: entropy-production
+  term: { en: entropy production, he: ייצור אנטרופיה }
+  definition:
+    en: The total entropy change of a system and every reservoir it touched, $S_{\mathrm{gen}} = \Delta S + \sum_i Q_i/T_i \ge 0$ (where $Q_i$ is heat received by reservoir $i$); zero for a reversible process, positive for an irreversible one.
+    he: השינוי הכולל באנטרופיה של מערכת ושל כל מאגר שנגעה בו, $S_{\mathrm{gen}} = \Delta S + \sum_i Q_i/T_i \ge 0$ (כאשר $Q_i$ הוא החום שקלט מאגר $i$); אפס בתהליך הפיך וחיובי בתהליך בלתי הפיך.
+  lesson: '7.1'
+- id: gouy-stodola-theorem
+  term: { en: Gouy–Stodola theorem, he: משפט גואי–סטודולה }
+  definition:
+    en: For a two-reservoir engine (or a system relaxing to a room at $T_c$), the work lost relative to a reversible device equals the entropy produced priced at the cold temperature, $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$.
+    he: במנוע בין שני מאגרים (או במערכת המגיעה לשיווי משקל עם חדר בטמפרטורה $T_c$), העבודה האבודה ביחס למתקן הפיך שווה לאנטרופיה המיוצרת כשהיא מתומחרת בטמפרטורה הקרה, $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$.
+  lesson: '7.1'
+- id: endoreversible
+  term: { en: endoreversible, he: אנדו-הפיך }
+  definition:
+    en: Internally reversible yet coupled to its reservoirs across finite temperature gaps so heat flows at a finite rate; every stroke is quasistatic, yet the cycle produces entropy at the two thermal contacts.
+    he: הפיך פנימית אך מצומד למאגרים שלו על פני הפרשי טמפרטורה סופיים כדי שחום יזרום בקצב סופי; כל שלב כמו-סטטי, ובכל זאת המחזור מייצר אנטרופיה בשני המגעים התרמיים.
+  lesson: '7.1'
+- id: curzon-ahlborn-efficiency
+  term: { en: Curzon–Ahlborn efficiency, he: נצילות קורזון–אלבורן }
+  definition:
+    en: The efficiency $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h}$ of an endoreversible engine operated to maximise power output rather than efficiency; not a universal bound, but a close match to real power plants.
+    he: הנצילות $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h}$ של מנוע אנדו-הפיך המופעל להשגת הספק מרבי ולא נצילות מרבית; אינה חסם אוניברסלי, אך קרובה מאוד לביצועי תחנות כוח ממשיות.
+  lesson: '7.1'
+- id: otto-cycle
+  term: { en: Otto cycle, he: מחזור אוטו }
+  definition:
+    en: The idealised four-stroke petrol-engine cycle of adiabatic compression, isochoric heating, adiabatic expansion, and isochoric exhaust, with efficiency $\eta_{\mathrm{Otto}} = 1 - r^{1-\gamma}$ for compression ratio $r$.
+    he: המחזור האידיאלי בן ארבע הפעימות של מנוע בנזין — דחיסה אדיאבטית, חימום איזוכורי, התפשטות אדיאבטית ופליטה איזוכורית — שנצילותו $\eta_{\mathrm{Otto}} = 1 - r^{1-\gamma}$ ליחס דחיסה $r$.
+  lesson: '7.1'
+- id: isentrope
+  term: { en: isentrope, he: איזנטרופה }
+  definition:
+    en: A curve of constant entropy ($\Delta S = 0$), realised by any reversible adiabatic process ($\dbar Q_{\mathrm{rev}} = 0$).
+    he: עקומה של אנטרופיה קבועה ($\Delta S = 0$), המתממשת בכל תהליך אדיאבטי הפיך ($\dbar Q_{\mathrm{rev}} = 0$).
+  lesson: '7.1'
+- id: regenerator
+  term: { en: regenerator, he: מחדש חום }
+  definition:
+    en: An internal thermal store with a graded temperature profile that absorbs heat from the working substance on one stroke and returns it at matching temperatures on the opposite stroke, letting cycles such as Stirling reach the Carnot bound.
+    he: מאגר חום פנימי בעל פרופיל טמפרטורה מדורג שקולט חום מחומר העבודה בשלב אחד ומחזיר אותו בטמפרטורות תואמות בשלב הנגדי, וכך מאפשר למחזורים כמו סטירלינג להגיע לחסם קרנו.
+  lesson: '7.1'
