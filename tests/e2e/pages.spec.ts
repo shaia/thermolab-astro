@@ -17,6 +17,7 @@ const PAGES = [
   'practice/ch5/', 'test/ch5/', 'summary/ch5/', 'workbook/5-1/',
   'practice/ch6/', 'test/ch6/', 'summary/ch6/', 'workbook/6-1/',
   'practice/ch15/', 'test/ch15/', 'summary/ch15/', 'workbook/15-1/',
+  'practice/ch17/', 'test/ch17/', 'summary/ch17/', 'workbook/17-1/',
   'me/', 'formulas/', 'glossary/', 'search/',
 ];
 
@@ -35,17 +36,25 @@ const errorsOf = (page: Page) => {
   return errors;
 };
 
+// Split PAGES into small chunks so adding modules never pushes a single test past the 30 s timeout
+// and Playwright can shard platform-page checks across CI workers.
+const PAGE_GROUPS: string[][] = [];
+for (let i = 0; i < PAGES.length; i += 4) PAGE_GROUPS.push(PAGES.slice(i, i + 4));
+
 for (const lang of ['en', 'he'] as const) {
-  test(`every platform page renders in ${lang}, fits the screen and links to its translation`, async ({ page }) => {
-    const errors = errorsOf(page);
-    for (const p of PAGES) {
-      await page.goto(`/${lang}/${p}`);
-      await expect(page.locator('html')).toHaveAttribute('lang', lang);
-      await expect(page.locator('.lang-switch')).toHaveAttribute('href', `/${lang === 'en' ? 'he' : 'en'}/${p}`);
-      expect(await overflow(page), p).toBe(0);
-    }
-    expect(errors).toEqual([]);
-  });
+  for (const group of PAGE_GROUPS) {
+    const label = group.length === 1 ? group[0] : `${group[0]} … ${group[group.length - 1]}`;
+    test(`platform pages (${label}) render in ${lang}, fit the screen and link to their translation`, async ({ page }) => {
+      const errors = errorsOf(page);
+      for (const p of group) {
+        await page.goto(`/${lang}/${p}`);
+        await expect(page.locator('html')).toHaveAttribute('lang', lang);
+        await expect(page.locator('.lang-switch')).toHaveAttribute('href', `/${lang === 'en' ? 'he' : 'en'}/${p}`);
+        expect.soft(await overflow(page), p).toBe(0);
+      }
+      expect(errors).toEqual([]);
+    });
+  }
 
   test(`the module test runs and reports, in ${lang}`, async ({ page }) => {
     await page.goto(`/${lang}/test/ch4/?seed=7`);
