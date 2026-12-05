@@ -1,0 +1,152 @@
+# Misconceptions lesson 9.1 is built to catch.
+# MC-equal-energy-equilibrium, MC-entropy-flow-is-production and MC-entropy-undefined-off-equilibrium
+# are ThermoLab's register entries for module 09 (assessment/misconceptions.yml).
+# The three additional entries target Gibbs-Duhem independence, convex-patch temperature sign,
+# and step-by-step monotonicity in finite microscopic runs.
+- id: MC-equal-energy-equilibrium
+  title:
+    en: Equilibrium means equal energies
+    he: שיווי משקל פירושו אנרגיות שוות
+  belief:
+    en: When two bodies of different sizes reach thermal equilibrium, they end up holding the same amount of internal energy.
+    he: כששני גופים בגדלים שונים מגיעים לשיווי משקל תרמי, הם מסיימים עם אותה כמות של אנרגיה פנימית.
+  truth:
+    en: >-
+      Thermal equilibrium maximises S_A(U_A) + S_B(U_B), which matches the slopes (∂S_A/∂U_A = ∂S_B/∂U_B), not the
+      energies themselves. Matching slopes means equal temperatures T_A = T_B. Two identical bodies happen to share
+      energy equally only by symmetry; a 1:10 pair of Einstein solids ends at equal temperature with 1/11 of the
+      energy in the smaller solid and 10/11 in the larger.
+    he: >-
+      שיווי משקל תרמי ממקסם את ⁦S_A(U_A) + S_B(U_B)⁩, מה שמשווה את השיפועים (⁦∂S_A/∂U_A = ∂S_B/∂U_B⁩), לא את
+      האנרגיות עצמן. השוואת שיפועים פירושה טמפרטורות שוות ⁦T_A = T_B⁩. שני גופים זהים חולקים אנרגיה בשווה רק
+      מסימטריה; זוג מוצקי איינשטיין ביחס ⁦1:10⁩ מסיים באותה טמפרטורה כש-⁦1/11⁩ מהאנרגיה בקטן ו-⁦10/11⁩ בגדול.
+  remedy:
+    lesson: '9.1'
+    anchor: equal-slopes
+    label:
+      en: Why slopes equalise, not energies
+      he: מדוע שיפועים משתווים ולא אנרגיות
+
+- id: MC-entropy-flow-is-production
+  title:
+    en: Entropy is produced whenever it flows
+    he: אנטרופיה מיוצרת בכל פעם שהיא זורמת
+  belief:
+    en: Any time entropy enters or leaves a body with heat, entropy has been created irreversibly; or if a body's entropy decreases, the second law is violated.
+    he: בכל פעם שאנטרופיה נכנסת לגוף או יוצאת ממנו עם חום, נוצרה אנטרופיה באופן בלתי הפיך; או שאם האנטרופיה של גוף יורדת, החוק השני מופר.
+  truth:
+    en: >-
+      Total entropy change splits into flow and generation: ΔS = S_flow + S_gen, with S_gen ≥ 0. During reversible
+      isothermal expansion a gas absorbs heat Q and entropy Q/T flows in while the bath loses Q/T, so flow is large
+      but S_gen = 0. Conversely, a hot body cooling in contact with a cold body has ΔS_hot < 0 while ΔS_cold > |ΔS_hot|,
+      producing S_gen = ΔS_hot + ΔS_cold > 0 in the crossing.
+    he: >-
+      השינוי הכולל באנטרופיה מתפצל לזרימה ולייצור: ⁦ΔS = S_flow + S_gen⁩, כאשר ⁦S_gen ≥ 0⁩. בהתפשטות איזותרמית
+      הפיכה גז קולט חום ⁦Q⁩ ואנטרופיה ⁦Q/T⁩ זורמת אליו בעוד האמבט מאבד ⁦Q/T⁩, כך שהזרימה גדולה אך ⁦S_gen = 0⁩.
+      להפך, לגוף חם המתקרר במגע עם גוף קר יש ⁦ΔS_hot < 0⁩ בעוד ⁦ΔS_cold > |ΔS_hot|⁩, ובמעבר נוצרת
+      ⁦S_gen = ΔS_hot + ΔS_cold > 0⁩.
+  remedy:
+    lesson: '9.1'
+    anchor: flow-vs-gen
+    label:
+      en: Entropy flow versus entropy production
+      he: זרימת אנטרופיה מול ייצור אנטרופיה
+
+- id: MC-entropy-undefined-off-equilibrium
+  title:
+    en: Irreversible processes have no well-defined ΔS
+    he: לתהליכים בלתי הפיכים אין ⁦ΔS⁩ מוגדר
+  belief:
+    en: Because free expansion passes through non-equilibrium states where S is not defined, the entropy change ΔS cannot be computed, or equals zero because Q = 0.
+    he: מכיוון שהתפשטות חופשית עוברת דרך מצבים שאינם בשיווי משקל שבהם ⁦S⁩ אינה מוגדרת, אי אפשר לחשב את ⁦ΔS⁩, או שהוא שווה לאפס כי ⁦Q = 0⁩.
+  truth:
+    en: >-
+      Entropy S(U, V, N) is a state function, so ΔS = S(final) − S(initial) depends only on the two equilibrium
+      endpoints, never on the path between them. Even though a gas leaking into a vacuum has Q = 0 and no intermediate
+      equilibrium curve, evaluating Sackur–Tetrode at the endpoints immediately gives ΔS = N k_B ln(V_2/V_1) > 0, and
+      all of it is produced internally (S_flow = 0, S_gen = ΔS).
+    he: >-
+      האנטרופיה ⁦S(U, V, N)⁩ היא פונקציית מצב, ולכן ⁦ΔS = S(final) − S(initial)⁩ תלוי רק בשני מצבי שיווי המשקל
+      שבקצוות, ולעולם לא במסלול שביניהם. אף שלגז הדולף לריק יש ⁦Q = 0⁩ ואין לו עקומת שיווי משקל ביניים, הצבת
+      מצבי הקצה במשוואת סאקור–טטרודה נותנת מיד ⁦ΔS = N k_B ln(V_2/V_1) > 0⁩, וכולו מיוצר פנימית (⁦S_flow = 0⁩,
+      ⁦S_gen = ΔS⁩).
+  remedy:
+    lesson: '9.1'
+    anchor: state-function-ds
+    label:
+      en: Free expansion from the fundamental relation
+      he: התפשטות חופשית מתוך היחס היסודי
+
+- id: MC-intensive-all-independent
+  title:
+    en: T, P and μ can all be chosen independently
+    he: אפשר לבחור את ⁦T⁩, ⁦P⁩ ו-⁦μ⁩ כולם בנפרד
+  belief:
+    en: Because a one-component system has three intensive variables (T, P, μ), an experimenter can set all three to arbitrary values at once.
+    he: מכיוון שלמערכת חד-רכיבית יש שלושה משתנים אינטנסיביים (⁦T⁩, ⁦P⁩, ⁦μ⁩), אפשר לקבוע את שלושתם לערכים שרירותיים בו-זמנית.
+  truth:
+    en: >-
+      Extensivity forces the Euler relation U = TS − PV + μN, and differentiating it yields the Gibbs–Duhem relation
+      S dT − V dP + N dμ = 0. Therefore dμ is fixed by dT and dP: a single one-component phase has only two independent
+      intensive variables, not three. That is why equalising T and P across a wall separating identical ideal gases
+      automatically equalises μ as well.
+    he: >-
+      אקסטנסיביות כופה את יחס אוילר ⁦U = TS − PV + μN⁩, וגזירתו נותנת את יחס גיבס–דוהם ⁦S dT − V dP + N dμ = 0⁩.
+      לכן ⁦dμ⁩ נקבע על ידי ⁦dT⁩ ו-⁦dP⁩: לפאזה יחידה של רכיב אחד יש רק שני משתנים אינטנסיביים בלתי תלויים, לא שלושה.
+      משום כך השוואת ⁦T⁩ ו-⁦P⁩ משני צידי דופן המפרידה גזים אידיאליים זהים משווה אוטומטית גם את ⁦μ⁩.
+  remedy:
+    lesson: '9.1'
+    anchor: gibbs-duhem
+    label:
+      en: Euler and Gibbs–Duhem from extensivity
+      he: אוילר וגיבס–דוהם מתוך אקסטנסיביות
+
+- id: MC-convex-negative-t
+  title:
+    en: Convex S(U) means negative temperature
+    he: ⁦S(U)⁩ קמורה פירושה טמפרטורה שלילית
+  belief:
+    en: If the graph of S(U) bends upward (convex, ∂²S/∂U² > 0), the system has a negative absolute temperature T < 0.
+    he: אם הגרף של ⁦S(U)⁩ מתכופף כלפי מעלה (קמור, ⁦∂²S/∂U² > 0⁩), למערכת יש טמפרטורה מוחלטת שלילית ⁦T < 0⁩.
+  truth:
+    en: >-
+      The sign of T is set by the first derivative 1/T = ∂S/∂U, not the second. The curvature ∂²S/∂U² = −1/(T² C_V)
+      fixes the sign of the heat capacity C_V: a convex patch has ∂²S/∂U² > 0 and therefore negative heat capacity
+      C_V < 0 while T stays positive. A bound star radiates energy and grows hotter (T > 0, C < 0), making thermal
+      contact unstable.
+    he: >-
+      סימנה של ⁦T⁩ נקבע על ידי הנגזרת הראשונה ⁦1/T = ∂S/∂U⁩, לא השנייה. העקמומיות ⁦∂²S/∂U² = −1/(T² C_V)⁩ קובעת
+      את סימנו של קיבול החום ⁦C_V⁩: בטלאי קמור מתקיים ⁦∂²S/∂U² > 0⁩ ולכן קיבול חום שלילי ⁦C_V < 0⁩ בעוד ⁦T⁩
+      נשארת חיובית. כוכב קשור פולט אנרגיה ומתחמם (⁦T > 0⁩, ⁦C < 0⁩), מה שהופך מגע תרמי לבלתי יציב.
+  remedy:
+    lesson: '9.1'
+    anchor: concavity-star
+    label:
+      en: Concavity, heat capacity, and a star
+      he: קעירות, קיבול חום וכוכב
+
+- id: MC-ledger-never-dips
+  title:
+    en: Total entropy can never step down in a finite system
+    he: האנטרופיה הכוללת לעולם אינה יכולה לרדת במערכת סופית
+  belief:
+    en: The second law forbids the total entropy of two finite solids from decreasing on even a single microscopic step.
+    he: החוק השני אוסר על האנטרופיה הכוללת של שני מוצקים סופיים לרדת אפילו בצעד מיקרוסקופי בודד.
+  truth:
+    en: >-
+      In a finite microscopic simulation (300 and 100 oscillators), the exact combinatorial entropy S_A + S_B rises by
+      about 15.27 k_B overall, yet steps down on roughly 18% of individual hops whenever a quantum happens to jump from
+      the colder solid to the hotter one (by at most ~0.01 k_B per step, ~0.09 k_B drawdown). The second law is a
+      statistical law of overwhelming probability that becomes sharp in the thermodynamic limit, not a microscopic veto
+      on every single jump.
+    he: >-
+      בסימולציה מיקרוסקופית סופית (⁦300⁩ ו-⁦100⁩ מתנדים), האנטרופיה הקומבינטורית המדויקת ⁦S_A + S_B⁩ עולה בסך
+      הכול בכ-⁦15.27 k_B⁩, אך יורדת בכ-⁦18%⁩ מהצעדים הבודדים בכל פעם שקוונט קופץ באקראי מהמוצק הקר אל החם (בעד
+      כ-⁦0.01 k_B⁩ לצעד, ונסיגה מרבית של כ-⁦0.09 k_B⁩). החוק השני הוא חוק סטטיסטי של הסתברות מוחצת המתחדד בגבול
+      התרמודינמי, לא וטו מיקרוסקופי על כל קפיצה בודדת.
+  remedy:
+    lesson: '9.1'
+    anchor: ledger-dips
+    label:
+      en: The exact entropy ledger of quantum exchange
+      he: מאזן האנטרופיה המדויק של החלפת קוונטים

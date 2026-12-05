@@ -557,7 +557,68 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),
+  {
+    n: 9,
+    part: 'thermodynamics',
+    title: { en: 'The fundamental relation', he: 'היחס היסודי' },
+    lessons: [
+      {
+        id: '9.1',
+        title: { en: 'Why temperatures, not energies? The fundamental relation', he: 'מדוע טמפרטורות ולא אנרגיות? היחס היסודי' },
+        objectives: [
+          {
+            id: 'OBJ-9.1-1',
+            text: {
+              en: 'State the entropy postulates (S is extensive and additive, increasing in U, concave, and maximised over unconstrained variables at equilibrium), classify them as model assumptions, and explain how both Clausius and Boltzmann entropies satisfy them.',
+              he: `לנסח את הנחות היסוד של האנטרופיה (${f('S')} אקסטנסיבית ואדיטיבית, עולה עם ${f('U')}, קעורה, ומקסימלית ביחס למשתנים שאינם מאולצים בשיווי משקל), לסווג אותן כהנחות מודל, ולהסביר כיצד אנטרופיית קלאוזיוס ואנטרופיית בולצמן מקיימות אותן.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-2',
+            text: {
+              en: 'Define temperature, pressure and chemical potential as slopes of the entropy surface — 1/T = (∂S/∂U)_{V,N}, P/T = (∂S/∂V)_{U,N}, −μ/T = (∂S/∂N)_{U,V} — and extract them numerically from a tabulated S(U, V, N).',
+              he: `להגדיר טמפרטורה, לחץ ופוטנציאל כימי כשיפועים של משטח האנטרופיה — ${f('1/T = (∂S/∂U)_{V,N}')}, ${f('P/T = (∂S/∂V)_{U,N}')}, ${f('−μ/T = (∂S/∂N)_{U,V}')} — ולחלץ אותם נומרית מתוך ${f('S(U, V, N)')} הנתונה בטבלה.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-3',
+            text: {
+              en: 'Derive the equal-slope equilibrium conditions by maximising S_tot under U_A + U_B = const (and the volume and particle counterparts), predict flow directions from slope inequalities, and explain why temperatures equalise while energies generally do not.',
+              he: `לגזור את תנאי שיווי המשקל של שיפועים שווים על ידי מקסום ${f('S_tot')} תחת ${f('U_A + U_B = const')} (ואת הגרסאות עבור ${f('V')} ו-${f('N')}), לחזות כיווני זרימה מתוך אי-שוויונות בין שיפועים, ולהסביר מדוע טמפרטורות משתוות בעוד שאנרגיות בדרך כלל אינן משתוות.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-4',
+            text: {
+              en: 'Derive the Euler relation U = T S − P V + μ N from extensivity alone, and from it the Gibbs–Duhem relation S dT − V dP + N dμ = 0.',
+              he: `לגזור את יחס אוילר ${f('U = T S − P V + μ N')} מאקסטנסיביות בלבד, וממנו את יחס גיבס–דוהם ${f('S dT − V dP + N dμ = 0')}.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-5',
+            text: {
+              en: 'Connect concavity of S to stability — C_V ≥ 0 and κ_T ≥ 0 — and describe the runaway that a convex patch allows.',
+              he: `לקשר את הקעירות של ${f('S')} ליציבות — ${f('C_V ≥ 0')} ו-${f('κ_T ≥ 0')} — ולתאר את הבריחה שטלאי קמור היה מאפשר.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-6',
+            text: {
+              en: 'Compute entropy produced in thermal contact across a finite temperature difference, ΔS_tot = C_A ln(T_eq/T_A0) + C_B ln(T_eq/T_B0) > 0, and in free expansion, ΔS = N k_B ln(V_2/V_1), distinguishing entropy that flows from entropy that is produced.',
+              he: `לחשב את ייצור האנטרופיה במגע תרמי על פני הפרש טמפרטורות סופי, ${f('ΔS_tot = C_A ln(T_eq/T_A0) + C_B ln(T_eq/T_B0) > 0')}, ובהתפשטות חופשית, ${f('ΔS = N k_B ln(V_2/V_1)')}, ולהבחין בין אנטרופיה הזורמת לבין אנטרופיה המיוצרת.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-7',
+            text: {
+              en: 'Use the Einstein solid S(U, n) to predict the equilibrium energy partition between unequal solids, test it against the quantum-exchange simulation of lesson 1.1 with an exact entropy ledger, and state what the ledger’s rise does and does not prove.',
+              he: `להשתמש ב-${f('S(U, n)')} של מוצק איינשטיין כדי לחזות את חלוקת האנרגיה בשיווי משקל בין מוצקים שאינם שווים בגודלם, לבדוק אותה מול סימולציית החלפת הקוונטים של שיעור 1.1 באמצעות מאזן אנטרופיה מדויק, ולנסח מה עליית המאזן מוכיחה ומה אינה מוכיחה.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   {
     n: 10,
     part: 'thermodynamics',

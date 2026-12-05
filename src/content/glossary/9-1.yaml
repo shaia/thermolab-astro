@@ -1,0 +1,140 @@
+# Terms lesson 9.1 introduces. Every id is disjoint from lessons 0.1–8.1 and 15.1.
+- id: fundamental-relation
+  term: { en: fundamental relation, he: יחס יסודי }
+  definition:
+    en: "A single function $S(U, V, N)$ (or equivalently $U(S, V, N)$) that encodes every equilibrium thermodynamic property of a system: its slopes give the equations of state and its constrained maxima give every equilibrium."
+    he: "פונקציה אחת $S(U, V, N)$ (או באופן שקול $U(S, V, N)$) המכילה את כל תכונות שיווי המשקל התרמודינמיות של המערכת: שיפועיה נותנים את משוואות המצב והמקסימום שלה תחת אילוצים קובע כל מצב שיווי משקל."
+  lesson: '9.1'
+
+- id: entropy-postulates
+  term: { en: entropy postulates, he: הנחות היסוד של האנטרופיה }
+  definition:
+    en: "The four model assumptions on $S(U, V, N)$: additivity and extensivity, monotonic increase in $U$, concavity, and maximisation over unconstrained internal variables at equilibrium."
+    he: "ארבע הנחות המודל על $S(U, V, N)$: אדיטיביות ואקסטנסיביות, עלייה מונוטונית עם $U$, קעירות, ומקסום ביחס למשתנים פנימיים חופשיים בשיווי משקל."
+  lesson: '9.1'
+
+- id: chemical-potential
+  term: { en: chemical potential, he: פוטנציאל כימי }
+  definition:
+    en: "The intensive variable conjugate to particle number, defined by $-\\mu/T = (\\partial S/\\partial N)_{U,V}$ (or $\\mu = (\\partial U/\\partial N)_{S,V}$). Particles flow spontaneously from higher $\\mu/T$ to lower $\\mu/T$."
+    he: "המשתנה האינטנסיבי הצמוד למספר החלקיקים, המוגדר על ידי $-\\mu/T = (\\partial S/\\partial N)_{U,V}$ (או $\\mu = (\\partial U/\\partial N)_{S,V}$). חלקיקים זורמים ספונטנית מ-$\\mu/T$ גבוה ל-$\\mu/T$ נמוך."
+  lesson: '9.1'
+
+- id: sackur-tetrode
+  term: { en: Sackur–Tetrode equation, he: משוואת סאקור–טטרודה }
+  definition:
+    en: "The fundamental relation of a dilute monatomic classical ideal gas, $S(U, V, N) = N\\kB\\left[\\ln\\!\\left((V/N)(4\\pi m U/(3 N h^2))^{3/2}\\right) + \\tfrac{5}{2}\\right]$, which depends on Planck's constant $h$."
+    he: "היחס היסודי של גז אידיאלי חד-אטומי קלאסי דליל, $S(U, V, N) = N\\kB\\left[\\ln\\!\\left((V/N)(4\\pi m U/(3 N h^2))^{3/2}\\right) + \\tfrac{5}{2}\\right]$, התלוי בקבוע פלנק $h$."
+  lesson: '9.1'
+
+- id: euler-relation
+  term: { en: Euler relation, he: יחס אוילר }
+  definition:
+    en: "The exact algebraic identity $U = T S - P V + \\mu N$ (or $S = (1/T)U + (P/T)V - (\\mu/T)N$) forced solely by first-degree homogeneity of $S(U, V, N)$."
+    he: "הזהות האלגברית המדויקת $U = T S - P V + \\mu N$ (או $S = (1/T)U + (P/T)V - (\\mu/T)N$) הנובעת אך ורק מהומוגניות ממעלה ראשונה של $S(U, V, N)$."
+  lesson: '9.1'
+
+- id: gibbs-duhem
+  term: { en: Gibbs–Duhem relation, he: יחס גיבס–דוהם }
+  definition:
+    en: "The constraint $S\\,\\mathrm{d}T - V\\,\\mathrm{d}P + N\\,\\mathrm{d}\\mu = 0$ obtained by differentiating the Euler relation and subtracting $\\mathrm{d}U = T\\,\\mathrm{d}S - P\\,\\mathrm{d}V + \\mu\\,\\mathrm{d}N$; it shows that $T$, $P$ and $\\mu$ cannot all vary independently."
+    he: "האילוץ $S\\,\\mathrm{d}T - V\\,\\mathrm{d}P + N\\,\\mathrm{d}\\mu = 0$ המתקבל מגזירת יחס אוילר וחיסור $\\mathrm{d}U = T\\,\\mathrm{d}S - P\\,\\mathrm{d}V + \\mu\\,\\mathrm{d}N$; הוא מראה ש-$T$, $P$ ו-$\\mu$ אינם יכולים להשתנות כולם באופן בלתי תלוי."
+  lesson: '9.1'
+
+- id: homogeneity-degree-one
+  term: { en: homogeneity of degree one, he: הומוגניות ממעלה ראשונה }
+  definition:
+    en: "The scaling property $S(\\lambda U, \\lambda V, \\lambda N) = \\lambda S(U, V, N)$ for any $\\lambda > 0$: the mathematical expression of extensivity."
+    he: "תכונת קנה המידה $S(\\lambda U, \\lambda V, \\lambda N) = \\lambda S(U, V, N)$ לכל $\\lambda > 0$: הביטוי המתמטי של אקסטנסיביות."
+  lesson: '9.1'
+
+- id: concavity
+  term: { en: concavity of entropy, he: קעירות האנטרופיה }
+  definition:
+    en: "The geometric condition that the chord connecting any two points on the graph of $S$ lies on or below the surface itself; locally, $\\partial^2 S/\\partial U^2 \\le 0$ and the Hessian of $S$ is negative semidefinite."
+    he: "התנאי הגאומטרי שהמיתר המחבר כל שתי נקודות על גרף $S$ נמצא על המשטח או מתחתיו; באופן מקומי, $\\partial^2 S/\\partial U^2 \\le 0$ ומטריצת ההסיאן של $S$ היא שלילית למחצה."
+  lesson: '9.1'
+
+- id: thermal-stability
+  term: { en: thermal stability, he: יציבות תרמית }
+  definition:
+    en: "The requirement $C_V \\ge 0$ (equivalently $(\\partial^2 S/\\partial U^2)_{V,N} \\le 0$), ensuring that a spontaneous energy fluctuation between identical pieces lowers total entropy and dies away."
+    he: "הדרישה $C_V \\ge 0$ (באופן שקול $(\\partial^2 S/\\partial U^2)_{V,N} \\le 0$), המבטיחה שתנודת אנרגיה ספונטנית בין שני חלקים זהים מנמיכה את האנטרופיה הכוללת ודועכת."
+  lesson: '9.1'
+
+- id: isothermal-compressibility
+  term: { en: isothermal compressibility, he: דחיסות איזותרמית }
+  definition:
+    en: "The fractional volume reduction per unit pressure increase at fixed temperature, $\\kappa_T = -(1/V)(\\partial V/\\partial P)_{T,N}$; for an ideal gas, $\\kappa_T = 1/P$."
+    he: "הירידה היחסית בנפח ליחידת עלייה בלחץ בטמפרטורה קבועה, $\\kappa_T = -(1/V)(\\partial V/\\partial P)_{T,N}$; עבור גז אידיאלי, $\\kappa_T = 1/P$."
+  lesson: '9.1'
+
+- id: mechanical-stability
+  term: { en: mechanical stability, he: יציבות מכנית }
+  definition:
+    en: "The requirement $\\kappa_T \\ge 0$, ensuring that squeezing a sample raises its pressure so density fluctuations restore rather than run away."
+    he: "הדרישה $\\kappa_T \\ge 0$, המבטיחה שדחיסת דגימה מעלה את לחצה כך שתנודות צפיפות מתקנות את עצמן במקום לברוח."
+  lesson: '9.1'
+
+- id: negative-heat-capacity
+  term: { en: negative heat capacity, he: קיבול חום שלילי }
+  definition:
+    en: "A property of a convex patch of $S(U)$ where losing energy raises the temperature ($\\mathrm{d}U/\\mathrm{d}T < 0$), realized in bound self-gravitating systems such as stars because gravity violates extensivity."
+    he: "תכונה של טלאי קמור ב-$S(U)$ שבו אובדן אנרגיה מעלה את הטמפרטורה ($\\mathrm{d}U/\\mathrm{d}T < 0$), המתקיימת במערכות קשורות בכבידה עצמית כמו כוכבים משום שהכבידה מפרה אקסטנסיביות."
+  lesson: '9.1'
+
+- id: virial-theorem
+  term: { en: virial theorem, he: משפט הוויריאל }
+  definition:
+    en: "For a bound self-gravitating classical gas, the relation $U = -K = -\\tfrac{3}{2} N\\kB T$, tying a star's negative total energy to its kinetic energy with opposite sign (with gravitational potential energy $U_{\\mathrm{grav}} = -2K$)."
+    he: "עבור גז קלאסי קשור בכבידה עצמית, היחס $U = -K = -\\tfrac{3}{2} N\\kB T$, הקושר את האנרגיה הכוללת השלילית של כוכב לאנרגיה הקינטית שלו בסימן הפוך."
+  lesson: '9.1'
+
+- id: entropy-flow
+  term: { en: entropy flow, he: זרימת אנטרופיה }
+  definition:
+    en: "Entropy carried across a system boundary with heat, $\\delta S_{\\mathrm{flow}} = \\dbar Q / T_{\\mathrm{b}}$; it can be positive, negative, or zero and is reversible when heat crosses at equal temperatures."
+    he: "אנטרופיה הנישאת דרך גבול המערכת עם חום, $\\delta S_{\\mathrm{flow}} = \\dbar Q / T_{\\mathrm{b}}$; היא יכולה להיות חיובית, שלילית או אפס, והיא הפיכה כשחום עובר בטמפרטורות שוות."
+  lesson: '9.1'
+
+- id: entropy-generation
+  term: { en: entropy generation, he: ייצור אנטרופיה }
+  definition:
+    en: "The strictly non-negative entropy created inside a system by irreversible processes, $S_{\\mathrm{gen}} = \\Delta S - S_{\\mathrm{flow}} \\ge 0$, vanishing if and only if the process is reversible."
+    he: "האנטרופיה האי-שלילית הנוצרת בתוך מערכת עקב תהליכים בלתי הפיכים, $S_{\\mathrm{gen}} = \\Delta S - S_{\\mathrm{flow}} \\ge 0$, המתאפסת אם ורק אם התהליך הפיך."
+  lesson: '9.1'
+
+- id: constraint-release
+  term: { en: constraint release, he: שחרור אילוץ }
+  definition:
+    en: "Allowing an internal wall in an isolated composite system to pass an extensive quantity ($U$, $V$, or $N$), after which the system moves to the partition that maximises $S_A + S_B$ over the newly permitted states."
+    he: "מתן אפשרות לדופן פנימית במערכת מורכבת מבודדת להעביר גודל אקסטנסיבי ($U$, $V$ או $N$), ולאחריו המערכת עוברת לחלוקה הממקסמת את $S_A + S_B$ על פני המצבים שהותרו."
+  lesson: '9.1'
+
+- id: entropy-ledger
+  term: { en: entropy ledger, he: מאזן אנטרופיה }
+  definition:
+    en: "A step-by-step record of the exact combinatorial total entropy $S_A + S_B$ of two simulated bodies during microscopic energy exchange, testing the maximum principle and revealing tiny downward fluctuations."
+    he: "רישום צעד אחר צעד של האנטרופיה הקומבינטורית המדויקת הכוללת $S_A + S_B$ של שני גופים בסימולציה במהלך החלפת אנרגיה מיקרוסקופית, הבודק את עקרון המקסימום וחושף ירידות זעירות."
+  lesson: '9.1'
+
+- id: adiabatic-piston
+  term: { en: adiabatic piston problem, he: בעיית הבוכנה האדיאבטית }
+  definition:
+    en: "An internal wall that can slide but cannot conduct heat; static entropy maximisation alone cannot fix its final state because damping and dissipation depend on the wall's dynamics."
+    he: "דופן פנימית שיכולה להחליק אך אינה מוליכה חום; מקסום אנטרופיה סטטי לבדו אינו יכול לקבוע את מצבה הסופי משום שהריסון והדיסיפציה תלויים בדינמיקה של הדופן."
+  lesson: '9.1'
+
+- id: energy-minimum-principle
+  term: { en: energy-minimum principle, he: עקרון מינימום האנרגיה }
+  definition:
+    en: "The dual of the entropy-maximum postulate: at fixed total entropy, equilibrium minimises the total energy $U(S, V, N)$ over unconstrained internal variables."
+    he: "העיקרון הדואלי להנחת מקסימום האנטרופיה: באנטרופיה כוללת קבועה, שיווי המשקל ממזער את האנרגיה הכוללת $U(S, V, N)$ ביחס למשתנים פנימיים חופשיים."
+  lesson: '9.1'
+
+- id: gibbs-phase-rule
+  term: { en: Gibbs phase rule, he: כלל הפאזות של גיבס }
+  definition:
+    en: "The count of independent intensive variables left free when phases coexist, forced by Gibbs–Duhem and equality of $T$, $P$ and $\\mu$: two for a single one-component phase, one along a boiling curve, and zero at a triple point."
+    he: "ספירת המשתנים האינטנסיביים הבלתי תלויים שנותרים חופשיים בדו-קיום פאזות, הנכפית על ידי גיבס–דוהם ושוויון $T$, $P$ ו-$\\mu$: שניים לפאזה יחידה של רכיב אחד, אחד לאורך עקומת רתיחה, ואפס בנקודה המשולשת."
+  lesson: '9.1'
