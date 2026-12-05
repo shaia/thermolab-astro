@@ -1,0 +1,56 @@
+---
+lang: he
+chapter: 10
+title: 'מודול 10 בעמוד אחד: פוטנציאלים תרמודינמיים'
+---
+
+## הרעיון הגדול
+
+יחס יסודי יחיד $U(S, V, N)$ כבר מכיל את כל תרמודינמיקת שיווי המשקל, ובכל זאת אף מעבדה אינה מחזיקה אנטרופיה קבועה. החלפת $S$ ב-$T$ בהצבה פשוטה משליכה מידע ($U(T, V) = \tfrac{3}{2}N\kB T$ אינה יכולה לשחזר את $P$). **התמרת לז'נדר** $g(p) = f(x) - px$ מחליפה משתנה בשיפוע שלו תוך שמירה על כל **מעטפת המשיקים**, ומייצרת שלושה **פוטנציאלים תרמודינמיים** שלמים באותה מידה המותאמים לבקרי המעבדה: **אנתלפיה** $H(S, P, N) = U + PV$, **אנרגיה חופשית של הלמהולץ** $F(T, V, N) = U - TS$, ו**אנרגיה חופשית של גיבס** $G(T, P, N) = U - TS + PV = \mu N$. הפעלת החוק השני על המערכת יחד עם מאגר אידיאלי הופכת את $\Delta S_{\mathrm{tot}} \ge 0$ ל-$\mathrm{d}F \le 0$ ב-$(T, V)$ קבועים ול-$\mathrm{d}G \le 0$ ב-$(T, P)$ קבועים — מה שמאפשר ל-$U$ *לעלות* בזמן ש-$F$ יורדת — וחוסמת את העבודה הניתנת להפקה ב-$-\Delta F$ (או ב-$-\Delta G$ עבור עבודה שאינה $PV$). דיוק ארבעת הדיפרנציאלים נותן ארבעה **יחסי מקסוול**, ההופכים מד-לחץ ומדחום (או גומייה על מד-כוח) למד אנטרופיה.
+
+## מה חייבים לזכור
+
+<Formula tex="g(p) = f(x) - p x \qquad p = f'(x) \qquad \mathrm{d}g = -x\,\mathrm{d}p" label="התמרת לז'נדר: מחליפה את ⁦x⁩ בשיפוע ⁦p = f'(x)⁩ בלי לאבד מידע כאשר ⁦f⁩ קמורה ממש או קעורה ממש" />
+
+<Formula tex="\begin{aligned} \mathrm{d}H &= T\,\mathrm{d}S + V\,\mathrm{d}P + \mu\,\mathrm{d}N & (H &= U + PV) \\ \mathrm{d}F &= -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N & (F &= U - TS) \\ \mathrm{d}G &= -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N & (G &= U - TS + PV = \mu N) \end{aligned}" label="שלוש התמרות לז'נדר של ⁦U(S, V, N)⁩ והדיפרנציאלים המדויקים שלהן" />
+
+<Formula tex="\left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial P}{\partial S}\right)_V \qquad \left(\frac{\partial T}{\partial P}\right)_S = \left(\frac{\partial V}{\partial S}\right)_P \qquad \left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V \qquad \left(\frac{\partial S}{\partial P}\right)_T = -\left(\frac{\partial V}{\partial T}\right)_P" label="ארבעת יחסי מקסוול מתוך סימטריית הנגזרות החלקיות השניות המעורבות" />
+
+<Formula tex="\Delta S_{\mathrm{tot}} = -\frac{\Delta F}{T} \ge 0 \qquad W_{\mathrm{out}} \le -\Delta F \qquad W_{\mathrm{other,out}} \le -\Delta G \qquad \Delta H = Q_P + W_{\mathrm{other}}" label="מינימום האנרגיה החופשית, עקרונות העבודה המרבית ומאזן האנתלפיה עם עבודה שאינה ⁦PV⁩" />
+
+<Formula tex="\Delta S = \int_{V_1}^{V_2}\left(\frac{\partial P}{\partial T}\right)_V\mathrm{d}V \qquad \left(\frac{\partial S}{\partial L}\right)_T = -\left(\frac{\partial f}{\partial T}\right)_L" label="מדידת אנטרופיה ממד-לחץ (משמאל) ומגומייה מקובעת (מימין)" />
+
+- **הצבה מול לז'נדר.** הצבת $T$ בתוך $U(S, V)$ מאבדת את $P$; רישום נקודות החיתוך של המשיקים $F(T) = U - TS$ שומר את כל המעטפת בכל מקום שבו $U(S)$ קמורה ממש ($C_V > 0$). ראו <LessonLink id="10.1" anchor="why-legendre">מדוע לז'נדר שומר את כל המידע</LessonLink>.
+- **להתאים את הפוטנציאל לאילוץ.** מבודדת $(U, V, N) \to S_{\max}$; קשיחה + אמבט $(T, V, N) \to F_{\min}$; שולחן פתוח $(T, P, N) \to G_{\min}$; חניקה מתמדת ומבודדת $\to H_{\mathrm{in}} = H_{\mathrm{out}}$. ראו <LessonLink id="10.1" anchor="four-potentials">ארבעת הפוטנציאלים</LessonLink> ו<LessonLink id="10.1" anchor="ex-10-1-6">בחירת פוטנציאל</LessonLink>.
+- **האנרגיה יכולה לעלות בזמן שהאנרגיה החופשית יורדת.** באמבט של $300\,\mathrm{K}$, התפשטות ארגון ואן דר ואלס דחוס מעלה את $U$ ב-$+282.3\,\mathrm{J}$ (על חשבון חום האמבט) בעוד $F$ יורדת ב-$-2763.0\,\mathrm{J}$ ו-$S_{\mathrm{tot}}$ עולה ב-$+9.210\,\mathrm{J\,K^{-1}}$. ראו <LessonLink id="10.1" anchor="free-energy-min">מזעור אנרגיה חופשית</LessonLink>.
+- **אנרגיה חופשית היא עבודה זמינה, לא אנרגיה אגורה.** לשני צילינדרים של $1\,\mathrm{mol}$ ארגון ב-$300\,\mathrm{K}$ ($1\,\mathrm{L}$ מול $10\,\mathrm{L}$) יש אותה $U$ בדיוק, ובכל זאת $F$ שלהם נבדלת ב-$RT\ln 10 = 5.74\,\mathrm{kJ}$ — עבודה המופקת בעזרת חום הנשאב מן החדר. ראו <LessonLink id="10.1" anchor="max-work">עבודה מרבית</LessonLink> ו<LessonLink id="10.1" anchor="ex-10-1-2">עבודה איזותרמית</LessonLink>.
+- **מבחן עקביות מקסוול.** זוג $(S, P)$ עקבי של ואן דר ואלס מוריד את פער הנגזרות הצולבות היחסי בקצב $O(h^2)$; זוג לא תואם של $S$ אידיאלי + $P$ ואן דר ואלס נתקע על $Nb/(2V - Nb) = 0.119$. ראו <LessonLink id="10.1" anchor="maxwell-relations">יחסי מקסוול</LessonLink>.
+- **אנטרופיה ממד-לחץ ומגומייה.** אינטגרציה של $(\partial P/\partial T)_V$ נותנת $\Delta S = R\ln[(V_2 - b_m)/(V_1 - b_m)]$ (בלי תלות ב-$a_m$); גומייה מקובעת נותנת $(\partial f/\partial T)_L = +5.79\,\mathrm{mN\,K^{-1}} \implies (\partial S/\partial L)_T < 0$, ומסבירה מדוע גומי מתוח מתחמם ומתכווץ בחימום ($85\%$ אנטרופי). ראו <LessonLink id="10.1" anchor="gauge-and-rubber">מד-לחץ וגומייה</LessonLink>.
+- **מאזן אנתלפיה וחניקה.** $\Delta H = Q_P$ מתקיים רק ב-$P$ קבוע עם $W_{\mathrm{other}} = 0$. באלקטרוליזה של מים ($\Delta H = 285.8$, $\Delta G = 237.1\,\mathrm{kJ}$), המתח $V_{\min} = 1.229\,\mathrm{V}$ קולט $48.7\,\mathrm{kJ}$ של חום ואילו $1.481\,\mathrm{V}$ דורש $Q = 0$. חניקת ארגון ואן דר ואלס מ-$50$ אל $1\,\mathrm{bar}$ משמרת את $H$, מקררת ב-$18.26\,\mathrm{K}$ ומעלה את $U$ ב-$+50\,\mathrm{J\,mol^{-1}}$. ראו <LessonLink id="10.1" anchor="enthalpy-books">אנתלפיה וחניקה</LessonLink> ו<LessonLink id="10.1" anchor="ex-10-1-5">פיצול מים</LessonLink>.
+- **שקע לא-קמור.** מתחת ל-$T_c$, בליטה לא-קמורה ב-$F(V)$ מקפלת את $G(P)$ לזנב-סנונית בן שלושה ענפים שהצטלבות ענפיו מסמנת דו-קיום נוזל–אדים. ראו <LessonLink id="10.1" anchor="legendre-dent">קיפול זנב-הסנונית</LessonLink>.
+
+## טעויות נפוצות
+
+- **לטעון ש"מערכות תמיד ממזערות את האנרגיה שלהן."** רק ב-$S$ קבועה (או ב-$T = 0$); במגע עם אמבט ב-$(T, V)$ קבועים, $F$ היא שמגיעה למינימום ו-$U$ יכולה לעלות (על חשבון חום מן האמבט). ראו <LessonLink id="10.1" anchor="free-energy-min">מזעור אנרגיה חופשית</LessonLink>.
+- **להתייחס לאנרגיה חופשית כאל אנרגיה אגורה.** שוויון ב-$U$ אינו אומר שוויון ב-$F$ או בעבודה שניתן להפיק; הפרשי אנטרופיה ב-$T$ קבועה יוצרים $T\,\Delta S$ של עבודה זמינה הנשאבת מן האמבט. ראו <LessonLink id="10.1" anchor="max-work">עבודה מרבית</LessonLink>.
+- **לכתוב $\Delta H = Q$ ללא תנאי.** $\Delta H = Q_P$ נכשל בכל פעם ש-$P$ משתנה או שקיימת עבודה שאינה $PV$ (כגון עבודה חשמלית בתא); השתמשו ב-$\Delta H = Q_P + W_{\mathrm{other}}$. ראו <LessonLink id="10.1" anchor="enthalpy-books">מאזן האנתלפיה</LessonLink>.
+- **להניח ש-$U(T, V)$ היא יחס יסודי.** הצבת $T$ במקום $S$ משליכה את מידע הנפח; רק פוטנציאל במשתנים ה*טבעיים* שלו הוא שלם. ראו <LessonLink id="10.1" anchor="why-legendre">מדוע לז'נדר עובד</LessonLink>.
+- **לחזות שגומייה מתוחה מתארכת בחימום.** משום ש-$(\partial S/\partial L)_T < 0$, יחס מקסוול כופה $(\partial f/\partial T)_L > 0$, כך שגומי מחומם מושך חזק יותר ו*מתכווץ*. ראו <LessonLink id="10.1" anchor="verify-rubber">אלסטיות של גומי</LessonLink>.
+- **להניח שהתמרות לז'נדר הן תמיד חד-ערכיות.** ללא קמירות ממש (למשל $F(V)$ של ואן דר ואלס מתחת ל-$T_c$), שיפוע אחד מציין שלוש נקודות ו-$G(P)$ מתקפלת לזנב-סנונית. ראו <LessonLink id="10.1" anchor="legendre-dent">קיפול זנב-הסנונית</LessonLink>.
+
+## איך פותרים
+
+1. **מזהים מה מוחזק קבוע.** בוחרים את הפוטנציאל שמשתניו הטבעיים תואמים: $(U, V, N) \to S$; $(T, V, N) \to F$; $(T, P, N) \to G$; חניקה מתמדת $\to H$.
+2. **כותבים את הדיפרנציאל המדויק.** לעולם אל תשננו יחסי מקסוול בעיוורון: קראו את הנגזרות המעורבות ישירות מתוך $\mathrm{d}U, \mathrm{d}H, \mathrm{d}F, \mathrm{d}G$ (או $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$ עבור גומייה).
+3. **עוקבים בקפידה אחר הסימנים.** בדקו את סימני מקסוול מול גז אידיאלי: $(\partial S/\partial V)_T = N\kB/V > 0$, $(\partial S/\partial P)_T = -N\kB/P < 0$.
+4. **מפרידים עבודת $P\,\mathrm{d}V$ מ-$W_{\mathrm{other}}$.** ב-$P$ קבוע, $\Delta H = Q_P + W_{\mathrm{other}}$; ב-$T, P$ קבועים, $W_{\mathrm{other,in}} \ge \Delta G$ (עבור תאים אלקטרוכימיים, $W_{\mathrm{el}} = z F_{\mathrm{Far}} V$).
+5. **מחשבים $\Delta S$ איזותרמי ממשוואת מצב.** גוזרים את $P(T, V)$ לפי $T$ ב-$V$ קבוע ומבצעים אינטגרציה $\int (\partial P/\partial T)_V\,\mathrm{d}V$.
+6. **בודקים גבולות ויחידות.** משאיפים $b_m \to 0$ או $a_m \to 0$ כדי לשחזר תוצאות של גז אידיאלי; משאיפים $V_2 \to V_1$ או $\Delta T \to 0$ כדי לוודא ש-$\Delta S, \Delta F, \Delta H \to 0$; מוודאים ש-$[TS] = [PV] = [F_{\mathrm{Far}} V] = \mathrm{J}$.
+
+## רשימת בדיקה לפני מבחן
+
+- לבנות את $H, F, G$ כהתמרות לז'נדר של $U(S, V, N)$, לכתוב את כל ארבעת הדיפרנציאלים, ולהסביר גאומטרית מדוע קמירות הופכת את מעטפת המשיקים להפיכה.
+- להתאים כל אילוץ ניסויי לפוטנציאל האקסטרמלי או הנשמר המתאים ולהראות מדוע $U(T, V)$ אינה שלמה.
+- לגזור את $\mathrm{d}F \le 0$, $\mathrm{d}G \le 0$ ו-$W_{\mathrm{out}} \le -\Delta F$ מתוך $\mathrm{d}S_{\mathrm{sys}} + \mathrm{d}S_{\mathrm{res}} \ge 0$, ולהסביר כיצד $U$ יכולה לעלות בזמן ש-$F$ יורדת.
+- לגזור את כל ארבעת יחסי מקסוול (ועוד יחס הגומייה) בשורה אחת לכל אחד ולאמת את $(\partial S/\partial V)_T = (\partial P/\partial T)_V$ מנתוני מד-לחץ רועשים.
+- ליישם את $\Delta H = Q_P + W_{\mathrm{other}}$ לחימום בלחץ קבוע, לתאים אלקטרוכימיים ולחניקת ג'אול–תומסון, ולנסח מתי $\Delta H = Q$ מתקיים ומתי הוא נכשל.

@@ -1,0 +1,528 @@
+---
+lang: en
+id: '11.1'
+chapter: 11
+order: 1
+title: 'Equal for the whole, exponential for the part: statistical ensembles'
+subtitle: How equal probability on an isolated whole produces an exponential distribution on a small part — by pure counting, with zero dynamics and a measurable finite-bath error bar
+minutes: 120
+objectives:
+  - id: OBJ-11.1-1
+    text: 'State what the microcanonical and canonical ensembles each describe (an isolated system at fixed total energy; a subsystem exchanging energy with a bath) and which probability rule applies to each — equal weights 1/Ω, or P_s = exp(−E_s/(k_B T))/Z.'
+  - id: OBJ-11.1-2
+    text: 'Derive P(s) ∝ Ω_bath(U_tot − E_s) from the equal-probability postulate by counting alone, and explain why this form is exact for a bath of any size.'
+  - id: OBJ-11.1-3
+    text: 'Derive the Boltzmann distribution P_s = exp(−β E_s)/Z by expanding ln Ω_bath to first order, stating both hypotheses (E_s ≪ U_bath; negligible bath curvature) and identifying what breaks when they fail.'
+  - id: OBJ-11.1-4
+    text: 'Explain how "every accessible microstate is equally probable" and "high-energy states are exponentially rare" are both true at once — equal weights govern the isolated composite, while the exponential governs the subsystem marginal.'
+  - id: OBJ-11.1-5
+    text: 'Identify β = 1/(k_B T) as the bath slope ∂(ln Ω_bath)/∂U (inherited by any system touching the bath) and compute it exactly and by finite difference for an Einstein-solid bath, in units of J^(−1).'
+  - id: OBJ-11.1-6
+    text: 'Quantify the finite-bath error: show that the leading correction to ln P_s is −E_s²/(2 k_B T² C_bath) ∝ 1/N_bath and verify it against exact enumeration, giving the infinite-bath approximation a measurable error bar.'
+  - id: OBJ-11.1-7
+    text: 'Solve the two-level system completely — occupations p_0 and p_1, mean energy ⟨E⟩ = Δ/(exp(Δ/(k_B T)) + 1), and the T → 0 and T → ∞ limits — explaining why positive temperature never inverts populations.'
+  - id: OBJ-11.1-8
+    text: 'Transfer the Boltzmann factor (including level degeneracies g_k) to new contexts — the barometric formula exp(−m g h/(k_B T)), Arrhenius rates and crystal vacancies, and atomic/molecular excitation ratios.'
+prerequisites: ['0.1', '1.1', '3.1', '4.1']
+figures: [fig-11-1a, fig-11-1b]
+---
+
+import JointMarginal from '~/sims/JointMarginal.astro';
+import BoltzmannConvergence from '~/sims/BoltzmannConvergence.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-11-1a"
+  n="11.1a"
+  caption="Exact enumeration of a small system sharing energy quanta with an Einstein-solid bath of $N_{\mathrm{bath}}$ oscillators, computed live with zero dynamics and no random numbers. Joint view: on the left, every accessible joint microstate of system plus bath laid side by side at equal height $1/\Omega_{\mathrm{tot}}$, sorted and coloured by the small system's energy level; on the right, the resulting marginal level probabilities (bars) against the infinite-bath Boltzmann distribution (dots). Same-energy view: the same two-level system touching three baths that all hold $Q = 100$ quanta ($\varepsilon = 10^{-21}\,\mathrm{J}$) spread over $N = 25$, $100$, and $400$ oscillators, producing three completely different temperatures ($338$, $106$, and $45\,\mathrm{K}$) and excited occupations ($0.446$, $0.334$, and $0.167$)."
+  figure={JointMarginal}
+  figureProps={{ view: 'joint', system: 'two-level', nBath: 3, qPerOsc: 1 }}
+>
+
+<Hook title="Equal for the whole, exponential for the part">
+
+Statistical mechanics rests on one boxed statement from the multiplicity chapter: *every accessible microstate of an isolated system is equally probable.* No microstate is favoured, whatever its energy.
+
+Yet every physicist quotes a second statement just as often: *high-energy states are exponentially rare.* At room temperature, only about one nitrogen molecule in seventy thousand is vibrationally excited; sodium atoms in a flame glow yellow only because a tiny, exponentially suppressed fraction reaches the upper level; Earth's atmosphere thins by a factor of $e$ roughly every eight kilometres. That exponential weight is the <Term id="boltzmann-factor">Boltzmann factor</Term>, and it appears across physics, chemistry, and materials science.
+
+Put side by side, the two statements sound like a flat contradiction. Equal probability, or exponential weighting — which is it?
+
+**Both are true of the same matter at the same time, because they are about different things.** Equal probability governs an *isolated whole*. Exponential weighting governs a *small part* of that whole that trades energy with the rest. Moving from one to the other uses no new physics — no collisions, no dynamics, no extra postulate. It is pure counting, applied to a small system and the heat bath it sits in.
+
+</Hook>
+
+<Predict
+  id="pred-11-1"
+  prompt="A two-level system — one ground state at energy 0 and one excited state at energy Δ — sits in thermal equilibrium with a large heat bath. Because every accessible microstate of an isolated composite is equally probable, are the two-level system's two states equally likely?"
+  choices={[
+    'Yes: equal probability applies directly to the system, so both states have probability 1/2 at any temperature.',
+    'No: the ground state is more probable, because leaving more energy in the bath unlocks far more bath microstates.',
+    'No: the excited state is more probable, because higher energy gives the system more room to fluctuate.',
+    'It depends on how fast molecules collide with the system, not on microstate counts.',
+  ]}
+  answer={1}
+>
+
+Commit to an answer before scrolling. Figure 11.1a settles it directly by listing every accessible microstate of the composite — first for a bath of three oscillators you can count by hand, then for baths up to thousands of oscillators.
+
+</Predict>
+
+<Explore title="Count first, approximate later">
+
+<Step fig="fig-11-1a" set={{ view: 'joint', system: 'two-level', nBath: 3, qPerOsc: 1 }} id="explore-hand-count">
+
+Start with the smallest nontrivial composite in figure 11.1a: a <Term id="two-level-system">two-level system</Term> (gap $\Delta = \varepsilon$, one quantum) sharing $q_{\mathrm{tot}} = 3$ quanta with an Einstein-solid bath of $N_{\mathrm{bath}} = 3$ oscillators. Nothing moves; the computer lists all $16$ accessible joint microstates and draws each one at the exact same height, $1/16$, in the left panel. Count the coloured strips: $10$ have the system in its ground state, and only $6$ have it excited. On the right, those widths become bars: $0.625$ against $0.375$. The left panel is perfectly flat; the right panel is not flat at all.
+
+</Step>
+
+<Step fig="fig-11-1a" set={{ view: 'joint', system: 'two-level', nBath: 100, qPerOsc: 1 }} id="explore-large-bath">
+
+Now grow the bath from $N_{\mathrm{bath}} = 3$ to $100$ (and try $30$ or $1000$ in the controls) while holding the energy per bath oscillator fixed at one quantum per oscillator ($\kB T = \varepsilon/\ln 2$, so $T \approx 104.5\,\mathrm{K}$). Watch both panels together. The left panel stays completely flat at every size — equal height for every joint microstate — yet the fraction of strips belonging to the excited state tightens smoothly onto the black Boltzmann dot ($1/3 \approx 0.3333$). Growing the bath at fixed temperature does not change the target slope; it removes the finite-bath gap cleanly.
+
+</Step>
+
+<Step fig="fig-11-1a" set={{ view: 'same-energy' }} id="explore-same-energy">
+
+Switch figure 11.1a to the same-energy view. All three baths hold the exact same total energy — $Q = 100$ quanta — distributed over $25$, $100$, and $400$ oscillators. The small two-level system is identical in all three cases, yet its excited occupation drops dramatically from $0.446$ to $0.334$ to $0.167$. Total bath energy is not what sets the system's probabilities; the *steepness* of the bath's multiplicity count is.
+
+</Step>
+
+<Lab notebook="11-ensembles" />
+
+</Explore>
+
+<Explain title="From equal counting to the Boltzmann distribution" id="counting-to-boltzmann">
+
+<Step fig="fig-11-1a" set={{ view: 'joint', system: 'two-level', nBath: 3, qPerOsc: 1 }} id="joint-marginal">
+
+**System, boundary, and sign convention.** A small system touches a much larger body — the *bath* — across a rigid wall that passes energy but neither volume nor particles. System and bath together are isolated at fixed total energy $U_{\mathrm{tot}}$. Whenever the system occupies microstate $s$ of energy $E_s$, the bath holds the remainder, $U_{\mathrm{bath}} = U_{\mathrm{tot}} - E_s$. Under the course <LessonLink id="0.1" anchor="work-sign">sign convention</LessonLink>,
+
+$$
+\mathrm{d}U = \dbar Q + \dbar\Won
+$$
+
+the rigid wall fixes $\dbar\Won = 0$ for the system, so every energy transfer across the wall is heat exchanged with the bath.
+
+**Step 1: the isolated whole is microcanonical.** Because system plus bath is isolated at fixed total energy $U_{\mathrm{tot}}$, the fundamental assumption applies directly to the composite: every accessible <Term id="joint-microstate">joint microstate</Term> — naming both the system's microstate and the state of every oscillator in the bath — carries the exact same probability $1/\Omega_{\mathrm{tot}}$. That probability rule for an isolated system at fixed energy is the <Term id="microcanonical-ensemble">microcanonical ensemble</Term>. Nothing in this lesson derives the postulate; every result below follows from it.
+
+**Step 2: the exact counting result.** Pick one specific microstate $s$ of the system with energy $E_s$. With the system pinned to $s$, how many joint microstates are compatible with it? Exactly the number of ways the bath can hold the remaining energy $U_{\mathrm{tot}} - E_s$, namely $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$. Since every joint microstate has the same weight $1/\Omega_{\mathrm{tot}}$, summing over all compatible bath microstates gives the system's exact probability:
+
+<Formula tex="P(s) = \frac{\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)}{\sum_{s'} \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_{s'})}" label="Exact marginal probability of system microstate s, valid for a bath of any size" />
+
+No approximation has been made. The flat probability assignment over all composite states is the <Term id="joint-distribution">joint distribution</Term>; summing it over all bath microstates compatible with each system state yields the system's <Term id="marginal-distribution">marginal distribution</Term>. **A marginal of a flat distribution is not flat** unless every system state pairs with the exact same number of bath microstates. Because a bath with positive temperature has steeply more microstates when it holds more energy, a high-energy system state leaves less energy for the bath and is paired with fewer joint microstates.
+
+**Worked by hand.** For an Einstein-solid bath of $N$ oscillators holding $q$ quanta, stars and bars give $\Omega_{\mathrm{bath}}(N, q) = \binom{q + N - 1}{q}$. Put a two-level system ($\Delta = \varepsilon$) on a bath of $N = 3$ oscillators with $q_{\mathrm{tot}} = 3$ quanta in all:
+
+- System in ground state ($E_0 = 0$): bath holds $3$ quanta in $\binom{3 + 3 - 1}{3} = \binom{5}{3} = 10$ ways.
+- System excited ($E_1 = \varepsilon$): bath holds $2$ quanta in $\binom{2 + 3 - 1}{2} = \binom{4}{2} = 6$ ways.
+
+There are $10 + 6 = 16$ equally likely joint microstates, each with probability $1/16$, so the system's marginal probabilities are
+
+$$
+p_0 = \frac{10}{16} = 0.625 \qquad p_1 = \frac{6}{16} = 0.375
+$$
+
+With $N = 6$ oscillators and $q_{\mathrm{tot}} = 6$ quanta, there are $714$ equally likely joint microstates ($1/714$ each): $462$ with the system in its ground state ($0.647$) and $252$ excited ($0.353$). For any $N$ and $q_{\mathrm{tot}} = q$, the exact ratio is $p_1/p_0 = \binom{q + N - 2}{q - 1}/\binom{q + N - 1}{q} = q/(q + N - 1)$, which gives $0.33344$ at $N = 1000$ ($q = 1000$) against the large-bath limit $1/3$.
+
+**Your prediction gets its answer here.** A system exchanging energy with a bath does *not* have equally probable microstates: equal probability belongs to the isolated composite, while the system's ground state wins because it leaves more energy — and therefore more microstates — in the bath.
+
+</Step>
+
+<Step fig="fig-11-1a" set={{ view: 'joint', system: 'two-level', nBath: 20, qPerOsc: 1 }} id="degenerate-levels">
+
+**Degenerate energy levels.** Suppose the system has several distinct microstates sharing the exact same energy $E_k$ — a level of <Term id="degeneracy">degeneracy</Term> $g_k$. For an Einstein solid of $n$ oscillators, energy level $k$ holds $g_k = \binom{k + n - 1}{k}$ microstates; in a sodium atom, the $3p$ level holds $g_{3p} = 6$ quantum states while the $3s$ ground level holds $g_{3s} = 2$.
+
+Because every one of those $g_k$ system microstates takes the same energy $E_k$ from the bath, each one pairs with the same bath multiplicity $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_k)$. Adding their probabilities multiplies the single-microstate probability by $g_k$:
+
+<Formula tex="P_k = g_k P_s \propto g_k\,\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_k) \qquad\longrightarrow\qquad P_k = \frac{g_k\,e^{-\beta E_k}}{Z}" label="Probability of energy level k with degeneracy g_k: exact count and large-bath limit" />
+
+The ratio of populations between two levels therefore carries the degeneracy ratio in front of the exponential:
+
+$$
+\frac{P_2}{P_1} = \frac{g_2}{g_1}\,e^{-\beta(E_2 - E_1)}
+$$
+
+The Boltzmann factor weights each *individual microstate*, never an uncounted bundle of states. Dropping $g_2/g_1$ for sodium's $3p/3s$ transition understates the excited population by a factor of three.
+
+</Step>
+
+<Step fig="fig-11-1a" set={{ view: 'joint', system: 'two-level', nBath: 300, qPerOsc: 1 }} id="no-dynamics">
+
+**Step 3: expanding $\ln\Omega_{\mathrm{bath}}$, not $\Omega_{\mathrm{bath}}$.** For a large bath, $\Omega_{\mathrm{bath}}$ is astronomically huge and varies violently. Removing a single quantum from a $1000$-oscillator bath at one quantum per oscillator cuts $\Omega_{\mathrm{bath}}$ roughly in half — a $50\%$ drop from the smallest possible step — so a Taylor expansion of $\Omega_{\mathrm{bath}}$ itself fails immediately. Its *logarithm*, by contrast, drops by almost the exact same amount per quantum removed. Expanding the smooth quantity $\ln\Omega_{\mathrm{bath}}$ around $U_{\mathrm{tot}}$ gives:
+
+$$
+\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s) = \ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}}) - E_s\,\frac{\partial\ln\Omega_{\mathrm{bath}}}{\partial U} + \frac{E_s^2}{2}\,\frac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} - \cdots
+$$
+
+From the multiplicity and fundamental-relation chapters, $S = \kB\ln\Omega$ and $1/T = (\partial S/\partial U)_{V,N}$. The first-order slope of $\ln\Omega_{\mathrm{bath}}$ is therefore the bath's <Term id="inverse-temperature">inverse temperature</Term>:
+
+<Formula tex="\beta \equiv \frac{\partial\ln\Omega_{\mathrm{bath}}}{\partial U} = \frac{1}{\kB T}" label="Inverse temperature β [J^(-1)], a slope of the bath's log-multiplicity" />
+
+in SI units of $\mathrm{J^{-1}}$. For an Einstein-solid bath of $N$ oscillators holding $q$ quanta of size $\varepsilon$, differentiating $\ln\binom{q + N - 1}{q}$ collapses into an exact finite sum,
+
+$$
+\beta\varepsilon = \sum_{j=1}^{N-1} \frac{1}{q + j} \xrightarrow{N, q \to \infty} \ln\!\left(1 + \frac{N}{q}\right)
+$$
+
+Notice that a single oscillator ($N = 1$) gives an empty sum, $\beta = 0$: one oscillator holds any number of quanta in exactly one way ($\Omega = 1$), so its $\ln\Omega$ is flat and it has no temperature to give. Given only the counts $\Omega(q)$, a central finite difference estimates the slope cleanly:
+
+$$
+\beta \approx \frac{\ln\Omega(q + 1) - \ln\Omega(q - 1)}{2\varepsilon}
+$$
+
+**Step 4: the Boltzmann distribution.** Truncating the expansion after the linear term and exponentiating yields $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s) \approx \Omega_{\mathrm{bath}}(U_{\mathrm{tot}})\,e^{-\beta E_s}$. The constant factor $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}})$ cancels between numerator and denominator of Step 2, leaving the <Term id="boltzmann-distribution">Boltzmann distribution</Term> — the probability law of the <Term id="canonical-ensemble">canonical ensemble</Term>:
+
+<Formula tex="P_s = \frac{e^{-\beta E_s}}{Z} \qquad Z = \sum_s e^{-\beta E_s} = \sum_k g_k\,e^{-\beta E_k}" label="The Boltzmann distribution (canonical ensemble) and the partition function Z" />
+
+Here $Z$ is the <Term id="partition-function">partition function</Term> (from the German *Zustandssumme*, "sum over states"). For now $Z$ is simply the normalization constant that makes $\sum_s P_s = 1$; the partition-function chapter shows that this single sum encodes all of the system's thermodynamics ($U$, $S$, $F$, and $C_V$).
+
+**Both hypotheses, stated explicitly.** The step from exact counting to the exponential relies on two conditions:
+1. $E_s \ll U_{\mathrm{bath}}$ for every relevant system microstate, so expanding about $U_{\mathrm{tot}}$ is valid.
+2. Bath curvature is negligible, $E_s^2\,\big|\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2\big| \ll 1$.
+
+When either hypothesis fails, nothing in physics "breaks": Step 2's exact counting formula $P(s) \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ remains exact, while the marginal visibly bends away from a straight line on a $\ln(P_k/g_k)$ versus $E_k$ plot.
+
+**Zero dynamics.** Look back over Steps 1 to 4: not a single collision, transition rate, force law, or time coordinate entered anywhere. Pure static counting of equally probable joint microstates already produces $e^{-\beta E_s}$. Collisions and energy exchange are physical mechanisms by which real matter explores its joint microstates, not the mathematical source of the Boltzmann factor.
+
+</Step>
+
+<Step fig="fig-11-1a" set={{ view: 'same-energy' }} id="same-energy-baths">
+
+**Temperature belongs to the bath, not its total energy.** Switch figure 11.1a to the same-energy view. Three Einstein baths all hold the exact same energy — $Q = 100$ quanta ($\varepsilon = 10^{-21}\,\mathrm{J}$) — but spread over $N = 25$, $100$, and $400$ oscillators. Because their slopes $\beta = \partial\ln\Omega_{\mathrm{bath}}/\partial U$ differ dramatically, their temperatures are $338\,\mathrm{K}$, $106\,\mathrm{K}$, and $45\,\mathrm{K}$. Place the exact same two-level system ($\Delta = \varepsilon$) on each bath: its excited occupation is $p_1 = 0.446$, $0.334$, and $0.167$, matching the Boltzmann factor at each bath's temperature to better than $0.5\%$.
+
+Nor does the small system bring a temperature of its own. Place two completely different systems — a two-level system with gap $2\varepsilon$ and a three-oscillator Einstein solid — on the same $N = 5000$ bath (whose own slope is $\beta\varepsilon = 0.6930$). Reading the exponential slope off each system's own marginal gives $\beta\varepsilon = 0.6931$ for the two-level system and $0.6930$ to $0.6932$ across the first three level ratios of the solid. Every system touching a bath inherits the bath's $\beta$ — the microscopic reason any thermometer, regardless of what it is made of, reads the temperature of what it touches (<LessonLink id="1.1">lesson 1.1</LessonLink>).
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-11-1b"
+  n="11.1b"
+  caption="Finite-bath convergence, the two-level benchmark, and an atmospheric transfer, computed live. Scaling view: left, log–log plot of the maximum probability discrepancy $\max_k |P_k - P_k^{\mathrm{B}}|$ against bath size $N_{\mathrm{bath}}$ at one quantum per oscillator ($T = \varepsilon/(\kB\ln 2) \approx 104.5\,\mathrm{K}$), falling along slope $-1$ ($1/N_{\mathrm{bath}}$); right, the exact finite-bath departure from $-\beta E_k$ against the curvature prediction $-E_k^2/(2\kB T^2 C_{\mathrm{bath}})$. Two-level view: occupations $p_0$, $p_1$ and mean energy $\langle E\rangle/\Delta$ against $\kB T/\Delta$, with $p_1$ and $\langle E\rangle/\Delta$ both approaching $1/2$ from below without ever inverting. Atmosphere view: ISO 2533 standard atmosphere pressure against altitude, comparing the isothermal Boltzmann stratosphere ($11$–$20\,\mathrm{km}$, $H = 6.34\,\mathrm{km}$) with the cooling troposphere below."
+  figure={BoltzmannConvergence}
+  figureProps={{ view: 'scaling', highlightBath: 100, tempRatio: 0.5, altKm: 4.8 }}
+>
+
+<Explain title="Finite-bath limits, the two-level benchmark, and transfers" id="limits-and-transfers">
+
+<Step fig="fig-11-1b" set={{ view: 'scaling', highlightBath: 100 }} id="finite-bath-error">
+
+**Step 5: the price of an infinite bath.** Saying "take a large bath" is not a hand-wave when we can calculate the first dropped term. Differentiating $\beta = 1/(\kB T)$ with respect to bath energy $U$ gives the curvature of $\ln\Omega_{\mathrm{bath}}$:
+
+$$
+\frac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} = \frac{\partial\beta}{\partial U} = -\frac{1}{\kB T^2}\frac{\partial T}{\partial U} = -\frac{1}{\kB T^2 C_{\mathrm{bath}}}
+$$
+
+where $C_{\mathrm{bath}} = (\partial U/\partial T)_{\mathrm{bath}}$ is the bath's heat capacity. Substituting into Step 3's Taylor series gives the leading <Term id="bath-curvature">bath curvature correction</Term> to $\ln(P_s/P_0)$ (i.e., to $\ln P_s$ up to the state-independent normalization shift in $\ln Z$):
+
+<Formula tex="\delta\ln P_s = -\frac{E_s^2}{2\kB T^2 C_{\mathrm{bath}}} \qquad\xrightarrow{C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB}\qquad \delta\ln P_s = -\frac{E_s^2}{2 N_{\mathrm{bath}}(\kB T)^2}" label="Leading finite-bath correction to ln P_s, shrinking as 1/N_bath" />
+
+Look at two features of this result:
+
+- **The sign is always negative.** Lending energy $E_s$ to the system cools a finite bath slightly, raising $\beta$ and making every extra quantum a little dearer. High-energy system states are therefore always slightly *rarer* on a finite bath than the infinite-bath exponential predicts, bending $\ln(P_k/g_k)$ downward.
+- **The scaling is $1/N_{\mathrm{bath}}$, not $N_{\mathrm{bath}}^{-1/2}$.** Because $C_{\mathrm{bath}} \propto N_{\mathrm{bath}}$, doubling the bath halves the discrepancy rather than dividing it by $\sqrt{2}$. The infinite-bath approximation stays accurate whenever $E_s \ll \kB T\sqrt{2 C_{\mathrm{bath}}/\kB}$; a one-mole bath can therefore support system energies up to roughly $10^{12}\,\kB T$ before the Boltzmann factor bends noticeably.
+
+**Exact computational verification.** At one quantum per bath oscillator ($\varepsilon = 10^{-21}\,\mathrm{J}$, $T = \varepsilon/(\kB\ln 2) \approx 104.5\,\mathrm{K}$), exact enumeration confirms every digit:
+
+1. **The $1/N_{\mathrm{bath}}$ convergence law.** The largest gap $\max_k |P_k - P_k^{\mathrm{B}}|$ drops from $5.65 \times 10^{-3}$ at $N_{\mathrm{bath}} = 20$ to $1.74 \times 10^{-4}$ at $N_{\mathrm{bath}} = 640$ for the two-level system, and from $1.89 \times 10^{-2}$ to $5.86 \times 10^{-4}$ for the three-oscillator solid. Every doubling of the bath divides the gap by $2.00$ to $2.02$; log–log fits give slopes $-1.004$ and $-1.002$.
+2. **Direct measurement of the dropped curvature term.** Computing $\ln[\Omega_{\mathrm{bath}}(q - k)/\Omega_{\mathrm{bath}}(q)] + \beta E_k$ for the three-oscillator solid on $N_{\mathrm{bath}} = 100$ gives $-0.00248$ against the predicted $-0.00247$ at $k = 1$, and $-0.0403$ against $-0.0395$ at $k = 4$. On $N_{\mathrm{bath}} = 1000$, prediction and exact count agree to $0.2\%$ at $k = 4$.
+3. **Finite-difference $\beta$ accuracy.** The central difference $[\ln\Omega(q + 1) - \ln\Omega(q - 1)]/(2\varepsilon)$ matches the exact finite-bath slope to relative error $1.7 \times 10^{-3}$ at $N_{\mathrm{bath}} = 10$, $1.1 \times 10^{-4}$ at $40$, $7.0 \times 10^{-6}$ at $160$, and $4.4 \times 10^{-7}$ at $640$ — a sixteenfold drop for every fourfold growth, confirming $O(1/N_{\mathrm{bath}}^2)$ convergence — while the exact finite-bath slope itself approaches $\ln 2/\varepsilon$ at $O(1/N_{\mathrm{bath}})$ ($10.7\%$ at $N = 10$, $0.17\%$ at $N = 640$).
+
+</Step>
+
+<Step fig="fig-11-1b" set={{ view: 'two-level', tempRatio: 0.5 }} id="two-level-limits">
+
+**Step 6: the two-level system, solved in full.** Switch figure 11.1b to the two-level view. A ground state at energy $0$ and a single excited state at energy $\Delta$ give a two-term partition function and closed-form occupations:
+
+<Formula tex="Z = 1 + e^{-\beta\Delta} \qquad p_0 = \frac{1}{1 + e^{-\beta\Delta}} \qquad p_1 = \frac{1}{e^{\beta\Delta} + 1} \qquad \langle E\rangle = \frac{\Delta}{e^{\Delta/(\kB T)} + 1}" label="Partition function, occupations, and mean energy of a two-level system" />
+
+Check the two asymptotic regimes in the figure:
+
+- **Cold limit ($\kB T \ll \Delta$).** Here $p_1 \approx e^{-\Delta/(\kB T)} \to 0$, $p_0 \to 1$, and $\langle E\rangle \to 0$. Almost nothing is excited until $\kB T$ reaches roughly a fifth of the gap $\Delta$, producing the flat frozen shelf on the left of the plot.
+- **Hot limit ($\kB T \gg \Delta$).** As $T \to \infty$, $\beta\Delta \to 0$ and $e^{-\beta\Delta} \to 1$. Both occupations approach $1/2$ and $\langle E\rangle \to \Delta/2$. The bath is so hot that lending one quantum $\Delta$ barely alters its multiplicity, so the two states become equally likely.
+- **Never inverted.** For every positive temperature $T > 0$, $p_1/p_0 = e^{-\Delta/(\kB T)} < 1$. Raising the temperature pushes $p_1$ upward toward $1/2$ from below and *never crosses it*. Heating alone cannot put more systems in the upper level than the lower; what an inverted population ($p_1 > p_0$) means for temperature is taken up in the partition-function chapter.
+
+</Step>
+
+<Step fig="fig-11-1b" set={{ view: 'atmosphere', altKm: 4.8 }} id="transfer-atmosphere">
+
+**Transferring the Boltzmann factor.** Nothing in Steps 1–4 restricted $E_s$ to oscillator quanta. Any form of energy in contact with a thermal bath obeys the exact same exponential weight:
+
+- **The <Term id="barometric-formula">barometric formula</Term>.** Switch figure 11.1b to the atmosphere view. A gas molecule of mass $m$ at height $h$ carries gravitational potential energy $mgh$; treating the surrounding air at temperature $T$ as its bath weights its probability — and hence number density and pressure — by $e^{-mgh/(\kB T)}$:
+
+<Formula tex="P(h) = P(0)\,e^{-mgh/(\kB T)} = P(0)\,e^{-h/H} \qquad H = \frac{\kB T}{mg}" label="Barometric formula and isothermal atmospheric scale height H" />
+
+The vertical distance $H$ over which pressure falls by a factor of $e$ is the <Term id="scale-height">scale height</Term> ($8.7\,\mathrm{km}$ for pure $\mathrm{N_2}$ at $288\,\mathrm{K}$, or $8.43\,\mathrm{km}$ for dry air). Compare this directly with the ISO 2533 International Standard Atmosphere in figure 11.1b. Across the isothermal lower stratosphere ($11$–$20\,\mathrm{km}$, fixed at $T = 216.65\,\mathrm{K}$), $\ln P(h)$ is strictly linear in $h$; a straight-line fit recovers $H = 6.34\,\mathrm{km}$ and the molar mass of dry air, $M = 28.96\,\mathrm{g\,mol^{-1}}$. Below $11\,\mathrm{km}$ in the troposphere, air cools with altitude, bending $\ln P(h)$ gently downward so the pressure at $4.8\,\mathrm{km}$ is $55.5\,\mathrm{kPa}$ against $57.4\,\mathrm{kPa}$ for isothermal $288.15\,\mathrm{K}$ dry air (and $58\,\mathrm{kPa}$ for isothermal $\mathrm{N_2}$) — showing that the constant-$T$ assumption, not the Boltzmann factor, accounts for the difference.
+
+- **<Term id="arrhenius-factor">Arrhenius factors</Term> and crystal defects.** A chemical reaction that must borrow activation energy $E_{\mathrm{a}}$ from its surroundings proceeds at a rate proportional to $e^{-E_{\mathrm{a}}/(\kB T)}$. Leaving a lattice site empty in a crystal costs vacancy energy $E_{\mathrm{v}}$, so the equilibrium vacancy fraction scales as $e^{-E_{\mathrm{v}}/(\kB T)}$ ($\sim 10^{-5}$ for $E_{\mathrm{v}} = 1\,\mathrm{eV}$ at $1000\,\mathrm{K}$).
+- **Atomic and molecular spectroscopy.** In a flame, the fraction of sodium atoms in the excited $3p$ level ($2.104\,\mathrm{eV}$ above $3s$, with $g_{3p}/g_{3s} = 6/2 = 3$) is under two in ten thousand, yet bright enough to colour the flame yellow; astronomers extract stellar temperatures from exactly such Boltzmann ratios.
+- **Links across the course.** Applying the Boltzmann factor to kinetic energy gives $e^{-mv^2/(2\kB T)}$, the Maxwell–Boltzmann distribution assumed in <LessonLink id="4.1" anchor="derive">lesson 4.1</LessonLink>. In <LessonLink id="15.1">lesson 15.1</LessonLink>, the Metropolis Monte Carlo rule accepts or rejects spin flips using a ratio of Boltzmann factors — this lesson is its justification. Looking ahead, the partition-function chapter turns $Z$ into the master key for $U, S, F, C_V$, and the chemical-potential chapter repeats Step 2 for a bath exchanging particles as well as energy.
+
+**When the choice of ensemble stops mattering.** For a small system, fixing energy (microcanonical) and fixing temperature (canonical) look completely different. For a large canonical system — say an Einstein solid of $n$ oscillators on a bath at $b = \varepsilon/(\kB T)$ with mean quanta per oscillator $x = 1/(e^b - 1)$ — the independent variances add, giving
+
+$$
+\frac{\sigma_E}{\langle E\rangle} = \sqrt{\frac{e^b}{n}} = \sqrt{\frac{1 + x}{nx}}
+$$
+
+At $x = 1$, this is $\sqrt{2/n}$: $1.41$ for $n = 1$, $0.14$ for $n = 100$, $0.045$ for $n = 1000$, and $4.5 \times 10^{-12}$ for $n = 10^{23}$. Fixing energy exactly or letting it fluctuate by parts in $10^{12}$ changes nothing any macroscopic instrument can resolve — the <Term id="equivalence-of-ensembles">equivalence of ensembles</Term>, powered by the same $N^{-1/2}$ law met in <LessonLink id="0.1">lesson 0.1</LessonLink>, <LessonLink id="3.1">lesson 3.1</LessonLink>, and <LessonLink id="4.1" anchor="steady">lesson 4.1</LessonLink>.
+
+**The model, specified** in the course's <LessonLink id="0.1" anchor="model-spec">seven fields</LessonLink>:
+
+- **System:** a small system with discrete energy levels (two-level system or small Einstein solid with $g_k = \binom{k + n - 1}{k}$) sharing $q_{\mathrm{tot}}$ quanta with an Einstein-solid bath of $N_{\mathrm{bath}}$ oscillators.
+- **Dynamics:** none. Every accessible joint microstate is enumerated and given equal weight; there is no time evolution, no sampling, and no random number anywhere.
+- **Boundary:** the composite is isolated at fixed $q_{\mathrm{tot}}$; the internal wall is rigid and passes only energy quanta ($\dbar\Won = 0$).
+- **Ensemble:** strictly microcanonical for the composite; the system's marginal approaches the canonical ensemble as $N_{\mathrm{bath}}$ grows.
+- **Ignored:** interaction energy stored in the coupling wall itself, unequal quantum spacings, spatial geometry, and exchange timescales.
+- **Valid when:** system and bath share a quantum scale and the composite is isolated (exact at any size); the canonical exponential additionally requires $E_s \ll U_{\mathrm{bath}}$ and negligible bath curvature $E_s^2/(2\kB T^2 C_{\mathrm{bath}}) \ll 1$.
+- **Failure modes:** a bath too small to define a smooth slope (one oscillator has $\Omega = 1$, $\beta = 0$); system energies comparable to $U_{\mathrm{bath}}$, where the marginal bends measurably below the exponential.
+
+<Note kind="warn">
+
+**What enumeration proves — and what stays open.** Exact enumeration proves that the equal-probability postulate *implies* the Boltzmann factor with a $1/N_{\mathrm{bath}}$ finite-bath error; it does not prove that real matter obeys the postulate (ergodicity remains an open mathematical question in general, while spectroscopy confirms the Boltzmann factor experimentally). Likewise, this derivation neglects the coupling energy between system and bath: harmless for macroscopic bulks, but an active research frontier for single molecules and strongly coupled nanoscale quantum devices where "system" and "bath" cannot be cleanly separated.
+
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-11-1-1" title="A bath of four">
+
+A two-level system with energy gap $\Delta = \varepsilon$ (one quantum) shares $q_{\mathrm{tot}} = 4$ quanta with an Einstein-solid bath of $N = 3$ oscillators.
+
+(a) Find the exact probability that the system is excited by counting joint microstates.
+
+(b) Compare with the result for $q_{\mathrm{tot}} = 3$ quanta on the same three-oscillator bath, and explain the direction of the change.
+
+<Solution>
+
+**Given:** two-level system with $E_0 = 0$, $E_1 = \varepsilon$; Einstein-solid bath with $N = 3$ oscillators; total quanta $q_{\mathrm{tot}} = 4$ (compared against $q_{\mathrm{tot}} = 3$).
+
+**General law:** for an isolated composite, every joint microstate is equally likely, so $P(s) = \Omega_{\mathrm{bath}}(N, q_{\mathrm{tot}} - k_s) / \sum_{s'} \Omega_{\mathrm{bath}}(N, q_{\mathrm{tot}} - k_{s'})$, with $\Omega_{\mathrm{bath}}(N, q) = \binom{q + N - 1}{q}$.
+
+**Symbolic result:**
+
+$$
+\frac{p_1}{p_0} = \frac{\binom{q + N - 2}{q - 1}}{\binom{q + N - 1}{q}} = \frac{q}{q + N - 1} \qquad p_1 = \frac{q}{2q + N - 1}
+$$
+
+where $q \equiv q_{\mathrm{tot}}$.
+
+**Limit check:** at $q = 0$, no quantum is available and $p_1 = 0$. As $q \to \infty$ at fixed $N$, $p_1/p_0 \to 1$ and $p_1 \to 1/2$ (hot limit). At fixed ratio $q/N = x$ and $N \to \infty$, $p_1/p_0 \to x/(x + 1) = (1 + N/q)^{-1} = e^{-\beta\varepsilon}$, recovering the Boltzmann factor exactly.
+
+**Units:** all counts and probabilities are dimensionless pure numbers.
+
+**Substitution:** for $N = 3$ and $q = 4$: ground state leaves $4$ quanta in the bath, $\Omega_{\mathrm{bath}}(3, 4) = \binom{6}{4} = 15$; excited state leaves $3$ quanta, $\Omega_{\mathrm{bath}}(3, 3) = \binom{5}{3} = 10$. Total joint microstates: $15 + 10 = 25$. Thus $p_1 = 10/25 = 0.400$ and $p_1/p_0 = 10/15 = 4/6 \approx 0.667$. For $q = 3$: $p_1 = 6/16 = 0.375$ and $p_1/p_0 = 3/5 = 0.600$.
+
+**Result:** (a) $p_1 = 10/25 = 0.400$. (b) Higher than $0.375$ at $q_{\mathrm{tot}} = 3$: adding a quantum warmed the bath (lowered $\beta$), so taking one quantum away costs a smaller fractional drop in bath multiplicity.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-2" title="A population ratio at room temperature">
+
+A molecule has an excited state $\Delta = 0.10\,\mathrm{eV}$ above its ground state, and both levels are non-degenerate ($g_0 = g_1 = 1$). Find the ratio $p_1/p_0$ and the excited fraction $p_1$ at $T = 300\,\mathrm{K}$.
+
+<Solution>
+
+**Given:** $\Delta = 0.10\,\mathrm{eV}$, $g_0 = g_1 = 1$, $T = 300\,\mathrm{K}$, $\kB = 8.617 \times 10^{-5}\,\mathrm{eV\,K^{-1}}$.
+
+**General law:** canonical Boltzmann distribution for a non-degenerate two-level system, $p_1/p_0 = e^{-\Delta/(\kB T)}$ and $p_1 = 1/(e^{\Delta/(\kB T)} + 1)$.
+
+**Symbolic result:**
+
+$$
+\frac{p_1}{p_0} = e^{-\Delta/(\kB T)} \qquad p_1 = \frac{1}{e^{\Delta/(\kB T)} + 1}
+$$
+
+**Limit check:** for $\Delta \gg \kB T$, $p_1 \approx p_1/p_0 \approx e^{-\Delta/(\kB T)} \to 0$ (frozen out). For $\Delta \ll \kB T$, $p_1/p_0 \to 1$ and $p_1 \to 1/2$ (never exceeds $1/2$).
+
+**Units:** $[\Delta/(\kB T)] = \mathrm{eV} / (\mathrm{eV\,K^{-1}} \cdot \mathrm{K}) = 1$, dimensionless as required inside an exponential.
+
+**Substitution:** $\kB T = (8.6173 \times 10^{-5}\,\mathrm{eV\,K^{-1}})(300\,\mathrm{K}) = 0.02585\,\mathrm{eV}$. Thus $\Delta/(\kB T) = 0.10/0.02585 = 3.868$, giving $p_1/p_0 = e^{-3.868} = 0.0209$ and $p_1 = 1/(e^{3.868} + 1) = 0.0205$.
+
+**Result:** $p_1/p_0 = 0.0209$ and $p_1 = 0.0205$ — roughly two molecules in a hundred. Even a gap of barely four $\kB T$ empties the upper state almost completely.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-3" title="The scale height and a mountain summit">
+
+Estimate the scale height of an isothermal nitrogen atmosphere ($\mathrm{N_2}$, molecular mass $28.0\,u$ with $u = 1.661 \times 10^{-27}\,\mathrm{kg}$) at $T = 288\,\mathrm{K}$, and find the atmospheric pressure at the summit of a $4.8\,\mathrm{km}$ mountain if sea-level pressure is $P(0) = 101\,\mathrm{kPa}$.
+
+<Solution>
+
+**Given:** $m = 28.0 \times 1.661 \times 10^{-27}\,\mathrm{kg} = 4.65 \times 10^{-26}\,\mathrm{kg}$, $T = 288\,\mathrm{K}$, $g = 9.81\,\mathrm{m\,s^{-2}}$, $\kB = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, $h = 4.8\,\mathrm{km}$, $P(0) = 101\,\mathrm{kPa}$.
+
+**General law:** barometric formula from the Boltzmann factor for gravitational potential energy $E(h) = mgh$, giving $P(h) = P(0)\,e^{-h/H}$ with $H = \kB T/(mg)$.
+
+**Symbolic result:**
+
+$$
+H = \frac{\kB T}{mg} \qquad P(h) = P(0)\exp\!\left(-\frac{mgh}{\kB T}\right)
+$$
+
+**Limit check:** hotter air ($T \to \infty$) or weaker gravity ($g \to 0$) increases $H \to \infty$, spreading the atmosphere higher so pressure barely drops with $h$; heavier molecules ($m$ larger) have smaller $H$ and hug the ground more tightly. At $h = 0$, $P(0) = P(0)$.
+
+**Units:** $[H] = (\mathrm{J\,K^{-1}} \cdot \mathrm{K}) / (\mathrm{kg \cdot m\,s^{-2}}) = \mathrm{J\,N^{-1}} = \mathrm{N\,m\,N^{-1}} = \mathrm{m}$; $h/H$ is dimensionless, so $P(h)$ has the same units as $P(0)$ ($\mathrm{kPa}$).
+
+**Substitution:**
+
+$$
+H = \frac{(1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}})(288\,\mathrm{K})}{(4.65 \times 10^{-26}\,\mathrm{kg})(9.81\,\mathrm{m\,s^{-2}})} = 8.72 \times 10^{3}\,\mathrm{m} \approx 8.7\,\mathrm{km}
+$$
+
+At $h = 4.8\,\mathrm{km}$: $P(4.8\,\mathrm{km}) = 101\,\mathrm{kPa} \times e^{-4.8/8.72} = 58\,\mathrm{kPa}$.
+
+**Result:** $H = 8.7\,\mathrm{km}$ and $P(4.8\,\mathrm{km}) = 58\,\mathrm{kPa}$. The ISO 2533 standard atmosphere — which includes tropospheric cooling with altitude — gives $55.5\,\mathrm{kPa}$; the $\approx 3\,\mathrm{kPa}$ gap combines tropospheric cooling ($\approx 2\,\mathrm{kPa}$) with dry air's slightly larger mean molar mass ($28.96$ vs $28.0\,\mathrm{g\,mol^{-1}}$, $\approx 1\,\mathrm{kPa}$), not a failure of the Boltzmann factor.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-4" title="Vacancies in copper">
+
+Creating a lattice vacancy in copper costs $E_{\mathrm{v}} = 1.28\,\mathrm{eV}$. Estimate the equilibrium fraction of empty lattice sites (a) just below the melting point, $T = 1356\,\mathrm{K}$, and (b) at room temperature, $T = 300\,\mathrm{K}$.
+
+<Solution>
+
+**Given:** $E_{\mathrm{v}} = 1.28\,\mathrm{eV}$, $T_1 = 1356\,\mathrm{K}$, $T_2 = 300\,\mathrm{K}$, $\kB = 8.6173 \times 10^{-5}\,\mathrm{eV\,K^{-1}}$.
+
+**General law:** for rare independent defects ($E_{\mathrm{v}} \gg \kB T$), the equilibrium vacancy fraction is governed by the Arrhenius/Boltzmann weight $n_{\mathrm{v}}/N \approx e^{-E_{\mathrm{v}}/(\kB T)}$.
+
+**Symbolic result:**
+
+$$
+\frac{n_{\mathrm{v}}}{N} = \exp\!\left(-\frac{E_{\mathrm{v}}}{\kB T}\right)
+$$
+
+**Limit check:** as $T \to 0$, $n_{\mathrm{v}}/N \to 0$ (perfect crystal at absolute zero). As $E_{\mathrm{v}}$ increases, defects become exponentially rarer; raising $T$ exponentially multiplies the vacancy fraction.
+
+**Units:** $[E_{\mathrm{v}}/(\kB T)] = \mathrm{eV}/\mathrm{eV} = 1$, dimensionless, yielding a pure fraction.
+
+**Substitution:** (a) At $1356\,\mathrm{K}$, $\kB T_1 = (8.6173 \times 10^{-5})(1356) = 0.11685\,\mathrm{eV}$, so $E_{\mathrm{v}}/(\kB T_1) = 1.28/0.11685 = 10.954$ and $n_{\mathrm{v}}/N = e^{-10.954} = 1.75 \times 10^{-5}$. (b) At $300\,\mathrm{K}$, $\kB T_2 = 0.02585\,\mathrm{eV}$, so $E_{\mathrm{v}}/(\kB T_2) = 1.28/0.02585 = 49.51$ and $n_{\mathrm{v}}/N = e^{-49.51} \approx 3.1 \times 10^{-22}$.
+
+**Result:** (a) $1.75 \times 10^{-5}$ (about one empty site in fifty-seven thousand near melting). (b) $\approx 3 \times 10^{-22}$ at room temperature — seventeen orders of magnitude smaller, explaining why rapidly quenching hot copper freezes in far more vacancies than room-temperature equilibrium allows.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-5" title="How big a bath?">
+
+You want the Boltzmann distribution to be accurate to within $1\%$ in $\ln P_s$ ($|\delta\ln P_s| < 0.01$) for all system energies up to $E_s = 3\,\kB T$. How many oscillators $N_{\mathrm{bath}}$ must an Einstein-solid bath in its equipartition regime ($C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$) have?
+
+<Solution>
+
+**Given:** maximum system energy $E_s = 3\,\kB T$, tolerance $|\delta\ln P_s| < \epsilon = 0.01$, equipartition bath heat capacity $C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$.
+
+**General law:** the leading finite-bath curvature correction to $\ln P_s$ is $\delta\ln P_s = -E_s^2 / (2\kB T^2 C_{\mathrm{bath}})$.
+
+**Symbolic result:** substituting $C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$ and requiring $|\delta\ln P_s| < \epsilon$:
+
+$$
+\frac{E_s^2}{2 N_{\mathrm{bath}}(\kB T)^2} < \epsilon \qquad\Longrightarrow\qquad N_{\mathrm{bath}} > \frac{1}{2\epsilon}\left(\frac{E_s}{\kB T}\right)^2
+$$
+
+**Limit check:** tighter tolerance ($\epsilon \to 0$) or higher probed system energies ($E_s/(\kB T)$ larger) forces a larger bath ($N_{\mathrm{bath}} \propto \epsilon^{-1}$ and $\propto (E_s/\kB T)^2$). At $E_s = 0$ (ground state), no bath energy is borrowed and the curvature term vanishes.
+
+**Units:** both $E_s/(\kB T)$ and $\epsilon$ are dimensionless, so $N_{\mathrm{bath}}$ is a pure count of oscillators.
+
+**Substitution:** with $E_s/(\kB T) = 3$ and $\epsilon = 0.01$:
+
+$$
+N_{\mathrm{bath}} > \frac{3^2}{2 \times 0.01} = \frac{9}{0.02} = 450
+$$
+
+**Result:** $N_{\mathrm{bath}} > 450$ oscillators. A bath does not have to be macroscopic to act canonical; it only needs to be large compared with the system's own energy scale.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-11-1-6" title="Sodium in a flame">
+
+The yellow sodium D line is emitted by atoms dropping from the $3p$ level to the $3s$ ground level, an energy gap of $\Delta E = 2.104\,\mathrm{eV}$. The $3p$ level has degeneracy $g_{3p} = 6$ and the $3s$ level has degeneracy $g_{3s} = 2$. What is the ratio $N_{3p}/N_{3s}$ of excited to ground-state sodium atoms in a flame at $T = 2500\,\mathrm{K}$?
+
+<Solution>
+
+**Given:** $\Delta E = 2.104\,\mathrm{eV}$, $g_{3p} = 6$, $g_{3s} = 2$, $T = 2500\,\mathrm{K}$, $\kB = 8.6173 \times 10^{-5}\,\mathrm{eV\,K^{-1}}$.
+
+**General law:** canonical level-population ratio including degeneracy, $N_2/N_1 = (g_2/g_1)\,e^{-\Delta E/(\kB T)}$.
+
+**Symbolic result:**
+
+$$
+\frac{N_{3p}}{N_{3s}} = \frac{g_{3p}}{g_{3s}}\exp\!\left(-\frac{\Delta E}{\kB T}\right)
+$$
+
+**Limit check:** as $T \to 0$, $N_{3p}/N_{3s} \to 0$ (all atoms in $3s$). As $T \to \infty$, $N_{3p}/N_{3s} \to g_{3p}/g_{3s} = 3$: because each *microstate* becomes equally likely at infinite temperature, the sixfold-degenerate $3p$ level holds three times as many atoms as the twofold-degenerate $3s$ level (whereas each individual microstate is still at most equally populated).
+
+**Units:** $g_{3p}/g_{3s}$ and $\Delta E/(\kB T)$ are dimensionless, giving a pure population ratio.
+
+**Substitution:** at $2500\,\mathrm{K}$, $\kB T = (8.6173 \times 10^{-5}\,\mathrm{eV\,K^{-1}})(2500\,\mathrm{K}) = 0.21543\,\mathrm{eV}$, so $\Delta E/(\kB T) = 2.104/0.21543 = 9.766$. Therefore
+
+$$
+\frac{N_{3p}}{N_{3s}} = \frac{6}{2}\,e^{-9.766} = 3 \times 5.735 \times 10^{-5} = 1.72 \times 10^{-4}
+$$
+
+**Result:** $N_{3p}/N_{3s} = 1.72 \times 10^{-4}$ — fewer than two sodium atoms in ten thousand are excited, yet because a flame contains vast numbers of atoms it glows brilliantly yellow. Omitting $g_{3p}/g_{3s} = 3$ would understate the excited population threefold.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Twenty-four questions on the lesson"
+  ids={[
+    'Q-11.1-ensemble-pairing',
+    'Q-11.1-micro-vs-canon-tf',
+    'Q-11.1-isolated-vs-bath',
+    'Q-11.1-hand-count-3-3',
+    'Q-11.1-hand-count-3-4',
+    'Q-11.1-exact-bath-mult',
+    'Q-11.1-boltzmann-hypotheses',
+    'Q-11.1-why-expand-log',
+    'Q-11.1-boltzmann-no-dynamics',
+    'Q-11.1-which-microstates-equal',
+    'Q-11.1-flat-joint-curved-marginal',
+    'Q-11.1-marginal-vs-joint-tf',
+    'Q-11.1-what-is-beta',
+    'Q-11.1-same-energy-baths',
+    'Q-11.1-beta-units-numeric',
+    'Q-11.1-doubling-bath-gap',
+    'Q-11.1-curvature-sign',
+    'Q-11.1-bath-size-needed',
+    'Q-11.1-two-level-ratio',
+    'Q-11.1-two-level-hot-limit',
+    'Q-11.1-two-level-mean-energy',
+    'Q-11.1-barometric-energy',
+    'Q-11.1-scale-height-numeric',
+    'Q-11.1-sodium-degeneracy',
+  ]}
+/>
+
+<Summary title="What we learned">
+
+- **Two ensembles, two situations:** the microcanonical ensemble describes an isolated system at fixed energy (equal weights $1/\Omega$); the canonical ensemble describes a subsystem exchanging energy with a bath at temperature $T$ ($P_s = e^{-\beta E_s}/Z$).
+- **Exact counting before any approximation:** for a bath of *any* size, $P(s) = \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)/\sum_{s'}\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_{s'})$. Equal weights hold for the flat joint distribution of system plus bath; the non-flat exponential governs the system's marginal.
+- **Deriving the Boltzmann distribution:** expand the smooth logarithm $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ to first order with $\beta = \partial\ln\Omega_{\mathrm{bath}}/\partial U = 1/(\kB T)$ ($\mathrm{J^{-1}}$), under two hypotheses ($E_s \ll U_{\mathrm{bath}}$ and negligible bath curvature). Zero dynamics is used; degeneracy multiplies level weights by $g_k$.
+- **Temperature belongs to the bath:** $\beta$ is the bath's log-multiplicity slope, not its total energy and not a property of the system alone. Every system touching a bath inherits the same $\beta$.
+- **A measurable error bar:** the dropped curvature term is $\delta\ln P_s = -E_s^2/(2\kB T^2 C_{\mathrm{bath}}) \propto 1/N_{\mathrm{bath}}$ (always negative), verified numerically to slope $-1.004$ rather than $N_{\mathrm{bath}}^{-1/2}$.
+- **Two-level benchmark and universal transfers:** $p_1 = 1/(e^{\Delta/(\kB T)} + 1)$ and $\langle E\rangle = \Delta p_1$ approach $1/2$ and $\Delta/2$ from below as $T \to \infty$ (never inverted). The same $e^{-\beta E_s}$ gives the barometric formula ($H = \kB T/(mg)$), Arrhenius barriers, crystal vacancies, and degenerate spectral ratios, while large canonical systems narrow as $N^{-1/2}$ (equivalence of ensembles).
+
+<Revisit id="pred-11-1" />
+
+</Summary>
+
+</Page>

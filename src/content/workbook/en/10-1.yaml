@@ -1,0 +1,636 @@
+# Lesson 10.1 workbook: thermodynamic potentials, Legendre transforms, Maxwell relations,
+# free-energy minimisation, enthalpy bookkeeping, Joule-Thomson throttling, and entropy from a gauge.
+# Every numerical value was verified against src/physics/potentials.ts (R_GAS = 8.314462618 J/(mol K),
+# ARGON_VDW_A_MOLAR = 0.1355 Pa m^6/mol^2, ARGON_VDW_B_MOLAR = 3.201e-5 m^3/mol, FARADAY = 96485.33 C/mol).
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Problem Set 6 Problem 4 (Paramagnet) and
+# Exam 2 Problem 1 (Entropy of a Surface Film), downloaded and read on 2026-12-04.
+lang: en
+lesson: '10.1'
+practice:
+  - id: W-10.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-1, OBJ-10.1-6]
+    prompt: >-
+      Legendre transform mechanics, shifted curves, and the tangent envelope.
+      (a) Take the strictly convex parabola $f(x) = a x^2$ with $a > 0$. Compute its slope $p = f'(x)$, invert for $x(p)$, and form the Legendre transform $g(p) = f(x) - p x$. Check that $g'(p) = -x$, and verify that $g(p)$ is strictly concave.
+      (b) Now take the shifted curve $f_c(x) = a(x - c)^2$ for a nonzero constant $c$. Show that direct substitution (expressing height $f_c$ as a function of slope $p$) yields the exact same formula $p^2/(4a)$ regardless of $c$, erasing $c$ completely, whereas the Legendre transform $g_c(p) = f_c(x) - p x$ preserves $c$ through a linear term $-c p$.
+      (c) Perform the inverse Legendre transform on $g_c(p)$ by setting $x = -g_c'(p)$ and computing $h(x) = g_c(p) + p x$. Show that you recover $f_c(x) = a(x - c)^2$ identically (involution). Evaluate $g_c(p)$ and the tangent line $y(x) = g_c(p) + p x$ numerically at $p = 6.0$ for $a = 1.5$ and $c = 2.0$, and verify that $y(x) \le f_c(x)$ for all $x$ with equality at the single tangent point.
+      (d) Translate this geometry to thermodynamics: for $U(S)$ at fixed $(V, N)$, what is the slope $p$, what is the vertical-axis intercept $g(p)$, and what thermodynamic inequality guarantees that $U(S)$ is strictly convex so the transform $U(S) \leftrightarrow F(T)$ loses no information?
+    answer: >-
+      (a) $p = 2ax$, $x = p/(2a)$, $g(p) = -p^2/(4a)$; $g'(p) = -p/(2a) = -x$ and $g''(p) = -1/(2a) < 0$. (b) Direct substitution gives $f_c = p^2/(4a)$ independent of $c$; Legendre transform gives $g_c(p) = -p^2/(4a) - c p$, retaining $c$ as $-g_c'(0)$. (c) $x = -g_c'(p) = p/(2a) + c \implies p = 2a(x - c) \implies g_c + px = a(x - c)^2 = f_c(x)$. For $a = 1.5, c = 2.0, p = 6.0$: $g_c(6) = -18.0$, tangent line $y = 6x - 18$ touches $f_c(x) = 1.5(x - 2)^2$ at $x = 4.0$ ($y = 6.0$) and satisfies $f_c(x) - y(x) = 1.5(x - 4)^2 \ge 0$. (d) Slope $T = (\partial U/\partial S)_{V,N}$, intercept $F(T) = U - TS$; strict convexity is $\partial^2 U/\partial S^2 = (\partial T/\partial S)_V = T/C_V > 0$, guaranteed by $C_V > 0$.
+    solution:
+      - kind: law
+        text: >-
+          For a strictly convex function $f(x)$ ($f''(x) > 0$), the Legendre transform $g(p) = f(x) - px$ with $p = f'(x)$ records the vertical-axis intercept of each tangent line as a function of its slope. Because $\mathrm{d}g = \mathrm{d}f - p\,\mathrm{d}x - x\,\mathrm{d}p = -x\,\mathrm{d}p$, the inverse transform $x = -g'(p)$, $f(x) = g(p) + px$ rebuilds $f(x)$ as the upper envelope $\max_p [g(p) + px]$.
+      - kind: manipulation
+        text: >-
+          (a) For $f(x) = a x^2$: $p = f'(x) = 2ax$, so $x(p) = p/(2a)$. Then $g(p) = a[p/(2a)]^2 - p[p/(2a)] = p^2/(4a) - p^2/(2a) = -p^2/(4a)$. Differentiating gives $g'(p) = -p/(2a) = -x$ and $g''(p) = -1/(2a) < 0$ (strictly concave).
+          (b) For $f_c(x) = a(x - c)^2$: $p = 2a(x - c)$, so $x - c = p/(2a)$ and $x = c + p/(2a)$. Direct substitution puts $x - c$ into $f_c$ to get $f_c = a[p/(2a)]^2 = p^2/(4a)$, with zero trace of $c$. By contrast, the Legendre transform subtracts $p x = p[c + p/(2a)]$, giving $g_c(p) = p^2/(4a) - c p - p^2/(2a) = -p^2/(4a) - c p$, which records the horizontal shift $c$ directly as the slope at $p = 0$.
+      - kind: manipulation
+        text: >-
+          (c) Invert $g_c(p) = -p^2/(4a) - c p$: $x = -g_c'(p) = p/(2a) + c$, so $p(x) = 2a(x - c)$. Substituting into $h(x) = g_c(p) + px$ gives $h(x) = -a(x - c)^2 - 2ac(x - c) + 2a(x - c)x = -a(x - c)^2 + 2a(x - c)^2 = a(x - c)^2 = f_c(x)$. For any fixed $p$, $f_c(x) - [g_c(p) + px] = a(x - c)^2 + p^2/(4a) + cp - px = a[x - c - p/(2a)]^2 \ge 0$, proving the curve lies on or above every tangent line and meets it at the unique point $x = c + p/(2a)$.
+      - kind: formula
+        text: >-
+          $g_c(p) = -\dfrac{p^2}{4a} - c p \qquad f_c(x) = \max_p \big[g_c(p) + p x\big] \qquad \left(\dfrac{\partial^2 U}{\partial S^2}\right)_{V,N} = \dfrac{T}{C_V} > 0$
+      - kind: substitution
+        text: >-
+          (c) With $a = 1.5$, $c = 2.0$, and $p = 6.0$: $g_c(6.0) = -36/(6.0) - (2.0)(6.0) = -6.0 - 12.0 = -18.0$. The tangent point is $x = -g_c'(6.0) = 6.0/3.0 + 2.0 = 4.0$, where $f_c(4.0) = 1.5(4.0 - 2.0)^2 = 6.0$ and the tangent line $y(x) = 6.0x - 18.0$ gives $y(4.0) = 6.0$. For every $x$, $f_c(x) - y(x) = 1.5(x - 4.0)^2 \ge 0$.
+      - kind: reasoning
+        text: >-
+          (d) For $U(S)$ at fixed $(V, N)$, the variable is $x = S$, the slope is $p = (\partial U/\partial S)_{V,N} = T$, and the tangent's intercept on the $S = 0$ axis is $g(T) = U - TS = F(T)$. Strict convexity requires $\partial^2 U/\partial S^2 = (\partial T/\partial S)_V = T / [T(\partial S/\partial T)_V] = T/C_V > 0$, which holds for every thermodynamically stable substance because $T > 0$ and $C_V > 0$ (the exact dual of strict concavity of $S(U)$).
+      - kind: limit
+        text: >-
+          Send $a \to 0^+$: the parabola flattens to a horizontal line, $p \to 0$ everywhere, and $g(p) = -p^2/(4a)$ blows up for any $p \ne 0$ — without strict convexity, a single slope no longer names a unique point $x$.
+      - kind: units
+        text: >-
+          $[p x] = [f]$ and $[g] = [f]$; in thermodynamics $[TS] = \mathrm{K}\cdot(\mathrm{J\,K^{-1}}) = \mathrm{J} = [U] = [F]$, and $[T/C_V] = \mathrm{K}/(\mathrm{J\,K^{-1}}) = \mathrm{K^2\,J^{-1}} = [\partial^2 U/\partial S^2]$.
+      - kind: result
+        text: >-
+          (a) $g(p) = -p^2/(4a)$, strictly concave with $g'(p) = -x$. (b) Direct substitution erases $c$, whereas $g_c(p) = -p^2/(4a) - cp$ keeps it. (c) Inverse transform recovers $a(x - c)^2$; at $a = 1.5, c = 2.0, p = 6.0$, tangent $y = 6x - 18$ sits below $f_c(x)$ everywhere and kisses it at $(4.0, 6.0)$. (d) $U(S)$ has slope $T$, intercept $F(T) = U - TS$, and strict convexity guaranteed by $C_V > 0$.
+
+  - id: W-10.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-1, OBJ-10.1-2]
+    prompt: >-
+      Natural variables, the Euler relation, and why $U(T, V)$ loses pressure.
+      (a) Starting from $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, derive the differentials of $H = U + PV$, $F = U - TS$, and $G = U - TS + PV$. State the natural variables of each potential and match $S, F, G, H$ to the four laboratory setups: an isolated vessel, a rigid vessel in a heat bath, an open flask on a lab bench, and steady insulated flow across a throttle.
+      (b) Using the Euler relation $U = TS - PV + \mu N$ for a one-component extensive substance, show that $G = \mu N$, and obtain the corresponding expressions for $F$ and $H$.
+      (c) One mole of monatomic ideal argon at $T = 300\,\mathrm{K}$ and $P = 1.00\,\mathrm{bar}$ has Sackur–Tetrode entropy $S = 155.0\,\mathrm{J\,K^{-1}}$. Compute $U$, $H$, $F$, and $G$ in kilojoules, and verify that $G$ matches $\mu N = -T(S - \tfrac{5}{2}R)$.
+      (d) A student writes the ideal gas's internal energy as $U(T, V, N) = \tfrac{3}{2}N\kB T$ and differentiates $-(\partial U/\partial V)_{T,N}$ to find the pressure. What result do they get, why has the procedure failed, and how does differentiating $F(T, V, N) = -N\kB T[\ln(V/(N\lambda^3)) + 1]$ restore the equation of state?
+    answer: >-
+      (a) $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ ($S, P, N$; throttling conserves $H$); $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ ($T, V, N$; fixed $T, V$ minimises $F$); $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ ($T, P, N$; fixed $T, P$ minimises $G$); isolated maximises $S$. (b) $G = \mu N$, $F = -PV + \mu N$, $H = TS + \mu N$. (c) $U = +3.74\,\mathrm{kJ}$, $H = +6.24\,\mathrm{kJ}$, $F = -42.76\,\mathrm{kJ}$, $G = -40.26\,\mathrm{kJ} = -T(S - \tfrac{5}{2}R)$. (d) They get $0$ because $(T, V, N)$ are not the natural variables of $U$ (pressure is $-(\partial U/\partial V)_{S,N}$, not at fixed $T$, and substituting $T$ for $S$ discarded all $V$-dependence); $-(\partial F/\partial V)_{T,N} = N\kB T/V = P$.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$ monatomic ideal argon ($U = \tfrac{3}{2}RT$, $PV = RT$), $T = 300\,\mathrm{K}$, $P = 1.00\,\mathrm{bar}$, $S = 155.0\,\mathrm{J\,K^{-1}}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          Fundamental differential $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$; Euler relation $U = TS - PV + \mu N$; Legendre definitions $H = U + PV$, $F = U - TS$, $G = U - TS + PV$.
+      - kind: manipulation
+        text: >-
+          (a) Applying the product rule to each definition and substituting $\mathrm{d}U$:
+          $\mathrm{d}H = \mathrm{d}U + P\,\mathrm{d}V + V\,\mathrm{d}P = T\,\mathrm{d}S + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ (natural variables $S, P, N$);
+          $\mathrm{d}F = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ (natural variables $T, V, N$);
+          $\mathrm{d}G = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T + P\,\mathrm{d}V + V\,\mathrm{d}P = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ (natural variables $T, P, N$).
+          Matching constraints: isolated ($U, V, N$) $\to S$ maximised; rigid in a heat bath ($T, V, N$) $\to F$ minimised; open flask ($T, P, N$) $\to G$ minimised; insulated porous plug $\to H$ conserved.
+          (b) Substituting $U = TS - PV + \mu N$ directly into each potential cancels the matching Legendre terms: $G = (TS - PV + \mu N) - TS + PV = \mu N$, $F = (TS - PV + \mu N) - TS = -PV + \mu N$, and $H = (TS - PV + \mu N) + PV = TS + \mu N$.
+      - kind: formula
+        text: >-
+          $G = \mu N \qquad F = -PV + \mu N \qquad H = TS + \mu N \qquad P = -\left(\dfrac{\partial F}{\partial V}\right)_{T,N} = \dfrac{N\kB T}{V}$
+      - kind: substitution
+        text: >-
+          (c) With $RT = 8.3145 \times 300 = 2494.3\,\mathrm{J}$ and $TS = 300 \times 155.0 = 46\,500\,\mathrm{J}$:
+          $U = 1.5 \times 2494.3 = +3741.5\,\mathrm{J} = +3.74\,\mathrm{kJ}$;
+          $H = U + RT = 2.5 \times 2494.3 = +6235.8\,\mathrm{J} = +6.24\,\mathrm{kJ}$;
+          $F = U - TS = 3741.5 - 46\,500 = -42\,758.5\,\mathrm{J} = -42.76\,\mathrm{kJ}$;
+          $G = H - TS = 6235.8 - 46\,500 = -40\,264.2\,\mathrm{J} = -40.26\,\mathrm{kJ}$.
+          Check via chemical potential: $-T(S - \tfrac{5}{2}R) = -300(155.0 - 20.786) = -300(134.214) = -40\,264.2\,\mathrm{J} = G$ identically!
+      - kind: reasoning
+        text: >-
+          (d) Differentiating $U(T, V, N) = \tfrac{3}{2}N\kB T$ at fixed $(T, N)$ gives $-(\partial U/\partial V)_{T,N} = 0$, not $P$. Two linked mistakes occurred: first, from $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$, the pressure is $-(\partial U/\partial V)_{S,N}$ (at constant entropy, not constant temperature); second, replacing $S$ by $T$ via direct substitution destroyed the information about how $S$ depends on $V$, leaving a function $U(T, V, N)$ shared by every gas with $C_V = \tfrac{3}{2}N\kB$ regardless of its equation of state. By contrast, $F(T, V, N)$ is in its natural variables, and since $\lambda(T)$ does not depend on $V$, $-(\partial F/\partial V)_{T,N} = N\kB T\,(1/V) = N\kB T/V = P$ immediately.
+      - kind: limit
+        text: >-
+          Notice that $F$ and $G$ are negative here ($-42.8$ and $-40.3\,\mathrm{kJ}$) because the entropy term $TS = 46.5\,\mathrm{kJ}$ dwarfs $U = 3.7\,\mathrm{kJ}$ at $300\,\mathrm{K}$. As $T \to 0$ (in a quantum system where $S \to 0$), $TS \to 0$ and $F \to U$, $G \to H$.
+      - kind: units
+        text: >-
+          $[U] = [H] = [F] = [G] = [TS] = [PV] = [\mu N] = \mathrm{J}$; $[N\kB T/V] = \mathrm{J\,m^{-3}} = \mathrm{Pa}$.
+      - kind: result
+        text: >-
+          (a) Differentials and natural variables as derived; isolated $\to S_{\max}$, fixed $(T, V) \to F_{\min}$, fixed $(T, P) \to G_{\min}$, throttle $\to H$ conserved. (b) $G = \mu N$, $F = -PV + \mu N$, $H = TS + \mu N$. (c) $U = +3.74\,\mathrm{kJ}$, $H = +6.24\,\mathrm{kJ}$, $F = -42.76\,\mathrm{kJ}$, $G = -40.26\,\mathrm{kJ}$ (matching $\mu N$). (d) $-(\partial U/\partial V)_{T,N} = 0$ fails because $(T, V, N)$ are not $U$'s natural variables; $-(\partial F/\partial V)_{T,N} = N\kB T/V$ recovers $P$.
+
+  - id: W-10.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-10.1-2, OBJ-10.1-3]
+    prompt: >-
+      Maximum work and the two cylinders of argon. Two rigid cylinders in a room at $T = 300\,\mathrm{K}$ each hold $n = 1.00\,\mathrm{mol}$ of monatomic ideal argon: cylinder A has volume $V_A = 1.00\,\mathrm{L}$ and cylinder B has volume $V_B = 10.0\,\mathrm{L}$.
+      (a) For any system in thermal contact with a heat reservoir at temperature $T$ that exchanges heat $Q$ and work $\Won$, combine the first law $\Delta U = Q + \Won$ with the second law $\Delta S - Q/T \ge 0$ to prove the maximum work principle $W_{\mathrm{out}} \equiv -\Won \le -\Delta F$.
+      (b) Compare the internal energies $U_A$ and $U_B$ and the Helmholtz free energies $F_A$ and $F_B$ of the two cylinders. Compute the maximum work cylinder A can deliver as it expands isothermally at $300\,\mathrm{K}$ from $1.00\,\mathrm{L}$ to $10.0\,\mathrm{L}$.
+      (c) Trace every joule of energy during that reversible expansion: how much heat $Q$ crosses the cylinder wall, in which direction, and what happens to $U$? Contrast this with puncturing a partition so cylinder A undergoes a free expansion into an evacuated $9.00\,\mathrm{L}$ tank (final volume $10.0\,\mathrm{L}$): find $W_{\mathrm{out}}$, $Q$, and $\Delta S_{\mathrm{tot}}$.
+      (d) Suppose an imperfect turbine coupled to cylinder A extracts only $60.0\%$ of the maximum possible work while the gas still expands at $300\,\mathrm{K}$ from $1.00\,\mathrm{L}$ to $10.0\,\mathrm{L}$. Find $W_{\mathrm{out}}$, $Q$, and the total entropy produced $\Delta S_{\mathrm{tot}}$, and explain in one sentence why "free energy" is not a tank of extra internal energy stored inside cylinder A.
+    answer: >-
+      (a) $Q = \Delta U - \Won \le T\Delta S \implies \Won \ge \Delta U - T\Delta S = \Delta F \implies W_{\mathrm{out}} \le -\Delta F$. (b) $U_A = U_B = 3.74\,\mathrm{kJ}$ (identical), whereas $F_A - F_B = +RT\ln 10 = +5.74\,\mathrm{kJ}$; $W_{\mathrm{out}}^{\max} = 5.74\,\mathrm{kJ}$. (c) Reversible: $\Delta U = 0$, so all $5.74\,\mathrm{kJ}$ enters as heat $Q = +5.74\,\mathrm{kJ}$ from the $300\,\mathrm{K}$ room ($\Delta S_{\mathrm{tot}} = 0$). Free expansion: $W_{\mathrm{out}} = 0$, $Q = 0$, $\Delta S_{\mathrm{tot}} = R\ln 10 = +19.14\,\mathrm{J\,K^{-1}}$. (d) At $60\%$: $W_{\mathrm{out}} = 3.45\,\mathrm{kJ}$, $Q = +3.45\,\mathrm{kJ}$, $\Delta S_{\mathrm{tot}} = +7.66\,\mathrm{J\,K^{-1}}$ ($W_{\mathrm{lost}} = T\Delta S_{\mathrm{tot}} = 2.30\,\mathrm{kJ}$); cylinder A holds no extra energy — its lower entropy simply lets it convert $5.74\,\mathrm{kJ}$ of room heat into work while expanding.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$ ideal argon at $T = 300\,\mathrm{K}$, $V_A = 1.00\,\mathrm{L}$, $V_B = 10.0\,\mathrm{L}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          First law $\Delta U = Q + \Won$; second law for system plus reservoir at fixed $T$, $\Delta S_{\mathrm{tot}} = \Delta S - Q/T \ge 0$; ideal gas $U = \tfrac{3}{2}nRT$ and isothermal $\Delta S = nR\ln(V_2/V_1)$.
+      - kind: manipulation
+        text: >-
+          (a) Eliminate $Q = \Delta U - \Won$ in $\Delta S - Q/T \ge 0$: $T\Delta S \ge \Delta U - \Won$, so $\Won \ge \Delta U - T\Delta S = \Delta F$ (at constant $T$). Negating both sides gives the delivered work $W_{\mathrm{out}} = -\Won \le -\Delta F$, with equality iff $\Delta S_{\mathrm{tot}} = 0$ (reversible). In general, $W_{\mathrm{out}} = -\Delta F - T\Delta S_{\mathrm{tot}}$.
+          (b) Because $U = \tfrac{3}{2}nRT$ depends only on $T$, $U_A = U_B$. Because $S_B - S_A = nR\ln(V_B/V_A) > 0$, $F_A - F_B = (U_A - TS_A) - (U_B - TS_B) = T(S_B - S_A) = nRT\ln(V_B/V_A) > 0$. Thus expanding A to B lowers $F$ by $\Delta F = F_B - F_A = -nRT\ln(V_B/V_A)$, so $W_{\mathrm{out}}^{\max} = nRT\ln(V_B/V_A)$.
+      - kind: formula
+        text: >-
+          $W_{\mathrm{out}}^{\max} = -\Delta F = nRT\ln\dfrac{V_B}{V_A} \qquad \Delta S_{\mathrm{tot}} = \dfrac{W_{\mathrm{out}}^{\max} - W_{\mathrm{out}}}{T}$
+      - kind: substitution
+        text: >-
+          (b) $U_A = U_B = 1.5(8.3145)(300) = 3741.5\,\mathrm{J} = 3.74\,\mathrm{kJ}$. With $\ln 10 = 2.30259$: $W_{\mathrm{out}}^{\max} = F_A - F_B = (1.00)(8.3145)(300)\ln 10 = 5743\,\mathrm{J} = 5.74\,\mathrm{kJ}$.
+          (c) Reversible expansion: $\Delta U = 0$, so $Q = \Delta U + W_{\mathrm{out}} = +5.74\,\mathrm{kJ}$ flows into the gas from the room; $\Delta S_{\mathrm{gas}} = +19.14\,\mathrm{J\,K^{-1}}$ and $\Delta S_{\mathrm{room}} = -5743/300 = -19.14\,\mathrm{J\,K^{-1}}$, giving $\Delta S_{\mathrm{tot}} = 0$. Free expansion: $W_{\mathrm{out}} = 0$, $Q = 0$, $\Delta S_{\mathrm{room}} = 0$, so $\Delta S_{\mathrm{tot}} = \Delta S_{\mathrm{gas}} = R\ln 10 = +19.14\,\mathrm{J\,K^{-1}}$.
+          (d) At $60.0\%$ efficiency: $W_{\mathrm{out}} = 0.600 \times 5743 = 3446\,\mathrm{J} = 3.45\,\mathrm{kJ}$. Since $\Delta U = 0$, $Q = W_{\mathrm{out}} = +3.45\,\mathrm{kJ}$ enters from the room. Then $\Delta S_{\mathrm{tot}} = \Delta S_{\mathrm{gas}} - Q/T = (5743 - 3446)/300 = 2297/300 = +7.66\,\mathrm{J\,K^{-1}}$.
+      - kind: reasoning
+        text: >-
+          Cylinder A does not store an extra $5.74\,\mathrm{kJ}$ of energy inside itself — its internal energy $3.74\,\mathrm{kJ}$ is identical to cylinder B's, and is even smaller than $5.74\,\mathrm{kJ}$! Rather, its lower entropy lets it act as an isothermal converter that draws $5.74\,\mathrm{kJ}$ of disordered heat from the room and turns every joule into ordered work as its volume grows tenfold.
+      - kind: limit
+        text: >-
+          As $V_B \to V_A$, $\ln(V_B/V_A) \to 0$ and both $W_{\mathrm{out}}^{\max}$ and $\Delta S_{\mathrm{tot}}$ vanish. Notice that if the efficiency drops to $0\%$, part (d) reduces smoothly to the free expansion in part (c): $W_{\mathrm{out}} = 0$, $Q = 0$, $\Delta S_{\mathrm{tot}} = 19.14\,\mathrm{J\,K^{-1}}$.
+      - kind: units
+        text: >-
+          $[nRT] = \mathrm{J}$, $\ln(V_B/V_A)$ is dimensionless, and $[W_{\mathrm{lost}}/T] = \mathrm{J\,K^{-1}} = [\Delta S_{\mathrm{tot}}]$.
+      - kind: result
+        text: >-
+          (a) $W_{\mathrm{out}} \le -\Delta F$ from $\Delta S - (\Delta U - \Won)/T \ge 0$. (b) $U_A = U_B = 3.74\,\mathrm{kJ}$, $F_A - F_B = W_{\mathrm{out}}^{\max} = 5.74\,\mathrm{kJ}$. (c) Reversible: $Q = +5.74\,\mathrm{kJ}$ from the room, $\Delta S_{\mathrm{tot}} = 0$; free expansion: $W_{\mathrm{out}} = Q = 0$, $\Delta S_{\mathrm{tot}} = +19.14\,\mathrm{J\,K^{-1}}$. (d) At $60\%$: $W_{\mathrm{out}} = 3.45\,\mathrm{kJ}$, $Q = +3.45\,\mathrm{kJ}$, $\Delta S_{\mathrm{tot}} = +7.66\,\mathrm{J\,K^{-1}}$; free energy measures work convertible from bath heat, not extra stored energy.
+
+  - id: W-10.1-04
+    level: mid
+    objectives: [OBJ-10.1-3]
+    prompt: >-
+      Free-energy minimisation when internal energy rises. A rigid box of total volume $V = 4.00\,\mathrm{L}$ sits inside a heat bath at $T = 300\,\mathrm{K}$. A frictionless, diathermal piston divides it into side A ($n_A = 2.00\,\mathrm{mol}$ of monatomic van der Waals argon, initially clamped in $V_{A,0} = 1.00\,\mathrm{L}$) and side B ($n_B = 1.00\,\mathrm{mol}$ of the same gas in $V_{B,0} = 3.00\,\mathrm{L}$). Take $a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$ and $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$. The clamp is released and the piston drifts (damped internally by gas viscosity, with zero external work crossing the rigid box) to equilibrium.
+      (a) Derive $\mathrm{d}F|_{T,V,N} \le 0$ and $\Delta S_{\mathrm{tot}} = -\Delta F/T$ from the second law on gas plus bath. Minimising $F = F_A(T, V_A, n_A) + F_B(T, V - V_A, n_B)$ with respect to $V_A$, show that equilibrium requires $P_A = P_B$, and hence equal molar densities, giving $V_{A,f} = \tfrac{2}{3}V = 2.667\,\mathrm{L}$ and $V_{B,f} = 1.333\,\mathrm{L}$.
+      (b) Using the monatomic van der Waals formulas $U(T, V, n) = \tfrac{3}{2}nRT - a_m n^2/V$ and $S(T, V, n) = S_{\mathrm{ref}}(T, n) + nR\ln[(V - n b_m)/n]$, compute $\Delta U$, $T\Delta S_{\mathrm{argon}}$, $T\Delta S_{\mathrm{bath}}$, $\Delta F$, and $\Delta S_{\mathrm{tot}}$ analytically. Verify that $\Delta U = +282.3\,\mathrm{J}$, $\Delta F = -2763.0\,\mathrm{J}$, and $\Delta S_{\mathrm{tot}} = +9.210\,\mathrm{J\,K^{-1}}$.
+      (c) Where did the $+282.3\,\mathrm{J}$ of extra internal energy come from? Furthermore, differentiate $U_{\mathrm{tot}}(V_A) = \tfrac{3}{2}(n_A + n_B)RT - a_m[n_A^2/V_A + n_B^2/(V - V_A)]$ with respect to $V_A$ to prove that the equilibrium state $V_A = \tfrac{2}{3}V$ actually achieves the global *maximum* of $U_{\mathrm{tot}}(V_A)$!
+      (d) Repeat the calculation of $\Delta U$ and $\Delta F$ for ideal argon ($a_m = b_m = 0$), and explain why neither gas minimised its energy.
+    answer: >-
+      (a) $\mathrm{d}F = \mathrm{d}U - T\mathrm{d}S = -T(\mathrm{d}S + \mathrm{d}S_{\mathrm{bath}}) = -T\mathrm{d}S_{\mathrm{tot}} \le 0$; $\partial F/\partial V_A = -P_A + P_B = 0 \implies P_A = P_B \implies V_{A,f}/n_A = V_{B,f}/n_B \implies V_{A,f} = \tfrac{8}{3}\,\mathrm{L}$, $V_{B,f} = \tfrac{4}{3}\,\mathrm{L}$. (b) $\Delta U = +282.3\,\mathrm{J}$, $T\Delta S_{\mathrm{argon}} = +3045.3\,\mathrm{J}$, $T\Delta S_{\mathrm{bath}} = -282.3\,\mathrm{J}$, $\Delta F = -2763.0\,\mathrm{J}$, $\Delta S_{\mathrm{tot}} = +9.210\,\mathrm{J\,K^{-1}}$. (c) Heat $Q = +282.3\,\mathrm{J}$ flowed in from the $300\,\mathrm{K}$ bath as mutually attracting argon atoms pulled apart; $\mathrm{d}U_{\mathrm{tot}}/\mathrm{d}V_A = 0$ at $V_A/n_A = (V - V_A)/n_B$ with $\mathrm{d}^2 U_{\mathrm{tot}}/\mathrm{d}V_A^2 < 0$, so equilibrium maximises $U_{\mathrm{tot}}$! (d) Ideal argon: $\Delta U = 0$, $\Delta F = -2870.3\,\mathrm{J}$; at fixed $(T, V)$, nature minimises $F = U - TS$ (maximising total entropy), not $U$.
+    solution:
+      - kind: given
+        text: >-
+          $V = 4.00 \times 10^{-3}\,\mathrm{m}^3$, $T = 300\,\mathrm{K}$, $n_A = 2.00\,\mathrm{mol}$, $n_B = 1.00\,\mathrm{mol}$, $V_{A,0} = 1.00 \times 10^{-3}\,\mathrm{m}^3$, $V_{B,0} = 3.00 \times 10^{-3}\,\mathrm{m}^3$, $a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          Rigid box ($W_{\mathrm{on,tot}} = 0$): first law $\dbar Q = \mathrm{d}U$; bath entropy $\mathrm{d}S_{\mathrm{bath}} = -\dbar Q/T = -\mathrm{d}U/T$; second law $\mathrm{d}S_{\mathrm{tot}} = \mathrm{d}S_{\mathrm{argon}} + \mathrm{d}S_{\mathrm{bath}} = -\mathrm{d}F/T \ge 0$; $P = -(\partial F/\partial V)_{T,n}$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $\mathrm{d}V_B = -\mathrm{d}V_A$ at fixed $T, n_A, n_B$: $\mathrm{d}F = (\partial F_A/\partial V_A)\,\mathrm{d}V_A + (\partial F_B/\partial V_B)(-\mathrm{d}V_A) = (P_B - P_A)\,\mathrm{d}V_A$. At the minimum, $P_A = P_B$. Since $P(T, V/n)$ is a strictly decreasing function of molar volume $v = V/n$ above $T_c$, $P_A = P_B$ forces $V_{A,f}/n_A = V_{B,f}/n_B = V/(n_A + n_B) = \tfrac{4}{3}\,\mathrm{L\,mol^{-1}}$, giving $V_{A,f} = \tfrac{8}{3}\,\mathrm{L}$ and $V_{B,f} = \tfrac{4}{3}\,\mathrm{L}$.
+          (b) At fixed $T$, the kinetic term $\tfrac{3}{2}(n_A + n_B)RT$ cancels in $\Delta U$:
+          $\Delta U = a_m\!\left(\dfrac{n_A^2}{V_{A,0}} + \dfrac{n_B^2}{V_{B,0}} - \dfrac{n_A^2}{V_{A,f}} - \dfrac{n_B^2}{V_{B,f}}\right)$.
+          Similarly, $\Delta S_{\mathrm{argon}} = n_A R\ln\dfrac{V_{A,f} - n_A b_m}{V_{A,0} - n_A b_m} + n_B R\ln\dfrac{V_{B,f} - n_B b_m}{V_{B,0} - n_B b_m}$.
+          (c) Differentiate $U_{\mathrm{tot}}(V_A)$: $\dfrac{\mathrm{d}U_{\mathrm{tot}}}{\mathrm{d}V_A} = a_m\!\left(\dfrac{n_A^2}{V_A^2} - \dfrac{n_B^2}{(V - V_A)^2}\right) = 0 \iff \dfrac{n_A}{V_A} = \dfrac{n_B}{V - V_A}$, i.e. $V_A = \tfrac{2}{3}V$. The second derivative is $\dfrac{\mathrm{d}^2 U_{\mathrm{tot}}}{\mathrm{d}V_A^2} = -2a_m\!\left(\dfrac{n_A^2}{V_A^3} + \dfrac{n_B^2}{(V - V_A)^3}\right) < 0$ everywhere! Thus $V_A = \tfrac{2}{3}V$ is the unique global *maximum* of $U_{\mathrm{tot}}$.
+      - kind: formula
+        text: >-
+          $\Delta U = a_m\!\left(\dfrac{n_A^2}{V_{A,0}} + \dfrac{n_B^2}{V_{B,0}} - \dfrac{n_A^2}{V_{A,f}} - \dfrac{n_B^2}{V_{B,f}}\right) \qquad \Delta F = \Delta U - T\Delta S_{\mathrm{argon}} = -T\Delta S_{\mathrm{tot}}$
+      - kind: substitution
+        text: >-
+          (b) In $\mathrm{m}^{-3}$: $4/0.001 + 1/0.003 - 4/(0.008/3) - 1/(0.004/3) = 4000 + 333.33 - 1500 - 750 = 2083.33\,\mathrm{mol^2\,m^{-3}}$, so $\Delta U = 0.1355 \times 2083.33 = +282.29\,\mathrm{J} \approx +282.3\,\mathrm{J}$.
+          For entropy, $n_A b_m = 0.06402\,\mathrm{L}$ and $n_B b_m = 0.03201\,\mathrm{L}$:
+          $\Delta S_A = 2R\ln\dfrac{2.66667 - 0.06402}{1.00000 - 0.06402} = 2(8.3145)\ln(2.78067) = +17.007\,\mathrm{J\,K^{-1}}$;
+          $\Delta S_B = R\ln\dfrac{1.33333 - 0.03201}{3.00000 - 0.03201} = (8.3145)\ln(0.43845) = -6.856\,\mathrm{J\,K^{-1}}$.
+          Thus $\Delta S_{\mathrm{argon}} = +10.151\,\mathrm{J\,K^{-1}}$ and $T\Delta S_{\mathrm{argon}} = +3045.3\,\mathrm{J}$.
+          Bath entropy: $T\Delta S_{\mathrm{bath}} = -\Delta U = -282.3\,\mathrm{J}$ ($\Delta S_{\mathrm{bath}} = -0.941\,\mathrm{J\,K^{-1}}$).
+          Free energy and total entropy: $\Delta F = 282.3 - 3045.3 = -2763.0\,\mathrm{J}$, and $\Delta S_{\mathrm{tot}} = -\Delta F/T = 2763.0/300 = +9.210\,\mathrm{J\,K^{-1}}$ (check: $10.151 - 0.941 = +9.210\,\mathrm{J\,K^{-1}}$).
+          (d) For ideal argon ($a_m = b_m = 0$): $\Delta U = 0$, and $\Delta F_{\mathrm{ideal}} = -RT[2\ln(8/3) + \ln(4/9)] = -2494.34(1.96166 - 0.81093) = -2870.3\,\mathrm{J}$.
+      - kind: reasoning
+        text: >-
+          As the dense $2\,\mathrm{mol}$ side expands from $1.00\,\mathrm{L}$ to $2.67\,\mathrm{L}$, its atoms move farther apart against attractive van der Waals forces, increasing potential energy more than the gentler compression of side B lowers it. Because total volume is rigid, no outside work enters; the $300\,\mathrm{K}$ heat bath supplies the $+282.3\,\mathrm{J}$ as heat, sacrificing $0.941\,\mathrm{J\,K^{-1}}$ of its own entropy so the argon can gain $10.151\,\mathrm{J\,K^{-1}}$ — a net gain of $+9.210\,\mathrm{J\,K^{-1}}$ for the universe.
+      - kind: limit
+        text: >-
+          Send $V \to \infty$ at fixed initial share $V_{A,0}/V = 1/4$: the attraction term scales as $a_m/V \to 0$ and the excluded-volume correction scales as $b_m/V \to 0$, so $\Delta U \to 0$ and $\Delta F \to \Delta F_{\mathrm{ideal}} = -2870.3\,\mathrm{J}$.
+      - kind: units
+        text: >-
+          $[a_m n^2/V] = (\mathrm{Pa\,m^6\,mol^{-2}})\cdot\mathrm{mol^2\,m^{-3}} = \mathrm{Pa\,m^3} = \mathrm{J}$; $[T\Delta S] = \mathrm{J}$; $[\Delta F/T] = \mathrm{J\,K^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $\mathrm{d}F \le 0$ gives $P_A = P_B$ and $V_{A,f} = 2.667\,\mathrm{L}$. (b) $\Delta U = +282.3\,\mathrm{J}$, $T\Delta S_{\mathrm{argon}} = +3045.3\,\mathrm{J}$, $T\Delta S_{\mathrm{bath}} = -282.3\,\mathrm{J}$, $\Delta F = -2763.0\,\mathrm{J}$, $\Delta S_{\mathrm{tot}} = +9.210\,\mathrm{J\,K^{-1}}$. (c) Paid by heat from the bath; $V_{A,f} = \tfrac{2}{3}V$ actually *maximises* $U_{\mathrm{tot}}$. (d) Ideal argon gives $\Delta U = 0$, $\Delta F = -2870.3\,\mathrm{J}$; equilibrium minimises $F$, never $U$.
+
+  - id: W-10.1-05
+    level: mid
+    objectives: [OBJ-10.1-4, OBJ-10.1-5]
+    prompt: >-
+      Four Maxwell relations, the thermodynamic equation of state, and pressure-gauge entropy.
+      (a) From the exact differentials of $U(S, V)$, $H(S, P)$, $F(T, V)$, and $G(T, P)$ at fixed $N$, write all four Maxwell relations by equating mixed second partial derivatives.
+      (b) Starting from $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$ at fixed $N$, divide by $\mathrm{d}V$ at constant $T$ and apply the Helmholtz Maxwell relation to derive the thermodynamic identity $\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial P}{\partial T}\right)_V - P$.
+      (c) Evaluate both $(\partial U/\partial V)_T$ and $(\partial S/\partial V)_T$ for (i) an ideal gas $P = N\kB T/V$ and (ii) a van der Waals gas $P = N\kB T/(V - Nb) - a N^2/V^2$. Explain why the excluded-volume parameter $b$ drops out of $(\partial U/\partial V)_T$ whereas the attraction parameter $a$ drops out of $(\partial S/\partial V)_T$.
+      (d) One mole of carbon dioxide ($b_m = 4.27 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$) expands isothermally from $V_1 = 0.200\,\mathrm{L}$ to $V_2 = 0.600\,\mathrm{L}$. Integrate the Helmholtz Maxwell relation to compute $\Delta S$ and compare it with an ideal gas. Finally, suppose someone pairs the ideal-gas entropy $S_{\mathrm{ideal}}$ with the van der Waals pressure $P_{\mathrm{vdW}}$: derive the relative Maxwell cross-derivative gap $\Delta_{\mathrm{gap}} \equiv \dfrac{|(\partial S/\partial V)_T - (\partial P/\partial T)_V|}{|(\partial S/\partial V)_T| + |(\partial P/\partial T)_V|} = \dfrac{Nb}{2V - Nb}$, and evaluate it for $1.00\,\mathrm{mol}$ of argon ($b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$) at $V = 0.150\,\mathrm{L}$.
+    answer: >-
+      (a) $(\partial T/\partial V)_S = -(\partial P/\partial S)_V$, $(\partial T/\partial P)_S = (\partial V/\partial S)_P$, $(\partial S/\partial V)_T = (\partial P/\partial T)_V$, $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$. (b) $(\partial U/\partial V)_T = T(\partial S/\partial V)_T - P = T(\partial P/\partial T)_V - P$. (c) Ideal: $(\partial U/\partial V)_T = 0$, $(\partial S/\partial V)_T = N\kB/V$; vdW: $(\partial U/\partial V)_T = +a N^2/V^2$, $(\partial S/\partial V)_T = N\kB/(V - Nb)$. Hard-core exclusion $b$ adds no potential energy (linear in $T$, so it cancels in $T(\partial P/\partial T)_V - P$), while attraction $a$ is $T$-independent (so it drops out of $(\partial P/\partial T)_V$). (d) $\mathrm{CO_2}$: $\Delta S = 10.52\,\mathrm{J\,K^{-1}}$ vs ideal $9.13\,\mathrm{J\,K^{-1}}$ ($+15.1\%$); mismatched pair gives $\Delta_{\mathrm{gap}} = Nb/(2V - Nb) = 0.119$ for Ar at $0.150\,\mathrm{L}$, independent of step size.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$, $V_1 = 0.200\,\mathrm{L}$, $V_2 = 0.600\,\mathrm{L}$, $b_{\mathrm{CO_2}} = 4.27 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$; for the mismatched check on argon, $b_{\mathrm{Ar}} = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$ and $V = 0.150\,\mathrm{L}$.
+      - kind: law
+        text: >-
+          Exactness of a state function $\Phi(x, y)$ with $\mathrm{d}\Phi = M\,\mathrm{d}x + N\,\mathrm{d}y$ implies $(\partial M/\partial y)_x = (\partial N/\partial x)_y$; fundamental relation $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$.
+      - kind: manipulation
+        text: >-
+          (a) Equating mixed partials of each potential at fixed $N$:
+          from $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$: $(\partial T/\partial V)_S = -(\partial P/\partial S)_V$;
+          from $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$: $(\partial T/\partial P)_S = (\partial V/\partial S)_P$;
+          from $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$: $(\partial S/\partial V)_T = (\partial P/\partial T)_V$;
+          from $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$: $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$.
+          (b) Treating $U$ and $S$ as functions of $(T, V)$ in $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V$, hold $T$ constant and divide by $\mathrm{d}V$: $(\partial U/\partial V)_T = T(\partial S/\partial V)_T - P$. Replacing $(\partial S/\partial V)_T$ with $(\partial P/\partial T)_V$ from the Helmholtz Maxwell relation gives $(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$.
+          (c) Ideal gas: $(\partial P/\partial T)_V = N\kB/V$, so $(\partial S/\partial V)_T = N\kB/V$ and $(\partial U/\partial V)_T = T(N\kB/V) - N\kB T/V = 0$.
+          Van der Waals gas: $(\partial P/\partial T)_V = N\kB/(V - Nb)$ (the $-aN^2/V^2$ term has zero $T$-derivative), so $(\partial S/\partial V)_T = N\kB/(V - Nb)$ and $(\partial U/\partial V)_T = \dfrac{N\kB T}{V - Nb} - \left(\dfrac{N\kB T}{V - Nb} - \dfrac{a N^2}{V^2}\right) = +\dfrac{a N^2}{V^2}$.
+          (d) Integrating $(\partial S/\partial V)_T = nR/(V - n b_m)$ at constant $T$ gives $\Delta S = nR\ln\dfrac{V_2 - n b_m}{V_1 - n b_m}$. For the forged pair, $m_1 = (\partial S_{\mathrm{ideal}}/\partial V)_T = N\kB/V$ and $m_2 = (\partial P_{\mathrm{vdW}}/\partial T)_V = N\kB/(V - Nb)$, both positive. Thus
+          $\Delta_{\mathrm{gap}} = \dfrac{\frac{1}{V - Nb} - \frac{1}{V}}{\frac{1}{V - Nb} + \frac{1}{V}} = \dfrac{V - (V - Nb)}{V + (V - Nb)} = \dfrac{Nb}{2V - Nb}$.
+      - kind: formula
+        text: >-
+          $\left(\dfrac{\partial U}{\partial V}\right)_T = T\left(\dfrac{\partial P}{\partial T}\right)_V - P \qquad \Delta S = nR\ln\dfrac{V_2 - n b_m}{V_1 - n b_m} \qquad \Delta_{\mathrm{gap}} = \dfrac{Nb}{2V - Nb}$
+      - kind: substitution
+        text: >-
+          (d) For $1.00\,\mathrm{mol}$ $\mathrm{CO_2}$: $V_2 - b_m = 0.600 - 0.0427 = 0.5573\,\mathrm{L}$ and $V_1 - b_m = 0.200 - 0.0427 = 0.1573\,\mathrm{L}$. Thus $\Delta S = 8.3145\ln(0.5573/0.1573) = 8.3145\ln(3.5429) = 10.52\,\mathrm{J\,K^{-1}}$, against $\Delta S_{\mathrm{ideal}} = 8.3145\ln 3 = 9.13\,\mathrm{J\,K^{-1}}$ ($15.1\%$ larger).
+          Mismatched gap for $1.00\,\mathrm{mol}$ Ar at $V = 0.150\,\mathrm{L}$: $\Delta_{\mathrm{gap}} = 0.03201 / (2 \times 0.150 - 0.03201) = 0.03201 / 0.26799 = 0.1194 \approx 0.119$.
+      - kind: reasoning
+        text: >-
+          Hard-core repulsion ($b$) acts like a rigid wall restricting accessible volume: it changes the number of configurations (hence entropy) while doing no potential-energy work on contact (linear in $T$, so it drops out of $T(\partial P/\partial T)_V - P$). Mean-field attraction ($a$) lowers the energy uniformly by $-aN^2/V$ at every temperature without restricting positions, so it lives purely in $U$ and drops out of $(\partial S/\partial V)_T$. The nonzero gap $\Delta_{\mathrm{gap}} = 0.119$ proves no single fundamental relation can generate both $S_{\mathrm{ideal}}$ and $P_{\mathrm{vdW}}$: shrinking the finite-difference step cannot heal a physical inconsistency.
+      - kind: limit
+        text: >-
+          As $V \to \infty$ (dilute limit), $aN^2/V^2 \to 0$, $\Delta S \to nR\ln(V_2/V_1)$, and $\Delta_{\mathrm{gap}} \approx Nb/(2V) \to 0$ as the van der Waals gas approaches ideal behaviour.
+      - kind: units
+        text: >-
+          $[T(\partial P/\partial T)_V] = \mathrm{K}\cdot(\mathrm{Pa\,K^{-1}}) = \mathrm{Pa} = \mathrm{J\,m^{-3}} = [(\partial U/\partial V)_T]$; $[a N^2/V^2] = \mathrm{Pa}$; $\Delta_{\mathrm{gap}}$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) All four Maxwell relations from exactness of $U, H, F, G$. (b) $(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$. (c) Ideal: $0$ and $N\kB/V$; vdW: $+aN^2/V^2$ and $N\kB/(V - Nb)$. (d) $\mathrm{CO_2}$ gives $\Delta S = 10.52\,\mathrm{J\,K^{-1}}$ vs ideal $9.13\,\mathrm{J\,K^{-1}}$; mismatched pair stalls at $\Delta_{\mathrm{gap}} = Nb/(2V - Nb) = 0.119$.
+
+  - id: W-10.1-06
+    level: mid
+    objectives: [OBJ-10.1-7, OBJ-10.1-3]
+    prompt: >-
+      Isobaric heating, non-$PV$ work, electrolysis, and Hess's law.
+      (a) Split the total work done on a system at constant pressure $P$ into boundary work $-P\,\Delta V$ and all other work $W_{\mathrm{other}}$ (such as electrical or shaft work). From the first law, prove $\Delta H = Q_P + W_{\mathrm{other}}$, state the exact two conditions under which $Q = \Delta H$, and explain why Hess's law follows directly from $H$ being a state function.
+      (b) A vertical cylinder fitted with a frictionless weighted piston maintains a constant pressure $P = 1.00\,\mathrm{bar}$ on $n = 2.00\,\mathrm{mol}$ of diatomic ideal gas ($C_V = \tfrac{5}{2}R$, $C_P = \tfrac{7}{2}R$). The gas is warmed from $T_1 = 300\,\mathrm{K}$ to $T_2 = 420\,\mathrm{K}$ in two separate experiments: (i) on a gas burner ($W_{\mathrm{el}} = 0$); (ii) inside an insulated jacket ($Q = 0$) using a $50.0\,\mathrm{W}$ electric heater submerged inside the gas. Compute $\Delta U$, $W_{PV}$, $\Delta H$, $Q$, and $W_{\mathrm{el}}$ for both experiments, plus how long the $50.0\,\mathrm{W}$ heater runs.
+      (c) At $T = 298\,\mathrm{K}$ and $P = 1.00\,\mathrm{bar}$, splitting $1.00\,\mathrm{mol}$ of liquid water ($\mathrm{H_2O(l)} \to \mathrm{H_2} + \tfrac{1}{2}\mathrm{O_2}$, $z = 2$ electrons per molecule, $F_{\mathrm{Far}} = 96\,485\,\mathrm{C\,mol^{-1}}$) has $\Delta H = +285.8\,\mathrm{kJ}$ and $\Delta G = +237.1\,\mathrm{kJ}$. An industrial electrolysis cell operates at $V = 1.80\,\mathrm{V}$. Per mole of water split, find the electrical work $W_{\mathrm{el}}$, the heat $Q$ crossing the boundary (and its direction), and the total entropy generated $\Delta S_{\mathrm{tot}}$.
+      (d) Explain why "$Q = \Delta H$" is true when hydrogen is burned in oxygen in an open flame at $298\,\mathrm{K}, 1\,\mathrm{bar}$ ($Q = -285.8\,\mathrm{kJ\,mol^{-1}}$), yet fails both for the $1.80\,\mathrm{V}$ electrolysis cell and for a reversible hydrogen fuel cell running the reverse reaction.
+    answer: >-
+      (a) $\Delta H = Q_P + W_{\mathrm{other}}$; $Q = \Delta H$ holds iff $P$ is constant and $W_{\mathrm{other}} = 0$, in which case path independence of $H$ gives Hess's law. (b) Both experiments have $\Delta U = +4.99\,\mathrm{kJ}$, $W_{PV} = -2.00\,\mathrm{kJ}$, $\Delta H = +6.98\,\mathrm{kJ}$; burner: $Q = +6.98\,\mathrm{kJ}$, $W_{\mathrm{el}} = 0$; insulated heater: $Q = 0$, $W_{\mathrm{el}} = +6.98\,\mathrm{kJ}$ (running for $140\,\mathrm{s}$). (c) At $1.80\,\mathrm{V}$: $W_{\mathrm{el}} = +347.3\,\mathrm{kJ}$, $Q = -61.5\,\mathrm{kJ}$ (heat rejected to the room), $\Delta S_{\mathrm{tot}} = +370\,\mathrm{J\,K^{-1}}$. (d) An open flame does only $-P\Delta V$ work against the atmosphere, so $Q_P = \Delta H$; an electrolysis cell or fuel cell exchanges electrical work $W_{\mathrm{el}} \ne 0$, splitting $\Delta H$ between $Q$ and $W_{\mathrm{el}}$ (a reversible fuel cell delivers $237.1\,\mathrm{kJ}$ of electrical work and rejects only $48.7\,\mathrm{kJ}$ of heat).
+    solution:
+      - kind: given
+        text: >-
+          Diatomic gas: $n = 2.00\,\mathrm{mol}$, $C_V = \tfrac{5}{2}R$, $C_P = \tfrac{7}{2}R$, $\Delta T = 120\,\mathrm{K}$, heater power $\mathcal{P} = 50.0\,\mathrm{W}$. Water splitting: $T = 298\,\mathrm{K}$, $P = 1.00\,\mathrm{bar}$, $\Delta H = +285.8\,\mathrm{kJ}$, $\Delta G = +237.1\,\mathrm{kJ}$, $z = 2$, $F_{\mathrm{Far}} = 96\,485\,\mathrm{C\,mol^{-1}}$, $V = 1.80\,\mathrm{V}$.
+      - kind: law
+        text: >-
+          First law $\Delta U = Q + W_{PV} + W_{\mathrm{other}}$ with $W_{PV} = -P\,\Delta V$ at constant $P$; enthalpy $H = U + PV$; non-$PV$ work bound at fixed $(T, P)$: $W_{\mathrm{other}} - \Delta G = T\Delta S_{\mathrm{tot}} \ge 0$.
+      - kind: manipulation
+        text: >-
+          (a) Moving $-P\,\Delta V$ across the first law at constant $P$ gives $\Delta U + P\,\Delta V = \Delta(U + PV) = \Delta H = Q_P + W_{\mathrm{other}}$. Thus $Q = \Delta H$ requires both (1) constant pressure and (2) $W_{\mathrm{other}} = 0$. Under those conditions, any sequence of constant-$P$ steps with no non-$PV$ work between the same initial and final states sums to $\sum Q_i = \sum \Delta H_i = H_{\mathrm{final}} - H_{\mathrm{initial}}$, which is Hess's law.
+          (b) For an ideal gas at constant $P$: $\Delta U = n C_V \Delta T$, $W_{PV} = -P\Delta V = -nR\Delta T$, and $\Delta H = n C_P \Delta T$ depend only on the end states and are identical in (i) and (ii). With $W_{\mathrm{el}} = 0$, $Q = \Delta H$; with $Q = 0$, $W_{\mathrm{el}} = \Delta H$ and run time is $t = W_{\mathrm{el}}/\mathcal{P}$.
+          (c) Electrical work done on the cell is $W_{\mathrm{el}} = z F_{\mathrm{Far}} V$. Then $Q = \Delta H - W_{\mathrm{el}}$, and since $\Delta S_{\mathrm{tot}} = \Delta S - Q/T = (\Delta H - \Delta G)/T - (\Delta H - W_{\mathrm{el}})/T = (W_{\mathrm{el}} - \Delta G)/T$.
+      - kind: formula
+        text: >-
+          $\Delta H = Q_P + W_{\mathrm{other}} \qquad W_{\mathrm{el}} = z F_{\mathrm{Far}} V \qquad Q = \Delta H - W_{\mathrm{el}} \qquad \Delta S_{\mathrm{tot}} = \dfrac{W_{\mathrm{el}} - \Delta G}{T}$
+      - kind: substitution
+        text: >-
+          (b) $nR\Delta T = 2.00 \times 8.3145 \times 120 = 1995.5\,\mathrm{J} = 2.00\,\mathrm{kJ}$. Thus $\Delta U = 2.5(1995.5) = +4989\,\mathrm{J} = +4.99\,\mathrm{kJ}$, $W_{PV} = -1995\,\mathrm{J} = -2.00\,\mathrm{kJ}$, and $\Delta H = 3.5(1995.5) = +6984\,\mathrm{J} = +6.98\,\mathrm{kJ}$.
+          Experiment (i): $Q = +6.98\,\mathrm{kJ}$, $W_{\mathrm{el}} = 0$. Experiment (ii): $Q = 0$, $W_{\mathrm{el}} = +6.98\,\mathrm{kJ}$, taking $t = 6984/50.0 = 139.7\,\mathrm{s} \approx 140\,\mathrm{s}$.
+          (c) $W_{\mathrm{el}} = 2 \times 96\,485 \times 1.80 = 347\,346\,\mathrm{J} = +347.3\,\mathrm{kJ}$.
+          $Q = 285.8 - 347.3 = -61.5\,\mathrm{kJ}$ (negative: the over-driven cell rejects $61.5\,\mathrm{kJ}$ of waste heat to the room).
+          $\Delta S_{\mathrm{tot}} = (347.35 - 237.10) \times 10^3 / 298 = 110\,246 / 298 = +370\,\mathrm{J\,K^{-1}}$.
+      - kind: reasoning
+        text: >-
+          (d) Experiment (b) and the water cell both demolish the myth that $H$ is "heat content": the same $\Delta H$ corresponds to $Q = +6.98\,\mathrm{kJ}$ on a burner and $Q = 0$ with an electric heater, and for water splitting $\Delta H = +285.8\,\mathrm{kJ}$ corresponds to $Q = +48.7\,\mathrm{kJ}$ (reversible, $1.229\,\mathrm{V}$), $Q = 0$ ($1.481\,\mathrm{V}$), or $Q = -61.5\,\mathrm{kJ}$ ($1.80\,\mathrm{V}$). Burning hydrogen in an open flame has $W_{\mathrm{other}} = 0$ at fixed $P$, so all $285.8\,\mathrm{kJ}$ leaves as heat; routing the same reaction through a reversible fuel cell extracts $W_{\mathrm{el,out}} = -\Delta G_{\mathrm{rev}} = 237.1\,\mathrm{kJ}$ of electrical work and releases only $Q = \Delta H_{\mathrm{rev}} - W_{\mathrm{el}} = -285.8 - (-237.1) = -48.7\,\mathrm{kJ}$ as heat.
+      - kind: limit
+        text: >-
+          Lower the electrolysis voltage toward $V_{\min} = \Delta G/(2F_{\mathrm{Far}}) = 1.229\,\mathrm{V}$: $W_{\mathrm{el}} \to 237.1\,\mathrm{kJ}$, $\Delta S_{\mathrm{tot}} \to 0$, and $Q \to +48.7\,\mathrm{kJ}$ absorbed from the room.
+      - kind: units
+        text: >-
+          $[z F_{\mathrm{Far}} V] = \mathrm{C\cdot V} = \mathrm{J}$; $[W_{\mathrm{el}}/\mathcal{P}] = \mathrm{J/(J\,s^{-1})} = \mathrm{s}$; $[(W_{\mathrm{el}} - \Delta G)/T] = \mathrm{J\,K^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $\Delta H = Q_P + W_{\mathrm{other}}$; $Q = \Delta H$ requires constant $P$ and $W_{\mathrm{other}} = 0$. (b) $\Delta U = +4.99\,\mathrm{kJ}$, $W_{PV} = -2.00\,\mathrm{kJ}$, $\Delta H = +6.98\,\mathrm{kJ}$ in both; burner $Q = +6.98\,\mathrm{kJ}$, heater $Q = 0$, $W_{\mathrm{el}} = +6.98\,\mathrm{kJ}$ ($140\,\mathrm{s}$). (c) At $1.80\,\mathrm{V}$: $W_{\mathrm{el}} = +347.3\,\mathrm{kJ}$, $Q = -61.5\,\mathrm{kJ}$ (released), $\Delta S_{\mathrm{tot}} = +370\,\mathrm{J\,K^{-1}}$. (d) Flame has $W_{\mathrm{other}} = 0$ ($Q = \Delta H$); cells exchange $W_{\mathrm{el}} \ne 0$.
+
+  - id: W-10.1-07
+    level: mid
+    objectives: [OBJ-10.1-7, OBJ-10.1-4]
+    prompt: >-
+      Joule–Thomson throttling and the inversion temperature of argon. A gas flows steadily through a porous plug inside a thermally insulated pipe from upstream pressure $P_1$ to downstream pressure $P_2 < P_1$.
+      (a) Track one parcel of $n$ moles pushed into the plug at $P_1, V_1$ and emerging at $P_2, V_2$ with $Q = 0$. Prove that $H_1 = H_2$. Even though $Q = 0$, explain why this throttling is irreversible ($\Delta S > 0$) and why it is not an isentropic process.
+      (b) Using $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$, expand $\mathrm{d}S(T, P)$ in terms of $C_P = T(\partial S/\partial T)_P$ and the Gibbs Maxwell relation $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$ to derive the Joule–Thomson coefficient $\mu_{\mathrm{JT}} \equiv \left(\dfrac{\partial T}{\partial P}\right)_H = \dfrac{T(\partial V/\partial T)_P - V}{C_P}$.
+      (c) Evaluate $\mu_{\mathrm{JT}}$ for (i) an ideal gas, confirming $\Delta T = 0$ across any throttle, and (ii) a dilute van der Waals gas ($v \gg b_m$, $a_m/(vRT) \ll 1$), where expanding $P = RT/(v - b_m) - a_m/v^2$ gives $v \approx RT/P + b_m - a_m/(RT)$. Derive $\mu_{\mathrm{JT}} \approx \dfrac{2a_m/(RT) - b_m}{C_{P,m}}$ and the dilute inversion temperature $T_{\mathrm{inv}} = \dfrac{2a_m}{R b_m}$ where $\mu_{\mathrm{JT}}$ changes sign.
+      (d) Evaluate $\mu_{\mathrm{JT}}$ at $T = 300\,\mathrm{K}$ (in $\mathrm{K\,bar^{-1}}$) and $T_{\mathrm{inv}}$ for monatomic van der Waals argon ($a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$, $C_{P,m} = \tfrac{5}{2}R$). Explain physically why throttling cools argon at room temperature ($\mu_{\mathrm{JT}} > 0$) while it warms helium at room temperature ($T_{\mathrm{inv}} \approx 40\,\mathrm{K}$).
+    answer: >-
+      (a) $U_2 - U_1 = P_1 V_1 - P_2 V_2 \implies H_2 = H_1$; viscous friction across the plug creates entropy ($\mathrm{d}S = -(V/T)\,\mathrm{d}P > 0$ as $P$ drops at constant $H$). (b) $\mu_{\mathrm{JT}} = [T(\partial V/\partial T)_P - V]/C_P$. (c) Ideal gas: $\mu_{\mathrm{JT}} = 0$ ($\Delta T = 0$); dilute vdW: $\mu_{\mathrm{JT}} \approx [2a_m/(RT) - b_m]/C_{P,m}$, $T_{\mathrm{inv}} = 2a_m/(Rb_m)$. (d) Argon at $300\,\mathrm{K}$: $\mu_{\mathrm{JT}} = +0.369\,\mathrm{K\,bar^{-1}}$, $T_{\mathrm{inv}} = 1018\,\mathrm{K}$; below $T_{\mathrm{inv}}$ attractive potential energy grows on expansion and drains kinetic energy (cooling), whereas above $T_{\mathrm{inv}}$ (like helium at $300\,\mathrm{K}$) excluded-volume repulsion dominates so $P_1 V_1 > P_2 V_2$ and the net flow work heats the gas.
+    solution:
+      - kind: given
+        text: >-
+          Monatomic van der Waals argon: $a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$, $C_{P,m} = \tfrac{5}{2}R$, $T = 300\,\mathrm{K}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      - kind: law
+        text: >-
+          First law $\Delta U = Q + \Won$; differential of enthalpy $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$; Gibbs Maxwell relation $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$; $C_P = T(\partial S/\partial T)_P$.
+      - kind: manipulation
+        text: >-
+          (a) Upstream gas pushes the parcel of volume $V_1$ into the plug, doing work $+P_1 V_1$ on it; downstream the parcel pushes gas out of the way, doing work $+P_2 V_2$ (so work done on the parcel is $-P_2 V_2$). With $Q = 0$, $U_2 - U_1 = P_1 V_1 - P_2 V_2 \implies U_2 + P_2 V_2 = U_1 + P_1 V_1$, i.e. $H_2 = H_1$. From $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P = 0$, a pressure drop $\mathrm{d}P < 0$ requires $\mathrm{d}S = -(V/T)\,\mathrm{d}P > 0$: turbulent dissipation inside the plug generates entropy irreversibly even though the pipe is insulated.
+          (b) Expand $\mathrm{d}S = (\partial S/\partial T)_P\,\mathrm{d}T + (\partial S/\partial P)_T\,\mathrm{d}P = (C_P/T)\,\mathrm{d}T - (\partial V/\partial T)_P\,\mathrm{d}P$. Plugging into $\mathrm{d}H = T\,\mathrm{d}S + V\,\mathrm{d}P$ yields $\mathrm{d}H = C_P\,\mathrm{d}T + \big[V - T(\partial V/\partial T)_P\big]\mathrm{d}P$. Setting $\mathrm{d}H = 0$ gives $\mu_{\mathrm{JT}} = (\partial T/\partial P)_H = \big[T(\partial V/\partial T)_P - V\big]/C_P$.
+          (c) Ideal gas: $V = nRT/P$, so $T(\partial V/\partial T)_P = nRT/P = V \implies \mu_{\mathrm{JT}} = 0$ identically (equivalently $H = \tfrac{5}{2}nRT$ depends only on $T$).
+          Dilute vdW gas: from $v \approx RT/P + b_m - a_m/(RT)$, differentiate at constant $P$: $(\partial v/\partial T)_P = R/P + a_m/(RT^2)$. Multiplying by $T$ and subtracting $v$ cancels $RT/P$ cleanly:
+          $T(\partial v/\partial T)_P - v = \left(\dfrac{RT}{P} + \dfrac{a_m}{RT}\right) - \left(\dfrac{RT}{P} + b_m - \dfrac{a_m}{RT}\right) = \dfrac{2a_m}{RT} - b_m$.
+          Dividing by $C_{P,m}$ gives $\mu_{\mathrm{JT}} \approx \dfrac{2a_m/(RT) - b_m}{C_{P,m}}$, which vanishes at $T_{\mathrm{inv}} = \dfrac{2a_m}{R b_m}$ (positive for $T < T_{\mathrm{inv}}$, negative for $T > T_{\mathrm{inv}}$).
+      - kind: formula
+        text: >-
+          $\mu_{\mathrm{JT}} = \dfrac{T(\partial V/\partial T)_P - V}{C_P} \qquad \mu_{\mathrm{JT}}^{\mathrm{vdW}} \approx \dfrac{\frac{2a_m}{RT} - b_m}{C_{P,m}} \qquad T_{\mathrm{inv}} = \dfrac{2a_m}{R b_m}$
+      - kind: substitution
+        text: >-
+          (d) For argon at $300\,\mathrm{K}$:
+          $\dfrac{2a_m}{RT} = \dfrac{2 \times 0.1355}{8.3145 \times 300} = 1.0865 \times 10^{-4}\,\mathrm{m^3\,mol^{-1}}$;
+          $\dfrac{2a_m}{RT} - b_m = (10.865 - 3.201) \times 10^{-5} = 7.664 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$;
+          $C_{P,m} = 2.5 \times 8.3145 = 20.786\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+          Therefore $\mu_{\mathrm{JT}} = \dfrac{7.664 \times 10^{-5}}{20.786} = 3.687 \times 10^{-6}\,\mathrm{K\,Pa^{-1}} = +0.369\,\mathrm{K\,bar^{-1}}$ (matching the ported library's exact numerical throttle $0.3684\,\mathrm{K\,bar^{-1}}$ near $1\,\mathrm{bar}$!).
+          Inversion temperature: $T_{\mathrm{inv}} = \dfrac{2 \times 0.1355}{8.3145 \times 3.201 \times 10^{-5}} = \dfrac{0.2710}{2.6615 \times 10^{-4}} = 1018\,\mathrm{K}$.
+      - kind: reasoning
+        text: >-
+          Because $P_2 < P_1$ ($\Delta P < 0$), $\Delta T \approx \mu_{\mathrm{JT}}\Delta P$ is negative (cooling) whenever $\mu_{\mathrm{JT}} > 0$ ($T < T_{\mathrm{inv}}$). Physically, two effects compete across the plug: pulling mutually attracting molecules farther apart raises potential energy $-a_m/v$ at the expense of kinetic energy (cooling, $2a_m/(RT)$), while excluded-volume repulsion makes upstream $P_1 V_1 > P_2 V_2$ so net flow work enters the parcel (warming, $-b_m$). Argon at $300\,\mathrm{K}$ sits far below $T_{\mathrm{inv}} = 1018\,\mathrm{K}$, so attractions win and throttling cools it (indeed throttling Ar from $50$ to $1\,\mathrm{bar}$ cools it by $18.3\,\mathrm{K}$); helium has tiny attractions ($T_{\mathrm{inv}} \approx 40\,\mathrm{K}$), so at $300\,\mathrm{K}$ repulsion wins and helium warms on throttling unless precooled below $40\,\mathrm{K}$.
+      - kind: limit
+        text: >-
+          Send $a_m \to 0$ and $b_m \to 0$: $\mu_{\mathrm{JT}} \to 0$, recovering the ideal-gas zero temperature change. Notice $T_{\mathrm{inv}} = 2a_m/(Rb_m) = \tfrac{27}{4}T_c = 6.75\,T_c$ for any van der Waals gas ($6.75 \times 150.9\,\mathrm{K} = 1018\,\mathrm{K}$).
+      - kind: units
+        text: >-
+          $[a_m/(RT)] = (\mathrm{Pa\,m^6\,mol^{-2}})/(\mathrm{J\,mol^{-1}}) = \mathrm{m^3\,mol^{-1}} = [b_m]$; $[(\mathrm{m^3\,mol^{-1}})/(\mathrm{J\,mol^{-1}\,K^{-1}})] = \mathrm{K\,Pa^{-1}}$; multiplying by $10^5\,\mathrm{Pa\,bar^{-1}}$ gives $\mathrm{K\,bar^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $H_1 = H_2$ with $\Delta S > 0$ (irreversible). (b) $\mu_{\mathrm{JT}} = [T(\partial V/\partial T)_P - V]/C_P$. (c) Ideal $\mu_{\mathrm{JT}} = 0$; dilute vdW $\mu_{\mathrm{JT}} \approx [2a_m/(RT) - b_m]/C_{P,m}$, $T_{\mathrm{inv}} = 2a_m/(Rb_m)$. (d) Argon: $\mu_{\mathrm{JT}} = +0.369\,\mathrm{K\,bar^{-1}}$ at $300\,\mathrm{K}$ and $T_{\mathrm{inv}} = 1018\,\mathrm{K}$ (cools below $T_{\mathrm{inv}}$ via attractions, warms above via excluded volume).
+
+  - id: W-10.1-08
+    level: bagrut
+    objectives: [OBJ-10.1-1, OBJ-10.1-6]
+    prompt: >-
+      The Einstein solid's free energy and fourth-order Legendre curve accuracy. For an Einstein solid of $n$ oscillators with quantum $\varepsilon$, the per-oscillator internal energy $u = U/n$ and Stirling-form entropy $s = S/n$ are $u = \dfrac{\varepsilon}{e^{\varepsilon/(\kB T)} - 1}$ and $s = \kB\big[(1 + x)\ln(1 + x) - x\ln x\big]$ where $x = u/\varepsilon$.
+      (a) Show algebraically that the Helmholtz free energy $F = U - TS$ simplifies to $F(T, n) = n\kB T\ln\!\left(1 - e^{-\varepsilon/(\kB T)}\right)$, and check that $-(\partial F/\partial T)_n$ recovers $S$.
+      (b) Find the asymptotic behaviour of $F/(n\varepsilon)$ in the low-temperature limit ($\kB T \ll \varepsilon$) and the high-temperature limit ($\kB T \gg \varepsilon$). For $\varepsilon/\kB = 100\,\mathrm{K}$ at $T = 160\,\mathrm{K}$, evaluate $u/\varepsilon$, $s/\kB$, and $F/(n\varepsilon)$ and verify $u/\varepsilon - (T\kB/\varepsilon)(s/\kB) = F/(n\varepsilon)$.
+      (c) Suppose $U(S)$ is tabulated on a uniform grid of $N$ entropy values $S_i$ (spacing $h = \Delta S \propto 1/N$), and the slope $T_i = U'(S_i) + \delta T_i$ is estimated by a second-order central difference so that $\delta T_i = O(h^2)$. Setting $F_i = U(S_i) - T_i S_i$, prove by Taylor-expanding the true curve $F_{\mathrm{true}}(T_{\mathrm{true}} + \delta T_i)$ that the vertical offset of the point $(T_i, F_i)$ from the true curve is $F_i - F_{\mathrm{true}}(T_i) = \tfrac{1}{2}(C_V/T)(\delta T_i)^2 + O((\delta T_i)^3) = O(h^4)$ — fourth order in $h$ even though $T_i$ is only second order! Connect this cancellation of the $O(\delta T_i)$ term to the stationarity of $U(S) - T S$ with respect to $S$ at the true tangent point.
+      (d) Why does the numerical Legendre transform require $U(S)$ to be strictly convex, and prove that the Einstein solid's positive heat capacity $C_V > 0$ guarantees strict convexity at every $T > 0$.
+    answer: >-
+      (a) Writing $e^{-\varepsilon/(\kB T)} = x/(1 + x)$ gives $u - Ts = \kB T\ln[1/(1 + x)] = \kB T\ln(1 - e^{-\varepsilon/(\kB T)})$, hence $F = n\kB T\ln(1 - e^{-\varepsilon/(\kB T)})$; $-(\partial F/\partial T)_n = S$. (b) Low $T$: $F/(n\varepsilon) \approx -(\kB T/\varepsilon)e^{-\varepsilon/(\kB T)} \to 0^-$; high $T$: $F/(n\varepsilon) \approx -(\kB T/\varepsilon)\ln(\kB T/\varepsilon)$. At $\varepsilon/\kB = 100\,\mathrm{K}, T = 160\,\mathrm{K}$: $u/\varepsilon = 1.152$, $s/\kB = 1.486$, $F/(n\varepsilon) = -1.226$. (c) $F_{\mathrm{true}}(T + \delta T) = F_{\mathrm{true}}(T) - S\,\delta T - \tfrac{1}{2}(C_V/T)(\delta T)^2 + \dots$, while $F_i = F_{\mathrm{true}}(T) - S\,\delta T$, so the $O(\delta T)$ terms cancel identically and $F_i - F_{\mathrm{true}}(T_i) \approx +\tfrac{1}{2}(C_V/T)(\delta T_i)^2 = O(h^4)$ because $U(S) - TS$ is stationary in $S$. (d) Strict convexity ensures each slope $T$ names a unique $S$; $\partial^2 U/\partial S^2 = T/C_V > 0$ since $C_V = n\kB(\varepsilon/\kB T)^2 e^{\varepsilon/\kB T}/(e^{\varepsilon/\kB T} - 1)^2 > 0$.
+    solution:
+      - kind: given
+        text: >-
+          Per oscillator: $x = u/\varepsilon = 1/(e^\beta - 1)$ where $\beta \equiv \varepsilon/(\kB T)$, $s = \kB[(1 + x)\ln(1 + x) - x\ln x]$; numerical check at $\varepsilon/\kB = 100\,\mathrm{K}$, $T = 160\,\mathrm{K}$ ($\beta = 0.625$).
+      - kind: law
+        text: >-
+          Helmholtz free energy $F = U - TS$; exact derivatives $(\partial F/\partial T)_n = -S$ and $(\partial^2 F/\partial T^2)_n = -(\partial S/\partial T)_n = -C_V/T$; convexity condition $(\partial^2 U/\partial S^2)_n = T/C_V > 0$.
+      - kind: manipulation
+        text: >-
+          (a) From $x = 1/(e^\beta - 1)$, we have $1 + x = \dfrac{e^\beta}{e^\beta - 1} = \dfrac{1}{1 - e^{-\beta}}$ and $\dfrac{x}{1 + x} = e^{-\beta}$, so $\ln\dfrac{1 + x}{x} = \beta = \dfrac{\varepsilon}{\kB T}$.
+          Rewrite $s$: $s = \kB\big[\ln(1 + x) + x\ln\dfrac{1 + x}{x}\big] = \kB\big[-\ln(1 - e^{-\beta}) + x\beta\big]$.
+          Multiplying by $T$ and subtracting from $u = x\varepsilon = x\beta\kB T$ cancels the $x\beta\kB T$ term cleanly:
+          $u - Ts = x\beta\kB T - \kB T\big[x\beta - \ln(1 - e^{-\beta})\big] = \kB T\ln(1 - e^{-\beta})$.
+          Multiplying by $n$ gives $F(T, n) = n\kB T\ln(1 - e^{-\varepsilon/(\kB T)})$.
+          Cross-check $-(\partial F/\partial T)_n$:
+          $-\dfrac{\partial F}{\partial T} = -n\kB\ln(1 - e^{-\beta}) - n\kB T\dfrac{e^{-\beta}(-\varepsilon/(\kB T^2))}{1 - e^{-\beta}} = n\kB\left[-\ln(1 - e^{-\beta}) + \dfrac{\beta}{e^\beta - 1}\right] = n s = S$.
+      - kind: manipulation
+        text: >-
+          (c) Let $T = U'(S_i)$ be the exact temperature at grid point $S_i$, so $F_{\mathrm{true}}(T) = U(S_i) - T S_i$. The numerical slope is $T_i = T + \delta T_i$ with $\delta T_i = O(h^2)$, so the computed intercept is
+          $F_i = U(S_i) - (T + \delta T_i)S_i = F_{\mathrm{true}}(T) - S_i\,\delta T_i$.
+          Meanwhile, Taylor-expanding the true curve $F_{\mathrm{true}}$ around $T$ using $F'_{\mathrm{true}}(T) = -S_i$ and $F''_{\mathrm{true}}(T) = -(\partial S/\partial T)_n = -C_V/T$ gives
+          $F_{\mathrm{true}}(T_i) = F_{\mathrm{true}}(T + \delta T_i) = F_{\mathrm{true}}(T) - S_i\,\delta T_i - \dfrac{C_V}{2T}(\delta T_i)^2 + O((\delta T_i)^3)$.
+          Subtracting eliminates both $F_{\mathrm{true}}(T)$ and the linear $-S_i\,\delta T_i$ term identically:
+          $F_i - F_{\mathrm{true}}(T_i) = +\dfrac{C_V}{2T}(\delta T_i)^2 + O((\delta T_i)^3) = O(h^4)$!
+          Geometrically, the error $\delta T_i$ slides the point $(T_i, F_i)$ along the true tangent line to $F_{\mathrm{true}}(T)$ (which has slope $-S_i$), so only the curvature of $F_{\mathrm{true}}$ moves the point off the curve at order $(\delta T_i)^2$. Equivalently, $F_{\mathrm{true}}(T_i) = \min_S [U(S) - T_i S]$ is stationary in $S$ at the true tangent point $S_{\mathrm{true}}(T_i) = S_i + O(\delta T_i)$, so evaluating $U(S) - T_i S$ at the slightly shifted point $S_i$ produces a positive error proportional to $(S_i - S_{\mathrm{true}})^2 = O((\delta T_i)^2) = O(h^4)$.
+      - kind: formula
+        text: >-
+          $F(T, n) = n\kB T\ln\!\left(1 - e^{-\varepsilon/(\kB T)}\right) \qquad F_i - F_{\mathrm{true}}(T_i) \approx \dfrac{C_V}{2T}(\delta T_i)^2 = O(h^4)$
+      - kind: substitution
+        text: >-
+          (b) At $\varepsilon/\kB = 100\,\mathrm{K}$ and $T = 160\,\mathrm{K}$ ($\beta = 100/160 = 0.625$):
+          $e^{0.625} = 1.86825$, so $x = u/\varepsilon = 1/0.86825 = 1.1517 \approx 1.152$;
+          $s/\kB = 2.15175\ln(2.15175) - 1.15175\ln(1.15175) = 1.6489 - 0.1628 = 1.4861 \approx 1.486$;
+          $F/(n\varepsilon) = (160/100)\ln(1 - e^{-0.625}) = 1.60\ln(0.46474) = -1.2260 \approx -1.226$.
+          Check: $u/\varepsilon - (T\kB/\varepsilon)(s/\kB) = 1.15175 - 1.60(1.48612) = 1.15175 - 2.37780 = -1.2260$ (exact match).
+      - kind: limit
+        text: >-
+          (b) Low $T$ ($\beta \gg 1$): $e^{-\beta} \ll 1$, so $\ln(1 - e^{-\beta}) \approx -e^{-\beta}$ and $F/(n\varepsilon) \approx -(\kB T/\varepsilon)e^{-\varepsilon/(\kB T)} \to 0^-$ exponentially fast (all oscillators frozen in the ground state, $U \to 0$ and $S \to 0$).
+          High $T$ ($\beta \ll 1$): $1 - e^{-\beta} \approx \beta = \varepsilon/(\kB T)$, so $F/(n\varepsilon) \approx -(\kB T/\varepsilon)\ln(\kB T/\varepsilon)$ (matching classical equipartition $u \approx \kB T$ and $s \approx \kB[1 + \ln(\kB T/\varepsilon)]$).
+      - kind: reasoning
+        text: >-
+          (d) A Legendre transform maps each point $S$ to its slope $T = U'(S)$; if $U(S)$ failed to be strictly convex, two different entropies would share the same slope $T$ and $F(T)$ would fold multivalued. Differentiating $U = n\varepsilon/(e^\beta - 1)$ gives $C_V = (\partial U/\partial T)_n = n\kB \beta^2 e^\beta/(e^\beta - 1)^2 > 0$ for every $T > 0$, so $(\partial^2 U/\partial S^2)_n = (\partial T/\partial S)_n = T/C_V > 0$ everywhere — guaranteeing strict convexity and a globally single-valued $F(T)$.
+      - kind: units
+        text: >-
+          $[n\kB T] = \mathrm{J}$ and $\varepsilon/(\kB T)$ is dimensionless; $[(C_V/T)(\delta T)^2] = (\mathrm{J\,K^{-2}})\cdot\mathrm{K}^2 = \mathrm{J} = [F]$.
+      - kind: result
+        text: >-
+          (a) $F = n\kB T\ln(1 - e^{-\varepsilon/(\kB T)})$, with $-(\partial F/\partial T)_n = S$. (b) Low $T$: $-(\kB T/\varepsilon)e^{-\varepsilon/(\kB T)}$; high $T$: $-(\kB T/\varepsilon)\ln(\kB T/\varepsilon)$; at $160\,\mathrm{K}$ ($\varepsilon/\kB = 100\,\mathrm{K}$), $F/(n\varepsilon) = -1.226$. (c) $F_i - F_{\mathrm{true}}(T_i) \approx \tfrac{1}{2}(C_V/T)(\delta T_i)^2 = O(h^4)$ by stationarity of $U - TS$. (d) $C_V > 0$ gives $\partial^2 U/\partial S^2 = T/C_V > 0$ everywhere.
+
+  - id: W-10.1-09
+    level: bagrut
+    objectives: [OBJ-10.1-3, OBJ-10.1-4, OBJ-10.1-5]
+    prompt: >-
+      Ideal 1D polymer chain and the laboratory rubber band. Model a polymer as a one-dimensional chain of $n$ rigid links of length $\ell$, each pointing either left or right with zero energy cost for either direction. If $n_+$ links point right and $n_- = n - n_+$ point left, the end-to-end length is $L = (2n_+ - n)\ell$.
+      (a) Show that the number of chain configurations with length $L$ is $\Omega(L) = \binom{n}{n_+}$, where $n_+ = \tfrac{1}{2}(n + L/\ell)$. Using Stirling's approximation $\ln(m!) \approx m\ln m - m + \tfrac{1}{2}\ln(2\pi m)$ and expanding $\ln(1 \pm \delta)$ to second order in $\delta \equiv L/(n\ell)$ for $|L| \ll n\ell$, derive $S(L) = S(0) - \dfrac{\kB L^2}{2 n \ell^2}$.
+      (b) Because the chain's internal energy $U$ is independent of $L$, use $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$ to derive the entropic tension $f = -T\left(\dfrac{\partial S}{\partial L}\right)_T = \dfrac{\kB T L}{n \ell^2}$.
+      (c) From this result and the rubber-band Maxwell relation $(\partial S/\partial L)_T = -(\partial f/\partial T)_L$, predict (i) what happens to the length $L$ of a chain supporting a fixed hanging weight $mg$ when heated from $T_1$ to $T_2 > T_1$, and (ii) using $(\partial T/\partial L)_S = -(T/C_L)(\partial S/\partial L)_T$, what happens to the chain's temperature when it is stretched rapidly (adiabatically).
+      (d) In the laboratory's 13-point rubber-band dataset, clamping a band at $f = 2.00\,\mathrm{N}$ and $T = 295\,\mathrm{K}$ gives $(\partial f/\partial T)_L = 5.79 \pm 0.17\,\mathrm{mN\,K^{-1}}$. Whereas the ideal chain predicts tension strictly proportional to $T$ ($(\partial U/\partial L)_T = 0$), use $f = (\partial U/\partial L)_T + T(\partial f/\partial T)_L$ to compute the entropic tension $f_S$, the energetic tension $f_U = (\partial U/\partial L)_T$ (both with uncertainties), and the fractional energetic departure $f_U/f$. What physical property of real rubber does this $\approx 15\%$ departure measure?
+    answer: >-
+      (a) $\Omega(L) = \binom{n}{n_+}$; expanding $S = \kB\ln\Omega$ for $\delta = L/(n\ell) \ll 1$ gives $S(L) = S(0) - \kB L^2/(2n\ell^2)$. (b) $f = (\partial F/\partial L)_T = -T(\partial S/\partial L)_T = \kB T L/(n\ell^2)$ (effective spring constant $\kB T/(n\ell^2) \propto T$). (c) Holding a fixed weight $f = mg$, heating causes the chain to *contract* as $L \propto 1/T$; rapid adiabatic stretching has $(\partial T/\partial L)_S = +(T/C_L)(\partial f/\partial T)_L > 0$, so the chain *warms*. (d) $f_S = 1.71 \pm 0.05\,\mathrm{N}$ ($85.4 \pm 2.5\%$), $f_U = (\partial U/\partial L)_T = 0.29 \pm 0.05\,\mathrm{N}$, so the band departs from an ideal entropic chain by $14.6 \pm 2.5\%$ ($\approx 15\%$); $f_U > 0$ measures the internal energy stored in bond-angle distortion and intermolecular attractions when the polymer chains are stretched.
+    solution:
+      - kind: given
+        text: >-
+          1D chain: $n$ links of length $\ell$, $L = (2n_+ - n)\ell$, $|L| \ll n\ell$, $(\partial U/\partial L)_T = 0$. Laboratory rubber band: $f = 2.00\,\mathrm{N}$ at $T = 295\,\mathrm{K}$, $(\partial f/\partial T)_L = 5.79 \pm 0.17\,\mathrm{mN\,K^{-1}}$.
+      - kind: law
+        text: >-
+          Boltzmann entropy $S = \kB\ln\Omega$; stretched-band fundamental relation $\mathrm{d}U = T\,\mathrm{d}S + f\,\mathrm{d}L$, Helmholtz differential $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$, Maxwell relation $(\partial S/\partial L)_T = -(\partial f/\partial T)_L$, and thermodynamic identity $f = (\partial U/\partial L)_T + T(\partial f/\partial T)_L$.
+      - kind: manipulation
+        text: >-
+          (a) Choosing which $n_+$ of the $n$ links point right gives $\Omega(L) = \binom{n}{n_+} = \dfrac{n!}{n_+!\,n_-!}$, where $n_\pm = \dfrac{n}{2}(1 \pm \delta)$ with $\delta = L/(n\ell)$. Applying Stirling's formula:
+          $\ln\Omega \approx n\ln n - n_+\ln n_+ - n_-\ln n_- + \tfrac{1}{2}\ln\dfrac{n}{2\pi n_+ n_-}$.
+          The leading terms give
+          $n\ln n - \dfrac{n}{2}(1 + \delta)\big[\ln(n/2) + \ln(1 + \delta)\big] - \dfrac{n}{2}(1 - \delta)\big[\ln(n/2) + \ln(1 - \delta)\big] = n\ln 2 - \dfrac{n}{2}\big[(1 + \delta)\ln(1 + \delta) + (1 - \delta)\ln(1 - \delta)\big]$.
+          Using $\ln(1 \pm \delta) = \pm\delta - \tfrac{1}{2}\delta^2 + O(\delta^3)$, we obtain $(1 + \delta)\ln(1 + \delta) + (1 - \delta)\ln(1 - \delta) = \delta^2 + O(\delta^4)$. (The $\tfrac{1}{2}\ln(1 - \delta^2) \approx -\tfrac{1}{2}\delta^2$ subleading term is $O(1/n)$ smaller and negligible for $n \gg 1$.) Hence
+          $S(L) = S(0) - \dfrac{n\kB}{2}\delta^2 = S(0) - \dfrac{\kB L^2}{2 n \ell^2}$, where $S(0) = \kB[n\ln 2 - \tfrac{1}{2}\ln(\pi n/2)]$.
+          (b) From $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$, $f = (\partial F/\partial L)_T = (\partial U/\partial L)_T - T(\partial S/\partial L)_T$. Since $(\partial U/\partial L)_T = 0$, $f = -T\left(-\dfrac{\kB L}{n\ell^2}\right) = \dfrac{\kB T L}{n\ell^2}$.
+          (c) Holding a fixed weight fixes $f = mg$, so $L(T) = \dfrac{n\ell^2 mg}{\kB T} \propto T^{-1}$: heating from $T_1$ to $T_2$ shrinks the chain by the factor $T_1/T_2$ (lifting the weight!). For a rapid adiabatic stretch ($\mathrm{d}S = 0$), expanding $\mathrm{d}S = (C_L/T)\,\mathrm{d}T + (\partial S/\partial L)_T\,\mathrm{d}L = 0$ and inserting the Maxwell relation gives $(\partial T/\partial L)_S = -\dfrac{T}{C_L}\left(\dfrac{\partial S}{\partial L}\right)_T = +\dfrac{T}{C_L}\left(\dfrac{\partial f}{\partial T}\right)_L = +\dfrac{\kB T L}{n\ell^2 C_L} > 0$: the chain warms up!
+      - kind: formula
+        text: >-
+          $S(L) = S(0) - \dfrac{\kB L^2}{2 n \ell^2} \qquad f = \dfrac{\kB T L}{n \ell^2} \qquad f = \left(\dfrac{\partial U}{\partial L}\right)_T + T\left(\dfrac{\partial f}{\partial T}\right)_L$
+      - kind: substitution
+        text: >-
+          (d) Entropic tension at $T = 295\,\mathrm{K}$:
+          $f_S = T(\partial f/\partial T)_L = (295\,\mathrm{K})(5.79 \pm 0.17 \times 10^{-3}\,\mathrm{N\,K^{-1}}) = 1.708 \pm 0.050\,\mathrm{N} \approx 1.71 \pm 0.05\,\mathrm{N}$.
+          Energetic tension: $f_U = (\partial U/\partial L)_T = f - f_S = 2.00 - 1.708 = 0.292 \pm 0.050\,\mathrm{N} \approx 0.29 \pm 0.05\,\mathrm{N}$.
+          Fractional departure from the ideal purely entropic chain: $f_U / f = (0.292 \pm 0.050)/2.00 = 14.6 \pm 2.5\%$ ($\approx 15\%$, with $f_S/f = 85.4 \pm 2.5\%$).
+      - kind: reasoning
+        text: >-
+          In the ideal chain, all orientations have identical energy, so tension arises $100\%$ from the chain's statistical drive to curl back into the many tangled states near $L = 0$ ($f \propto T$, $f_U = 0$). Real natural rubber is predominantly entropic ($85\%$), but the positive $15\%$ departure $f_U = (\partial U/\partial L)_T = +0.29\,\mathrm{N}$ directly measures the internal energy cost of stretching covalent bond angles, rotating around hindered carbon–carbon backbones, and overcoming weak intermolecular attractions between neighbouring polymer strands.
+      - kind: limit
+        text: >-
+          As $|L| \to n\ell$ (nearly full extension), the small-$\delta$ Gaussian approximation breaks down: using the exact derivative of $\ln\Omega$, $f = \dfrac{\kB T}{2\ell}\ln\dfrac{1 + \delta}{1 - \delta} = \dfrac{\kB T}{\ell}\operatorname{arctanh}\!\left(\dfrac{L}{n\ell}\right) \to \infty$, reflecting finite extensibility of the chain, while reducing to $\kB T L/(n\ell^2)$ for $|L| \ll n\ell$.
+      - kind: units
+        text: >-
+          $[\kB L^2/(n\ell^2)] = \mathrm{J\,K^{-1}} = [S]$; $[\kB T L/(n\ell^2)] = \mathrm{J\,m^{-1}} = \mathrm{N} = [f]$; $[T(\partial f/\partial T)_L] = \mathrm{K}\cdot(\mathrm{N\,K^{-1}}) = \mathrm{N}$.
+      - kind: result
+        text: >-
+          (a) $S(L) = S(0) - \kB L^2/(2n\ell^2)$. (b) $f = \kB T L/(n\ell^2)$. (c) Contracts on heating under fixed load ($L \propto 1/T$) and warms on rapid adiabatic stretching. (d) $f_S = 1.71 \pm 0.05\,\mathrm{N}$ ($85.4\%$), $f_U = 0.29 \pm 0.05\,\mathrm{N}$ ($14.6 \pm 2.5\% \approx 15\%$ departure), measuring internal bond-distortion and intermolecular interaction energy.
+
+  - id: W-10.1-10
+    level: bagrut
+    objectives: [OBJ-10.1-1, OBJ-10.1-2, OBJ-10.1-6]
+    prompt: >-
+      When convexity breaks: the subcritical swallowtail fold in $G(P)$ and Massieu functions.
+      (a) Starting from $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$ at fixed $N$, show that $\left(\dfrac{\partial^2 F}{\partial V^2}\right)_T = -\left(\dfrac{\partial P}{\partial V}\right)_T = \dfrac{1}{V\kappa_T}$, where $\kappa_T \equiv -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial P}\right)_T$ is the isothermal compressibility. Explain why mechanical stability ($\kappa_T > 0$) is equivalent to strict convexity of $F(V)$ and strict single-valuedness of the Legendre transform $G(P) = F(V) + PV$.
+      (b) For $1.00\,\mathrm{mol}$ of van der Waals argon ($a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$), compute the critical temperature $T_c = 8a_m/(27Rb_m)$ and critical pressure $P_c = a_m/(27b_m^2)$. At $T = 0.85\,T_c = 128.2\,\mathrm{K}$, show that $(\partial^2 F/\partial V^2)_T = 0$ gives the spinodal condition $\dfrac{V^3}{(V - b_m)^2} = \dfrac{2a_m}{RT}$, whose two roots are $V_{\mathrm{sp},1} = 0.0645\,\mathrm{L}$ and $V_{\mathrm{sp},2} = 0.1653\,\mathrm{L}$. Compute the two spinodal pressures $P_{\mathrm{sp},1}$ and $P_{\mathrm{sp},2}$ in bar, and explain geometrically why $G(P)$ folds into a three-branch swallowtail between $P_{\mathrm{sp},1}$ and $P_{\mathrm{sp},2}$ with two sharp cusps, and which branch the minimum principle $\mathrm{d}G \le 0$ selects.
+      (c) Now take the Legendre transform in the *entropy* representation instead of energy: starting from $\mathrm{d}S = \dfrac{1}{T}\,\mathrm{d}U + \dfrac{P}{T}\,\mathrm{d}V - \dfrac{\mu}{T}\,\mathrm{d}N$, trade $U$ for its slope $\beta_T \equiv (\partial S/\partial U)_{V,N} = 1/T$ to construct the Massieu function $\Phi(\beta_T, V, N) = S - \beta_T U$. Show that $\Phi = -F/T$, write its differential $\mathrm{d}\Phi$, and prove that its Maxwell relation $(\partial U/\partial V)_{\beta_T} = -\big(\partial(P/T)/\partial\beta_T\big)_V$ is algebraically identical to $(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$.
+    answer: >-
+      (a) $(\partial^2 F/\partial V^2)_T = -(\partial P/\partial V)_T = 1/(V\kappa_T) > 0 \iff \kappa_T > 0$, ensuring slope $-P(V)$ is strictly monotonic so $G(P)$ is single-valued. (b) $T_c = 150.9\,\mathrm{K}$, $P_c = 48.98\,\mathrm{bar}$; at $0.85\,T_c = 128.2\,\mathrm{K}$, $P_{\mathrm{sp},1} = 2.43\,\mathrm{bar}$ and $P_{\mathrm{sp},2} = 30.39\,\mathrm{bar}$. Between $2.43$ and $30.39\,\mathrm{bar}$, three volumes share the same slope $-P$, folding $G(P)$ into a swallowtail with cusps at the two spinodals; the unstable upper branch (from the non-convex dent) has highest $G$, while the minimum principle $\mathrm{d}G \le 0$ follows the lower envelope of the two convex branches, switching from liquid to vapour at their crossing. (c) $\Phi = S - U/T = -F/T$, $\mathrm{d}\Phi = -U\,\mathrm{d}(1/T) + (P/T)\,\mathrm{d}V - (\mu/T)\,\mathrm{d}N$; using $\partial/\partial(1/T) = -T^2\,\partial/\partial T$, its Maxwell relation reduces directly to $(\partial U/\partial V)_T = T(\partial P/\partial T)_V - P$.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$ van der Waals argon: $a_m = 0.1355\,\mathrm{Pa\,m^6\,mol^{-2}}$, $b_m = 3.201 \times 10^{-5}\,\mathrm{m^3\,mol^{-1}}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$, $T = 0.85\,T_c$, spinodal roots $V_{\mathrm{sp},1} = 0.0645\,\mathrm{L}$ and $V_{\mathrm{sp},2} = 0.1653\,\mathrm{L}$.
+      - kind: law
+        text: >-
+          Helmholtz differential $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$; Gibbs transform $G = F - (-P)V = F + PV$; entropy differential $\mathrm{d}S = (1/T)\,\mathrm{d}U + (P/T)\,\mathrm{d}V - (\mu/T)\,\mathrm{d}N$; Massieu transform $\Phi = S - (1/T)U$.
+      - kind: manipulation
+        text: >-
+          (a) Since $(\partial F/\partial V)_T = -P$, a second derivative gives $(\partial^2 F/\partial V^2)_T = -(\partial P/\partial V)_T = 1/(V\kappa_T)$. Mechanical stability requires pressure to rise on compression ($\kappa_T > 0$), which is identical to $(\partial^2 F/\partial V^2)_T > 0$ (strict convexity of $F(V)$). Only then does the tangent slope $-P(V)$ increase strictly with $V$, mapping each pressure $P$ to a unique volume $V$ and a single-valued $G(P)$.
+          (b) For $P = RT/(V - b_m) - a_m/V^2$, differentiate at constant $T$:
+          $\left(\dfrac{\partial^2 F}{\partial V^2}\right)_T = -\left(\dfrac{\partial P}{\partial V}\right)_T = \dfrac{RT}{(V - b_m)^2} - \dfrac{2a_m}{V^3}$.
+          Setting this to zero yields $\dfrac{V^3}{(V - b_m)^2} = \dfrac{2a_m}{RT}$. Between $V_{\mathrm{sp},1}$ and $V_{\mathrm{sp},2}$, $(\partial^2 F/\partial V^2)_T < 0$ (non-convex dent where $\kappa_T < 0$). Because $P(V)$ turns around at both spinodals, every pressure $P \in (P_{\mathrm{sp},1}, P_{\mathrm{sp},2})$ occurs at three distinct volumes: a dense liquid-like root ($V < V_{\mathrm{sp},1}$), an unstable root inside the dent ($V_{\mathrm{sp},1} < V < V_{\mathrm{sp},2}$), and a vapour-like root ($V > V_{\mathrm{sp},2}$). Along $G(P)$, $\mathrm{d}G/\mathrm{d}P = V > 0$, while $\mathrm{d}^2 G/\mathrm{d}P^2 = (\partial V/\partial P)_T = -V\kappa_T$ flips sign across each spinodal, creating two sharp cusps at $P_{\mathrm{sp},1}$ and $P_{\mathrm{sp},2}$ connected by the high-$G$ unstable branch. The two stable branches ($\kappa_T > 0$) are concave in $P$ and cross at the coexistence pressure $P_{\mathrm{coex}}$; $\mathrm{d}G \le 0$ selects the lower branch on each side, switching abruptly from liquid to vapour at the crossing.
+          (c) With $\beta_T = 1/T$, $\Phi = S - \beta_T U = (TS - U)/T = -F/T$. Differentiating gives
+          $\mathrm{d}\Phi = \mathrm{d}S - \beta_T\,\mathrm{d}U - U\,\mathrm{d}\beta_T = -U\,\mathrm{d}\beta_T + \dfrac{P}{T}\,\mathrm{d}V - \dfrac{\mu}{T}\,\mathrm{d}N$.
+          Equating mixed partials with respect to $\beta_T$ and $V$ at fixed $N$ yields
+          $-\left(\dfrac{\partial U}{\partial V}\right)_{\beta_T} = \left(\dfrac{\partial(P/T)}{\partial \beta_T}\right)_V$.
+          Using $\dfrac{\partial}{\partial \beta_T} = \dfrac{\mathrm{d}T}{\mathrm{d}(1/T)}\dfrac{\partial}{\partial T} = -T^2\dfrac{\partial}{\partial T}$ and noting constant $\beta_T$ is constant $T$:
+          $\left(\dfrac{\partial U}{\partial V}\right)_T = T^2\left(\dfrac{\partial(P/T)}{\partial T}\right)_V = T^2\left(\dfrac{1}{T}\left(\dfrac{\partial P}{\partial T}\right)_V - \dfrac{P}{T^2}\right) = T\left(\dfrac{\partial P}{\partial T}\right)_V - P$.
+      - kind: formula
+        text: >-
+          $\left(\dfrac{\partial^2 F}{\partial V^2}\right)_T = \dfrac{1}{V\kappa_T} \qquad \dfrac{V^3}{(V - b_m)^2} = \dfrac{2a_m}{RT} \qquad \Phi\!\left(\dfrac{1}{T}, V, N\right) = -\dfrac{F}{T}$
+      - kind: substitution
+        text: >-
+          (b) Critical point:
+          $T_c = \dfrac{8 \times 0.1355}{27 \times 8.3145 \times 3.201 \times 10^{-5}} = 150.85\,\mathrm{K} \approx 150.9\,\mathrm{K}$;
+          $P_c = \dfrac{0.1355}{27 \times (3.201 \times 10^{-5})^2} = 4.898 \times 10^6\,\mathrm{Pa} = 48.98\,\mathrm{bar}$.
+          At $T = 0.85\,T_c = 128.22\,\mathrm{K}$ ($RT = 1066.1\,\mathrm{J\,mol^{-1}}$):
+          check $2a_m/(RT) = 0.2710/1066.1 = 2.542 \times 10^{-4}\,\mathrm{m^3\,mol^{-1}}$ (at $V_{\mathrm{sp},1} = 6.450 \times 10^{-5}$: $V^3/(V - b_m)^2 = 2.542 \times 10^{-4}$; at $V_{\mathrm{sp},2} = 1.6526 \times 10^{-4}$: $2.542 \times 10^{-4}$).
+          Spinodal pressures:
+          $P_{\mathrm{sp},1} = \dfrac{1066.1}{(6.450 - 3.201) \times 10^{-5}} - \dfrac{0.1355}{(6.450 \times 10^{-5})^2} = (328.1 - 325.7) \times 10^5\,\mathrm{Pa} = 2.43\,\mathrm{bar}$;
+          $P_{\mathrm{sp},2} = \dfrac{1066.1}{(16.526 - 3.201) \times 10^{-5}} - \dfrac{0.1355}{(16.526 \times 10^{-5})^2} = (80.01 - 49.61) \times 10^5\,\mathrm{Pa} = 30.39\,\mathrm{bar}$.
+      - kind: limit
+        text: >-
+          As $T \to T_c^-$, the two spinodal volumes merge at $V_c = 3 b_m = 0.0960\,\mathrm{L}$, both spinodal pressures collapse to $P_c = 48.98\,\mathrm{bar}$, the swallowtail shrinks to a single inflection point, and for all $T > T_c$ the curve $F(V)$ is globally convex so $G(P)$ is strictly single-valued.
+      - kind: units
+        text: >-
+          $[1/(V\kappa_T)] = \mathrm{Pa\,m^{-3}} = \mathrm{J\,m^{-6}} = [\partial^2 F/\partial V^2]$; $[\Phi] = [S] = [F/T] = \mathrm{J\,K^{-1}}$; $[U\,\mathrm{d}(1/T)] = \mathrm{J\,K^{-1}}$.
+      - kind: result
+        text: >-
+          (a) $(\partial^2 F/\partial V^2)_T = 1/(V\kappa_T) > 0$ links mechanical stability to Legendre invertibility. (b) $T_c = 150.9\,\mathrm{K}$, $P_c = 48.98\,\mathrm{bar}$; at $0.85\,T_c$, the swallowtail spans $P_{\mathrm{sp},1} = 2.43\,\mathrm{bar}$ to $P_{\mathrm{sp},2} = 30.39\,\mathrm{bar}$, with $\mathrm{d}G \le 0$ selecting the lower crossing envelope. (c) $\Phi = -F/T$ has $\mathrm{d}\Phi = -U\,\mathrm{d}(1/T) + (P/T)\,\mathrm{d}V - (\mu/T)\,\mathrm{d}N$ and recovers the same thermodynamic identity.
+
+challenge:
+  - id: W-10.1-c1
+    stars: 1
+    objectives: [OBJ-10.1-1, OBJ-10.1-4, OBJ-10.1-6]
+    prompt: >-
+      Curie–Weiss paramagnet: potentials, Maxwell relations, and the onset of instability. A magnetic solid obeys the Curie–Weiss equation of state relating magnetization $M$ to applied magnetic field $H$:
+      $$M = \frac{A H}{T - T_0} \qquad (T > T_0),$$
+      where $A > 0$ and $T_0 > 0$ are constants. Work done on the sample is $\dbar\Won = +H\,\mathrm{d}M$, so $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$.
+      (a) Construct the magnetic Helmholtz free energy $F(T, M) = U - TS$, write its differential $\mathrm{d}F$, and derive the Maxwell relation $\left(\dfrac{\partial S}{\partial M}\right)_T = -\left(\dfrac{\partial H}{\partial T}\right)_M$. Use it to prove that the heat capacity at constant magnetization $C_M \equiv T(\partial S/\partial T)_M$ is independent of $M$ at fixed $T$.
+      (b) Using $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$, derive the magnetic thermodynamic identity $\left(\dfrac{\partial U}{\partial M}\right)_T = H - T\left(\dfrac{\partial H}{\partial T}\right)_M$, evaluate it for the Curie–Weiss law, and integrate to find $U(T, M)$ in terms of $A$, $T_0$, $M$, and $C_M(T)$ (referenced to $(T_r, 0)$). What is the physical meaning of the $M$-dependent term when $T_0 > 0$?
+      (c) Find the entropy $S(T, M)$ in terms of $A$, $M$, and $C_M(T)$, and verify that $\mathrm{d}S$ is exact.
+      (d) Assemble $F(T, M) = U - TS$ and verify directly that $(\partial F/\partial M)_T = H$ and $-(\partial F/\partial T)_M = S$. Compute the curvature $(\partial^2 F/\partial M^2)_T$ and explain what happens to convexity and thermodynamic stability as $T \to T_0^+$.
+    answer: >-
+      (a) $\mathrm{d}F = -S\,\mathrm{d}T + H\,\mathrm{d}M \implies (\partial S/\partial M)_T = -(\partial H/\partial T)_M = -M/A$, so $(\partial C_M/\partial M)_T = -T(\partial^2 H/\partial T^2)_M = 0$. (b) $(\partial U/\partial M)_T = -T_0 M/A$, giving $U(T, M) = U(T_r, 0) + \int_{T_r}^T C_M(T')\,\mathrm{d}T' - \dfrac{T_0 M^2}{2A}$; the negative $-T_0 M^2/(2A)$ is the attractive ferromagnetic spin-interaction energy favouring alignment. (c) $S(T, M) = S(T_r, 0) + \int_{T_r}^T \dfrac{C_M(T')}{T'}\,\mathrm{d}T' - \dfrac{M^2}{2A}$. (d) $F(T, M) = F(T, 0) + \dfrac{(T - T_0)M^2}{2A}$ with $F(T, 0) = U(T_r, 0) - TS(T_r, 0) + \int_{T_r}^T C_M(T')(1 - T/T')\,\mathrm{d}T'$; $(\partial^2 F/\partial M^2)_T = (T - T_0)/A \to 0^+$ as $T \to T_0^+$, signalling loss of convexity at $M = 0$ and the onset of spontaneous ferromagnetic ordering below $T_0$.
+    solution:
+      - kind: given
+        text: >-
+          Curie–Weiss equation of state $M = AH/(T - T_0)$ for $T > T_0$ ($A > 0, T_0 > 0$), so $H(T, M) = M(T - T_0)/A$; fundamental relation $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$.
+      - kind: law
+        text: >-
+          Helmholtz Legendre transform $F = U - TS$; exactness of $\mathrm{d}F$ yields the magnetic Maxwell relation; heat capacity at constant $M$ is $C_M = (\partial U/\partial T)_M = T(\partial S/\partial T)_M$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating $F = U - TS$ with $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$ gives $\mathrm{d}F = -S\,\mathrm{d}T + H\,\mathrm{d}M$. Equating mixed partials yields $(\partial S/\partial M)_T = -(\partial H/\partial T)_M$. Differentiating $C_M = T(\partial S/\partial T)_M$ with respect to $M$ at fixed $T$:
+          $\left(\dfrac{\partial C_M}{\partial M}\right)_T = T\dfrac{\partial^2 S}{\partial M\,\partial T} = T\left[\dfrac{\partial}{\partial T}\left(\dfrac{\partial S}{\partial M}\right)_T\right]_M = -T\left(\dfrac{\partial^2 H}{\partial T^2}\right)_M$.
+          Because $H(T, M) = M(T - T_0)/A$ is linear in $T$, $(\partial H/\partial T)_M = M/A$ and $(\partial^2 H/\partial T^2)_M = 0$, proving $(\partial C_M/\partial M)_T = 0$: $C_M = C_M(T)$ depends only on $T$.
+          (b) From $\mathrm{d}U = T\,\mathrm{d}S + H\,\mathrm{d}M$, hold $T$ fixed and divide by $\mathrm{d}M$:
+          $\left(\dfrac{\partial U}{\partial M}\right)_T = T\left(\dfrac{\partial S}{\partial M}\right)_T + H = H - T\left(\dfrac{\partial H}{\partial T}\right)_M = \dfrac{M(T - T_0)}{A} - \dfrac{MT}{A} = -\dfrac{T_0 M}{A}$.
+          Thus $\mathrm{d}U = C_M(T)\,\mathrm{d}T - \dfrac{T_0 M}{A}\,\mathrm{d}M$ (exact: $0 = 0$). Integrating from $(T_r, 0)$ to $(T, M)$ along $M = 0$ then at constant $T$ gives
+          $U(T, M) = U(T_r, 0) + \int_{T_r}^T C_M(T')\,\mathrm{d}T' - \dfrac{T_0 M^2}{2A}$.
+          (c) Substituting $(\partial S/\partial T)_M = C_M(T)/T$ and $(\partial S/\partial M)_T = -M/A$ into $\mathrm{d}S$ gives
+          $\mathrm{d}S = \dfrac{C_M(T)}{T}\,\mathrm{d}T - \dfrac{M}{A}\,\mathrm{d}M$.
+          Cross-derivatives both vanish ($\partial(C_M/T)/\partial M = 0 = \partial(-M/A)/\partial T$), confirming exactness. Integrating from $(T_r, 0)$ to $(T, M)$ yields
+          $S(T, M) = S(T_r, 0) + \int_{T_r}^T \dfrac{C_M(T')}{T'}\,\mathrm{d}T' - \dfrac{M^2}{2A}$.
+      - kind: manipulation
+        text: >-
+          (d) Forming $F(T, M) = U(T, M) - T S(T, M)$ combines the two $M^2$ terms cleanly: $-\dfrac{T_0 M^2}{2A} - T\left(-\dfrac{M^2}{2A}\right) = +\dfrac{(T - T_0)M^2}{2A}$. Therefore
+          $F(T, M) = F(T, 0) + \dfrac{(T - T_0)M^2}{2A}$, where $F(T, 0) = U(T_r, 0) - T S(T_r, 0) + \int_{T_r}^T C_M(T')\left(1 - \dfrac{T}{T'}\right)\mathrm{d}T'$.
+          Check derivatives:
+          $\left(\dfrac{\partial F}{\partial M}\right)_T = \dfrac{(T - T_0)M}{A} = H(T, M)$;
+          $-\left(\dfrac{\partial F}{\partial T}\right)_M = S(T_r, 0) - \left[C_M(T)(1 - 1) - \int_{T_r}^T \dfrac{C_M(T')}{T'}\,\mathrm{d}T'\right] - \dfrac{M^2}{2A} = S(T, M)$ (exact!).
+          The second derivative with respect to $M$ is $\left(\dfrac{\partial^2 F}{\partial M^2}\right)_T = \dfrac{T - T_0}{A} = \chi_T^{-1}$.
+      - kind: formula
+        text: >-
+          $U(T, M) = U_r + \int_{T_r}^T C_M(T')\,\mathrm{d}T' - \dfrac{T_0 M^2}{2A} \qquad S(T, M) = S_r + \int_{T_r}^T \dfrac{C_M(T')}{T'}\,\mathrm{d}T' - \dfrac{M^2}{2A} \qquad F(T, M) = F(T, 0) + \dfrac{(T - T_0)M^2}{2A}$
+      - kind: reasoning
+        text: >-
+          Compare with an ideal Curie paramagnet ($T_0 = 0$): setting $T_0 = 0$ kills $(\partial U/\partial M)_T$ so energy depends only on $T$, exactly like an ideal gas. Turning on $T_0 > 0$ introduces a negative interaction energy $-T_0 M^2/(2A)$: aligning neighbouring spins lowers the internal energy (ferromagnetic mean-field exchange). Above $T_0$, the entropy penalty $+T M^2/(2A)$ wins, keeping $F(T, M)$ strictly convex with a unique minimum at $M = 0$ in zero field. As $T \to T_0^+$, the curvature $(T - T_0)/A \to 0^+$ (diverging susceptibility $\chi_T = A/(T - T_0) \to \infty$); below $T_0$, $M = 0$ becomes a local maximum of $F$, convexity breaks (just like the subcritical van der Waals dent), and higher-order terms ($+c M^4$) create two symmetric minima at spontaneous magnetization $M = \pm M_{\mathrm{spont}}(T) \ne 0$.
+      - kind: limit
+        text: >-
+          Sending $T_0 \to 0$ recovers the non-interacting Curie paramagnet ($U = U(T)$ alone, $S = S_0(T) - M^2/(2A)$). Sending $M \to 0$ reduces $U, S, F$ smoothly to their zero-field baselines.
+      - kind: units
+        text: >-
+          Since $[HM] = \mathrm{J}$ and $H = M(T - T_0)/A$, $[M^2/A] = [HM/T] = \mathrm{J\,K^{-1}} = [S]$ and $[T_0 M^2/A] = \mathrm{J} = [U] = [F]$.
+      - kind: result
+        text: >-
+          (a) $(\partial S/\partial M)_T = -M/A \implies (\partial C_M/\partial M)_T = 0$. (b) $U(T, M) = U(T_r, 0) + \int_{T_r}^T C_M(T')\,\mathrm{d}T' - T_0 M^2/(2A)$ (ferromagnetic alignment energy). (c) $S(T, M) = S(T_r, 0) + \int_{T_r}^T (C_M(T')/T')\,\mathrm{d}T' - M^2/(2A)$. (d) $F(T, M) = F(T, 0) + (T - T_0)M^2/(2A)$ recovers both $H$ and $S$; its curvature $(T - T_0)/A$ vanishes at $T_0$, marking the ferromagnetic convexity transition.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 6, Problem 4 (Paramagnet)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/8428ed03a4d17362f19a23a857e7ebd8_MIT8_044S13_ps6.pdf'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-10.1-c2
+    stars: 2
+    objectives: [OBJ-10.1-1, OBJ-10.1-4, OBJ-10.1-5, OBJ-10.1-6]
+    prompt: >-
+      Thermodynamics of a two-dimensional van der Waals surface film. A water surface of area $A$ covered by a thin monolayer film of $N$ organic molecules has surface tension $\gamma(T, A)$ and constant-area heat capacity $C_A(T)$ given by
+      $$\gamma(T, A) = \gamma_0 - \frac{N\kB T}{A - bN} + \frac{a N^2}{A^2} \qquad C_A(T) = N\kB + N\kB\left(\frac{T}{T_0}\right)^2,$$
+      where $a, b, \gamma_0, T_0$ are positive constants ($A > bN$). Quasistatic work done on the film is $\dbar\Won = +\gamma\,\mathrm{d}A$, so $\mathrm{d}U = T\,\mathrm{d}S + \gamma\,\mathrm{d}A$ at fixed $N$.
+      (a) Construct the surface Helmholtz free energy $F(T, A) = U - TS$, write $\mathrm{d}F$, and derive both the surface Maxwell relation $(\partial S/\partial A)_T = -(\partial \gamma/\partial T)_A$ and the consistency identity $(\partial C_A/\partial A)_T = -T(\partial^2 \gamma/\partial T^2)_A$. Verify that the given $C_A(T)$ being independent of $A$ is thermodynamically consistent with $\gamma(T, A)$.
+      (b) Write the differential $\mathrm{d}S(T, A)$, check that it is exact, and integrate it to find the entropy $S(T, A)$ of the surface film up to an additive constant $S_0$ (using dimensionless ratios $T/T_0$ and $(A - bN)/(bN)$ inside logarithms). Explain physically why neither the pure-water tension $\gamma_0$ nor the attraction constant $a$ appears in $S(T, A)$.
+      (c) Derive the surface thermodynamic identity $(\partial U/\partial A)_T = \gamma - T(\partial \gamma/\partial T)_A$, evaluate it for this film, and integrate $\mathrm{d}U(T, A)$ to find $U(T, A)$ up to an additive constant $U_0$. Interpret the physical role of the $+\gamma_0 A$ and $-aN^2/A$ terms.
+      (d) Combine $U$ and $S$ to obtain the complete fundamental relation $F(T, A) = U - TS$, and verify explicitly that $(\partial F/\partial A)_T = \gamma(T, A)$ and $-(\partial F/\partial T)_A = S(T, A)$. Finally, define the 2D spreading pressure $\Pi \equiv \gamma_0 - \gamma$, compute the curvature $(\partial^2 F/\partial A^2)_T = -(\partial \Pi/\partial A)_T$, and find the critical area $A_c$ and critical temperature $T_c$ below which $F(T, A)$ loses convexity and the monolayer splits into 2D liquid and 2D gas phases.
+    answer: >-
+      (a) $\mathrm{d}F = -S\,\mathrm{d}T + \gamma\,\mathrm{d}A \implies (\partial S/\partial A)_T = -(\partial \gamma/\partial T)_A = N\kB/(A - bN)$; $(\partial^2 \gamma/\partial T^2)_A = 0 \implies (\partial C_A/\partial A)_T = 0$, consistent with $C_A = C_A(T)$. (b) $S(T, A) = S_0 + N\kB\ln(T/T_0) + \tfrac{1}{2}N\kB(T/T_0)^2 + N\kB\ln[(A - bN)/(bN)]$; $\gamma_0$ and $a$ are $T$-independent potential-energy terms and do not alter configurational multiplicity. (c) $(\partial U/\partial A)_T = \gamma_0 + aN^2/A^2$, giving $U(T, A) = U_0 + N\kB T + \tfrac{1}{3}N\kB T_0(T/T_0)^3 + \gamma_0 A - aN^2/A$ (pure-water surface energy plus 2D intermolecular attraction). (d) $F(T, A) = U_0 - TS_0 + N\kB T[1 - \ln(T/T_0) - \ln((A - bN)/(bN))] - \tfrac{1}{6}N\kB T_0(T/T_0)^3 + \gamma_0 A - aN^2/A$, reproducing $\gamma$ and $S$ identically; $\Pi = N\kB T/(A - bN) - aN^2/A^2$ loses convexity below $T_c = 8a/(27\kB b)$ at $A_c = 3bN$.
+    solution:
+      - kind: given
+        text: >-
+          $\gamma(T, A) = \gamma_0 - \dfrac{N\kB T}{A - bN} + \dfrac{a N^2}{A^2}$ ($A > bN$), $C_A(T) = N\kB[1 + (T/T_0)^2]$, $\mathrm{d}U = T\,\mathrm{d}S + \gamma\,\mathrm{d}A$ at fixed $N$.
+      - kind: law
+        text: >-
+          Surface Helmholtz free energy $F = U - TS$; exactness of $\mathrm{d}F$, $\mathrm{d}S$, and $\mathrm{d}U$; convexity condition $(\partial^2 F/\partial A^2)_T > 0$ for 2D mechanical stability.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating $F = U - TS$ with $\mathrm{d}U = T\,\mathrm{d}S + \gamma\,\mathrm{d}A$ gives $\mathrm{d}F = -S\,\mathrm{d}T + \gamma\,\mathrm{d}A$. Equating mixed partials yields $(\partial S/\partial A)_T = -(\partial \gamma/\partial T)_A$. Differentiating $C_A = T(\partial S/\partial T)_A$ with respect to $A$ at fixed $T$:
+          $\left(\dfrac{\partial C_A}{\partial A}\right)_T = T\left[\dfrac{\partial}{\partial T}\left(\dfrac{\partial S}{\partial A}\right)_T\right]_A = -T\left(\dfrac{\partial^2 \gamma}{\partial T^2}\right)_A$.
+          From the equation of state, $\left(\dfrac{\partial \gamma}{\partial T}\right)_A = -\dfrac{N\kB}{A - bN}$ is independent of $T$, so $\left(\dfrac{\partial^2 \gamma}{\partial T^2}\right)_A = 0$ and $(\partial C_A/\partial A)_T = 0$: $C_A$ *must* be independent of $A$, matching the given $C_A(T)$.
+          (b) Combining $(\partial S/\partial T)_A = C_A(T)/T$ and $(\partial S/\partial A)_T = -(\partial \gamma/\partial T)_A = N\kB/(A - bN)$:
+          $\mathrm{d}S = \left(\dfrac{N\kB}{T} + \dfrac{N\kB T}{T_0^2}\right)\mathrm{d}T + \dfrac{N\kB}{A - bN}\,\mathrm{d}A$.
+          Both cross-derivatives vanish ($0 = 0$), confirming exactness. Integrating directly gives
+          $S(T, A) = S_0 + N\kB\ln\!\left(\dfrac{T}{T_0}\right) + \dfrac{1}{2}N\kB\left(\dfrac{T}{T_0}\right)^2 + N\kB\ln\!\left(\dfrac{A - bN}{bN}\right)$,
+          where all reference-point constants are absorbed into $S_0$.
+      - kind: manipulation
+        text: >-
+          (c) From $\mathrm{d}U = T\,\mathrm{d}S + \gamma\,\mathrm{d}A$, we have $(\partial U/\partial T)_A = C_A(T)$ and
+          $\left(\dfrac{\partial U}{\partial A}\right)_T = T\left(\dfrac{\partial S}{\partial A}\right)_T + \gamma = \gamma - T\left(\dfrac{\partial \gamma}{\partial T}\right)_A = \left(\gamma_0 - \dfrac{N\kB T}{A - bN} + \dfrac{a N^2}{A^2}\right) + \dfrac{N\kB T}{A - bN} = \gamma_0 + \dfrac{a N^2}{A^2}$.
+          Thus $\mathrm{d}U = N\kB\left[1 + \left(\dfrac{T}{T_0}\right)^2\right]\mathrm{d}T + \left(\gamma_0 + \dfrac{a N^2}{A^2}\right)\mathrm{d}A$ (exact: $0 = 0$). Integrating term by term yields
+          $U(T, A) = U_0 + N\kB T + \dfrac{1}{3}N\kB T_0\left(\dfrac{T}{T_0}\right)^3 + \gamma_0 A - \dfrac{a N^2}{A}$.
+          (d) Forming $F = U - TS$ combines the cubic terms via $\tfrac{1}{3} - \tfrac{1}{2} = -\tfrac{1}{6}$:
+          $F(T, A) = U_0 - T S_0 + N\kB T\left[1 - \ln\!\left(\dfrac{T}{T_0}\right) - \ln\!\left(\dfrac{A - bN}{bN}\right)\right] - \dfrac{1}{6}N\kB T_0\left(\dfrac{T}{T_0}\right)^3 + \gamma_0 A - \dfrac{a N^2}{A}$.
+          Differentiating check:
+          $\left(\dfrac{\partial F}{\partial A}\right)_T = -\dfrac{N\kB T}{A - bN} + \gamma_0 + \dfrac{a N^2}{A^2} = \gamma(T, A)$;
+          $-\left(\dfrac{\partial F}{\partial T}\right)_A = S_0 - N\kB\left[1 - \ln\!\left(\dfrac{T}{T_0}\right) - \ln\!\left(\dfrac{A - bN}{bN}\right)\right] + N\kB + \dfrac{1}{2}N\kB\left(\dfrac{T}{T_0}\right)^2 = S(T, A)$ (the $\pm N\kB$ terms cancel!).
+          Finally, $\Pi \equiv \gamma_0 - \gamma = \dfrac{N\kB T}{A - bN} - \dfrac{a N^2}{A^2}$ is a 2D van der Waals equation of state. Its stability curvature is
+          $\left(\dfrac{\partial^2 F}{\partial A^2}\right)_T = \left(\dfrac{\partial \gamma}{\partial A}\right)_T = -\left(\dfrac{\partial \Pi}{\partial A}\right)_T = \dfrac{N\kB T}{(A - bN)^2} - \dfrac{2 a N^2}{A^3}$.
+          Writing $y \equiv A/(bN) > 1$, convexity holds for all $y > 1$ iff $\kB T > \dfrac{2a}{b}\,\dfrac{(y - 1)^2}{y^3}$. Maximising $q(y) = (y - 1)^2/y^3$ gives $q'(y) = (y - 1)(3 - y)/y^4 = 0 \implies y_c = 3$, so $A_c = 3 b N$, $q(3) = 4/27$, and $T_c = \dfrac{8a}{27\kB b}$.
+      - kind: formula
+        text: >-
+          $S(T, A) = S_0 + N\kB\left[\ln\dfrac{T}{T_0} + \dfrac{1}{2}\left(\dfrac{T}{T_0}\right)^2 + \ln\dfrac{A - bN}{bN}\right] \qquad U(T, A) = U_0 + N\kB T + \dfrac{1}{3}N\kB T_0\left(\dfrac{T}{T_0}\right)^3 + \gamma_0 A - \dfrac{a N^2}{A} \qquad T_c = \dfrac{8a}{27\kB b}$
+      - kind: reasoning
+        text: >-
+          This 2D surfactant monolayer mirrors the 3D van der Waals gas term by term: the excluded molecular area $bN$ reduces accessible 2D configurations and appears exclusively in $S(T, A)$ via $\ln(A - bN)$, while the pure-water surface energy $+\gamma_0 A$ and attractive surfactant interaction energy $-a N^2/A$ are temperature-independent potential energies that live exclusively in $U(T, A)$ and vanish from $S(T, A)$. Below $T_c = 8a/(27\kB b)$, $(\partial^2 F/\partial A^2)_T < 0$ over a spinodal band around $A_c = 3bN$, so the Legendre transform to the 2D Gibbs potential $G(T, \gamma) = F - \gamma A$ folds into a swallowtail whose crossing marks 2D liquid–gas coexistence in the monolayer.
+      - kind: limit
+        text: >-
+          Send $a \to 0$ at fixed $b$ (so $T_c \to 0$, no 2D condensation) and take the dilute limit $A \gg bN$ (absorbing $-N\kB\ln(bN)$ into $S_0$): $\Pi \to N\kB T/A$ (2D ideal gas law), $S \to S_0'(T) + N\kB\ln A$, and $U \to U_0(T) + \gamma_0 A$. Let $N \to 0$ (pure water): $\gamma \to \gamma_0$, $U \to \gamma_0 A$, and $S$ of the film vanishes.
+      - kind: units
+        text: >-
+          $[\gamma] = \mathrm{N\,m^{-1}} = \mathrm{J\,m^{-2}}$, so $[\gamma_0 A] = \mathrm{J}$; $[b] = \mathrm{m^2}$ (area per molecule), $[a] = \mathrm{J\,m^2}$, so $[a N^2/A] = \mathrm{J}$ and $[a/(\kB b)] = \mathrm{J\,m^2}/(\mathrm{J\,K^{-1}\,m^2}) = \mathrm{K} = [T_c]$.
+      - kind: result
+        text: >-
+          (a) $(\partial S/\partial A)_T = N\kB/(A - bN)$ and $(\partial C_A/\partial A)_T = 0$ (consistent). (b) $S(T, A) = S_0 + N\kB\ln(T/T_0) + \tfrac{1}{2}N\kB(T/T_0)^2 + N\kB\ln[(A - bN)/(bN)]$ (independent of $\gamma_0$ and $a$). (c) $U(T, A) = U_0 + N\kB T + \tfrac{1}{3}N\kB T_0(T/T_0)^3 + \gamma_0 A - aN^2/A$. (d) $F = U - TS$ recovers both $\gamma$ and $S$, and 2D convexity breaks below $T_c = 8a/(27\kB b)$ around $A_c = 3bN$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Exam 2, Problem 1 (Entropy of a Surface Film)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/a0aad59229abbc229e88c1232ed233e3_MIT8_044S13_E2.pdf'
+      verified: '2026-12-04'
+      adapted: true
