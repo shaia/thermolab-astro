@@ -1,0 +1,57 @@
+---
+lang: en
+chapter: 13
+title: 'Module 13 in one page: chemical potential'
+---
+
+## The big idea
+
+Particles do not always flow from crowded to sparse, and they do not simply fall to the lowest energy. They flow down the **chemical potential** $\mu = -T(\partial S/\partial N)_{U,V}$, the third slope of entropy, which combines a particle's energy with the entropic cost of crowding. Maximizing total entropy for two systems exchanging energy and particles gives thermal and diffusive equilibrium: $T_1 = T_2$ and $\mu_1 = \mu_2$, with spontaneous flow from high $\mu$ to low $\mu$. For a pure substance at fixed $T$ and $P$, $\mu = (\partial G/\partial N)_{T,P} = G/N$ (whereas $F = \mu N - PV \ne \mu N$). For a classical ideal gas in an external potential, $\mu = \kB T\ln(n/n_Q) + u_{\mathrm{ext}}$ — large and negative in the classical regime $n \ll n_Q$ — which immediately reproduces the barometric atmosphere as a constant-$\mu$ condition. Extending the heat-bath argument to particle exchange yields the grand-canonical weight $P(s) \propto e^{-(E_s - \mu N_s)/(\kB T)}$, and with it single-site adsorption (the Langmuir isotherm), the law of mass action for chemical reactions, and osmotic equilibrium across a semipermeable membrane (van ’t Hoff's law).
+
+## What to remember
+
+<Formula tex="\mu = -T \left(\frac{\partial S}{\partial N}\right)_{U,V} \qquad \mathrm{d}S_{\mathrm{tot}} = \frac{\mu_2 - \mu_1}{T}\,\mathrm{d}N_1 \qquad T_1 = T_2, \quad \mu_1 = \mu_2" label="Entropic definition of μ, second-law flow direction (high μ to low μ), and diffusive equilibrium" />
+
+<Formula tex="\mu = \left(\frac{\partial G}{\partial N}\right)_{T,P} \qquad G = \mu N \qquad F = \mu N - PV" label="One-component Euler relation: μ is the Gibbs free energy per particle, not the Helmholtz free energy per particle" />
+
+<Formula tex="n_Q = \left(\frac{2\pi m \kB T}{h^2}\right)^{3/2} = \frac{1}{\lambda^3} \qquad \mu = \kB T \ln\frac{n}{n_Q} + u_{\mathrm{ext}} \qquad n(z) = n(0)\,e^{-m g z/(\kB T)}" label="Quantum concentration, classical ideal-gas chemical potential, and the barometric formula from constant μ" />
+
+<Formula tex="P(s) \propto e^{-(E_s - \mu N_s)/(\kB T)} \qquad \langle n \rangle = \frac{1}{e^{(\varepsilon - \mu)/(\kB T)} + 1} \qquad \theta = \frac{P}{P + P_0}, \quad P_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)}" label="Grand-canonical weight, single-site occupation, and the Langmuir isotherm" />
+
+<Formula tex="\frac{n_B}{n_A} = \frac{n_{Q,B}}{n_{Q,A}}\,e^{-(\varepsilon_B - \varepsilon_A)/(\kB T)} \qquad \Pi\,v = -\kB T\ln(1 - x) \xrightarrow{x \ll 1} \Pi = n_s\kB T" label="Law of mass action (A ⇌ B) and ideal-solution / van ’t Hoff osmotic pressure" />
+
+- **Entropic meaning and sign.** $-\mu/T$ is the entropy added by one particle at fixed $U, V$. Because a classical gas satisfies $n \ll n_Q$, $\mu = \kB T\ln(n/n_Q)$ is large and negative ($\approx -16.1\,\kB T$ for argon and $-15.6\,\kB T$ for nitrogen at $300\,\mathrm{K}, 1\,\mathrm{bar}$). See <LessonLink id="13.1" anchor="ideal-gas-mu">the ideal gas chemical potential</LessonLink> and <LessonLink id="13.1" anchor="ex-13-1-1">the chemical potential of air</LessonLink>.
+- **Two competing terms.** $\mu = \kB T\ln(n/n_Q) + u_{\mathrm{ext}}$ pairs crowding (entropy) with floor energy. Two boxes with $\Delta u = 2\,\kB T$ settle to a $7.3{:}1$ density ratio while their chemical potentials equalize; fluctuations in $\mu_A - \mu_B$ shrink as $N^{-1/2}$. See <LessonLink id="13.1" anchor="puzzle-sim">the two-box puzzle</LessonLink> and <LessonLink id="13.1" anchor="fluctuations">how sharp is equal μ</LessonLink>.
+- **Gibbs versus Helmholtz.** $\mu = (\partial G/\partial N)_{T,P}$ agrees with $-T(\partial S/\partial N)_{U,V}$, and $G = \mu N$ because $N$ is $G$'s only extensive natural variable; $F(T, V, N) = \mu N - PV$ has two extensive variables. See <LessonLink id="13.1" anchor="gibbs-mu">the practical face of μ</LessonLink>.
+- **Constant $\mu$ gives the atmosphere.** Equating $\kB T\ln(n(z)/n_Q) + mgz$ across horizontal layers re-derives $n(z) = n(0)\,e^{-mgz/(\kB T)}$, matching the single-molecule Boltzmann derivation. See <LessonLink id="13.1" anchor="barometric">the barometric column</LessonLink> and <LessonLink id="13.1" anchor="ex-13-1-3">a mountain from constant μ</LessonLink>.
+- **Grand canonical hypotheses.** $P(s) \propto e^{-(E_s - \mu N_s)/(\kB T)}$ requires a *large reservoir* (negligible second-order entropy terms) and *weak coupling* (additive energies and particle numbers). See <LessonLink id="13.1" anchor="grand-canonical">the grand canonical ensemble</LessonLink>.
+- **Adsorption and Langmuir.** For independent single-occupancy sites, $\langle n \rangle = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$ is symmetric around half-filling at $\mu = \varepsilon$ ($P = P_0$), where $\theta = P/(P + P_0)$. See <LessonLink id="13.1" anchor="adsorption">adsorption and Langmuir</LessonLink> and <LessonLink id="13.1" anchor="ex-13-1-4">a site around half-filling</LessonLink>.
+- **Reactions and osmosis.** Balancing $\mu_A = \mu_B$ gives the dilute law of mass action; balancing the *solvent's* $\mu$ across a semipermeable membrane gives $\Pi v = -\kB T\ln(1 - x)$, reducing to van ’t Hoff's $\Pi = n_s\kB T$ for $x \ll 1$ (error $\approx x/2$). Pressing harder than $\Pi$ drives reverse osmosis. See <LessonLink id="13.1" anchor="mass-action">the law of mass action</LessonLink>, <LessonLink id="13.1" anchor="membrane">osmosis</LessonLink> and <LessonLink id="13.1" anchor="reverse-osmosis">reverse osmosis</LessonLink>.
+
+## Common mistakes
+
+- **"Particles always flow from high concentration to low concentration."** They flow from high $\mu$ to low $\mu$. When box B's floor sits higher than box A's, particles flow from B into A even starting from equal densities, building a $7.3{:}1$ density imbalance. See <LessonLink id="13.1" anchor="against-density">against the density difference</LessonLink>.
+- **"Chemical potential is just the energy per particle."** $\mu = -T(\partial S/\partial N)_{U,V}$ is an entropic derivative. Two boxes with identical zero site energy but different volumes still exchange particles until their densities match. See <LessonLink id="13.1" anchor="against-energy">against the energy per particle</LessonLink>.
+- **"Because $\mu$ has units of energy, it must be positive for a classical gas."** Adding a molecule to a classical gas ($n \ll n_Q$) raises entropy strongly ($\partial S/\partial N > 0$), making $\mu = \kB T\ln(n/n_Q)$ large and negative. See <LessonLink id="13.1" anchor="ideal-gas-mu">why μ is negative</LessonLink>.
+- **"Just as $G = \mu N$, the Helmholtz free energy is $F = \mu N$."** No: $F = \mu N - PV$, because $F(T, V, N)$ has two extensive natural variables ($V$ and $N$), not one. See <LessonLink id="13.1" anchor="gibbs-mu">Gibbs versus Helmholtz</LessonLink>.
+- **"In the grand canonical ensemble, every microstate $(E_s, N_s)$ of the open system is equally probable."** Equal probability applies only to microstates of the *combined isolated pair* (system plus reservoir); the open system's microstates are weighted unequally by $e^{-(E_s - \mu N_s)/(\kB T)}$. See <LessonLink id="13.1" anchor="grand-canonical">the grand-canonical weight</LessonLink>.
+- **"Osmosis is solute molecules pushing through the membrane."** A semipermeable membrane blocks solute completely; only the *solvent* crosses, flowing down its own chemical-potential drop into the solution (as proven by a de-shelled egg shrivelling in syrup). See <LessonLink id="13.1" anchor="membrane">what actually crosses</LessonLink>.
+- **Using van ’t Hoff or the dilute split outside their regime.** Van ’t Hoff ($\Pi = n_s\kB T$) requires a dilute ideal solution ($x \ll 1$, no mixing energy); the dilute box ratio $n_A/n_B = e^{-(u_A - u_B)/(\kB T)}$ requires $N_k \ll M_k$ (otherwise single occupancy replaces $N/M$ by $N/(M - N)$).
+
+## How to solve
+
+1. **Identify what can cross the boundary.** If particles can cross between two regions, two isomers, or two phases at common $T$, write $\mu_1 = \mu_2$ for the species that can cross (never for a blocked solute).
+2. **Choose the right form of $\mu$.** Classical ideal gas with external potential: $\mu = \kB T\ln(n/n_Q) + u_{\mathrm{ext}}$. Lattice gas with single occupancy: $\mu = u + \kB T\ln[N/(M - N)]$. Ideal solvent with solute fraction $x$ under excess pressure $\Pi$: $\Delta\mu = \kB T\ln(1 - x) + v\Pi$.
+3. **Predict flow direction from the sign of $\mu_2 - \mu_1$.** Particles always flow from higher $\mu$ to lower $\mu$; evaluate both the energy term and the entropic $\ln$ term before deciding.
+4. **Take ratios before plugging constants.** For equal-$T$ ideal-gas equilibria ($n_A/n_B = e^{-(u_A - u_B)/(\kB T)}$, barometric $n(z)/n(0) = e^{-mgz/(\kB T)}$, mass action $n_B/n_A = (n_{Q,B}/n_{Q,A})e^{-\Delta\varepsilon/(\kB T)}$), $n_Q$ cancels whenever the two sides share the same species.
+5. **For an open micro-system (adsorption site):** list every microstate $(E_s, N_s)$, form its grand-canonical weight $e^{-(E_s - \mu N_s)/(\kB T)}$, and normalize by the sum of weights. Convert $\mu$ to gas pressure via $e^{\mu/(\kB T)} = P/(n_Q\kB T)$ when asked for coverage versus $P$.
+6. **Check limits and units.** Test $\Delta u \to 0$ (equal densities), $T \to \infty$ (entropy dominates), $\mu = \varepsilon$ ($\langle n \rangle = 1/2$), $x \to 0$ ($\Pi \to 0$), and verify that every exponential and logarithm argument is dimensionless and $[\Pi] = \mathrm{J/m^3} = \mathrm{Pa}$.
+
+## Checklist before an exam
+
+- I can define $\mu = -T(\partial S/\partial N)_{U,V}$, explain why $\mu < 0$ for a classical gas, and check the slope numerically on Sackur–Tetrode $S(U, V, N)$.
+- I can show that $\mu = (\partial G/\partial N)_{T,P}$ agrees with the entropic definition, derive $G = \mu N$ from extensivity, and explain why $F = \mu N - PV \ne \mu N$.
+- I can derive $T_1 = T_2$, $\mu_1 = \mu_2$, and flow from high $\mu$ to low $\mu$ by maximizing $S_{\mathrm{tot}}$, and predict flow direction even against concentration or at equal site energy.
+- I can compute $n_Q$ and $\mu = \kB T\ln(n/n_Q) + u_{\mathrm{ext}}$ for an ideal gas, and re-derive the barometric formula from constant $\mu$ alongside the Boltzmann-factor route.
+- I can state the grand-canonical weight $P(s) \propto e^{-(E_s - \mu N_s)/(\kB T)}$ with both hypotheses (large reservoir, weak coupling) and derive $\langle n \rangle = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$ and the Langmuir isotherm $\theta = P/(P + P_0)$.
+- I can apply $\mu$ balance to obtain the dilute law of mass action for $A \rightleftharpoons B$ and the osmotic pressure $\Pi v = -\kB T\ln(1 - x) \approx n_s\kB T$, stating what crosses the membrane and where each dilute limit breaks down.

@@ -1,0 +1,146 @@
+# Misconceptions lesson 13.1 is built to catch. MC-particles-flow-concentration,
+# MC-mu-energy-per-particle, and MC-osmosis-solute-flow are ThermoLab's register entries for
+# module 13 (assessment/misconceptions.yml). MC-mu-must-be-positive, MC-helmholtz-is-mu-n, and
+# MC-grand-canonical-equal-prob capture the three other classic traps targeted in the module's
+# quiz and derivations.
+- id: MC-particles-flow-concentration
+  title:
+    en: Particles always flow from high to low concentration
+    he: חלקיקים זורמים תמיד מריכוז גבוה לנמוך
+  belief:
+    en: Particles always move from the denser region to the sparser one until concentrations equalize.
+    he: חלקיקים נעים תמיד מן האזור הצפוף יותר אל האזור הדליל יותר עד שהריכוזים משתווים.
+  truth:
+    en: >-
+      Particles flow from high chemical potential to low chemical potential, not necessarily down a
+      concentration gradient. Concentration supplies only the entropic term k_B T ln(n/n_Q); when
+      external potential or binding energy differs between two regions, particles flow toward the
+      lower chemical potential even if that region is already denser.
+    he: >-
+      חלקיקים זורמים מפוטנציאל כימי גבוה לנמוך, ולא בהכרח במורד מפל ריכוזים. הריכוז תורם רק את
+      האיבר האנטרופי ⁦k_B T ln(n/n_Q)⁩; כאשר האנרגיה החיצונית או אנרגיית הקשירה שונה בין שני
+      אזורים, חלקיקים זורמים לעבר הפוטנציאל הכימי הנמוך יותר גם אם אותו אזור כבר צפוף יותר.
+  remedy:
+    lesson: '13.1'
+    anchor: against-density
+    label:
+      en: Watch flow run against the density difference
+      he: צפו בזרימה בניגוד להפרש הצפיפויות
+
+- id: MC-mu-energy-per-particle
+  title:
+    en: Chemical potential is just energy per particle
+    he: הפוטנציאל הכימי הוא רק האנרגיה לחלקיק
+  belief:
+    en: The chemical potential μ simply measures the energy of a particle, so equal energy per particle means no net flow.
+    he: הפוטנציאל הכימי ⁦μ⁩ מודד פשוט את האנרגיה של חלקיק, ולכן אנרגיה שווה לחלקיק פירושה שאין זרימה נטו.
+  truth:
+    en: >-
+      By definition μ = −T (∂S/∂N)_{U,V} measures how much entropy an added particle brings, not
+      merely its energy. Two boxes with identical zero site energy but different densities still
+      exchange particles until their densities equalize, because the entropic term k_B T ln(n/n_Q)
+      drives particles toward the roomier box.
+    he: >-
+      לפי ההגדרה, ⁦μ = −T (∂S/∂N)_{U,V}⁩ מודד כמה אנטרופיה מביא חלקיק נוסף, ולא רק את האנרגיה שלו.
+      שתי קופסאות בעלות אנרגיית אתר זהה השווה לאפס אך צפיפויות שונות עדיין מחליפות חלקיקים עד שהצפיפויות
+      משתוות, משום שהאיבר האנטרופי ⁦k_B T ln(n/n_Q)⁩ מניע חלקיקים לעבר הקופסה המרווחת יותר.
+  remedy:
+    lesson: '13.1'
+    anchor: against-energy
+    label:
+      en: Equal site energies still drive flow
+      he: אנרגיות אתר שוות עדיין מניעות זרימה
+
+- id: MC-osmosis-solute-flow
+  title:
+    en: Osmosis is solute pushed through the membrane
+    he: אוסמוזה היא מומס הנדחף דרך הקרום
+  belief:
+    en: Osmotic pressure arises because dissolved solute molecules cross or push against the semipermeable membrane.
+    he: הלחץ האוסמוטי נובע מכך שמולקולות המומס חוצות את הקרום החדיר-למחצה או לוחצות עליו.
+  truth:
+    en: >-
+      A semipermeable membrane blocks the solute completely; only the solvent crosses. Dissolving
+      solute lowers the solvent's chemical potential by k_B T ln(1 − x), so solvent flows from pure
+      solvent into the solution until the excess pressure Π raises the solvent's μ back to balance.
+    he: >-
+      קרום חדיר-למחצה חוסם את המומס לחלוטין; רק הממס חוצה אותו. המסת מומס מורידה את הפוטנציאל הכימי
+      של הממס בשיעור ⁦k_B T ln(1 − x)⁩, ולכן ממס זורם מן הממס הטהור אל תוך התמיסה עד שהלחץ העודף
+      ⁦Π⁩ מעלה חזרה את ⁦μ⁩ של הממס לאיזון.
+  remedy:
+    lesson: '13.1'
+    anchor: membrane
+    label:
+      en: Why only the solvent crosses the membrane
+      he: מדוע רק הממס חוצה את הקרום
+
+- id: MC-mu-must-be-positive
+  title:
+    en: Chemical potential of a classical gas must be positive
+    he: הפוטנציאל הכימי של גז קלאסי חייב להיות חיובי
+  belief:
+    en: Because chemical potential has units of energy, it must be positive for a gas of moving particles.
+    he: משום שלפוטנציאל הכימי יש יחידות של אנרגיה, הוא חייב להיות חיובי עבור גז של חלקיקים נעים.
+  truth:
+    en: >-
+      A classical ideal gas obeys n ≪ n_Q, so adding a particle increases entropy strongly
+      (∂S/∂N > 0) and μ = −T (∂S/∂N)_{U,V} = k_B T ln(n/n_Q) is large and negative (about −16 k_B T
+      for room-temperature air). Chemical potential approaches zero only as density nears the
+      quantum concentration n_Q.
+    he: >-
+      גז אידיאלי קלאסי מקיים ⁦n ≪ n_Q⁩, ולכן הוספת חלקיק מגדילה מאוד את האנטרופיה (⁦∂S/∂N > 0⁩)
+      והגודל ⁦μ = −T (∂S/∂N)_{U,V} = k_B T ln(n/n_Q)⁩ גדול ושלילי (בערך ⁦−16 k_B T⁩ עבור אוויר
+      בטמפרטורת החדר). הפוטנציאל הכימי מתקרב לאפס רק כשהצפיפות מתקרבת לריכוז הקוונטי ⁦n_Q⁩.
+  remedy:
+    lesson: '13.1'
+    anchor: ideal-gas-mu
+    label:
+      en: Ideal-gas μ and the quantum concentration n_Q
+      he: הפוטנציאל הכימי של גז אידיאלי והריכוז הקוונטי ⁦n_Q⁩
+
+- id: MC-helmholtz-is-mu-n
+  title:
+    en: Helmholtz free energy equals μ N like Gibbs
+    he: האנרגיה החופשית של הלמהולץ שווה ל-⁦μ N⁩ כמו זו של גיבס
+  belief:
+    en: Just as G = μ N for a pure substance, the Helmholtz free energy also equals F = μ N.
+    he: כשם שמתקיים ⁦G = μ N⁩ עבור חומר טהור, גם האנרגיה החופשית של הלמהולץ מקיימת ⁦F = μ N⁩.
+  truth:
+    en: >-
+      The Euler relation U = TS − PV + μ N gives G = U − TS + PV = μ N because G(T, P, N) has only
+      one extensive natural variable (N). By contrast F(T, V, N) = U − TS = μ N − PV has two
+      extensive natural variables (V and N), so F/N is μ − P v rather than μ.
+    he: >-
+      יחס אוילר ⁦U = TS − PV + μ N⁩ נותן ⁦G = U − TS + PV = μ N⁩ משום של-⁦G(T, P, N)⁩ יש משתנה
+      טבעי אקסטנסיבי יחיד (⁦N⁩). לעומת זאת, ל-⁦F(T, V, N) = U − TS = μ N − PV⁩ יש שני משתנים טבעיים
+      אקסטנסיביים (⁦V⁩ ו-⁦N⁩), ולכן ⁦F/N⁩ שווה ל-⁦μ − P v⁩ ולא ל-⁦μ⁩.
+  remedy:
+    lesson: '13.1'
+    anchor: gibbs-mu
+    label:
+      en: Why G = μ N while F = μ N − PV
+      he: מדוע ⁦G = μ N⁩ בעוד ⁦F = μ N − PV⁩
+
+- id: MC-grand-canonical-equal-prob
+  title:
+    en: Every open-system microstate is equally probable
+    he: כל מיקרו-מצב של מערכת פתוחה הוא שווה הסתברות
+  belief:
+    en: In the grand canonical ensemble every microstate (E_s, N_s) of the open system is equally probable.
+    he: בצבר הגרנד-קנוני כל מיקרו-מצב ⁦(E_s, N_s)⁩ של המערכת הפתוחה הוא שווה הסתברות.
+  truth:
+    en: >-
+      Equal probability belongs only to the combined isolated pair (system plus reservoir). Counting
+      the reservoir's microstates weights each open-system microstate unequally by
+      P(s) ∝ exp(−(E_s − μ N_s)/(k_B T)), favouring lower energy and weighting each particle by
+      exp(μ/(k_B T)).
+    he: >-
+      שוויון ההסתברויות שייך רק לזוג המבודד הכולל (המערכת יחד עם המאגר). ספירת המיקרו-מצבים של
+      המאגר משקללת כל מיקרו-מצב של המערכת הפתוחה באופן לא אחיד לפי
+      ⁦P(s) ∝ exp(−(E_s − μ N_s)/(k_B T))⁩, המעדיף אנרגיה נמוכה ומעניק לכל חלקיק גורם ⁦exp(μ/(k_B T))⁩.
+  remedy:
+    lesson: '13.1'
+    anchor: grand-canonical
+    label:
+      en: Counting the reservoir gives the grand-canonical weight
+      he: ספירת המאגר נותנת את המשקל הגרנד-קנוני

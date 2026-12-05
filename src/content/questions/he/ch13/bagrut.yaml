@@ -1,0 +1,471 @@
+# שאלות החזרה של מודול 13 (ברמת בחינה, 25 נקודות כל אחת, >= 13 נקודות פתוחות, סעיף אחרון פתוח עם
+# בדיקת גבולות ומחוון). בעיות חדשות המעבדות ומרחיבות את 13-chemical-potential-problems.md של ThermoLab
+# בלי לחזור על שש הדוגמאות הפתורות של שיעור 13.1:
+#   Q-13-bagrut-1: עמוד ארגון איזותרמי העומד על רצפה סופחת (ברומטרי + לנגמיור)
+#   Q-13-bagrut-2: שיפוע סאקור–טטרודה, יחס אוילר G = mu N מול F, ומקסום אנטרופיה
+#   Q-13-bagrut-3: גז סריג בשתי קופסאות, פלוקטואציות N^(-1/2) של mu_A - mu_B, ורוויה
+#   Q-13-bagrut-4: סולם תלת-תאי של קרומים, התפרקות אלקטרוליט, וגבול התמיסה האידיאלית
+# כל הערכים המספריים אומתו מול קבועי SI 2019 המדויקים התואמים את src/physics/chemical.ts.
+lang: he
+chapter: 13
+questions:
+  - id: Q-13-bagrut-1
+    type: bagrut
+    title: >-
+      אטמוספרה איזותרמית מעל רצפה סופחת
+    prompt: >-
+      עמוד איזותרמי גבוה של גז ארגון ($m = 40.0\,\mathrm{u}$) ב-$T = 300\,\mathrm{K}$ עומד בשדה הכבידה של כדור הארץ ($g = 9.807\,\mathrm{m/s^2}$) מעל רצפה שטוחה ששטחה $A = 1.00\,\mathrm{cm^2}$ ($1.00 \times 10^{-4}\,\mathrm{m^2}$). על הרצפה מצויים $N_{\mathrm{site}} = 1.00 \times 10^{15}$ אתרי ספיחה בלתי תלויים באכלוס יחיד, שכל אחד מהם קושר אטום ארגון אחד באנרגיה $\varepsilon = -15.0\,\kB T$. בגובה הרצפה ($z = 0$), לחץ הגז הוא $P(0) = 1.00\,\mathrm{bar} = 1.00 \times 10^5\,\mathrm{Pa}$. קחו $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$, $h = 6.62607 \times 10^{-34}\,\mathrm{J\cdot s}$, ו-$1\,\mathrm{u} = 1.66054 \times 10^{-27}\,\mathrm{kg}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-5]
+        prompt: >-
+          חשבו את גובה הסקאלה הברומטרי $H = \kB T/(m g)$ של עמוד הארגון האיזותרמי, בקילומטרים.
+        answer: 6.36
+        unit: km
+        tolerance: 0.02
+        correctFeedback: >-
+          $\kB T = 4.142 \times 10^{-21}\,\mathrm{J}$ ו-$m g = (40.0 \times 1.66054 \times 10^{-27}\,\mathrm{kg})(9.807\,\mathrm{m/s^2}) = 6.514 \times 10^{-25}\,\mathrm{N}$, מה שנותן $H = 6359\,\mathrm{m} = 6.36\,\mathrm{km}$.
+        wrongFeedback: >-
+          חשבו את $H = \kB T/(mg)$ ביחידות ⁦SI⁩ כאשר $m = 40.0\,\mathrm{u}$ בקילוגרמים, ואז חלקו ב-$1000$ כדי לקבל קילומטרים.
+        commonWrong:
+          - value: 6360
+            feedback: >-
+              זהו גובה הסקאלה במטרים ($6359\,\mathrm{m}$). בטאו את התשובה בקילומטרים: $6.36\,\mathrm{km}$.
+          - value: 8.72
+            feedback: >-
+              $8.72\,\mathrm{km}$ הוא גובה הסקאלה של חנקן ($28\,\mathrm{u}$) ב-$288\,\mathrm{K}$. לארגון הכבד יותר ($40\,\mathrm{u}$) ב-$300\,\mathrm{K}$ יש גובה סקאלה קצר יותר: $6.36\,\mathrm{km}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-1, OBJ-13.1-6]
+        prompt: >-
+          ב-$z = 0$ וב-$P(0) = 1.00\,\mathrm{bar}$, לארגון ב-$300\,\mathrm{K}$ מתקיים $n(0)/n_Q = 9.77 \times 10^{-8}$, מה שנותן $\mu(0) = -16.14\,\kB T$. כאשר אתרי הרצפה נמצאים בשיווי משקל עם הגז ב-$z = 0$ ובאנרגיית קשירה $\varepsilon = -15.0\,\kB T$, חשבו את שבר האתרים המאוכלס הממוצע $\theta$ על הרצפה.
+        answer: 0.242
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $(\varepsilon - \mu(0))/(\kB T) = -15.0 - (-16.14) = +1.14$, ולכן $\theta = 1/(e^{1.14} + 1) = 1/(3.13 + 1) = 0.242$.
+        wrongFeedback: >-
+          הציבו $(\varepsilon - \mu(0))/(\kB T) = -15.0 - (-16.14) = +1.14$ בתוך $\theta = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$.
+        commonWrong:
+          - value: 0.320
+            feedback: >-
+              זהו $e^{-1.14} = 0.320$, תוך השמטת ה-$+1$ של האתר הריק במכנה $e^{1.14} + 1$.
+          - value: 0.758
+            feedback: >-
+              הסימן הפוך: $\varepsilon = -15.0\,\kB T$ נמצאת **מעל** $\mu = -16.14\,\kB T$, ולכן האתר מלא בפחות ממחציתו ($\theta = 0.242$, לא $1 - 0.242 = 0.758$).
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-13.1-5, OBJ-13.1-6]
+        prompt: >-
+          מדוע ההתייחסות לעמוד הגז כאל מאגר חלקיקים גרנד-קנוני עבור אתרי הרצפה היא קירוב מצוין כאן?
+        choices:
+          - text: >-
+              העמוד מכיל $N_{\mathrm{gas}} = n(0)AH \approx 1.54 \times 10^{25}$ אטומים — יותר מפי $10^{10}$ ממספר $10^{15}$ אתרי הרצפה — כך שהספיחה כמעט אינה מפריעה ל-$T$ ול-$\mu$ של הגז.
+            correct: true
+            feedback: >-
+              נכון. ספיחה של $2.42 \times 10^{14}$ אטומים מסירה רק $1.6 \times 10^{-11}$ מעמוד הגז, ושומרת על הפוטנציאל הכימי $\mu$ של המאגר קבוע עד כדי עשר ספרות משמעותיות.
+          - text: >-
+              משום שכל מיקרו-מצב $(E_s, N_s)$ של אתרי הרצפה הוא בעל אותה הסתברות בצבר הגרנד-קנוני.
+            feedback: >-
+              המיקרו-מצבים של הרצפה משוקללים באופן לא אחיד לפי $e^{-(E_s - \mu N_s)/(\kB T)}$; מה שהופך את קירוב המאגר לתקף הוא ש-$N_{\mathrm{gas}} \gg N_{\mathrm{site}}$.
+            misconception: MC-grand-canonical-equal-prob
+          - text: >-
+              משום שאתרי הרצפה מחזיקים יותר אטומים מאשר עמוד הגז, ומקבעים את צפיפות הגז ב-$z = 0$.
+            feedback: >-
+              ההפך הוא הנכון: $N_{\mathrm{gas}} \approx 1.54 \times 10^{25}$ גדול מ-$N_{\mathrm{ads}} \approx 2.42 \times 10^{14}$ ביותר מעשרה סדרי גודל.
+          - text: >-
+              משום שהכבידה מונעת מאטומי הגז להגיע לגבהים מעל $z = H$, וכך כולאת את כל האטומים בקרבת הרצפה.
+            feedback: >-
+              האטומים משתרעים ברציפות לגבהים שרירותיים עם צפיפות $n(0)e^{-z/H}$; $H$ הוא רק אורך הדעיכה פי $1/e$ שהאינטגרל שלו נותן $N_{\mathrm{gas}} = n(0)AH$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-13.1-5, OBJ-13.1-6]
+        prompt: >-
+          (1) מתוך פוטנציאל כימי קבוע $\mu(z) = \kB T\ln[n(z)/n_Q] + m g z = \mu(0)$, גזרו את הפרופיל הברומטרי $n(z)$ ובצעו אינטגרציה על הגובה כדי להוכיח ש-$N_{\mathrm{gas}} = n(0) A H$. (2) מתוך המשקל הגרנד-קנוני של אתר יחיד בלתי תלוי באכלוס יחיד, גזרו את איזותרמת לנגמיור $\theta = P(0)/(P(0) + P_0)$, בטאו את $P_0$ באמצעות $n_Q$, $T$ ו-$\varepsilon$, וחשבו את $P_0$ ביחידות $\mathrm{bar}$ עבור $\varepsilon = -15.0\,\kB T$ (כאשר $n_Q = 2.47 \times 10^{32}\,\mathrm{m^{-3}}$). (3) בדקו את הגבולות $\varepsilon \to -\infty$, $P(0) \ll P_0$, $P(0) \gg P_0$ ו-$g \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              שיווי משקל דיפוזיבי בכבידה מחייב $\mu(z) = \kB T\ln[n(z)/n_Q] + m g z = \mathrm{const}$; המשקל הגרנד-קנוני עבור אתר יחיד במגע עם מאגר ב-$(T, \mu)$ הוא $P(n) \propto e^{-(n\varepsilon - \mu n)/(\kB T)}$ עבור $n \in \{0, 1\}$.
+          - kind: manipulation
+            text: >-
+              השוואת $\mu(z) = \mu(0)$ נותנת $\kB T\ln[n(z)/n(0)] = -m g z$, ולכן $n(z) = n(0)\,e^{-z/H}$ עם $H = \kB T/(m g)$. אינטגרציה על העמוד נותנת $N_{\mathrm{gas}} = A\int_0^\infty n(0)\,e^{-z/H}\,\mathrm{d}z = n(0) A H$. עבור אתר אחד, למצב הריק ($n = 0$) משקל $1$ ולמצב המאוכלס ($n = 1$) משקל $e^{-(\varepsilon - \mu)/(\kB T)}$, ולכן $\theta = \langle n \rangle = \dfrac{e^{-(\varepsilon - \mu)/(\kB T)}}{1 + e^{-(\varepsilon - \mu)/(\kB T)}} = \dfrac{1}{e^{(\varepsilon - \mu)/(\kB T)} + 1}$. שימוש בקשר הגז האידיאלי $e^{\mu/(\kB T)} = n(0)/n_Q = P(0)/(n_Q\kB T)$ מניב $\theta = \dfrac{P(0)/(n_Q\kB T)}{e^{\varepsilon/(\kB T)} + P(0)/(n_Q\kB T)} = \dfrac{P(0)}{P(0) + P_0}$.
+          - kind: formula
+            text: >-
+              $n(z) = n(0)\,e^{-z/H} \qquad N_{\mathrm{gas}} = n(0) A H \qquad \theta = \frac{P(0)}{P(0) + P_0} \qquad P_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)}$
+          - kind: substitution
+            text: >-
+              עבור ארגון ב-$300\,\mathrm{K}$: $n_Q\kB T = (2.470 \times 10^{32}\,\mathrm{m^{-3}})(4.142 \times 10^{-21}\,\mathrm{J}) = 1.023 \times 10^{12}\,\mathrm{Pa} = 1.023 \times 10^7\,\mathrm{bar}$. עם $\varepsilon = -15.0\,\kB T$, מתקיים $e^{-15.0} = 3.059 \times 10^{-7}$, ולכן $P_0 = (1.023 \times 10^7\,\mathrm{bar})(3.059 \times 10^{-7}) = 3.13\,\mathrm{bar}$. בדיקה: $\theta = 1.00/(1.00 + 3.13) = 0.242$, בהתאמה לסעיף ב', ו-$N_{\mathrm{gas}} = (2.414 \times 10^{25})(1.00 \times 10^{-4})(6359) = 1.54 \times 10^{25} \gg N_{\mathrm{ads}} = 2.42 \times 10^{14}$.
+          - kind: limit
+            text: >-
+              כאשר $\varepsilon \to -\infty$ (קשירה חזקה לאינסוף), $P_0 \to 0$ ו-$\theta \to 1$ (כיסוי מלא בכל לחץ חיובי). עבור $P(0) \ll P_0$, מתקיים $\theta \approx P(0)/P_0$ העולה ליניארית עם הלחץ (חוק הנרי); עבור $P(0) \gg P_0$, מתקיים $\theta \to 1$ (רוויית חד-שכבה). כאשר $g \to 0$, מתקיים $H = \kB T/(m g) \to \infty$, כך ש-$n(z) \to n(0)$ נעשית אחידה בכל מקום (ועמוד אחיד לא חסום היה דורש $N_{\mathrm{gas}}$ אינסופי).
+          - kind: units
+            text: >-
+              $[H] = \mathrm{J}/(\mathrm{kg\cdot m/s^2}) = \mathrm{m}$; $[n(0)AH] = \mathrm{m^{-3}\cdot m^2\cdot m} = 1$; $[n_Q\kB T] = \mathrm{m^{-3}\cdot J} = \mathrm{Pa}$, ולכן $P_0$ הוא לחץ ו-$\theta = P(0)/(P(0)+P_0)$ חסר ממד.
+          - kind: result
+            text: >-
+              $N_{\mathrm{gas}} = n(0) A H = 1.54 \times 10^{25}$ אטומים; $\theta = P(0)/(P(0) + P_0)$ עם $P_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)} = 3.13\,\mathrm{bar}$ (חצי-כיסוי מתרחש ב-$P(0) = 3.13\,\mathrm{bar}$).
+        rubric:
+          - text: >-
+              גזירת $n(z) = n(0)\,e^{-z/H}$ מ-$\mu(z)$ קבוע וביצוע אינטגרציה לקבלת $N_{\mathrm{gas}} = n(0) A H$.
+            weight: 3
+          - text: >-
+              גזירת $\theta = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$ וצורת לנגמיור $\theta = P(0)/(P(0) + P_0)$ עם $P_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)}$.
+            weight: 4
+          - text: >-
+              חישוב $P_0 = 3.13\,\mathrm{bar}$ ואימות עקביות עם $\theta = 0.242$ ועם $N_{\mathrm{gas}} \gg N_{\mathrm{ads}}$.
+            weight: 3
+          - text: >-
+              בדיקת כל ארבעת הגבולות ($\varepsilon \to -\infty$, $P(0) \ll P_0$, $P(0) \gg P_0$, $g \to 0$) ועקביות ממדית.
+            weight: 3
+
+  - id: Q-13-bagrut-2
+    type: bagrut
+    title: >-
+      משיפוע סאקור–טטרודה אל יחס אוילר ושיווי משקל דיפוזיבי
+    prompt: >-
+      גז אידיאלי קלאסי חד-אטומי בן $N$ חלקיקים בעלי מסה $m$ מציית לקשר היסודי של סאקור–טטרודה
+      $$S(U, V, N) = N\kB\left[\ln\left(\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \frac{5}{2}\right] .$$
+      שתי תת-מערכות 1 ו-2 של גז זה (אותו מין $m$, פוטנציאל חיצוני אפס) מופרדות במחיצה קשיחה המוליכה חום ומאפשרת מעבר חלקיקים, בעוד הזוג המשולב מבודד ($U_1 + U_2 = U$, $N_1 + N_2 = N$). ברגע מסוים, שתי תת-המערכות נמצאות ב-$T = 300\,\mathrm{K}$, עם $\mu_1 = -16.8\,\kB T$ ו-$\mu_2 = -15.6\,\kB T$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-1, OBJ-13.1-3]
+        prompt: >-
+          חשבו את יחס הצפיפויות המספריות הרגעי $n_2/n_1$ בין תת-מערכת 2 לתת-מערכת 1.
+        answer: 3.32
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          בטמפרטורה משותפת $T$, מתקיים $\mu_2 - \mu_1 = \kB T\ln(n_2/n_1) = (-15.6 + 16.8)\,\kB T = 1.2\,\kB T$, ולכן $n_2/n_1 = e^{1.2} = 3.32$.
+        wrongFeedback: >-
+          חסרו את $\mu_1 = \kB T\ln(n_1/n_Q)$ מ-$\mu_2 = \kB T\ln(n_2/n_Q)$ והעלו את $(\mu_2 - \mu_1)/(\kB T)$ באקספוננט.
+        commonWrong:
+          - value: 0.301
+            feedback: >-
+              הפכתם את היחס ל-$n_1/n_2 = e^{-1.2} = 0.301$. מכיוון ש-$\mu_2 > \mu_1$, תת-מערכת 2 צפופה יותר ($n_2/n_1 = 3.32$).
+          - value: 1.2
+            feedback: >-
+              זהו $\ln(n_2/n_1) = 1.2$. חשבו $e^{1.2} = 3.32$ כדי לקבל את יחס הצפיפויות.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-4]
+        prompt: >-
+          כאשר $\Delta N = 100$ חלקיקים עוברים ספונטנית דרך המחיצה (מעט מכדי לשנות את $\mu_1$ או $\mu_2$ באופן מורגש), חשבו את הגידול באנטרופיה הכוללת $\Delta S_{\mathrm{tot}}/\kB$ של הזוג המבודד.
+        answer: 120
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          חלקיקים זורמים מ-$\mu$ גבוה (תת-מערכת 2) אל $\mu$ נמוך (תת-מערכת 1), ולכן $\Delta N_1 = +100$ ו-$\Delta S_{\mathrm{tot}}/\kB = [(\mu_2 - \mu_1)/(\kB T)]\,\Delta N_1 = 1.2 \times 100 = 120$.
+        wrongFeedback: >-
+          השתמשו ב-$\Delta S_{\mathrm{tot}}/\kB = [(\mu_2 - \mu_1)/(\kB T)]\,\Delta N_1$ עם $\Delta N_1 = +100$ עבור זרימה ספונטנית מתת-מערכת 2 אל תת-מערכת 1.
+        commonWrong:
+          - value: -120
+            feedback: >-
+              הסימן הפוך: זרימה ספונטנית במערכת מבודדת חייבת **להגדיל** את האנטרופיה הכוללת ($\Delta S_{\mathrm{tot}}/\kB = +120$).
+          - value: 1.2
+            feedback: >-
+              זהו הגידול באנטרופיה לחלקיק. הכפילו ב-$\Delta N = 100$ חלקיקים כדי לקבל $120$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-13.1-2]
+        prompt: >-
+          עבור דגימה אחת בשיווי משקל של גז אידיאלי חד-אטומי זה ($PV = N\kB T$), איזה זוג ביטויים עבור האנרגיה החופשית של גיבס $G = U - TS + PV$ והאנרגיה החופשית של הלמהולץ $F = U - TS$ הוא מדויק?
+        choices:
+          - text: >-
+              $G = \mu N = N\kB T\ln(n/n_Q)$ ו-$F = \mu N - PV = N\kB T[\ln(n/n_Q) - 1]$.
+            correct: true
+            feedback: >-
+              נכון. יחס אוילר $U = TS - PV + \mu N$ נותן $G = \mu N$ ישירות, וחיסור $PV = N\kB T$ מניב $F = G - PV = N\kB T[\ln(n/n_Q) - 1]$.
+          - text: >-
+              $G = \mu N$ ו-$F = \mu N$, משום ש-$\mu = (\partial G/\partial N)_{T,P} = (\partial F/\partial N)_{T,V}$.
+            feedback: >-
+              שתי הנגזרות שוות ל-$\mu$, אך $F = G - PV = \mu N - PV \ne \mu N$ משום של-$F(T, V, N)$ יש שני משתנים טבעיים אקסטנסיביים ($V$ ו-$N$).
+            misconception: MC-helmholtz-is-mu-n
+          - text: >-
+              $G = \mu N + PV$ ו-$F = \mu N$.
+            feedback: >-
+              התמרת לז'נדר פועלת בכיוון ההפוך: $G = F + PV$, ודווקא $G$ (לא $F$) שווה ל-$\mu N$, כך ש-$F = \mu N - PV$.
+            misconception: MC-helmholtz-is-mu-n
+          - text: >-
+              $G = \tfrac32 N\kB T$ ו-$F = \mu N - \tfrac32 N\kB T$.
+            feedback: >-
+              $\tfrac32 N\kB T$ היא האנרגיה הפנימית $U$, לא $G$. בתוך $G = U - TS + PV$, האיבר $-TS$ דומיננטי והופך את $G = \mu N$ לגדול ושלילי.
+            misconception: MC-mu-energy-per-particle
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-13.1-1, OBJ-13.1-2, OBJ-13.1-4]
+        prompt: >-
+          (1) גזרו את אנטרופיית סאקור–טטרודה $S(U, V, N)$ לפי $N$ ב-$U$ וב-$V$ קבועים, והציבו $U = \tfrac32 N\kB T$ כדי לגזור במפורש את $\mu = \kB T\ln(n/n_Q)$. (2) מתוך יחס אוילר $U = TS - PV + \mu N$, הראו ש-$G = \mu N$ ו-$F = \mu N - PV$; כתבו במפורש את $\mu(T, P)$ ואמתו ש-$(\partial\mu/\partial P)_T = v = V/N$. (3) מקסמו את $S_{\mathrm{tot}} = S_1(U_1, V_1, N_1) + S_2(U - U_1, V_2, N - N_1)$ כדי להוכיח ששיווי משקל מחייב $T_1 = T_2$ ו-$\mu_1 = \mu_2$. בדקו את הגבולות $n \to 0$ ו-$n \to n_Q^-$ ב-$T$ קבועה.
+        solution:
+          - kind: law
+            text: >-
+              $\mu = -T(\partial S/\partial N)_{U,V}$; יחס אוילר $U = TS - PV + \mu N$; הנחת האנטרופיה המרבית $\partial S_{\mathrm{tot}}/\partial U_1 = 0$ ו-$\partial S_{\mathrm{tot}}/\partial N_1 = 0$.
+          - kind: manipulation
+            text: >-
+              כתבו מחדש $S/\kB = N\ln V + \tfrac32 N\ln\!\left(\dfrac{4\pi m U}{3 h^2}\right) - \tfrac52 N\ln N + \tfrac52 N$. גזירה ב-$U, V$ קבועים מבטלת את $\tfrac52$ במדויק: $(\partial(S/\kB)/\partial N)_{U,V} = \ln V + \tfrac32\ln\!\left(\dfrac{4\pi m U}{3 h^2}\right) - \tfrac52\ln N - \tfrac52 + \tfrac52 = \ln\!\left(\dfrac{V}{N}\left(\dfrac{4\pi m U}{3 N h^2}\right)^{3/2}\right)$. הצבת $U = \tfrac32 N\kB T$ נותנת $\dfrac{4\pi m U}{3 N h^2} = \dfrac{2\pi m\kB T}{h^2} = n_Q^{2/3}$, ולכן $(\partial(S/\kB)/\partial N)_{U,V} = \ln(n_Q/n) = -\ln(n/n_Q)$ ו-$\mu = \kB T\ln(n/n_Q)$. מתוך $U = TS - PV + \mu N$, מתקבל $G = U - TS + PV = \mu N$ ו-$F = U - TS = \mu N - PV$. מכיוון ש-$n = P/(\kB T)$, מתקיים $\mu(T, P) = \kB T\ln[P/(n_Q(T)\kB T)]$, שנגזרתו לפי הלחץ ב-$T$ קבועה היא $(\partial\mu/\partial P)_T = \kB T/P = V/N = v$. לבסוף, $\partial S_{\mathrm{tot}}/\partial U_1 = 1/T_1 - 1/T_2 = 0 \implies T_1 = T_2$, ו-$\partial S_{\mathrm{tot}}/\partial N_1 = -\mu_1/T_1 + \mu_2/T_2 = 0 \implies \mu_1 = \mu_2$ ברגע ש-$T_1 = T_2$.
+          - kind: formula
+            text: >-
+              $\mu(T, n) = \kB T\ln\frac{n}{n_Q} \qquad \mu(T, P) = \kB T\ln\frac{P}{n_Q(T)\kB T} \qquad \left(\frac{\partial\mu}{\partial P}\right)_T = \frac{\kB T}{P} = v$
+          - kind: substitution
+            text: >-
+              ב-$T = 300\,\mathrm{K}$ עם $\mu_1 = -16.8\,\kB T$ ו-$\mu_2 = -15.6\,\kB T$, מתקיים $\mu_2 > \mu_1$, מה שמזרים חלקיקים מ-2 אל 1 עד ש-$n_1 = n_2$ (שכן $u_{\mathrm{ext}} = 0$ בשתיהן) ו-$\mu_1 = \mu_2$.
+          - kind: limit
+            text: >-
+              כאשר $n \to 0$ ב-$T$ קבועה, $\mu = \kB T\ln(n/n_Q) \to -\infty$: קופסה ריקה מקבלת אנטרופיה לא חסומה מהחלקיק הראשון שלה, ולכן חלקיקים תמיד זורמים אל ריק. כאשר $n \to n_Q^-$, $\mu \to 0^-$: אורכי הגל התרמיים של דה ברולי מתחילים לחפוף ($\lambda \sim n^{-1/3}$), מה שמסמן את קריסת הספירה הקלאסית של סאקור–טטרודה ואת תחילת הסטטיסטיקה הקוונטית.
+          - kind: units
+            text: >-
+              $[n/n_Q] = \mathrm{m^{-3}}/\mathrm{m^{-3}} = 1$, ולכן $[\mu] = [\kB T] = \mathrm{J}$ (אנרגיה לחלקיק); $[(\partial\mu/\partial P)_T] = \mathrm{J/Pa} = \mathrm{m^3} = [v]$.
+          - kind: result
+            text: >-
+              $\mu = \kB T\ln(n/n_Q)$, $G = \mu N$, $F = \mu N - PV$, $(\partial\mu/\partial P)_T = v$, ומקסום $S_{\mathrm{tot}}$ מניב $T_1 = T_2$ ו-$\mu_1 = \mu_2$.
+        rubric:
+          - text: >-
+              גזירת $S(U, V, N)$ ב-$U, V$ קבועים (תוך הצגה מפורשת של התבטלות $\tfrac52$) והצבת $U = \tfrac32 N\kB T$ לקבלת $\mu = \kB T\ln(n/n_Q)$.
+            weight: 4
+          - text: >-
+              גזירת $G = \mu N$ ו-$F = \mu N - PV$ מתוך יחס אוילר, כתיבת $\mu(T, P)$, ואימות $(\partial\mu/\partial P)_T = v$.
+            weight: 3
+          - text: >-
+              מקסום $S_{\mathrm{tot}}(U_1, N_1)$ להוכחת $T_1 = T_2$ ו-$\mu_1 = \mu_2$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($n \to 0$ ו-$n \to n_Q^-$) ועקביות ממדית.
+            weight: 3
+
+  - id: Q-13-bagrut-3
+    type: bagrut
+    title: >-
+      כמה יציב שוויון הפוטנציאל הכימי? פלוקטואציות ורוויה בשתי קופסאות
+    prompt: >-
+      שתי קופסאות גז סריג, ⁦A⁩ ו-⁦B⁩, מכילות כל אחת $M$ אתרים באכלוס יחיד וחולקות בסך הכול $N$ חלקיקים זהים ללא אינטראקציה בטמפרטורה $T$. קופסה ⁦A⁩ נמצאת באנרגיית אתר $u_A = 0$, בעוד רצפת קופסה ⁦B⁩ מוגבהת בשיעור $\Delta u = u_B - u_A = 2.0\,\kB T$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-3, OBJ-13.1-4]
+        prompt: >-
+          בגבול המדולל ($M = 10^5 \gg N$) עם $N = 2000$ חלקיקים בסך הכול, חשבו את מספר החלקיקים הממוצע בשיווי משקל $\bar{N}_A$ בקופסה ⁦A⁩.
+        answer: 1762
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          שוויון $\mu$ נותן $\bar{N}_A/\bar{N}_B = e^{\Delta u/(\kB T)} = e^{2.0} = 7.389$, ולכן $p = \bar{N}_A/N = e^2/(e^2 + 1) = 0.8808$ ו-$\bar{N}_A = 2000 \times 0.8808 = 1762$.
+        wrongFeedback: >-
+          השתמשו ב-$\bar{N}_A/\bar{N}_B = e^{\Delta u/(\kB T)}$ עם $\Delta u = 2.0\,\kB T$ וב-$\bar{N}_A + \bar{N}_B = 2000$.
+        commonWrong:
+          - value: 1000
+            feedback: >-
+              $1000$ חלקיקים בכל קופסה מניחים צפיפויות שוות. כשרצפת ⁦B⁩ מוגבהת ב-$2.0\,\kB T$, החלקיקים מצטברים ב-⁦A⁩ עד ש-$\bar{N}_A/\bar{N}_B = e^2 = 7.39$.
+            misconception: MC-particles-flow-concentration
+          - value: 238
+            feedback: >-
+              זהו $\bar{N}_B$, המספר בקופסה ⁦B⁩ המוגבהת. קופסה ⁦A⁩ בעלת הרצפה הנמוכה יותר מחזיקה ב-$\bar{N}_A = 2000 - 238 = 1762$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-4]
+        prompt: >-
+          בגבול המדולל, הפרש הפוטנציאלים הכימיים בשיווי משקל מבצע פלוקטואציות עם סטיית תקן $\sigma_{\mu_A - \mu_B} \approx \dfrac{\kB T}{\sqrt{N p(1 - p)}}$, כאשר $p = 1/(1 + e^{-\Delta u/(\kB T)}) = 0.8808$. חשבו את $\sigma_{\mu_A - \mu_B}/(\kB T)$ עבור $N = 1000$ חלקיקים.
+        answer: 0.0976
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $p(1 - p) = (0.8808)(0.1192) = 0.1050$, ולכן $\sqrt{N p(1 - p)} = \sqrt{105.0} = 10.25$ ו-$\sigma_{\mu_A - \mu_B}/(\kB T) = 1/10.25 = 0.0976$.
+        wrongFeedback: >-
+          חשבו $p(1 - p) = (0.8808)(0.1192) = 0.1050$, כפלו ב-$N = 1000$, וקחו את ההופכי של השורש הריבועי.
+        commonWrong:
+          - value: 0.0316
+            feedback: >-
+              זהו $1/\sqrt{1000}$, תוך השמטת הגורם $1/\sqrt{p(1 - p)} = 3.09$ הנובע מהחלוקה הלא שווה (קופסה ⁦B⁩ מחזיקה רק $119$ חלקיקים, ולכן הפלוקטואציות היחסיות בספירה שלה גדולות יותר).
+          - value: 0.0632
+            feedback: >-
+              חישוב זה השתמש ב-$p = 0.50$ ($\Delta u = 0$) במקום ב-$p = 0.8808$ ($\Delta u = 2.0\,\kB T$).
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-13.1-3, OBJ-13.1-6]
+        prompt: >-
+          כעת עזבו את הגבול המדולל: קבעו $M = 2000$ אתרים בכל קופסה עם $N = 2000$ חלקיקים בסך הכול (עדיין $\Delta u = 2.0\,\kB T$). בהשוואה לשבר המדולל $\bar{N}_A/N = 0.881$, כיצד מתנהג שבר שיווי המשקל האמיתי $\bar{N}_A/N$, ומדוע?
+        choices:
+          - text: >-
+              הוא **קטן יותר** ($0.731$ במקום $0.881$), משום שהדרת אכלוס יחיד גורמת ל-$\mu_A = \kB T\ln[c_A/(1 - c_A)]$ לטפס בתלילות כשקופסה ⁦A⁩ מתמלאת, ודוחפת חלקיקים חזרה אל קופסה ⁦B⁩.
+            correct: true
+            feedback: >-
+              נכון. כאשר $N = M$, סימטריה נותנת $c_A + c_B = 1$, מה שקובע $\mu = 1.0\,\kB T$ ו-$c_A = 1/(e^{-1} + 1) = 0.731$. הדרה מאתרים תפוסים מעלה את $\mu_A$ מהר יותר מ-$\ln c_A$ ומורידה את חלקה של ⁦A⁩ מ-$0.881$ ל-$0.731$.
+          - text: >-
+              הוא **גדול יותר** מ-$0.881$, משום שצפיפות יתר מגבירה את יתרון האנרגיה של קופסה ⁦A⁩.
+            feedback: >-
+              צפיפות יתר מקטינה את מספר האתרים הריקים הנותרים בקופסה ⁦A⁩, מורידה את האנטרופיה המתקבלת מהוספת חלקיק ל-⁦A⁩ ולכן **מעלה** את $\mu_A$ כך שפחות חלקיקים נשארים ב-⁦A⁩.
+          - text: >-
+              הוא נשאר **שווה** ל-$0.881$, משום שיחס בולצמן $n_A/n_B = e^{\Delta u/(\kB T)}$ מתקיים בכל שבר מילוי.
+            feedback: >-
+              היחס הפשוט $c_A/c_B = e^{\Delta u/(\kB T)}$ הוא קירוב מדולל ($c \ll 1$). באכלוס יחיד, התנאי המדויק הוא $[c_A/(1-c_A)] / [c_B/(1-c_B)] = e^{\Delta u/(\kB T)}$.
+          - text: >-
+              הוא יורד ל-$0.500$, משום שב-$N = M$ אכלוס יחיד מאלץ ריכוזים שווים בשתי הקופסאות.
+            feedback: >-
+              אכלוס יחיד ממתן את החלוקה מ-$0.881$ ל-$0.731$, אך אינו מוחק את העדפת האנרגיה של $2.0\,\kB T$ לטובת קופסה ⁦A⁩.
+            misconception: MC-particles-flow-concentration
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-13.1-3, OBJ-13.1-4]
+        prompt: >-
+          בגבול המדולל ($N \ll M$), התייחסו ל-$N$ החלקיקים כאל ניסויים בינומיים בלתי תלויים, שכל אחד מהם בקופסה ⁦A⁩ בהסתברות $p = 1/(1 + e^{-\Delta u/(\kB T)})$, כך ש-$\bar{N}_A = N p$, $\bar{N}_B = N(1 - p)$ ו-$\sigma_{N_A} = \sqrt{N p(1 - p)}$. (1) בצעו ליניאריזציה של $\mu_A - \mu_B = \kB T\ln(N_A/N_B) - \Delta u$ סביב $N_A = \bar{N}_A$ (עם $N_B = N - N_A$) כדי לגזור את $\sigma_{\mu_A - \mu_B} \approx \kB T/\sqrt{N p(1 - p)}$. (2) חשבו את $\sigma_{\mu_A - \mu_B}/(\kB T)$ עבור $\Delta u = 2.0\,\kB T$ ב-$N = 100$ וב-$N = 10^{22}$ וציינו את המשמעות הפיזיקלית. (3) בדקו את הגבולות $N \to \infty$, $\Delta u \to 0$ ו-$\Delta u \gg \kB T$ (כולל היכן הליניאריזציה קורסת).
+        solution:
+          - kind: law
+            text: >-
+              הפוטנציאלים הכימיים של גז סריג מדולל $\mu_A = \kB T\ln(N_A/M)$ ו-$\mu_B = \Delta u + \kB T\ln(N_B/M)$ עם $N_A + N_B = N$; סטיית התקן הבינומית $\sigma_{N_A} = \sqrt{N p(1 - p)}$.
+          - kind: manipulation
+            text: >-
+              בחלוקה הממוצעת, $\ln(\bar{N}_A/\bar{N}_B) = \ln[p/(1-p)] = \Delta u/(\kB T)$, ולכן $\mu_A - \mu_B = 0$. כתבו $N_A = \bar{N}_A + \delta N$ ו-$N_B = \bar{N}_B - \delta N$ עבור $|\delta N| \ll \bar{N}_A, \bar{N}_B$ קטנים: $\mu_A - \mu_B = \kB T\left[\ln\!\left(1 + \dfrac{\delta N}{\bar{N}_A}\right) - \ln\!\left(1 - \dfrac{\delta N}{\bar{N}_B}\right)\right] \approx \kB T\,\delta N\left(\dfrac{1}{\bar{N}_A} + \dfrac{1}{\bar{N}_B}\right) = \kB T\,\delta N\left(\dfrac{1}{N p} + \dfrac{1}{N(1 - p)}\right) = \dfrac{\kB T\,\delta N}{N p(1 - p)}$. לקיחת סטיית התקן עם $\sigma_{\delta N} = \sqrt{N p(1 - p)}$ נותנת $\sigma_{\mu_A - \mu_B} = \dfrac{\kB T}{N p(1 - p)}\sqrt{N p(1 - p)} = \dfrac{\kB T}{\sqrt{N p(1 - p)}}$.
+          - kind: formula
+            text: >-
+              $\sigma_{\mu_A - \mu_B} \approx \frac{\kB T}{\sqrt{N p(1 - p)}} \qquad p = \frac{1}{1 + e^{-\Delta u/(\kB T)}}$
+          - kind: substitution
+            text: >-
+              עבור $\Delta u = 2.0\,\kB T$, מתקיים $1/\sqrt{p(1-p)} = 3.086$. ב-$N = 100$: $\sigma_{\mu_A - \mu_B} = 0.309\,\kB T$ (הפלוקטואציות הן כשליש מ-$\kB T$, ונראות בקלות בסימולציה קטנה). ב-$N = 10^{22}$: $\sigma_{\mu_A - \mu_B} = 3.09 \times 10^{-11}\,\kB T$ (קטנה מכדי שתימדד, כך ש-$\mu_A = \mu_B$ מדויק עד כדי אחת עשרה ספרות משמעותיות בחומר מקרוסקופי).
+          - kind: limit
+            text: >-
+              כאשר $N \to \infty$, מתקיים $\sigma_{\mu_A - \mu_B} \propto N^{-1/2} \to 0$: שוויון הפוטנציאל הכימי נעשה חד בגבול התרמודינמי. כאשר $\Delta u \to 0$, מתקיים $p \to 1/2$ הממקסם את $p(1 - p) = 1/4$, ונותן את המקדם המינימלי $\sigma_{\mu_A - \mu_B} = 2\kB T/\sqrt{N}$. כאשר $\Delta u \gg \kB T$, מתקיים $1 - p \approx e^{-\Delta u/(\kB T)} \to 0$, כך ש-$\sigma_{\mu_A - \mu_B} \approx \kB T\,e^{\Delta u/(2\kB T)}/\sqrt{N}$ נעשית גדולה; ברגע ש-$\bar{N}_B = N(1 - p) \lesssim 1$, קופסה ⁦B⁩ מגיעה תכופות לאפס חלקיקים והליניאריזציה ל-$\delta N$ קטן נכשלת לחלוטין.
+          - kind: units
+            text: >-
+              $N$ ו-$p$ חסרי ממד, ולכן $[\sigma_{\mu_A - \mu_B}] = [\kB T] = \mathrm{J}$ (אנרגיה לחלקיק).
+          - kind: result
+            text: >-
+              $\sigma_{\mu_A - \mu_B} \approx \kB T/\sqrt{N p(1 - p)}$, הנותן $0.309\,\kB T$ ב-$N = 100$ ו-$3.09 \times 10^{-11}\,\kB T$ ב-$N = 10^{22}$: שוויון הפוטנציאל הכימי מתחדד כמו $N^{-1/2}$.
+        rubric:
+          - text: >-
+              ליניאריזציה נכונה של $\ln(\bar{N}_A + \delta N) - \ln(\bar{N}_B - \delta N)$ סביב שיווי המשקל לקבלת $\delta(\mu_A - \mu_B) \approx \kB T\,\delta N/[N p(1 - p)]$.
+            weight: 4
+          - text: >-
+              שילוב עם $\sigma_{N_A} = \sqrt{N p(1 - p)}$ לקבלת $\sigma_{\mu_A - \mu_B} \approx \kB T/\sqrt{N p(1 - p)}$.
+            weight: 3
+          - text: >-
+              חישוב הן עבור $N = 100$ ($0.309\,\kB T$) והן עבור $N = 10^{22}$ ($3.09 \times 10^{-11}\,\kB T$) ופירוש הגבול המקרוסקופי.
+            weight: 3
+          - text: >-
+              בדיקת כל שלושת הגבולות ($N \to \infty$, $\Delta u \to 0$, ו-$\Delta u \gg \kB T$ כולל קריסה כאשר $\bar{N}_B \lesssim 1$) ויחידות.
+            weight: 3
+
+  - id: Q-13-bagrut-4
+    type: bagrut
+    title: >-
+      סולם תלת-תאי של קרומים וגבול התמיסה האידיאלית
+    prompt: >-
+      שלושה תאים — 1, 2 ו-3 — עומדים זה לצד זה ב-$T = 298\,\mathrm{K}$, ומופרדים באמצעות שני קרומים חדירים-למחצה קשיחים המאפשרים למים לעבור בחופשיות בעוד הם חוסמים לחלוטין סוכרוז מומס. תא 1 מכיל מים טהורים; תא 2 מכיל תמיסת סוכרוז בריכוז $0.150\,\mathrm{mol/L}$; תא 3 מכיל תמיסת סוכרוז בריכוז $0.450\,\mathrm{mol/L}$. כל תא פתוח בחלקו העליון אל צינור אנכי צר שנפחו זניח בהשוואה לנפח התא (כך שעליית מים בצינורות גורמת למהילה זניחה). קחו צפיפות מים נוזליים $\rho = 997\,\mathrm{kg/m^3}$, $g = 9.807\,\mathrm{m/s^2}$, $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, $N_A = 6.02214 \times 10^{23}\,\mathrm{mol^{-1}}$, והנפח למולקולת מים נוזלית $v = 3.00 \times 10^{-29}\,\mathrm{m^3}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-7]
+        prompt: >-
+          בעזרת חוק ואנט הוף לתמיסה מהולה $\Pi = c R T$, חשבו את הפרש גבהי המים בשיווי משקל $h_2 - h_1$ (במטרים) בין תא 2 לתא 1.
+        answer: 38.0
+        unit: m
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Pi_2 = c_2 R T = (150\,\mathrm{mol/m^3})(8.3145)(298) = 3.717 \times 10^5\,\mathrm{Pa}$. איזון $\rho g (h_2 - h_1) = \Pi_2$ נותן $h_2 - h_1 = 3.717 \times 10^5 / (997 \times 9.807) = 38.0\,\mathrm{m}$.
+        wrongFeedback: >-
+          המירו את $c_2 = 0.150\,\mathrm{mol/L}$ ל-$150\,\mathrm{mol/m^3}$, חשבו $\Pi_2 = c_2 R T$, וחלקו ב-$\rho g$.
+        commonWrong:
+          - value: 0.038
+            feedback: >-
+              השמטתם את הגורם $1000$ בהמרה מ-$\mathrm{mol/L}$ ל-$\mathrm{mol/m^3}$.
+          - value: 3.72
+            feedback: >-
+              זהו הלחץ האוסמוטי $\Pi_2$ ביחידות $\mathrm{bar}$. חלקו את $\Pi_2$ (בפסקלים) ב-$\rho g = 9777\,\mathrm{Pa/m}$ כדי לקבל $38.0\,\mathrm{m}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-7]
+        prompt: >-
+          חשבו את הפרש גבהי המים בשיווי משקל $h_3 - h_2$ (במטרים) בין תא 3 ($0.450\,\mathrm{mol/L}$) לתא 2 ($0.150\,\mathrm{mol/L}$).
+        answer: 76.0
+        unit: m
+        tolerance: 0.02
+        correctFeedback: >-
+          הפרש הריכוזים על פני הקרום השני הוא $\Delta c = 0.450 - 0.150 = 0.300\,\mathrm{mol/L} = 300\,\mathrm{mol/m^3}$, ולכן $\Pi_3 - \Pi_2 = 7.433 \times 10^5\,\mathrm{Pa}$ ו-$h_3 - h_2 = 76.0\,\mathrm{m}$.
+        wrongFeedback: >-
+          השתמשו ב-$\rho g(h_3 - h_2) = (c_3 - c_2) R T$ עם $c_3 - c_2 = 0.300\,\mathrm{mol/L} = 300\,\mathrm{mol/m^3}$.
+        commonWrong:
+          - value: 114
+            feedback: >-
+              $114\,\mathrm{m}$ הוא $h_3 - h_1$ (נמדד מעל מים טהורים). חסרו $h_2 - h_1 = 38.0\,\mathrm{m}$ כדי לקבל $h_3 - h_2 = 76.0\,\mathrm{m}$.
+          - value: 38.0
+            feedback: >-
+              קפיצת הריכוז מתא 2 לתא 3 היא $0.300\,\mathrm{mol/L}$, כפליים מהקפיצה מ-1 ל-2 ($0.150\,\mathrm{mol/L}$), ולכן $h_3 - h_2 = 76.0\,\mathrm{m}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-13.1-7]
+        prompt: >-
+          הניחו שאת הסוכרוז בריכוז $0.150\,\mathrm{mol/L}$ בתא 2 מחליפים ב-$0.150\,\mathrm{mol/L}$ של נתרן כלורי ($\mathrm{NaCl}$), המתפרק לחלוטין ליוני $\mathrm{Na}^+$ ו-$\mathrm{Cl}^-$ בלתי תלויים (ששניהם נחסמים על ידי הקרום). כיצד משתנה הגובה בשיווי משקל $h_2 - h_1$, ומדוע?
+        choices:
+          - text: >-
+              הוא **מוכפל** בערך (לכ-$76\,\mathrm{m}$), משום שכל יחידת נוסחה של $\mathrm{NaCl}$ יוצרת שני חלקיקי מומס בלתי תלויים, ומכפילה את שבר המומס $x$ המוריד את הפוטנציאל הכימי של המים.
+            correct: true
+            feedback: >-
+              נכון. אנטרופיית הערבוב של תמיסה אידיאלית סופרת חלקיקים מומסים בלתי תלויים ללא תלות במסה או בזהות: $0.150\,\mathrm{mol/L}$ של $\mathrm{NaCl}$ מפורק מספקים $0.300\,\mathrm{mol/L}$ של יונים, ומכפילים את $\Pi_2$ ואת $h_2 - h_1$.
+          - text: >-
+              הוא נשאר **ללא שינוי** ב-$38.0\,\mathrm{m}$, משום שהריכוז המולרי של $\mathrm{NaCl}$ הוא עדיין $0.150\,\mathrm{mol/L}$.
+            feedback: >-
+              הלחץ האוסמוטי תלוי בצפיפות המספרית הכוללת $n_s$ של חלקיקים מומסים בלתי תלויים, לא של יחידות נוסחה לא מפורקות; פירוק מלא מכפיל את $n_s$.
+          - text: >-
+              הוא **קטן** בערך פי שישה, משום שחלקיקי $\mathrm{NaCl}$ קלים בהרבה ממולקולות סוכרוז ודוחפים חלש יותר על הקרום.
+            feedback: >-
+              חלקיקי מומס אינם דוחפים דרך הקרום ואינם מניעים אוסמוזה באופן מכני, והמסה המולקולרית אינה נכנסת ל-$\Pi = n_s\kB T$; רק ספירת החלקיקים $n_s$ קובעת.
+            misconception: MC-osmosis-solute-flow
+          - text: >-
+              המים הופכים כיוון וזורמים מתא 2 אל תא 1, משום שיונים מעלים את הפוטנציאל הכימי של המים.
+            feedback: >-
+              כל חומר מומס מוריד את השבר המולי של הממס ל-$1 - x < 1$ ומזיז את $\mu_w$ ב-$\kB T\ln(1 - x) < 0$, כך שהמים עדיין זורמים אל תוך תא 2.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-13.1-2, OBJ-13.1-7]
+        prompt: >-
+          (1) החל מהפוטנציאל הכימי של ממס בתמיסה אידיאלית $\mu_w(T, P, x) = \mu_w^\circ(T, P) + \kB T\ln(1 - x)$ ומ-$(\partial\mu_w^\circ/\partial P)_T = v$ (עבור מים כמעט בלתי דחיסים בעלי נפח מולקולרי $v$), השוו את $\mu_w$ משני צדי קרום בין מים טהורים בלחץ $P$ לבין תמיסה בעלת שבר מומס $x$ בלחץ $P + \Pi$ כדי לגזור $\Pi = -(\kB T/v)\ln(1 - x)$. (2) פתחו את $-\ln(1 - x)$ עד סדר שני ב-$x$ כדי לשחזר את חוק ואנט הוף $\Pi \approx n_s\kB T$ (עם $n_s = x/v$) ולהראות שהשגיאה היחסית של עצירה באיבר הראשון היא בקירוב $x/2$; חשבו את השגיאה האחוזית הזו עבור תא 3 ($c_3 = 0.450\,\mathrm{mol/L}$). (3) הסבירו את כיוון הזרימה ההתחלתי של המים על פני שני הקרומים אם שלושת הצינורות מתחילים בגובה שווה, ובדקו את הגבולות $x \to 0$ ו-$x \to 1^-$.
+        solution:
+          - kind: law
+            text: >-
+              שוויון הפוטנציאל הכימי של הממס משני צדי קרום חדיר-למחצה: $\mu_w(T, P + \Pi, x) = \mu_w^\circ(T, P)$, עם $(\partial\mu_w^\circ/\partial P)_T = v$ מתוך יחס גיבס–דוהם של נוזל טהור.
+          - kind: manipulation
+            text: >-
+              אינטגרציה של $(\partial\mu_w^\circ/\partial P)_T = v$ ב-$v$ קבוע נותנת $\mu_w^\circ(T, P + \Pi) = \mu_w^\circ(T, P) + v\Pi$. הצבה ב-$\mu_w(T, P + \Pi, x) = \mu_w^\circ(T, P)$ מבטלת את $\mu_w^\circ(T, P)$ ומותירה $v\Pi + \kB T\ln(1 - x) = 0$, ולכן $\Pi = -(\kB T/v)\ln(1 - x)$. פיתוח $-\ln(1 - x) = x + \tfrac12 x^2 + \tfrac13 x^3 + \cdots$ מניב $\Pi = \dfrac{\kB T}{v}\left(x + \tfrac12 x^2 + \cdots\right) = n_s\kB T\left(1 + \tfrac12 x + \cdots\right)$ מאחר ש-$n_s = x/v$. מכאן שהתיקון היחסי מעל חוק ואנט הוף הוא $(\Pi - \Pi_{\mathrm{vH}})/\Pi_{\mathrm{vH}} \approx x/2$.
+          - kind: formula
+            text: >-
+              $\Pi = -\frac{\kB T}{v}\ln(1 - x) \approx n_s\kB T\left(1 + \frac{x}{2}\right) \qquad n_s = \frac{x}{v}$
+          - kind: substitution
+            text: >-
+              עבור תא 3 ($c_3 = 0.450\,\mathrm{mol/L} = 450\,\mathrm{mol/m^3}$): $x_3 = c_3 N_A v = (450)(6.022 \times 10^{23})(3.00 \times 10^{-29}) = 8.13 \times 10^{-3}$. תיקון התמיסה האידיאלית מעל חוק ואנט הוף הוא $x_3/2 \approx 4.07 \times 10^{-3} = 0.41\%$ (המעלה את $\Pi_3$ מ-$1.115\,\mathrm{MPa}$ ל-$1.120\,\mathrm{MPa}$). מהתחלה בגבהים שווים, מתקיים $\mu_{w,1} > \mu_{w,2} > \mu_{w,3}$, ולכן מים זורמים מ-1 אל 2 ומ-2 אל 3 עד ש-$h_3 > h_2 > h_1$.
+          - kind: limit
+            text: >-
+              כאשר $x \to 0$, מתקיים $\Pi \to 0$ והשגיאה היחסית $x/2 \to 0$: מים טהורים בשני הצדדים מתאזנים בהפרש לחצים אפס, וחוק ואנט הוף נעשה מדויק. כאשר $x \to 1^-$, מתקיים $-\ln(1 - x) \to +\infty$ ו-$\Pi \to +\infty$, משום שריכוז ממס השואף לאפס מוריד את $\mu_w \to -\infty$ כך ששום לחץ סופי אינו יכול להשתוות למים טהורים; תמיסות מרוכזות ממשיות סוטות ממודל הסריג של תמיסה אידיאלית הרבה לפני $x \to 1$ בגלל אנרגיות קשירה בין מומס למים.
+          - kind: units
+            text: >-
+              $x$ ו-$\ln(1 - x)$ חסרי ממד; $[\kB T/v] = \mathrm{J/m^3} = \mathrm{Pa}$, ו-$[n_s\kB T] = \mathrm{m^{-3}\cdot J} = \mathrm{Pa}$.
+          - kind: result
+            text: >-
+              $\Pi = -(\kB T/v)\ln(1 - x) \approx n_s\kB T(1 + x/2)$; עבור תא 3 השגיאה של חוק ואנט הוף המהול בתוך מודל התמיסה האידיאלית היא $0.41\%$, ומים זורמים בתחילה $1 \to 2 \to 3$ עד ש-$h_1 < h_2 < h_3$.
+        rubric:
+          - text: >-
+              גזירה נקייה של $\Pi = -(\kB T/v)\ln(1 - x)$ על ידי השוואת $\mu_w(T, P + \Pi, x) = \mu_w^\circ(T, P)$ באמצעות $(\partial\mu_w^\circ/\partial P)_T = v$.
+            weight: 4
+          - text: >-
+              פיתוח $-\ln(1 - x)$ עד סדר שני לקבלת חוק ואנט הוף $\Pi \approx n_s\kB T$ והתיקון היחסי $x/2$.
+            weight: 3
+          - text: >-
+              חישוב $x_3 = 8.13 \times 10^{-3}$ והתיקון של $0.41\%$ עבור תא 3, והסבר זרימת המים $1 \to 2 \to 3$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($x \to 0$ ו-$x \to 1^-$, תוך ציון קריסת מודל התמיסה האידיאלית ב-$x$ גבוה) ויחידות.
+            weight: 3
