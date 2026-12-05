@@ -1,0 +1,7 @@
+---
+/** Diffusion, MSD crossover, Green–Kubo integral, and front advance for lesson MDX: <Spread figure={DiffusionGreenKubo} figureProps={{ mode: 'walkers', persistence: 0.9 }}>. */
+import DiffusionGreenKubo, { type DiffusionGreenKuboProps } from './DiffusionGreenKubo';
+type Props = DiffusionGreenKuboProps;
+---
+
+<DiffusionGreenKubo client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Energy fluctuations, gas transport (NIST 300 K), and Perrin 1909 projections for lesson MDX: <Spread figure={FluctuationTransport} figureProps={{ mode: 'fluctuations', nSystems: 1024 }}>. */
+import FluctuationTransport, { type FluctuationTransportProps } from './FluctuationTransport';
+type Props = FluctuationTransportProps;
+---
+
+<FluctuationTransport client:visible {...Astro.props} />

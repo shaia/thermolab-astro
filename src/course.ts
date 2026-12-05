@@ -423,7 +423,85 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(7, 'thermodynamics', 'The second law and heat engines', 'החוק השני ומנועי חום'),
+  {
+    n: 7,
+    part: 'thermodynamics',
+    title: { en: 'The second law and heat engines', he: 'החוק השני ומנועי חום' },
+    lessons: [
+      {
+        id: '7.1',
+        title: {
+          en: 'The ocean is enormous and useless: the second law and heat engines',
+          he: 'האוקיינוס עצום וחסר תועלת: החוק השני ומנועי חום',
+        },
+        objectives: [
+          {
+            id: 'OBJ-7.1-1',
+            text: {
+              en: 'State the Kelvin and Clausius forms of the second law and show that violating either one lets you violate the other.',
+              he: 'לנסח את צורות קלווין וקלאוזיוס של החוק השני ולהראות שהפרת אחת מהן מאפשרת להפר גם את השנייה.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-2',
+            text: {
+              en: 'Explain why a cyclic engine is forced to reject heat, and why the restriction is about cycles rather than about any single process.',
+              he: 'להסביר מדוע מנוע מחזורי נאלץ לפלוט חום, ומדוע ההגבלה עוסקת במחזורים ולא בתהליך יחיד כלשהו.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-3',
+            text: {
+              en: "Prove Carnot's theorem, and identify the step at which the working substance drops out of the argument.",
+              he: 'להוכיח את משפט קרנו, ולזהות את השלב שבו חומר העבודה נושר מן הטיעון.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-4',
+            text: {
+              en: 'Compute the Carnot efficiency 1 − T_c/T_h and use it as a bound on a real engine rather than as a prediction of its performance.',
+              he: `לחשב את נצילות קרנו ${f('1 − T_c/T_h')} ולהשתמש בה כחסם על מנוע ממשי ולא כתחזית לביצועיו.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-5',
+            text: {
+              en: 'Analyse refrigerators and heat pumps, compute a coefficient of performance, and explain why a value above 1 violates nothing.',
+              he: `לנתח מקררים ומשאבות חום, לחשב מקדם ביצועים, ולהסביר מדוע ערך הגדול מ-${f('1')} אינו מפר דבר.`,
+            },
+          },
+          {
+            id: 'OBJ-7.1-6',
+            text: {
+              en: "Explain how a reversible engine's heat ratio defines an absolute temperature scale that refers to no material at all.",
+              he: 'להסביר כיצד יחס החומים של מנוע הפיך מגדיר סולם טמפרטורה מוחלט שאינו מתייחס לשום חומר.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-7',
+            text: {
+              en: "Locate where an engine's lost work goes when its thermal contact is imperfect, and quantify it as entropy produced.",
+              he: 'לאתר לאן הולכת העבודה האבודה של מנוע כאשר המגע התרמי שלו אינו מושלם, ולכמת אותה כאנטרופיה מיוצרת.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-8',
+            text: {
+              en: 'Identify the common sources of irreversibility — heat crossing a finite temperature difference, friction, unrestrained expansion, mixing — and use the Kelvin or Clausius statement to show why none of them can be undone without trace.',
+              he: 'לזהות את המקורות הנפוצים לאי-הפיכות — חום החוצה הפרש טמפרטורות סופי, חיכוך, התפשטות בלתי מרוסנת, ערבוב — ולהשתמש בניסוח קלווין או בניסוח קלאוזיוס כדי להראות מדוע אף אחד מהם אינו ניתן לביטול בלי להשאיר עקבות.',
+            },
+          },
+          {
+            id: 'OBJ-7.1-9',
+            text: {
+              en: 'Derive the Clausius inequality, show that it makes the integral of δQ_rev/T path-independent, and use the resulting state function S to compute entropy changes of an ideal gas, a reservoir and a body of constant heat capacity.',
+              he: `לגזור את אי-שוויון קלאוזיוס, להראות שהוא הופך את האינטגרל של ${f('δQ_rev/T')} לבלתי תלוי במסלול, ולהשתמש בפונקציית המצב ${f('S')} המתקבלת כדי לחשב שינויי אנטרופיה של גז אידיאלי, של מאגר חום ושל גוף בעל קיבול חום קבוע.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(8, 'statistical', 'Entropy and multiplicity', 'אנטרופיה וריבוי מצבים'),
   planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),
   planned(10, 'thermodynamics', 'Thermodynamic potentials', 'פוטנציאלים תרמודינמיים'),
@@ -634,7 +712,78 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(18, 'advanced', 'Fluctuations and transport', 'פלוקטואציות והובלה'),
+  {
+    n: 18,
+    part: 'advanced',
+    title: { en: 'Fluctuations and transport', he: 'פלוקטואציות והובלה' },
+    lessons: [
+      {
+        id: '18.1',
+        title: {
+          en: 'Fluctuations and transport: the noise that carries heat',
+          he: 'פלוקטואציות והובלה: הרעש הנושא חום',
+        },
+        objectives: [
+          {
+            id: 'OBJ-18.1-1',
+            text: {
+              en: 'Use Var(E) = k_B T² C_V to measure a heat capacity from the energy fluctuations of canonical samples alone, and explain why a longer run measures the fluctuation more precisely but never makes it smaller.',
+              he: `להשתמש ב-${f('Var(E) = k_B T² C_V')} כדי למדוד קיבול חום מתוך פלוקטואציות האנרגיה של דגימות קנוניות בלבד, ולהסביר מדוע הרצה ארוכה יותר מודדת את הפלוקטואציה בדיוק גבוה יותר אך לעולם אינה מקטינה אותה.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-2',
+            text: {
+              en: 'Show that σ_E/⟨E⟩ ~ N^(−1/2) follows from Var(E) = k_B T² C_V for any system whose U and C_V are extensive, and explain why canonical and microcanonical descriptions therefore agree for macroscopic N although the identity itself holds only when energy is free to fluctuate.',
+              he: `להראות כי ${f('σ_E/⟨E⟩ ~ N^(−1/2)')} נובע מ-${f('Var(E) = k_B T² C_V')} עבור כל מערכת שבה ${f('U')} ו-${f('C_V')} אקסטנסיביים, ולהסביר מדוע התיאור הקנוני והמיקרו-קנוני מסכימים עבור ${f('N')} מאקרוסקופי אף שהזהות עצמה תקפה רק כשהאנרגיה חופשית להתנודד.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-3',
+            text: {
+              en: 'Derive the diffusion equation ∂P/∂t = D ∂²P/∂x² as the continuum limit of an unbiased random walk, with D = ℓ²/(2τ) in one dimension, stating the hypotheses (independent steps, finite variance) and naming what breaks under correlated steps.',
+              he: `לגזור את משוואת הדיפוזיה ${f('∂P/∂t = D ∂²P/∂x²')} כגבול הרצף של הילוך אקראי בלתי מוטה, עם ${f('D = ℓ²/(2τ)')} בממד אחד, לציין את ההנחות (צעדים בלתי תלויים, שונות סופית) ולזהות מה נשבר בצעדים בעלי מתאם.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-4',
+            text: {
+              en: 'Use the Green’s function P(x, t) = (4π D t)^(−1/2) exp(−x²/(4 D t)) to predict ⟨x²⟩ = 2 D t and the √t advance of a diffusion front, and distinguish diffusive spreading (slope 1 on a log–log MSD plot) from ballistic spreading (slope 2).',
+              he: `להשתמש בפונקציית גרין ${f('P(x, t) = (4π D t)^(−1/2) exp(−x²/(4 D t))')} כדי לחזות ${f('⟨x²⟩ = 2 D t')} ואת התקדמות חזית הדיפוזיה כמו ${f('√t')}, ולהבחין בין התפשטות דיפוזיבית (שיפוע ${f('1')} בגרף לוג–לוג של ${f('⟨x²⟩')}) לבין התפשטות בליסטית (שיפוע ${f('2')}).`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-5',
+            text: {
+              en: 'Measure D three independent ways — the slope of the mean squared displacement, a Green’s-function fit to the histogram, and the integral of the velocity autocorrelation (Green–Kubo) — quote each as value ± error, and judge whether they are consistent.',
+              he: `למדוד את ${f('D')} בשלוש דרכים בלתי תלויות — שיפוע ההעתק הריבועי הממוצע, התאמת פונקציית גרין להיסטוגרמה ואינטגרל המתאם העצמי של המהירות (גרין–קובו) — לדווח על כל אחת כערך עם פס שגיאה ולשפוט אם הן עקביות.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-6',
+            text: {
+              en: 'Estimate the mean free path λ = 1/(√2 n σ), the collision rate, and the transport trio D ~ (1/3) v̄ λ, η ~ (1/3) n m v̄ λ, κ ~ (1/3) n c_v v̄ λ as order-of-magnitude estimates, and explain why the viscosity of a dilute gas does not depend on its density.',
+              he: `להעריך את המהלך החופשי הממוצע ${f('λ = 1/(√2 n σ)')}, את קצב ההתנגשויות ואת שלישיית ההובלה ${f('D ~ (1/3) v̄ λ')}, ${f('η ~ (1/3) n m v̄ λ')} ו-${f('κ ~ (1/3) n c_v v̄ λ')} כהערכות סדר גודל, ולהסביר מדוע צמיגותו של גז דליל אינה תלויה בצפיפותו.`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-7',
+            text: {
+              en: 'State the local-equilibrium assumption behind every transport coefficient, and identify when it fails (temperature or flow speed changing appreciably over a mean free path, Knudsen number λ/L not small).',
+              he: `לנסח את הנחת שיווי המשקל המקומי העומדת מאחורי כל מקדם הובלה, ולזהות מתי היא נכשלת (כשהטמפרטורה או מהירות הזרימה משתנות במידה ניכרת על פני מהלך חופשי ממוצע, כלומר מספר קנודסן ${f('λ/L')} אינו קטן).`,
+            },
+          },
+          {
+            id: 'OBJ-18.1-8',
+            text: {
+              en: 'Derive the Einstein relation D = k_B T / ζ from the balance of drift and diffusion in sedimentation equilibrium, and use it with Stokes drag ζ = 6π η a to obtain Avogadro’s number from the Brownian motion of a bead.',
+              he: `לגזור את יחס איינשטיין ${f('D = k_B T / ζ')} מאיזון סחיפה ודיפוזיה בשיווי משקל שיקוע, ולהשתמש בו יחד עם גרר סטוקס ${f('ζ = 6π η a')} כדי להסיק את מספר אבוגדרו מתנועה בראונית של כדורית.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 /** "4.1" → "4-1", the lesson's path segment. */
