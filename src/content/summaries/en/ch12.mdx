@@ -26,7 +26,11 @@ The partition function $Z(\beta) = \sum_s e^{-\beta E_s}$ looks at first like a 
 - **$F = -\kB T\ln Z$ is a theorem, not a definition.** Because $F = U - TS$ is already defined macroscopically, connecting it to $\ln Z$ requires verifying both Clausius ($\mathrm{d}S = \dbar Q/T$) and the Gibbs count ($-\kB\sum_s P_s\ln P_s$). See <LessonLink id="12.1" anchor="free-energy-theorem">why $F = -\kB T\ln Z$ is a theorem</LessonLink>.
 - **Truncation versus roundoff.** Central differences of $\ln Z$ converge as $O(h^2)$ until floating-point cancellation ($\epsilon/h$ for $U$, $\epsilon/h^2$ for $C$) wins; optimal steps are $h \sim \epsilon^{1/3}\beta$ for $U$ and $\epsilon^{1/4}\beta$ for $C$. See <LessonLink id="12.1" anchor="step-tradeoff">the step trade-off</LessonLink>.
 - **Relative fluctuations scale as $N^{-1/2}$.** For $N$ independent distinguishable subsystems, $U, S, F, C, \sigma_E^2 \propto N$ while $\sigma_E/|U| \propto N^{-1/2}$. See <LessonLink id="12.1" anchor="paramagnet">factorization and the paramagnet</LessonLink> and <LessonLink id="12.1" anchor="ex-12-1-6">macroscopic sharpness</LessonLink>.
-- **Negative temperature is above $+\infty$.** Cold-to-hot ordering is $+0\,\mathrm{K} \to +300\,\mathrm{K} \to \pm\infty \to -300\,\mathrm{K} \to -0\,\mathrm{K}$ (decreasing $\beta$). An inverted paramagnet transfers heat to *every* positive-temperature body. See <LessonLink id="12.1" anchor="negative-temperature">the entropy dome and negative temperature</LessonLink>.
+- **Negative temperature is above $+\infty$.** Cold-to-hot ordering (decreasing $\beta$) is:
+
+  $$+0\,\mathrm{K} \to +300\,\mathrm{K} \to \pm\infty \to -300\,\mathrm{K} \to -0\,\mathrm{K}$$
+
+  An inverted paramagnet transfers heat to *every* positive-temperature body. See <LessonLink id="12.1" anchor="negative-temperature">the entropy dome and negative temperature</LessonLink>.
 - **Equipartition is a limit, not a universal law.** A harmonic oscillator gives $C \to \kB$ when $\kB T \gg \hbar\omega$ and freezes out exponentially ($C \approx \kB x^2 e^{-x}$) when $\kB T \ll \hbar\omega$, explaining Dulong–Petit failure and frozen $\mathrm{N_2}$ vibrations at $300\,\mathrm{K}$. See <LessonLink id="12.1" anchor="freeze-out">equipartition and freeze-out</LessonLink>.
 - **Zero-point energy shifts $U$ and $F$, never $S$ or $C$.** Shifting all levels by a constant $E_0$ shifts $U$ and $F$ by $E_0$ and leaves probabilities, entropy, and heat capacity unchanged. See <LessonLink id="12.1" anchor="ex-12-1-5">a zero-point question</LessonLink>.
 
