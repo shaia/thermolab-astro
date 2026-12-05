@@ -1,0 +1,147 @@
+# Misconceptions lesson 8.1 is built to catch. MC-entropy-is-disorder and MC-subsystem-entropy-increase
+# are ThermoLab's register entries for module 08 (assessment/misconceptions.yml). The other four target
+# misconceptions confronted directly in module 08's quiz and problem set.
+- id: MC-entropy-is-disorder
+  title:
+    en: Entropy always means visible disorder
+    he: אנטרופיה פירושה תמיד אי-סדר נראה לעין
+  belief:
+    en: Two systems that look equally tidy and geometrically ordered must have the same entropy, because entropy is simply a measure of visual messiness.
+    he: לשתי מערכות הנראות מסודרות גאומטרית באותה מידה חייבת להיות אותה אנטרופיה, משום שאנטרופיה היא פשוט מדד לבלגן חזותי.
+  truth:
+    en: >-
+      Boltzmann entropy is S = k_B ln Ω, a count of accessible microstates sharing a macrostate — not a judgment
+      of appearance. A 50/50 random mixture of two isotopes of the same element on a 1000-site crystal lattice
+      looks geometrically identical to a pure single-isotope crystal, yet its multiplicity is Ω(1000, 500) ≈
+      2.70 × 10^299 against Ω = 1, giving S ≈ 689.5 k_B instead of zero.
+    he: >-
+      אנטרופיית בולצמן היא ⁦S = k_B ln Ω⁩, ספירה של מיקרו-מצבים נגישים החולקים מאקרו-מצב — לא שיפוט של מראה
+      חיצוני. תערובת אקראית של 50/50 בין שני איזוטופים של אותו יסוד על סריג בן 1000 אתרים נראית זהה
+      גאומטרית לגביש טהור מאיזוטופ יחיד, אך ריבוי המצבים שלה הוא ⁦Ω(1000, 500) ≈ 2.70 × 10^299⁩ לעומת
+      ⁦Ω = 1⁩, מה שנותן ⁦S ≈ 689.5 k_B⁩ במקום אפס.
+  remedy:
+    lesson: '8.1'
+    anchor: isotope
+    label:
+      en: Entropy counts arrangements, not appearance
+      he: האנטרופיה סופרת סידורים, לא מראה חיצוני
+
+- id: MC-subsystem-entropy-increase
+  title:
+    en: Every subsystem's entropy must increase individually
+    he: האנטרופיה של כל תת-מערכת חייבת לעלות בנפרד
+  belief:
+    en: Because of the second law, no part of a system can ever decrease in entropy, even if another part increases by more.
+    he: בגלל החוק השני, האנטרופיה של אף חלק ממערכת אינה יכולה לרדת לעולם, גם אם חלק אחר עולה ביותר מכך.
+  truth:
+    en: >-
+      Because multiplicities multiply across independent subsystems (Ω_AB = Ω_A Ω_B), entropies add: S_AB =
+      S_A + S_B. The statistical second law constrains only the total entropy of the isolated whole. A subsystem's
+      entropy can strictly fall (as in a refrigerator, or L dropping by 0.166 k_B while R gains 133.77 k_B) as
+      long as the total S_A + S_B rises.
+    he: >-
+      מכיוון שריבויי המצבים מוכפלים על פני תת-מערכות בלתי תלויות (⁦Ω_AB = Ω_A Ω_B⁩), האנטרופיות מסתכמות:
+      ⁦S_AB = S_A + S_B⁩. החוק השני הסטטיסטי מגביל רק את האנטרופיה הכוללת של המערכת המבודדת השלמה. האנטרופיה
+      של תת-מערכת יכולה לרדת ממש (כמו במקרר, או ⁦L⁩ שיורדת ב-⁦0.166 k_B⁩ בעוד ⁦R⁩ עולה ב-⁦133.77 k_B⁩),
+      ובלבד שהסכום ⁦S_A + S_B⁩ עולה.
+  remedy:
+    lesson: '8.1'
+    anchor: subsystems
+    label:
+      en: A subsystem's entropy can fall while the total rises
+      he: האנטרופיה של תת-מערכת יכולה לרדת בעוד הסך הכול עולה
+
+- id: MC-reverse-mechanically-forbidden
+  title:
+    en: Regathering in a corner is mechanically forbidden
+    he: התקבצות מחדש בפינה אסורה מכנית
+  belief:
+    en: A gas never spontaneously regathers in one corner because collisions lose energy or because microscopic laws forbid the time-reversed motion.
+    he: גז לעולם אינו מתקבץ מעצמו בפינה משום שהתנגשויות מאבדות אנרגיה או משום שהחוקים המיקרוסקופיים אוסרים את התנועה ההפוכה בזמן.
+  truth:
+    en: >-
+      Newton's laws are exactly time-reversible: reversing every velocity produces an equally valid mechanical
+      trajectory. Nothing forbids regathering, and for N = 10 particles it happens routinely. Macroscopic
+      irreversibility is purely statistical: for large N, the fraction of microstates in the corner (1/2^N) is
+      so overwhelmingly outnumbered by spread-out microstates that regathering is never observed.
+    he: >-
+      חוקי ניוטון הפיכים בזמן במדויק: היפוך כל מהירות יוצר מסלול מכני תקף באותה מידה. שום דבר אינו אוסר
+      התקבצות מחדש, ועבור ⁦N = 10⁩ חלקיקים היא קורה כדבר שבשגרה. אי-ההפיכות המאקרוסקופית היא סטטיסטית
+      טהורה: עבור ⁦N⁩ גדול, שבר המיקרו-מצבים בפינה (⁦1/2^N⁩) נמצא במיעוט מכריע כל כך מול מצבים מפוזרים
+      עד שהתקבצות מחדש לעולם אינה נצפית.
+  remedy:
+    lesson: '8.1'
+    anchor: puzzle
+    label:
+      en: Nothing forbids the corner
+      he: שום דבר אינו אוסר את הפינה
+
+- id: MC-equal-prob-theorem
+  title:
+    en: Equal a priori probability is a theorem proved from mechanics
+    he: הסתברות אפריורית שווה היא משפט המוכח מן המכניקה
+  belief:
+    en: That every accessible microstate of an isolated system is equally probable is a mathematical theorem derived from Newton's laws or energy conservation.
+    he: הטענה שכל מיקרו-מצב נגיש של מערכת מבודדת הוא שווה-הסתברות היא משפט מתמטי הנגזר מחוקי ניוטון או משימור האנרגיה.
+  truth:
+    en: >-
+      Equal a priori probability is the fundamental postulate of statistical mechanics — not a theorem proved
+      from Newton's laws or energy conservation. Energy conservation selects which microstates are accessible,
+      not how likely each one is. The postulate is justified by the extraordinary experimental success of every
+      prediction built on it.
+    he: >-
+      הסתברות אפריורית שווה היא הנחת היסוד של המכניקה הסטטיסטית — לא משפט המוכח מחוקי ניוטון או משימור
+      האנרגיה. שימור האנרגיה בורר אילו מיקרו-מצבים נגישים, לא מה הסתברותו של כל אחד מהם. הנחת היסוד
+      מוצדקת בהצלחה הניסויית הכבירה של כל תחזית הנבנית עליה.
+  remedy:
+    lesson: '8.1'
+    anchor: postulate
+    label:
+      en: The fundamental assumption of statistical mechanics
+      he: הנחת היסוד של המכניקה הסטטיסטית
+
+- id: MC-larger-n-less-predictable
+  title:
+    en: Larger N makes a system less predictable because σ grows
+    he: ⁦N⁩ גדול יותר הופך את המערכת לפחות צפויה כי ⁦σ⁩ גדלה
+  belief:
+    en: Because the standard deviation σ = √N / 2 grows with N, increasing the system size makes the fractional occupancy noisier and less predictable.
+    he: מכיוון שסטיית התקן ⁦σ = √N / 2⁩ גדלה עם ⁦N⁩, הגדלת המערכת הופכת את שיעור האכלוס לרועש יותר ולפחות צפוי.
+  truth:
+    en: >-
+      Absolute spread σ = √N / 2 grows as N^(1/2), while the mean N/2 grows faster, as N. Therefore the relative
+      width σ/(N/2) = 1/√N shrinks as N^(−1/2): quadrupling N halves the fractional scatter, and a mole-scale
+      system sits within about 1.3 × 10^(−12) of the even split.
+    he: >-
+      הפיזור המוחלט ⁦σ = √N / 2⁩ גדל כמו ⁦N^(1/2)⁩, בעוד הממוצע ⁦N/2⁩ גדל מהר יותר, כמו ⁦N⁩. לכן הרוחב היחסי
+      ⁦σ/(N/2) = 1/√N⁩ מצטמצם כמו ⁦N^(−1/2)⁩: הכפלת ⁦N⁩ פי ארבעה מקטינה פי שניים את הפיזור היחסי, ומערכת בקנה מידה
+      של מול נמצאת בטווח של כ-⁦1.3 × 10^(−12)⁩ מהחלוקה השווה.
+  remedy:
+    lesson: '8.1'
+    anchor: gaussian-width
+    label:
+      en: Why the even split dominates
+      he: מדוע החלוקה השווה שולטת
+
+- id: MC-entropy-exactly-extensive
+  title:
+    en: Boltzmann entropy is exactly extensive at every finite N
+    he: אנטרופיית בולצמן אקסטנסיבית במדויק בכל ⁦N⁩ סופי
+  belief:
+    en: Because entropy is an extensive variable, S(2N, N) equals 2 S(N, N/2) identically for any number of particles N.
+    he: מכיוון שאנטרופיה היא משתנה אקסטנסיבי, ⁦S(2N, N)⁩ שווה ל-⁦2 S(N, N/2)⁩ באופן זהותי עבור כל מספר חלקיקים ⁦N⁩.
+  truth:
+    en: >-
+      Stirling's three-term expansion gives ln Ω(N, N/2) = N ln 2 − (1/2) ln(πN/2) + O(1/N), so S(2N, N) exceeds
+      2 S(N, N/2) by about (1/2) k_B ln(πN/4) — a 0.92% relative gap at N = 200 and 0.0022% at N = 200,000.
+      Extensivity is a thermodynamic-limit statement, not a finite-N identity.
+    he: >-
+      פיתוח סטירלינג בן שלושת האיברים נותן ⁦ln Ω(N, N/2) = N ln 2 − (1/2) ln(πN/2) + O(1/N)⁩, ולכן
+      ⁦S(2N, N)⁩ עולה על ⁦2 S(N, N/2)⁩ בכ-⁦(1/2) k_B ln(πN/4)⁩ — פער יחסי של 0.92% ב-⁦N = 200⁩ ושל
+      0.0022% ב-⁦N = 200,000⁩. אקסטנסיביות היא טענה על הגבול התרמודינמי, לא זהות עבור ⁦N⁩ סופי.
+  remedy:
+    lesson: '8.1'
+    anchor: stirling
+    label:
+      en: Stirling's approximation and the thermodynamic limit
+      he: קירוב סטירלינג והגבול התרמודינמי
