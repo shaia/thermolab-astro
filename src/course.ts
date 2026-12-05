@@ -372,7 +372,57 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(6, 'thermodynamics', 'Thermodynamic processes', 'תהליכים תרמודינמיים'),
+  {
+    n: 6,
+    part: 'thermodynamics',
+    title: { en: 'Thermodynamic processes', he: 'תהליכים תרמודינמיים' },
+    lessons: [
+      {
+        id: '6.1',
+        title: {
+          en: 'Two ways to double a volume: thermodynamic processes',
+          he: 'שתי דרכים להכפיל נפח: תהליכים תרמודינמיים',
+        },
+        objectives: [
+          {
+            id: 'OBJ-6.1-1',
+            text: {
+              en: 'Identify the four quasistatic process families and give the first-law signature of each.',
+              he: 'לזהות את ארבע משפחות התהליכים הכמו-סטטיים ולתת לכל אחת מהן את חתימתה בחוק הראשון.',
+            },
+          },
+          {
+            id: 'OBJ-6.1-2',
+            text: {
+              en: 'Derive P V^γ = constant for a quasistatic adiabatic process of an ideal gas.',
+              he: `לגזור ש-${f('P V^γ')} קבוע עבור תהליך אדיאבטי כמו-סטטי של גז אידיאלי.`,
+            },
+          },
+          {
+            id: 'OBJ-6.1-3',
+            text: {
+              en: 'Relate C_V, C_P and γ for an ideal gas, and explain physically why C_P exceeds C_V.',
+              he: `לקשור בין ${f('C_V')}, ${f('C_P')} ו-${f('γ')} עבור גז אידיאלי, ולהסביר פיזיקלית מדוע ${f('C_P')} גדול מ-${f('C_V')}.`,
+            },
+          },
+          {
+            id: 'OBJ-6.1-4',
+            text: {
+              en: 'Compute the work in an irreversible process from the pressure acting at the boundary.',
+              he: 'לחשב את העבודה בתהליך בלתי הפיך מתוך הלחץ הפועל על הגבול.',
+            },
+          },
+          {
+            id: 'OBJ-6.1-5',
+            text: {
+              en: 'Analyse the free expansion, and explain why it is adiabatic yet does not obey P V^γ = constant.',
+              he: `לנתח את ההתפשטות החופשית, ולהסביר מדוע היא אדיאבטית ובכל זאת אינה מקיימת ש-${f('P V^γ')} קבוע.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(7, 'thermodynamics', 'The second law and heat engines', 'החוק השני ומנועי חום'),
   planned(8, 'statistical', 'Entropy and multiplicity', 'אנטרופיה וריבוי מצבים'),
   planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),

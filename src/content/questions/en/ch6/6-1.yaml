@@ -1,0 +1,550 @@
+# Lesson 6.1 check questions. Ported from ThermoLab's assessment/quizzes/06-processes.en.yml
+# (all ten questions, with Q-06-9 and Q-06-10 adapted to auto-graded mc/multi cards) and extended
+# to 20 questions covering all 5 objectives (>= 3 each, >= 1 qualitative each, all 3 levels) and
+# all 5 misconceptions in 6-1.yaml plus MC-work-always-area and MC-adiabatic-constant-t from
+# 5-1.yaml and MC-work-sign-by-volume from 0-1.yaml. Every number verified with src/physics/processes.ts.
+lang: en
+chapter: 6
+questions:
+  # ---------------------------------------------------------------- OBJ-6.1-1: four quasistatic families & polytropes
+  - id: Q-6.1-four-signatures
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      An ideal gas is heated at constant volume, then a second identical sample is heated at constant pressure through the same temperature rise $\Delta T$. Which statement is correct?
+    choices:
+      - text: >-
+          Both gain the same internal energy, but the constant-pressure sample absorbs more heat.
+        correct: true
+        feedback: >-
+          Right. Internal energy depends only on temperature for an ideal gas ($\Delta U = C_V\Delta T$), so equal temperature rises mean equal $\Delta U$. The constant-pressure sample also pushes its piston out, and that expansion work must be paid for by extra heat — exactly $N\kB$ per kelvin, which is Mayer's relation.
+      - text: >-
+          Both absorb the same heat, but the constant-pressure sample gains more internal energy.
+        feedback: >-
+          This has the two quantities the wrong way round. Internal energy is fixed by temperature alone, so it cannot differ between two samples with the same $\Delta T$. Heat is a path function and is not fixed by $\Delta T$ alone.
+      - text: >-
+          Both absorb the same heat and gain the same internal energy, since the temperature rise is the same.
+        feedback: >-
+          The internal energies do match, for exactly that reason. The heats do not: the constant-pressure sample spends part of its heat on expansion work $P\Delta V = N\kB\Delta T$, so it requires more heat ($C_P\Delta T$) to reach the same temperature.
+        misconception: MC-cp-equals-cv
+      - text: >-
+          The constant-volume sample absorbs more heat, because none of it is wasted on work.
+        feedback: >-
+          The direction is inverted. Doing no work ($\Won = 0$) means the constant-volume sample needs **less** heat to achieve a given temperature rise, which is why $C_V < C_P$.
+
+  - id: Q-6.1-polytrope-families
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      Quasistatic polytropic processes of an ideal gas follow $PV^n = \mathrm{const}$. Select **all** statements that correctly match a value of $n$ to its named process family and first-law signature.
+    choices:
+      - text: >-
+          $n = 0$ is isobaric ($P = \mathrm{const}$), with $\Won = -P\Delta V$ and $Q = C_P\Delta T$.
+        correct: true
+        feedback: >-
+          Correct: $PV^0 = P = \mathrm{const}$ is a horizontal line in the $P$–$V$ plane, where $\Won = -P\Delta V$ and $Q = \Delta U - \Won = C_P\Delta T$.
+      - text: >-
+          $n = 1$ is isothermal ($T = \mathrm{const}$), with $\Delta U = 0$ and $Q = -\Won$.
+        correct: true
+        feedback: >-
+          Correct: $PV = N\kB T = \mathrm{const}$ keeps temperature and internal energy fixed, so every joule of heat entering leaves as expansion work.
+      - text: >-
+          $n = \gamma$ is quasistatic adiabatic ($Q = 0$), with $\Delta U = \Won$.
+        correct: true
+        feedback: >-
+          Correct: along a quasistatic adiabat, $PV^\gamma = \mathrm{const}$ and $Q = 0$, so the work done on the gas equals $\Delta U$ directly.
+      - text: >-
+          $n \to \infty$ is isothermal ($T = \mathrm{const}$), because $P$ grows without bound.
+        feedback: >-
+          Rewrite $PV^n = \mathrm{const}$ as $V P^{1/n} = \mathrm{const}$. As $n \to \infty$, $P^{1/n} \to 1$, so $V = \mathrm{const}$ — an **isochoric** process ($\Won = 0$, $Q = \Delta U = C_V\Delta T$), not an isotherm.
+      - text: >-
+          $n = \gamma$ describes every adiabatic process of an ideal gas, whether quasistatic or not.
+        feedback: >-
+          $PV^\gamma = \mathrm{const}$ requires **both** $Q = 0$ **and** quasistatic equilibrium ($P_{\mathrm{ext}} = P$ throughout). Free expansion has $Q = 0$ yet connects endpoints with $PV = \mathrm{const}$, not $PV^\gamma = \mathrm{const}$.
+        misconception: MC-adiabatic-is-pv-gamma
+
+  - id: Q-6.1-adiabat-steeper
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      An isotherm and a quasistatic adiabat pass through the same point $(V, P)$ in the $P$–$V$ plane. Which curve falls more steeply as the volume increases, and why?
+    choices:
+      - text: >-
+          The adiabat, by the factor $\gamma$, because along it the gas thins out and cools at the same time.
+        correct: true
+        feedback: >-
+          Right. Differentiating gives $(\partial P/\partial V)_T = -P/V$ for the isotherm and $(\partial P/\partial V)_{\mathrm{ad}} = -\gamma P/V$ for the adiabat. Along the isotherm pressure drops only because density falls; along the adiabat temperature falls too, pushing the pressure down faster by the factor $\gamma > 1$.
+      - text: >-
+          The isotherm, because the thermal reservoir keeps feeding heat in and that supports the pressure.
+        feedback: >-
+          Heat flowing in does support the pressure — which makes the isotherm the **shallower** curve, not the steeper one. With no heat coming in, the adiabat falls away faster.
+      - text: >-
+          They have the same slope at the shared point; the curves separate only further along.
+        feedback: >-
+          The slopes differ right at the shared point by the exact factor $\gamma$ ($5/3$ for a monatomic gas, $7/5$ for a diatomic gas), so the two curves diverge immediately.
+      - text: >-
+          The adiabat, because $\gamma > 1$ and the adiabatic exponent $\gamma$ is applied directly to the temperature in $TV^\gamma = \mathrm{const}$.
+        feedback: >-
+          The conclusion is right, but the exponent is wrong: $PV^\gamma = \mathrm{const}$ carries $\gamma$ on $V$, whereas the temperature form is $TV^{\gamma - 1} = \mathrm{const}$.
+
+  # ---------------------------------------------------------------- OBJ-6.1-2: quasistatic adiabatic law
+  - id: Q-6.1-adiabat-temp
+    type: numeric
+    level: basic
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      One mole of a monatomic ideal gas ($f = 3$, $\gamma = 5/3$) at $400\,\text{K}$ expands quasistatically and adiabatically from $5.0\,\text{L}$ to $15.0\,\text{L}$. Find the final temperature $T_2$, in kelvin.
+    answer: 192.3
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      Using $TV^{\gamma - 1} = \mathrm{const}$ with $\gamma - 1 = 2/3$, we get $T_2 = T_1(V_1/V_2)^{2/3} = 400 \times (1/3)^{2/3} = 192.3\,\text{K}$.
+    wrongFeedback: >-
+      For a quasistatic adiabatic expansion of an ideal gas, $TV^{\gamma - 1} = \mathrm{const}$ with $\gamma = (f + 2)/f = 5/3$, so $T_2 = T_1(V_1/V_2)^{\gamma - 1}$.
+    commonWrong:
+      - value: 400
+        feedback: >-
+          $400\,\text{K}$ is the isothermal result ($T = \mathrm{const}$). An adiabatic process has $Q = 0$, not $\Delta T = 0$: the expanding gas pays for its work from its internal energy and cools to $192.3\,\text{K}$.
+        misconception: MC-adiabatic-constant-t
+      - value: 64
+        feedback: >-
+          $400 \times (1/3)^{5/3} = 64.1\,\text{K}$ puts $\gamma$ in the exponent where $\gamma - 1 = 2/3$ belongs: $PV^\gamma = \mathrm{const}$ becomes $TV^{\gamma - 1} = \mathrm{const}$ after substituting $P = N\kB T/V$.
+      - value: 133
+        feedback: >-
+          $400/3 = 133.3\,\text{K}$ uses an exponent of $1$ (as if $TV = \mathrm{const}$). The adiabatic exponent on $V$ in the temperature relation is $\gamma - 1 = 2/3$, giving $192.3\,\text{K}$.
+
+  - id: Q-6.1-diatomic-vs-monatomic
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-2, OBJ-6.1-3]
+    prompt: >-
+      One mole of a monatomic ideal gas ($f = 3$, $\gamma = 5/3$) and one mole of a diatomic ideal gas ($f = 5$, $\gamma = 7/5$) start at the same state $(P_1, V_1, T_1 = 300\,\text{K})$ and each expands quasistatically and adiabatically to $2V_1$. Which gas cools to a lower final temperature $T_2$, and which delivers more work $|\Won|$ to the surroundings?
+    choices:
+      - text: >-
+          The monatomic gas cools more ($189\,\text{K}$ vs $227\,\text{K}$), while the diatomic gas delivers more work ($0.605\,P_1 V_1$ vs $0.555\,P_1 V_1$).
+        correct: true
+        feedback: >-
+          Right. Because $\gamma_{\mathrm{mono}} = 5/3 > \gamma_{\mathrm{diat}} = 7/5$, the monatomic adiabat $P \propto V^{-\gamma}$ drops more steeply: its pressure stays lower at every $V > V_1$, so it encloses less area (less work delivered) even though its smaller $C_V = \tfrac32 R$ causes a larger temperature drop ($300 \times 2^{-2/3} = 189\,\text{K}$ vs $300 \times 2^{-2/5} = 227\,\text{K}$). The diatomic gas draws on its rotational energy reservoir to keep its pressure higher along the expansion.
+      - text: >-
+          The monatomic gas both cools more and delivers more work, because a bigger $\Delta T$ always means a bigger $|\Delta U| = |\Won|$.
+        feedback: >-
+          Comparing $\Delta T$ alone forgets $C_V$: $|\Won| = C_V(T_1 - T_2)$. Although the monatomic gas has a larger $T_1 - T_2$, its $C_V = \tfrac32 R$ is smaller than the diatomic gas's $\tfrac52 R$, and the diatomic gas stays at higher pressure throughout ($V^{-7/5} > V^{-5/3}$), enclosing more area.
+      - text: >-
+          The diatomic gas cools more and delivers less work, because its extra rotational modes absorb energy that cannot push the piston.
+        feedback: >-
+          The rotational modes act the opposite way during expansion: collisions convert rotational energy into translational energy, buffering the temperature drop ($227\,\text{K}$ instead of $189\,\text{K}$) and keeping the pressure higher, so the diatomic gas delivers **more** work.
+      - text: >-
+          Both reach the same final temperature and deliver the same work, because both start at the same $(P_1, V_1, T_1)$ and double their volume.
+        feedback: >-
+          The adiabatic curve $PV^\gamma = \mathrm{const}$ depends explicitly on $\gamma = (f + 2)/f$, so monatomic ($\gamma = 5/3$) and diatomic ($\gamma = 7/5$) gases follow distinct curves from the same starting point.
+
+  - id: Q-6.1-adiabat-t-p
+    type: numeric
+    level: mid
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      A diatomic ideal gas ($f = 5$, $\gamma = 7/5$) initially at $T_1 = 300\,\text{K}$ and $P_1 = 100\,\text{kPa}$ is compressed quasistatically and adiabatically until its pressure reaches $P_2 = 800\,\text{kPa}$. Using $T^\gamma P^{1-\gamma} = \mathrm{const}$, compute the final temperature $T_2$, in kelvin.
+    answer: 543.4
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      Eliminating $V = N\kB T/P$ from $PV^\gamma = \mathrm{const}$ gives $T^\gamma P^{1-\gamma} = \mathrm{const}$, so $T_2 = T_1(P_2/P_1)^{(\gamma - 1)/\gamma} = 300 \times 8^{2/7} = 543.4\,\text{K}$.
+    wrongFeedback: >-
+      Substitute $V = N\kB T/P$ into $PV^\gamma = \mathrm{const}$ to obtain $T_2 = T_1(P_2/P_1)^{(\gamma - 1)/\gamma}$ with $\gamma = 7/5$, so $(\gamma - 1)/\gamma = 2/7$.
+    commonWrong:
+      - value: 300
+        feedback: >-
+          $300\,\text{K}$ assumes constant temperature (isothermal). In an adiabatic compression, work enters the gas with $Q = 0$, raising its temperature to $543.4\,\text{K}$.
+        misconception: MC-adiabatic-constant-t
+      - value: 689
+        feedback: >-
+          $300 \times 8^{2/5} = 689.2\,\text{K}$ uses the monatomic exponent $(\gamma - 1)/\gamma = 2/5$ ($\gamma = 5/3$). This gas is diatomic ($\gamma = 7/5$), giving $(\gamma - 1)/\gamma = 2/7$ and $T_2 = 543.4\,\text{K}$.
+      - value: 2400
+        feedback: >-
+          $300 \times 8 = 2400\,\text{K}$ assumes constant volume ($T \propto P$). Here the volume shrinks during compression, so the temperature rises much less steeply, as $P^{2/7}$.
+      - value: 165.6
+        feedback: >-
+          $300 \times 8^{-2/7} = 165.6\,\text{K}$ has the sign of the exponent inverted. Compressing an insulated gas does positive work on it, so its temperature must **rise**, not fall.
+
+  # ---------------------------------------------------------------- OBJ-6.1-3: C_V, C_P, gamma & Mayer's relation
+  - id: Q-6.1-mayer-reason
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      Why is $C_P$ larger than $C_V$ for an ideal gas, and by how much?
+    choices:
+      - text: >-
+          Because heating at constant pressure also pays for expansion work; the excess is exactly $N\kB$ (or $nR$).
+        correct: true
+        feedback: >-
+          Right. Along an isobar, $P\,\mathrm{d}V = N\kB\,\mathrm{d}T$, so each kelvin of warming requires an extra $N\kB$ of heat to supply the expansion work — independent of $f$, $T$, or the species of ideal gas.
+      - text: >-
+          It is not larger ($C_P = C_V$): the heat needed to raise a gas's temperature by $1\,\text{K}$ depends only on the gas, not on whether $V$ or $P$ is held fixed.
+        feedback: >-
+          Internal energy change per kelvin is fixed ($C_V$), not heat per kelvin. At constant pressure the gas expands as it warms and transfers $N\kB$ per kelvin of work to its surroundings, which extra heat must replace, giving $C_P = C_V + N\kB > C_V$.
+        misconception: MC-cp-equals-cv
+      - text: >-
+          Because at constant pressure the molecules have more room to move, adding extra degrees of freedom.
+        feedback: >-
+          Degrees of freedom are set by the molecule's internal structure, not by how much room it has. A monatomic gas has $f = 3$ translational degrees of freedom at any volume.
+      - text: >-
+          Because the excess $N\kB$ accounts for heat lost through the container walls during warming.
+        feedback: >-
+          Nothing leaks out. The extra energy leaves intentionally as mechanical work $P\Delta V$ done on the moving piston, not as heat loss through the walls.
+
+  - id: Q-6.1-isobaric-du-vs-q
+    type: numeric
+    level: basic
+    objectives: [OBJ-6.1-3, OBJ-6.1-1]
+    prompt: >-
+      Two moles of a monatomic ideal gas ($f = 3$) are heated quasistatically at **constant pressure** from $300\,\text{K}$ to $400\,\text{K}$. Using $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, compute the heat $Q$ absorbed by the gas, in joules.
+    answer: 4157
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      For a monatomic ideal gas, $C_V = \tfrac32 nR$ and $C_P = C_V + nR = \tfrac52 nR$. Along an isobar, $\Delta U = C_V\Delta T = 2494\,\text{J}$ still uses $C_V$, while the heat absorbed also pays for expansion work $|\Won| = nR\Delta T = 1663\,\text{J}$, giving $Q = C_P\Delta T = \tfrac52(2)(8.3145)(100) = 4157\,\text{J}$.
+    wrongFeedback: >-
+      At constant pressure, $Q = C_P\Delta T = (C_V + nR)\Delta T = \tfrac52 nR\Delta T$, whereas $\Delta U = C_V\Delta T = \tfrac32 nR\Delta T$.
+    commonWrong:
+      - value: 2494
+        feedback: >-
+          $2494\,\text{J}$ is $\Delta U = C_V\Delta T$ — the heat needed at **constant volume**. At constant pressure the gas also performs $P\Delta V = nR\Delta T = 1663\,\text{J}$ of expansion work, so $Q = C_P\Delta T = 4157\,\text{J}$.
+        misconception: MC-cp-equals-cv
+      - value: 1663
+        feedback: >-
+          $1663\,\text{J}$ is only the expansion work $|\Won| = nR\Delta T$. Add $\Delta U = C_V\Delta T = 2494\,\text{J}$ to get the total heat $Q = 4157\,\text{J}$.
+
+  # ---------------------------------------------------------------- OBJ-6.1-4: irreversible work from boundary pressure
+  - id: Q-6.1-boundary-pressure
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-4]
+    prompt: >-
+      A heavy block is dropped onto a piston, compressing an insulated gas until the piston comes to rest. Which pressure belongs in the work integral $\Won = -\int P\,\mathrm{d}V$?
+    choices:
+      - text: >-
+          The external pressure $P_{\mathrm{ext}}$ applied at the boundary, which here is constant and larger than the gas's initial pressure.
+        correct: true
+        feedback: >-
+          Right. Work is done at the moving boundary against whatever force acts on the piston, so $P_{\mathrm{ext}}$ always appears in $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$. Only in a quasistatic process is $P_{\mathrm{ext}}$ equal to the gas's own pressure $P$ throughout.
+      - text: >-
+          The gas's own internal pressure $P$, since it is the gas we are doing work on.
+        feedback: >-
+          The gas receives the energy, but the force at the boundary is set by the dropped block, not by the gas. Worse, during a sudden slam the gas is out of equilibrium and has no single internal pressure $P$ at all — so there is no $P$–$V$ curve to integrate under.
+        misconception: MC-work-always-area
+      - text: >-
+          The average of the gas's initial and final pressures, giving the trapezoidal area in the $P$–$V$ plane.
+        feedback: >-
+          That average applies only to a straight line traversed quasistatically in the $P$–$V$ plane. During a sudden drop there is no equilibrium curve to average along, and the constant external load $P_{\mathrm{ext}}$ differs from the average of $P_1$ and $P_2$.
+        misconception: MC-work-always-area
+      - text: >-
+          Neither — work is undefined for an irreversible process.
+        feedback: >-
+          Work is completely well defined: the block's weight and the piston's displacement are both directly measurable, giving $\Won = -P_{\mathrm{ext}}(V_2 - V_1)$. What is undefined is the gas's internal pressure during the slam.
+
+  - id: Q-6.1-constant-load-work
+    type: numeric
+    level: basic
+    objectives: [OBJ-6.1-4]
+    prompt: >-
+      Two moles of an ideal gas in an insulated cylinder expand from $10.0\,\text{L}$ to $25.0\,\text{L}$ against a constant external pressure of $P_{\mathrm{ext}} = 1.0 \times 10^5\,\text{Pa}$. Compute the work $\Won$ done **on** the gas, in joules.
+    answer: -1500
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Won = -P_{\mathrm{ext}}(V_2 - V_1) = -(1.0 \times 10^5\,\text{Pa})(0.0250 - 0.0100\,\text{m}^3) = -1500\,\text{J}$. Negative because the gas expanded and transferred energy to the surroundings. Neither $n$, $T$, nor the gas's own pressure entered the calculation.
+    wrongFeedback: >-
+      Against a constant external load, $\Won = -P_{\mathrm{ext}}(V_2 - V_1)$. Convert litres to $\text{m}^3$ ($1\,\text{L} = 10^{-3}\,\text{m}^3$) and check the sign for expansion ($V_2 > V_1$).
+    commonWrong:
+      - value: 1500
+        feedback: >-
+          That is the work done **by** the gas. Under this course's sign convention $\mathrm{d}U = \dbar Q + \dbar\Won$, expansion ($V_2 > V_1$) carries energy out of the gas, so $\Won = -1500\,\text{J}$.
+        misconception: MC-work-sign-by-volume
+
+  - id: Q-6.1-rank-three-expansions
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-1, OBJ-6.1-4, OBJ-6.1-5]
+    prompt: >-
+      An insulated monatomic ideal gas at $(P_1, V_1, T_1 = 300\,\text{K})$ doubles its volume to $2V_1$ in three ways: **(A)** slowly against a continuously matched load (quasistatic adiabat), **(B)** in one step against a fixed smaller external load ($P_{\mathrm{ext}} = 0.375\,P_1$) so it settles at $2V_1$, and **(C)** freely into a vacuum. How do the three rank by work delivered to the surroundings ($|\Won|$) and by final temperature $T_2$?
+    choices:
+      - text: >-
+          Work delivered: $\text{A} > \text{B} > \text{C}$; final temperature: $\text{C} > \text{B} > \text{A}$ (exact opposite order).
+        correct: true
+        feedback: >-
+          Right. In units of $P_1 V_1$, the work delivered is $0.555$ (A), $0.375$ (B), and $0$ (C), while $T_2$ is $189\,\text{K}$ (A), $225\,\text{K}$ (B), and $300\,\text{K}$ (C). Because $Q = 0$ in all three, $\Delta U = \Won = -|\Won|$: every joule handed to the surroundings comes straight out of the gas's internal energy, so the two rankings must be exact opposites.
+      - text: >-
+          Work delivered: $\text{C} > \text{B} > \text{A}$; final temperature: $\text{C} > \text{B} > \text{A}$.
+        feedback: >-
+          Violence is not work: into a vacuum there is nothing to push against ($P_{\mathrm{ext}} = 0$), so the free expansion C delivers zero work, not the most. And since $\Delta U = -|\Won|$, more work delivered lowers $T_2$ rather than raising it.
+      - text: >-
+          Work delivered: $\text{A} > \text{B} > \text{C}$; final temperature: $\text{A} > \text{B} > \text{C}$.
+        feedback: >-
+          You got the work ranking right, but the temperature ranking is inverted: with $Q = 0$, $\Delta U = \Won = -|\Won|$, so the process that delivers the **most** work (A) loses the most internal energy and finishes **coldest**.
+      - text: >-
+          Work delivered: $\text{A} > \text{B} > \text{C}$; final temperature: $\text{A} = \text{B} = \text{C}$, because all three are adiabatic doublings of volume.
+        feedback: >-
+          Only the quasistatic route A obeys $TV^{\gamma - 1} = \mathrm{const}$ ($189\,\text{K}$). The irreversible routes B ($225\,\text{K}$) and C ($300\,\text{K}$) do less work while $Q = 0$, so they retain more internal energy and finish warmer.
+        misconception: MC-adiabatic-is-pv-gamma
+
+  - id: Q-6.1-sudden-vs-slow-compress
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-4]
+    prompt: >-
+      An insulated monatomic ideal gas at $(P_1, V_1, T_1 = 300\,\text{K})$ is compressed to half its volume ($V_2 = V_1/2$) in two ways: **slowly** along a quasistatic adiabat, or **suddenly** in one step by dropping a constant heavy load $P_{\mathrm{ext}} = 6P_1$ onto the piston so it comes to rest at $V_1/2$. How do the work done on the gas $\Won$ and the final temperature $T_2$ compare?
+    choices:
+      - text: >-
+          The sudden slam requires far **more** work ($+3.00\,P_1 V_1$ vs $+0.881\,P_1 V_1$) and leaves the gas much **hotter** ($900\,\text{K}$ vs $476\,\text{K}$).
+        correct: true
+        feedback: >-
+          Right. Dropping $P_{\mathrm{ext}} = 6P_1$ over $\Delta V = -V_1/2$ supplies $\Won = +3.00\,P_1 V_1$ ($3.40$ times the quasistatic work $+0.881\,P_1 V_1$), raising $T$ to $900\,\text{K}$ instead of $476\,\text{K}$. Irreversibility always costs extra work on compression and wastes work on expansion.
+      - text: >-
+          The sudden slam requires **less** work than compressing slowly, because the piston reaches $V_1/2$ before the gas pressure has time to resist.
+        feedback: >-
+          Work is set by the external pressure you must apply at the boundary: to stop the gas at $V_1/2$ in a single insulated step requires $P_{\mathrm{ext}} = 6P_1$ all the way down, costing $+3.00\,P_1 V_1$ — $3.40$ times **more** work than the slow adiabat ($+0.881\,P_1 V_1$).
+        misconception: MC-slam-cheaper
+      - text: >-
+          Both require the same work and reach the same final temperature $476\,\text{K}$, because both are adiabatic compressions from $V_1$ to $V_1/2$.
+        feedback: >-
+          Work is a path function and $TV^{\gamma - 1} = \mathrm{const}$ fails for a sudden slam. Pushing against the full final load $6P_1$ from the very start dumps $+3.00\,P_1 V_1$ into the gas ($900\,\text{K}$), whereas the slow adiabat ramps the load gradually ($+0.881\,P_1 V_1$, $476\,\text{K}$).
+        misconception: MC-slam-cheaper
+      - text: >-
+          The sudden slam requires more work, but both reach $476\,\text{K}$ because the extra work is dissipated rather than becoming internal energy.
+        feedback: >-
+          In an insulated cylinder ($Q = 0$), energy has nowhere else to go: dissipation turns macroscopic shock waves directly into random molecular motion, i.e., **internal energy** ($\Delta U = \Won$), driving $T_2$ all the way up to $900\,\text{K}$.
+
+  - id: Q-6.1-fixed-load-temp
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-6.1-4, OBJ-6.1-3]
+    prompt: >-
+      A thermally insulated cylinder ($Q = 0$) contains a monatomic ideal gas ($f = 3$) initially in equilibrium at $P_1 = 400\,\text{kPa}$ and $T_1 = 300\,\text{K}$. The piston is suddenly released against a constant external pressure $P_{\mathrm{ext}} = 100\,\text{kPa}$ and comes to mechanical equilibrium at $P_2 = P_{\mathrm{ext}}$. Compute the final temperature $T_2$, in kelvin.
+    answer: 210
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      From the first law $C_V(T_2 - T_1) = -P_{\mathrm{ext}}(V_2 - V_1)$ together with $P_{\mathrm{ext}}V_2 = N\kB T_2$ and $C_V + N\kB = C_P$, we get $T_2 = (C_V T_1 + P_{\mathrm{ext}} V_1)/C_P = T_1\,[3 + 2(P_{\mathrm{ext}}/P_1)]/5 = 300 \times (3 + 0.5)/5 = 210\,\text{K}$.
+    wrongFeedback: >-
+      Combine $\Delta U = C_V(T_2 - T_1)$ with $\Won = -P_{\mathrm{ext}}(V_2 - V_1)$, substitute $V_2 = N\kB T_2 / P_{\mathrm{ext}}$ and $V_1 = N\kB T_1 / P_1$, and solve for $T_2 = (C_V T_1 + P_{\mathrm{ext}} V_1)/C_P$.
+    commonWrong:
+      - value: 172.3
+        feedback: >-
+          $300 \times (1/4)^{2/5} = 172.3\,\text{K}$ is the **quasistatic** adiabatic final temperature from $T^\gamma P^{1-\gamma} = \mathrm{const}$. Because this release against constant $P_{\mathrm{ext}}$ is irreversible, the gas does less work and finishes warmer, at $210\,\text{K}$.
+        misconception: MC-adiabatic-is-pv-gamma
+      - value: 300
+        feedback: >-
+          $300\,\text{K}$ would apply only if $P_{\mathrm{ext}} = 0$ (free expansion) or if the cylinder were isothermal. Pushing against $P_{\mathrm{ext}} = 100\,\text{kPa}$ extracts work from the gas and cools it to $210\,\text{K}$.
+      - value: 75
+        feedback: >-
+          $300 \times (100/400) = 75\,\text{K}$ assumes constant volume ($T \propto P$). Here the gas expands to $V_2 = 2.80\,V_1$ as the piston moves out.
+
+  - id: Q-6.1-compression-floor
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-6.1-4, OBJ-6.1-3]
+    prompt: >-
+      An insulated cylinder ($Q = 0$) contains a monatomic ideal gas ($f = 3$) at initial volume $V_1 = 10.0\,\text{L}$. You compress it in a **single** sudden step by dropping an arbitrarily heavy constant external load $P_{\mathrm{ext}}$ onto the piston and letting it settle to mechanical equilibrium ($P_2 = P_{\mathrm{ext}}$). What is the limiting minimum final volume $V_{\min}$ (in litres) that no single-step constant-load compression can reach or pass?
+    answer: 4.0
+    unit: L
+    tolerance: 0.02
+    correctFeedback: >-
+      From $C_V(T_2 - T_1) = -P_{\mathrm{ext}}(V_2 - V_1)$ and $P_{\mathrm{ext}}V_2 = N\kB T_2$, solving for the load gives $P_{\mathrm{ext}}/P_1 = f / [(f + 2)(V_2/V_1) - 2]$. As $P_{\mathrm{ext}} \to \infty$, the denominator must stay positive, forcing $V_2/V_1 > 2/(f + 2) = 2/5$, so $V_{\min} = 4.0\,\text{L}$.
+    wrongFeedback: >-
+      Write $C_V(T_2 - T_1) = -P_{\mathrm{ext}}(V_2 - V_1)$ with $N\kB T_2 = P_{\mathrm{ext}} V_2$, divide by $P_{\mathrm{ext}} V_1$, and take the limit $P_{\mathrm{ext}} \to \infty$ (where $T_1 / T_2 \to 0$) to find $V_2/V_1 \to 2/(f + 2)$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          Along a quasistatic adiabat, $V_2/V_1 = (P_1/P_2)^{1/\gamma} \to 0$ as $P_2 \to \infty$. In a **single** constant-load step, however, a heavier weight dumps proportionally more work $+P_{\mathrm{ext}}(V_1 - V_2)$ into heating the gas, whose rising pressure holds the volume strictly above $V_2/V_1 = 2/(f + 2) = 0.40$ ($4.0\,\text{L}$).
+        misconception: MC-adiabatic-is-pv-gamma
+      - value: 2.86
+        feedback: >-
+          $10.0 \times 2/7 = 2.86\,\text{L}$ is the floor for a **diatomic** gas ($f = 5$). For a monatomic gas ($f = 3$), $2/(f + 2) = 2/5$, giving $V_{\min} = 4.0\,\text{L}$.
+      - value: 6.0
+        feedback: >-
+          $6.0\,\text{L}$ is the maximum volume **reduction** $V_1 - V_{\min} = \tfrac35 V_1$, not the limiting final volume $V_{\min} = \tfrac25 V_1 = 4.0\,\text{L}$.
+
+  - id: Q-6.1-staircase-limit
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-6.1-2, OBJ-6.1-4]
+    prompt: >-
+      An insulated monatomic ideal gas at $300\,\text{K}$ expands from $V_1$ to $2V_1$ in $N$ equal-volume spontaneous steps: on step $k$, the external load is lowered to the equilibrium pressure $P_k$ at volume $V_k$ and the piston comes to rest before the next step. As $N$ increases, how do the final temperature $T_{\mathrm{end}}(N)$ and the total work delivered $|\Won(N)|$ approach the quasistatic adiabatic values ($T_{\mathrm{ad}} = 189.0\,\text{K}$, $|\Won^{\mathrm{ad}}| = 0.555\,P_1 V_1$)?
+    choices:
+      - text: >-
+          $T_{\mathrm{end}}(N)$ approaches $T_{\mathrm{ad}}$ from **above** with error scaling as $1/N$, while $|\Won(N)|$ increases toward $|\Won^{\mathrm{ad}}|$ from **below**.
+        correct: true
+        feedback: >-
+          Right. On every step the constant pressure $P_k$ lies below the step's average adiabatic pressure, so each step extracts less work than a quasistatic adiabat across that step, leaving $T_k$ and $P_k$ slightly above the reversible curve: for $N = 1, 10, 100$, $T_{\mathrm{end}} = 225.0, 194.0, 189.5\,\text{K}$ (errors $36.0, 5.0, 0.52\,\text{K}$, scaling as $O(1/N)$), while $|\Won|/(P_1 V_1)$ rises through $0.375, 0.530, 0.552$ toward $0.555$.
+      - text: >-
+          $T_{\mathrm{end}}(N)$ approaches $T_{\mathrm{ad}}$ from **below** and $|\Won(N)|$ approaches $|\Won^{\mathrm{ad}}|$ from **above**, because each sudden drop extracts extra work.
+        feedback: >-
+          An irreversible expansion against a constant equilibrium load always extracts **less** work than a quasistatic one, never more — because each step's constant pressure $P_k$ lies below the step's average adiabatic pressure, so it extracts less work than a quasistatic adiabat across that step, leaving $T_k$ and $P_k$ slightly above the reversible curve (**warmer**, not colder).
+      - text: >-
+          $T_{\mathrm{end}}(N)$ equals $T_{\mathrm{ad}} = 189.0\,\text{K}$ for every $N \ge 1$, because every step is adiabatic ($Q = 0$) and ends in equilibrium.
+        feedback: >-
+          Being adiabatic with equilibrium endpoints does not make a step obey $PV^\gamma = \mathrm{const}$. At $N = 1$, $T_{\mathrm{end}} = 225.0\,\text{K}$ — $36\,\text{K}$ above $T_{\mathrm{ad}}$ — and the quasistatic law is recovered only in the limit $N \to \infty$.
+        misconception: MC-adiabatic-is-pv-gamma
+      - text: >-
+          As $N \to \infty$, $T_{\mathrm{end}}(N)$ approaches the isothermal value $300\,\text{K}$, because letting the gas re-equilibrate after every step keeps it at its starting temperature.
+        feedback: >-
+          Waiting for mechanical equilibrium inside an **insulated** cylinder transfers no heat. Each step still extracts positive work $P_k\Delta V$, so the gas cools on every step and converges to the quasistatic adiabat ($189.0\,\text{K}$), not the isotherm.
+
+  - id: Q-6.1-quasistatic-vs-reversible
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-4, OBJ-6.1-5]
+    prompt: >-
+      Select **all** statements that accurately distinguish **adiabatic**, **quasistatic**, and **reversible** processes.
+    choices:
+      - text: >-
+          Adiabatic ($Q = 0$) and quasistatic (always near equilibrium) are independent: a free expansion is adiabatic but not quasistatic, while a slow isothermal compression in a water bath is quasistatic but not adiabatic.
+        correct: true
+        feedback: >-
+          Correct: adiabatic constrains what crosses the boundary (no heat), whereas quasistatic constrains how slowly the system moves relative to its relaxation time.
+      - text: >-
+          Reversible is strictly stronger than quasistatic: compressing a gas very slowly with a piston that experiences sliding friction is quasistatic yet still irreversible.
+        correct: true
+        feedback: >-
+          Correct: the gas stays near equilibrium throughout, so the process is quasistatic, yet friction turns mechanical work into dissipated heat that cannot be undone without leaving a trace in the surroundings.
+      - text: >-
+          Performing any thermodynamic process slowly enough compared with the gas's relaxation time guarantees that it is reversible.
+        feedback: >-
+          Being slow guarantees only that the process is **quasistatic**, not reversible. Friction or heat flow across a finite temperature difference remains irreversible no matter how slowly it proceeds.
+        misconception: MC-slow-is-reversible
+      - text: >-
+          Slow heat transfer across a finite temperature gap (for example from a $400\,\text{K}$ bath to a $300\,\text{K}$ gas through a poor conductor) is reversible because it is slow.
+        feedback: >-
+          Heat flowing across a finite temperature difference is always irreversible, even when a thick insulator makes it arbitrarily slow: heat will not spontaneously flow back from $300\,\text{K}$ to $400\,\text{K}$.
+        misconception: MC-slow-is-reversible
+      - text: >-
+          Every adiabatic process is automatically reversible and obeys $PV^\gamma = \mathrm{const}$.
+        feedback: >-
+          Free expansion and single-step compression against a heavy weight are both adiabatic ($Q = 0$), yet both are irreversible and violate $PV^\gamma = \mathrm{const}$.
+        misconception: MC-adiabatic-is-pv-gamma
+
+  # ---------------------------------------------------------------- OBJ-6.1-5: free expansion
+  - id: Q-6.1-free-expansion-t
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-5]
+    prompt: >-
+      An ideal gas fills half of a rigid, perfectly insulated box; the other half is evacuated. The partition is removed. What happens to the temperature of the gas after it settles?
+    choices:
+      - text: >-
+          It does not change, because no heat entered or left and the gas did no work on anything.
+        correct: true
+        feedback: >-
+          Right. There is nothing to push against, so $\Won = 0$; the box is insulated, so $Q = 0$; by the first law $\Delta U = 0$, and for an ideal gas that fixes $\Delta T = 0$ exactly. The final pressure is halved, while the temperature is untouched.
+      - text: >-
+          It falls, because expanding gases always cool.
+        feedback: >-
+          Expanding gases cool when they pay for work against an external load while insulated (a spray can, a rising air parcel). Into a vacuum there is nothing to push on, so $\Won = 0$ and no energy leaves by either channel.
+        misconception: MC-free-expansion-cools
+      - text: >-
+          It falls by the factor $2^{-2/3}$, as predicted by $TV^{\gamma - 1} = \mathrm{const}$ for a monatomic gas.
+        feedback: >-
+          $TV^{\gamma - 1} = \mathrm{const}$ comes from $PV^\gamma = \mathrm{const}$, whose derivation requires the gas to have a single well-defined pressure at every instant. During a free expansion it does not, so the adiabatic law does not apply here at all.
+        misconception: MC-adiabatic-is-pv-gamma
+      - text: >-
+          It rises, because the molecules have more room and speed up as they rush into the empty half.
+        feedback: >-
+          No force accelerates the molecules when the partition is removed. Their speeds are unchanged, which is precisely why the temperature stays constant.
+
+  - id: Q-6.1-adiabatic-vs-pvgamma
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-2, OBJ-6.1-5]
+    prompt: >-
+      The ideal-gas free expansion into vacuum inside an insulated box has $Q = 0$, so it is adiabatic. Does it obey $PV^\gamma = \mathrm{const}$?
+    choices:
+      - text: >-
+          No. That law requires the process to be quasistatic as well as adiabatic, and a free expansion is violently non-quasistatic.
+        correct: true
+        feedback: >-
+          Right. Deriving $PV^\gamma = \mathrm{const}$ writes $C_V\,\mathrm{d}T = -P\,\mathrm{d}V$, using the gas's own pressure $P$ at every instant. A free expansion has $Q = 0$ but no intermediate equilibrium pressure — its endpoints satisfy $P_2 V_2 = P_1 V_1$ (the isothermal relation), not $PV^\gamma = \mathrm{const}$.
+      - text: >-
+          Yes. Adiabatic means $Q = 0$, and $PV^\gamma = \mathrm{const}$ is what $Q = 0$ implies for an ideal gas.
+        feedback: >-
+          $Q = 0$ is only one of the assumptions behind $PV^\gamma = \mathrm{const}$. The other is quasistatic equilibrium ($P_{\mathrm{ext}} = P$ throughout); without it, there is no single $P$ to substitute into $-P\,\mathrm{d}V$.
+        misconception: MC-adiabatic-is-pv-gamma
+      - text: >-
+          Yes, at least approximately, because the expansion happens rapidly.
+        feedback: >-
+          It is not an approximation that degrades slightly with speed. Free expansion obeys $P_2 V_2 = P_1 V_1$ exactly, while $PV^\gamma = \mathrm{const}$ predicts a final pressure smaller by a factor of $2^{-2/3}$ for a monatomic gas — about $37\%$ off.
+        misconception: MC-adiabatic-is-pv-gamma
+      - text: >-
+          No, because a free expansion is not adiabatic — removing the internal partition breaks the thermal insulation.
+        feedback: >-
+          The outer walls of the box remain perfectly insulated, so no heat crosses the system boundary ($Q = 0$). That is what makes free expansion the decisive counterexample: it is genuinely adiabatic and still violates $PV^\gamma = \mathrm{const}$.
+
+  - id: Q-6.1-micro-free-expansion
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-5]
+    prompt: >-
+      In a microscopic simulation of an ideal gas of elastic hard spheres, the box width is suddenly doubled from $L_x$ to $2L_x$ while every particle's position and velocity is left completely untouched. After the particles spread uniformly across the doubled box, why is the pressure on the walls halved even though no particle changed speed?
+    choices:
+      - text: >-
+          Each wall collision still delivers the same average momentum impulse (same speeds $\implies$ same $T$), but the number density $N/V$ is halved, so half as many particles hit unit wall area per second.
+        correct: true
+        feedback: >-
+          Right. Pressure is the product of impulse per hit (set by particle speeds, hence $T$) and hit rate per unit area (proportional to $N/V$). Widening the box without moving a piston touches no speeds, so $T$ is strictly unchanged while halving $N/V$ halves the hit rate — and therefore halves $P = N\kB T / V$.
+      - text: >-
+          Particles lose kinetic energy as they cross into the newly opened half of the box, lowering both their speed and their collision rate.
+        feedback: >-
+          In an ideal gas there are no forces between particles and the rigid walls are stationary, so every elastic collision conserves kinetic energy identically. No particle slows down.
+        misconception: MC-free-expansion-cools
+      - text: >-
+          Half the particles slow down by $2^{-2/3}$ while filling the empty half, reducing the pressure by $2^{-5/3}$.
+        feedback: >-
+          Nothing slows the particles: without a receding piston to absorb momentum during collisions, particle speeds stay fixed and $P$ drops by $1/2$, not $2^{-5/3}$.
+        misconception: MC-adiabatic-is-pv-gamma
+      - text: >-
+          The pressure actually remains unchanged, because the total kinetic energy of the gas is conserved.
+        feedback: >-
+          Pressure depends on kinetic energy **density** ($P = \tfrac23 U/V$ in 3D, or $U/V$ in 2D), not total kinetic energy $U$ alone. Keeping $U$ fixed while doubling $V$ cuts the pressure in half.
+
+  - id: Q-6.1-real-gas-free-expansion
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-6.1-5]
+    prompt: >-
+      Now repeat the insulated free expansion into vacuum with a **real gas** whose molecules attract one another weakly at long range (a van der Waals gas with $a > 0$, whose internal energy is $U(T, V) = C_V T - a N^2 / V$). When the partition is removed, what happens to the total internal energy $U$ and the temperature $T$?
+    choices:
+      - text: >-
+          $U$ is still unchanged ($Q = 0$, $\Won = 0$), so $T$ **falls**: pulling attracting molecules farther apart raises their potential energy $-a N^2 / V$, which must be paid for out of kinetic energy $C_V T$.
+        correct: true
+        feedback: >-
+          Right. The first law still forces $\Delta U = Q + \Won = 0$ for any gas expanding freely into vacuum. What fails for a real gas is the ideal-gas assumption that $U$ depends on $T$ alone: as $V$ increases, $-a N^2/V$ becomes less negative (potential energy rises), so $C_V T$ must drop by the same amount — the Joule effect.
+      - text: >-
+          Both $U$ and $T$ remain strictly unchanged, because free expansion into vacuum never changes the temperature of any gas.
+        feedback: >-
+          $\Delta U = 0$ holds for every gas, but $\Delta T = 0$ relies on $(\partial U/\partial V)_T = 0$, which holds only for an ideal gas. Real gases with intermolecular attractions cool slightly in a free expansion.
+      - text: >-
+          Both $U$ and $T$ fall, because the expanding gas loses energy doing work against the vacuum.
+        feedback: >-
+          There is still nothing outside the gas to push on, so $\Won = 0$ and $Q = 0$, keeping total internal energy $U$ strictly constant. The cooling comes from an internal trade between kinetic energy and intermolecular potential energy, not from external work.
+        misconception: MC-free-expansion-cools
+      - text: >-
+          $U$ stays unchanged and $T$ **rises**, because increasing $V$ shrinks the magnitude of $a N^2/V$ and releases energy into molecular motion.
+        feedback: >-
+          Check the minus sign: the attractive potential energy is $-a N^2/V < 0$. Increasing $V$ moves $-a N^2/V$ **up** toward zero (it takes energy to pull attracting molecules apart), so kinetic energy $C_V T$ must **decrease** to keep $U$ constant.
