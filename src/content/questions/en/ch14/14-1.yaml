@@ -1,0 +1,814 @@
+# Lesson 14.1 check questions (Module 14: Phase coexistence).
+# 32 questions covering all 7 objectives (OBJ-14.1-1..OBJ-14.1-7, >= 4 each, >= 2 qualitative each),
+# balanced across basic (12), mid (11), and bagrut (9), including all 8 inline lesson checks
+# and >= 2 wrong-choice tags for every misconception in src/content/misconceptions/14-1.yaml.
+# All numbers verified against src/physics/phases.ts and tests/physics/phases.test.ts.
+lang: en
+chapter: 14
+questions:
+  # ---------------------------------------------------------------- OBJ-14.1-1: stability & spinodals
+  - id: Q-14.1-forbidden-segment
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-1]
+    prompt: >-
+      Below its critical temperature, the van der Waals isotherm loops: between two volumes the pressure rises as the volume grows. Which part of the isotherm cannot describe any equilibrium state, and why?
+    choices:
+      - text: >-
+          The segment between the loop's minimum and its maximum, where $(\partial P/\partial v)_T > 0$: a positive slope means negative compressibility, which mechanical stability forbids.
+        correct: true
+        feedback: >-
+          Right. Between the two spinodal points, where $(\partial P/\partial v)_T$ changes sign, any local density fluctuation lowers the pressure where the fluid is denser and grows without bound. Outside those points the slope is negative again and homogeneous states are at least metastable.
+      - text: >-
+          The entire sub-critical isotherm, because real fluids never loop.
+        feedback: >-
+          Real fluids do not loop, yet the steep liquid branch at small $v$ and the dilute gas tail at large $v$ are perfectly valid equilibrium states. Maxwell's construction keeps them and replaces only the middle region with a flat coexistence plateau.
+      - text: >-
+          Only the part of the loop where the pressure drops below zero ($P < 0$).
+        feedback: >-
+          A negative pressure is a liquid stretched under tension — a real metastable state observed in tree sap and capillaries. Mechanical stability forbids a positive slope $(\partial P/\partial v)_T > 0$, regardless of whether $P$ is positive or negative there.
+        misconception: MC-negative-pressure-impossible
+      - text: >-
+          The dilute gas tail at large volume, because the vapour does not obey the ideal-gas law there.
+        feedback: >-
+          Departing from the ideal gas is the whole point of the van der Waals equation and violates no stability law. The gas branch has $(\partial P/\partial v)_T < 0$ and describes the equilibrium vapour at low pressure.
+
+  - id: Q-14.1-spinodal-condition
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-1]
+    prompt: >-
+      What condition locates the two **spinodal points** of a sub-critical van der Waals isotherm, and what happens to them as $T$ rises toward $T_c$?
+    choices:
+      - text: >-
+          $(\partial P/\partial v)_T = 0$, giving the loop's local minimum and local maximum; as $T \to T_c^-$ they move toward each other and coalesce at $v_c = 3b$.
+        correct: true
+        feedback: >-
+          Right. Differentiating $P = \kB T/(v - b) - a/v^2$ gives $\kB T = 2a(v - b)^2/v^3$, whose right-hand side peaks at $v = 3b = v_c$ with value $\kB T_c = 8a/(27b)$. Below $T_c$ there are two roots; at $T_c$ they merge, and above $T_c$ no spinodal exists.
+      - text: >-
+          $P(v, T) = 0$; as $T \to T_c^-$ both roots move to infinite volume.
+        feedback: >-
+          Zero pressure is not a stability boundary — for $\tfrac{27}{32}T_c < T < T_c$ the entire loop sits at positive pressure yet still has two spinodal points where the slope vanishes.
+      - text: >-
+          $(\partial^2 P/\partial v^2)_T = 0$; the two inflection points separate liquid from gas at every $T < T_c$.
+        feedback: >-
+          The condition $(\partial^2 P/\partial v^2)_T = 0$ locates an inflection point inside the unstable segment. Only at the critical point itself do both $(\partial P/\partial v)_T = 0$ and $(\partial^2 P/\partial v^2)_T = 0$ hold together.
+      - text: >-
+          $\mu_\ell(P) = \mu_g(P)$; the two spinodal points are the endpoints of the horizontal coexistence line.
+        feedback: >-
+          Equal chemical potential fixes the **binodal** (coexistence) volumes $v_\ell$ and $v_g$, which lie strictly outside the spinodal points. The spinodals are the inner stability limits where $(\partial P/\partial v)_T = 0$.
+
+  - id: Q-14.1-stretched-liquid-tension
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-1, OBJ-14.1-7]
+    prompt: >-
+      At $T = 0.80\,T_c$ (below $\tfrac{27}{32}T_c$), the liquid branch of a van der Waals isotherm continues smoothly to negative pressure ($P < 0$) before reaching its local minimum. What is the physical status of a state on that negative-pressure segment with $(\partial P/\partial v)_T < 0$?
+    choices:
+      - text: >-
+          It is a mechanically stable (metastable) liquid under tension: its compressibility is positive, and real liquids in capillaries and tree xylem reach negative pressures.
+        correct: true
+        feedback: >-
+          Right. Mechanical stability requires $(\partial P/\partial v)_T \le 0$, not $P > 0$. Cohesive attractions allow a liquid to sustain tension ($P < 0$) until a vapour bubble nucleates or the liquid spinodal is reached.
+      - text: >-
+          It is unphysical because pressure can never be negative in any real fluid.
+        feedback: >-
+          Ideal gases cannot have negative pressure, but cohesive liquids can sustain tension ($P < 0$) as metastable states; tree sap routinely sits at negative pressure.
+        misconception: MC-negative-pressure-impossible
+      - text: >-
+          It is mechanically unstable the moment $P$ crosses zero, even though $(\partial P/\partial v)_T < 0$.
+        feedback: >-
+          Crossing $P = 0$ changes nothing about mechanical stability: the compressibility $\kappa_T = -(1/v)(\partial v/\partial P)_T$ stays positive all the way down to the spinodal minimum where $(\partial P/\partial v)_T = 0$.
+        misconception: MC-negative-pressure-impossible
+      - text: >-
+          It is the true global equilibrium state of the fluid at negative pressure.
+        feedback: >-
+          It is only **metastable**, not the global equilibrium: its chemical potential is higher than that of the vapour phase, so once a bubble nucleates it flashes into vapour.
+
+  - id: Q-14.1-negative-pressure-threshold
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-1]
+    prompt: >-
+      For the van der Waals fluid $P = \kB T/(v - b) - a/v^2$, below what reduced temperature $T/T_c$ does the loop's minimum (the liquid spinodal) dip to negative pressure ($P < 0$)? Give a dimensionless number to three significant figures.
+    answer: 0.844
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Setting both $P = 0$ and $(\partial P/\partial v)_T = 0$ gives $\kB T = a(v - b)/v^2 = 2a(v - b)^2/v^3$, so $v = 2b$ and $\kB T = a/(4b)$. Dividing by $\kB T_c = 8a/(27b)$ yields $T/T_c = 27/32 = 0.84375 \approx 0.844$.
+    wrongFeedback: >-
+      Solve $P = 0$ together with the spinodal condition $\kB T = 2a(v - b)^2/v^3$ to find $v/b$ first, then divide the resulting $\kB T$ by $\kB T_c = 8a/(27b)$.
+    commonWrong:
+      - value: 0.667
+        feedback: >-
+          That is the reduced volume $v/v_c = 2b/(3b) = 2/3$ where the spinodal hits $P = 0$. Substitute $v = 2b$ back into $\kB T = a(v - b)/v^2$ to get $T/T_c = 27/32 = 0.844$.
+      - value: 0.5
+        feedback: >-
+          The threshold is much closer to $T_c$ than $0.5$: solving $P = 0$ and $(\partial P/\partial v)_T = 0$ simultaneously gives $v = 2b$ and $T/T_c = 27/32 = 0.844$.
+
+  # ---------------------------------------------------------------- OBJ-14.1-2: coexistence & Maxwell theorem
+  - id: Q-14.1-what-fixes-line
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      A horizontal line through the van der Waals loop can be drawn at any pressure between the loop's minimum and its maximum. What fixes the one nature draws?
+    choices:
+      - text: >-
+          Equal chemical potentials of the two phases ($\mu_\ell = \mu_g$), which — upon integrating $\mathrm{d}\mu = v\,\mathrm{d}P$ along the isotherm — forces the two lobes cut off by the line to have equal areas.
+        correct: true
+        feedback: >-
+          Right. Two phases exchanging particles equilibrate at equal $\mu$. Integrating $\mathrm{d}\mu = v\,\mathrm{d}P$ from $v_\ell$ to $v_g$ and integrating by parts turns $\mu_g = \mu_\ell$ directly into $\int_{v_\ell}^{v_g} P\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$: equal areas as a theorem.
+      - text: >-
+          The line is placed where the two shaded lobes look equal — a convenient graphical drawing convention.
+        feedback: >-
+          Equal areas is a thermodynamic theorem, not a drawing rule: it is the exact algebraic equivalent of $\mu_\ell = \mu_g$. Any other horizontal height leaves $\mu_\ell \ne \mu_g$ so particles would migrate from one phase to the other.
+        misconception: MC-maxwell-drawing-rule
+      - text: >-
+          The pressure at the loop's maximum, since above it no gas root exists.
+        feedback: >-
+          At the loop's maximum the upper lobe shrinks to zero while the lower lobe keeps all the area, so $\mu_\ell \ne \mu_g$ and the two phases are not in equilibrium.
+      - text: >-
+          The arithmetic midpoint between the loop's minimum and maximum pressures.
+        feedback: >-
+          Nothing physical singles out the midpoint of the two extremes; the saturation pressure depends on the integral of the whole loop shape, not just its peak and trough.
+
+  - id: Q-14.1-coexistence-three-conditions
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      Liquid and vapour of one pure substance coexist in a cylinder fitted with a movable piston in contact with a thermal bath. Which three equalities define their phase equilibrium?
+    choices:
+      - text: >-
+          $T_\ell = T_g$, $P_\ell = P_g$, and $\mu_\ell = \mu_g$.
+        correct: true
+        feedback: >-
+          Right. Thermal contact fixes $T_\ell = T_g$, mechanical contact fixes $P_\ell = P_g$, and particle exchange between the phases fixes $\mu_\ell = \mu_g$ (equivalently minimizing the total Gibbs free energy $G = N_\ell\mu_\ell + N_g\mu_g$).
+      - text: >-
+          $T_\ell = T_g$, $P_\ell = P_g$, and $v_\ell = v_g$.
+        feedback: >-
+          Coexisting liquid and vapour have very different volumes per particle ($v_\ell \ll v_g$ below $T_c$); $v_\ell = v_g$ happens only at the critical point where the two phases become indistinguishable.
+      - text: >-
+          $T_\ell = T_g$, $P_\ell = P_g$, and $s_\ell = s_g$.
+        feedback: >-
+          Vapour has much higher entropy per particle than liquid ($s_g > s_\ell$), which is why vaporization absorbs positive latent heat $L = T(s_g - s_\ell) > 0$.
+      - text: >-
+          $T_\ell = T_g$, $P_\ell = P_g$, and $N_\ell = N_g$.
+        feedback: >-
+          Coexistence puts no constraint on the split $N_\ell / N_g$: any proportion from almost pure liquid to almost pure vapour is in equilibrium along the flat coexistence line.
+
+  - id: Q-14.1-mu-p-crossing
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      Along a sub-critical van der Waals isotherm, plotting chemical potential $\mu(v)$ against pressure $P(v)$ produces a swallowtail loop with two sharp cusps and one self-crossing. What do the self-crossing and the two cusps represent?
+    choices:
+      - text: >-
+          The self-crossing sits at $P = P_{\mathrm{sat}}$ where $\mu_\ell = \mu_g$, and the two cusps are the two spinodal points where $\mathrm{d}P = 0$ and $\mathrm{d}\mu = v\,\mathrm{d}P = 0$.
+        correct: true
+        feedback: >-
+          Right. Because $\mathrm{d}\mu/\mathrm{d}P = v > 0$, the curve reverses direction in both $P$ and $\mu$ at the two spinodal points (forming cusps), and the lower liquid and gas branches cross at the unique pressure $P_{\mathrm{sat}}$ where $\mu_\ell = \mu_g$.
+      - text: >-
+          The self-crossing is a graphical artifact of the equal-area drawing rule with no direct link to chemical potential.
+        feedback: >-
+          The self-crossing is literally $\mu_\ell(P) = \mu_g(P)$ — bisecting $\mu_\ell - \mu_g = 0$ directly returns the exact same $P_{\mathrm{sat}}$ as bisecting the equal-area residual.
+        misconception: MC-maxwell-drawing-rule
+      - text: >-
+          The two cusps are the boiling point and the critical point, and the self-crossing is the triple point.
+        feedback: >-
+          All points on this plot lie on one single isotherm at fixed $T < T_c$: neither $T_c$ nor a solid triple point appears on a sub-critical van der Waals isotherm.
+      - text: >-
+          The upper branch connecting the two cusps represents the stable mixture of liquid and vapour.
+        feedback: >-
+          The upper branch connecting the two cusps is the mechanically unstable segment $(\partial P/\partial v)_T > 0$ and has the **highest** chemical potential; equilibrium follows the lowest available $\mu$ at every $P$.
+
+  - id: Q-14.1-lobe-direction-above-psat
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      On a sub-critical van der Waals isotherm, a horizontal trial line is drawn at a pressure $P$ slightly **above** $P_{\mathrm{sat}}$ (still below the loop maximum). How do the two lobe areas and the chemical potentials of the outer liquid and gas roots compare?
+    choices:
+      - text: >-
+          The lower lobe is larger than the upper lobe, and $\mu_\ell < \mu_g$, so the liquid is the stable phase.
+        correct: true
+        feedback: >-
+          Right. Raising $P$ expands the lower lobe and shrinks the upper one. Since $\mu_g - \mu_\ell = P(v_g - v_\ell) - \int_{v_\ell}^{v_g} P\,\mathrm{d}v$ equals the lower-lobe area minus the upper-lobe area, $\mu_g - \mu_\ell > 0$, so the liquid has the lower chemical potential and wins at $P > P_{\mathrm{sat}}$.
+      - text: >-
+          The upper lobe is larger than the lower lobe, and $\mu_g < \mu_\ell$, so the vapour is the stable phase.
+        feedback: >-
+          Raising a horizontal line through the loop cuts off **less** of the upper peak and **more** of the lower trough — and at higher pressure ($P > P_{\mathrm{sat}}$) the denser liquid phase must be favoured, not the vapour.
+      - text: >-
+          The lower lobe is larger than the upper lobe, yet $\mu_\ell = \mu_g$ still holds because both roots share the same $P$ and $T$.
+        feedback: >-
+          Sharing $T$ and $P$ does not make $\mu_\ell$ equal to $\mu_g$: the nonzero area difference equals $\mu_g - \mu_\ell > 0$ directly.
+      - text: >-
+          Both lobes are equal at every pressure between the two spinodals, so $P_{\mathrm{sat}}$ must be chosen from another law.
+        feedback: >-
+          The area difference is strictly monotonic in $P$ across the loop, so it vanishes at one unique pressure $P_{\mathrm{sat}}$.
+
+  - id: Q-14.1-maxwell-by-parts-step
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-2]
+    prompt: >-
+      In deriving Maxwell's equal-area theorem from $\mu_g - \mu_\ell = \int_{v_\ell}^{v_g} v\,\mathrm{d}P = 0$, the integral runs right across the forbidden unstable segment of the van der Waals loop. Why is that derivation mathematically valid?
+    choices:
+      - text: >-
+          Because the model defines a smooth state function $\mu(v, T)$ on all $v > b$ obeying $(\partial\mu/\partial v)_T = v(\partial P/\partial v)_T$, so the integral of $\mathrm{d}\mu$ depends only on the endpoints $v_\ell$ and $v_g$, not on the stability of intermediate points.
+        correct: true
+        feedback: >-
+          Right. By the fundamental theorem of calculus, $\int_{v_\ell}^{v_g} (\partial\mu/\partial v)_T\,\mathrm{d}v = \mu(v_g, T) - \mu(v_\ell, T)$ holds identically for the analytic model curve; integrating by parts then converts $\mu_g = \mu_\ell$ into equal areas with no approximation.
+      - text: >-
+          It is not strictly valid; equal areas is only an empirical drawing rule that happens to approximate $\mu_\ell = \mu_g$.
+        feedback: >-
+          The derivation is an exact mathematical identity of the van der Waals free energy — solving equal areas and solving $\mu_\ell = \mu_g$ directly agree to better than $10^{-12}$.
+        misconception: MC-maxwell-drawing-rule
+      - text: >-
+          Because the fluid actually passes rapidly through the unstable segment during slow compression, making it a physical path.
+        feedback: >-
+          In equilibrium compression the fluid splits into two phases along the flat line and never visits the unstable homogeneous segment; the integral is a mathematical bridge between the two endpoints of the model's analytic free energy.
+      - text: >-
+          Because the work $\int P\,\mathrm{d}v$ is zero along the unstable segment, so that segment drops out of the integral.
+        feedback: >-
+          The integral $\int P\,\mathrm{d}v$ is certainly nonzero on the unstable segment — in fact it forms half of the boundary of both equal-area lobes.
+
+  # ---------------------------------------------------------------- OBJ-14.1-3: coexistence state & lever rule
+  - id: Q-14.1-lever-rule-numeric
+    type: numeric
+    level: basic
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      At some temperature, a fluid's coexisting molar volumes are $v_\ell = 0.080\,\mathrm{L/mol}$ and $v_g = 0.270\,\mathrm{L/mol}$. A cylinder holds the fluid at an average molar volume of $v = 0.150\,\mathrm{L/mol}$. What fraction of the molecules is vapour?
+    answer: 0.368
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      By the lever rule, $x_g = (v - v_\ell)/(v_g - v_\ell) = (0.150 - 0.080)/(0.270 - 0.080) = 0.070/0.190 = 0.368$ (and $x_\ell = 1 - 0.368 = 0.632$).
+    wrongFeedback: >-
+      Use the lever rule $x_g = (v - v_\ell)/(v_g - v_\ell)$: the vapour fraction grows from $0$ at $v = v_\ell$ to $1$ at $v = v_g$.
+    commonWrong:
+      - value: 0.632
+        feedback: >-
+          That is the **liquid** fraction $x_\ell = (v_g - v)/(v_g - v_\ell) = 0.632$. The vapour fraction is $x_g = 1 - 0.632 = 0.368$.
+      - value: 0.556
+        feedback: >-
+          You divided $v$ by $v_g$ ($0.150/0.270 = 0.556$) instead of subtracting $v_\ell$ from both numerator and denominator: $(0.150 - 0.080)/(0.270 - 0.080) = 0.368$.
+
+  - id: Q-14.1-lever-halfway-volume
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      A fluid well below $T_c$ (where $v_g \gg v_\ell$) sits at the exact midpoint of its flat coexistence line, $v = \tfrac{1}{2}(v_\ell + v_g)$, so the lever rule gives $x_\ell = x_g = \tfrac{1}{2}$. What do you see inside the cylinder?
+    choices:
+      - text: >-
+          Half of the molecules are liquid and half are vapour, so because $v_\ell \ll v_g$, the liquid forms a thin layer at the bottom occupying much less than half the cylinder's volume.
+        correct: true
+        feedback: >-
+          Right. The lever rule gives **molecule** (or mole) fractions, not volume fractions. The liquid takes only the volume fraction $x_\ell v_\ell / v = v_\ell / (v_\ell + v_g) \ll \tfrac{1}{2}$, leaving most of the space filled with vapour.
+      - text: >-
+          Liquid fills the bottom half of the cylinder's volume and vapour fills the top half.
+        feedback: >-
+          The lever rule gives particle fractions $x_\ell = x_g = \tfrac{1}{2}$, not volume fractions. Because each liquid molecule takes far less room than a vapour molecule ($v_\ell \ll v_g$), half the molecules as liquid occupy only a small fraction of the cylinder's height.
+        misconception: MC-lever-volume-fraction
+      - text: >-
+          Liquid fills most of the cylinder's volume because the liquid is denser than the vapour at $x_\ell = \tfrac{1}{2}$.
+        feedback: >-
+          Higher density means **smaller** volume per molecule ($v_\ell \ll v_g$), so equal numbers of molecules give the liquid a much smaller share of the cylinder's volume, not a larger one.
+        misconception: MC-lever-volume-fraction
+      - text: >-
+          A uniform homogeneous fluid in which every molecule is half-evaporated at molar volume $\tfrac{1}{2}(v_\ell + v_g)$.
+        feedback: >-
+          Nothing inside the coexistence dome is half-evaporated: every molecule belongs either to the dense liquid phase (at $v_\ell$) or to the dilute vapour phase (at $v_g$).
+
+  - id: Q-14.1-volume-fraction-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      A coexisting fluid has $v_\ell = 0.050\,\mathrm{L/mol}$ and $v_g = 0.450\,\mathrm{L/mol}$. A cylinder holds the mixture at the exact midpoint $v = 0.250\,\mathrm{L/mol}$, so $x_\ell = x_g = 0.500$. What fraction of the cylinder's **volume** is occupied by the liquid phase?
+    answer: 0.1
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Per mole of fluid, the liquid occupies $x_\ell v_\ell = 0.500 \times 0.050 = 0.025\,\mathrm{L/mol}$, which is $0.025 / 0.250 = 0.10$ ($10\%$) of the cylinder's volume — even though $50\%$ of the molecules are liquid.
+    wrongFeedback: >-
+      Convert the particle fraction $x_\ell$ into a volume fraction via $\phi_\ell = x_\ell v_\ell / v$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $0.50$ is the **molecule** fraction $x_\ell$, not the volume fraction. Multiplying by $v_\ell/v = 0.050/0.250 = 0.20$ gives a liquid volume fraction of only $0.10$.
+        misconception: MC-lever-volume-fraction
+      - value: 0.9
+        feedback: >-
+          $0.90$ is the **vapour** volume fraction $x_g v_g / v = (0.500 \times 0.450)/0.250$. The liquid occupies the remaining $1 - 0.90 = 0.10$.
+
+  - id: Q-14.1-co2-cylinder-vapour-fraction
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-3]
+    prompt: >-
+      A rigid $2.00\,\mathrm{L}$ cylinder holds $10.0\,\mathrm{mol}$ of $\mathrm{CO}_2$ at $280\,\mathrm{K}$. Using the measured coexisting molar volumes at $280\,\mathrm{K}$ ($v_\ell = 0.0498\,\mathrm{L/mol}$ and $v_g = 0.3615\,\mathrm{L/mol}$), compute the fraction of molecules in the vapour phase.
+    answer: 0.482
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      The average molar volume is $v = 2.00/10.0 = 0.200\,\mathrm{L/mol}$, so $x_g = (0.200 - 0.0498)/(0.3615 - 0.0498) = 0.1502/0.3117 = 0.482$.
+    wrongFeedback: >-
+      First find the average molar volume $v = V/n = 0.200\,\mathrm{L/mol}$, then apply $x_g = (v - v_\ell)/(v_g - v_\ell)$.
+    commonWrong:
+      - value: 0.518
+        feedback: >-
+          That is the liquid fraction $x_\ell = (v_g - v)/(v_g - v_\ell) = 0.518$; the vapour fraction is $1 - 0.518 = 0.482$.
+      - value: 0.553
+        feedback: >-
+          You computed $v/v_g = 0.200/0.3615$ instead of $(v - v_\ell)/(v_g - v_\ell) = 0.482$.
+
+  - id: Q-14.1-corresponding-states-coexistence
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-3, OBJ-14.1-2]
+    prompt: >-
+      Nitrogen ($T_c = 126.2\,\mathrm{K}$, $P_c = 3.40\,\mathrm{MPa}$) and carbon dioxide ($T_c = 304.1\,\mathrm{K}$, $P_c = 7.38\,\mathrm{MPa}$) have very different critical constants. Within the van der Waals model, how do their reduced coexistence curves $P_{\mathrm{sat}}/P_c$ versus $T/T_c$ compare?
+    choices:
+      - text: >-
+          They are identical for all $T/T_c < 1$, because rewriting the equation of state and the equal-area condition in reduced variables $(P_r, v_r, T_r)$ eliminates $a$ and $b$ completely.
+        correct: true
+        feedback: >-
+          Right. Both $P_r(v_r, T_r) = 8T_r/(3v_r - 1) - 3/v_r^2$ and $\int_{v_{\ell,r}}^{v_{g,r}} P_r\,\mathrm{d}v_r = P_{\mathrm{sat},r}(v_{g,r} - v_{\ell,r})$ are parameter-free, so the model predicts one universal reduced boiling curve for every substance.
+      - text: >-
+          Carbon dioxide sits higher in $P_{\mathrm{sat}}/P_c$ at every $T/T_c$ because its attraction parameter $a$ is larger.
+        feedback: >-
+          Both $a$ and $b$ scale out completely when $P$, $v$, and $T$ are measured in units of $P_c$, $v_c$, and $T_c$; larger $a$ raises $T_c$ and $P_c$ without changing the reduced curve.
+      - text: >-
+          They agree only at $T/T_c = 1$ and diverge everywhere below $T_c$ because Maxwell's construction depends on $b$.
+        feedback: >-
+          The reduced equal-area condition has no $b$ in it at all; solving the reduced curve for $\mathrm{CO}_2$, $\mathrm{N}_2$, and water gives the exact same $P_{\mathrm{sat}}/P_c$ to machine precision.
+      - text: >-
+          They are identical only if the two molecules have the same molar mass.
+        feedback: >-
+          Molar mass does not enter the van der Waals equation of state or the volume-dependent part of $\mu(v, T)$, so it has no effect on $P_{\mathrm{sat}}(T)$.
+
+  # ---------------------------------------------------------------- OBJ-14.1-4: Clausius-Clapeyron & boiling shifts
+  - id: Q-14.1-mountain-boiling
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      Water is brought to a boil in an open pan on a mountain $3000\,\mathrm{m}$ high, where the air pressure is about $0.70\,\mathrm{atm}$. At what temperature does it boil?
+    choices:
+      - text: >-
+          Below $100\,{}^\circ\mathrm{C}$ — at about $90\,{}^\circ\mathrm{C}$ — because water boils where $P_{\mathrm{sat}}(T)$ matches the ambient pressure, and $P_{\mathrm{sat}}$ reaches $0.70\,\mathrm{atm}$ near $363\,\mathrm{K}$.
+        correct: true
+        feedback: >-
+          Right. Because $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v) > 0$, lower external pressure intersects the saturation curve at a lower temperature: about $90\,{}^\circ\mathrm{C}$ at $0.70\,\mathrm{atm}$ and $71\,{}^\circ\mathrm{C}$ atop Mount Everest ($0.33\,\mathrm{atm}$).
+      - text: >-
+          At exactly $100\,{}^\circ\mathrm{C}$ — altitude is irrelevant because $100\,{}^\circ\mathrm{C}$ is an intrinsic property of water.
+        feedback: >-
+          $100\,{}^\circ\mathrm{C}$ is not written on the water molecule: it is merely the temperature where water's saturation pressure happens to equal $1\,\mathrm{atm}$. At $0.70\,\mathrm{atm}$ the same curve is crossed at about $90\,{}^\circ\mathrm{C}$.
+        misconception: MC-boiling-fixed-temperature
+      - text: >-
+          Above $100\,{}^\circ\mathrm{C}$, because thinner mountain air carries heat away from the pan more slowly.
+        feedback: >-
+          Heat loss to the air affects how much burner power is needed, not the equilibrium boiling temperature, which is fixed strictly by $P_{\mathrm{sat}}(T) = P_{\mathrm{ext}}$.
+      - text: >-
+          It cannot boil at all, because $0.70\,\mathrm{atm}$ is below water's triple-point pressure.
+        feedback: >-
+          Water's triple-point pressure is only $611.657\,\mathrm{Pa}$ ($\approx 0.006\,\mathrm{atm}$); $0.70\,\mathrm{atm}$ is more than a hundred times higher, well inside the liquid–vapour regime.
+
+  - id: Q-14.1-pressure-cooker-why
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      Why does a sealed pressure cooker operating at $2.0\,\mathrm{atm}$ cook beans and rice much faster than an open pot at $1.0\,\mathrm{atm}$?
+    choices:
+      - text: >-
+          Because $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T > 0$, doubling the pressure raises the temperature where $P_{\mathrm{sat}}(T) = P$ to about $121\,{}^\circ\mathrm{C}$, so cooking reactions run in hotter water.
+        correct: true
+        feedback: >-
+          Right. Moving up the vaporization curve from $1\,\mathrm{atm}$ to $2\,\mathrm{atm}$ shifts the boiling point from $373.15\,\mathrm{K}$ to about $394\,\mathrm{K}$ ($121\,{}^\circ\mathrm{C}$), speeding up cooking dramatically.
+      - text: >-
+          The water still boils at $100\,{}^\circ\mathrm{C}$, but the extra mechanical pressure squeezes heat into the food faster.
+        feedback: >-
+          Boiling is not pinned at $100\,{}^\circ\mathrm{C}$: at $2\,\mathrm{atm}$ water does not boil until $121\,{}^\circ\mathrm{C}$, and the higher temperature is what accelerates cooking.
+        misconception: MC-boiling-fixed-temperature
+      - text: >-
+          Higher pressure reduces water's latent heat to zero so all burner power warms the food directly.
+        feedback: >-
+          Water's latent heat falls to zero only at the critical point ($22.06\,\mathrm{MPa} \approx 218\,\mathrm{atm}$); at $2\,\mathrm{atm}$ it is still nearly $40\,\mathrm{kJ/mol}$.
+      - text: >-
+          Higher pressure lowers the boiling point so the water starts boiling much sooner after the burner is lit.
+        feedback: >-
+          Since $L > 0$ and $v_g > v_\ell$, Clausius–Clapeyron gives $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T > 0$: higher pressure **raises** the boiling point, never lowers it.
+
+  - id: Q-14.1-boiling-half-atm-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      Water boils at $T_1 = 373.15\,\mathrm{K}$ at $P_1 = 1.00\,\mathrm{atm}$ with $L = 40.7\,\mathrm{kJ/mol}$. Using the integrated Clausius–Clapeyron relation with $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, estimate its boiling temperature in kelvin at $P_2 = 0.50\,\mathrm{atm}$.
+    answer: 354.4
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      From $1/T_2 = 1/T_1 - (R/L)\ln(P_2/P_1) = 1/373.15 + (8.3145/40700)\ln 2 = 2.8215 \times 10^{-3}\,\mathrm{K}^{-1}$, we get $T_2 = 354.4\,\mathrm{K}$ ($81.3\,{}^\circ\mathrm{C}$).
+    wrongFeedback: >-
+      Solve $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$ for $T_2$ using $L = 40700\,\mathrm{J/mol}$ and $\ln(0.50) = -0.6931$.
+    commonWrong:
+      - value: 394.0
+        feedback: >-
+          Check the sign of $\ln(0.50) = -\ln 2$: $394.0\,\mathrm{K}$ is the boiling point at $2.00\,\mathrm{atm}$, whereas lowering the pressure to $0.50\,\mathrm{atm}$ lowers the boiling point to $354.4\,\mathrm{K}$.
+      - value: 373.15
+        feedback: >-
+          Boiling is not fixed at $373.15\,\mathrm{K}$: halving the pressure shifts the boiling temperature down along the saturation curve to $354.4\,\mathrm{K}$.
+        misconception: MC-boiling-fixed-temperature
+
+  - id: Q-14.1-ice-melting-slope-sign
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      Unlike almost every other substance, the solid–liquid melting curve of water in the $P$–$T$ plane leans slightly to the **left** ($\mathrm{d}P/\mathrm{d}T < 0$). What does the Clausius–Clapeyron equation identify as the direct cause of this negative slope?
+    choices:
+      - text: >-
+          Liquid water is denser than ice ($v_\ell < v_s$, so $\Delta v = v_\ell - v_s < 0$) while melting absorbs heat ($L_{\mathrm{fus}} > 0$), making $\mathrm{d}P/\mathrm{d}T = L_{\mathrm{fus}}/(T\,\Delta v) < 0$.
+        correct: true
+        feedback: >-
+          Right. Melting always requires positive latent heat ($s_\ell > s_s$), so the sign of $\mathrm{d}P/\mathrm{d}T$ matches the sign of $\Delta v = v_\ell - v_s$. Because ice expands when freezing, $\Delta v < 0$ on melting and raising pressure lowers the melting point by $0.0074\,\mathrm{K/bar}$.
+      - text: >-
+          Melting ice releases heat ($L_{\mathrm{fus}} < 0$) while its volume increases ($\Delta v > 0$).
+        feedback: >-
+          Melting ice **absorbs** heat ($L_{\mathrm{fus}} = +6.01\,\mathrm{kJ/mol} > 0$, which is why ice cools a drink); the minus sign comes from $\Delta v = v_\ell - v_s < 0$.
+      - text: >-
+          Water vapour is not an ideal gas near $0\,{}^\circ\mathrm{C}$, which reverses the sign of the slope.
+        feedback: >-
+          The melting curve separates solid and liquid — vapour is not involved at all, and the exact Clausius–Clapeyron equation $\mathrm{d}P/\mathrm{d}T = L/(T\,\Delta v)$ needs no ideal-gas assumption.
+      - text: >-
+          Solid ice has higher entropy per molecule than liquid water ($s_s > s_\ell$).
+        feedback: >-
+          Crystalline ice is more ordered than liquid water, so $s_\ell > s_s$ and $L_{\mathrm{fus}} = T(s_\ell - s_s) > 0$.
+
+  - id: Q-14.1-water-cc-slope-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-4]
+    prompt: >-
+      At $T = 373.15\,\mathrm{K}$ and $P_{\mathrm{sat}} = 101.325\,\mathrm{kPa}$, water's molar latent heat of vaporization is $L = 40.66\,\mathrm{kJ/mol}$. Approximating the vapour as an ideal gas ($v_g \approx RT/P_{\mathrm{sat}} \gg v_\ell$) with $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, compute the local slope $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T$ in $\mathrm{kPa/K}$.
+    answer: 3.56
+    unit: kPa/K
+    tolerance: 0.02
+    correctFeedback: >-
+      $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T \approx L P_{\mathrm{sat}}/(R T^2) = (40660 \times 101.325)/(8.3145 \times 373.15^2) = 3.56\,\mathrm{kPa/K}$ (just over $3.5\%$ pressure increase per kelvin near $100\,{}^\circ\mathrm{C}$).
+    wrongFeedback: >-
+      Substitute $v_g - v_\ell \approx RT/P_{\mathrm{sat}}$ into Clausius–Clapeyron to get $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T \approx L P_{\mathrm{sat}}/(R T^2)$, keeping $L$ in $\mathrm{J/mol}$.
+    commonWrong:
+      - value: 0.00356
+        feedback: >-
+          Watch the units of $L$ and $R$: convert $L = 40.66\,\mathrm{kJ/mol}$ to $40660\,\mathrm{J/mol}$ so it matches $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, giving $3.56\,\mathrm{kPa/K}$.
+      - value: 1328
+        feedback: >-
+          You divided by $RT$ instead of $RT^2$: one factor of $T$ comes from $L/(T\Delta v)$ and a second factor of $T$ comes from $v_g = RT/P_{\mathrm{sat}}$.
+
+  # ---------------------------------------------------------------- OBJ-14.1-5: latent heat & water fit
+  - id: Q-14.1-two-pressures-l-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-4, OBJ-14.1-5]
+    prompt: >-
+      Water's saturation pressure is $70.18\,\mathrm{kPa}$ at $363.15\,\mathrm{K}$ and $101.42\,\mathrm{kPa}$ at $373.15\,\mathrm{K}$. Treating the vapour as ideal ($v_\ell \ll v_g$) and $L$ as constant over this interval, estimate the molar latent heat of vaporization $L$ in $\mathrm{kJ/mol}$ ($R = 8.3145\,\mathrm{J/(mol\cdot K)}$).
+    answer: 41.5
+    unit: kJ/mol
+    tolerance: 0.02
+    correctFeedback: >-
+      $L = R\ln(P_2/P_1)/(1/T_1 - 1/T_2) = 8.3145 \times \ln(101.42/70.18)/(1/363.15 - 1/373.15) = 8.3145 \times 0.3682 / (7.380 \times 10^{-5}) = 41.5\,\mathrm{kJ/mol}$ (about $2\%$ above the $40.66\,\mathrm{kJ/mol}$ tabulated value at $100\,{}^\circ\mathrm{C}$ due to non-ideal vapour and the $10\,\mathrm{K}$ average).
+    wrongFeedback: >-
+      Invert $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$ for $L$ and divide by $1000$ to express the result in $\mathrm{kJ/mol}$.
+    commonWrong:
+      - value: 0.0415
+        feedback: >-
+          That is off by a factor of $10^3$: $L = 41485\,\mathrm{J/mol} = 41.5\,\mathrm{kJ/mol}$.
+      - value: 4.99
+        feedback: >-
+          You computed $\ln(P_2/P_1)/(1/T_1 - 1/T_2) = 4990\,\mathrm{K}$ without multiplying by $R = 8.3145\,\mathrm{J/(mol\cdot K)}$.
+
+  - id: Q-14.1-kettle-burner
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      A kettle is at a rolling boil at atmospheric pressure, with a thermometer in the water. The burner is turned up to deliver twice the heat per second. What does the thermometer do over the next minute (while liquid water remains)?
+    choices:
+      - text: >-
+          It stays fixed at the boiling point: the water boils twice as fast, and the extra heat goes into the latent heat $L = T(s_g - s_\ell)$ of converting liquid to vapour.
+        correct: true
+        feedback: >-
+          Right. At fixed ambient pressure ($F = 1 - 2 + 2 = 1$), liquid and vapour coexist at one temperature only. Doubling the heat input doubles the boiling rate while the temperature stays flat until all liquid has boiled away.
+      - text: >-
+          It climbs steadily, just more slowly than it did before the water began to boil.
+        feedback: >-
+          Added heat does not raise temperature during fixed-pressure boiling: the energy goes into the entropy jump $L = T(s_g - s_\ell)$ between phases, not into raising $T$.
+        misconception: MC-boiling-heat-raises-t
+      - text: >-
+          It climbs twice as fast as before because the heat flow into the kettle doubled.
+        feedback: >-
+          Doubling the burner doubles the warming rate only in a single phase ($F = 2$). Once boiling starts at fixed $P$, $T$ is pinned at the coexistence curve and only the evaporation rate doubles.
+        misconception: MC-boiling-heat-raises-t
+      - text: >-
+          It drops slightly because faster evaporation cools the boiling water.
+        feedback: >-
+          Evaporative cooling lowers the temperature of a liquid below its boiling point exposed to unsaturated air; a kettle at a rolling boil sits pinned on $P_{\mathrm{sat}}(T) = P_{\mathrm{atm}}$.
+
+  - id: Q-14.1-vdw-latent-heat-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      For the van der Waals fluid, the entropy route gives $L = \kB T\ln[(v_g - b)/(v_\ell - b)]$. At $280\,\mathrm{K}$ for $\mathrm{CO}_2$, $v_\ell - b = 0.0383\,\mathrm{L/mol}$ and $v_g - b = 0.2244\,\mathrm{L/mol}$. Find the dimensionless ratio $L/(\kB T)$ per molecule.
+    answer: 1.77
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $L/(\kB T) = \ln(0.2244/0.0383) = \ln(5.86) = 1.77$: at one temperature, the two van der Waals phases differ in entropy solely through their free volumes $v - b$.
+    wrongFeedback: >-
+      Take the natural logarithm of the free-volume ratio $(v_g - b)/(v_\ell - b)$.
+    commonWrong:
+      - value: 0.768
+        feedback: >-
+          You used base-$10$ logarithm $\log_{10}(5.86) = 0.768$ instead of the natural logarithm $\ln(5.86) = 1.77$.
+      - value: 5.86
+        feedback: >-
+          $5.86$ is the free-volume ratio $(v_g - b)/(v_\ell - b)$ before taking its natural logarithm: $\ln(5.86) = 1.77$.
+
+  - id: Q-14.1-boiling-energy-budget
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      According to the first law along the coexistence plateau, $L = \Delta u + P_{\mathrm{sat}}\Delta v$. As a burner heats an open pot of boiling water at fixed atmospheric pressure, where does the supplied energy go?
+    choices:
+      - text: >-
+          Into raising the intermolecular potential energy as molecules escape liquid bonds ($\Delta u$) and doing expansion work against the atmosphere ($P_{\mathrm{sat}}\Delta v$), all at constant temperature.
+        correct: true
+        feedback: >-
+          Right. At constant $T$ and $P_{\mathrm{sat}}$, average molecular kinetic energy does not rise: every joule pays either to pull molecules apart ($\Delta u$) or to push the atmosphere back by $\Delta v$.
+      - text: >-
+          Part goes into raising the molecular kinetic energy (and temperature) of the liquid water, and the rest drives vaporization.
+        feedback: >-
+          Temperature stays constant during boiling at fixed pressure, so mean kinetic energy does not increase; all the heat goes into potential energy $\Delta u$ and expansion work $P_{\mathrm{sat}}\Delta v$.
+        misconception: MC-boiling-heat-raises-t
+      - text: >-
+          Entirely into expansion work $P_{\mathrm{sat}}\Delta v$, because $\Delta u = 0$ at constant temperature for every substance.
+        feedback: >-
+          $\Delta u = 0$ at constant $T$ holds only for an ideal gas. In a real or van der Waals liquid, pulling attracting molecules apart accounts for most of $L$ (about $76\%$ in van der Waals $\mathrm{CO}_2$ at $280\,\mathrm{K}$ and over $90\%$ in water at $100\,{}^\circ\mathrm{C}$).
+      - text: >-
+          Entirely into $\Delta u$, because the flat coexistence line has constant pressure and therefore zero work.
+        feedback: >-
+          Constant pressure does not mean zero work: the volume jumps enormously from $v_\ell$ to $v_g$, so the work done on the surroundings is $P_{\mathrm{sat}}(v_g - v_\ell) > 0$.
+
+  - id: Q-14.1-water-fit-curved-residuals
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-5]
+    prompt: >-
+      An unweighted linear fit of $\ln P_{\mathrm{sat}}$ against $1/T$ for water across $275$–$425\,\mathrm{K}$ returns $L = 42.49 \pm 0.13\,\mathrm{kJ/mol}$, whereas the tabulated value at $100\,{}^\circ\mathrm{C}$ is $40.66\,\mathrm{kJ/mol}$ — $14$ standard errors away — and the residuals form a smooth arch rather than random scatter. What does this audit show?
+    choices:
+      - text: >-
+          Water's true $L(T)$ decreases with $T$ (from $45.0$ at $0\,{}^\circ\mathrm{C}$ to $40.7\,\mathrm{kJ/mol}$ at $100\,{}^\circ\mathrm{C}$), so the straight-line model is systematically biased; the OLS error bar measures scatter around the line, not that bias.
+        correct: true
+        feedback: >-
+          Right. Curved residuals are the unmistakable fingerprint of a violated model assumption (here constant $L$). Narrowing the window to $345$–$405\,\mathrm{K}$ drops $L$ to $41.32 \pm 0.08\,\mathrm{kJ/mol}$, leaving only the $\sim 1.6\%$ bias from ideal-vapour compressibility and neglected $v_\ell$.
+      - text: >-
+          The published IAPWS-95 water table contains measurement errors at both ends of the range.
+        feedback: >-
+          The IAPWS-95 vapour-pressure data are accurate to parts in $10^4$; the $0.07$ arch in $\ln P$ comes from forcing a constant-$L$ straight line onto a curve whose true slope $-L(T)/R$ flattens with rising $T$.
+      - text: >-
+          Including more data points from $275$ to $425\,\mathrm{K}$ always makes the estimate closer to $L(100\,{}^\circ\mathrm{C})$ than a narrow window around $100\,{}^\circ\mathrm{C}$.
+        feedback: >-
+          More points shrink the statistical standard error while pulling the fitted slope toward the average $L$ across the whole temperature span — moving it **away** from $L(100\,{}^\circ\mathrm{C})$.
+      - text: >-
+          The exact Clausius–Clapeyron equation $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$ fails for water because of hydrogen bonding.
+        feedback: >-
+          The exact Clausius–Clapeyron theorem holds for every substance, hydrogen-bonded or not. Only the **integrated straight-line approximation** (constant $L$, ideal vapour, $v_\ell \ll v_g$) introduces the systematic curvature.
+
+  # ---------------------------------------------------------------- OBJ-14.1-6: Gibbs phase rule
+  - id: Q-14.1-triple-point-freedoms
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-6]
+    prompt: >-
+      How many intensive variables can be varied independently while ice, liquid water, and water vapour coexist in equilibrium in a sealed cell?
+    choices:
+      - text: >-
+          None — $F = C - P + 2 = 1 - 3 + 2 = 0$; the triple point is a single invariant point at $273.16\,\mathrm{K}$ and $611.657\,\mathrm{Pa}$.
+        correct: true
+        feedback: >-
+          Right. Three phases of one component impose two independent $\mu$-equality equations ($\mu_s = \mu_\ell = \mu_g$) on the two intensive variables $T$ and $P$, leaving zero freedoms. That reproducibility is why water's triple point defined the kelvin until 2019.
+      - text: >-
+          One — you can still slide along the melting curve while keeping all three phases present.
+        feedback: >-
+          Sliding along the melting curve keeps only two phases (ice and liquid, $F = 1$). Requiring vapour to coexist as a third phase adds $\mu_g = \mu_\ell$, pinning the state to a single point.
+      - text: >-
+          Two — temperature and pressure can always be chosen independently.
+        feedback: >-
+          $F = 2$ applies to a **single** phase (an area of the $P$–$T$ diagram). Each additional coexisting phase removes one degree of freedom.
+      - text: >-
+          Three — one degree of freedom for each phase present.
+        feedback: >-
+          Adding coexisting phases adds constraints rather than freedoms. For $C = 1$, the maximum is $F = 2$ (for $P = 1$).
+
+  - id: Q-14.1-salt-water-freedoms-numeric
+    type: numeric
+    level: basic
+    objectives: [OBJ-14.1-6]
+    prompt: >-
+      Use the Gibbs phase rule $F = C - P + 2$ to compute the number of intensive degrees of freedom $F$ for a liquid salt-water solution ($C = 2$ components: water and salt) coexisting in equilibrium with pure water vapour ($P = 2$ phases total).
+    answer: 2
+    unit: '1'
+    tolerance: 0.01
+    correctFeedback: >-
+      $F = C - P + 2 = 2 - 2 + 2 = 2$. Fixing the external pressure leaves one freedom — the salt concentration — which is why salt water's boiling temperature shifts upward as you add salt.
+    wrongFeedback: >-
+      Plug $C = 2$ components and $P = 2$ coexisting phases into $F = C - P + 2$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $F = 1$ is for **pure** water ($C = 1$, $P = 2$). Adding salt makes $C = 2$, so $F = 2 - 2 + 2 = 2$.
+      - value: 0
+        feedback: >-
+          There are only $P = 2$ phases (liquid solution and vapour), not three, and $C = 2$ components, giving $F = 2 - 2 + 2 = 2$.
+
+  - id: Q-14.1-four-phases-one-component
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-6]
+    prompt: >-
+      Can four distinct phases of a single pure substance ($C = 1$) ever coexist in thermodynamic equilibrium?
+    choices:
+      - text: >-
+          No: four coexisting phases impose $P - 1 = 3$ independent chemical-potential equalities on only $2$ intensive variables ($T$ and $P$), giving $F = 1 - 4 + 2 = -1$.
+        correct: true
+        feedback: >-
+          Right. Three independent equations in two unknowns $(T, P)$ are overdetermined and have no generic solution; a one-component substance can have at most three phases meeting at a triple point.
+      - text: >-
+          Yes, at a quadruple point where $F = 0$, just as three phases meet at a triple point.
+        feedback: >-
+          A quadruple point ($F = 0$ with $P = 4$) requires at least $C = 2$ components ($F = 2 - 4 + 2 = 0$), never $C = 1$.
+      - text: >-
+          Yes, whenever the fourth phase is a supercritical fluid above $T_c$.
+        feedback: >-
+          A supercritical fluid is not a separate phase coexisting across a phase boundary — it is continuously connected to both liquid and gas with $P = 1$.
+      - text: >-
+          No, because matter exists only in the three states solid, liquid, and gas.
+        feedback: >-
+          Substances like water actually have more than a dozen distinct solid ice polymorphs! The reason four of them cannot meet at one equilibrium point is Gibbs's constraint count $F = 1 - 4 + 2 = -1$, not a lack of phases.
+
+  - id: Q-14.1-freeze-drying-diagram
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-6, OBJ-14.1-4]
+    prompt: >-
+      To freeze-dry instant coffee, frozen beans are placed in a vacuum chamber held at $100\,\mathrm{Pa}$ — well below water's triple-point pressure of $611.657\,\mathrm{Pa}$ — and gently warmed. What transition removes the water, and why?
+    choices:
+      - text: >-
+          Ice sublimates directly into vapour along the solid–gas curve ($F = 1$): below the triple-point pressure, liquid water is not a stable phase at any temperature.
+        correct: true
+        feedback: >-
+          Right. Moving horizontally to the right in the $P$–$T$ diagram at $P = 100\,\mathrm{Pa} < 611.657\,\mathrm{Pa}$ crosses only the sublimation curve, bypassing the liquid region completely.
+      - text: >-
+          The ice first melts at $0\,{}^\circ\mathrm{C}$ and then boils immediately at the low pressure.
+        feedback: >-
+          The melting curve starts at the triple point ($611.657\,\mathrm{Pa}$) and goes upward in pressure; at $100\,\mathrm{Pa}$ there is no melting curve to cross.
+      - text: >-
+          The ice passes around the critical point so that liquid turns smoothly into vapour.
+        feedback: >-
+          The critical point sits at $22.06\,\mathrm{MPa}$ and $647\,\mathrm{K}$ — over two hundred thousand times higher in pressure than the freeze-drying chamber.
+      - text: >-
+          Nothing happens, because water has $F = 0$ everywhere below the triple-point pressure.
+        feedback: >-
+          $F = 0$ holds only at the triple point itself. Below $611.657\,\mathrm{Pa}$, the solid and gas areas have $F = 2$ and the sublimation curve separating them has $F = 1$.
+
+  # ---------------------------------------------------------------- OBJ-14.1-7: critical point, metastability & model limits
+  - id: Q-14.1-critical-container
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-14.1-7]
+    prompt: >-
+      A strong sealed glass tube is half full of liquid carbon dioxide with its vapour above it (at overall critical density) and is slowly heated past $T_c = 304.13\,\mathrm{K}$. What happens?
+    choices:
+      - text: >-
+          The meniscus fades and vanishes: the liquid's density falls and the vapour's rises until at $T_c$ they are equal and one homogeneous fluid fills the tube; nothing boils away and nothing runs out.
+        correct: true
+        feedback: >-
+          Right. Along the coexistence curve, $v_\ell$ and $v_g$ approach $v_c$ from opposite sides and $L \to 0$. At $T_c$ the distinction between liquid and gas ends and the coexistence curve terminates; cooling brings the meniscus back.
+      - text: >-
+          The last drop of liquid boils away at $T_c$, leaving only gas in the tube.
+        feedback: >-
+          Nothing runs out at the critical point: at the critical average density, the liquid does not boil away — its density drops while the vapour's density rises until both meet at $\rho_c$.
+        misconception: MC-critical-point-runs-out
+      - text: >-
+          The last of the vapour condenses at $T_c$, filling the entire tube with liquid.
+        feedback: >-
+          Neither phase consumes the other at $T_c$: liquid expands and vapour compresses until both become indistinguishable at one shared density $\rho_c$.
+        misconception: MC-critical-point-runs-out
+      - text: >-
+          The tube bursts because the saturation pressure diverges to infinity as $T \to T_c$.
+        feedback: >-
+          $P_{\mathrm{sat}}(T_c) = P_c = 7.38\,\mathrm{MPa}$ is completely finite; above $T_c$ the pressure simply rises smoothly along the single-phase isochore.
+
+  - id: Q-14.1-supercritical-detour
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-14.1-7]
+    prompt: >-
+      Starting from sub-critical $\mathrm{CO}_2$ vapour at $0.85\,T_c$, an experimenter heats it past $T_c$, compresses it past $P_c$, and cools it back to $0.85\,T_c$ at high pressure (ending in the liquid region). How does the fluid's density evolve compared with compressing isothermally across the coexistence curve?
+    choices:
+      - text: >-
+          Along the detour around $(T_c, P_c)$, density rises steeply but continuously from gas to liquid with no meniscus, no condensation jump, and no latent heat released.
+        correct: true
+        feedback: >-
+          Right. Because the liquid–gas coexistence curve ends at $(T_c, P_c)$, gas and liquid belong to one single fluid phase in the $P$–$T$ plane — only paths crossing the curve experience a discontinuous density jump and latent heat.
+      - text: >-
+          A sharp condensation jump must still happen when the path crosses $T = T_c$, because liquid ceases to exist above $T_c$.
+        feedback: >-
+          No boundary runs upward from $T_c$: crossing $T = T_c$ at $P > P_c$ is completely smooth, which refutes the picture of $T_c$ as a wall where liquid runs out.
+        misconception: MC-critical-point-runs-out
+      - text: >-
+          The density stays constant along the detour, so the final state is still a gas rather than a liquid.
+        feedback: >-
+          Compressing above $P_c$ and cooling at high pressure increases the density by more than a factor of six (about $15\times$ between the path endpoints in Fig. 14.1b), landing in the exact same equilibrium liquid state as isothermal compression.
+      - text: >-
+          The detour releases the exact same latent heat $L$ as isothermal condensation because $\Delta S$ between the endpoints is identical.
+        feedback: >-
+          $\Delta S$ is a state function and is indeed identical on both routes, but heat $Q$ is path-dependent: along the detour heat is removed smoothly over a range of temperatures with no isothermal phase-change plateau and no latent heat.
+
+  - id: Q-14.1-binodal-vs-spinodal
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-14.1-7, OBJ-14.1-1]
+    prompt: >-
+      Clean water in a smooth microwaved cup often reaches $108\,{}^\circ\mathrm{C}$ at $1\,\mathrm{atm}$ without boiling, then erupts violently when a spoon is dipped in. Where does this state sit on the $P$–$v$ diagram, and what can the van der Waals model say about how long it lasts?
+    choices:
+      - text: >-
+          It lies between the binodal and the liquid spinodal ($(\partial P/\partial v)_T < 0$ so it is locally stable, yet $\mu_\ell > \mu_g$); the model predicts that this metastable state exists, whereas its lifetime is set by bubble-nucleation kinetics outside the model.
+        correct: true
+        feedback: >-
+          Right. Between binodal and spinodal, small density fluctuations decay, while forming a macroscopic vapour bubble requires overcoming a surface-energy barrier omitted from the van der Waals model. The spoon supplies nucleation sites that bypass that barrier.
+      - text: >-
+          It lies inside the spinodal where $(\partial P/\partial v)_T > 0$, and the van der Waals model predicts its exact lifetime before eruption.
+        feedback: >-
+          No homogeneous fluid can sit inside the spinodal: even infinitesimal fluctuations grow spontaneously there. And the equilibrium van der Waals model contains no dynamics or surface tension, so it cannot predict lifetimes.
+      - text: >-
+          It lies outside the binodal on the stable liquid branch, because microwave heating temporarily raises water's boiling point to $108\,{}^\circ\mathrm{C}$.
+        feedback: >-
+          Water's equilibrium boiling point at $1\,\mathrm{atm}$ is still $100\,{}^\circ\mathrm{C}$ regardless of how it is heated; at $108\,{}^\circ\mathrm{C}$ and $1\,\mathrm{atm}$, the liquid is strictly past the binodal with $\mu_\ell > \mu_g$.
+      - text: >-
+          It lies on the binodal itself, with equal liquid and vapour chemical potentials until the spoon disturbs the balance.
+        feedback: >-
+          At $108\,{}^\circ\mathrm{C}$, $P_{\mathrm{sat}} \approx 134\,\mathrm{kPa} > 101\,\mathrm{kPa}$, so the vapour has lower chemical potential ($\mu_g < \mu_\ell$) — the superheated liquid is definitely not on the binodal.
+
+  - id: Q-14.1-mean-field-critical-limit
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-14.1-7, OBJ-14.1-4]
+    prompt: >-
+      Near the critical point ($t = 1 - T/T_c \ll 1$), the mean-field van der Waals model gives $v_{g,\ell} \approx v_c(1 \pm 2\sqrt{t})$ and $L \approx 6\kB T_c\sqrt{t}$ (both vanishing as $\sqrt{t}$, whereas real fluids follow $t^{0.32}$). Even though both $L$ and $\Delta v$ go to zero at $T_c$, what is the limiting reduced slope $\mathrm{d}P_r/\mathrm{d}T_r$ of the van der Waals coexistence curve as $T_r \to 1^-$?
+    answer: 4
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      By Clausius–Clapeyron, $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v) \to (6\kB T_c\sqrt{t})/(T_c \cdot 4v_c\sqrt{t}) = \kB/(2b)$. Multiplying by $T_c/P_c = 8b/\kB$ cancels the $\sqrt{t}$ factors and yields $\mathrm{d}P_r/\mathrm{d}T_r \to 4$.
+    wrongFeedback: >-
+      Substitute $L \approx 6\kB T_c\sqrt{t}$ and $\Delta v = 4v_c\sqrt{t} = 12b\sqrt{t}$ into Clausius–Clapeyron $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$, then convert to reduced variables using $T_c/P_c = 8b/\kB$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          Both $L$ and $\Delta v$ vanish as $\sqrt{t}$, so the $\sqrt{t}$ factors cancel cleanly in $L/(T\,\Delta v)$, leaving a finite limiting slope $\mathrm{d}P_r/\mathrm{d}T_r = 4$ where the curve terminates.
+      - value: 1
+        feedback: >-
+          The curve ends at $(T_r, P_r) = (1, 1)$, not with unit slope: $(T_c/P_c)\cdot 6\kB/(12b) = (8b/\kB)(\kB/2b) = 4$.

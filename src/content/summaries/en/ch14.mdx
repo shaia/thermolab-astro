@@ -1,0 +1,63 @@
+---
+lang: en
+chapter: 14
+title: 'Module 14 in one page: phase coexistence'
+---
+
+## The big idea
+
+Below its critical temperature, the van der Waals isotherm loops uphill where $(\partial P/\partial v)_T > 0$ — a mechanically unstable region that no homogeneous fluid can occupy. Nature replaces that loop with a flat tie-line at one saturation pressure $P_{\mathrm{sat}}(T)$, chosen not by an aesthetic drawing rule but by the third coexistence condition: liquid and vapour exchanging particles must share the same **chemical potential** ($\mu_\ell = \mu_g$). Integrating Gibbs–Duhem ($\mathrm{d}\mu = v\,\mathrm{d}P$) along the isotherm turns $\mu_\ell = \mu_g$ into the **Maxwell equal-area theorem**. From that single tie-line follow the **lever rule** for phase fractions, the **Clausius–Clapeyron** slope of every phase boundary, the **latent heat** $L = T(s_g - s_\ell)$ that holds a boiling kettle's temperature fixed, the **Gibbs phase rule** $F = C - P + 2$, and the disappearance of the liquid–gas boundary at the **critical point** — where nothing runs out, and a gas can be walked smoothly into a liquid without ever crossing a phase boundary.
+
+## What to remember
+
+<Formula tex="\left(\frac{\partial P}{\partial v}\right)_T \le 0 \qquad \kB T = \frac{2a\,(v - b)^2}{v^3}" label="Mechanical stability criterion and the van der Waals spinodal locus" />
+
+<Formula tex="T_\ell = T_g \qquad P_\ell = P_g = P_{\mathrm{sat}}(T) \qquad \mu_\ell(T, P_{\mathrm{sat}}) = \mu_g(T, P_{\mathrm{sat}})" label="Coexistence conditions for two phases of one substance" />
+
+<Formula tex="P(v_\ell) = P(v_g) = P_{\mathrm{sat}} \qquad \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}\,(v_g - v_\ell)" label="The Maxwell equal-area theorem, equivalent to μ_liq = μ_gas" />
+
+<Formula tex="x_g = \frac{v - v_\ell}{v_g - v_\ell} \qquad x_\ell = \frac{v_g - v}{v_g - v_\ell} \qquad \phi_\ell = \frac{x_\ell v_\ell}{v}" label="The lever rule for particle fractions (x_g, x_liq) and the distinct liquid volume fraction" />
+
+<Formula tex="\frac{\mathrm{d}P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{s_g - s_\ell}{v_g - v_\ell} = \frac{L}{T\,(v_g - v_\ell)} \qquad \ln P_{\mathrm{sat}} = \mathrm{const} - \frac{L}{\kB T}" label="Exact Clausius–Clapeyron slope and its integrated form (ideal vapour, v_liq ≪ v_gas, constant L)" />
+
+<Formula tex="L = T\,(s_g - s_\ell) = \kB T\ln\frac{v_g - b}{v_\ell - b} = a\left(\frac{1}{v_\ell} - \frac{1}{v_g}\right) + P_{\mathrm{sat}}\,(v_g - v_\ell) \qquad F = C - P + 2" label="Van der Waals latent heat (two equivalent routes at P_sat) and the Gibbs phase rule" />
+
+- **Spinodal versus binodal.** The **spinodal** ($\kB T = 2a(v - b)^2/v^3$) bounds the mechanically unstable region where $(\partial P/\partial v)_T > 0$. The outer **binodal** dome marks true coexistence $(v_\ell, v_g)$. Between them sit real **metastable states** (superheated liquids, supercooled vapours) that survive until **nucleation** triggers decay. See <LessonLink id="14.1" anchor="spinodal-stability">mechanical stability</LessonLink> and <LessonLink id="14.1" anchor="metastability">binodal, spinodal, and metastability</LessonLink>.
+- **Equal areas is equal $\mu$.** On the $\mu$–$P$ plot, the isotherm forms a swallowtail with cusps at the spinodals and a single self-crossing at $P_{\mathrm{sat}}$. Integrating $\mathrm{d}\mu = v\,\mathrm{d}P$ by parts turns $\mu_\ell = \mu_g$ into equal upper and lower lobe areas. See <LessonLink id="14.1" anchor="maxwell-theorem">the Maxwell equal-area theorem</LessonLink>.
+- **Lever rule counts molecules, not volume.** Along the flat tie-line, $x_g$ and $x_\ell$ are particle (or mole) fractions; because $v_\ell \ll v_g$, the liquid occupies a much smaller fraction $\phi_\ell = x_\ell v_\ell/v$ of the cylinder's volume. See <LessonLink id="14.1" anchor="lever-rule-step">the lever rule</LessonLink> and <LessonLink id="14.1" anchor="ex-14-1-1">example 1</LessonLink>.
+- **Boiling tracks $P_{\mathrm{sat}}(T)$.** A liquid boils where $P_{\mathrm{sat}}(T)$ equals the ambient pressure: $71\,{}^\circ\mathrm{C}$ on Everest ($0.33\,\mathrm{atm}$), $90\,{}^\circ\mathrm{C}$ at $0.7\,\mathrm{atm}$, $100\,{}^\circ\mathrm{C}$ at $1\,\mathrm{atm}$, and $121\,{}^\circ\mathrm{C}$ at $2\,\mathrm{atm}$. For ice, $v_\ell < v_s$ makes the melting curve lean left ($\mathrm{d}P/\mathrm{d}T < 0$). See <LessonLink id="14.1" anchor="clausius-clapeyron">Clausius–Clapeyron</LessonLink> and <LessonLink id="14.1" anchor="ex-14-1-2">example 2</LessonLink>.
+- **Latent heat pins $T$ during boiling.** Turning up the burner under a boiling kettle does not raise $T$; extra heat pays $L = T(s_g - s_\ell)$ and speeds vaporization. As $T \to T_c$, $L \to 0$. See <LessonLink id="14.1" anchor="latent-heat-section">latent heat</LessonLink> and <LessonLink id="14.1" anchor="ex-14-1-4">example 4</LessonLink>.
+- **Reading $F = C - P + 2$ on a $P$–$T$ diagram.** For $C = 1$: single-phase area ($F = 2$), coexistence curve ($F = 1$), triple point ($F = 0$, $273.16\,\mathrm{K}$ and $611.657\,\mathrm{Pa}$ for water), four phases impossible ($F = -1$). Below the triple-point pressure, solids sublime directly to vapour. See <LessonLink id="14.1" anchor="gibbs-phase-rule">the Gibbs phase rule</LessonLink> and <LessonLink id="14.1" anchor="ex-14-1-5">example 5</LessonLink>.
+- **The critical point ends the boundary.** Liquid and gas merge ($v_\ell = v_g = v_c$, $L = 0$) at $(T_c, P_c)$; looping around the critical point turns gas into liquid smoothly without boiling or condensing. See <LessonLink id="14.1" anchor="around-critical">walking around the critical point</LessonLink>.
+- **Model honesty and fit residuals.** The van der Waals model reproduces the *structure* of coexistence but overpredicts $P_{\mathrm{sat}}$ ($26\%$ high for CO₂ at $280\,\mathrm{K}$; $15\times$ high for water at $100\,{}^\circ\mathrm{C}$), gives mean-field exponent $1/2$ instead of the real universal $0.32$, and has no solid phase. In Clausius–Clapeyron fits of water, curved residuals expose variation in $L(T)$ and non-ideality that statistical error bars hide. See <LessonLink id="14.1" anchor="water-fit">auditing the water fit</LessonLink> and <LessonLink id="14.1" anchor="corresponding-states-coexistence">corresponding states</LessonLink>.
+
+## Common mistakes
+
+- **"Water boils at $100\,{}^\circ\mathrm{C}$ regardless of pressure."** Boiling occurs wherever $P_{\mathrm{sat}}(T)$ meets ambient pressure; $100\,{}^\circ\mathrm{C}$ is only the $1\,\mathrm{atm}$ point on the curve. See <LessonLink id="14.1" anchor="clausius-clapeyron">boiling follows $P_{\mathrm{sat}}(T)$</LessonLink>.
+- **"Turning up the burner makes boiling water hotter."** At fixed external pressure, $F = 1$ locks $T$ on the boiling curve; extra heat goes into latent heat $L$ and only boils the water faster. See <LessonLink id="14.1" anchor="latent-heat-section">where the heat goes during boiling</LessonLink>.
+- **"At the critical point, the last drop of liquid boils away."** Nothing boils away or runs out; liquid expands and vapour compresses until their densities coincide and the meniscus fades away. See <LessonLink id="14.1" anchor="around-critical">around the critical point</LessonLink>.
+- **"Maxwell equal areas is just a graphical rule of thumb."** It is a theorem forced by $\mu_\ell = \mu_g$ integrated along the isotherm via $\mathrm{d}\mu = v\,\mathrm{d}P$. See <LessonLink id="14.1" anchor="maxwell-theorem">the equal-area theorem</LessonLink>.
+- **"Halfway across the tie-line ($x_\ell = x_g = 1/2$) means half the cylinder's volume is liquid."** The lever rule yields *particle* (mole) fractions; because $v_\ell \ll v_g$, half the molecules as liquid fill a much smaller volume fraction $x_\ell v_\ell/v$. See <LessonLink id="14.1" anchor="lever-rule-step">particle versus volume fractions</LessonLink>.
+- **"Negative pressure is what makes the van der Waals loop forbidden."** Stretched liquids under tension ($P < 0$) are real metastable states; mechanical stability forbids a *positive slope* $(\partial P/\partial v)_T > 0$ between the spinodals, regardless of the sign of $P$. See <LessonLink id="14.1" anchor="spinodal-stability">stability and spinodals</LessonLink>.
+- **"The critical point is a $F = 0$ triple point."** The critical point is not a three-phase intersection; it is where two phases merge into one and the vaporization curve terminates.
+- **"A tiny OLS error bar means the fitted $L$ is exact."** Standard errors measure scatter around a line, not systematic bias from $L(T)$ varying with temperature or non-ideal vapour — always inspect the residuals. See <LessonLink id="14.1" anchor="water-fit">auditing the fit</LessonLink>.
+
+## How to solve
+
+1. **Locate stability limits (spinodals).** Differentiate $P(v, T)$ at fixed $T$ and solve $(\partial P/\partial v)_T = 0$. The region with $(\partial P/\partial v)_T > 0$ is mechanically unstable; maximizing the spinodal temperature $T(v)$ recovers $(v_c, T_c)$.
+2. **Apply the Maxwell construction / equal $\mu$.** Write $P(v_\ell) = P(v_g) = P_{\mathrm{sat}}$ together with $\int_{v_\ell}^{v_g} P\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$ (or $\mu_\ell = \mu_g$). Remember that the middle root is unphysical.
+3. **Compute phase fractions with the lever rule.** Use $x_g = (v - v_\ell)/(v_g - v_\ell)$ and $x_\ell = 1 - x_g$ for *particle* (mole) fractions; convert to *volume* fractions with $\phi_\ell = x_\ell v_\ell/v$ and $\phi_g = x_g v_g/v$ when asked about container space.
+4. **Shift boiling or melting points with Clausius–Clapeyron.** Keep the exact form $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$ for melting curves (where $\Delta v$ is small and may be negative, as for ice) or near $T_c$. Use $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$ only for vaporization well below $T_c$ where the vapour is nearly ideal, $v_\ell \ll v_g$, and $L$ is roughly constant — and state those three assumptions explicitly.
+5. **Compute model latent heat and cross-check.** Use $L = \kB T\ln[(v_g - b)/(v_\ell - b)]$ (or $RT\ln[\dots]$ per mole), and remember it must equal $a(1/v_\ell - 1/v_g) + P_{\mathrm{sat}}(v_g - v_\ell)$ at $P_{\mathrm{sat}}$.
+6. **Count freedoms with $F = C - P + 2$.** Identify independent chemical components $C$ and distinct homogeneous phases $P$; subtract any externally fixed intensive variables (such as $1\,\mathrm{atm}$ open air) to see what remains free.
+7. **Check limits and units.** Verify $L \to 0$ and $v_g - v_\ell \to 0$ as $T \to T_c$, $P_2 \to P_1 \implies T_2 \to T_1$, $x_g \to 0$ at $v_\ell$ and $1$ at $v_g$, and $[R/L] = \mathrm{K}^{-1}$, $[P\,\Delta v] = \mathrm{J/mol}$.
+
+## Checklist before an exam
+
+- I can locate the unstable segment $(\partial P/\partial v)_T > 0$ and the spinodal points on a sub-critical van der Waals isotherm, prove why they vanish above $T_c$, and explain why negative pressure alone is not forbidden.
+- I can state the three coexistence conditions ($T_\ell = T_g$, $P_\ell = P_g$, $\mu_\ell = \mu_g$) and derive the Maxwell equal-area theorem by integrating $\mathrm{d}\mu = v\,\mathrm{d}P$ by parts.
+- I can apply the lever rule to find particle fractions $(x_\ell, x_g)$ along a tie-line and convert them to volume fractions $(\phi_\ell, \phi_g)$ without confusing the two.
+- I can derive the Clausius–Clapeyron equation from $\mu$ equality along the coexistence curve, state the three assumptions behind its integrated form, and predict boiling-point shifts with pressure (and melting-point shifts for ice).
+- I can compute the van der Waals latent heat both from entropy and from the first law, explain why a boiling kettle holds fixed $T$ when burner power doubles, and audit a Clausius–Clapeyron fit of water using its residuals.
+- I can derive $F = C - P + 2$ by counting variables and $\mu$-equality constraints, and read $F$ off areas, curves, the triple point, and multi-component mixtures while distinguishing the critical point.
+- I can distinguish the binodal from the spinodal, explain superheating, supercooling, and nucleation kinetics, trace a continuous supercritical detour around $(T_c, P_c)$, and state where the mean-field van der Waals model fails.

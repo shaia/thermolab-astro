@@ -1,0 +1,464 @@
+# Module 14 review problems (exam-level, 25 points each, 3 auto-graded parts + 13-point open part
+# with limit check, units check, result step, and 4-item rubric):
+#   Q-14-bagrut-1: Sub-critical van der Waals CO2 at 280 K: spinodals, Maxwell theorem, lever rule
+#   Q-14-bagrut-2: Water boiling curve, Clausius-Clapeyron shifts, and constant-L / ideal-vapour audit
+#   Q-14-bagrut-3: Ice-water melting curve (-0.0074 K/bar), Gibbs phase rule, and critical point
+#   Q-14-bagrut-4: Van der Waals latent heat two ways, L_u - L_s = mu_g - mu_l, supercritical detour & metastability
+# Every number verified against src/physics/phases.ts and tests/physics/phases.test.ts.
+lang: en
+chapter: 14
+questions:
+  - id: Q-14-bagrut-1
+    type: bagrut
+    title: >-
+      Sub-critical van der Waals $\mathrm{CO}_2$ at $280\,\mathrm{K}$: spinodals, equal areas, and the lever rule
+    prompt: >-
+      Carbon dioxide ($T_c = 304.13\,\mathrm{K}$, $P_c = 7.3773\,\mathrm{MPa}$) is modelled by the van der Waals equation of state with $a_m = 0.3657\,\mathrm{Pa\cdot m^6/mol^2}$ and $b_m = 0.04285\,\mathrm{L/mol}$ ($v_{c,m} = 3b_m = 0.1285\,\mathrm{L/mol}$). At $T = 280\,\mathrm{K}$ ($0.921\,T_c$), the isotherm loops between a local minimum at $v_{\mathrm{min}} = 0.0955\,\mathrm{L/mol}$ ($4.121\,\mathrm{MPa}$) and a local maximum at $v_{\mathrm{max}} = 0.1862\,\mathrm{L/mol}$ ($5.693\,\mathrm{MPa}$). Maxwell's equal-area construction yields $P_{\mathrm{sat}} = 5.255\,\mathrm{MPa}$, $v_\ell = 0.0811\,\mathrm{L/mol}$, and $v_g = 0.2672\,\mathrm{L/mol}$. A rigid $1.00\,\mathrm{L}$ cylinder holds $5.00\,\mathrm{mol}$ of $\mathrm{CO}_2$ at $280\,\mathrm{K}$ (average molar volume $v = 0.200\,\mathrm{L/mol}$).
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-3]
+        prompt: >-
+          Using the van der Waals coexisting volumes at $280\,\mathrm{K}$, compute the fraction of $\mathrm{CO}_2$ molecules in the vapour phase, $x_g$.
+        answer: 0.639
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          By the lever rule, $x_g = (v - v_\ell)/(v_g - v_\ell) = (0.200 - 0.0811)/(0.2672 - 0.0811) = 0.1189/0.1861 = 0.639$.
+        wrongFeedback: >-
+          Compute the average molar volume $v = 1.00/5.00 = 0.200\,\mathrm{L/mol}$ and apply $x_g = (v - v_\ell)/(v_g - v_\ell)$.
+        commonWrong:
+          - value: 0.361
+            feedback: >-
+              That is the liquid molecule fraction $x_\ell = (v_g - v)/(v_g - v_\ell) = 0.361$; the vapour fraction is $x_g = 1 - 0.361 = 0.639$.
+          - value: 0.749
+            feedback: >-
+              You divided $v$ by $v_g$ ($0.200/0.2672$) instead of dividing $(v - v_\ell)$ by the full plateau width $(v_g - v_\ell)$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-3]
+        prompt: >-
+          In this same $280\,\mathrm{K}$ van der Waals state ($v = 0.200\,\mathrm{L/mol}$), compute the fraction of the cylinder's **volume** occupied by the liquid phase, $\phi_\ell$.
+        answer: 0.146
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          With $x_\ell = 1 - 0.6389 = 0.3611$, the liquid volume per mole of fluid is $x_\ell v_\ell = 0.3611 \times 0.0811 = 0.02929\,\mathrm{L/mol}$, so $\phi_\ell = 0.02929/0.200 = 0.146$ ($14.6\%$ of the cylinder's volume, even though $36.1\%$ of the molecules are liquid).
+        wrongFeedback: >-
+          Multiply the liquid molecule fraction $x_\ell = 1 - x_g$ by $v_\ell/v$ to obtain the liquid volume fraction $\phi_\ell = x_\ell v_\ell / v$.
+        commonWrong:
+          - value: 0.361
+            feedback: >-
+              $0.361$ is the **molecule** fraction $x_\ell$, not the volume fraction. Because $v_\ell < v_g$, the liquid takes a smaller share of the volume: $\phi_\ell = x_\ell v_\ell/v = 0.146$.
+            misconception: MC-lever-volume-fraction
+          - value: 0.854
+            feedback: >-
+              $0.854$ is the **vapour** volume fraction $x_g v_g/v$; the liquid occupies the remaining $1 - 0.854 = 0.146$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-14.1-1, OBJ-14.1-2]
+        prompt: >-
+          Why must the coexisting volumes $v_\ell = 0.0811\,\mathrm{L/mol}$ and $v_g = 0.2672\,\mathrm{L/mol}$ lie strictly outside the spinodal interval $[0.0955, 0.1862]\,\mathrm{L/mol}$, while the third root of $P(v) = P_{\mathrm{sat}}$ inside that interval is discarded?
+        choices:
+          - text: >-
+              Every state inside $(v_{\mathrm{min}}, v_{\mathrm{max}})$ has $(\partial P/\partial v)_T > 0$ (negative compressibility) and is mechanically unstable; equilibrium phases must sit on the outer branches where $(\partial P/\partial v)_T < 0$, and equal areas selects the unique pressure where $\mu_\ell = \mu_g$.
+            correct: true
+            feedback: >-
+              Right. Mechanical stability rules out the rising middle branch outright, leaving only the steep liquid branch ($v < v_{\mathrm{min}}$) and the dilute gas branch ($v > v_{\mathrm{max}}$) as candidate phases.
+          - text: >-
+              Because the middle branch has negative pressure at $280\,\mathrm{K}$, and liquids cannot exist at negative pressure.
+            feedback: >-
+              At $280\,\mathrm{K}$, even the loop minimum sits at $+4.121\,\mathrm{MPa} > 0$, so pressure is positive everywhere on this isotherm — what forbids the middle branch is positive slope $(\partial P/\partial v)_T > 0$, not negative pressure.
+            misconception: MC-negative-pressure-impossible
+          - text: >-
+              Because the graphical drawing rule requires cutting off two visible lobes, which only works when the endpoints lie outside the extrema.
+            feedback: >-
+              Equal areas is a theorem derived from $\mu_\ell = \mu_g$, not a drawing convention; the middle root is discarded by mechanical stability ($(\partial P/\partial v)_T > 0$) and has higher chemical potential than both outer roots.
+            misconception: MC-maxwell-drawing-rule
+          - text: >-
+              Because the middle root represents the critical volume $v_c$, which cannot occur below $T_c$.
+            feedback: >-
+              The middle root varies with $T$ and $P$ and is not $v_c$ in general; it is discarded because $(\partial P/\partial v)_T > 0$ violates mechanical stability.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-14.1-1, OBJ-14.1-2, OBJ-14.1-3]
+        prompt: >-
+          (1) Differentiate $P = \kB T/(v - b) - a/v^2$ at fixed $T$ to derive the spinodal equation $\kB T = 2a(v - b)^2/v^3$, and prove that it has no real solution for $T > T_c = 8a/(27\kB b)$. (2) Starting from Gibbs–Duhem at constant $T$, $\mathrm{d}\mu = v\,\mathrm{d}P$, derive the Maxwell equal-area theorem $\int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$. (3) Express the liquid volume fraction $\phi_\ell$ in terms of $v, v_\ell, v_g$ and check the limits $v \to v_\ell^+$, $v \to v_g^-$, and $T \to T_c^-$ ($v_\ell, v_g \to v_c$).
+        solution:
+          - kind: law
+            text: >-
+              Mechanical stability requires $(\partial P/\partial v)_T \le 0$; two-phase coexistence at fixed $T$ requires $P_\ell = P_g = P_{\mathrm{sat}}$ and $\mu_\ell = \mu_g$; Gibbs–Duhem at fixed $T$ gives $\mathrm{d}\mu = v\,\mathrm{d}P$; volume additivity gives $v = x_\ell v_\ell + (1 - x_\ell)v_g$.
+          - kind: manipulation
+            text: >-
+              (1) $(\partial P/\partial v)_T = -\kB T/(v - b)^2 + 2a/v^3 = 0 \implies \kB T = 2a(v - b)^2/v^3 \equiv g(v)$ on $v > b$. Differentiating $g(v)$: $g'(v) = 2a[2(v - b)v^3 - 3v^2(v - b)^2]/v^6 = 2a(v - b)(3b - v)/v^4$, which vanishes uniquely at $v = 3b = v_c$, with $g' > 0$ for $b < v < 3b$ and $g' < 0$ for $v > 3b$. Its global maximum is $g(3b) = 2a(2b)^2/(27b^3) = 8a/(27b) = \kB T_c$, so for $T > T_c$ no spinodal exists and $(\partial P/\partial v)_T < 0$ everywhere. (2) Integrating $\mathrm{d}\mu = v\,\mathrm{d}P$ along the analytic model isotherm from $v_\ell$ to $v_g$ (both at $P_{\mathrm{sat}}$) and integrating by parts gives $\mu_g - \mu_\ell = [vP]_{v_\ell}^{v_g} - \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell) - \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v$. Demanding $\mu_g = \mu_\ell$ yields the equal-area theorem directly. (3) From $x_\ell = (v_g - v)/(v_g - v_\ell)$, the liquid volume fraction is $\phi_\ell = x_\ell v_\ell / v$.
+          - kind: formula
+            text: >-
+              $\kB T = \frac{2a(v - b)^2}{v^3} \le \frac{8a}{27b} = \kB T_c \qquad \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell) \qquad \phi_\ell = \frac{v_\ell(v_g - v)}{v(v_g - v_\ell)}$
+          - kind: substitution
+            text: >-
+              At $280\,\mathrm{K}$ for $\mathrm{CO}_2$ ($v_\ell = 0.0811$, $v_g = 0.2672$, $v = 0.200\,\mathrm{L/mol}$): $x_\ell = 0.361$, $x_g = 0.639$, and $\phi_\ell = (0.0811 \times 0.0672)/(0.200 \times 0.1861) = 0.146$, while $\phi_g = 1 - 0.146 = 0.854$. Note that the real measured plateau ($v_\ell = 0.0498$, $v_g = 0.3615\,\mathrm{L/mol}$) gives $x_g = 0.482$, showing that the van der Waals model reproduces the structure cleanly while missing real $\mathrm{CO}_2$ numbers by tens of percent.
+          - kind: limit
+            text: >-
+              As $v \to v_\ell^+$: $x_\ell \to 1$ and $\phi_\ell \to v_\ell(v_g - v_\ell)/[v_\ell(v_g - v_\ell)] = 1$ (cylinder completely full of liquid). As $v \to v_g^-$: $x_\ell \to 0$ and $\phi_\ell \to 0$ (all vapour). As $T \to T_c^-$: $v_\ell, v_g \to v_c$, the two spinodals coalesce at $3b$, both lobes shrink to zero, and $v_\ell/v \to 1$, so $\phi_\ell \to x_\ell$ — particle and volume fractions coincide only where the densities become equal.
+          - kind: units
+            text: >-
+              $[2a(v-b)^2/v^3] = (\mathrm{J\cdot m^3})\mathrm{m^6}/\mathrm{m^9} = \mathrm{J} = [\kB T]$; $[\int P\,\mathrm{d}v] = \mathrm{Pa\cdot m^3} = \mathrm{J} = [\mu]$; $\phi_\ell$ is a dimensionless ratio of volumes.
+          - kind: result
+            text: >-
+              The spinodal locus $\kB T = 2a(v - b)^2/v^3$ peaks at $v_c = 3b$ ($\kB T_c = 8a/(27b)$), vanishing for $T > T_c$; $\mu_\ell = \mu_g$ integrated by parts proves $\int_{v_\ell}^{v_g} P\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$; and $\phi_\ell = x_\ell v_\ell/v = 0.146$ vs $x_\ell = 0.361$ at $280\,\mathrm{K}$.
+        rubric:
+          - text: >-
+              Derives the spinodal condition $\kB T = 2a(v - b)^2/v^3$ and proves its global maximum is $\kB T_c = 8a/(27b)$ at $v = 3b$.
+            weight: 4
+          - text: >-
+              Derives Maxwell's equal-area theorem cleanly from $\mu_g - \mu_\ell = \int v\,\mathrm{d}P = 0$ via integration by parts.
+            weight: 3
+          - text: >-
+              Relates liquid volume fraction $\phi_\ell = x_\ell v_\ell/v$ to particle fraction $x_\ell$ and evaluates the $280\,\mathrm{K}$ $\mathrm{CO}_2$ state.
+            weight: 3
+          - text: >-
+              Checks all three limits ($v \to v_\ell^+$, $v \to v_g^-$, $T \to T_c^-$) and verifies units.
+            weight: 3
+
+  - id: Q-14-bagrut-2
+    type: bagrut
+    title: >-
+      Water's boiling curve, Clausius–Clapeyron shifts, and an audit of the straight-line fit
+    prompt: >-
+      Published IAPWS-95 vapour-pressure data for water give $P_{\mathrm{sat}}(370.0\,\mathrm{K}) = 90.536\,\mathrm{kPa}$ and $P_{\mathrm{sat}}(375.0\,\mathrm{K}) = 108.299\,\mathrm{kPa}$. At $1.00\,\mathrm{atm}$ ($101.325\,\mathrm{kPa}$), water boils at $T_1 = 373.15\,\mathrm{K}$ with tabulated molar latent heat $L_{\mathrm{tab}} = 40.66\,\mathrm{kJ/mol}$. An unweighted linear fit of $\ln P_{\mathrm{sat}}$ against $1/T$ across $31$ table points from $275$ to $425\,\mathrm{K}$ yields $L_{\mathrm{wide}} = 42.49 \pm 0.13\,\mathrm{kJ/mol}$, while restricting the fit to $345$–$405\,\mathrm{K}$ yields $L_{\mathrm{narrow}} = 41.32 \pm 0.08\,\mathrm{kJ/mol}$. Take $R = 8.3145\,\mathrm{J/(mol\cdot K)}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-4, OBJ-14.1-5]
+        prompt: >-
+          Using only the two table rows at $370.0\,\mathrm{K}$ and $375.0\,\mathrm{K}$ in the integrated Clausius–Clapeyron relation, estimate water's molar latent heat $L$ in $\mathrm{kJ/mol}$.
+        answer: 41.3
+        unit: kJ/mol
+        tolerance: 0.02
+        correctFeedback: >-
+          $L = R\ln(108.299/90.536)/(1/370.0 - 1/375.0) = 8.3145 \times 0.17915 / (3.6036 \times 10^{-5}) = 41.33\,\mathrm{kJ/mol} \approx 41.3\,\mathrm{kJ/mol}$, closely matching the narrow-window fit ($41.32\,\mathrm{kJ/mol}$).
+        wrongFeedback: >-
+          Use $L = R\ln(P_2/P_1)/(1/T_1 - 1/T_2)$ with $T_1 = 370.0\,\mathrm{K}$, $T_2 = 375.0\,\mathrm{K}$, and divide by $1000$ to get $\mathrm{kJ/mol}$.
+        commonWrong:
+          - value: 4.97
+            feedback: >-
+              You omitted the gas constant $R = 8.3145\,\mathrm{J/(mol\cdot K)}$; multiplying $4971\,\mathrm{K}$ by $R$ gives $41.3\,\mathrm{kJ/mol}$.
+          - value: 0.0413
+            feedback: >-
+              Watch the factor of $10^3$: $41334\,\mathrm{J/mol} = 41.3\,\mathrm{kJ/mol}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-4]
+        prompt: >-
+          Using $T_1 = 373.15\,\mathrm{K}$ at $P_1 = 1.00\,\mathrm{atm}$ and $L = 40.7\,\mathrm{kJ/mol}$, estimate water's boiling temperature in kelvin inside a pressure cooker held at $P_2 = 2.00\,\mathrm{atm}$.
+        answer: 394.0
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $1/T_2 = 1/373.15 - (8.3145/40700)\ln 2 = 2.6799 \times 10^{-3} - 1.4160 \times 10^{-4} = 2.5383 \times 10^{-3}\,\mathrm{K}^{-1}$, giving $T_2 = 394.0\,\mathrm{K}$ ($120.8\,{}^\circ\mathrm{C}$).
+        wrongFeedback: >-
+          Solve $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$ for $T_2$ with $P_2/P_1 = 2.00$ and $L = 40700\,\mathrm{J/mol}$.
+        commonWrong:
+          - value: 354.4
+            feedback: >-
+              Sign flipped: $354.4\,\mathrm{K}$ is the boiling point at $0.50\,\mathrm{atm}$. Doubling the pressure to $2.00\,\mathrm{atm}$ raises the boiling point to $394.0\,\mathrm{K}$.
+          - value: 373.15
+            feedback: >-
+              Water does not stay at $373.15\,\mathrm{K}$ when the pressure doubles: $P_{\mathrm{sat}}(T)$ meets $2.00\,\mathrm{atm}$ near $394.0\,\mathrm{K}$.
+            misconception: MC-boiling-fixed-temperature
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-14.1-5]
+        prompt: >-
+          Why do both the two-point estimate ($41.3\,\mathrm{kJ/mol}$) and the narrow-window fit ($41.32 \pm 0.08\,\mathrm{kJ/mol}$) land much closer to $L_{\mathrm{tab}} = 40.66\,\mathrm{kJ/mol}$ than the 31-point wide-window fit ($42.49 \pm 0.13\,\mathrm{kJ/mol}$), yet still sit about $1.6\%$ above $L_{\mathrm{tab}}$?
+        choices:
+          - text: >-
+              Water's true $L(T)$ falls from $45.0$ at $0\,{}^\circ\mathrm{C}$ to $40.7\,\mathrm{kJ/mol}$ at $100\,{}^\circ\mathrm{C}$, so the wide fit averages in cooler, higher-$L$ data; narrowing the window removes that bias, leaving the $\sim 1.6\%$ overestimate caused by treating non-ideal steam ($Z \approx 0.984$) as ideal and neglecting $v_\ell$.
+            correct: true
+            feedback: >-
+              Right. Because real steam at $100\,{}^\circ\mathrm{C}$ has $\Delta v = v_g - v_\ell \approx 0.983\,RT/P$, replacing $\Delta v$ by $RT/P$ in Clausius–Clapeyron inflates the extracted $L$ by $1/0.983 - 1 \approx 1.7\%$.
+          - text: >-
+              Two points have no statistical noise, whereas fitting $31$ points accumulates random rounding errors across the table.
+            feedback: >-
+              Adding more accurate points reduces random error; the $1.8\,\mathrm{kJ/mol}$ gap between the wide fit and $L_{\mathrm{tab}}$ is systematic bias from non-constant $L(T)$, visible as curved residuals.
+          - text: >-
+              The wide fit overestimates $L$ because $L(T)$ increases with temperature as water approaches its critical point.
+            feedback: >-
+              $L(T)$ **decreases** with rising temperature and vanishes completely at $T_c = 647.1\,\mathrm{K}$, which is why cooler points ($275$–$340\,\mathrm{K}$) pull the wide-fit average upward.
+          - text: >-
+              The remaining $1.6\%$ gap arises because the exact Clausius–Clapeyron equation omits surface tension.
+            feedback: >-
+              Flat-interface bulk coexistence obeys $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$ exactly with no surface-tension term; the $1.6\%$ bias comes purely from the ideal-vapour approximation $v_g - v_\ell \approx RT/P$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-14.1-4, OBJ-14.1-5]
+        prompt: >-
+          (1) Starting from $\mu_\ell(T, P_{\mathrm{sat}}(T)) = \mu_g(T, P_{\mathrm{sat}}(T))$ and Gibbs–Duhem $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$, derive the exact Clausius–Clapeyron equation $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$. (2) State the three approximations leading to $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$, and show explicitly how replacing $\Delta v = Z RT/P - v_\ell$ (with $Z < 1$) by $RT/P$ biases the extracted $L$. (3) Estimate water's boiling temperature atop Mount Everest ($P_2 = 0.33\,\mathrm{atm}$, taking $T_1 = 373.15\,\mathrm{K}$ at $1.00\,\mathrm{atm}$ and $L = 40.7\,\mathrm{kJ/mol}$), and check the limits $P_2 \to P_1$ and $T \to T_c^-$.
+        solution:
+          - kind: law
+            text: >-
+              Along the coexistence curve $\mu_\ell(T, P_{\mathrm{sat}}(T)) = \mu_g(T, P_{\mathrm{sat}}(T))$; Gibbs–Duhem gives $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$ in each phase; latent heat is $L = T(s_g - s_\ell)$.
+          - kind: manipulation
+            text: >-
+              Differentiating $\mu_\ell = \mu_g$ along $P_{\mathrm{sat}}(T)$ gives $-s_\ell + v_\ell(\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T) = -s_g + v_g(\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T)$, hence $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = (s_g - s_\ell)/(v_g - v_\ell) = L/(T\,\Delta v)$. Assuming (i) $v_\ell \ll v_g$, (ii) ideal vapour $v_g = RT/P_{\mathrm{sat}}$, and (iii) constant $L$ gives $\mathrm{d}\ln P_{\mathrm{sat}}/\mathrm{d}T = L/(RT^2)$, which integrates to $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$. In reality $\Delta v = (Z - P_{\mathrm{sat}}v_\ell/(RT))\,RT/P_{\mathrm{sat}} \equiv Z_{\mathrm{eff}}\,RT/P_{\mathrm{sat}}$, so the exact slope satisfies $\mathrm{d}\ln P_{\mathrm{sat}}/\mathrm{d}(1/T) = -L/(R\,Z_{\mathrm{eff}})$. Treating $Z_{\mathrm{eff}} = 1$ therefore extracts $L_{\mathrm{fit}} = L/Z_{\mathrm{eff}}$: because $Z \approx 0.984 < 1$ and $P_{\mathrm{sat}}v_\ell/(RT) \approx 0.0006$ at $100\,{}^\circ\mathrm{C}$, $Z_{\mathrm{eff}} \approx 0.983$ and $L_{\mathrm{fit}}$ overestimates $L$ by $1/0.983 - 1 \approx +1.7\%$.
+          - kind: formula
+            text: >-
+              $\frac{\mathrm{d}P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{L}{T(v_g - v_\ell)} \qquad \ln\frac{P_2}{P_1} = \frac{L}{R}\!\left(\frac{1}{T_1} - \frac{1}{T_2}\right) \qquad L_{\mathrm{fit}} = \frac{L}{Z - P_{\mathrm{sat}}v_\ell/(RT)}$
+          - kind: substitution
+            text: >-
+              On Everest ($P_2 = 0.33\,\mathrm{atm}$, $\ln(0.33) = -1.1087$): $1/T_2 = 1/373.15 - (8.3145/40700)(-1.1087) = 2.6799 \times 10^{-3} + 2.2649 \times 10^{-4} = 2.9064 \times 10^{-3}\,\mathrm{K}^{-1}$, giving $T_2 = 344.1\,\mathrm{K} = 70.9\,{}^\circ\mathrm{C}$ (the narrow OLS fit to water's table gives $344.6\,\mathrm{K}$).
+          - kind: limit
+            text: >-
+              As $P_2 = P_1 + \Delta P$ with $\Delta P \ll P_1$ ($\Delta T = T_2 - T_1 \ll T_1$): $\ln(1 + \Delta P/P_1) \approx \Delta P/P_1$ and $1/T_1 - 1/T_2 \approx \Delta T/T_1^2$, recovering $\Delta P/\Delta T \to L P_1/(R T_1^2) = L/(T_1 v_g)$, the differential form. As $T \to T_c^-$: all three integration approximations collapse simultaneously ($v_\ell \to v_g$, $Z \to Z_c \approx 0.23 \ll 1$, and $L(T) \to 0$), so the integrated straight-line formula fails completely even though the exact equation $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$ remains exact all the way to $T_c$.
+          - kind: units
+            text: >-
+              $[L/(T\,\Delta v)] = (\mathrm{J/mol})/(\mathrm{K}\cdot\mathrm{m^3/mol}) = \mathrm{Pa/K} = [\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T]$; $[L/(RT)] = (\mathrm{J/mol})/(\mathrm{J/mol}) = 1$, matching dimensionless $\ln(P_2/P_1)$.
+          - kind: result
+            text: >-
+              $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$ follows directly from $\mu_\ell = \mu_g$; replacing $\Delta v$ by $RT/P$ inflates fitted $L$ by $1/Z_{\mathrm{eff}} - 1 \approx +1.7\%$ near $100\,{}^\circ\mathrm{C}$; and water boils atop Everest at $T_2 \approx 344.1\,\mathrm{K}$ ($71\,{}^\circ\mathrm{C}$).
+        rubric:
+          - text: >-
+              Derives the exact Clausius–Clapeyron equation from $\mu_\ell(T, P_{\mathrm{sat}}(T)) = \mu_g(T, P_{\mathrm{sat}}(T))$ and Gibbs–Duhem.
+            weight: 4
+          - text: >-
+              Names all three integration assumptions and derives $L_{\mathrm{fit}} = L/Z_{\mathrm{eff}}$, explaining the $+1.6\%$–$1.7\%$ overestimate quantitatively.
+            weight: 3
+          - text: >-
+              Evaluates Everest's boiling point accurately ($344.1\,\mathrm{K} \approx 71\,{}^\circ\mathrm{C}$).
+            weight: 3
+          - text: >-
+              Checks both limits ($P_2 \to P_1$ recovering the local slope, and $T \to T_c^-$ breakdown of the integrated form) plus units.
+            weight: 3
+
+  - id: Q-14-bagrut-3
+    type: bagrut
+    title: >-
+      Ice's anomalous melting curve, the Gibbs phase rule, and why coexistence ends at $T_c$
+    prompt: >-
+      At $1.00\,\mathrm{atm}$, pure ice melts at $T_m = 273.15\,\mathrm{K}$ with molar latent heat of fusion $L_{\mathrm{fus}} = 6.01\,\mathrm{kJ/mol}$, and melting contracts water by $\Delta v = v_\ell - v_s = -1.63\,\mathrm{cm^3/mol}$. Water's triple point lies at $273.16\,\mathrm{K}$ and $611.657\,\mathrm{Pa}$, and its vaporization curve ends at the critical point $(647.10\,\mathrm{K}, 22.064\,\mathrm{MPa})$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-4]
+        prompt: >-
+          Compute the slope of water's melting temperature with respect to pressure, $\mathrm{d}T/\mathrm{d}P$, in $\mathrm{K/bar}$ (include the sign; $1\,\mathrm{bar} = 10^5\,\mathrm{Pa}$).
+        answer: -0.00741
+        unit: K/bar
+        tolerance: 0.03
+        correctFeedback: >-
+          $\mathrm{d}T/\mathrm{d}P = T_m\,\Delta v / L_{\mathrm{fus}} = 273.15 \times (-1.63 \times 10^{-6}\,\mathrm{m^3/mol}) / (6010\,\mathrm{J/mol}) = -7.408 \times 10^{-8}\,\mathrm{K/Pa} = -0.00741\,\mathrm{K/bar}$.
+        wrongFeedback: >-
+          Invert Clausius–Clapeyron to $\mathrm{d}T/\mathrm{d}P = T_m\,\Delta v/L_{\mathrm{fus}}$ using SI units ($\mathrm{m^3/mol}$, $\mathrm{J/mol}$), then multiply by $10^5\,\mathrm{Pa/bar}$.
+        commonWrong:
+          - value: 0.00741
+            feedback: >-
+              Include the minus sign: because liquid water is denser than ice, $\Delta v = v_\ell - v_s = -1.63\,\mathrm{cm^3/mol} < 0$, so raising pressure lowers the melting point ($-0.00741\,\mathrm{K/bar}$).
+          - value: -0.741
+            feedback: >-
+              Check the unit conversion: $1\,\mathrm{cm^3} = 10^{-6}\,\mathrm{m^3}$ and $1\,\mathrm{bar} = 10^5\,\mathrm{Pa}$, giving $-7.41 \times 10^{-8}\,\mathrm{K/Pa} = -0.00741\,\mathrm{K/bar}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-4]
+        prompt: >-
+          A $70.0\,\mathrm{kg}$ ice skater ($g = 9.81\,\mathrm{m/s^2}$) rests on skate blades with total contact area $A = 2.00\,\mathrm{cm^2}$. Using the linear slope from part (a), compute the magnitude of the pressure-induced lowering $|\Delta T|$ of the melting point beneath the blades, in kelvin.
+        answer: 0.254
+        unit: K
+        tolerance: 0.03
+        correctFeedback: >-
+          The blade pressure is $\Delta P = mg/A = (70.0 \times 9.81)/(2.00 \times 10^{-4}) = 3.434 \times 10^6\,\mathrm{Pa} = 34.34\,\mathrm{bar}$, so $|\Delta T| = 0.007408 \times 34.34 = 0.254\,\mathrm{K}$ — far too small to melt ice at $-5\,{}^\circ\mathrm{C}$.
+        wrongFeedback: >-
+          Compute $\Delta P = mg/A$ in bars ($1\,\mathrm{cm^2} = 10^{-4}\,\mathrm{m^2}$, $1\,\mathrm{bar} = 10^5\,\mathrm{Pa}$), then multiply by $|\mathrm{d}T/\mathrm{d}P| = 0.00741\,\mathrm{K/bar}$.
+        commonWrong:
+          - value: 25.4
+            feedback: >-
+              Watch the area or bar conversion: $2.00\,\mathrm{cm^2} = 2.00 \times 10^{-4}\,\mathrm{m^2}$ gives $\Delta P = 34.3\,\mathrm{bar}$, so $|\Delta T| = 0.254\,\mathrm{K}$, not $25.4\,\mathrm{K}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-14.1-6, OBJ-14.1-7]
+        prompt: >-
+          On water's $P$–$T$ phase diagram, both the triple point and the critical point appear as single isolated points. Why is the triple point fixed by the Gibbs phase rule ($F = 0$), whereas the critical point is not?
+        choices:
+          - text: >-
+              At the triple point three distinct phases coexist ($C = 1, P = 3$), imposing two independent $\mu$-equalities so $F = 1 - 3 + 2 = 0$; at the critical point the two phases along the $P = 2$ boiling curve become identical ($v_\ell = v_g$, $L = 0$) and the boundary itself terminates.
+            correct: true
+            feedback: >-
+              Right. The phase rule counts constraints between distinct coexisting phases. At the critical point no third phase joins — instead, the two coexisting phases merge into one, ending the curve.
+          - text: >-
+              At the critical point four phases coexist (solid, liquid, vapour, and supercritical fluid), giving $F = 0$.
+            feedback: >-
+              Only the liquid–gas curve reaches $(T_c, P_c)$; solid ice is nowhere near $647\,\mathrm{K}$, and a supercritical fluid is not an extra distinct phase.
+          - text: >-
+              At the critical point the last drop of liquid runs out, which removes one phase and leaves $F = 0$.
+            feedback: >-
+              Nothing runs out at $T_c$, and removing a phase would increase $F$ (from $1$ to $2$), not reduce it to $0$.
+            misconception: MC-critical-point-runs-out
+          - text: >-
+              The Gibbs phase rule applies only to solid–liquid–vapour equilibria below $1\,\mathrm{atm}$, not at $22\,\mathrm{MPa}$.
+            feedback: >-
+              The Gibbs phase rule holds at every pressure where bulk phases coexist; the critical point is simply an endpoint where $P = 2$ collapses to $P = 1$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-14.1-4, OBJ-14.1-6, OBJ-14.1-7]
+        prompt: >-
+          (1) Derive the Gibbs phase rule $F = C - P + 2$ by counting intensive variables and independent $\mu$-equality constraints for $C$ components in $P$ coexisting phases. (2) Read $F$ off each feature of water's phase diagram (single-phase area, coexistence curve, triple point) and an aqueous salt solution boiling in equilibrium with pure vapour ($C = 2, P = 2$), explaining why salt water does not have a single fixed boiling temperature at $1\,\mathrm{atm}$. (3) Estimate the pressure required to lower ice's melting point by $5.0\,\mathrm{K}$ (to $-5\,{}^\circ\mathrm{C}$), explain what this shows about ice skating, and check the limits $\Delta v \to 0$ (Clausius–Clapeyron) and $P = 4$ for $C = 1$ (phase rule).
+        solution:
+          - kind: law
+            text: >-
+              Gibbs phase rule: $F$ equals the number of intensive variables minus the number of independent coexistence constraints; Clausius–Clapeyron $\mathrm{d}T/\mathrm{d}P = T\,\Delta v/L_{\mathrm{fus}}$.
+          - kind: manipulation
+            text: >-
+              (1) All $P$ phases share one temperature $T$ and one pressure $P$ ($2$ intensive variables). Each phase also has $C$ mole fractions summing to $1$, contributing $C - 1$ independent compositions per phase, or $P(C - 1)$ in total. Thus there are $2 + P(C - 1)$ intensive variables. Equilibrium requires each of the $C$ components to have the same chemical potential across all $P$ phases — $P - 1$ independent equalities per component, or $C(P - 1)$ constraints in all. Subtracting gives $F = 2 + P(C - 1) - C(P - 1) = C - P + 2$. (2) For pure water ($C = 1$): area ($P = 1 \implies F = 2$, $T$ and $P$ both free); boiling, melting, or sublimation curve ($P = 2 \implies F = 1$, fixing $P$ pins $T$); triple point ($P = 3 \implies F = 0$, neither $T$ nor $P$ can vary). For salt water plus pure vapour ($C = 2, P = 2$): $F = 2 - 2 + 2 = 2$, so fixing $P = 1\,\mathrm{atm}$ still leaves $1$ degree of freedom — changing the salt concentration shifts the boiling temperature upward.
+          - kind: formula
+            text: >-
+              $F = [2 + P(C - 1)] - C(P - 1) = C - P + 2 \qquad \Delta P \approx \frac{L_{\mathrm{fus}}}{T_m\,\Delta v}\,\Delta T$
+          - kind: substitution
+            text: >-
+              To lower ice's melting point by $\Delta T = -5.0\,\mathrm{K}$ requires $\Delta P \approx (-5.0\,\mathrm{K})/(-0.00741\,\mathrm{K/bar}) \approx 675\,\mathrm{bar} = 67.5\,\mathrm{MPa}$ (close to IAPWS's real $61.6\,\mathrm{MPa}$ at $268\,\mathrm{K}$). A $70\,\mathrm{kg}$ skater generates only $34.3\,\mathrm{bar}$ ($|\Delta T| = 0.25\,\mathrm{K}$), almost $20$ times too small — proving that pressure melting alone cannot explain skating on $-5\,{}^\circ\mathrm{C}$ ice (friction heating and surface pre-melting dominate instead).
+          - kind: limit
+            text: >-
+              As $\Delta v \to 0$: $\mathrm{d}T/\mathrm{d}P = T_m\,\Delta v/L_{\mathrm{fus}} \to 0$ (a vertical melting line in the $P$–$T$ plane, completely insensitive to pressure, with $\mathrm{d}P/\mathrm{d}T \to \infty$). For $C = 1$ and $P = 4$: $F = 1 - 4 + 2 = -1 < 0$ (three $\mu$-equalities in two variables $T, P$), proving that four phases of a single pure substance cannot coexist in equilibrium.
+          - kind: units
+            text: >-
+              $F$, $C$, and $P$ are dimensionless integers; $[T_m\,\Delta v/L_{\mathrm{fus}}] = \mathrm{K\cdot m^3/J} = \mathrm{K/Pa}$, so multiplying by $10^5\,\mathrm{Pa/bar}$ yields $\mathrm{K/bar}$.
+          - kind: result
+            text: >-
+              $F = C - P + 2$ yields $F = 2, 1, 0$ for water's areas, curves, and triple point, and $F = 2$ for boiling salt water; pressure melting at $-5\,{}^\circ\mathrm{C}$ demands $\sim 675\,\mathrm{bar}$, ruling out pressure melting as the main mechanism of ice skating.
+        rubric:
+          - text: >-
+              Derives $F = [2 + P(C - 1)] - C(P - 1) = C - P + 2$ clearly from variable and constraint counting.
+            weight: 4
+          - text: >-
+              Evaluates $F$ for single-phase areas, curves, triple point, and boiling salt water ($C = 2, P = 2 \implies F = 2$).
+            weight: 3
+          - text: >-
+              Computes $\Delta P \approx 675\,\mathrm{bar}$ for $\Delta T = -5.0\,\mathrm{K}$ and interprets the ice-skating comparison accurately.
+            weight: 3
+          - text: >-
+              Checks both limits ($\Delta v \to 0$ vertical melting line and $C = 1, P = 4 \implies F = -1$) and units.
+            weight: 3
+
+  - id: Q-14-bagrut-4
+    type: bagrut
+    title: >-
+      Van der Waals latent heat two ways, equivalence to $\mu_\ell = \mu_g$, and the supercritical detour
+    prompt: >-
+      In the van der Waals fluid, the internal energy per particle is $u(v, T) = \tfrac{3}{2}\kB T - a/v$ and the entropy per particle is $s(v, T) = \kB\!\left[\ln\!\big((v - b)n_Q(T)\big) + \tfrac{5}{2}\right]$. At any trial pressure $P$ that cuts a sub-critical isotherm three times with outer roots $v_\ell < v_g$, we can define two candidate latent heats: the entropy route $L_s = T(s_g - s_\ell) = \kB T\ln[(v_g - b)/(v_\ell - b)]$ and the first-law route $L_u = (u_g - u_\ell) + P(v_g - v_\ell)$. For van der Waals $\mathrm{CO}_2$ ($a_m = 0.3657\,\mathrm{Pa\cdot m^6/mol^2}$, $b_m = 0.04285\,\mathrm{L/mol}$) at $T = 280\,\mathrm{K}$, Maxwell's construction gives $P_{\mathrm{sat}} = 5.255\,\mathrm{MPa}$, $v_\ell = 0.0811\,\mathrm{L/mol}$, and $v_g = 0.2672\,\mathrm{L/mol}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-5]
+        prompt: >-
+          Evaluate the entropy-route molar latent heat $L_s = R T \ln[(v_g - b_m)/(v_\ell - b_m)]$ for van der Waals $\mathrm{CO}_2$ at $280\,\mathrm{K}$, in $\mathrm{kJ/mol}$ ($R = 8.3145\,\mathrm{J/(mol\cdot K)}$).
+        answer: 4.12
+        unit: kJ/mol
+        tolerance: 0.02
+        correctFeedback: >-
+          $L_s = 8.3145 \times 280 \times \ln[(0.2672 - 0.04285)/(0.0811 - 0.04285)] = 2328.1 \times \ln(5.865) = 4.12\,\mathrm{kJ/mol}$ ($4.116\,\mathrm{kJ/mol}$ to full precision, or $1.77\,\kB T$ per molecule).
+        wrongFeedback: >-
+          Subtract $b_m = 0.04285\,\mathrm{L/mol}$ from both $v_g$ and $v_\ell$, take the natural logarithm of their ratio, and multiply by $RT = 2.328\,\mathrm{kJ/mol}$.
+        commonWrong:
+          - value: 1.77
+            feedback: >-
+              $1.77$ is the dimensionless ratio $L_s/(RT)$; multiply by $RT = 2.328\,\mathrm{kJ/mol}$ to obtain $4.12\,\mathrm{kJ/mol}$.
+          - value: 2.78
+            feedback: >-
+              You evaluated $RT\ln(v_g/v_\ell)$ without subtracting the excluded volume $b_m$: using the free volumes $(v_g - b_m)/(v_\ell - b_m)$ gives $4.12\,\mathrm{kJ/mol}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-5]
+        prompt: >-
+          Evaluate the expansion-work contribution $P_{\mathrm{sat}}(v_g - v_\ell)$ to the first-law molar latent heat $L_u$ at $280\,\mathrm{K}$, in $\mathrm{kJ/mol}$.
+        answer: 0.978
+        unit: kJ/mol
+        tolerance: 0.02
+        correctFeedback: >-
+          $P_{\mathrm{sat}}(v_g - v_\ell) = (5.255 \times 10^6\,\mathrm{Pa})(2.672 - 0.811)\times 10^{-4}\,\mathrm{m^3/mol} = 978\,\mathrm{J/mol} = 0.978\,\mathrm{kJ/mol}$ ($23.7\%$ of $L$, while $\Delta u = 3.14\,\mathrm{kJ/mol}$ carries the other $76.3\%$).
+        wrongFeedback: >-
+          Convert $v_g - v_\ell = 0.1861\,\mathrm{L/mol}$ to $1.861 \times 10^{-4}\,\mathrm{m^3/mol}$, multiply by $P_{\mathrm{sat}} = 5.255 \times 10^6\,\mathrm{Pa}$, and express in $\mathrm{kJ/mol}$.
+        commonWrong:
+          - value: 3.14
+            feedback: >-
+              $3.14\,\mathrm{kJ/mol}$ is the internal-energy contribution $\Delta u = a_m(1/v_\ell - 1/v_g)$, not the expansion work $P_{\mathrm{sat}}\Delta v = 0.978\,\mathrm{kJ/mol}$.
+          - value: 4.12
+            feedback: >-
+              $4.12\,\mathrm{kJ/mol}$ is the full latent heat $L_u = \Delta u + P_{\mathrm{sat}}\Delta v$; the work share alone is $0.978\,\mathrm{kJ/mol}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-14.1-7]
+        prompt: >-
+          Sample 1 is held at $280\,\mathrm{K}$ on the continued liquid branch slightly below $P_{\mathrm{sat}}$ (between binodal and spinodal). Sample 2 starts as gas at $280\,\mathrm{K}$, is heated above $T_c$, compressed above $P_c$, and cooled back to $280\,\mathrm{K}$ at high pressure. Which statement accurately describes both samples?
+        choices:
+          - text: >-
+              Sample 1 is a metastable superheated liquid (locally stable since $(\partial P/\partial v)_T < 0$, yet $\mu_\ell > \mu_g$, persisting only until a bubble nucleates); Sample 2 turns continuously from gas to liquid with no meniscus and no latent heat.
+            correct: true
+            feedback: >-
+              Right. Between binodal and spinodal the fluid is locally stable against infinitesimal fluctuations and waits for nucleation; around the critical point there is no coexistence curve to cross, so the transition is completely smooth.
+          - text: >-
+              Sample 1 is inside the forbidden unstable segment and collapses instantaneously; Sample 2 must boil when crossing $T = T_c$.
+            feedback: >-
+              Sample 1 lies outside the spinodal, so it is metastable rather than mechanically unstable — and Sample 2 crosses no phase boundary at $T_c$ at all.
+            misconception: MC-critical-point-runs-out
+          - text: >-
+              Sample 1 is globally stable because $(\partial P/\partial v)_T < 0$; Sample 2 releases $4.12\,\mathrm{kJ/mol}$ of latent heat at $P = P_c$.
+            feedback: >-
+              Negative slope guarantees only local stability, not global equilibrium ($\mu_\ell > \mu_g$ below $P_{\mathrm{sat}}$), and no latent heat is released anywhere along a supercritical detour.
+          - text: >-
+              Neither state can exist in a real fluid: real liquids cannot be superheated and real gases cannot bypass condensation around $(T_c, P_c)$.
+            feedback: >-
+              Both are routinely demonstrated in the laboratory: microwaved water superheats easily, and supercritical $\mathrm{CO}_2$ is taken continuously around $(T_c, P_c)$ in industrial extraction and aerogel drying.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-14.1-2, OBJ-14.1-5, OBJ-14.1-7]
+        prompt: >-
+          (1) Using $\mu = f + Pv = u - Ts + Pv$, prove that at any trial pressure $P = P(v_\ell) = P(v_g)$ on a sub-critical isotherm, $L_u - L_s = \mu_g - \mu_\ell$ identically, and explain why $L_u = L_s$ holds at $P = P_{\mathrm{sat}}$ and nowhere else. (2) Compute $\Delta u = a_m(1/v_\ell - 1/v_g)$ for van der Waals $\mathrm{CO}_2$ at $280\,\mathrm{K}$ to verify $L_u = L_s = 4.12\,\mathrm{kJ/mol}$, and explain why real $\mathrm{CO}_2$'s measured latent heat ($9.18\,\mathrm{kJ/mol}$) is more than twice as large. (3) Check the limits $T \to T_c^-$ (relating $L \to 0$ to the supercritical detour) and $T \ll T_c$ (dilute vapour limit $v_g \gg v_\ell \approx b$).
+        solution:
+          - kind: law
+            text: >-
+              Chemical potential equals Gibbs free energy per particle $\mu = u - Ts + Pv$; first law at constant pressure $L_u = \Delta u + P\Delta v$; reversible isothermal entropy jump $L_s = T\Delta s$.
+          - kind: manipulation
+            text: >-
+              For any two homogeneous volumes $v_\ell, v_g$ at the same temperature $T$ and pressure $P = P(v_\ell) = P(v_g)$, subtracting $\mu_\ell = u_\ell - Ts_\ell + Pv_\ell$ from $\mu_g = u_g - Ts_g + Pv_g$ yields $\mu_g - \mu_\ell = (u_g - u_\ell) + P(v_g - v_\ell) - T(s_g - s_\ell) = L_u - L_s$ identically. (Explicitly in the van der Waals model, substituting $u = \tfrac{3}{2}\kB T - a/v$, $s = \kB[\ln((v-b)n_Q) + \tfrac{5}{2}]$, and $P = \kB T/(v-b) - a/v^2$ gives the same identity term by term.) Because $\mu_g(P) - \mu_\ell(P)$ changes sign monotonically across the loop and vanishes uniquely at $P = P_{\mathrm{sat}}$, the two latent-heat formulas agree at $P_{\mathrm{sat}}$ and disagree at every other pressure: moving $P$ above $P_{\mathrm{sat}}$ gives $\mu_g > \mu_\ell$ hence $L_u > L_s$, and below $P_{\mathrm{sat}}$ gives $L_u < L_s$.
+          - kind: formula
+            text: >-
+              $L_u - L_s = \big[(u_g - u_\ell) + P(v_g - v_\ell)\big] - T(s_g - s_\ell) = \mu_g - \mu_\ell \qquad \Delta u = a_m\!\left(\frac{1}{v_\ell} - \frac{1}{v_g}\right)$
+          - kind: substitution
+            text: >-
+              At $280\,\mathrm{K}$ for van der Waals $\mathrm{CO}_2$: $\Delta u = 0.3657\,[1/(8.11 \times 10^{-5}) - 1/(2.672 \times 10^{-4})] = 0.3657\,(12330 - 3743) = 3.140\,\mathrm{kJ/mol}$. Adding $P_{\mathrm{sat}}\Delta v = 0.978\,\mathrm{kJ/mol}$ gives $L_u = 4.118\,\mathrm{kJ/mol} \approx 4.12\,\mathrm{kJ/mol} = L_s$ (agreeing to $10^{-16}$ in exact precision). Real $\mathrm{CO}_2$ has $L = 9.18\,\mathrm{kJ/mol}$ because a mean-field $a/v^2$ fitted at $T_c$ underestimates the cohesive binding energy of a dense sub-critical liquid.
+          - kind: limit
+            text: >-
+              As $T \to T_c^-$: $v_{g,\ell} \approx v_c(1 \pm 2\sqrt{t})$ with $t = 1 - T/T_c$, so $L_s = \kB T\ln[(v_g - b)/(v_\ell - b)] \approx 6\kB T_c\sqrt{t} \to 0$ and $\Delta u, P_{\mathrm{sat}}\Delta v \to 0$ as well — the energetic and entropic gap between liquid and gas disappears at $(T_c, P_c)$, which is why a path detouring above $T_c$ and $P_c$ carries gas into liquid with zero latent heat. For $T \ll T_c$: $v_\ell \to b^+$ while the vapour is dilute and nearly ideal ($v_g \approx \kB T/P_{\mathrm{sat}} \gg b$), so $\Delta u \to a/b$, $P_{\mathrm{sat}}\Delta v \approx \kB T$, and $L_u \approx a/b + \kB T$ (almost entirely the cohesive energy $a/b$ needed to pull a molecule out of the close-packed liquid).
+          - kind: units
+            text: >-
+              $[a_m/v] = (\mathrm{Pa\cdot m^6/mol^2})/(\mathrm{m^3/mol}) = \mathrm{Pa\cdot m^3/mol} = \mathrm{J/mol}$; $[L_u] = [L_s] = [\mu] = \mathrm{J/mol}$ (or $\mathrm{kJ/mol}$).
+          - kind: result
+            text: >-
+              $L_u - L_s = \mu_g - \mu_\ell$ identically, so the two routes agree only at $P_{\mathrm{sat}}$ ($4.12\,\mathrm{kJ/mol}$ at $280\,\mathrm{K}$ for van der Waals $\mathrm{CO}_2$, less than half of real $\mathrm{CO}_2$'s $9.18\,\mathrm{kJ/mol}$), with $L \to 0$ at $T_c$ and $L \to a/b + \kB T$ for $T \ll T_c$.
+        rubric:
+          - text: >-
+              Proves $L_u - L_s = \mu_g - \mu_\ell$ cleanly from $\mu = u - Ts + Pv$ and explains why equality selects $P_{\mathrm{sat}}$ uniquely.
+            weight: 4
+          - text: >-
+              Evaluates $\Delta u = 3.14\,\mathrm{kJ/mol}$, verifies $L_u = L_s = 4.12\,\mathrm{kJ/mol}$, and explains the gap against real $\mathrm{CO}_2$ ($9.18\,\mathrm{kJ/mol}$).
+            weight: 3
+          - text: >-
+              Checks both limits ($T \to T_c^-$ with $L \to 0$ linked to the supercritical detour, and $T \ll T_c$ giving $L \approx a/b + \kB T$).
+            weight: 3
+          - text: >-
+              Verifies dimensional consistency and states the physical distinction between coexistence and metastability/supercritical paths.
+            weight: 3

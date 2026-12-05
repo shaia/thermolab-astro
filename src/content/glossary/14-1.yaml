@@ -1,0 +1,198 @@
+- id: phase-coexistence
+  lesson: '14.1'
+  term:
+    en: phase coexistence
+    he: דו-קיום פאזות
+  definition:
+    en: >-
+      Equilibrium in which two or more distinct homogeneous phases of a substance share a container,
+      requiring equal temperature, equal pressure, and equal chemical potential ($T_\ell = T_g$,
+      $P_\ell = P_g$, $\mu_\ell = \mu_g$).
+    he: >-
+      שיווי משקל שבו שתי פאזות הומוגניות נבדלות או יותר של חומר חולקות מכל, המחייב טמפרטורה שווה,
+      לחץ שווה ופוטנציאל כימי שווה ($T_\ell = T_g$, $P_\ell = P_g$, $\mu_\ell = \mu_g$).
+
+- id: maxwell-construction
+  lesson: '14.1'
+  term:
+    en: Maxwell construction
+    he: בניית מקסוול
+  definition:
+    en: >-
+      The theorem replacing the unphysical loop of a sub-critical van der Waals isotherm with a
+      horizontal tie-line at $P_{\mathrm{sat}}$ whose upper and lower lobes have equal areas
+      ($\int_{v_\ell}^{v_g} P\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$), derived directly from
+      $\mu_\ell = \mu_g$ and $\mathrm{d}\mu = v\,\mathrm{d}P$.
+    he: >-
+      המשפט המחליף את הלולאה הלא פיזיקלית של איזותרמת ואן דר ואלס תת-קריטית בקו אופקי ב-$P_{\mathrm{sat}}$
+      ששתי האונות שהוא חותך שוות שטח ($\int_{v_\ell}^{v_g} P\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$),
+      הנגזר ישירות מ-$\mu_\ell = \mu_g$ ומ-$\mathrm{d}\mu = v\,\mathrm{d}P$.
+
+- id: spinodal
+  lesson: '14.1'
+  term:
+    en: spinodal
+    he: ספינודל
+  definition:
+    en: >-
+      The locus of points where $(\partial P/\partial v)_T = 0$ on sub-critical isotherms, bounding
+      the mechanically unstable region where $(\partial P/\partial v)_T > 0$ and no homogeneous
+      phase can survive even small fluctuations.
+    he: >-
+      המקום הגאומטרי של הנקודות שבהן $(\partial P/\partial v)_T = 0$ על איזותרמות תת-קריטיות,
+      התוחם את התחום הבלתי יציב מכנית שבו $(\partial P/\partial v)_T > 0$ ובו שום פאזה הומוגנית אינה
+      שורדת אפילו פלוקטואציות קטנות.
+
+- id: binodal
+  lesson: '14.1'
+  term:
+    en: binodal
+    he: בינודל
+  definition:
+    en: >-
+      The coexistence dome in the $P$–$v$ (or $T$–$v$) plane formed by the equilibrium liquid and
+      vapour volumes $(v_\ell(T), v_g(T))$ across all $T < T_c$, peaking at the critical point.
+    he: >-
+      כיפת הדו-קיום במישור $P$–$v$ (או $T$–$v$) הנוצרת מנפחי הנוזל והאדים בשיווי משקל
+      $(v_\ell(T), v_g(T))$ לכל $T < T_c$, ושיאה בנקודה הקריטית.
+
+- id: metastable-state
+  lesson: '14.1'
+  term:
+    en: metastable state
+    he: מצב מטא-יציב
+  definition:
+    en: >-
+      A homogeneous state lying between the binodal and the spinodal: locally stable against small
+      fluctuations ($(\partial P/\partial v)_T < 0$), but carrying a higher chemical potential than
+      the stable phase at the same $(T, P)$.
+    he: >-
+      מצב הומוגני השוכן בין הבינודל לספינודל: יציב מקומית מול פלוקטואציות קטנות
+      ($(\partial P/\partial v)_T < 0$), אך בעל פוטנציאל כימי גבוה מזה של הפאזה היציבה באותם
+      $(T, P)$.
+
+- id: superheating
+  lesson: '14.1'
+  term:
+    en: superheating
+    he: חימום-יתר
+  definition:
+    en: >-
+      Heating a liquid above its normal boiling point (or lowering its pressure below
+      $P_{\mathrm{sat}}$) along the metastable liquid branch between binodal and spinodal without
+      nucleating vapour bubbles.
+    he: >-
+      חימום נוזל מעל נקודת הרתיחה שלו (או הנמכת הלחץ מתחת ל-$P_{\mathrm{sat}}$) לאורך ענף הנוזל
+      המטא-יציב שבין הבינודל לספינודל בלי שיתגרענו בועות אדים.
+
+- id: supercooling
+  lesson: '14.1'
+  term:
+    en: supercooling
+    he: קירור-יתר
+  definition:
+    en: >-
+      Cooling a vapour below its condensation temperature (or compressing it above $P_{\mathrm{sat}}$)
+      along the metastable gas branch between binodal and spinodal without nucleating liquid
+      droplets.
+    he: >-
+      קירור אדים מתחת לטמפרטורת העיבוי שלהם (או דחיסתם מעל $P_{\mathrm{sat}}$) לאורך ענף הגז
+      המטא-יציב שבין הבינודל לספינודל בלי שיתגרענו טיפות נוזל.
+
+- id: nucleation
+  lesson: '14.1'
+  term:
+    en: nucleation
+    he: גרעון
+  definition:
+    en: >-
+      The kinetic formation of a bubble or droplet large enough to overcome surface-energy cost and
+      trigger decay of a metastable phase into the stable one; nucleation kinetics, not equilibrium
+      thermodynamics, set how long a metastable state lasts.
+    he: >-
+      היווצרות קינטית של בועה או טיפה גדולה דייה כדי להתגבר על מחיר אנרגיית הפנים ולהפעיל דעיכה של
+      פאזה מטא-יציבה אל הפאזה היציבה; קינטיקת הגרעון, ולא תרמודינמיקת שיווי משקל, קובעת כמה זמן
+      שורד מצב מטא-יציב.
+
+- id: lever-rule
+  lesson: '14.1'
+  term:
+    en: lever rule
+    he: כלל המנוף
+  definition:
+    en: >-
+      The particle-conservation relation fixing the liquid and vapour fractions along a coexistence
+      tie-line of mean volume $v$: $x_g = (v - v_\ell)/(v_g - v_\ell)$ and
+      $x_\ell = (v_g - v)/(v_g - v_\ell)$.
+    he: >-
+      יחס שימור החלקיקים הקובע את שברי הנוזל והאדים לאורך קו דו-קיום בנפח ממוצע $v$:
+      $x_g = (v - v_\ell)/(v_g - v_\ell)$ ו-$x_\ell = (v_g - v)/(v_g - v_\ell)$.
+
+- id: latent-heat
+  lesson: '14.1'
+  term:
+    en: latent heat
+    he: חום כמוס
+  definition:
+    en: >-
+      The heat $L = T(s_g - s_\ell) = \Delta u + P_{\mathrm{sat}}\Delta v$ absorbed per particle
+      (or per mole) to convert one phase into another at constant coexistence $T$ and $P$, vanishing
+      as $T \to T_c$.
+    he: >-
+      החום $L = T(s_g - s_\ell) = \Delta u + P_{\mathrm{sat}}\Delta v$ הנקלט לחלקיק (או למול)
+      בהמרת פאזה אחת לאחרת ב-$T$ וב-$P$ קבועים של דו-קיום, המתאפס כאשר $T \to T_c$.
+
+- id: clausius-clapeyron
+  lesson: '14.1'
+  term:
+    en: Clausius–Clapeyron equation
+    he: משוואת קלאוזיוס–קלפרון
+  definition:
+    en: >-
+      The exact slope of any two-phase coexistence boundary in the $P$–$T$ plane,
+      $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = \Delta s/\Delta v = L/(T\,\Delta v)$, derived by
+      differentiating $\mu_1(T, P_{\mathrm{sat}}(T)) = \mu_2(T, P_{\mathrm{sat}}(T))$ along the
+      curve.
+    he: >-
+      השיפוע המדויק של כל גבול דו-קיום דו-פאזי במישור $P$–$T$,
+      $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = \Delta s/\Delta v = L/(T\,\Delta v)$, הנגזר מגזירת
+      $\mu_1(T, P_{\mathrm{sat}}(T)) = \mu_2(T, P_{\mathrm{sat}}(T))$ לאורך העקומה.
+
+- id: boiling-point
+  lesson: '14.1'
+  term:
+    en: boiling point
+    he: נקודת רתיחה
+  definition:
+    en: >-
+      The temperature at which a liquid's saturation vapour pressure $P_{\mathrm{sat}}(T)$ equals
+      the ambient pressure pressing on it; it falls at high altitude and rises in a pressure cooker.
+    he: >-
+      הטמפרטורה שבה לחץ הרוויה $P_{\mathrm{sat}}(T)$ של נוזל שווה ללחץ הסביבתי המופעל עליו; היא
+      יורדת בגובה רב ועולה בסיר לחץ.
+
+- id: triple-point
+  lesson: '14.1'
+  term:
+    en: triple point
+    he: נקודה משולשת
+  definition:
+    en: >-
+      The unique $(T, P)$ point ($F = 1 - 3 + 2 = 0$) where solid, liquid, and vapour of a pure
+      substance coexist in equilibrium ($273.16\,\mathrm{K}$ and $611.657\,\mathrm{Pa}$ for water).
+    he: >-
+      נקודת ה-$(T, P)$ היחידה ($F = 1 - 3 + 2 = 0$) שבה מוצק, נוזל ואדים של חומר טהור מתקיימים
+      בדו-קיום בשיווי משקל ($273.16\,\mathrm{K}$ ו-$611.657\,\mathrm{Pa}$ עבור מים).
+
+- id: sublimation
+  lesson: '14.1'
+  term:
+    en: sublimation
+    he: המראה
+  definition:
+    en: >-
+      Direct phase transition from solid to vapour along the solid–gas coexistence curve below the
+      triple-point pressure (where no stable liquid phase exists at any temperature).
+    he: >-
+      מעבר פאזה ישיר ממוצק לאדים לאורך עקומת הדו-קיום מוצק–גז מתחת ללחץ הנקודה המשולשת (שם לא
+      מתקיימת פאזה נוזלית יציבה בשום טמפרטורה).
