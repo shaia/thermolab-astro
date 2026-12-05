@@ -1,0 +1,467 @@
+# Module 10 review problems (exam-level, 25 points each = 4+4+4+13, last part open with
+# limit check, units check, result step, and rubric summing to 13). Grounded in ThermoLab's
+# 10-potentials-problems.md (Problems 1, 2, 3, and 5):
+#   Q-10-bagrut-1: The Gibbs Maxwell relation and isothermal compression
+#   Q-10-bagrut-2: Potentials, Euler, and why substitution fails
+#   Q-10-bagrut-3: Splitting water: Gibbs energy, voltage, and enthalpy
+#   Q-10-bagrut-4: Entropy from a pressure gauge: ideal versus van der Waals CO2
+# Every number verified with src/physics/potentials.ts.
+lang: en
+chapter: 10
+questions:
+  - id: Q-10-bagrut-1
+    type: bagrut
+    title: >-
+      The Gibbs Maxwell relation and isothermal compression
+    prompt: >-
+      One mole of an ideal gas is compressed isothermally and reversibly at $T = 300\,\text{K}$ from $P_1 = 1.00\,\text{bar}$ to $P_2 = 10.0\,\text{bar}$ while in thermal contact with a $300\,\text{K}$ heat bath. Take $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-4]
+        prompt: >-
+          Starting from $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$ at fixed $N$, which Maxwell relation follows?
+        choices:
+          - text: >-
+              $\left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P$
+            correct: true
+            feedback: >-
+              Right. Equating the mixed second partials of $G(T, P)$ gives $\partial(-S)/\partial P|_T = \partial V/\partial T|_P$, hence $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$.
+          - text: >-
+              $\left(\dfrac{\partial S}{\partial P}\right)_T = +\left(\dfrac{\partial V}{\partial T}\right)_P$
+            feedback: >-
+              The minus sign in $-S\,\mathrm{d}T$ stays when differentiating with respect to $P$.
+          - text: >-
+              $\left(\dfrac{\partial S}{\partial V}\right)_T = \left(\dfrac{\partial P}{\partial T}\right)_V$
+            feedback: >-
+              That is the Maxwell relation from $F(T, V)$, not $G(T, P)$.
+          - text: >-
+              $\left(\dfrac{\partial T}{\partial P}\right)_S = \left(\dfrac{\partial V}{\partial S}\right)_P$
+            feedback: >-
+              That is the Maxwell relation from $H(S, P)$, not $G(T, P)$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-4, OBJ-10.1-5]
+        prompt: >-
+          Using $(\partial S/\partial P)_T = -R/P$ for $1.00\,\text{mol}$ of ideal gas, compute the entropy change $\Delta S$ during isothermal compression from $P_1 = 1.00\,\text{bar}$ to $P_2 = 10.0\,\text{bar}$, in $\text{J/K}$.
+        answer: -19.14
+        unit: 'J/K'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S = -\int_{P_1}^{P_2} (R/P)\,\mathrm{d}P = -R\ln(P_2/P_1) = -8.3145\ln 10 = -19.14\,\text{J/K}$.
+        wrongFeedback: >-
+          Integrate $(\partial S/\partial P)_T = -R/P$ from $1.00\,\text{bar}$ to $10.0\,\text{bar}$: $\Delta S = -R\ln(P_2/P_1)$.
+        commonWrong:
+          - value: 19.14
+            feedback: >-
+              Sign flipped: squeezing a gas at fixed temperature reduces the accessible volume and lowers its entropy ($\Delta S = -19.14\,\text{J/K}$).
+          - value: -8.31
+            feedback: >-
+              You dropped the factor $\ln(P_2/P_1) = \ln 10 \approx 2.303$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-3, OBJ-10.1-4]
+        prompt: >-
+          The gas's entropy drops by $19.14\,\text{J/K}$ during this reversible isothermal compression. Where does that entropy go?
+        choices:
+          - text: >-
+              It flows into the $300\,\text{K}$ heat bath with the $5.74\,\text{kJ}$ of heat rejected during compression, raising the bath's entropy by $+19.14\,\text{J/K}$ so $\Delta S_{\mathrm{tot}} = 0$.
+            correct: true
+            feedback: >-
+              Right. Work $\Won = +RT\ln 10 = +5.74\,\text{kJ}$ is done on the gas; since $\Delta U = 0$, $Q = -5.74\,\text{kJ}$ leaves into the bath, raising $S_{\mathrm{bath}}$ by $+5743/300 = +19.14\,\text{J/K}$.
+          - text: >-
+              It is destroyed by the piston, because compressing a gas violates entropy conservation.
+            feedback: >-
+              Entropy is never destroyed: the second law requires $\Delta S_{\mathrm{tot}} \ge 0$, with equality for a reversible process.
+          - text: >-
+              It is converted into internal energy $U$ of the gas.
+            feedback: >-
+              At fixed $T$, an ideal gas's internal energy does not change ($\Delta U = 0$), and entropy cannot be converted into energy.
+          - text: >-
+              It stays inside the gas as Helmholtz free energy $F$, so the bath's entropy does not change.
+            feedback: >-
+              $F = U - TS$ does rise by $+5.74\,\text{kJ}$ because $-TS$ increases as $S$ falls, but the lost entropy leaves as heat into the bath ($\Delta S_{\mathrm{bath}} = +19.14\,\text{J/K}$).
+            misconception: MC-free-energy-stored-energy
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-10.1-4, OBJ-10.1-5]
+        prompt: >-
+          (i) Derive $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$ from $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$ and evaluate it for an ideal gas to obtain $\Delta S(P_1 \to P_2)$ at fixed $T$. (ii) Cross-check your formula independently using the Helmholtz Maxwell relation $(\partial S/\partial V)_T = (\partial P/\partial T)_V$. (iii) Explain physically why isothermal compression lowers the gas's entropy and track where the entropy goes. (iv) Check the limits $P_2 \to P_1$ and $P_2 \gg P_1$, plus units.
+        solution:
+          - kind: law
+            text: >-
+              At fixed $N$, $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$ is an exact differential, so its mixed second partial derivatives agree: $\partial^2 G/(\partial P\,\partial T) = \partial^2 G/(\partial T\,\partial P)$. Likewise for $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$.
+          - kind: manipulation
+            text: >-
+              From $G$: $(\partial G/\partial T)_P = -S$ and $(\partial G/\partial P)_T = V$, so $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$. For an ideal gas $V = N\kB T/P$, giving $(\partial V/\partial T)_P = N\kB/P$, hence $(\partial S/\partial P)_T = -N\kB/P$. Integrating at fixed $T$ yields $\Delta S = -N\kB\ln(P_2/P_1)$. Cross-check via $F$: $(\partial S/\partial V)_T = (\partial P/\partial T)_V = N\kB/V$, so $\Delta S = N\kB\ln(V_2/V_1)$. Since $P_1 V_1 = P_2 V_2$ along an isotherm, $V_2/V_1 = P_1/P_2$ and $N\kB\ln(P_1/P_2) = -N\kB\ln(P_2/P_1)$, matching identically.
+          - kind: formula
+            text: >-
+              $\left(\dfrac{\partial S}{\partial P}\right)_T = -\dfrac{N\kB}{P}, \qquad \Delta S = -N\kB\ln\!\left(\dfrac{P_2}{P_1}\right) = N\kB\ln\!\left(\dfrac{V_2}{V_1}\right)$
+          - kind: substitution
+            text: >-
+              For $1.00\,\text{mol}$ ($N\kB = R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$) from $P_1 = 1.00\,\text{bar}$ to $P_2 = 10.0\,\text{bar}$: $\Delta S = -8.3145\ln 10 = -19.14\,\text{J/K}$. Physically, squeezing tenfold shrinks each molecule's available spatial volume by a factor of $10$ while kinetic energy (set by $T$) stays fixed, cutting multiplicity by $10^N$. Because $\Delta U = 0$, the compression work $\Won = +RT\ln 10 = +5.743\,\text{kJ}$ leaves as heat $Q = -5.743\,\text{kJ}$ into the bath, raising $\Delta S_{\mathrm{bath}} = -Q/T = +19.14\,\text{J/K}$ so $\Delta S_{\mathrm{tot}} = 0$.
+          - kind: limit
+            text: >-
+              As $P_2 \to P_1$, $\ln(P_2/P_1) \to 0$ and $\Delta S \to 0$ (no compression, no entropy change). As $P_2 \gg P_1$, $\Delta S \to -\infty$ logarithmically (the classical ideal-gas limit eventually breaks down once molecular size $b$ or quantum degeneracy matters).
+          - kind: units
+            text: >-
+              $P_2/P_1$ is dimensionless; $[N\kB] = [R] = \text{J/K}$ for $1\,\text{mol}$, matching $[\Delta S] = \text{J/K}$. Also $[(\partial V/\partial T)_P] = \text{m}^3/\text{K} = (\text{J/K})/\text{Pa} = [(\partial S/\partial P)_T]$.
+          - kind: result
+            text: >-
+              $(\partial S/\partial P)_T = -N\kB/P$, $\Delta S = -19.14\,\text{J/K}$ (verified identically from both $G$ and $F$ Maxwell relations), balanced by $\Delta S_{\mathrm{bath}} = +19.14\,\text{J/K}$.
+        rubric:
+          - text: >-
+              Derives $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$ from $\mathrm{d}G$ and evaluates $-N\kB/P$ for an ideal gas.
+            weight: 3
+          - text: >-
+              Integrates to $\Delta S = -N\kB\ln(P_2/P_1) = -19.14\,\text{J/K}$ and cross-checks via $(\partial S/\partial V)_T = (\partial P/\partial T)_V$ using $P_1 V_1 = P_2 V_2$.
+            weight: 3
+          - text: >-
+              Explains physically why spatial compression lowers $S$ and tracks the $+19.14\,\text{J/K}$ transferred into the bath via heat $Q = -5.74\,\text{kJ}$.
+            weight: 3
+          - text: >-
+              Checks the $P_2 \to P_1$ limit and high-pressure behaviour ($P_2 \gg P_1$).
+            weight: 2
+          - text: >-
+              Verifies dimensions of both sides of the Maxwell relation and of $\Delta S$.
+            weight: 2
+
+  - id: Q-10-bagrut-2
+    type: bagrut
+    title: >-
+      Potentials, the Euler relation, and why substitution fails
+    prompt: >-
+      Consider $1.00\,\text{mol}$ of ideal monatomic argon at $T = 300\,\text{K}$ and $P = 1.00\,\text{bar}$. At this state, $U = \tfrac32 RT = 3741.5\,\text{J}$, $PV = RT = 2494.3\,\text{J}$, and the Sackur–Tetrode entropy is $S = 154.97\,\text{J/K}$ ($R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$).
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-1]
+        prompt: >-
+          Compute the enthalpy $H = U + PV$ of this mole of argon, in joules.
+        answer: 6236
+        unit: J
+        tolerance: 0.01
+        correctFeedback: >-
+          $H = U + PV = 3741.5 + 2494.3 = 6235.8\,\text{J} \approx 6236\,\text{J}$ ($= \tfrac52 RT$).
+        wrongFeedback: >-
+          Add $U = 3741.5\,\text{J}$ and $PV = 2494.3\,\text{J}$ to obtain $H = U + PV$.
+        commonWrong:
+          - value: 3742
+            feedback: >-
+              That is $U$ alone; add $PV = 2494.3\,\text{J}$ to get $H = 6236\,\text{J}$.
+          - value: 1247
+            feedback: >-
+              You subtracted $PV$ instead of adding it: $H = U + PV = 6236\,\text{J}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-1]
+        prompt: >-
+          Compute the Helmholtz free energy $F = U - TS$ of this mole of argon, in joules.
+        answer: -42751
+        unit: J
+        tolerance: 0.01
+        correctFeedback: >-
+          $TS = (300)(154.974) = 46492.3\,\text{J}$, so $F = 3741.5 - 46492.3 = -42750.8\,\text{J} \approx -42751\,\text{J}$.
+        wrongFeedback: >-
+          Compute $F = U - TS$ with $U = 3741.5\,\text{J}$, $T = 300\,\text{K}$, and $S = 154.97\,\text{J/K}$.
+        commonWrong:
+          - value: 42751
+            feedback: >-
+              Check the sign: $TS = 46492\,\text{J}$ exceeds $U = 3742\,\text{J}$, so $F = U - TS = -42751\,\text{J}$ is negative.
+          - value: 3742
+            feedback: >-
+              Free energy is not internal energy $U$; you must subtract $TS = 46492\,\text{J}$.
+            misconception: MC-free-energy-stored-energy
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-2]
+        prompt: >-
+          A student writes the ideal gas's internal energy as $U(T, V) = \tfrac32 N\kB T$ and computes $-(\partial U/\partial V)_T$ hoping to find the pressure. What do they obtain, and what went wrong?
+        choices:
+          - text: >-
+              They get $0$ instead of $N\kB T/V$: substituting $T$ for $S$ discards the volume dependence, whereas only the Legendre transform $F(T, V) = U - TS$ keeps $P = -(\partial F/\partial V)_T$.
+            correct: true
+            feedback: >-
+              Right. $P = -(\partial U/\partial V)_S$ holds at constant *entropy*, not constant temperature. Switching from $S$ to $T$ without losing information requires $F = U - TS$.
+          - text: >-
+              They get $P = N\kB T/V$, because $U(T, V)$ contains the same information as $U(S, V)$.
+            feedback: >-
+              $U(T, V) = \tfrac32 N\kB T$ has no $V$ in it at all, so its partial derivative with respect to $V$ at fixed $T$ is identically zero.
+            misconception: MC-substitute-keeps-info
+          - text: >-
+              They get $-P$, because the sign of work was reversed.
+            feedback: >-
+              The derivative vanishes identically: $\partial(\tfrac32 N\kB T)/\partial V|_T = 0$, not $-P$.
+          - text: >-
+              They get $0$ only because argon is monatomic; for a diatomic gas $U(T, V)$ would recover $P$.
+            feedback: >-
+              For any ideal gas (monatomic or polyatomic), $U$ depends on $T$ alone, so $(\partial U/\partial V)_T = 0$ always. The flaw is substituting $T$ for $S$ instead of taking the Legendre transform.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-10.1-1, OBJ-10.1-2]
+        prompt: >-
+          (i) From the Euler relation $U = TS - PV + \mu N$, derive $G = \mu N$, $F = -PV + \mu N$, and $H = TS + \mu N$. (ii) From $F = U - TS$ and $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, derive $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$. (iii) Compute $G$ for $1.00\,\text{mol}$ of argon at $300\,\text{K}, 1.00\,\text{bar}$ and verify agreement with $\mu N = -T(S - \tfrac52 R)$. (iv) Explain why $F(T, V, N)$ recovers $P = -(\partial F/\partial V)_{T,N}$ while $U(T, V, N)$ cannot. (v) Check the $T \to 0$ limit (classical formal limit of $F$) and the dilute limit $V \to \infty$ at fixed $T$, plus units.
+        solution:
+          - kind: law
+            text: >-
+              Euler relation $U = TS - PV + \mu N$; fundamental differential $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$; Legendre definitions $H = U + PV$, $F = U - TS$, $G = U - TS + PV$.
+          - kind: manipulation
+            text: >-
+              Substituting Euler into the three definitions immediately gives $G = (TS - PV + \mu N) - TS + PV = \mu N$, $F = (TS - PV + \mu N) - TS = -PV + \mu N$, and $H = (TS - PV + \mu N) + PV = TS + \mu N$. Differentiating $F = U - TS$: $\mathrm{d}F = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T = (T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N) - T\,\mathrm{d}S - S\,\mathrm{d}T = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$. Hence $P = -(\partial F/\partial V)_{T,N}$. In contrast, $U(T, V, N) = \tfrac32 N\kB T$ has already eliminated $S$ by substitution rather than Legendre transform, wiping out the $V$ dependence that $S(T, V, N)$ carried into $F = U - TS$.
+          - kind: formula
+            text: >-
+              $G = \mu N, \quad F = -PV + \mu N, \quad H = TS + \mu N, \qquad \mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$
+          - kind: substitution
+            text: >-
+              For $1.00\,\text{mol}$ argon at $300\,\text{K}, 1.00\,\text{bar}$: $G = H - TS = 6235.8 - 46492.3 = -40256.4\,\text{J}$. Using $\mu N = -T(S - \tfrac52 R)$: $\tfrac52 R = 20.786\,\text{J/K}$, so $S - \tfrac52 R = 154.974 - 20.786 = 134.188\,\text{J/K}$, and $\mu N = -300 \times 134.188 = -40256.4\,\text{J}$ — exact agreement.
+          - kind: limit
+            text: >-
+              In the low-temperature limit $T \to 0$ (for any system with finite $S$), $TS \to 0$ so $F \to U$ and $G \to H$: minimising free energy reduces to minimising energy (mechanics at $T = 0$). In the dilute limit $V \to \infty$ at fixed $T, N$, $S \sim N\kB\ln V \to +\infty$ while $U$ and $PV$ stay finite, so $F, G \sim -N\kB T\ln V \to -\infty$ and $\mu \to -\infty$.
+          - kind: units
+            text: >-
+              $[TS] = \text{K}\cdot(\text{J/K}) = \text{J}$, $[PV] = \text{Pa}\cdot\text{m}^3 = \text{J}$, $[\mu N] = \text{J}$, so $U, H, F, G$ all carry units of joules.
+          - kind: result
+            text: >-
+              $G = \mu N = -40256\,\text{J}$ (matching $-T(S - \tfrac52 R)$ identically), $F = -42751\,\text{J}$, $H = 6236\,\text{J}$; $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ recovers $P = -(\partial F/\partial V)_{T,N}$ whereas $U(T, V)$ loses $P$.
+        rubric:
+          - text: >-
+              Derives $G = \mu N$, $F = -PV + \mu N$, and $H = TS + \mu N$ cleanly from Euler's relation.
+            weight: 3
+          - text: >-
+              Derives $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ by cancelling $T\,\mathrm{d}S$.
+            weight: 3
+          - text: >-
+              Computes $G = -40256\,\text{J}$ and verifies exact agreement with $\mu N = -T(S - \tfrac52 R)$.
+            weight: 3
+          - text: >-
+              Explains why $F(T, V, N)$ retains $P = -(\partial F/\partial V)_{T,N}$ while $U(T, V, N)$ drops it.
+            weight: 2
+          - text: >-
+              Checks both the $T \to 0$ ($F \to U$) and dilute $V \to \infty$ ($F, G \to -\infty$) limits, plus units.
+            weight: 2
+
+  - id: Q-10-bagrut-3
+    type: bagrut
+    title: >-
+      Splitting water: Gibbs energy, voltage, and enthalpy
+    prompt: >-
+      At $T = 298\,\text{K}$ and $P = 1.00\,\text{bar}$, electrolysing one mole of liquid water into hydrogen and oxygen gas ($\text{H}_2\text{O}(l) \to \text{H}_2(g) + \tfrac12\text{O}_2(g)$) has $\Delta H = 285.8\,\text{kJ}$ and $\Delta G = 237.1\,\text{kJ}$. Two electrons cross the circuit per water molecule split ($z = 2$), and the Faraday constant is $F_{\mathrm{Far}} = 96485\,\text{C/mol}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-3]
+        prompt: >-
+          Compute the minimum voltage $V_{\min}$ required to split water reversibly at $298\,\text{K}$ and $1.00\,\text{bar}$, in volts.
+        answer: 1.229
+        unit: V
+        tolerance: 0.02
+        correctFeedback: >-
+          $V_{\min} = \Delta G/(2 F_{\mathrm{Far}}) = 237100/(2 \times 96485) = 1.229\,\text{V}$.
+        wrongFeedback: >-
+          Set $W_{\mathrm{el,min}} = z F_{\mathrm{Far}} V_{\min} = \Delta G$ with $z = 2$ and $\Delta G = 237.1 \times 10^3\,\text{J/mol}$.
+        commonWrong:
+          - value: 1.481
+            feedback: >-
+              $1.481\,\text{V}$ is $\Delta H/(2 F_{\mathrm{Far}})$ (the thermoneutral voltage). Reversible electrolysis only requires electrical work equal to $\Delta G$, letting the room supply $48.7\,\text{kJ/mol}$ as heat.
+            misconception: MC-enthalpy-heat-content
+          - value: 2.457
+            feedback: >-
+              Remember $z = 2$ electrons per water molecule: divide by $2 F_{\mathrm{Far}}$, not $F_{\mathrm{Far}}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-7]
+        prompt: >-
+          A practical electrolysis cell operates at $V = 1.80\,\text{V}$. Compute the electrical work $W_{\mathrm{el}}$ done on the cell per mole of water split, in kilojoules.
+        answer: 347.3
+        unit: kJ
+        tolerance: 0.02
+        correctFeedback: >-
+          $W_{\mathrm{el}} = z F_{\mathrm{Far}} V = (2)(96485\,\text{C/mol})(1.80\,\text{V}) = 347.3\,\text{kJ/mol}$.
+        wrongFeedback: >-
+          Compute $W_{\mathrm{el}} = z F_{\mathrm{Far}} V$ with $z = 2$, $F_{\mathrm{Far}} = 96485\,\text{C/mol}$, $V = 1.80\,\text{V}$, and convert to $\text{kJ}$.
+        commonWrong:
+          - value: 173.7
+            feedback: >-
+              You used $z = 1$ instead of $z = 2$ electrons per water molecule.
+      - label: c
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-7]
+        prompt: >-
+          For the cell running at $V = 1.80\,\text{V}$, compute the heat $Q$ that enters the cell per mole of water split, in kilojoules (use a negative sign if heat leaves the cell to the surroundings).
+        answer: -61.5
+        unit: kJ
+        tolerance: 0.02
+        correctFeedback: >-
+          At constant pressure, $\Delta H = Q + W_{\mathrm{el}}$, so $Q = \Delta H - W_{\mathrm{el}} = 285.8 - 347.3 = -61.5\,\text{kJ/mol}$: the cell *releases* $61.5\,\text{kJ}$ of waste heat to the surroundings per mole of water split.
+        wrongFeedback: >-
+          Use $Q = \Delta H - W_{\mathrm{el}}$ with $\Delta H = 285.8\,\text{kJ}$ and $W_{\mathrm{el}} = 347.3\,\text{kJ}$.
+        commonWrong:
+          - value: 285.8
+            feedback: >-
+              $\Delta H = 285.8\,\text{kJ}$ is not the heat $Q$ when electrical work is present: $Q = \Delta H - W_{\mathrm{el}} = -61.5\,\text{kJ}$.
+            misconception: MC-enthalpy-heat-content
+          - value: 61.5
+            feedback: >-
+              Check the sign: because $W_{\mathrm{el}} = 347.3\,\text{kJ}$ exceeds $\Delta H = 285.8\,\text{kJ}$, the extra $61.5\,\text{kJ}$ leaves the cell as heat ($Q = -61.5\,\text{kJ}$).
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-10.1-3, OBJ-10.1-7]
+        prompt: >-
+          (i) Derive from the first and second laws applied to cell plus $(T, P)$ surroundings that $W_{\mathrm{el}} \ge \Delta G$ and that $\Delta H = Q_P + W_{\mathrm{el}}$ at constant pressure. (ii) Find the reversible heat absorbed at $V_{\min} = 1.229\,\text{V}$ and the thermoneutral voltage $V_{\mathrm{tn}}$ where $Q_P = 0$. (iii) Explain why "$\Delta H$ is the heat of the reaction" is true when $\text{H}_2$ burns in $\text{O}_2$ at constant pressure ($W_{\mathrm{el}} = 0$) and false for the electrolysis cell. (iv) Check the reversible limit $V \to V_{\min}^+$ and the high-overpotential limit $V \gg V_{\mathrm{tn}}$, plus units.
+        solution:
+          - kind: law
+            text: >-
+              First law at constant $P$: $\Delta U = Q_P - P\Delta V + W_{\mathrm{el}}$, hence $\Delta H = \Delta U + P\Delta V = Q_P + W_{\mathrm{el}}$. Second law for cell plus bath at temperature $T$: $\Delta S_{\mathrm{tot}} = \Delta S + \Delta S_{\mathrm{bath}} = \Delta S - Q_P/T \ge 0$.
+          - kind: manipulation
+            text: >-
+              From the second law, $Q_P \le T\Delta S$. Substituting $Q_P = \Delta H - W_{\mathrm{el}}$ gives $\Delta H - W_{\mathrm{el}} \le T\Delta S$, so $W_{\mathrm{el}} \ge \Delta H - T\Delta S = \Delta G$. With $W_{\mathrm{el}} = z F_{\mathrm{Far}} V$, this gives $V \ge V_{\min} = \Delta G/(z F_{\mathrm{Far}})$. The heat exchanged at any operating voltage $V \ge V_{\min}$ is $Q_P(V) = \Delta H - z F_{\mathrm{Far}} V$. Setting $Q_P = 0$ defines the thermoneutral voltage $V_{\mathrm{tn}} = \Delta H/(z F_{\mathrm{Far}})$. When hydrogen burns in oxygen in an open flame at constant $P$, no electrical work is performed ($W_{\mathrm{el}} = 0$), so $\Delta H = Q_P$ holds exactly ($Q_P = -285.8\,\text{kJ/mol}$). In the electrolysis cell $W_{\mathrm{el}} \ne 0$, so $Q_P$ differs from $\Delta H$ by $W_{\mathrm{el}}$ and even changes sign at $V_{\mathrm{tn}}$.
+          - kind: formula
+            text: >-
+              $W_{\mathrm{el}} \ge \Delta G, \qquad Q_P(V) = \Delta H - z F_{\mathrm{Far}} V, \qquad V_{\min} = \dfrac{\Delta G}{z F_{\mathrm{Far}}}, \qquad V_{\mathrm{tn}} = \dfrac{\Delta H}{z F_{\mathrm{Far}}}$
+          - kind: substitution
+            text: >-
+              At $V_{\min} = 1.229\,\text{V}$: $W_{\mathrm{el}} = \Delta G = 237.1\,\text{kJ/mol}$, so $Q_{\mathrm{rev}} = \Delta H - \Delta G = +48.7\,\text{kJ/mol}$ (heat is *absorbed* from the $298\,\text{K}$ room, cooling the cell slightly!). At $Q_P = 0$: $V_{\mathrm{tn}} = 285800/(2 \times 96485) = 1.481\,\text{V}$. At $V = 1.80\,\text{V}$: $W_{\mathrm{el}} = 347.3\,\text{kJ/mol}$ and $Q_P = -61.5\,\text{kJ/mol}$ (heat rejected).
+          - kind: limit
+            text: >-
+              In the reversible limit $V \to V_{\min}^+$, $\Delta S_{\mathrm{tot}} = (W_{\mathrm{el}} - \Delta G)/T \to 0^+$ and $Q_P \to T\Delta S = +48.7\,\text{kJ/mol}$ (maximum heat harvested from the room). In the high-overpotential limit $V \gg V_{\mathrm{tn}}$, $Q_P \approx -z F_{\mathrm{Far}} V$: nearly all extra electrical energy above $\Delta H$ is dissipated as Joule heating into the surroundings, with entropy production $\Delta S_{\mathrm{tot}} = z F_{\mathrm{Far}}(V - V_{\min})/T > 0$.
+          - kind: units
+            text: >-
+              $[z F_{\mathrm{Far}} V] = (\text{C/mol})\cdot(\text{J/C}) = \text{J/mol}$, matching $[\Delta H]$ and $[\Delta G]$; $[\Delta G/(z F_{\mathrm{Far}})] = \text{J/C} = \text{V}$.
+          - kind: result
+            text: >-
+              $W_{\mathrm{el}} \ge \Delta G$ ($V_{\min} = 1.229\,\text{V}$); $Q_{\mathrm{rev}} = +48.7\,\text{kJ/mol}$ absorbed; $V_{\mathrm{tn}} = 1.481\,\text{V}$; at $1.80\,\text{V}$, $Q_P = -61.5\,\text{kJ/mol}$ released. $\Delta H = Q_P$ holds only when $W_{\mathrm{el}} = 0$.
+        rubric:
+          - text: >-
+              Derives both $\Delta H = Q_P + W_{\mathrm{el}}$ and $W_{\mathrm{el}} \ge \Delta G$ cleanly from the first and second laws on cell plus bath.
+            weight: 4
+          - text: >-
+              Evaluates $Q_{\mathrm{rev}} = +48.7\,\text{kJ/mol}$ and $V_{\mathrm{tn}} = 1.481\,\text{V}$ with correct signs and units.
+            weight: 3
+          - text: >-
+              Explains clearly why $\Delta H = Q_P$ holds for combustion ($W_{\mathrm{el}} = 0$) and fails for electrolysis ($W_{\mathrm{el}} \ne 0$).
+            weight: 3
+          - text: >-
+              Checks both the reversible limit $V \to V_{\min}^+$ and the high-overpotential limit $V \gg V_{\mathrm{tn}}$, plus units.
+            weight: 3
+
+  - id: Q-10-bagrut-4
+    type: bagrut
+    title: >-
+      Entropy from a pressure gauge: ideal versus van der Waals $\text{CO}_2$
+    prompt: >-
+      One mole of carbon dioxide is modelled by the van der Waals equation of state $P = RT/(V - b) - a/V^2$, with excluded-volume constant $b = 4.27 \times 10^{-5}\,\text{m}^3/\text{mol}$ ($0.0427\,\text{L/mol}$) and $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$. The gas expands isothermally from $V_1 = 0.200\,\text{L}$ to $V_2 = 0.600\,\text{L}$.
+    parts:
+      - label: a
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-4, OBJ-10.1-5]
+        prompt: >-
+          For $N$ molecules of a van der Waals gas $P = N\kB T/(V - Nb) - a(N/V)^2$, what is the isochoric pressure slope $(\partial P/\partial T)_V$?
+        choices:
+          - text: >-
+              $\dfrac{N\kB}{V - Nb}$
+            correct: true
+            feedback: >-
+              Right. Differentiating at fixed $V$ eliminates the temperature-independent attraction term $-a(N/V)^2$ and leaves $N\kB/(V - Nb)$.
+          - text: >-
+              $\dfrac{N\kB}{V - Nb} - a\left(\dfrac{N}{V}\right)^2$
+            feedback: >-
+              $-a(N/V)^2$ does not depend on $T$, so its partial derivative with respect to $T$ at fixed $V$ is zero.
+          - text: >-
+              $\dfrac{N\kB}{V}$
+            feedback: >-
+              That is the ideal-gas slope ($b = 0$). Retaining the excluded volume gives $N\kB/(V - Nb)$.
+          - text: >-
+              $-\dfrac{N\kB T}{(V - Nb)^2}$
+            feedback: >-
+              That is the derivative of the first term with respect to *volume* $V$, not temperature $T$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-5]
+        prompt: >-
+          Using the Helmholtz Maxwell relation $(\partial S/\partial V)_T = (\partial P/\partial T)_V$, compute the isothermal entropy change $\Delta S$ of $1.00\,\text{mol}$ of van der Waals $\text{CO}_2$ expanding from $V_1 = 0.200\,\text{L}$ to $V_2 = 0.600\,\text{L}$, in $\text{J/K}$.
+        answer: 10.52
+        unit: 'J/K'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S = R\ln[(0.600 - 0.0427)/(0.200 - 0.0427)] = 8.3145\ln(3.543) = 10.52\,\text{J/K}$.
+        wrongFeedback: >-
+          Integrate $R/(V - b)$ from $V_1 = 0.200\,\text{L}$ to $V_2 = 0.600\,\text{L}$ with $b = 0.0427\,\text{L/mol}$.
+        commonWrong:
+          - value: 9.13
+            feedback: >-
+              $9.13\,\text{J/K}$ is the ideal-gas value $R\ln 3$, omitting $b = 0.0427\,\text{L/mol}$.
+      - label: c
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-5]
+        prompt: >-
+          Compute the isothermal entropy change $\Delta S_{\mathrm{id}}$ for $1.00\,\text{mol}$ of an ideal gas ($b = 0$) over the same expansion $0.200\,\text{L} \to 0.600\,\text{L}$, in $\text{J/K}$.
+        answer: 9.13
+        unit: 'J/K'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S_{\mathrm{id}} = R\ln(V_2/V_1) = 8.3145\ln 3 = 9.13\,\text{J/K}$ — smaller than the van der Waals value by $1.39\,\text{J/K}$ ($15\%$).
+        wrongFeedback: >-
+          For an ideal gas, $\Delta S_{\mathrm{id}} = R\ln(V_2/V_1) = R\ln 3$.
+        commonWrong:
+          - value: 10.52
+            feedback: >-
+              That is the van der Waals value; for an ideal gas set $b = 0$ to get $R\ln 3 = 9.13\,\text{J/K}$.
+          - value: 5.76
+            feedback: >-
+              That is $R\ln 2$; here the volume ratio is $0.600/0.200 = 3$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-10.1-4, OBJ-10.1-5]
+        prompt: >-
+          (i) Starting from $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$, derive $\Delta S = N\kB\ln\!\big[(V_2 - Nb)/(V_1 - Nb)\big]$ for a van der Waals gas. (ii) Explain why the attraction constant $a$ drops out completely, and why a nonzero $b$ makes $\Delta S$ *larger* than for an ideal gas. (iii) Suppose an experimenter instead reconstructs $\Delta S = \int_{V_1}^{V_2} (\partial P/\partial T)_V\,\mathrm{d}V$ numerically from pressure-gauge readings with $0.5\%$ random noise at $M$ volume stations: explain the trade-off between trapezoid discretization error and statistical noise as $M$ increases. (iv) Check the dilute limit $Nb \ll V_1$ and the close-packing limit $V_1 \to (Nb)^+$, plus units.
+        solution:
+          - kind: law
+            text: >-
+              Equality of mixed partials of $F(T, V)$ gives $(\partial S/\partial V)_T = (\partial P/\partial T)_V$, so at fixed $T$, $\Delta S = \int_{V_1}^{V_2} (\partial P/\partial T)_V\,\mathrm{d}V$.
+          - kind: manipulation
+            text: >-
+              Differentiating $P = N\kB T/(V - Nb) - a(N/V)^2$ at fixed $V$ annihilates $-a(N/V)^2$ because it has no $T$ dependence, leaving $(\partial P/\partial T)_V = N\kB/(V - Nb)$. Integrating from $V_1$ to $V_2$ gives $\Delta S = N\kB\ln\!\big[(V_2 - Nb)/(V_1 - Nb)\big]$. Because $V_2 > V_1 > Nb$, subtracting $Nb$ shrinks the smaller denominator $V_1 - Nb$ by a larger fraction than $V_2 - Nb$, so $(V_2 - Nb)/(V_1 - Nb) > V_2/V_1$ and $\Delta S > \Delta S_{\mathrm{id}}$: the cramped molecules gain a larger *ratio* of accessible free volume upon expanding. Physically, mean-field attractions shift the energy by $-aN^2/V$ without altering the count of spatial configurations at fixed $V$, so $a$ does not enter $S(T, V)$. In a noisy gauge experiment across $M$ volume stations, the trapezoid quadrature error falls rapidly as $O(M^{-2})$, whereas for fixed measurements per station independent gauge noise averaged across $M$ slopes falls slowly as $O(M^{-1/2})$ (and for a fixed total measurement budget it hits a flat noise floor); once $M$ is large enough that quadrature error drops well below the statistical uncertainty (typically $M \sim 8$–$15$ for $0.5\%$ noise), refining the volume grid further gives little or no extra precision unless the gauge noise itself is averaged down.
+          - kind: formula
+            text: >-
+              $\Delta S_{\mathrm{vdW}} = N\kB\ln\!\left(\dfrac{V_2 - Nb}{V_1 - Nb}\right) > N\kB\ln\!\left(\dfrac{V_2}{V_1}\right) = \Delta S_{\mathrm{id}}$
+          - kind: substitution
+            text: >-
+              For $1.00\,\text{mol}$ $\text{CO}_2$ ($b = 0.0427\,\text{L/mol}$), $V_1 = 0.200\,\text{L}$, $V_2 = 0.600\,\text{L}$: free volume grows from $0.1573\,\text{L}$ to $0.5573\,\text{L}$ (a factor of $3.543$), giving $\Delta S_{\mathrm{vdW}} = 8.3145\ln(3.543) = 10.52\,\text{J/K}$ versus $\Delta S_{\mathrm{id}} = 8.3145\ln 3 = 9.13\,\text{J/K}$.
+          - kind: limit
+            text: >-
+              In the dilute limit $Nb \ll V_1 < V_2$, $(V_2 - Nb)/(V_1 - Nb) \to V_2/V_1$ and $\Delta S_{\mathrm{vdW}} \to N\kB\ln(V_2/V_1) = \Delta S_{\mathrm{id}}$ (first-order correction $+N\kB(Nb)(V_1^{-1} - V_2^{-1}) > 0$). In the close-packing limit $V_1 \to (Nb)^+$, the initial free volume $V_1 - Nb \to 0^+$ so $\Delta S_{\mathrm{vdW}} \to +\infty$: releasing molecules from near-total confinement produces an arbitrarily large entropy gain.
+          - kind: units
+            text: >-
+              $[Nb] = \text{m}^3 = [V]$, so $(V_2 - Nb)/(V_1 - Nb)$ is dimensionless and $[N\kB] = \text{J/K}$ matches $[\Delta S]$. Likewise $[(\partial P/\partial T)_V\,\mathrm{d}V] = (\text{Pa/K})\cdot\text{m}^3 = \text{J/K}$.
+          - kind: result
+            text: >-
+              $\Delta S_{\mathrm{vdW}} = N\kB\ln[(V_2 - Nb)/(V_1 - Nb)] = 10.52\,\text{J/K}$ (vs ideal $9.13\,\text{J/K}$); $a$ drops out identically because $-a(N/V)^2$ is independent of $T$, while $b$ boosts the accessible volume ratio.
+        rubric:
+          - text: >-
+              Derives $(\partial S/\partial V)_T = (\partial P/\partial T)_V = N\kB/(V - Nb)$ and integrates to $\Delta S = N\kB\ln[(V_2 - Nb)/(V_1 - Nb)]$.
+            weight: 3
+          - text: >-
+              Explains why $a$ drops out (no $T$ dependence in $-a(N/V)^2$) and why $b > 0$ makes $\Delta S_{\mathrm{vdW}} > \Delta S_{\mathrm{id}}$.
+            weight: 3
+          - text: >-
+              Explains the crossover between $O(M^{-2})$ trapezoid discretization error and statistical gauge noise as the volume grid is refined.
+            weight: 3
+          - text: >-
+              Checks both the dilute limit $Nb \ll V_1$ (recovering $\Delta S_{\mathrm{id}}$) and close-packing limit $V_1 \to (Nb)^+$, plus units.
+            weight: 4

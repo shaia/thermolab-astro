@@ -1,0 +1,843 @@
+# Lesson 11.1 check questions (32 questions: 4 per objective OBJ-11.1-1..8, >= 2 qualitative
+# per objective, all 3 levels represented, all 6 misconceptions in src/content/misconceptions/11-1.yaml
+# attached across >= 3 distinct questions each). Ported from ThermoLab's assessment/quizzes/11-ensembles.en.yml
+# and extended with fresh items verified against src/physics/ensembles.ts.
+lang: en
+chapter: 11
+questions:
+  # ---------------------------------------------------------------- OBJ-11.1-1: microcanonical vs canonical ensembles
+  - id: Q-11.1-ensemble-pairing
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.1-1]
+    prompt: >-
+      Which pairing of ensemble, physical situation, and probability rule is correct?
+    choices:
+      - text: >-
+          Canonical: a system exchanging energy with a bath at temperature $T$; $P_s = e^{-E_s/(\kB T)} / Z$.
+        correct: true
+        feedback: >-
+          Right. The canonical ensemble is the small system's view: its energy fluctuates as it trades heat with the bath, and its microstates are Boltzmann-weighted. The microcanonical ensemble is the isolated view: fixed total energy, equal weights $1/\Omega$.
+      - text: >-
+          Canonical: a system exchanging energy with a bath at temperature $T$; every microstate equally probable ($P_s = 1/\Omega$).
+        feedback: >-
+          That pairs the canonical situation with the microcanonical rule. Equal weights belong to an isolated system at fixed energy, not to a subsystem exchanging energy with a bath.
+        misconception: MC-canonical-equal-probability
+      - text: >-
+          Microcanonical: a system exchanging energy with a bath at temperature $T$; $P_s = e^{-E_s/(\kB T)} / Z$.
+        feedback: >-
+          The microcanonical ensemble describes an isolated system at fixed total energy; it exchanges nothing with a bath. The Boltzmann rule belongs to the canonical ensemble.
+      - text: >-
+          Microcanonical: an isolated system at fixed total energy; $P_s = e^{-E_s/(\kB T)} / Z$.
+        feedback: >-
+          The physical situation is right, but the probability rule is not. At fixed energy every accessible microstate has the same energy, and the fundamental postulate assigns each the equal weight $1/\Omega$.
+
+  - id: Q-11.1-micro-vs-canon-tf
+    type: mc
+    shuffle: false
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.1-1]
+    prompt: >-
+      **True or false:** In the canonical ensemble, every microstate of the small system has the same probability $1/\Omega$ because the system is in thermal equilibrium.
+    choices:
+      - text: >-
+          True
+        feedback: >-
+          False. Thermal equilibrium with a bath does not give the small system's microstates equal probability. Equal weights apply to the isolated composite (system plus bath); the small system's microstates are weighted by $e^{-E_s/(\kB T)}/Z$.
+        misconception: MC-canonical-equal-probability
+      - text: >-
+          False
+        correct: true
+        feedback: >-
+          Right. Equal probability $1/\Omega$ belongs to the microcanonical ensemble (isolated system at fixed energy). In the canonical ensemble the system exchanges energy with a bath, so higher-energy microstates are exponentially suppressed by $e^{-E_s/(\kB T)}/Z$.
+
+  - id: Q-11.1-isolated-vs-bath
+    type: multi
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-1]
+    prompt: >-
+      Select **all** statements that correctly describe a small system in the **canonical ensemble** (coupled to a large heat bath at temperature $T$ through a rigid, impermeable diathermal wall).
+    choices:
+      - text: >-
+          The system's energy is not fixed; it fluctuates as heat crosses the wall between system and bath.
+        correct: true
+        feedback: >-
+          Right. Because the wall passes energy, the system samples microstates of different energies $E_s$.
+      - text: >-
+          Each microstate $s$ of the system carries probability $P_s = e^{-E_s/(\kB T)} / Z$, where $Z = \sum_{s'} e^{-E_{s'}/(\kB T)}$.
+        correct: true
+        feedback: >-
+          Right. This Boltzmann distribution is the defining probability rule of the canonical ensemble.
+      - text: >-
+          System and bath together form an isolated composite described by the microcanonical ensemble.
+        correct: true
+        feedback: >-
+          Right. The canonical ensemble for the part is derived directly from the microcanonical ensemble for the isolated whole.
+      - text: >-
+          Because the system is in equilibrium, every accessible microstate of the system has the same probability $1/\Omega$.
+        feedback: >-
+          No. Equal probability applies to the isolated composite (system plus bath), not to the small system alone.
+        misconception: MC-canonical-equal-probability
+      - text: >-
+          The temperature $T$ is an intrinsic property of the small system alone, independent of the bath.
+        feedback: >-
+          No. The inverse temperature $\beta = 1/(\kB T)$ is the bath's slope $\partial(\ln\Omega_{\mathrm{bath}})/\partial U$, which the small system inherits.
+        misconception: MC-temperature-of-system-alone
+
+  - id: Q-11.1-canonical-energy-fluct
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-11.1-1]
+    prompt: >-
+      The canonical ensemble lets a system's energy fluctuate, whereas the microcanonical ensemble pins its energy exactly. Why do both ensembles predict identical macroscopic thermodynamics for a large solid of $n$ Einstein oscillators?
+    choices:
+      - text: >-
+          Because the canonical relative energy spread $\sigma_E / \langle E \rangle$ falls as $n^{-1/2}$ (around $10^{-12}$ for a mole), so energy fluctuations become macroscopically undetectable.
+        correct: true
+        feedback: >-
+          Right. For $n$ independent oscillators at mean occupation $x$, $\sigma_E / \langle E \rangle = \sqrt{(1 + x)/(n x)} \propto n^{-1/2}$. At $n \sim 10^{23}$, pinning $E$ or letting it fluctuate by a part in $10^{12}$ changes no macroscopic observable — the equivalence of ensembles.
+      - text: >-
+          Because for large $n$ the Boltzmann factor $e^{-\beta E_s}$ flattens out and makes every microstate of the solid equally probable.
+        feedback: >-
+          The Boltzmann factor depends on $\beta E_s$ and stays exponentially steep at every $n$; what narrows is the probability distribution over total energy $E$ once the rapidly growing degeneracy $g(E)$ multiplies $e^{-\beta E}$.
+      - text: >-
+          Because a macroscopic solid stops exchanging energy with its bath once it reaches equilibrium.
+        feedback: >-
+          Microscopic energy exchange never stops at equilibrium; what vanishes is the **net** flow and the **relative** size of fluctuations around $\langle E \rangle$.
+      - text: >-
+          Because the canonical relative energy spread falls exponentially as $e^{-n}$, vanishing identically above a few dozen oscillators.
+        feedback: >-
+          The relative energy spread scales as a power law $n^{-1/2}$, not $e^{-n}$: for $n = 100$ oscillators at one quantum per oscillator, $\sigma_E/\langle E \rangle = \sqrt{2/100} \approx 0.14$ is still $14\%$.
+
+  # ---------------------------------------------------------------- OBJ-11.1-2: exact counting P(s) proportional to Omega_bath
+  - id: Q-11.1-hand-count-3-3
+    type: numeric
+    level: basic
+    objectives: [OBJ-11.1-2]
+    prompt: >-
+      A two-level system with an energy gap of one quantum shares $3$ quanta with a bath of $3$ Einstein oscillators, where an Einstein solid of $N$ oscillators holds $q$ quanta in $\Omega(N, q) = \binom{q + N - 1}{q}$ ways. Counting joint microstates, what is the probability that the two-level system is excited?
+    answer: 0.375
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Ground state: the bath holds $3$ quanta in $\binom{5}{3} = 10$ ways. Excited state: the bath holds $2$ quanta in $\binom{4}{2} = 6$ ways. All $16$ joint microstates are equally likely, so $P(\mathrm{excited}) = 6/16 = 0.375$.
+    wrongFeedback: >-
+      Count the bath multiplicity $\binom{q_{\mathrm{bath}} + N - 1}{q_{\mathrm{bath}}}$ for the ground state ($q_{\mathrm{bath}} = 3$) and the excited state ($q_{\mathrm{bath}} = 2$), then divide the excited count by the total joint count.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          You weighted the system's two states equally instead of counting how many bath microstates each leaves room for ($10$ for ground vs $6$ for excited).
+        misconception: MC-canonical-equal-probability
+      - value: 0.625
+        feedback: >-
+          That is $10/16 = 0.625$, the probability of the **ground** state. The excited state leaves $2$ quanta for the bath, giving $6/16 = 0.375$.
+      - value: 0.6
+        feedback: >-
+          That is the ratio $p_1 / p_0 = 6/10 = 0.600$, not the probability $p_1 = 6/(10 + 6) = 0.375$.
+
+  - id: Q-11.1-hand-count-3-4
+    type: numeric
+    level: basic
+    objectives: [OBJ-11.1-2]
+    prompt: >-
+      The same two-level system (gap of one quantum) now shares $4$ quanta with a bath of $3$ Einstein oscillators. Counting joint microstates with $\Omega(N, q) = \binom{q + N - 1}{q}$, what is the probability that the system is excited?
+    answer: 0.4
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Ground: the bath holds $4$ quanta in $\binom{6}{4} = 15$ ways. Excited: it holds $3$ quanta in $\binom{5}{3} = 10$ ways. Total $25$ joint microstates, so $p_1 = 10/25 = 0.400$ — higher than $0.375$ at $q = 3$ because the extra quantum warmed the bath.
+    wrongFeedback: >-
+      Compute $\Omega_{\mathrm{bath}}(3, 4) = \binom{6}{4}$ for the ground state and $\Omega_{\mathrm{bath}}(3, 3) = \binom{5}{3}$ for the excited state, then form $\Omega(3, 3)/[\Omega(3, 4) + \Omega(3, 3)]$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          You gave both system states equal weight instead of weighting each by the bath multiplicity ($15$ vs $10$).
+        misconception: MC-canonical-equal-probability
+      - value: 0.6
+        feedback: >-
+          That is the ground-state probability $15/25 = 0.600$. The excited-state probability is $10/25 = 0.400$.
+      - value: 0.667
+        feedback: >-
+          That is the ratio $p_1/p_0 = 10/15 = 0.667$, whereas the excited probability is $p_1 = 10/25 = 0.400$.
+
+  - id: Q-11.1-exact-bath-mult
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-2]
+    prompt: >-
+      For a small system in contact with a bath of **any** size, the probability of finding the system in one specific microstate $s$ of energy $E_s$ is $P(s) = \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s) / \sum_{s'} \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_{s'})$. Why is this relation exact even for a tiny bath of three oscillators?
+    choices:
+      - text: >-
+          Because it follows from the equal-probability postulate on the isolated composite by counting alone — no Taylor expansion, Stirling approximation, or large-bath limit has been taken yet.
+        correct: true
+        feedback: >-
+          Right. Fixing the system in microstate $s$ leaves $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ equally likely joint microstates. Dividing by the sum over all microstates $s'$ is pure counting and holds identically at every bath size.
+      - text: >-
+          Because it already gives the probability of an entire energy level $E_s$, so no degeneracy factor $g_k$ is ever needed even when multiple microstates share the same energy.
+        feedback: >-
+          $P(s)$ is the probability of a single microstate $s$. When $g_k$ distinct microstates share energy $E_k$, the probability of the energy **level** is $g_k$ times as large: $P(E_k) = g_k \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_k)/\Omega_{\mathrm{tot}}$.
+        misconception: MC-degeneracy-ignored
+      - text: >-
+          Because frequent collisions between the system and the three bath oscillators force the probabilities to track $\Omega_{\mathrm{bath}}$.
+        feedback: >-
+          No dynamics or collisions enter this formula at all; it is a purely static count of equally weighted joint microstates.
+        misconception: MC-boltzmann-factor-dynamical
+      - text: >-
+          Because $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ is already an exact exponential function of $E_s$ for every Einstein solid.
+        feedback: >-
+          For a finite bath $\Omega_{\mathrm{bath}}$ is a binomial coefficient, not an exact exponential; the exponential appears only after expanding $\ln\Omega_{\mathrm{bath}}$ to first order for a large bath.
+
+  - id: Q-11.1-exact-ratio-formula
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-11.1-2]
+    prompt: >-
+      A two-level system with a gap of one quantum shares $q \ge 1$ total quanta with an Einstein-solid bath of $N$ oscillators, where $\Omega(N, q) = \binom{q + N - 1}{q}$. What is the exact ratio $p_1 / p_0$ of its excited-state probability to its ground-state probability?
+    choices:
+      - text: >-
+          $\dfrac{q}{q + N - 1}$
+        correct: true
+        feedback: >-
+          Right. $p_1 / p_0 = \Omega(N, q - 1) / \Omega(N, q) = \dfrac{(q + N - 2)!}{(q - 1)!(N - 1)!} \cdot \dfrac{q!(N - 1)!}{(q + N - 1)!} = \dfrac{q}{q + N - 1}$. Check: for $N = 3, q = 3$ this gives $3/5 = 6/10$, and for $N \to \infty$ at fixed $x = q/N$ it approaches $x/(x + 1) = e^{-\beta\varepsilon}$.
+      - text: >-
+          $\dfrac{q - 1}{q + N - 1}$
+        feedback: >-
+          Check $q = 1$: when there is $1$ quantum in total, the excited state leaves $0$ quanta in the bath ($\Omega = 1$) while the ground state leaves $1$ quantum ($\Omega = N$), so $p_1/p_0 = 1/N \ne 0$.
+      - text: >-
+          $\dfrac{N - 1}{q + N - 1}$
+        feedback: >-
+          As $q$ increases (hotter bath), $p_1/p_0$ must increase toward $1$, whereas $(N - 1)/(q + N - 1)$ decreases toward $0$.
+      - text: >-
+          $1$, because both states of the two-level system are equally probable at equilibrium.
+        feedback: >-
+          Only $N = 1$ (a one-oscillator "bath" with $\Omega = 1$ at every $q$) gives $p_1/p_0 = 1$. For any $N \ge 2$, the bath has fewer microstates when the system is excited, so $p_1/p_0 < 1$.
+        misconception: MC-canonical-equal-probability
+
+  # ---------------------------------------------------------------- OBJ-11.1-3: expanding ln Omega_bath & Boltzmann hypotheses
+  - id: Q-11.1-boltzmann-hypotheses
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-3]
+    prompt: >-
+      The Boltzmann distribution $P_s = e^{-\beta E_s}/Z$ was derived from the exact relation $P_s \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$. Which hypotheses does that step require?
+    choices:
+      - text: >-
+          The bath is much larger than the system's relevant energies ($E_s \ll U_{\mathrm{bath}}$), and the curvature of $\ln\Omega_{\mathrm{bath}}$ is negligible over those energies.
+        correct: true
+        feedback: >-
+          Right. Expanding $\ln\Omega_{\mathrm{bath}}$ about $U_{\mathrm{tot}}$ and truncating at first order requires both $E_s \ll U_{\mathrm{bath}}$ and $E_s^2 |\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2| \ll 1$, which a large bath guarantees because the curvature scales as $1/C_{\mathrm{bath}}$.
+      - text: >-
+          Frequent molecular collisions must shuffle energy rapidly between system and bath.
+        feedback: >-
+          The derivation uses zero dynamics — no collisions, rates, or time. Pure static counting of equally weighted joint microstates already produces $e^{-\beta E_s}$.
+        misconception: MC-boltzmann-factor-dynamical
+      - text: >-
+          The small system itself must contain many particles so that Stirling's approximation applies to it.
+        feedback: >-
+          It is the **bath** that must be large, not the system. The Boltzmann distribution holds accurately even for a single atom or two-level system, provided its bath is large.
+      - text: >-
+          The system's energy levels must be equally spaced.
+        feedback: >-
+          The Taylor expansion acts on the bath's $\ln\Omega_{\mathrm{bath}}$, never on the system's spectrum. Any discrete or continuous set of system energies is Boltzmann-weighted.
+
+  - id: Q-11.1-why-expand-log
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-3]
+    prompt: >-
+      In deriving the Boltzmann factor from $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$, why do we Taylor-expand $\ln\Omega_{\mathrm{bath}}$ rather than expanding $\Omega_{\mathrm{bath}}$ itself in powers of $E_s$?
+    choices:
+      - text: >-
+          Because $\Omega_{\mathrm{bath}}$ drops by a huge multiplicative factor even when a single quantum is removed, so a linear expansion of $\Omega_{\mathrm{bath}}$ fails immediately; $\ln\Omega_{\mathrm{bath}}$ is smooth and nearly linear over $E_s$.
+        correct: true
+        feedback: >-
+          Right. Removing one quantum from a $1000$-oscillator bath at $q/N = 1$ cuts $\Omega_{\mathrm{bath}}$ roughly in half — a $50\%$ jump from the smallest possible step. By contrast, $\ln\Omega_{\mathrm{bath}}$ drops by almost the same amount $\beta\varepsilon$ for every quantum removed.
+      - text: >-
+          Because $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ can become negative for large baths, whereas $\ln\Omega_{\mathrm{bath}}$ is always positive.
+        feedback: >-
+          A multiplicity counts microstates and is always a positive integer ($\ge 1$) for accessible energies; the reason for taking the logarithm is smoothness, not sign.
+      - text: >-
+          Because molecular collisions act additively on $\ln\Omega_{\mathrm{bath}}$ rather than on $\Omega_{\mathrm{bath}}$.
+        feedback: >-
+          No collision dynamics are used in the derivation; taking the logarithm is a purely mathematical step because $\Omega_{\mathrm{bath}}$ varies exponentially with $U$.
+        misconception: MC-boltzmann-factor-dynamical
+      - text: >-
+          Because expanding $\Omega_{\mathrm{bath}}$ directly would give a flat distribution with no energy dependence.
+        feedback: >-
+          Expanding $\Omega_{\mathrm{bath}}$ directly gives a linear function of $E_s$ that quickly turns negative and misses the exponential decay; it is not flat, it is simply badly inaccurate.
+
+  - id: Q-11.1-boltzmann-no-dynamics
+    type: mc
+    shuffle: false
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.1-3]
+    prompt: >-
+      **True or false:** The exponential form of the Boltzmann factor $e^{-\beta E_s}$ cannot arise from static microstate counting alone; it requires a dynamical model of collisions transferring energy between system and bath.
+    choices:
+      - text: >-
+          True
+        feedback: >-
+          False. The derivation of $e^{-\beta E_s}$ uses no time, no rates, and no collisions — static counting of equally weighted joint microstates already produces the exponential. Collisions are only one physical mechanism by which matter explores those microstates.
+        misconception: MC-boltzmann-factor-dynamical
+      - text: >-
+          False
+        correct: true
+        feedback: >-
+          Right. Pure counting of joint microstates (with no random numbers and no time evolution) yields $P_s \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s) \approx \Omega_{\mathrm{bath}}(U_{\mathrm{tot}}) e^{-\beta E_s}$. Dynamics is how a real system explores microstates, not the mathematical origin of the exponential.
+
+  - id: Q-11.1-expansion-breaks
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-11.1-3, OBJ-11.1-6]
+    prompt: >-
+      A small system exchanges quanta with a finite bath of only $15$ oscillators, so the curvature term $\tfrac{1}{2}E_s^2 (\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2)$ is no longer negligible for the system's upper levels. What breaks, and what remains exact?
+    choices:
+      - text: >-
+          The exponential Boltzmann form breaks (high-energy states fall below the straight line $-\beta E_s$), while the counting formula $P(s) \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ remains completely exact.
+        correct: true
+        feedback: >-
+          Right. Only the first-order truncation of $\ln\Omega_{\mathrm{bath}}$ fails when curvature matters. Equal weights on the isolated composite — and therefore $P(s) \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ — remain exact at every bath size.
+      - text: >-
+          The equal-probability postulate on the isolated composite breaks down whenever the bath has fewer than about $100$ oscillators.
+        feedback: >-
+          The equal-probability postulate applies to the isolated composite regardless of size; what fails for a small bath is only the linear approximation to $\ln\Omega_{\mathrm{bath}}$.
+      - text: >-
+          High-energy states become **more** probable than $e^{-\beta E_s}/Z$ predicts, because the bath's curvature is positive.
+        feedback: >-
+          For any normal bath ($C_{\mathrm{bath}} > 0$), $\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}}) < 0$, so the exact log-probability curves **downward** below the exponential tangent line.
+      - text: >-
+          The system's marginal distribution reverts to a uniform distribution $P(s) = \mathrm{const}$ across all accessible levels.
+        feedback: >-
+          A $15$-oscillator bath still has a steeply rising multiplicity $\Omega_{\mathrm{bath}}(U)$, so higher-energy system states remain strongly suppressed — in fact even more suppressed than the tangent exponential predicts.
+
+  # ---------------------------------------------------------------- OBJ-11.1-4: equal joint weights vs exponential marginal
+  - id: Q-11.1-which-microstates-equal
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.1-4]
+    prompt: >-
+      A small system has reached equilibrium with a large heat bath, and system plus bath together are isolated. Which microstates are equally probable?
+    choices:
+      - text: >-
+          Every joint microstate of system plus bath — the system's microstate together with the microstate of every bath oscillator.
+        correct: true
+        feedback: >-
+          Right. The equal-probability postulate applies to an isolated system, and the isolated object here is the composite. The system's own microstates are weighted by how many bath microstates each leaves room for.
+      - text: >-
+          Every microstate of the small system, because it is in thermal equilibrium.
+        feedback: >-
+          Equal probability applies to an isolated system, and the small system is not isolated: it trades energy with the bath. In the $N = 3, q = 3$ hand count, all $16$ joint microstates carry weight $1/16$, yet the system is in its ground state in $10$ of them and excited in only $6$.
+        misconception: MC-canonical-equal-probability
+      - text: >-
+          Every microstate of the bath, regardless of what energy the system holds.
+        feedback: >-
+          The bath is not isolated either: it exchanges energy with the system, so the total energy $U_{\mathrm{tot}}$ is fixed only for the composite. It is the **joint** microstates that are equally likely.
+      - text: >-
+          None of them; thermal equilibrium replaces equal probabilities with exponential probabilities everywhere.
+        feedback: >-
+          The Boltzmann factor does not replace the equal-probability postulate — it is derived directly from it, applied to the joint microstates of the isolated composite.
+
+  - id: Q-11.1-flat-joint-curved-marginal
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-4]
+    prompt: >-
+      How can every joint microstate of (system plus bath) have the exact same probability $1/\Omega_{\mathrm{tot}}$, while the system's own marginal distribution is exponentially weighted?
+    choices:
+      - text: >-
+          Summing the flat joint distribution over the bath counts how many joint microstates have the system in state $s$; a higher-energy state leaves less energy for the bath and therefore pairs with exponentially fewer joint microstates.
+        correct: true
+        feedback: >-
+          Right. A marginal of a flat distribution is flat only if every value of the subsystem variable pairs with the same number of bath states. Here $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ shrinks by $e^{-\beta E_s}$ as $E_s$ grows.
+      - text: >-
+          Collisions selectively reduce the probability of those joint microstates in which the system holds higher energy.
+        feedback: >-
+          Every accessible joint microstate has the exact same probability $1/\Omega_{\mathrm{tot}}$, and no collision dynamics are involved. High-energy system states are rare because fewer joint microstates contain them, not because individual joint microstates are disfavored.
+        misconception: MC-boltzmann-factor-dynamical
+      - text: >-
+          The marginal is actually flat too unless the system has degenerate energy levels $g_k > 1$.
+        feedback: >-
+          Even for a non-degenerate two-level system ($g_0 = g_1 = 1$), the marginal is not flat: the ground state leaves more energy for the bath and pairs with more joint microstates than the excited state.
+      - text: >-
+          Once the bath is macroscopic, the composite is no longer truly isolated, which tilts the joint probabilities exponentially.
+        feedback: >-
+          The composite remains strictly isolated with flat joint weights $1/\Omega_{\mathrm{tot}}$ at every bath size — from $16$ joint microstates to $10^{601}$ and beyond.
+
+  - id: Q-11.1-marginal-vs-joint-tf
+    type: mc
+    shuffle: false
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.1-4]
+    prompt: >-
+      **True or false:** Because every accessible joint microstate of the isolated composite (system plus bath) is equally probable, the marginal probability distribution over the small system's microstates must also be uniform.
+    choices:
+      - text: >-
+          True
+        feedback: >-
+          False. A marginal distribution sums the flat joint probabilities over all bath states compatible with each system state $s$. Because higher-energy system states leave less energy for the bath, they pair with far fewer joint microstates and carry lower probability.
+        misconception: MC-canonical-equal-probability
+      - text: >-
+          False
+        correct: true
+        feedback: >-
+          Right. Flat joint probabilities on the isolated composite produce a steeply curved (exponential) marginal on the small system, because each system state $s$ owns $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ joint microstates.
+
+  - id: Q-11.1-why-high-energy-rare
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-11.1-4, OBJ-11.1-2]
+    prompt: >-
+      A two-level system (gap $\varepsilon$) shares $6$ quanta with a bath of $6$ Einstein oscillators. There are $714$ joint microstates, each with probability exactly $1/714$, yet the system is found in its ground state with probability $462/714 = 0.647$ and excited with probability $252/714 = 0.353$. Why is the excited state rarer?
+    choices:
+      - text: >-
+          Putting $1$ quantum into the system leaves $5$ quanta in the bath instead of $6$, reducing the bath's multiplicity from $\binom{11}{6} = 462$ to $\binom{10}{5} = 252$, so fewer of the $714$ equally likely joint microstates have the system excited.
+        correct: true
+        feedback: >-
+          Right. Nothing penalizes an individual excited joint microstate — each of the $252$ still has probability $1/714$. The excited state is rarer simply because $252 < 462$.
+      - text: >-
+          Each of the $252$ joint microstates with the system excited carries a smaller individual probability than each of the $462$ ground joint microstates.
+        feedback: >-
+          Every accessible joint microstate of the isolated composite carries the exact same probability $1/714$. The asymmetry comes purely from the counts ($252$ vs $462$), not from unequal weights on individual joint microstates.
+      - text: >-
+          The excited state decays spontaneously to the ground state faster than bath collisions can re-excite it.
+        feedback: >-
+          The enumeration contains no time, no spontaneous emission, and no collisions — pure counting of the $714$ static joint microstates already gives $252/714 = 0.353$.
+        misconception: MC-boltzmann-factor-dynamical
+      - text: >-
+          The two-level system has $462$ ground microstates and $252$ excited microstates.
+        feedback: >-
+          The two-level system has only **one** ground microstate and **one** excited microstate; $462$ and $252$ are the multiplicities of the **bath** when it holds $6$ or $5$ quanta.
+
+  # ---------------------------------------------------------------- OBJ-11.1-5: beta = d(ln Omega_bath)/dU = 1/(k_B T)
+  - id: Q-11.1-what-is-beta
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.1-5]
+    prompt: >-
+      In the Boltzmann distribution $P_s = e^{-\beta E_s}/Z$, what is $\beta$?
+    choices:
+      - text: >-
+          The slope $\partial(\ln\Omega_{\mathrm{bath}})/\partial U$ of the bath's log-multiplicity — the bath's $1/(\kB T)$, which the system inherits.
+        correct: true
+        feedback: >-
+          Right. $\beta$ enters the derivation solely from expanding $\ln\Omega_{\mathrm{bath}}$ about $U_{\mathrm{tot}}$, so it is a property of the bath evaluated at the bath's energy.
+      - text: >-
+          $1/(\kB T)$, where $T$ is the temperature that the small system possesses on its own.
+        feedback: >-
+          Nothing about the small system enters $\beta$: it is the slope of the **bath's** $\ln\Omega_{\mathrm{bath}}$. Putting the same small system on baths of equal energy but different size changes its occupations because the baths have different slopes.
+        misconception: MC-temperature-of-system-alone
+      - text: >-
+          The small system's mean energy divided by $\kB$.
+        feedback: >-
+          $\beta = 1/(\kB T)$ has units of inverse energy ($\mathrm{J^{-1}}$), not temperature, and it belongs to the bath rather than the system.
+      - text: >-
+          A fitting constant chosen so that the probabilities $P_s$ add up to $1$.
+        feedback: >-
+          Normalization is the job of $Z$. $\beta$ is fixed physically as the bath's slope $\partial(\ln\Omega_{\mathrm{bath}})/\partial U = 1/(\kB T)$.
+
+  - id: Q-11.1-same-energy-baths
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-5]
+    prompt: >-
+      The same two-level system (gap $\varepsilon$) is placed in turn on three Einstein-solid baths that all hold the **exact same total energy** ($100$ quanta), but contain $25$, $100$, and $400$ oscillators respectively. How does the system's excited-state probability $p_1$ compare across the three baths?
+    choices:
+      - text: >-
+          It is highest on the $25$-oscillator bath ($0.446$), lower on the $100$-oscillator bath ($0.334$), and lowest on the $400$-oscillator bath ($0.167$), because spreading $100$ quanta across more oscillators cools the bath and increases $\beta$.
+        correct: true
+        feedback: >-
+          Right. The three baths share the same total energy but have very different energies per oscillator ($4$, $1$, and $0.25$ quanta/oscillator), giving temperatures $338\,\mathrm{K}$, $106\,\mathrm{K}$, and $45\,\mathrm{K}$. The bath's **slope** $\beta$, not its total energy, sets the system's occupations.
+      - text: >-
+          It is identical on all three baths, because all three baths hold the exact same energy $100\varepsilon$.
+        feedback: >-
+          Total energy does not determine temperature or $\beta$: a bath of $400$ oscillators holding $100$ quanta is much colder than a bath of $25$ oscillators holding $100$ quanta, so its $\ln\Omega_{\mathrm{bath}}$ is much steeper.
+        misconception: MC-temperature-of-system-alone
+      - text: >-
+          It is highest on the $400$-oscillator bath, because a larger bath has more microstates and therefore excites the system more readily.
+        feedback: >-
+          What controls $p_1/p_0$ is the **fractional** drop in $\Omega_{\mathrm{bath}}$ when one quantum is removed — that is, the slope $\beta = \partial(\ln\Omega_{\mathrm{bath}})/\partial U$ — not the raw size of $\Omega_{\mathrm{bath}}$. At fixed energy, the $400$-oscillator bath is the coldest and has the steepest slope.
+        misconception: MC-temperature-of-system-alone
+      - text: >-
+          It equals $0.5$ on all three baths, because $100$ quanta is far larger than the one-quantum gap of the system.
+        feedback: >-
+          $U_{\mathrm{bath}} \gg \Delta$ ensures the Boltzmann approximation holds, not that $T \to \infty$. Equal occupations $p_1 \to 0.5$ require $\kB T \gg \Delta$ (many quanta per bath oscillator), not merely large total bath energy.
+        misconception: MC-canonical-equal-probability
+
+  - id: Q-11.1-beta-units-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-11.1-5]
+    prompt: >-
+      An Einstein-solid bath of $N = 10$ oscillators holds $q = 10$ quanta of size $\varepsilon = 1.00 \times 10^{-21}\,\mathrm{J}$. Using the central-difference formula $\beta \approx \dfrac{\ln\Omega(N, q + 1) - \ln\Omega(N, q - 1)}{2\varepsilon}$ with $\Omega(N, q) = \binom{q + N - 1}{q}$, compute $\beta$ in units of $10^{20}\,\mathrm{J^{-1}}$ (for example, enter `6.20` for $6.20 \times 10^{20}\,\mathrm{J^{-1}}$).
+    answer: 6.20
+    unit: '10^20 J^-1'
+    tolerance: 0.02
+    correctFeedback: >-
+      The multiplicity ratio simplifies to $\Omega(10, 11)/\Omega(10, 9) = \dfrac{20 \times 19}{11 \times 10} = \dfrac{38}{11} = 3.4545$, so $\beta \approx \dfrac{\ln(38/11)}{2 \times 10^{-21}\,\mathrm{J}} = \dfrac{1.2397}{2 \times 10^{-21}\,\mathrm{J}} = 6.20 \times 10^{20}\,\mathrm{J^{-1}}$ (within $0.17\%$ of the exact finite-bath slope $6.19 \times 10^{20}\,\mathrm{J^{-1}}$).
+    wrongFeedback: >-
+      Use $\Omega(N, q + 1)/\Omega(N, q - 1) = \dfrac{(q + N)(q + N - 1)}{(q + 1)q}$ at $N = 10, q = 10$, take the natural logarithm, divide by $2\varepsilon = 2.00 \times 10^{-21}\,\mathrm{J}$, and express the result in units of $10^{20}\,\mathrm{J^{-1}}$.
+    commonWrong:
+      - value: 6.93
+        feedback: >-
+          That is the infinite-bath limit $\ln(1 + N/q)/\varepsilon = \ln 2 / \varepsilon = 6.93 \times 10^{20}\,\mathrm{J^{-1}}$. At $N = 10$, the finite-bath slope is $10.7\%$ smaller: $6.20 \times 10^{20}\,\mathrm{J^{-1}}$.
+      - value: 12.4
+        feedback: >-
+          You forgot the factor of $2$ in the denominator $2\varepsilon$ of the central difference (which spans two quanta, from $q - 1$ to $q + 1$).
+      - value: 1.61
+        feedback: >-
+          That is $1/\beta = \kB T \approx 1.61 \times 10^{-21}\,\mathrm{J}$, the inverse of what was asked. $\beta$ has units of $\mathrm{J^{-1}}$ and equals $6.20 \times 10^{20}\,\mathrm{J^{-1}}$.
+
+  - id: Q-11.1-single-oscillator-bath
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-11.1-5, OBJ-11.1-3]
+    prompt: >-
+      Suppose someone tries to use a **single** Einstein oscillator ($N_{\mathrm{bath}} = 1$) holding $q$ quanta as a "heat bath" for a small system. What is $\beta = \partial(\ln\Omega_{\mathrm{bath}})/\partial U$, and what happens to the system's occupations?
+    choices:
+      - text: >-
+          $\Omega_{\mathrm{bath}}(1, q) = 1$ for every $q \ge 0$, so $\ln\Omega_{\mathrm{bath}} \equiv 0$ and $\beta = 0$: every accessible microstate of the system (with $E_s \le q\varepsilon$) is equally probable, and a single oscillator has no finite temperature to impart.
+        correct: true
+        feedback: >-
+          Right. The exact formula $\beta\varepsilon = \sum_{j=1}^{N-1} 1/(q + j)$ is an empty sum for $N = 1$: a single oscillator holds any number of quanta in exactly one way, so removing energy from it costs zero entropy and produces no exponential suppression.
+      - text: >-
+          $\beta = 1/(q\varepsilon)$, so the single oscillator acts as a normal heat bath at temperature $T = q\varepsilon/\kB$.
+        feedback: >-
+          Temperature is not energy per oscillator for $N = 1$: it is defined from the slope $\partial(\ln\Omega)/\partial U$, which is identically zero for a single oscillator because $\Omega(1, q) = 1$ at every $q$.
+        misconception: MC-temperature-of-system-alone
+      - text: >-
+          The small system's own gap $\Delta$ sets $\beta = 1/\Delta$ when the bath has only one oscillator.
+        feedback: >-
+          $\beta$ never comes from the small system's spectrum; it is a property of the bath's multiplicity, and a one-oscillator bath has a flat multiplicity ($\beta = 0$).
+        misconception: MC-temperature-of-system-alone
+      - text: >-
+          $\beta \to \infty$, freezing the small system strictly into its ground state for every $q > 0$.
+        feedback: >-
+          Infinite $\beta$ requires $\Omega_{\mathrm{bath}}$ to grow infinitely steeply with energy; here $\Omega_{\mathrm{bath}} = 1$ does not grow with energy at all, so $\beta = 0$, not $\infty$.
+
+  # ---------------------------------------------------------------- OBJ-11.1-6: finite-bath error & 1/N_bath scaling
+  - id: Q-11.1-doubling-bath-gap
+    type: numeric
+    level: basic
+    objectives: [OBJ-11.1-6]
+    prompt: >-
+      A two-level system sits on an Einstein bath at a fixed temperature. The largest gap $\max_k |P_k - P_k^{\mathrm{B}}|$ between its exact occupations and the Boltzmann values is $1.4 \times 10^{-3}$ when the bath has $80$ oscillators. The bath is doubled to $160$ oscillators at the same temperature. By what factor is the gap divided?
+    answer: 2
+    unit: '1'
+    tolerance: 0.05
+    correctFeedback: >-
+      The dropped curvature term is $-E_s^2/(2\kB T^2 C_{\mathrm{bath}})$, and $C_{\mathrm{bath}} \propto N_{\mathrm{bath}}$, so the gap shrinks as $1/N_{\mathrm{bath}}$: doubling the bath divides the gap by $2$ (to about $7.0 \times 10^{-4}$).
+    wrongFeedback: >-
+      Check how the leading dropped term $-E_s^2/(2\kB T^2 C_{\mathrm{bath}})$ depends on $N_{\mathrm{bath}}$ at fixed $T$.
+    commonWrong:
+      - value: 1.414
+        feedback: >-
+          You used $\sqrt{2}$ from the $N^{-1/2}$ law of statistical fluctuations. That law governs the spread of an average; the error of treating a finite bath as infinite comes from curvature $\propto 1/C_{\mathrm{bath}} \propto 1/N_{\mathrm{bath}}$, so doubling $N_{\mathrm{bath}}$ divides the gap by $2$.
+        misconception: MC-finite-bath-sqrt-n
+      - value: 4
+        feedback: >-
+          The discrepancy scales as $1/N_{\mathrm{bath}}$ (first power), not $1/N_{\mathrm{bath}}^2$, so doubling $N_{\mathrm{bath}}$ divides it by $2$, not $4$.
+
+  - id: Q-11.1-curvature-sign
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-6]
+    prompt: >-
+      When we plot $\ln(P_k / g_k)$ against energy $E_k$ for a small system on a finite Einstein bath, how do the exact points compare with the straight tangent line $-\beta E_k + \mathrm{const}$ set by the bath's slope $\beta$ at $U_{\mathrm{tot}}$?
+    choices:
+      - text: >-
+          They bend downward below the straight line because $\partial^2(\ln\Omega_{\mathrm{bath}})/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}}) < 0$: removing energy cools a finite bath, making each additional quantum dearer.
+        correct: true
+        feedback: >-
+          Right. Because a normal bath has positive heat capacity $C_{\mathrm{bath}} > 0$, its curvature $\partial^2(\ln\Omega_{\mathrm{bath}})/\partial U^2$ is strictly negative. The leading correction $\delta\ln P_s = -E_s^2/(2\kB T^2 C_{\mathrm{bath}})$ pushes high-energy states below the pure exponential.
+      - text: >-
+          They bend upward above the straight line because a finite bath becomes hotter as the system removes energy from it.
+        feedback: >-
+          Removing energy from a bath with $C_{\mathrm{bath}} > 0$ **cools** the bath, increasing $\beta$ and steepening the drop in $\ln\Omega_{\mathrm{bath}}$, so the exact curve bends **downward**, not upward.
+      - text: >-
+          They scatter randomly above and below the straight line with an RMS scatter proportional to $N_{\mathrm{bath}}^{-1/2}$.
+        feedback: >-
+          The exact enumeration is deterministic (zero random noise), and its departure from the Boltzmann tangent is a systematic downward curvature scaling as $1/N_{\mathrm{bath}}$, not $N_{\mathrm{bath}}^{-1/2}$.
+        misconception: MC-finite-bath-sqrt-n
+      - text: >-
+          They lie exactly on the straight line for every bath with $N_{\mathrm{bath}} \ge 2$; only the normalization constant $Z$ changes.
+        feedback: >-
+          Every finite bath has nonzero negative curvature $-1/(\kB T^2 C_{\mathrm{bath}})$, so $\ln(P_k/g_k)$ is strictly curved downward and straightens onto the line only as $N_{\mathrm{bath}} \to \infty$.
+
+  - id: Q-11.1-bath-size-needed
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-11.1-6]
+    prompt: >-
+      You want the Boltzmann distribution to be accurate to $1\%$ in $\ln P_s$ ($|\delta\ln P_s| \le 0.01$) for system energies up to $E_s = 3\,\kB T$. Using $\delta\ln P_s = -\dfrac{E_s^2}{2 N_{\mathrm{bath}} (\kB T)^2}$ for an Einstein bath in its equipartition regime, what is the minimum number of bath oscillators $N_{\mathrm{bath}}$ required?
+    answer: 450
+    unit: ''
+    tolerance: 0.02
+    correctFeedback: >-
+      At $E_s = 3\,\kB T$, $|\delta\ln P_s| = \dfrac{9}{2 N_{\mathrm{bath}}} \le 0.01$ gives $N_{\mathrm{bath}} \ge \dfrac{9}{0.02} = 450$ oscillators. A bath need not be macroscopic — only large compared with the system's energies.
+    wrongFeedback: >-
+      Set $\dfrac{(E_s/(\kB T))^2}{2 N_{\mathrm{bath}}} = 0.01$ with $E_s/(\kB T) = 3$ and solve for $N_{\mathrm{bath}}$.
+    commonWrong:
+      - value: 900
+        feedback: >-
+          You omitted the factor of $1/2$ in the second-order Taylor term $\tfrac{1}{2} E_s^2 (\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2)$. Including it halves the requirement from $900$ to $450$.
+      - value: 150
+        feedback: >-
+          The error scales with $(E_s/(\kB T))^2 = 9$, not linearly with $E_s/(\kB T) = 3$.
+      - value: 10000
+        feedback: >-
+          You solved $N_{\mathrm{bath}}^{-1/2} = 0.01$ using the $N^{-1/2}$ fluctuation law instead of the $1/N_{\mathrm{bath}}$ curvature correction.
+        misconception: MC-finite-bath-sqrt-n
+      - value: 90000
+        feedback: >-
+          You solved $3 / \sqrt{N_{\mathrm{bath}}} = 0.01$ using $N_{\mathrm{bath}}^{-1/2}$ scaling instead of the $1/N_{\mathrm{bath}}$ curvature formula $9/(2 N_{\mathrm{bath}}) = 0.01$.
+        misconception: MC-finite-bath-sqrt-n
+
+  - id: Q-11.1-finite-bath-exponent-tf
+    type: mc
+    shuffle: false
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-6]
+    prompt: >-
+      **True or false:** As an Einstein bath grows at fixed temperature, the maximum discrepancy $\max_k |P_k - P_k^{\mathrm{B}}|$ between the exact finite-bath marginal and the Boltzmann distribution shrinks as $N_{\mathrm{bath}}^{-1/2}$, the same power law that governs relative statistical fluctuations.
+    choices:
+      - text: >-
+          True
+        feedback: >-
+          False. Relative fluctuations shrink as $N^{-1/2}$, but the finite-bath error comes from the dropped curvature term $-E_s^2/(2\kB T^2 C_{\mathrm{bath}}) \propto 1/N_{\mathrm{bath}}$, so the discrepancy falls as $N_{\mathrm{bath}}^{-1}$ (measured exponent $-1.004$).
+        misconception: MC-finite-bath-sqrt-n
+      - text: >-
+          False
+        correct: true
+        feedback: >-
+          Right. The dropped second-order term is proportional to $1/C_{\mathrm{bath}} \propto 1/N_{\mathrm{bath}}$, so the discrepancy falls as $N_{\mathrm{bath}}^{-1}$ — doubling the bath halves the gap, rather than dividing it by $\sqrt{2}$.
+
+  # ---------------------------------------------------------------- OBJ-11.1-7: two-level system
+  - id: Q-11.1-two-level-ratio
+    type: numeric
+    level: basic
+    objectives: [OBJ-11.1-7]
+    prompt: >-
+      A two-level system in contact with a bath has an energy gap $\Delta = 2\,\kB T$ between its two non-degenerate states. What is the ratio of the excited-state population to the ground-state population, $p_1 / p_0$?
+    answer: 0.1353
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      The Boltzmann factor gives $p_1 / p_0 = e^{-\Delta/(\kB T)} = e^{-2} = 0.1353$.
+    wrongFeedback: >-
+      For two non-degenerate states separated by energy $\Delta$, the population ratio is $p_1 / p_0 = e^{-\Delta/(\kB T)}$.
+    commonWrong:
+      - value: 0.119
+        feedback: >-
+          You computed the excited occupation $p_1 = 1/(e^2 + 1) = 0.1192$ rather than the population ratio $p_1 / p_0 = e^{-2} = 0.1353$.
+      - value: 0.5
+        feedback: >-
+          That is the occupation of each state if both were equally probable. In the canonical ensemble, states are Boltzmann-weighted, giving $p_1 / p_0 = e^{-2} = 0.1353$.
+        misconception: MC-canonical-equal-probability
+      - value: 1
+        feedback: >-
+          Setting $p_1 / p_0 = 1$ gives both states equal weight, which holds only for an isolated system or in the infinite-temperature limit $T \to \infty$.
+        misconception: MC-canonical-equal-probability
+
+  - id: Q-11.1-two-level-hot-limit
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.1-7]
+    prompt: >-
+      A large number of identical non-degenerate two-level systems are in thermal equilibrium with a bath whose temperature $T$ is raised without limit ($T \to \infty$). What does the fraction $p_1$ in the upper state approach?
+    choices:
+      - text: >-
+          One half ($1/2$), from below.
+        correct: true
+        feedback: >-
+          Right. $p_1 = 1/(e^{\Delta/(\kB T)} + 1)$, and as $T \to \infty$, $e^{\Delta/(\kB T)} \to 1^+$, so $p_1 \to 1/2$ from below. Heating equalizes the populations at $1/2$ each, but no positive temperature ever inverts them.
+      - text: >-
+          One ($1$) — at high enough temperature virtually every system is pushed into the excited state.
+        feedback: >-
+          At every positive temperature, $p_1 / p_0 = e^{-\Delta/(\kB T)} < 1$, so the upper state can never hold more than half the systems. Raising $T$ equalizes the two levels toward $1/2$ each; it never inverts them.
+        misconception: MC-hot-inverts-two-level
+      - text: >-
+          Zero — the excited state is always exponentially rare.
+        feedback: >-
+          The excited state is exponentially rare only when $\kB T \ll \Delta$. When $\kB T \gg \Delta$, the exponent $\Delta/(\kB T)$ approaches $0$ and the two states become nearly equally likely.
+      - text: >-
+          A value that still depends on the gap $\Delta$, even in the limit $T \to \infty$.
+        feedback: >-
+          The gap $\Delta$ sets the temperature scale $\Delta/\kB$ needed to approach the limit, but as $T \to \infty$, $\Delta/(\kB T) \to 0$ and $p_1 \to 1/2$ for any finite gap.
+
+  - id: Q-11.1-two-level-mean-energy
+    type: numeric
+    level: mid
+    objectives: [OBJ-11.1-7]
+    prompt: >-
+      A non-degenerate two-level system has ground energy $0$ and excited energy $\Delta = 50.0\,\mathrm{meV}$ ($0.0500\,\mathrm{eV}$), and is in equilibrium with a bath at $T = 300\,\mathrm{K}$ ($\kB T = 25.85\,\mathrm{meV}$). Compute its mean energy $\langle E \rangle$, in $\mathrm{meV}$.
+    answer: 6.31
+    unit: meV
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Delta/(\kB T) = 50.0/25.852 = 1.934$, so $e^{\Delta/(\kB T)} = 6.918$ and $\langle E \rangle = \dfrac{\Delta}{e^{\Delta/(\kB T)} + 1} = \dfrac{50.0}{7.918} = 6.31\,\mathrm{meV}$.
+    wrongFeedback: >-
+      Compute $\langle E \rangle = \Delta p_1 = \dfrac{\Delta}{e^{\Delta/(\kB T)} + 1}$ with $\Delta = 50.0\,\mathrm{meV}$ and $\kB T = 25.85\,\mathrm{meV}$.
+    commonWrong:
+      - value: 7.23
+        feedback: >-
+          You used $\Delta e^{-\Delta/(\kB T)} = 7.23\,\mathrm{meV}$, forgetting the $+1$ in $Z = 1 + e^{-\Delta/(\kB T)}$. That approximation works only when $\Delta \gg \kB T$; here $e^{-\Delta/(\kB T)} = 0.145$ is too large to ignore.
+      - value: 25
+        feedback: >-
+          $\langle E \rangle = \Delta/2 = 25\,\mathrm{meV}$ assumes both states are equally probable ($p_0 = p_1 = 0.5$), which holds only for $T \to \infty$, not at $300\,\mathrm{K}$.
+        misconception: MC-canonical-equal-probability
+      - value: 43.7
+        feedback: >-
+          You computed $\Delta p_0 = 43.7\,\mathrm{meV}$ instead of $\Delta p_1 = 6.31\,\mathrm{meV}$, assigning the larger population to the upper state.
+        misconception: MC-hot-inverts-two-level
+
+  - id: Q-11.1-two-level-cold-limit
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-11.1-7]
+    prompt: >-
+      Select **all** true statements about a non-degenerate two-level system (ground energy $0$, excited energy $\Delta$) in canonical equilibrium at temperature $T > 0$.
+    choices:
+      - text: >-
+          In the cold limit $\kB T \ll \Delta$, $p_1 \approx e^{-\Delta/(\kB T)} \to 0$ and $\langle E \rangle \to 0$: the system freezes into its ground state.
+        correct: true
+        feedback: >-
+          Right. Almost no excitations appear until $\kB T$ reaches roughly a fifth of the gap $\Delta$.
+      - text: >-
+          For every positive temperature $T > 0$, $p_1 < p_0$ and $\langle E \rangle < \Delta/2$.
+        correct: true
+        feedback: >-
+          Right. Because $\Delta/(\kB T) > 0$, $e^{-\Delta/(\kB T)} < 1$, so $p_1$ always stays strictly below $1/2$.
+      - text: >-
+          In the hot limit $\kB T \gg \Delta$, both $p_0$ and $p_1$ approach $1/2$, and $\langle E \rangle$ saturates at $\Delta/2$.
+        correct: true
+        feedback: >-
+          Right. With only two levels bounded above by $\Delta$, the mean energy cannot exceed $\Delta/2$ at any positive $T$.
+      - text: >-
+          Once $\kB T$ exceeds $\Delta$, the excited state becomes more populated than the ground state ($p_1 > p_0$).
+        feedback: >-
+          No. Even at $\kB T = 100\,\Delta$, $p_1/p_0 = e^{-0.01} = 0.990 < 1$: positive temperature never produces population inversion.
+        misconception: MC-hot-inverts-two-level
+      - text: >-
+          In the hot limit $\kB T \gg \Delta$, equipartition causes $\langle E \rangle$ to grow linearly as $\tfrac{1}{2}\kB T$ without bound.
+        feedback: >-
+          No. Equipartition requires an unbounded quadratic degree of freedom. A two-level system has a ceiling at energy $\Delta$, so $\langle E \rangle$ saturates at $\Delta/2$.
+
+  # ---------------------------------------------------------------- OBJ-11.1-8: transfers (barometric, degeneracy, Arrhenius/vacancies)
+  - id: Q-11.1-barometric-energy
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-11.1-8]
+    prompt: >-
+      The number density and pressure of an isothermal atmosphere fall with altitude $h$ as $e^{-E/(\kB T)}$. Which energy $E$ appears in the exponent?
+    choices:
+      - text: >-
+          The gravitational potential energy of one molecule, $m g h$.
+        correct: true
+        feedback: >-
+          Right. The Boltzmann factor weights a single molecule's state by its energy, and what changes with altitude $h$ is $m g h$, giving the scale height $H = \kB T/(m g)$.
+      - text: >-
+          The mean kinetic energy of one molecule, $\tfrac{3}{2}\kB T$.
+        feedback: >-
+          In an isothermal atmosphere the kinetic energy distribution is the same at every altitude $h$, so it cancels out of the altitude dependence.
+      - text: >-
+          The gravitational potential energy of the entire column of air above altitude $h$.
+        feedback: >-
+          The Boltzmann factor applies to one molecule treated as a small system in contact with the rest of the atmosphere as a bath. The column weight belongs to the macroscopic hydrostatic derivation (which gives the exact same formula).
+      - text: >-
+          The ionization energy of one molecule.
+        feedback: >-
+          Ionization energies are several electronvolts (far larger than $\kB T$ in the lower atmosphere) and do not depend on altitude $h$.
+
+  - id: Q-11.1-scale-height-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-11.1-8]
+    prompt: >-
+      Compute the scale height $H = \dfrac{\kB T}{m g}$ of an isothermal nitrogen ($\mathrm{N_2}$) atmosphere at $T = 288\,\mathrm{K}$, in kilometers. Use $m = 28.014\,\mathrm{u} = 4.6518 \times 10^{-26}\,\mathrm{kg}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, and $g = 9.81\,\mathrm{m\,s^{-2}}$.
+    answer: 8.71
+    unit: km
+    tolerance: 0.02
+    correctFeedback: >-
+      $H = \dfrac{(1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}})(288\,\mathrm{K})}{(4.6518 \times 10^{-26}\,\mathrm{kg})(9.81\,\mathrm{m\,s^{-2}})} = 8713\,\mathrm{m} = 8.71\,\mathrm{km}$. Every $8.71\,\mathrm{km}$ of climb divides the isothermal nitrogen pressure by $e$.
+    wrongFeedback: >-
+      Evaluate $H = \kB T/(m g)$ in SI units (meters) using the molecular mass of $\mathrm{N_2}$ ($4.6518 \times 10^{-26}\,\mathrm{kg}$), then divide by $1000$ to convert to kilometers.
+    commonWrong:
+      - value: 17.4
+        feedback: >-
+          You used the mass of a single nitrogen atom ($14\,\mathrm{u}$) instead of a diatomic $\mathrm{N_2}$ molecule ($28.0\,\mathrm{u}$), doubling the scale height.
+      - value: 8710
+        feedback: >-
+          You left the scale height in meters ($8713\,\mathrm{m}$). The question asks for kilometers: $8.71\,\mathrm{km}$.
+
+  - id: Q-11.1-sodium-degeneracy
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-11.1-8]
+    prompt: >-
+      The yellow sodium D line comes from atoms in the $3p$ level, $\Delta E = 2.104\,\mathrm{eV}$ above the $3s$ ground level. The $3p$ level contains $g_{3p} = 6$ microstates and the $3s$ level contains $g_{3s} = 2$ microstates. In a flame at $T = 2500\,\mathrm{K}$ ($\kB T = 0.2154\,\mathrm{eV}$), compute the population ratio $N_{3p} / N_{3s}$ in units of $10^{-4}$ (for example, enter `1.72` for $1.72 \times 10^{-4}$).
+    answer: 1.72
+    unit: '10^-4'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\dfrac{N_{3p}}{N_{3s}} = \dfrac{g_{3p}}{g_{3s}}\,e^{-\Delta E/(\kB T)} = \dfrac{6}{2}\,e^{-2.104/0.21543} = 3 \times e^{-9.766} = 3 \times 0.5735 \times 10^{-4} = 1.72 \times 10^{-4}$.
+    wrongFeedback: >-
+      Include the degeneracy ratio $g_{3p}/g_{3s} = 6/2 = 3$ in front of the Boltzmann factor $e^{-\Delta E/(\kB T)}$, and express the answer in units of $10^{-4}$.
+    commonWrong:
+      - value: 0.573
+        feedback: >-
+          You computed $e^{-\Delta E/(\kB T)} = 0.573 \times 10^{-4}$ without the degeneracy ratio $g_{3p}/g_{3s} = 6/2 = 3$. The Boltzmann factor weights each individual microstate, so a $6$-fold degenerate level carries $3$ times the weight of a $2$-fold degenerate level.
+        misconception: MC-degeneracy-ignored
+      - value: 3.44
+        feedback: >-
+          You multiplied by $g_{3p} = 6$ without dividing by the ground-state degeneracy $g_{3s} = 2$. The ratio carries $g_{3p}/g_{3s} = 3$, giving $1.72 \times 10^{-4}$.
+        misconception: MC-degeneracy-ignored
+
+  - id: Q-11.1-vacancy-arrhenius
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-11.1-8]
+    prompt: >-
+      Creating a vacancy in copper costs $E_{\mathrm{v}} = 1.28\,\mathrm{eV}$, giving an equilibrium vacancy fraction $e^{-E_{\mathrm{v}}/(\kB T)}$ of $1.75 \times 10^{-5}$ at $1356\,\mathrm{K}$ and $3 \times 10^{-22}$ at $300\,\mathrm{K}$. Suppose a different crystal defect has the same formation energy $E_{\mathrm{v}}$ but can adopt $g = 4$ distinct microscopic orientations per lattice site (against $g_0 = 1$ for an intact site). How does its equilibrium concentration behave?
+    choices:
+      - text: >-
+          Its concentration is $4\,e^{-E_{\mathrm{v}}/(\kB T)}$ — four times higher because each of the $4$ orientations is weighted separately by $e^{-E_{\mathrm{v}}/(\kB T)}$ — and cooling from $1356\,\mathrm{K}$ to $300\,\mathrm{K}$ still crushes it by $17$ orders of magnitude because $E_{\mathrm{v}}/(\kB T)$ multiplies by $4.5$ inside the exponent.
+        correct: true
+        feedback: >-
+          Right. The Boltzmann factor weights individual microstates, so $g = 4$ equivalent orientations multiply the level probability by $4$, while the extreme temperature sensitivity comes from $T$ sitting in the denominator of the exponent.
+      - text: >-
+          Its concentration is still $e^{-E_{\mathrm{v}}/(\kB T)}$ without a factor of $4$, because the Boltzmann factor depends only on energy and never on how many orientations share that energy.
+        feedback: >-
+          Each individual orientation carries weight $e^{-E_{\mathrm{v}}/(\kB T)}$, so summing over $4$ distinct orientations multiplies the defect probability by the degeneracy $g = 4$.
+        misconception: MC-degeneracy-ignored
+      - text: >-
+          Its concentration is $e^{-4 E_{\mathrm{v}}/(\kB T)}$, because the $4$ orientations multiply the energy cost inside the exponent by $4$.
+        feedback: >-
+          Degeneracy multiplies the **prefactor** outside the exponential ($g\,e^{-E/(\kB T)}$), not the energy inside it; having more ways to form a defect makes it more common, not rarer.
+        misconception: MC-degeneracy-ignored
+      - text: >-
+          Lowering the temperature by a factor of $4.5$ (from $1356\,\mathrm{K}$ to $300\,\mathrm{K}$) lowers the equilibrium concentration by the same factor of $4.5$.
+        feedback: >-
+          Temperature appears inside the **exponent** $-E_{\mathrm{v}}/(\kB T)$: dividing $T$ by $4.5$ changes the exponent from $-10.95$ to $-49.5$, which reduces the factor by $e^{-38.6} \approx 2 \times 10^{-17}$, not $4.5$.

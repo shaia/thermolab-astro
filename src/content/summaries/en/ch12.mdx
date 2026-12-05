@@ -1,0 +1,65 @@
+---
+lang: en
+chapter: 12
+title: Partition functions
+---
+
+## The big idea
+
+The partition function $Z(\beta) = \sum_s e^{-\beta E_s}$ looks at first like a mere normalization constant, but because it is a *function* of inverse temperature $\beta = 1/(\kB T)$, its logarithm $\ln Z(\beta)$ is the **generating function** of canonical thermodynamics. One derivative gives the mean energy $U$; two derivatives give both the energy variance $\sigma_E^2$ and the heat capacity $C_V$; multiplying by $-\kB T$ gives the Helmholtz free energy $F$ as a **theorem** checked by Clausius and the Gibbs counting entropy. For $N$ independent distinguishable subsystems, $Z_N = z^N$ makes thermodynamics extensive and shrinks relative energy fluctuations as $N^{-1/2}$. Applying this single machinery to an ideal spin-$1/2$ paramagnet yields Curie's law, magnetic saturation, the Schottky peak, and — once isolated on its bounded entropy dome — **negative temperatures** that are hotter than $T = \pm\infty$. Applying it to the quantum harmonic oscillator derives classical equipartition as a high-temperature limit and predicts exponential **freeze-out** whenever $\kB T \ll \hbar\omega$.
+
+## What to remember
+
+<Formula tex="Z(\beta) = \sum_s e^{-\beta E_s} \qquad U = -\frac{\partial\ln Z}{\partial\beta} \qquad \sigma_E^2 = \frac{\partial^2\ln Z}{\partial\beta^2} = \kB T^2\,C_V" label="The partition function and its first two derivatives: mean energy, fluctuations, and heat capacity" />
+
+<Formula tex="F = -\kB T\ln Z \qquad S = -\left(\frac{\partial F}{\partial T}\right)_{V,N} = \kB\left(\ln Z + \beta U\right) = -\kB\sum_s P_s\ln P_s" label="Helmholtz free energy and Gibbs entropy as theorems bridging the canonical ensemble to thermodynamics" />
+
+<Formula tex="Z_N = z^N \qquad M = N\mu\tanh x \qquad C = N\kB\,\frac{x^2}{\cosh^2 x} \qquad x = \frac{\mu B}{\kB T}" label="Factorization and the ideal spin-1/2 paramagnet: Curie limit (x ≪ 1), saturation (x ≫ 1), and Schottky peak" />
+
+<Formula tex="\beta = \frac{1}{\kB}\frac{\partial S}{\partial U} \approx \frac{1}{2\mu B}\ln\frac{N - n}{n} \qquad \frac{\mathrm{d}S_{\mathrm{tot}}}{\kB} = (\beta_1 - \beta_2)\,\mathrm{d}U_1 > 0" label="Paramagnet entropy dome and spontaneous heat flow from smaller β to larger β (negative T is hotter than ±∞)" />
+
+<Formula tex="z = \frac{e^{-x/2}}{1 - e^{-x}} \qquad U = \hbar\omega\left(\frac{1}{2} + \frac{1}{e^x - 1}\right) \qquad C = \kB\left(\frac{x}{2\sinh(x/2)}\right)^2 \qquad x = \frac{\hbar\omega}{\kB T}" label="Quantum harmonic oscillator: zero-point energy, high-T equipartition (C → k_B), and low-T freeze-out" />
+
+<Formula tex="Z_N = \frac{1}{N!}\left(\frac{V}{\lambda^3}\right)^N \qquad \lambda = \frac{h}{\sqrt{2\pi m\kB T}} \qquad S = N\kB\left[\ln\left(\frac{V}{N\lambda^3}\right) + \frac{5}{2}\right]" label="Semiclassical monatomic ideal gas (advanced): Gibbs 1/N! factor and Sackur–Tetrode entropy" />
+
+- **Only levels within a few $\kB T$ matter.** A level $5\,\kB T$ above the ground state carries weight $e^{-5} = 0.0067$. See <LessonLink id="12.1" anchor="generating-function">one sum generates everything</LessonLink>.
+- **$F = -\kB T\ln Z$ is a theorem, not a definition.** Because $F = U - TS$ is already defined macroscopically, connecting it to $\ln Z$ requires verifying both Clausius ($\mathrm{d}S = \dbar Q/T$) and the Gibbs count ($-\kB\sum_s P_s\ln P_s$). See <LessonLink id="12.1" anchor="free-energy-theorem">why $F = -\kB T\ln Z$ is a theorem</LessonLink>.
+- **Truncation versus roundoff.** Central differences of $\ln Z$ converge as $O(h^2)$ until floating-point cancellation ($\epsilon/h$ for $U$, $\epsilon/h^2$ for $C$) wins; optimal steps are $h \sim \epsilon^{1/3}\beta$ for $U$ and $\epsilon^{1/4}\beta$ for $C$. See <LessonLink id="12.1" anchor="step-tradeoff">the step trade-off</LessonLink>.
+- **Relative fluctuations scale as $N^{-1/2}$.** For $N$ independent distinguishable subsystems, $U, S, F, C, \sigma_E^2 \propto N$ while $\sigma_E/|U| \propto N^{-1/2}$. See <LessonLink id="12.1" anchor="paramagnet">factorization and the paramagnet</LessonLink> and <LessonLink id="12.1" anchor="ex-12-1-6">macroscopic sharpness</LessonLink>.
+- **Negative temperature is above $+\infty$.** Cold-to-hot ordering (decreasing $\beta$) is:
+
+  $$+0\,\mathrm{K} \to +300\,\mathrm{K} \to \pm\infty \to -300\,\mathrm{K} \to -0\,\mathrm{K}$$
+
+  An inverted paramagnet transfers heat to *every* positive-temperature body. See <LessonLink id="12.1" anchor="negative-temperature">the entropy dome and negative temperature</LessonLink>.
+- **Equipartition is a limit, not a universal law.** A harmonic oscillator gives $C \to \kB$ when $\kB T \gg \hbar\omega$ and freezes out exponentially ($C \approx \kB x^2 e^{-x}$) when $\kB T \ll \hbar\omega$, explaining Dulong–Petit failure and frozen $\mathrm{N_2}$ vibrations at $300\,\mathrm{K}$. See <LessonLink id="12.1" anchor="freeze-out">equipartition and freeze-out</LessonLink>.
+- **Zero-point energy shifts $U$ and $F$, never $S$ or $C$.** Shifting all levels by a constant $E_0$ shifts $U$ and $F$ by $E_0$ and leaves probabilities, entropy, and heat capacity unchanged. See <LessonLink id="12.1" anchor="ex-12-1-5">a zero-point question</LessonLink>.
+
+## Common mistakes
+
+- **Treating $Z$ as a mere normalization constant.** Because $Z(\beta)$ varies with $\beta$, differentiating $\ln Z$ extracts $U$, $\sigma_E^2$, $C_V$, $F$, and $S$ without ever listing level probabilities. See <LessonLink id="12.1" anchor="generating-function">one sum generates everything</LessonLink>.
+- **Calling $F = -\kB T\ln Z$ a definition.** $F = U - TS$ was already defined in thermodynamics; showing that $-\kB T\ln Z$ equals it is a theorem requiring the Clausius and Gibbs-entropy checks. See <LessonLink id="12.1" anchor="free-energy-theorem">the free-energy theorem</LessonLink>.
+- **Assuming smaller finite-difference steps are always more accurate.** Below $h \sim \epsilon^{1/4}\beta$ for $C$ (or $\epsilon^{1/3}\beta$ for $U$), floating-point cancellation makes the error explode — reaching $400\%$ in $C$ at $h = 10^{-8}\beta$. See <LessonLink id="12.1" anchor="step-tradeoff">the step trade-off</LessonLink>.
+- **Applying Curie's law at low temperature or strong field.** $M \approx N\mu^2 B/(\kB T)$ is only the linear small-$x$ approximation to $N\mu\tanh x$; when $\mu B \gtrsim \kB T$, magnetization bends over toward saturation $N\mu$. See <LessonLink id="12.1" anchor="paramagnet">Curie versus saturation</LessonLink>.
+- **Thinking negative temperature means colder than absolute zero.** Because $\beta_1 < 0 < \beta_2$, heat flows *out* of a negative-temperature system into every positive-temperature body; negative temperature requires a bounded energy spectrum and is hotter than $T = \pm\infty$. See <LessonLink id="12.1" anchor="negative-temperature">why negative temperature is hotter than infinity</LessonLink>.
+- **Applying Dulong–Petit $C_V = 3N\kB$ down to $0\,\mathrm{K}$.** Equipartition fails whenever $\kB T$ drops below the level spacing $\hbar\omega$; discrete modes freeze out exponentially. See <LessonLink id="12.1" anchor="freeze-out">harmonic oscillator freeze-out</LessonLink>.
+- **Using $Z_N = z^N$ for identical gas molecules.** Distinguishable lattice sites give $z^N$, but identical mobile gas particles require the Gibbs factor $1/N!$ to avoid the Gibbs paradox and obtain extensive entropy. See <LessonLink id="12.1" anchor="advanced-ideal-gas">the ideal gas and Gibbs factor</LessonLink>.
+
+## How to solve
+
+1. **List the microstates and energies $E_s$** (including degeneracies $g_s$ if levels are grouped), and identify the natural dimensionless ratio $x$ (such as $\Delta/(\kB T)$, $\mu B/(\kB T)$, or $\hbar\omega/(\kB T)$).
+2. **Compute $z(\beta) = \sum_s e^{-\beta E_s}$** for one subsystem first; for $N$ independent distinguishable subsystems use $\ln Z_N = N\ln z$ (or $N\ln z - \ln N!$ for an identical classical gas).
+3. **Differentiate $\ln Z$ with respect to $\beta$:** $U = -\partial\ln Z/\partial\beta$, $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2$, $C_V = \sigma_E^2/(\kB T^2)$, $F = -\kB T\ln Z$, and $S = \kB(\ln Z + \beta U)$.
+4. **Check both temperature limits ($x \to 0$ and $x \to \infty$):** verify ground-state freeze-out at low $T$, high-$T$ equipartition or equal-population saturation, and $U - TS = F$.
+5. **For heat flow with bounded spectra:** compute $\beta = (1/\kB)\,\partial S/\partial U$ for each body and apply $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 > 0$ — heat always flows from smaller $\beta$ to larger $\beta$.
+6. **For numerical differentiation of $\ln Z$:** use central differences in $\beta$ with $h_U \approx \epsilon^{1/3}\beta$ and $h_C \approx \epsilon^{1/4}\beta$, verify $O(h^2)$ scaling on a coarse step, and switch to direct level sums in exponentially small tails.
+
+## Checklist before an exam
+
+- I can compute $Z = \sum_s e^{-\beta E_s}$ for discrete-level systems and explain why $\ln Z(\beta)$ is the cumulant generating function of canonical energy.
+- I can derive $U = -\partial\ln Z/\partial\beta$ and $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2 = \kB T^2 C_V$, and deduce both $C_V \ge 0$ and $\sigma_E/|U| \propto N^{-1/2}$.
+- I can prove $F = -\kB T\ln Z$ by checking Clausius ($\mathrm{d}S = \dbar Q/T$) and the Gibbs entropy ($-\kB\sum_s P_s\ln P_s$), and explain why it is a theorem rather than a definition.
+- I can explain the $O(h^2)$ truncation error and $\epsilon/h$ vs $\epsilon/h^2$ roundoff wall when reconstructing $U, S, F, C_V$ from $\ln Z(\beta)$.
+- I can solve the ideal spin-$1/2$ paramagnet for $M$, $U$, $S$, and $C$, state where Curie's law breaks down toward saturation, and identify the Schottky anomaly.
+- I can read the paramagnet's $S(U)$ dome, compute $\beta = (1/\kB)\,\partial S/\partial U$, and predict that an inverted population transfers heat to any positive-temperature body.
+- I can derive the harmonic oscillator's $z$, $U$, and $C$, recover equipartition at high $T$, predict exponential freeze-out at low $T$, and explain the role of zero-point energy.
+- I can derive the Sackur–Tetrode ideal-gas entropy from $Z_N = (V/\lambda^3)^N/N!$ and explain why the Gibbs $1/N!$ factor is needed for extensivity.

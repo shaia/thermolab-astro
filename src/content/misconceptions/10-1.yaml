@@ -1,0 +1,147 @@
+# Misconceptions lesson 10.1 is built to catch.
+# MC-free-energy-stored-energy, MC-systems-minimize-energy and MC-enthalpy-heat-content
+# are ThermoLab's register entries for module 10 (assessment/misconceptions.yml).
+# Three additional entries target variable substitution, rubber thermal expansion,
+# and non-convex Legendre transforms.
+- id: MC-systems-minimize-energy
+  title:
+    en: Systems spontaneously evolve toward minimum energy
+    he: מערכות מתפתחות ספונטנית אל מינימום אנרגיה
+  belief:
+    en: Left to themselves, physical systems — even in contact with a heat bath — must move to a state of lower internal energy U.
+    he: מערכות פיזיקליות המושארות לנפשן — גם במגע עם אמבט חום — חייבות לעבור למצב בעל אנרגיה פנימית ⁦U⁩ נמוכה יותר.
+  truth:
+    en: >-
+      Energy minimisation holds at fixed entropy (or for damped mechanics at T = 0), not against a heat bath. At fixed
+      T and V the second law applied to system plus bath forces F = U − TS to fall (ΔS_tot = −ΔF/T ≥ 0). When dense
+      van der Waals argon expands past a released piston at 300 K, U actually rises by +282 J (paid by heat from the
+      bath) while F falls by −2763 J.
+    he: >-
+      מזעור אנרגיה מתקיים באנטרופיה קבועה (או במכניקה מרוסנת ב-⁦T = 0⁩), לא מול אמבט חום. ב-⁦T⁩ ו-⁦V⁩ קבועים החוק
+      השני על המערכת והאמבט מחייב ירידה של ⁦F = U − TS⁩ (⁦ΔS_tot = −ΔF/T ≥ 0⁩). כשארגון ואן דר ואלס צפוף מתפשט
+      מאחורי בוכנה משוחררת ב-⁦300 K⁩, האנרגיה ⁦U⁩ דווקא עולה ב-⁦+282 J⁩ (במימון חום מהאמבט) בעוד ⁦F⁩ יורדת ב-⁦−2763 J⁩.
+  remedy:
+    lesson: '10.1'
+    anchor: free-energy-min
+    label:
+      en: Free energy falls while internal energy rises
+      he: האנרגיה החופשית יורדת בזמן שהאנרגיה הפנימית עולה
+
+- id: MC-free-energy-stored-energy
+  title:
+    en: Free energy is a kind of energy stored inside the system
+    he: אנרגיה חופשית היא סוג של אנרגיה האגורה במערכת
+  belief:
+    en: Two samples with the same internal energy U hold the same free energy and can deliver the same maximum work.
+    he: שתי דגימות בעלות אותה אנרגיה פנימית ⁦U⁩ מחזיקות באותה אנרגיה חופשית ומסוגלות לספק אותה עבודה מרבית.
+  truth:
+    en: >-
+      "Free" in free energy means available as work at fixed temperature, not a separate tank of energy inside the body.
+      F = U − TS combines energy and entropy: 1 mol of ideal argon in 1 L at 300 K has the exact same internal energy U
+      as 1 mol in 10 L at 300 K, yet has lower entropy and therefore higher F by RT ln 10 ≈ 5.74 kJ — work it can
+      deliver by drawing heat from the 300 K room as it expands.
+    he: >-
+      "חופשית" באנרגיה חופשית פירושה זמינה כעבודה בטמפרטורה קבועה, לא מכל נפרד של אנרגיה בתוך הגוף. ⁦F = U − TS⁩
+      משלבת אנרגיה ואנטרופיה: למול ארגון אידיאלי ב-⁦1 L⁩ וב-⁦300 K⁩ יש אותה אנרגיה פנימית ⁦U⁩ בדיוק כמו למול ב-⁦10 L⁩
+      וב-⁦300 K⁩, אך אנטרופיה נמוכה יותר ולכן ⁦F⁩ גבוהה יותר ב-⁦RT ln 10 ≈ 5.74 kJ⁩ — עבודה שהוא יכול לספק תוך קליטת
+      חום מהחדר במהלך ההתפשטות.
+  remedy:
+    lesson: '10.1'
+    anchor: max-work
+    label:
+      en: What is free about free energy
+      he: מה חופשי באנרגיה החופשית
+
+- id: MC-enthalpy-heat-content
+  title:
+    en: Enthalpy is the heat contained in a body, so ΔH = Q always
+    he: אנתלפיה היא החום האגור בגוף, ולכן ⁦ΔH = Q⁩ תמיד
+  belief:
+    en: Because chemists write ΔH for heats of reaction, enthalpy H is stored heat and ΔH equals the heat transferred Q in every process.
+    he: מכיוון שכימאים כותבים ⁦ΔH⁩ עבור חום תגובה, האנתלפיה ⁦H⁩ היא חום אגור ו-⁦ΔH⁩ שווה לחום ⁦Q⁩ בכל תהליך.
+  truth:
+    en: >-
+      H = U + PV is a state function, whereas heat Q is a path function. The identity ΔH = Q_P holds only under two
+      explicit conditions: constant pressure AND no work other than P dV. In water electrolysis at 298 K and 1 bar,
+      ΔH = 285.8 kJ/mol is fixed by the endpoints, yet electrical work supplies at least ΔG = 237.1 kJ/mol so the heat
+      absorbed reversibly is only Q = ΔH − W_el = 48.7 kJ/mol (and falls to zero at 1.481 V).
+    he: >-
+      ⁦H = U + PV⁩ היא פונקציית מצב, ואילו חום ⁦Q⁩ הוא פונקציית מסלול. הזהות ⁦ΔH = Q_P⁩ מתקיימת רק תחת שני תנאים
+      מפורשים: לחץ קבוע וללא שום עבודה מלבד ⁦P dV⁩. באלקטרוליזה של מים ב-⁦298 K⁩ וב-⁦1 bar⁩, ⁦ΔH = 285.8 kJ/mol⁩
+      נקבע על ידי נקודות הקצה, אך עבודה חשמלית מספקת לפחות ⁦ΔG = 237.1 kJ/mol⁩ כך שהחום הנקלט באופן הפיך הוא רק
+      ⁦Q = ΔH − W_el = 48.7 kJ/mol⁩ (ומתאפס ב-⁦1.481 V⁩).
+  remedy:
+    lesson: '10.1'
+    anchor: enthalpy-books
+    label:
+      en: When ΔH equals Q — and when it fails
+      he: מתי ⁦ΔH⁩ שווה ל-⁦Q⁩ — ומתי זה נכשל
+
+- id: MC-substitute-keeps-info
+  title:
+    en: Substituting T for S in U(S, V) keeps all thermodynamic information
+    he: הצבת ⁦T⁩ במקום ⁦S⁩ בתוך ⁦U(S, V)⁩ שומרת את כל המידע התרמודינמי
+  belief:
+    en: Replacing S with T inside U(S, V, N) gives U(T, V, N), which is just as complete a fundamental relation as F(T, V, N).
+    he: החלפת ⁦S⁩ ב-⁦T⁩ בתוך ⁦U(S, V, N)⁩ נותנת את ⁦U(T, V, N)⁩, שהיא יחס יסודי שלם בדיוק כמו ⁦F(T, V, N)⁩.
+  truth:
+    en: >-
+      Direct substitution throws away information: for a monatomic ideal gas U(T, V, N) = (3/2) N k_B T has no V
+      dependence at all, so differentiating it can never recover the pressure P = N k_B T / V. Replacing S by its slope
+      T without losing information requires the Legendre transform F(T, V, N) = U − TS, whose volume slope is −P.
+    he: >-
+      הצבה ישירה משליכה מידע: עבור גז אידיאלי חד-אטומי ⁦U(T, V, N) = (3/2) N k_B T⁩ אינה תלויה ב-⁦V⁩ כלל, ולכן
+      גזירתה לעולם לא תשחזר את הלחץ ⁦P = N k_B T / V⁩. החלפת ⁦S⁩ בשיפועה ⁦T⁩ בלי לאבד מידע דורשת את התמרת לז'נדר
+      ⁦F(T, V, N) = U − TS⁩, ששיפוע הנפח שלה הוא ⁦−P⁩.
+  remedy:
+    lesson: '10.1'
+    anchor: why-legendre
+    label:
+      en: Why substitution loses information and Legendre keeps it
+      he: "מדוע הצבה מאבדת מידע והתמרת לז'נדר שומרת אותו"
+
+- id: MC-rubber-expands-heated
+  title:
+    en: A stretched rubber band expands when heated
+    he: גומייה מתוחה מתארכת כשמחממים אותה
+  belief:
+    en: Like a metal wire, a stretched rubber band holding a weight grows longer when warmed with a hair dryer.
+    he: כמו תיל מתכת, גומייה מתוחה המחזיקה משקולת מתארכת כשמחממים אותה במייבש שיער.
+  truth:
+    en: >-
+      Stretching polymer chains lowers their entropy, (∂S/∂L)_T < 0. By the Maxwell relation (∂f/∂T)_L = −(∂S/∂L)_T > 0,
+      warming a clamped rubber band increases its tension (by ≈ 5.79 mN/K in the reference data). Therefore a stretched
+      band holding a fixed weight pulls harder when heated and contracts, lifting the weight.
+    he: >-
+      מתיחת שרשראות פולימר מורידה את האנטרופיה שלהן, ⁦(∂S/∂L)_T < 0⁩. לפי יחס מקסוול ⁦(∂f/∂T)_L = −(∂S/∂L)_T > 0⁩,
+      חימום גומייה מקובעת מעלה את המתיחות שלה (בכ-⁦5.79 mN/K⁩ בנתוני הייחוס). לכן גומייה מתוחה המחזיקה משקולת קבועה
+      מושכת חזק יותר בחימום ומתכווצת תוך הרמת המשקולת.
+  remedy:
+    lesson: '10.1'
+    anchor: gauge-and-rubber
+    label:
+      en: Entropy from a gauge and the rubber band
+      he: אנטרופיה ממד לחץ וגומייה מתוחה
+
+- id: MC-legendre-always-single-valued
+  title:
+    en: A Legendre transform is always single-valued and invertible
+    he: "התמרת לז'נדר תמיד חד-ערכית והפיכה"
+  belief:
+    en: Any smooth thermodynamic function can be Legendre-transformed uniquely, even where it loses convexity.
+    he: כל פונקציה תרמודינמית חלקה ניתנת להתמרת לז'נדר חד-ערכית, גם במקום שבו היא מאבדת קמירות.
+  truth:
+    en: >-
+      A Legendre transform is single-valued and invertible only where the curve is strictly convex (or strictly concave),
+      so each slope names exactly one point. Below T_c, van der Waals F(V) has a non-convex dent where three volumes
+      share the same pressure −(∂F/∂V)_T, causing G(P) = F + PV to fold into a three-branch swallowtail.
+    he: >-
+      התמרת לז'נדר היא חד-ערכית והפיכה רק במקום שבו העקומה קמורה ממש (או קעורה ממש), כך שכל שיפוע קובע נקודה אחת
+      בדיוק. מתחת ל-⁦T_c⁩, ל-⁦F(V)⁩ של ואן דר ואלס יש שקע לא-קמור שבו שלושה נפחים חולקים אותו לחץ ⁦−(∂F/∂V)_T⁩,
+      ולכן ⁦G(P) = F + PV⁩ מתקפלת לעקומת זנב סנונית בעלת שלושה ענפים.
+  remedy:
+    lesson: '10.1'
+    anchor: legendre-dent
+    label:
+      en: 'When convexity fails: the swallowtail fold'
+      he: 'כשקמירות נשברת: קיפול זנב הסנונית'

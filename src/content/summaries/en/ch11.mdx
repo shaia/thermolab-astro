@@ -1,0 +1,59 @@
+---
+lang: en
+chapter: 11
+title: 'Module 11 in one page: statistical ensembles'
+---
+
+## The big idea
+
+Equal probability and exponential suppression do not contradict each other — they describe different levels of the same system. An **isolated composite** (small system plus heat bath at fixed total energy $U_{\mathrm{tot}}$) obeys the **microcanonical ensemble**: every accessible joint microstate carries the exact same probability $1/\Omega_{\mathrm{tot}}$. Summing that flat joint distribution over all compatible bath states produces the small system's **marginal distribution**, $P(s) \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$, which is exact for a bath of any size. Because taking energy $E_s$ from the bath leaves the bath with steeply fewer microstates, expanding the smooth logarithm $\ln\Omega_{\mathrm{bath}}$ to first order turns pure static counting — with zero dynamics — into the **canonical ensemble** and the **Boltzmann distribution**, $P_s = e^{-\beta E_s}/Z$, where $\beta = \partial\ln\Omega_{\mathrm{bath}}/\partial U = 1/(\kB T)$ belongs to the bath and is inherited by anything touching it. Keeping the second-order term turns "infinite bath" into a measurable error bar scaling as $1/N_{\mathrm{bath}}$.
+
+## What to remember
+
+<Formula tex="P(s) = \frac{\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)}{\sum_{s'} \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_{s'})} \qquad \Omega_{\mathrm{bath}}(N, q) = \binom{q + N - 1}{q}" label="Exact marginal probability from equal-weight counting (any bath size), and Einstein-solid bath multiplicity" />
+
+<Formula tex="\beta \equiv \frac{\partial\ln\Omega_{\mathrm{bath}}}{\partial U} = \frac{1}{\kB T} \qquad \beta\varepsilon = \sum_{j=1}^{N-1} \frac{1}{q + j} \approx \frac{\ln\Omega(q + 1) - \ln\Omega(q - 1)}{2}" label="Inverse temperature β [J^(-1)] of the bath: definition, exact dimensionless Einstein-bath slope βε, and central finite difference" />
+
+<Formula tex="P_s = \frac{e^{-\beta E_s}}{Z} \qquad P_k = \frac{g_k\,e^{-\beta E_k}}{Z} \qquad Z = \sum_s e^{-\beta E_s} = \sum_k g_k\,e^{-\beta E_k}" label="Boltzmann distribution over microstates and degenerate levels, normalized by the partition function Z" />
+
+<Formula tex="\delta\ln P_s = -\frac{E_s^2}{2\kB T^2 C_{\mathrm{bath}}} \xrightarrow{C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB} -\frac{E_s^2}{2 N_{\mathrm{bath}}(\kB T)^2}" label="Leading finite-bath curvature correction to ln(P_s/P_0) (always negative, shrinks as 1/N_bath, up to the shift in ln Z)" />
+
+<Formula tex="Z = 1 + e^{-\beta\Delta} \qquad p_1 = \frac{1}{e^{\Delta/(\kB T)} + 1} \qquad \langle E\rangle = \frac{\Delta}{e^{\Delta/(\kB T)} + 1}" label="Two-level system (energies 0 and Δ): partition function, excited occupation, and mean energy" />
+
+<Formula tex="P(h) = P(0)\,e^{-h/H} \qquad H = \frac{\kB T}{mg} \qquad \frac{N_2}{N_1} = \frac{g_2}{g_1}\,e^{-\Delta E/(\kB T)}" label="Key transfers: barometric formula with scale height H, and degenerate population ratio" />
+
+- **Microcanonical vs canonical:** isolated at fixed $U \implies$ flat $1/\Omega$ over all accessible microstates; touching a bath at fixed $T \implies$ Boltzmann $e^{-\beta E_s}/Z$ over system microstates. See <LessonLink id="11.1" anchor="joint-marginal">joint and marginal distributions</LessonLink>.
+- **Two explicit hypotheses for Boltzmann:** (i) $E_s \ll U_{\mathrm{bath}}$ and (ii) bath curvature $E_s^2 |\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2| \ll 1$. When either fails, exact counting still holds while the marginal bends below the exponential. See <LessonLink id="11.1" anchor="no-dynamics">deriving the Boltzmann distribution</LessonLink>.
+- **Temperature belongs to the bath, not its total energy:** three baths holding $Q = 100$ quanta in $25$, $100$, and $400$ oscillators sit at $338$, $106$, and $45\,\mathrm{K}$ and give $p_1 = 0.446$, $0.334$, and $0.167$. Every system touching a bath inherits the same $\beta$. See <LessonLink id="11.1" anchor="same-energy-baths">same-energy baths</LessonLink>.
+- **Finite-bath error scales as $1/N_{\mathrm{bath}}$:** doubling the bath halves the gap to Boltzmann (measured log–log slopes $-1.004$ and $-1.002$), and the negative curvature correction lowers high-energy probabilities slightly. See <LessonLink id="11.1" anchor="finite-bath-error">finite-bath error</LessonLink> and <LessonLink id="11.1" anchor="ex-11-1-5">bath-size example</LessonLink>.
+- **Two-level limits:** cold ($\kB T \ll \Delta$) freezes into the ground state ($p_1 \approx e^{-\Delta/(\kB T)} \to 0$); hot ($\kB T \gg \Delta$) approaches $p_0 = p_1 = 1/2$ and $\langle E\rangle = \Delta/2$ from below — never inverted at positive $T$. See <LessonLink id="11.1" anchor="two-level-limits">two-level limits</LessonLink>.
+- **Universal transfers and ensemble equivalence:** $e^{-\beta E_s}$ yields the barometric formula (isothermal stratosphere $H = 6.34\,\mathrm{km}$ recovering $M = 28.96\,\mathrm{g\,mol^{-1}}$), Arrhenius rates, copper vacancies ($1.75 \times 10^{-5}$ at $1356\,\mathrm{K}$ vs $3 \times 10^{-22}$ at $300\,\mathrm{K}$), and sodium $3p/3s$ excitation ($g_{3p}/g_{3s} = 3$). For large canonical systems, $\sigma_E/\langle E\rangle \propto N^{-1/2}$ restores equivalence with the microcanonical ensemble. See <LessonLink id="11.1" anchor="transfer-atmosphere">transfers and equivalence</LessonLink>.
+
+## Common mistakes
+
+- **"In the canonical ensemble every microstate is equally probable."** Equal probability governs the *joint* microstates of the isolated composite, not the small system's own states. See <LessonLink id="11.1" anchor="joint-marginal">joint vs marginal</LessonLink>.
+- **"The bath's total energy sets the system's occupations."** Occupations are set by the bath's *slope* $\beta = \partial\ln\Omega_{\mathrm{bath}}/\partial U$, not its total energy $Q$. See <LessonLink id="11.1" anchor="same-energy-baths">same-energy baths</LessonLink>.
+- **"The Boltzmann factor comes from molecular collisions."** The derivation uses zero dynamics — no collisions, rates, or time. Pure static counting produces $e^{-\beta E_s}$. See <LessonLink id="11.1" anchor="no-dynamics">zero dynamics</LessonLink>.
+- **"Expanding $\Omega_{\mathrm{bath}}$ directly gives the same result."** Removing one quantum from a large bath can cut $\Omega_{\mathrm{bath}}$ in half; you must expand the smooth logarithm $\ln\Omega_{\mathrm{bath}}$ and then exponentiate.
+- **"Heating a two-level system high enough puts everyone in the excited state ($p_1 \to 1$)."** For any $T > 0$, $p_1/p_0 = e^{-\Delta/(\kB T)} < 1$, so $p_1 \to 1/2$ from below as $T \to \infty$. See <LessonLink id="11.1" anchor="two-level-limits">two-level limits</LessonLink>.
+- **"Finite-bath error shrinks as $N_{\mathrm{bath}}^{-1/2}$ like fluctuations."** The dropped curvature term is proportional to $1/C_{\mathrm{bath}} \propto 1/N_{\mathrm{bath}}$: doubling the bath *halves* the gap, not divides it by $\sqrt{2}$. See <LessonLink id="11.1" anchor="finite-bath-error">finite-bath scaling</LessonLink>.
+- **"Level population ratios are always $e^{-\Delta E/(\kB T)}$."** That is the ratio per *microstate*. For degenerate levels you must multiply by $g_2/g_1$ (missing $6/2 = 3$ for sodium $3p/3s$ is off by a factor of three). See <LessonLink id="11.1" anchor="degenerate-levels">degeneracy</LessonLink> and <LessonLink id="11.1" anchor="ex-11-1-6">sodium in a flame</LessonLink>.
+
+## How to solve
+
+1. **Identify the ensemble first.** Is the system isolated at fixed $U$ (microcanonical: equal weight $1/\Omega$), or exchanging energy with a bath at fixed $T$ (canonical: Boltzmann weights)? If the bath is tiny ($N_{\mathrm{bath}}$ small), count $\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ directly instead of expanding (see <LessonLink id="11.1" anchor="ex-11-1-1">bath of four</LessonLink>).
+2. **List every level's energy $E_k$ and degeneracy $g_k$.** Always check whether a level holds more than one microstate before writing any ratio.
+3. **Compute the dimensionless ratio $\beta E_k = E_k/(\kB T)$ in consistent units.** Use $\kB = 1.381 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ with energies in $\mathrm{J}$, or $\kB = 8.617 \times 10^{-5}\,\mathrm{eV\,K^{-1}}$ with energies in $\mathrm{eV}$ (remember $\kB T \approx 0.02585\,\mathrm{eV}$ at $300\,\mathrm{K}$).
+4. **Form ratios first, or compute $Z = \sum_k g_k e^{-\beta E_k}$ for absolute probabilities.** For a ratio of two levels, $Z$ cancels immediately: $P_2/P_1 = (g_2/g_1)e^{-\beta(E_2 - E_1)}$.
+5. **Check finite-bath validity when asked.** Compute $|\delta\ln P_s| = E_s^2 / (2\kB T^2 C_{\mathrm{bath}})$ (or $E_s^2 / (2 N_{\mathrm{bath}}(\kB T)^2)$ in equipartition) and compare against the required tolerance.
+6. **Check limits and units.** Verify $T \to 0$ (ground state only), $T \to \infty$ (equal weight per microstate, so level ratios approach $g_2/g_1$), dimensionless exponents, and $[\beta] = \mathrm{J^{-1}}$ or $[H] = \mathrm{m}$.
+
+## Checklist before an exam
+
+- I can distinguish the microcanonical and canonical ensembles by physical setup and probability rule, and explain without paradox why equal weights on the whole give an exponential on the part.
+- I can compute exact small-bath probabilities $P(s) \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ by hand for an Einstein-solid bath using $\binom{q + N - 1}{q}$.
+- I can derive $P_s = e^{-\beta E_s}/Z$ by expanding $\ln\Omega_{\mathrm{bath}}$, explain why we expand $\ln\Omega_{\mathrm{bath}}$ rather than $\Omega_{\mathrm{bath}}$, and state both hypotheses.
+- I can explain why $\beta = \partial\ln\Omega_{\mathrm{bath}}/\partial U = 1/(\kB T)$ ($\mathrm{J^{-1}}$) belongs to the bath rather than the system or the bath's total energy, and estimate it by central finite difference.
+- I can derive and apply $\delta\ln P_s = -E_s^2/(2\kB T^2 C_{\mathrm{bath}}) \propto 1/N_{\mathrm{bath}}$, explain its negative sign, and compute the bath size needed for a given accuracy.
+- I can solve the two-level system ($Z$, $p_0$, $p_1$, $\langle E\rangle$) and its $T \to 0$ and $T \to \infty$ limits, explaining why positive temperature never causes population inversion.
+- I can apply the Boltzmann factor (with degeneracies $g_k$) to the barometric formula ($H = \kB T/(mg)$), Arrhenius rates, crystal vacancies, and atomic excitation ratios.

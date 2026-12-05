@@ -1,0 +1,476 @@
+# שאלות החזרה של מודול 11 (ברמת בחינה, 25 נקודות כל אחת, >= 13 נקודות פתוחות, סעיף אחרון פתוח עם
+# בדיקת גבולות ומחוון). מעובדות מ-11-ensembles-problems.md של ThermoLab:
+#   Q-11-bagrut-1: אמבט שאפשר לספור (בעיה 1: ספירה מדויקת באמבט איינשטיין, שיפוע מול יחס מדויק, גבולות q=0 ושני מוצקים)
+#   Q-11-bagrut-2: האיבר הבא (בעיה 2: פיתוח לסדר שני, קנה מידה 1/N_bath, גודל אמבט בתחום החלוקה השווה)
+#   Q-11-bagrut-3: פאראמגנט ספין-1/2 בשדה מגנטי (בעיה 3: מגנוט tanh, חוק קירי, 300 K מול 1 K)
+#   Q-11-bagrut-4: האטמוספרה כגורם בולצמן (בעיה 5 + ISO 2533: הנוסחה הברומטרית מול הידרוסטטיקה, N2 ו-He, התאמת סטרטוספרה)
+# כל מספר אומת מול src/physics/ensembles.ts.
+lang: he
+chapter: 11
+questions:
+  - id: Q-11-bagrut-1
+    type: bagrut
+    title: >-
+      אמבט שאפשר לספור
+    prompt: >-
+      מערכת דו-רמתית לא-מנוונת בעלת פער אנרגיה $\varepsilon$ (קוונט אחד) חולקת $q$ קוונטים בסך הכול עם אמבט של מוצק איינשטיין בעל $N$ מתנדים. מוצק איינשטיין של $N$ מתנדים מחזיק $m$ קוונטים ב-$\Omega(N, m) = \binom{m + N - 1}{m}$ דרכים. המערכת והאמבט יחד מבודדים, ולכן כל מיקרו-מצב משותף נגיש נושא אותה הסתברות $1/\Omega_{\mathrm{tot}}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-2]
+        prompt: >-
+          עבור אמבט של $N = 3$ מתנדים החולק $q = 5$ קוונטים בסך הכול עם המערכת הדו-רמתית, חשבו את ההסתברות המדויקת $p_1$ שהמערכת מעוררת.
+        answer: 0.417
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          מצב היסוד: האמבט מחזיק $5$ קוונטים ב-$\binom{7}{5} = 21$ דרכים. המצב המעורר: האמבט מחזיק $4$ קוונטים ב-$\binom{6}{4} = 15$ דרכים. כל $36$ המיקרו-מצבים המשותפים שווי הסתברות, ולכן $p_1 = 15/36 = 5/12 = 0.417$.
+        wrongFeedback: >-
+          ספרו את $\Omega(3, 5) = \binom{7}{5}$ עבור מצב היסוד ואת $\Omega(3, 4) = \binom{6}{4}$ עבור המצב המעורר, ואז חלקו את המספר המעורר בסכומם.
+        commonWrong:
+          - value: 0.5
+            feedback: >-
+              משקלות שווים חלים על $36$ המיקרו-מצבים המשותפים, לא על שני מצבי המערכת ($21$ יסוד לעומת $15$ מעורר).
+            misconception: MC-canonical-equal-probability
+          - value: 0.583
+            feedback: >-
+              זו הסתברות מצב היסוד $p_0 = 21/36 = 0.583$. הסתברות המצב המעורר היא $p_1 = 15/36 = 0.417$.
+          - value: 0.714
+            feedback: >-
+              זהו היחס $p_1/p_0 = 15/21 = 5/7$, במקום ההסתברות $p_1 = 15/36 = 0.417$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-2, OBJ-11.1-5]
+        prompt: >-
+          השיפוע חסר הממדים המדויק של אמבט איינשטיין בעל $N$ מתנדים המחזיק $q$ קוונטים הוא $\beta\varepsilon = \sum_{j=1}^{N-1} \dfrac{1}{q + j}$. עבור $N = 3$ ו-$q = 3$, מתקיים $\beta\varepsilon = \dfrac{1}{4} + \dfrac{1}{5} = 0.45$, ואילו יחס האכלוסים המדויק הוא $p_1/p_0 = 3/5 = 0.600$. חשבו את תחזית בולצמן $e^{-\beta\varepsilon}$ עבור $p_1/p_0$ ב-$N = 3, q = 3$.
+        answer: 0.638
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          עבור $\beta\varepsilon = 0.45$, תחזית בולצמן מסדר ראשון היא $e^{-0.45} = 0.6376$, הנמצאת מעל היחס המדויק $3/5 = 0.600$.
+        wrongFeedback: >-
+          חשבו את $e^{-\beta\varepsilon} = e^{-0.45}$ בעזרת $\beta\varepsilon = 1/4 + 1/5 = 0.45$.
+        commonWrong:
+          - value: 0.6
+            feedback: >-
+              $0.600 = 3/5$ הוא היחס המדויק $p_1/p_0$. השאלה מבקשת את תחזית בולצמן $e^{-\beta\varepsilon} = e^{-0.45} = 0.638$.
+          - value: 0.5
+            feedback: >-
+              $0.500 = e^{-\ln 2}$ משתמש בשיפוע של **אמבט אינסופי** $\beta_\infty\varepsilon = \ln(1 + N/q) = \ln 2$ ב-$q/N = 1$, במקום בשיפוע המדויק של האמבט הסופי $\beta\varepsilon = 0.45$ ב-$N = 3, q = 3$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-3, OBJ-11.1-6]
+        prompt: >-
+          ב-$N = 3, q = 3$, תחזית בולצמן $e^{-\beta\varepsilon} = 0.638$ (המשתמשת בשיפוע המדויק $\beta$ של האמבט ב-$q = 3$) גדולה **ממש** מהיחס המדויק $p_1/p_0 = 0.600$. מדוע היא חייבת להיות גדולה ממנו?
+        choices:
+          - text: >-
+              משום ש-$\ln\Omega_{\mathrm{bath}}(U)$ קעורה ממש ($\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 < 0$): לקיחת קוונט אחד מן האמבט מקררת אותו, כך שהערך $\ln\Omega_{\mathrm{bath}}(q - 1)$ יורד נמוך יותר מתחת ל-$\ln\Omega_{\mathrm{bath}}(q)$ מכפי שמנבא קו המשיק ששיפועו $\beta$.
+            correct: true
+            feedback: >-
+              נכון. מאחר שהעקמומיות שלילית ממש, כל מיתר מ-$q$ מטה אל $q - 1$ שוכן מתחת לקו המשיק ב-$q$: $\ln(p_1/p_0) = \ln(0.600) = -0.511 < -0.450 = -\beta\varepsilon$, מה שמכריח $p_1/p_0 < e^{-\beta\varepsilon}$.
+          - text: >-
+              משום ש-$\ln\Omega_{\mathrm{bath}}(U)$ קמורה ממש ($\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 > 0$), מה שדוחף את היחס המדויק מתחת למעריכי.
+            feedback: >-
+              עקומה קמורה מתעקמת **כלפי מעלה** מעל קו המשיק שלה, מה שהיה הופך את היחס המדויק לגדול מ-$e^{-\beta\varepsilon}$. כאן $\ln\Omega_{\mathrm{bath}}$ קעורה ממש ($\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 < 0$).
+          - text: >-
+              משום ש-$N = 3$ קטן מדי מכדי שהנחת ההסתברות השווה תחול על המערכת המורכבת.
+            feedback: >-
+              הנחת ההסתברות השווה חלה בכל גודל — היא זו שנתנה את היחס המדויק $3/5$. רק הקטיעה הליניארית של $\ln\Omega_{\mathrm{bath}}$ מכניסה את הפער.
+          - text: >-
+              משום שלמצב המעורר אנרגיה גבוהה יותר, כך שהתנגשויות מדללות אותו מתחת לערך של הספירה הסטטית.
+            feedback: >-
+              גם $0.600$ וגם $0.638$ נובעים מספירה סטטית טהורה ללא דינמיקה; הפער ביניהם הוא אך ורק העקמומיות השלילית של $\ln\Omega_{\mathrm{bath}}$.
+            misconception: MC-boltzmann-factor-dynamical
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-11.1-2, OBJ-11.1-3, OBJ-11.1-4, OBJ-11.1-5]
+        prompt: >-
+          (1) גזרו את יחס האכלוסים המדויק $p_1 / p_0 = q/(q + N - 1)$ עבור המערכת הדו-רמתית על אמבט איינשטיין של $N$ מתנדים החולק $q$ קוונטים. (2) כעת החליפו את המערכת הדו-רמתית במוצק איינשטיין קטן $A$ בעל $n_a$ מתנדים המצומד לאמבט איינשטיין $B$ בעל $n_b$ מתנדים, והם חולקים $Q$ קוונטים בסך הכול. כתבו את ההסתברות המדויקת $P(q_a)$ שמוצק $A$ מחזיק $q_a$ קוונטים, הראו מדוע היא שואפת ל-$P(q_a) = g(q_a)\,e^{-\beta q_a \varepsilon}/Z$ כאשר $n_b \gg n_a$ ו-$q_a \ll Q$, זהו את $g(q_a)$, וציינו איזה גוף קובע את $\beta$. (3) בדקו את הגבולות $q = 0$ (מהו $p_1$ ומה משמעות טמפרטורת האמבט אז?), $N = 1$, ו-$N \to \infty$ ב-$x = q/N$ קבוע.
+        solution:
+          - kind: law
+            text: >-
+              הנחת ההסתברות השווה על המערכת המורכבת המבודדת: כל מיקרו-מצב משותף נושא משקל $1/\Omega_{\mathrm{tot}}$, ולכן ההסתברות של מיקרו-מצב יחיד $s$ של המערכת היא $P(s) = \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)/\Omega_{\mathrm{tot}}$, ועבור רמה בעלת ניוון $g_k$, מתקיים $P(E_k) = g_k \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_k)/\Omega_{\mathrm{tot}}$.
+          - kind: manipulation
+            text: >-
+              עבור המערכת הדו-רמתית ($g_0 = g_1 = 1$), $p_1/p_0 = \Omega(N, q - 1)/\Omega(N, q) = \dfrac{(q + N - 2)!}{(q - 1)!(N - 1)!} \cdot \dfrac{q!(N - 1)!}{(q + N - 1)!} = \dfrac{q}{q + N - 1}$. עבור שני מוצקי איינשטיין $A$ ($n_a$ מתנדים) ו-$B$ ($n_b$ מתנדים) החולקים $Q$ קוונטים, למוצק $A$ יש ניוון $g(q_a) = \Omega_A(n_a, q_a) = \binom{q_a + n_a - 1}{q_a}$, ואילו $B$ מחזיק $Q - q_a$ קוונטים ב-$\Omega_B(n_b, Q - q_a)$ דרכים, ולכן $P(q_a) = \Omega_A(n_a, q_a)\,\Omega_B(n_b, Q - q_a)/\Omega_{\mathrm{tot}}$. כאשר $n_b \gg n_a$ ו-$q_a \ll Q$, פיתוח $\ln\Omega_B(Q - q_a) \approx \ln\Omega_B(Q) - \beta_B q_a \varepsilon$ נותן $\Omega_B(Q - q_a) \approx \Omega_B(Q) e^{-\beta_B q_a \varepsilon}$, ו-$\Omega_B(Q)$ מצטמצם בנרמול.
+          - kind: formula
+            text: >-
+              $\dfrac{p_1}{p_0} = \dfrac{q}{q + N - 1} \qquad P(q_a) = \dfrac{\Omega_A(n_a, q_a)\,\Omega_B(n_b, Q - q_a)}{\sum_{q_a'=0}^{Q} \Omega_A(n_a, q_a')\,\Omega_B(n_b, Q - q_a')} \;\xrightarrow{n_b \gg n_a}\; \dfrac{g(q_a)\,e^{-\beta_B q_a \varepsilon}}{Z}$
+          - kind: substitution
+            text: >-
+              כאן $g(q_a) = \binom{q_a + n_a - 1}{q_a}$ הוא ריבוי המצבים (ניוון הרמה) של מערכת $A$, ו-$\beta = \beta_B = \partial(\ln\Omega_B)/\partial U_B = 1/(\kB T_B)$ נקבע אך ורק על ידי אמבט $B$, לא על ידי מערכת $A$. בדיקה ב-$N = 3, q = 3$: $p_1/p_0 = 3/5 = 0.600$, ואילו $e^{-\beta\varepsilon} = e^{-0.45} = 0.6376 > 0.600$ עקב העקמומיות השלילית של האמבט.
+          - kind: limit
+            text: >-
+              גבול $q = 0$: $p_1/p_0 = 0/(N - 1) = 0$, ולכן $p_1 = 0$ ו-$p_0 = 1$ (אין אף קוונט שיעורר את המערכת); ב-$q = 0$, $\Omega(N, 0) = 1$ יושב על שפת מצב היסוד שבה אפשר רק להוסיף אנרגיה ולא להוציאה, כך שאי אפשר להגדיר טמפרטורה דו-צדדית חלקה ($T \to 0^+$ כאשר $q/N \to 0^+$). גבול $N = 1$: $p_1/p_0 = q/q = 1$ לכל $q \ge 1$ משום שלמתנד יחיד מתקיים $\Omega(1, m) = 1$ זהותית ($\beta = 0$, ללא טמפרטורה). גבול $N \to \infty$ ב-$x = q/N$ קבוע: $p_1/p_0 = x/(x + 1 - 1/N) \to x/(x + 1) = (1 + 1/x)^{-1} = e^{-\ln(1 + 1/x)} = e^{-\beta_\infty\varepsilon}$, ובכך משוחזר גורם בולצמן המדויק של אמבט איינשטיין אינסופי.
+          - kind: units
+            text: >-
+              $q$, $N$, $n_a$, $n_b$, $Q$, $g(q_a)$, $p_1/p_0$ ו-$P(q_a)$ כולם חסרי ממדים; $[\beta] = \mathrm{J^{-1}}$ ו-$[q_a \varepsilon] = \mathrm{J}$, כך שהמעריך $-\beta q_a \varepsilon$ חסר ממדים.
+          - kind: result
+            text: >-
+              $p_1/p_0 = q/(q + N - 1)$ במדויק; עבור שני מוצקי איינשטיין מצומדים, $P(q_a) \to g(q_a) e^{-\beta_B q_a \varepsilon}/Z$ עם $g(q_a) = \binom{q_a + n_a - 1}{q_a}$ ו-$\beta_B$ השייך לאמבט $B$ בלבד, תוך שחזור שלושת מקרי הגבול ($q = 0$, $N = 1$ ו-$N \to \infty$).
+        rubric:
+          - text: >-
+              גזירה נקייה של $p_1/p_0 = q/(q + N - 1)$ מתוך ריבויי המצבים הבינומיים $\Omega(N, q - 1)/\Omega(N, q)$.
+            weight: 3
+          - text: >-
+              כתיבת ההסתברות המדויקת $P(q_a)$ של שני המוצקים וגזירת $g(q_a) e^{-\beta_B q_a \varepsilon}/Z$ עבור $n_b \gg n_a$, תוך זיהוי גם של $g(q_a)$ וגם של כך ש-$\beta_B$ שייך לאמבט $B$.
+            weight: 4
+          - text: >-
+              בדיקת שלושת הגבולות ($q = 0$ ומשמעות הטמפרטורה שם, $N = 1$, ו-$N \to \infty$ ב-$x = q/N$ קבוע המשחזר את $e^{-\beta_\infty \varepsilon}$).
+            weight: 4
+          - text: >-
+              ציון ברור של עקביות ממדית ושל המסקנות הפיזיקליות הסופיות.
+            weight: 2
+
+  - id: Q-11-bagrut-2
+    type: bagrut
+    title: >-
+      האיבר הבא: כימות קירוב האמבט האינסופי
+    prompt: >-
+      התפלגות בולצמן $P_s = e^{-\beta E_s}/Z$ שומרת רק את האיבר מסדר ראשון של $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$. שמירת האיבר מסדר שני הופכת את אידיאליזציית האמבט האינסופי לקירוב בעל הערכת שגיאה כמותית: $\delta\ln P_s = -\dfrac{E_s^2}{2 \kB T^2 C_{\mathrm{bath}}}$, המצטמצמת בתחום החלוקה השווה של האמבט ($C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$) ל-$\delta\ln P_s = -\dfrac{E_s^2}{2 N_{\mathrm{bath}} (\kB T)^2}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-6]
+        prompt: >-
+          עבור מערכת קטנה שהאנרגיות הרלוונטיות שלה מגיעות ל-$E_s = 5\,\kB T$, מהו המספר המינימלי של מתנדים $N_{\mathrm{bath}}$ שחייב להיות לאמבט איינשטיין בתחום החלוקה השווה כדי שהתיקון המוביל $|\delta\ln P_s|$ יישאר מתחת ל-$0.5\%$ ($0.005$)?
+        answer: 2500
+        unit: ''
+        tolerance: 0.02
+        correctFeedback: >-
+          ב-$E_s = 5\,\kB T$, מתקיים $|\delta\ln P_s| = \dfrac{25}{2 N_{\mathrm{bath}}} \le 0.005$, ולכן $N_{\mathrm{bath}} \ge \dfrac{25}{0.010} = 2500$ מתנדים.
+        wrongFeedback: >-
+          פתרו את $\dfrac{(E_s/(\kB T))^2}{2 N_{\mathrm{bath}}} \le 0.005$ עבור $N_{\mathrm{bath}}$ עם $E_s/(\kB T) = 5$.
+        commonWrong:
+          - value: 5000
+            feedback: >-
+              השמטתם את הגורם $1/2$ באיבר טיילור מסדר שני; הכללתו נותנת $N_{\mathrm{bath}} = 2500$.
+          - value: 500
+            feedback: >-
+              השתמשתם ב-$E_s/(\kB T) = 5$ באופן ליניארי במקום להעלותו בריבוע ל-$25$.
+          - value: 40000
+            feedback: >-
+              פתרתם $1/\sqrt{N_{\mathrm{bath}}} = 0.005$ לפי קנה המידה של תנודות במקום לפי תיקון העקמומיות $1/N_{\mathrm{bath}}$.
+            misconception: MC-finite-bath-sqrt-n
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-6]
+        prompt: >-
+          בטמפרטורה קבועה (קוונט אחד לכל מתנד באמבט), הסטייה המרבית $\max_k |P_k - P_k^{\mathrm{B}}|$ בין ההתפלגות השולית המדויקת לבין התפלגות בולצמן עבור מוצק של שלושה מתנדים היא $9.41 \times 10^{-3}$ על אמבט של $40$ מתנדים. בעזרת חוק קנה המידה של אמבט סופי, נבאו את הסטייה על אמבט של $640$ מתנדים באותה טמפרטורה, ביחידות של $10^{-3}$ (לדוגמה, הזינו `0.59` עבור $0.59 \times 10^{-3}$).
+        answer: 0.59
+        unit: '10^-3'
+        tolerance: 0.03
+        correctFeedback: >-
+          הגדלת האמבט מ-$40$ ל-$640$ מכפילה את $N_{\mathrm{bath}}$ פי $16$, ולכן מחלקת את הסטייה הפרופורציונית ל-$1/N_{\mathrm{bath}}$ ב-$16$: $9.41 \times 10^{-3} / 16 = 0.588 \times 10^{-3}$ (בהתאמה של $0.3\%$ לערך המנייה המדויק $0.586 \times 10^{-3}$).
+        wrongFeedback: >-
+          משום שהשגיאה המובילה יורדת כמו $1/N_{\mathrm{bath}}$, חלקו את $9.41 \times 10^{-3}$ ביחס גדלי האמבט $640/40 = 16$.
+        commonWrong:
+          - value: 2.35
+            feedback: >-
+              חילקתם ב-$\sqrt{16} = 4$, והפעלתם את חוק $N^{-1/2}$ של תנודות סטטיסטיות במקום את חוק העקמומיות $1/N_{\mathrm{bath}}$.
+            misconception: MC-finite-bath-sqrt-n
+          - value: 0.037
+            feedback: >-
+              חילקתם ב-$16^2 = 256$ במקום ב-$16$. שגיאת העקמומיות המובילה יורדת כמו $1/N_{\mathrm{bath}}$, לא כמו $1/N_{\mathrm{bath}}^2$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-3, OBJ-11.1-6]
+        prompt: >-
+          מהו הסימן של תיקון האמבט הסופי המוביל $\delta\ln P_s = -\dfrac{E_s^2}{2 \kB T^2 C_{\mathrm{bath}}}$ עבור כל אמבט רגיל ($C_{\mathrm{bath}} > 0$), ומה הוא אומר לנו פיזיקלית?
+        choices:
+          - text: >-
+              שלילי ממש: הוצאת אנרגיה $E_s$ מקררת אמבט סופי במעט, כך שמצבי מערכת באנרגיה גבוהה **נדירים יותר** מכפי שמנבא המעריכי הטהור $e^{-\beta E_s}$.
+            correct: true
+            feedback: >-
+              נכון. משום ש-$C_{\mathrm{bath}} > 0$, מתקיים $\partial\beta/\partial U = -1/(\kB T^2 C_{\mathrm{bath}}) < 0$: שיפוע האמבט נעשה תלול יותר ככל ששואבים ממנו אנרגיה, כך שכל קוונט נוסף עולה יותר אנטרופיית אמבט מקודמו.
+          - text: >-
+              חיובי ממש: אמבט סופי מגביר מצבים באנרגיה גבוהה מעל $e^{-\beta E_s}$ משום שפחות מתנדי אמבט מתחרים על האנרגיה.
+            feedback: >-
+              סימן המינוס ב-$\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}})$ הופך את $\delta\ln P_s$ ל**שלילי** ממש, ומדכא מצבים באנרגיה גבוהה מתחת למעריכי הטהור.
+          - text: >-
+              חיובי או שלילי בהתאם לשאלה אם $E_s$ הוא מספר זוגי או אי-זוגי של קוונטים.
+            feedback: >-
+              התיקון מכיל את $E_s^2 \ge 0$ ואת $-1/C_{\mathrm{bath}} < 0$, ולכן הוא שלילי לכל אנרגיה $E_s$ שונה מאפס.
+          - text: >-
+              אפס בסדר שני; התיקון הראשון השונה מאפס מופיע רק בסדר שלישי ב-$E_s$.
+            feedback: >-
+              הנגזרת השנייה $\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}})$ שונה מאפס לכל קיבול חום סופי, ולכן האיבר מסדר שני הוא התיקון המוביל.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-11.1-3, OBJ-11.1-6]
+        prompt: >-
+          (1) פתחו את $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ עד סדר שני ב-$E_s$ וגזרו את $\dfrac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} = -\dfrac{1}{\kB T^2 C_{\mathrm{bath}}}$. (2) כתבו את $P_s$ עד סדר שני וצמצמו למקרה הפרטי של אמבט איינשטיין בתחום החלוקה השווה ($C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$) כדי לקבל $\delta\ln P_s = -E_s^2/(2 N_{\mathrm{bath}}(\kB T)^2)$. (3) נסחו את שתי ההנחות שמאחורי התפלגות בולצמן וזהו מה נשבר כאשר כל אחת מהן נכשלת. (4) בדקו את הגבולות $N_{\mathrm{bath}} \to \infty$ ב-$E_s/(\kB T)$ קבוע, ו-$E_s \sim \kB T\sqrt{2 N_{\mathrm{bath}}}$ (תוך הערכת תקרת האנרגיה עבור אמבט של מול אחד, $N_{\mathrm{bath}} \approx 6 \times 10^{23}$), וכן יחידות.
+        solution:
+          - kind: law
+            text: >-
+              הספירה המדויקת $P_s \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$, הגדרת הטמפרטורה ההפוכה $\beta = \partial(\ln\Omega_{\mathrm{bath}})/\partial U = 1/(\kB T)$, וקיבול החום בנפח קבוע $C_{\mathrm{bath}} = (\partial U/\partial T)_V$.
+          - kind: manipulation
+            text: >-
+              פיתוח טיילור סביב $U_{\mathrm{tot}}$: $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s) = \ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}}) - E_s \dfrac{\partial\ln\Omega_{\mathrm{bath}}}{\partial U} + \dfrac{E_s^2}{2}\dfrac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} + \cdots$. גזירת $\beta = (\kB T)^{-1}$ לפי $U$ בעזרת כלל השרשרת נותנת $\dfrac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} = \dfrac{\partial\beta}{\partial U} = \dfrac{\mathrm{d}\beta}{\mathrm{d}T}\dfrac{\partial T}{\partial U} = -\dfrac{1}{\kB T^2}\cdot\dfrac{1}{C_{\mathrm{bath}}}$. הצבה בפיתוח והעלאה במעריך נותנות $P_s \propto \exp\!\left[-\beta E_s - \dfrac{E_s^2}{2\kB T^2 C_{\mathrm{bath}}}\right]$. בתחום החלוקה השווה של אמבט איינשטיין ($C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$), מתקיים $\kB T^2 C_{\mathrm{bath}} = N_{\mathrm{bath}}(\kB T)^2$.
+          - kind: formula
+            text: >-
+              $\dfrac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} = -\dfrac{1}{\kB T^2 C_{\mathrm{bath}}} \qquad \delta\ln P_s = -\dfrac{E_s^2}{2\kB T^2 C_{\mathrm{bath}}} \;\xrightarrow{C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB}\; -\dfrac{E_s^2}{2 N_{\mathrm{bath}}(\kB T)^2}$
+          - kind: substitution
+            text: >-
+              שתי ההנחות של בולצמן הן (1) $E_s \ll U_{\mathrm{bath}}$, כך שהפיתוח סביב $U_{\mathrm{tot}}$ תקף (אם הנחה זו נכשלת, איברים מסדר גבוה בגודל יחסי $E_s/U_{\mathrm{bath}}$ והקיטוע $E_s \le U_{\mathrm{tot}}$ מעוותים את הזנב), ו-(2) $E_s^2/(2\kB T^2 C_{\mathrm{bath}}) \ll 1$, כך שעקמומיות האמבט זניחה (אם הנחה זו נכשלת, $P_s \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ נשארת מדויקת אך מתעקמת כלפי מטה מתחת ל-$e^{-\beta E_s}$). עבור אמבט של מול אחד ($N_{\mathrm{bath}} \approx 6.02 \times 10^{23}$), התיקון מגיע לסדר גודל של אחד רק כאשר $E_s \sim \kB T\sqrt{2 N_{\mathrm{bath}}} \approx 1.1 \times 10^{12}\,\kB T$.
+          - kind: limit
+            text: >-
+              גבול $N_{\mathrm{bath}} \to \infty$ בטמפרטורה $T$ קבועה וב-$E_s$ קבועה: $\delta\ln P_s \propto 1/N_{\mathrm{bath}} \to 0$, כך שההתפלגות השולית המדויקת מתכנסת בצורה חלקה להתפלגות בולצמן הטהורה $e^{-\beta E_s}/Z$ בקצב התכנסות $1/N_{\mathrm{bath}}$. גבול $E_s \to 0$: התיקון מתאפס ריבועית כמו $E_s^2$, ומשאיר את השיפוע באנרגיות נמוכות $-\beta$ ללא פגע. גבול $E_s \sim \kB T\sqrt{2 N_{\mathrm{bath}}}$: $|\delta\ln P_s| \sim 1$, מה שמסמן את הגבול החד שבו קירוב האמבט האינסופי קורס.
+          - kind: units
+            text: >-
+              $[E_s^2] = \mathrm{J^2}$, $[\kB T] = \mathrm{J}$, $[C_{\mathrm{bath}}] = \mathrm{J\,K^{-1}}$, ולכן $[\kB T^2 C_{\mathrm{bath}}] = (\mathrm{J\,K^{-1}})(\mathrm{K^2})(\mathrm{J\,K^{-1}}) = \mathrm{J^2}$ ו-$\delta\ln P_s$ חסר ממדים, כפי שמתחייב מלוגריתם.
+          - kind: result
+            text: >-
+              $\partial^2(\ln\Omega_{\mathrm{bath}})/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}})$ ו-$\delta\ln P_s = -E_s^2/(2 N_{\mathrm{bath}}(\kB T)^2)$, מה שמוכיח ששגיאת האמבט האינסופי דועכת כמו $1/N_{\mathrm{bath}}$ ונשארת זניחה עד $E_s \sim 10^{12}\,\kB T$ עבור אמבט מאקרוסקופי.
+        rubric:
+          - text: >-
+              פיתוח $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ עד סדר שני וגזירת $\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}})$ בעזרת כלל השרשרת.
+            weight: 4
+          - text: >-
+              קבלת $\delta\ln P_s = -E_s^2/(2 N_{\mathrm{bath}}(\kB T)^2)$ עבור אמבט איינשטיין בתחום החלוקה השווה וקישורו להתכנסות $1/N_{\mathrm{bath}}$.
+            weight: 3
+          - text: >-
+              ניסוח נקי של שתי ההנחות של בולצמן והסבר מה נשבר כשכל אחת מהן נכשלת.
+            weight: 3
+          - text: >-
+              בדיקת גבולות ($N_{\mathrm{bath}} \to \infty$, $E_s \to 0$, ותקרת מול אחד $\sim 10^{12}\,\kB T$) ואימות יחידות חסרות ממדים.
+            weight: 3
+
+  - id: Q-11-bagrut-3
+    type: bagrut
+    title: >-
+      פרמגנט ספין-⁦1/2⁩ בשדה מגנטי
+    prompt: >-
+      מומנט מגנטי של אלקטרון, $\mu = 9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}}$, בשדה מגנטי חיצוני $B$ מצביע או בכיוון השדה (אנרגיה $-\mu B$) או בכיוון ההפוך לו (אנרגיה $+\mu B$). גביש מכיל $N$ מומנטים בלתי תלויים כאלה בשיווי משקל תרמי עם אמבט בטמפרטורה $T$ ($\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-7, OBJ-11.1-8]
+        prompt: >-
+          בשדה $B = 1.00\,\mathrm{T}$ בטמפרטורת החדר $T = 300\,\mathrm{K}$, חשבו את היחס חסר הממדים בין האנרגיה המגנטית לתרמית $\dfrac{\mu B}{\kB T}$ ביחידות של $10^{-3}$ (לדוגמה, הזינו `2.24` עבור $2.24 \times 10^{-3}$).
+        answer: 2.24
+        unit: '10^-3'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\dfrac{\mu B}{\kB T} = \dfrac{(9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}})(1.00\,\mathrm{T})}{(1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}})(300\,\mathrm{K})} = 2.239 \times 10^{-3}$. הערבול התרמי גובר על אנרגיית היישור ב-$1\,\mathrm{T}$ פי $450$, ומשאיר רק $50.11\%$ מהמומנטים מיושרים.
+        wrongFeedback: >-
+          חשבו $\mu B / (\kB T)$ עם $\mu = 9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}}$, $B = 1.00\,\mathrm{T}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ ו-$T = 300\,\mathrm{K}$, ובטאו ביחידות של $10^{-3}$.
+        commonWrong:
+          - value: 4.48
+            feedback: >-
+              זהו פער האנרגיה המלא $\Delta/(\kB T) = 2\mu B/(\kB T) = 4.48 \times 10^{-3}$; השאלה ביקשה את $\mu B/(\kB T) = 2.24 \times 10^{-3}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-7, OBJ-11.1-8]
+        prompt: >-
+          מקררים כעת את הגביש לטמפרטורה $T = 1.00\,\mathrm{K}$ באותו שדה $B = 1.00\,\mathrm{T}$ (כך ש-$\mu B/(\kB T) = 0.6717$ ו-$\Delta/(\kB T) = 2\mu B/(\kB T) = 1.343$). חשבו את השבר $p_\uparrow$ של המומנטים המיושרים **עם** השדה.
+        answer: 0.793
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $p_\uparrow = \dfrac{e^{\mu B/(\kB T)}}{e^{\mu B/(\kB T)} + e^{-\mu B/(\kB T)}} = \dfrac{1}{1 + e^{-2\mu B/(\kB T)}} = \dfrac{1}{1 + e^{-1.3434}} = \dfrac{1}{1.2610} = 0.7931$. קירור ל-$1\,\mathrm{K}$ מיישר כמעט $80\%$ מהספינים.
+        wrongFeedback: >-
+          השתמשו ב-$p_\uparrow = \dfrac{1}{1 + e^{-\Delta/(\kB T)}}$ עם הפרש הרמות המלא $\Delta = 2\mu B$.
+        commonWrong:
+          - value: 0.662
+            feedback: >-
+              השתמשתם ב-$e^{-\mu B/(\kB T)}$ במקום ב-$e^{-2\mu B/(\kB T)}$. הפרש האנרגיה בין $+\mu B$ לבין $-\mu B$ הוא $\Delta = 2\mu B$, לא $\mu B$.
+          - value: 0.207
+            feedback: >-
+              זהו $p_\downarrow = 0.207$, השבר המצביע **נגד** השדה. למצב המיושר הנמוך באנרגיה מתקיים $p_\uparrow = 1 - 0.207 = 0.793$.
+          - value: 0.5
+            feedback: >-
+              אוכלוסיות שוות ($0.5$) מתקיימות רק כאשר $B = 0$ או $T \to \infty$; ב-$1\,\mathrm{K}$ וב-$1\,\mathrm{T}$, המצב המיושר הנמוך באנרגיה שולט ($0.793$).
+            misconception: MC-canonical-equal-probability
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-7]
+        prompt: >-
+          האם חימום הגביש בשדה קבוע $B > 0$ לטמפרטורה חיובית גבוהה כרצוננו $T$ יכול לגרום אי פעם ליותר מומנטים להצביע **נגד** השדה מאשר בכיוונו ($p_\downarrow > p_\uparrow$)?
+        choices:
+          - text: >-
+              לא: בכל $T > 0$, מתקיים $p_\downarrow / p_\uparrow = e^{-2\mu B/(\kB T)} < 1$, כך ש-$p_\downarrow$ שואפת ל-$1/2$ מלמטה ו-$M \to 0^+$ בלי להפוך סימן לעולם.
+            correct: true
+            feedback: >-
+              נכון. חימום מערבל את הספינים לעבר חלוקה של $50/50$, לעולם לא להיפוך. גביש שבו $p_\downarrow > p_\uparrow$ אינו יכול להיווצר על ידי חימום בשיווי משקל עם אף אמבט בעל טמפרטורה חיובית — לשם כך דרושה הכנה מחוץ לשיווי משקל (כגון היפוך שדה פתאומי), המתאימה לטמפרטורת ספין שלילית.
+          - text: >-
+              כן: ברגע ש-$\kB T \gg 2\mu B$, האנרגיה התרמית דוחפת את רוב המומנטים למצב העליון ($+\mu B$) כך ש-$p_\downarrow > p_\uparrow$.
+            feedback: >-
+              $T$ גדולה יותר רק מקטינה את המעריך $2\mu B/(\kB T)$ לעבר $0$, ומקרבת את $e^{-2\mu B/(\kB T)}$ אל $1$ מלמטה. הוא לעולם אינו עובר את $1$ באף $T$ חיובית.
+            misconception: MC-hot-inverts-two-level
+          - text: >-
+              כן: מעל טמפרטורת קירי המגנוט הופך סימן משום שהתנגשויות תרמיות מעדיפות אנטי-יישור.
+            feedback: >-
+              מומנטים אלה אינם מקיימים אינטראקציה זה עם זה (אין מעבר פאזה פרומגנטי של קירי), ואפילו במגנטים עם אינטראקציה חימום הורס יישור לעבר $M = 0$, במקום להפוך אותו נגד השדה.
+          - text: >-
+              לא, משום ש-$p_\uparrow$ נשארת קרובה ל-$1$ בכל הטמפרטורות ברגע שהשדה מופעל.
+            feedback: >-
+              ב-$300\,\mathrm{K}$ בשדה של $1\,\mathrm{T}$, כבר מתקיים $p_\uparrow = 0.5011$ — קרוב מאוד ל-$1/2$. חימום הורס יישור בקלות, הוא פשוט אינו יכול לחצות מעבר ל-$1/2$ כדי להפוך את האוכלוסיות.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-11.1-7, OBJ-11.1-8]
+        prompt: >-
+          (1) טפלו במומנט יחיד כמערכת דו-רמתית עם אנרגיות $-\mu B$ ו-$+\mu B$ (פער $\Delta = 2\mu B$). כתבו את פונקציית החלוקה שלו $Z$ ואת האכלוסים $p_\uparrow, p_\downarrow$, וגזרו את המגנוט הכולל של הגביש $M = N\mu\tanh\!\left(\dfrac{\mu B}{\kB T}\right)$. (2) פתחו עבור $\mu B \ll \kB T$ כדי לגזור את חוק קירי $M \propto B/T$ וזהו את קבוע הפרופורציה. (3) חשבו את היישור היחסי $M/(N\mu)$ ואת השבר המיושר $p_\uparrow$ בשדה $B = 1.00\,\mathrm{T}$ הן עבור $T = 300\,\mathrm{K}$ והן עבור $T = 1.00\,\mathrm{K}$. (4) בדקו את שני הגבולות $\mu B \ll \kB T$ ו-$\mu B \gg \kB T$, וכן יחידות.
+        solution:
+          - kind: law
+            text: >-
+              התפלגות קנונית $P_s = e^{-\beta E_s}/Z$ עם $\beta = 1/(\kB T)$, אנרגיות $E_\uparrow = -\mu B$, $E_\downarrow = +\mu B$, ומומנט מגנטי ממוצע $\langle m \rangle = \mu p_\uparrow - \mu p_\downarrow$, מה שנותן $M = N\langle m \rangle$ עבור $N$ מומנטים בלתי תלויים.
+          - kind: manipulation
+            text: >-
+              נסמן $x = \mu B/(\kB T)$. פונקציית החלוקה היא $Z = e^{x} + e^{-x} = 2\cosh x$, מה שנותן $p_\uparrow = e^{x}/(e^{x} + e^{-x})$ ו-$p_\downarrow = e^{-x}/(e^{x} + e^{-x})$. חיסור נותן $\langle m \rangle = \mu(p_\uparrow - p_\downarrow) = \mu\dfrac{e^{x} - e^{-x}}{e^{x} + e^{-x}} = \mu\tanh x$, ולכן $M = N\mu\tanh x$. כמו כן $p_\uparrow = \tfrac{1}{2}(1 + \tanh x) = 1/(1 + e^{-2x})$. עבור $x \ll 1$, מתקיים $\tanh x = x - \tfrac{1}{3}x^3 + \cdots \approx x$, מה שנותן את חוק קירי $M \approx \dfrac{N\mu^2 B}{\kB T}$.
+          - kind: formula
+            text: >-
+              $Z = 2\cosh\!\left(\dfrac{\mu B}{\kB T}\right) \qquad M = N\mu\tanh\!\left(\dfrac{\mu B}{\kB T}\right) \;\xrightarrow{\mu B \ll \kB T}\; \dfrac{N\mu^2}{\kB}\,\dfrac{B}{T}$
+          - kind: substitution
+            text: >-
+              ב-$B = 1.00\,\mathrm{T}$ ו-$T = 300\,\mathrm{K}$: $x = 2.239 \times 10^{-3} \ll 1$, ולכן $M/(N\mu) = \tanh(2.239 \times 10^{-3}) = 2.239 \times 10^{-3}$ (חוק קירי מדויק בדיוק טוב מ-$2 \times 10^{-6}$) ו-$p_\uparrow = \tfrac{1}{2}(1 + 2.239 \times 10^{-3}) = 0.5011$. ב-$B = 1.00\,\mathrm{T}$ ו-$T = 1.00\,\mathrm{K}$: $x = 0.6717$, ולכן $M/(N\mu) = \tanh(0.6717) = 0.5861$ ו-$p_\uparrow = \tfrac{1}{2}(1 + 0.5861) = 0.7931$ (כאן הקירוב הליניארי של קירי $0.672$ מעריך ביתר ב-$15\%$ משום שהחלה רוויה).
+          - kind: limit
+            text: >-
+              גבול חם / שדה חלש $\mu B \ll \kB T$ ($x \to 0$): $\tanh x \to x$, ומשוחזר חוק קירי $M \approx (N\mu^2/\kB)(B/T) \to 0^+$ ו-$p_\uparrow, p_\downarrow \to 1/2$ (ללא היפוך באף $T$ חיובית). גבול קר / שדה חזק $\mu B \gg \kB T$ ($x \to \infty$): $\tanh x \to 1$, כך ש-$p_\uparrow \to 1$, $p_\downarrow \to 0$, והגביש מגיע לרוויה מגנטית מלאה $M \to N\mu$ (כל מומנט מיושר עם $B$).
+          - kind: units
+            text: >-
+              $[\mu B] = (\mathrm{J\,T^{-1}})(\mathrm{T}) = \mathrm{J}$ ו-$[\kB T] = \mathrm{J}$, כך ש-$x = \mu B/(\kB T)$ ו-$\tanh x$ חסרי ממדים; $[M] = [N\mu] = \mathrm{J\,T^{-1}}$ (או $\mathrm{A\,m^2}$), ובחוק קירי $[N\mu^2 B/(\kB T)] = (\mathrm{J^2\,T^{-2}})(\mathrm{T})/\mathrm{J} = \mathrm{J\,T^{-1}}$.
+          - kind: result
+            text: >-
+              $M = N\mu\tanh(\mu B/(\kB T))$, המצטמצם לחוק קירי $M \approx (N\mu^2/\kB)(B/T)$ עבור $\mu B \ll \kB T$; בשדה $B = 1.00\,\mathrm{T}$, מתקיים $p_\uparrow = 0.5011$ ב-$300\,\mathrm{K}$ ו-$0.7931$ ב-$1.00\,\mathrm{K}$, עם רוויה $M \to N\mu$ כאשר $T \to 0$ וללא היפוך באף $T > 0$.
+        rubric:
+          - text: >-
+              כתיבת $Z = 2\cosh(\mu B/(\kB T))$, $p_\uparrow$, $p_\downarrow$, וגזירה נקייה של $M = N\mu\tanh(\mu B/(\kB T))$.
+            weight: 4
+          - text: >-
+              גזירת חוק קירי $M \approx (N\mu^2/\kB)(B/T)$ עבור $\mu B \ll \kB T$ וזיהוי קבוע קירי $N\mu^2/\kB$.
+            weight: 3
+          - text: >-
+              חישוב מדויק של $M/(N\mu)$ ושל $p_\uparrow$ הן ב-$300\,\mathrm{K}$ ($0.5011$) והן ב-$1.00\,\mathrm{K}$ ($0.7931$).
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($\mu B \ll \kB T$ ורוויה $\mu B \gg \kB T$) ועקביות ממדית.
+            weight: 3
+
+  - id: Q-11-bagrut-4
+    type: bagrut
+    title: >-
+      האטמוספרה כגורם בולצמן
+    prompt: >-
+      באטמוספרה איזותרמית בטמפרטורה אחידה $T$, כל מולקולה בעלת מסה $m$ בגובה $h$ נושאת אנרגיית כובד פוטנציאלית $m g h$ ומחליפה אנרגיה עם שאר האטמוספרה הפועלת כאמבט חום. קחו $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, $R = 8.3143\,\mathrm{J\,mol^{-1}\,K^{-1}}$, $1\,\mathrm{u} = 1.6605 \times 10^{-27}\,\mathrm{kg}$, ו-$g = 9.807\,\mathrm{m\,s^{-2}}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-8]
+        prompt: >-
+          לאטמוספרת חנקן ($\mathrm{N_2}$, $m = 28.014\,\mathrm{u}$) איזותרמית בטמפרטורה $T = 288\,\mathrm{K}$ יש גובה סקאלה $H_{\mathrm{N_2}} = 8.72\,\mathrm{km}$. חשבו את גובה הסקאלה $H_{\mathrm{He}} = \dfrac{\kB T}{m_{\mathrm{He}} g}$ של הליום חד-אטומי ($m_{\mathrm{He}} = 4.0026\,\mathrm{u} = 6.646 \times 10^{-27}\,\mathrm{kg}$) באותה טמפרטורה $T = 288\,\mathrm{K}$, בקילומטרים.
+        answer: 61.0
+        unit: km
+        tolerance: 0.02
+        correctFeedback: >-
+          $H_{\mathrm{He}} = \dfrac{(1.3806 \times 10^{-23})(288)}{(6.6465 \times 10^{-27})(9.807)} = 61.0\,\mathrm{km}$ — גדול פי שבעה מ-$8.72\,\mathrm{km}$ של החנקן, משום ש-$m_{\mathrm{N_2}}/m_{\mathrm{He}} = 28.014/4.0026 = 7.00$.
+        wrongFeedback: >-
+          חשבו $H_{\mathrm{He}} = \kB T/(m_{\mathrm{He}} g)$ במטרים והמירו לקילומטרים (או הכפילו את $H_{\mathrm{N_2}} = 8.72\,\mathrm{km}$ ב-$m_{\mathrm{N_2}}/m_{\mathrm{He}} = 7.00$).
+        commonWrong:
+          - value: 8.72
+            feedback: >-
+              זהו גובה הסקאלה של החנקן. ההליום קל פי $7$ מ-$\mathrm{N_2}$, ולכן גובה הסקאלה שלו גדול פי $7$ ($61.0\,\mathrm{km}$).
+          - value: 30.5
+            feedback: >-
+              הליום הוא חד-אטומי ($\mathrm{He}$, $4.00\,\mathrm{u}$), לא דו-אטומי ($\mathrm{He_2}$), ולכן $H_{\mathrm{He}} = 61.0\,\mathrm{km}$.
+          - value: 61000
+            feedback: >-
+              השארתם את התשובה במטרים ($61000\,\mathrm{m}$); חלקו ב-$1000$ כדי לבטא אותה בקילומטרים ($61.0\,\mathrm{km}$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-8]
+        prompt: >-
+          באטמוספרה התקנית הבינלאומית (⁦ISO 2533⁩), הסטרטוספרה התחתונה בין $h_1 = 11.0\,\mathrm{km}$ לבין $h_2 = 20.0\,\mathrm{km}$ היא איזותרמית בטמפרטורה $T = 216.65\,\mathrm{K}$, והלחץ יורד מ-$P_1 = 22.632\,\mathrm{kPa}$ ל-$P_2 = 5.475\,\mathrm{kPa}$. מתוך נתונים אלה, מצאו את גובה הסקאלה $H$ של הסטרטוספרה, בקילומטרים.
+        answer: 6.34
+        unit: km
+        tolerance: 0.02
+        correctFeedback: >-
+          מתוך $P_2/P_1 = e^{-(h_2 - h_1)/H}$, מתקיים $H = \dfrac{h_2 - h_1}{\ln(P_1/P_2)} = \dfrac{9.00\,\mathrm{km}}{\ln(22.632/5.475)} = \dfrac{9.00\,\mathrm{km}}{1.4192} = 6.34\,\mathrm{km}$.
+        wrongFeedback: >-
+          קחו את הלוגריתם הטבעי של $P_2/P_1 = e^{-(h_2 - h_1)/H}$ ופתרו עבור $H = (h_2 - h_1)/\ln(P_1/P_2)$.
+        commonWrong:
+          - value: 14.6
+            feedback: >-
+              השתמשתם בלוגריתם בבסיס $10$ ($\log_{10}$) במקום בלוגריתם טבעי ($\ln$). מאחר שהחוק הברומטרי הוא בבסיס $e$, יש להשתמש ב-$\ln(22.632/5.475) = 1.419$, הנותן $H = 6.34\,\mathrm{km}$.
+          - value: 8.72
+            feedback: >-
+              $8.72\,\mathrm{km}$ הוא גובה הסקאלה בטמפרטורת פני הים $288\,\mathrm{K}$. בסטרטוספרה הקרה יותר ($216.65\,\mathrm{K}$), האוויר מידלדל מהר יותר ו-$H = 6.34\,\mathrm{km}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-8]
+        prompt: >-
+          כאשר משרטטים את $\ln(P/P_0)$ כתלות בגובה $h$ עבור האטמוספרה התקנית ⁦ISO 2533⁩, הנקודות יוצרות קו ישר בין $11$ ל-$20\,\mathrm{km}$ אך מתעקמות קלות כלפי מטה בין $0$ ל-$11\,\mathrm{km}$. מדוע הקטע שבין $0$ ל-$11\,\mathrm{km}$ עקום?
+        choices:
+          - text: >-
+              משום שהטמפרטורה יורדת בעקביות מ-$288.15\,\mathrm{K}$ בגובה פני הים ל-$216.65\,\mathrm{K}$ בגובה $11\,\mathrm{km}$, מה שמקטין את גובה הסקאלה המקומי $H(h) = \kB T(h)/(m g)$ ומחריף את השיפוע $-1/H(h)$ עם הגובה.
+            correct: true
+            feedback: >-
+              נכון. גורם בולצמן לא נכשל — רק ההנחה **האיזותרמית** נכשלת בטרופוספרה. טמפרטורה נמוכה יותר בגובה מקטינה את $H$, ומעקמת את $\ln P$ כלפי מטה עד ש-$T$ מתייצבת על $216.65\,\mathrm{K}$ מעל $11\,\mathrm{km}$.
+          - text: >-
+              משום שתאוצת הכובד $g$ גדלה במהירות בין $0$ ל-$11\,\mathrm{km}$, מה שהופך את המעריך לתלול יותר.
+            feedback: >-
+              הכובד למעשה **קטן** במעט עם הגובה (ב-$0.3\%$ בלבד לאורך $11\,\mathrm{km}$); הירידה של $25\%$ בטמפרטורה היא שמעקמת את העקומה.
+          - text: >-
+              משום שהאטמוספרה בין $0$ ל-$11\,\mathrm{km}$ קטנה מדי מכדי לשמש כאמבט חום קנוני.
+            feedback: >-
+              כל סנטימטר מעוקב של טרופוספרה מכיל $\sim 10^{19}$ מולקולות, הרבה מעבר לגודל האמבט הנדרש לשיווי משקל קנוני; העקמומיות נובעת אך ורק ממפל הטמפרטורה האנכי.
+          - text: >-
+              משום שהחנקן והחמצן נפרדים לחלוטין מתחת ל-$11\,\mathrm{km}$, ומשנים את המסה המולקולרית הממוצעת ב-$30\%$.
+            feedback: >-
+              ערבול טורבולנטי שומר על המסה המולרית הממוצעת של אוויר יבש קבועה כמעט לחלוטין ($28.96\,\mathrm{g\,mol^{-1}}$) בכל $80\,\mathrm{km}$ התחתונים; העקמומיות מתחת ל-$11\,\mathrm{km}$ נובעת מירידת הטמפרטורה.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-11.1-8]
+        prompt: >-
+          (1) גזרו את הנוסחה הברומטרית $P(h) = P(0)\,e^{-mgh/(\kB T)}$ מתוך גורם בולצמן עבור מולקולה אחת באטמוספרה איזותרמית בטמפרטורה $T$. (2) גזרו בדיוק את אותה נוסחה משיווי משקל הידרוסטטי מאקרוסקופי $\mathrm{d}P/\mathrm{d}h = -\rho g$ וממשוואת הגז האידיאלי, וציינו מה מראה ההתאמה ביניהן. (3) בעזרת ההתאמה מהסטרטוספרה בסעיף ב ($H = 6.34\,\mathrm{km}$ ב-$T = 216.65\,\mathrm{K}$), חשבו את המסה המולרית הממוצעת $M$ של אוויר יבש ביחידות $\mathrm{g\,mol^{-1}}$, והסבירו פיזיקלית מדוע הליום ($H_{\mathrm{He}} = 61.0\,\mathrm{km}$) נדיר ליד פני הים אך מועשר בגבהים גבוהים מאוד. (4) בדקו את הגבולות $h \ll H$, $T \to 0$, ו-$m \to 0$ (או $T \to \infty$), וכן יחידות.
+        solution:
+          - kind: law
+            text: >-
+              הדרך המיקרוסקופית: גורם בולצמן הקנוני $n(h) \propto e^{-E(h)/(\kB T)}$ עם $E(h) = m g h$ ולחץ הגז האידיאלי $P(h) = n(h)\kB T$. הדרך המאקרוסקופית: שיווי משקל הידרוסטטי $\mathrm{d}P/\mathrm{d}h = -\rho g$ עם $\rho = m n$ ו-$P = n\kB T = (\rho/m)\kB T$.
+          - kind: manipulation
+            text: >-
+              מיקרוסקופית, בטמפרטורה $T$ קבועה, $P(h)/P(0) = n(h)/n(0) = e^{-m g h/(\kB T)} = e^{-h/H}$ עם $H = \kB T/(m g) = RT/(Mg)$. מאקרוסקופית, הצבת $\rho = m P/(\kB T)$ בתוך $\mathrm{d}P/\mathrm{d}h = -\rho g$ נותנת $\mathrm{d}P/P = -[m g/(\kB T)]\,\mathrm{d}h$. אינטגרציה מ-$h = 0$ עד $h$ נותנת $\ln[P(h)/P(0)] = -m g h/(\kB T)$, כלומר $P(h) = P(0)\,e^{-h/H}$ — תוצאה זהה לחלוטין לתוצאת הספירה. ההתאמה ביניהן מראה שספירה סטטיסטית של מיקרו-מצבים ומכניקת זורמים מאקרוסקופית הן שני תיאורים עקביים של אותו שיווי משקל.
+          - kind: formula
+            text: >-
+              $P(h) = P(0)\,e^{-h/H} \qquad H = \dfrac{\kB T}{m g} = \dfrac{RT}{M g} \qquad M = \dfrac{RT}{g H}$
+          - kind: substitution
+            text: >-
+              מן הסטרטוספרה של ⁦ISO 2533⁩ ($T = 216.65\,\mathrm{K}$, $H = 6.342\,\mathrm{km}$): $M = \dfrac{(8.3143\,\mathrm{J\,mol^{-1}\,K^{-1}})(216.65\,\mathrm{K})}{(9.80665\,\mathrm{m\,s^{-2}})(6342\,\mathrm{m})} = 0.02896\,\mathrm{kg\,mol^{-1}} = 28.96\,\mathrm{g\,mol^{-1}}$, בהתאמה לאוויר יבש (כ-$78\%\,\mathrm{N_2}$ ב-$28.0$, $21\%\,\mathrm{O_2}$ ב-$32.0$, $1\%\,\mathrm{Ar}$ ב-$40.0$). משום שגובה הסקאלה של הליום ($61.0\,\mathrm{km}$) גדול פי $7$ מזה של חנקן ($8.72\,\mathrm{km}$), הצפיפות שלו יורדת לאט בהרבה עם הגובה; מעל שכבת הערבול הטורבולנטי, גזים קלים נעשים מועשרים באופן יחסי — ובאטמוספרה העליונה המהירות התרמית הגבוהה של ההליום ($\sqrt{3\kB T/m}$) מאפשרת לו להימלט מכוח הכובד של כדור הארץ לגמרי, וזו הסיבה שמעט מאוד הליום נותר ליד פני הים.
+          - kind: limit
+            text: >-
+              גבול גובה קטן $h \ll H$: $e^{-h/H} \approx 1 - h/H$, ולכן $P(h) \approx P(0) - [P(0)/H]h = P(0) - \rho_0 g h$, מה שמשחזר את הנוסחה ההידרוסטטית בצפיפות קבועה לשכבה רדודה. גבול קר $T \to 0$ (או מולקולות כבדות $m \to \infty$): $H \to 0$, והגז קורס לשכבה דקה לאין שיעור על הקרקע. גבול חם / מסה אפסית $T \to \infty$ או $m \to 0$: $H \to \infty$, כך שהכובד נעשה זניח ביחס לאנרגיה התרמית והצפיפות נעשית אחידה עם הגובה.
+          - kind: units
+            text: >-
+              $[H] = [\kB T/(m g)] = \mathrm{J}/(\mathrm{kg\cdot m\,s^{-2}}) = (\mathrm{kg\,m^2\,s^{-2}})/(\mathrm{kg\,m\,s^{-2}}) = \mathrm{m}$; $[M] = [RT/(gH)] = (\mathrm{J\,mol^{-1}})/(\mathrm{m^2\,s^{-2}}) = \mathrm{kg\,mol^{-1}}$.
+          - kind: result
+            text: >-
+              הן גורם בולצמן והן שיווי המשקל ההידרוסטטי נותנים $P(h) = P(0)\,e^{-h/H}$ עם $H = \kB T/(m g)$; ההתאמה מהסטרטוספרה משחזרת את המסה המולרית של אוויר יבש $M = 28.96\,\mathrm{g\,mol^{-1}}$, וכל שלושת הגבולות הפיזיקליים ($h \ll H$, $T \to 0$, $m \to 0$) מתקיימים בצורה נקייה.
+        rubric:
+          - text: >-
+              גזירה נקייה של $P(h) = P(0)\,e^{-mgh/(\kB T)}$ מגורם בולצמן וזיהוי $H = \kB T/(m g)$.
+            weight: 3
+          - text: >-
+              גזירת התוצאה הזהה מתוך $\mathrm{d}P/\mathrm{d}h = -\rho g$ ו-$P = (\rho/m)\kB T$, ופירוש המשמעות של ההתאמה.
+            weight: 3
+          - text: >-
+              חישוב המסה המולרית של אוויר יבש $M = 28.96\,\mathrm{g\,mol^{-1}}$ מן ההתאמה בסטרטוספרה והסבר הנדירות של הליום ליד פני הים לעומת העשרתו בגובה רב.
+            weight: 4
+          - text: >-
+              בדיקת שלושת הגבולות ($h \ll H$, $T \to 0$, $m \to 0$ או $T \to \infty$) ועקביות ממדית.
+            weight: 3

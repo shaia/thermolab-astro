@@ -1,0 +1,142 @@
+# Misconceptions lesson 11.1 is built to catch. MC-canonical-equal-probability,
+# MC-temperature-of-system-alone, and MC-boltzmann-factor-dynamical are ThermoLab's
+# register entries for module 11 (assessment/misconceptions.yml). MC-hot-inverts-two-level,
+# MC-finite-bath-sqrt-n, and MC-degeneracy-ignored target the remaining recurring errors
+# in the module's quizzes and worked examples.
+- id: MC-canonical-equal-probability
+  title:
+    en: Every microstate is equally probable in the canonical ensemble
+    he: כל מיקרו-מצב שווה הסתברות בצבר הקנוני
+  belief:
+    en: Because the fundamental assumption says every microstate is equally likely, all states of a system in contact with a heat bath have equal probability.
+    he: מכיוון שהנחת היסוד קובעת שכל המיקרו-מצבים שווי הסתברות, לכל המצבים של מערכת במגע עם אמבט חום יש אותה הסתברות.
+  truth:
+    en: >-
+      Equal probability belongs to the isolated composite (system plus bath together). The small system is not
+      isolated: it trades energy with the bath, so each system microstate s is weighted by the number of bath
+      microstates it leaves room for, Ω_bath(U_tot − E_s) ∝ exp(−E_s/(k_B T)).
+    he: >-
+      הסתברות שווה שייכת למערכת המורכבת המבודדת (המערכת והאמבט יחד). המערכת הקטנה אינה מבודדת: היא מחליפה
+      אנרגיה עם האמבט, ולכן כל מיקרו-מצב ⁦s⁩ שלה משוקלל במספר המיקרו-מצבים של האמבט שהוא מותיר להם מקום,
+      ⁦Ω_bath(U_tot − E_s) ∝ exp(−E_s/(k_B T))⁩.
+  remedy:
+    lesson: '11.1'
+    anchor: joint-marginal
+    label:
+      en: Flat joint distribution, curved marginal
+      he: התפלגות משותפת שטוחה, התפלגות שולית עקומה
+
+- id: MC-temperature-of-system-alone
+  title:
+    en: Temperature belongs to the small system alone
+    he: הטמפרטורה שייכת למערכת הקטנה לבדה
+  belief:
+    en: Temperature is a property the small system brings on its own, or the bath's total energy alone sets the system's occupations regardless of bath size.
+    he: טמפרטורה היא תכונה שהמערכת הקטנה מביאה מעצמה, או שסך האנרגיה של האמבט לבדו קובע את האכלוסים בלי תלות בגודל האמבט.
+  truth:
+    en: >-
+      The inverse temperature β = ∂(ln Ω_bath)/∂U = 1/(k_B T) belongs to the bath and is inherited by whatever
+      touches it. Three baths holding the exact same 100 quanta across 25, 100, and 400 oscillators have
+      temperatures 338, 106, and 45 K and produce completely different excited occupations (0.446, 0.334, 0.167).
+    he: >-
+      הטמפרטורה ההפוכה ⁦β = ∂(ln Ω_bath)/∂U = 1/(k_B T)⁩ שייכת לאמבט וכל מערכת הנוגעת בו יורשת אותה.
+      שלושה אמבטים המחזיקים בדיוק אותם 100 קוונטים על פני 25, 100 ו-400 מתנדים הם בעלי טמפרטורות 338, 106
+      ו-⁦45 K⁩ ומניבים אכלוסי מצב מעורר שונים לגמרי (0.446, 0.334 ו-0.167).
+  remedy:
+    lesson: '11.1'
+    anchor: same-energy-baths
+    label:
+      en: Three baths with the same energy but different temperatures
+      he: שלושה אמבטים באותה אנרגיה ובטמפרטורות שונות
+
+- id: MC-boltzmann-factor-dynamical
+  title:
+    en: The Boltzmann factor comes from collisions
+    he: גורם בולצמן נובע מהתנגשויות
+  belief:
+    en: The exponential factor exp(−E_s/(k_B T)) is a dynamical consequence of frequent collisions shuffling energy between system and bath.
+    he: הגורם המעריכי ⁦exp(−E_s/(k_B T))⁩ הוא תוצאה דינמית של התנגשויות תכופות המערבבות אנרגיה בין המערכת לאמבט.
+  truth:
+    en: >-
+      The derivation of the Boltzmann factor uses no collisions, no rates, and no time. Pure static counting of
+      equally weighted joint microstates already yields P(s) = Ω_bath(U_tot − E_s)/Ω_tot ≈ exp(−β E_s)/Z; collisions
+      are only one physical mechanism by which matter explores its joint microstates.
+    he: >-
+      הגזירה של גורם בולצמן אינה משתמשת בהתנגשויות, בקצבים או בזמן. ספירה סטטית טהורה של מיקרו-מצבים משותפים
+      שווי הסתברות כבר מניבה ⁦P(s) = Ω_bath(U_tot − E_s)/Ω_tot ≈ exp(−β E_s)/Z⁩; התנגשויות הן רק מנגנון פיזיקלי אחד
+      שדרכו החומר סורק את המיקרו-מצבים המשותפים שלו.
+  remedy:
+    lesson: '11.1'
+    anchor: no-dynamics
+    label:
+      en: Why the Boltzmann factor needs no dynamics
+      he: מדוע גורם בולצמן אינו זקוק לדינמיקה
+
+- id: MC-hot-inverts-two-level
+  title:
+    en: Heating puts most two-level systems in the excited state
+    he: חימום מעביר את רוב המערכות הדו-רמתיות למצב המעורר
+  belief:
+    en: Raising the bath temperature high enough drives the excited-state occupation of a two-level system toward 1.
+    he: העלאת טמפרטורת האמבט גבוה מספיק מביאה את אכלוס המצב המעורר של מערכת דו-רמתית לעבר 1.
+  truth:
+    en: >-
+      For every positive temperature, p_1/p_0 = exp(−Δ/(k_B T)) < 1, so p_1 = 1/(exp(Δ/(k_B T)) + 1) approaches
+      1/2 from below as T → ∞. Heating equalizes the two populations but never inverts them; no positive
+      temperature makes the upper state more populated than the lower.
+    he: >-
+      בכל טמפרטורה חיובית מתקיים ⁦p_1/p_0 = exp(−Δ/(k_B T)) < 1⁩, ולכן ⁦p_1 = 1/(exp(Δ/(k_B T)) + 1)⁩ שואף
+      אל ⁦1/2⁩ מלמטה כאשר ⁦T → ∞⁩. חימום משווה את שתי האוכלוסיות אך לעולם אינו הופך אותן; שום טמפרטורה חיובית
+      אינה מאכלסת את הרמה העליונה יותר מן התחתונה.
+  remedy:
+    lesson: '11.1'
+    anchor: two-level-limits
+    label:
+      en: Cold and hot limits of the two-level system
+      he: גבולות הקור והחום של המערכת הדו-רמתית
+
+- id: MC-finite-bath-sqrt-n
+  title:
+    en: Finite-bath error falls as N^(−1/2)
+    he: שגיאת האמבט הסופי דועכת כמו ⁦N^(−1/2)⁩
+  belief:
+    en: Like statistical fluctuations, the error of treating a finite bath as infinite shrinks as 1/√N_bath.
+    he: כמו פלוקטואציות סטטיסטיות, השגיאה שבהתייחסות לאמבט סופי כאל אינסופי דועכת כמו ⁦1/√N_bath⁩.
+  truth:
+    en: >-
+      The leading term dropped from ln Ω_bath(U_tot − E_s) is the curvature term −E_s²/(2 k_B T² C_bath).
+      Because C_bath is proportional to N_bath, the gap between the exact marginal and the Boltzmann distribution
+      falls as 1/N_bath: doubling the bath halves the gap (measured slope −1.004), not divides it by √2.
+    he: >-
+      האיבר המוביל המושמט מתוך ⁦ln Ω_bath(U_tot − E_s)⁩ הוא איבר העקמומיות ⁦−E_s²/(2 k_B T² C_bath)⁩.
+      מכיוון ש-⁦C_bath⁩ פרופורציונלי ל-⁦N_bath⁩, הפער בין ההתפלגות השולית המדויקת לבין התפלגות בולצמן דועך
+      כמו ⁦1/N_bath⁩: הכפלת האמבט חוצה את הפער (שיפוע נמדד ⁦−1.004⁩), ולא מחלקת אותו ב-⁦√2⁩.
+  remedy:
+    lesson: '11.1'
+    anchor: finite-bath-error
+    label:
+      en: How the finite-bath error scales as 1/N_bath
+      he: כיצד שגיאת האמבט הסופי דועכת כמו ⁦1/N_bath⁩
+
+- id: MC-degeneracy-ignored
+  title:
+    en: Level ratios depend only on energy, not degeneracy
+    he: יחסי רמות תלויים באנרגיה בלבד ולא בניוון
+  belief:
+    en: The population ratio of two energy levels is always exp(−ΔE/(k_B T)), regardless of how many microstates belong to each level.
+    he: יחס האוכלוסיות של שתי רמות אנרגיה הוא תמיד ⁦exp(−ΔE/(k_B T))⁩, בלי תלות במספר המיקרו-מצבים השייכים לכל רמה.
+  truth:
+    en: >-
+      The Boltzmann factor exp(−E_s/(k_B T)) weights each individual microstate. When energy level k holds g_k
+      distinct microstates, each pairs with the same bath multiplicity, so P_k = g_k exp(−E_k/(k_B T))/Z and the
+      level population ratio carries the degeneracy prefactor g_2/g_1 (such as 6/2 = 3 for sodium 3p/3s).
+    he: >-
+      גורם בולצמן ⁦exp(−E_s/(k_B T))⁩ משקלל כל מיקרו-מצב בודד. כאשר רמת אנרגיה ⁦k⁩ מכילה ⁦g_k⁩ מיקרו-מצבים
+      שונים, כל אחד מהם מוצמד לאותו ריבוי מצבים של האמבט, ולכן ⁦P_k = g_k exp(−E_k/(k_B T))/Z⁩ ויחס אוכלוסיות
+      הרמות נושא את מקדם הניוון ⁦g_2/g_1⁩ (כגון ⁦6/2 = 3⁩ עבור ⁦3p/3s⁩ בנתרן).
+  remedy:
+    lesson: '11.1'
+    anchor: degenerate-levels
+    label:
+      en: Degenerate levels and the g_k prefactor
+      he: רמות מנוונות ומקדם הניוון ⁦g_k⁩

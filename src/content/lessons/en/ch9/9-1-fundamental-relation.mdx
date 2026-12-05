@@ -1,0 +1,494 @@
+---
+lang: en
+id: '9.1'
+chapter: 9
+order: 1
+title: 'Why temperatures, not energies? The fundamental relation'
+subtitle: Every equilibrium property of a thermodynamic system lives inside one surface S(U, V, N); its slopes are the equations of state, its constrained maxima are equilibria, its extensivity forces Euler and Gibbs–Duhem, and its concavity is stability
+minutes: 130
+objectives:
+  - id: OBJ-9.1-1
+    text: State the entropy postulates (S is extensive and additive, increasing in U, concave, and maximised over unconstrained variables at equilibrium), classify them as model assumptions, and explain how both Clausius and Boltzmann entropies satisfy them.
+  - id: OBJ-9.1-2
+    text: Define temperature, pressure and chemical potential as slopes of the entropy surface — 1/T = (∂S/∂U)_{V,N}, P/T = (∂S/∂V)_{U,N}, −μ/T = (∂S/∂N)_{U,V} — and extract them numerically from a tabulated S(U, V, N).
+  - id: OBJ-9.1-3
+    text: Derive the equal-slope equilibrium conditions by maximising S_tot under U_A + U_B = const (and the volume and particle counterparts), predict flow directions from slope inequalities, and explain why temperatures equalise while energies generally do not.
+  - id: OBJ-9.1-4
+    text: Derive the Euler relation U = T S − P V + μ N from extensivity alone, and from it the Gibbs–Duhem relation S dT − V dP + N dμ = 0.
+  - id: OBJ-9.1-5
+    text: Connect concavity of S to stability — C_V ≥ 0 and κ_T ≥ 0 — and describe the runaway that a convex patch allows.
+  - id: OBJ-9.1-6
+    text: Compute entropy produced in thermal contact across a finite temperature difference, ΔS_tot = C_A ln(T_eq/T_A0) + C_B ln(T_eq/T_B0) > 0, and in free expansion, ΔS = N k_B ln(V_2/V_1), distinguishing entropy that flows from entropy that is produced.
+  - id: OBJ-9.1-7
+    text: Use the Einstein solid S(U, n) to predict the equilibrium energy partition between unequal solids, test it against the quantum-exchange simulation of lesson 1.1 with an exact entropy ledger, and state what the ledger’s rise does and does not prove.
+prerequisites: ['0.1', '1.1', '2.1', '4.1', '5.1']
+figures: [fig-9-1a, fig-9-1b]
+---
+
+import EntropyPartition from '~/sims/EntropyPartition.astro';
+import EntropyLedger from '~/sims/EntropyLedger.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-9-1a"
+  n="9.1a"
+  caption="Three views of the entropy surface, computed live from the ported fundamental-relation library. **Partition:** two Einstein solids (ratio $1{:}10$ by default, $n_A = 40$, $n_B = 400$, $Q = 1100$) sharing fixed total energy; the upper plot shows $(S_{\mathrm{tot}} - S_{\max})/\kB$ against $U_A/U_{\mathrm{tot}}$, and the lower plot shows the two dimensionless slopes $\varepsilon/(\kB T_A)$ and $\varepsilon/(\kB T_B)$ whose dotted gap closes directly beneath the single peak at $U_A/U_{\mathrm{tot}} = 1/11$. **Constraints:** $S_{\mathrm{tot}}(u_A, v_A)$ contours for a divided box of monatomic argon ($0.010\,\mathrm{mol}$ at $600\,\mathrm{K}$ in $0.5\,\mathrm{L}$ beside $0.020\,\mathrm{mol}$ at $300\,\mathrm{K}$ in $2.5\,\mathrm{L}$), stepping from locked to thermal ($T = 400\,\mathrm{K}$), movable ($P = 33.3\,\mathrm{kPa}$), and permeable ($\Delta S_{\mathrm{step}} = 0$). **Concavity:** chord test comparing a concave ideal gas ($C_V = +1.50\,N\kB$, stable) with a convex self-gravitating star ($C = -1.50\,N\kB$, unstable), both at positive temperature."
+  figure={EntropyPartition}
+  figureProps={{ view: 'partition', ratio: 10, shareA: 0.5 }}
+>
+
+<Hook title="Why temperatures, not energies?">
+
+Drop a hot pebble into a cold lake. A minute later the pebble sits at the lake's temperature, holding a tiny fraction of the energy — the lake holds almost all of it. Press two identical metal blocks together, one hot and one cold, and they finish at the same temperature *and* the same energy. Press a large block against a small one, and they again finish at the same temperature, with energies nowhere near equal.
+
+<LessonLink id="1.1">Lesson 1.1</LessonLink> watched energy quanta hop between two solids and recorded where the exchange stopped. What it never explained is *why it stopped there*. Nothing in the microscopic hop rule forbids energy from continuing past equal temperatures: quanta keep hopping both ways forever, every hop conserves energy exactly, and a state where the pebble holds half the lake's energy is just as legal as the state where the pebble settles.
+
+This lesson answers that question, and the answer turns out to be far larger than the question. There is one function of a system's state, its <Term id="entropy">entropy</Term> $S(U, V, N)$, called the <Term id="fundamental-relation">fundamental relation</Term>. Its *slopes* are <Term id="temperature">temperature</Term>, <Term id="pressure">pressure</Term>, and <Term id="chemical-potential">chemical potential</Term>. Its *constrained maximum* is the equilibrium state. Its *curvature* decides whether that equilibrium is stable. And the single property of being <Term id="extensive">extensive</Term> forces two exact identities tying every intensive variable together. Hand over $S(U, V, N)$, and everything equilibrium thermodynamics can say follows from it.
+
+</Hook>
+
+<Predict
+  id="pred-9-1"
+  prompt="A hot 2 kg copper block is pressed against a cold 0.2 kg copper block inside an insulated box. When they stop changing macroscopically, what is equal between them?"
+  choices={[
+    'Equal internal energies, because energy flows until both blocks hold the same share.',
+    'Equal temperatures, with the 2 kg block holding ten times the thermal energy of the 0.2 kg block.',
+    'Both equal temperatures and equal internal energies.',
+    'Neither: the larger block finishes hotter because it started with more energy.',
+  ]}
+  answer={1}
+>
+
+Commit to your answer before scrolling. Figure 9.1a tests a $1{:}10$ pair immediately, and the derivation below explains why slopes match while energies stay proportional to size.
+
+</Predict>
+
+<Explore title="Explore the entropy surface">
+
+<Step fig="fig-9-1a" set={{ view: 'partition', ratio: 10, shareA: 0.5 }} id="explore-partition">
+
+Figure 9.1a opens on two <Term id="einstein-solid">Einstein solids</Term> sharing $Q = 1100$ <Term id="energy-quantum">energy quanta</Term> across a heat-conducting wall, with solid B ten times larger than solid A ($n_A = 40$, $n_B = 400$). At the starting $50/50$ energy split ($U_A/U_{\mathrm{tot}} = 0.500$), solid A is blazing hot ($71.2\,\mathrm{K}$) while solid B is cold ($9.1\,\mathrm{K}$), and the total entropy sits $128.5\,\kB$ below its peak. Notice the dotted vertical gap between the two slopes $\varepsilon/(\kB T_A)$ and $\varepsilon/(\kB T_B)$ in the lower panel: as long as that gap is open, total entropy has not peaked.
+
+</Step>
+
+<Step fig="fig-9-1a" set={{ view: 'partition', ratio: 10, shareA: 0.091 }} id="explore-peak">
+
+Now slide $U_A/U_{\mathrm{tot}}$ down to $1/11 \approx 0.091$ (or click **Equilibrate**). The upper curve reaches its single summit ($\Delta S = 0.00\,\kB$), and directly underneath it the two slope curves cross so the slope gap closes to zero ($T_A = T_B = 14.9\,\mathrm{K}$). Switch the size ratio to $1{:}1$ and the peak moves to $0.500$: equal energies happen *only* when the two bodies happen to be identical.
+
+</Step>
+
+<Step fig="fig-9-1a" set={{ view: 'constraints', stage: 'locked' }} id="explore-constraints">
+
+Switch to the **Constraints** view: an insulated $3.0\,\mathrm{L}$ box of monatomic argon divided by an internal wall. Side A holds $0.010\,\mathrm{mol}$ in $0.5\,\mathrm{L}$ at $600\,\mathrm{K}$ ($P_A = 99.8\,\mathrm{kPa}$); side B holds $0.020\,\mathrm{mol}$ in $2.5\,\mathrm{L}$ at $300\,\mathrm{K}$ ($P_B = 20.0\,\mathrm{kPa}$). The colour map shows $S_{\mathrm{tot}}$ over energy share $u_A = U_A/U_{\mathrm{tot}}$ and volume share $v_A = V_A/V_{\mathrm{tot}}$. Click **Thermal**, **Movable**, and **Permeable** in order to watch <Term id="constraint-release">constraint release</Term> climb the contour map one wall property at a time.
+
+</Step>
+
+<Lab notebook="09-fundamental-relation" />
+
+</Explore>
+
+<Explain title="Postulates, slopes, and equilibrium" id="postulates-and-slopes">
+
+<Step fig="fig-9-1a" set={{ view: 'partition', ratio: 10, shareA: 0.5 }} id="postulates">
+
+**Four <Term id="entropy-postulates">entropy postulates</Term>** — classified explicitly as <LessonLink id="0.1" anchor="epistemic-labels">model assumptions</LessonLink> about macroscopic equilibrium states:
+
+1. **Additivity and extensivity.** The entropy of a composite of non-interacting subsystems is the sum $S = S_A + S_B$, and scaling every extensive variable by $\lambda > 0$ scales $S$ by $\lambda$: $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$ (<Term id="homogeneity-degree-one">homogeneity of degree one</Term>).
+2. **Monotonicity in energy.** At fixed $V$ and $N$, $S$ increases smoothly with internal energy $U$, so $(\partial S/\partial U)_{V,N} > 0$ (and $S(U, V, N)$ can be inverted to $U(S, V, N)$).
+3. **Concavity.** The surface $S(U, V, N)$ bends downward everywhere: the chord between any two equilibrium states lies on or below the surface.
+4. **Maximum at equilibrium.** When an internal wall releases a constraint inside an <Term id="isolated-system">isolated system</Term>, the unconstrained extensive variables settle at the values that maximise $S_{\mathrm{tot}}$ over all permitted partitions.
+
+Two independent constructions of entropy — Clausius's macroscopic integral $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$ from <LessonLink id="5.1" anchor="exactness">lesson 5.1</LessonLink> and Boltzmann's microscopic count $S = \kB \ln \Omega$ — both obey these four axioms in the macroscopic limit (multiplicities multiply for independent parts so their logarithms add, and the overwhelmingly sharp peak of $\Omega$ selects the maximum). This lesson asks what follows from the four postulates alone.
+
+**Intensive variables are slopes.** Expand the <Term id="total-differential">total differential</Term> of $S(U, V, N)$ and match it against the combined first-and-second-law identity $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, rearranged as $\mathrm{d}S = \frac{1}{T}\,\mathrm{d}U + \frac{P}{T}\,\mathrm{d}V - \frac{\mu}{T}\,\mathrm{d}N$:
+
+<Formula
+  tex="\frac{1}{T} = \left(\frac{\partial S}{\partial U}\right)_{V,N} \qquad \frac{P}{T} = \left(\frac{\partial S}{\partial V}\right)_{U,N} \qquad -\frac{\mu}{T} = \left(\frac{\partial S}{\partial N}\right)_{U,V}"
+  label="The three slopes of the entropy surface define temperature, pressure and chemical potential"
+/>
+
+Hand over any fundamental relation $S(U, V, N)$, even merely as a numerical table, and central differences along $U$, $V$, and $N$ extract every <Term id="equation-of-state">equation of state</Term> directly. Take the <Term id="sackur-tetrode">Sackur–Tetrode equation</Term> for a dilute monatomic classical ideal gas of atomic mass $m$:
+
+<Formula
+  tex="S(U, V, N) = N\kB\left[\ln\!\left(\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \frac{5}{2}\right]"
+  label="Sackur–Tetrode fundamental relation of a monatomic classical ideal gas"
+/>
+
+Differentiating with respect to $U$, $V$, and $N$ immediately yields all three equations of state without assuming any of them in advance: $(\partial S/\partial U)_{V,N} = \tfrac{3}{2}N\kB/U \implies U = \tfrac{3}{2}N\kB T$; $(\partial S/\partial V)_{U,N} = N\kB/V \implies PV = N\kB T$; and $(\partial S/\partial N)_{U,V} = -\mu/T \implies \mu = \kB T\ln(N\lambda^3/V)$, where $\lambda = h/\sqrt{2\pi m\kB T}$ is the thermal de Broglie wavelength. For one mole of argon at $298.15\,\mathrm{K}$ and $1\,\mathrm{bar}$, Sackur–Tetrode gives $S = 154.85\,\mathrm{J\,K^{-1}}$ (matching calorimetry's tabulated $154.8\,\mathrm{J\,K^{-1}}$), $\lambda = 16.0\,\mathrm{pm}$, and $\mu = -0.414\,\mathrm{eV} = -16.12\,\kB T$: large and negative because adding an atom to a dilute gas at fixed $U$ and $V$ creates many new microstates.
+
+</Step>
+
+<Step fig="fig-9-1a" set={{ view: 'partition', ratio: 10, shareA: 0.091 }} id="equal-slopes">
+
+**Why slopes equalise — and energies do not.** Put two systems A and B inside an isolated box with fixed total energy $U_{\mathrm{tot}} = U_A + U_B$ and make the internal wall conduct heat. By additivity and the maximum postulate, equilibrium sits where $\mathrm{d}S_{\mathrm{tot}} = 0$ under $\mathrm{d}U_B = -\mathrm{d}U_A$:
+
+<Formula
+  tex="\mathrm{d}S_{\mathrm{tot}} = \left[\left(\frac{\partial S_A}{\partial U_A}\right)_{V_A, N_A} - \left(\frac{\partial S_B}{\partial U_B}\right)_{V_B, N_B}\right]\mathrm{d}U_A = \left(\frac{1}{T_A} - \frac{1}{T_B}\right)\mathrm{d}U_A = 0 \implies T_A = T_B"
+  label="Thermal equilibrium matches the energy slopes 1/T_A = 1/T_B, not the energies U_A and U_B"
+/>
+
+Before equilibrium is reached, $\mathrm{d}S_{\mathrm{tot}} > 0$ requires $\mathrm{d}U_A$ to have the same sign as $1/T_A - 1/T_B$: energy flows *into* the steeper slope (the colder body) and *out of* the shallower slope (the hotter body). **Your prediction is now settled:** two unequal copper blocks ($2\,\mathrm{kg}$ vs $0.2\,\mathrm{kg}$) settle at the same temperature — equal *slopes* — leaving the $2\,\mathrm{kg}$ block with ten times the thermal energy. Two identical bodies happen to split energy $50/50$ solely by symmetry.
+
+For an <Term id="einstein-solid">Einstein solid</Term> of $n$ oscillators holding $q = U/\varepsilon$ quanta, applying <Term id="stirling-approximation">Stirling's approximation</Term> to $\Omega(q, n) = (q + n - 1)!/[q!(n - 1)!]$ gives the extensive fundamental relation
+
+<Formula
+  tex="S(U, n) = \kB\Big[(q + n)\ln(q + n) - q\ln q - n\ln n\Big] \qquad T = \frac{\varepsilon}{\kB\ln(1 + n\varepsilon/U)}"
+  label="Stirling-form fundamental relation and exact temperature of an Einstein solid (q = U/ε)"
+/>
+
+Equal slopes $1/T_A = 1/T_B$ give $q_A/n_A = q_B/n_B$: each oscillator holds the same mean number of quanta, so for $n_A : n_B = 1 : 10$ the peak sits at $U_A/U_{\mathrm{tot}} = 1/11$ regardless of starting temperatures. In the hot limit $q \gg n$, expanding $\ln(1 + n/q) = n/q - \tfrac{1}{2}(n/q)^2 + \cdots$ gives $T \approx (q/n + \tfrac{1}{2})\varepsilon/\kB$: <LessonLink id="1.1">lesson 1.1</LessonLink>'s linear map $T = (q/n)\varepsilon/\kB$ misses only a half-quantum offset.
+
+</Step>
+
+<Step fig="fig-9-1a" set={{ view: 'constraints', stage: 'thermal' }} id="constraint-thermal">
+
+**Releasing constraints in sequence.** Repeat the same variation when the wall can also slide ($\mathrm{d}V_B = -\mathrm{d}V_A$) or pass particles ($\mathrm{d}N_B = -\mathrm{d}N_A$):
+
+$$
+\mathrm{d}S_{\mathrm{tot}} = \left(\frac{1}{T_A} - \frac{1}{T_B}\right)\mathrm{d}U_A + \left(\frac{P_A}{T_A} - \frac{P_B}{T_B}\right)\mathrm{d}V_A - \left(\frac{\mu_A}{T_A} - \frac{\mu_B}{T_B}\right)\mathrm{d}N_A
+$$
+
+In figure 9.1a's **Constraints** view, making the argon box's rigid wall diathermal releases energy alone: the point moves horizontally from $(u_A, v_A) = (0.500, 0.167)$ to the equal-temperature ridge $(0.333, 0.167)$ where $T_A = T_B = 400.0\,\mathrm{K}$, producing $\Delta S_1 = +0.0212\,\mathrm{J\,K^{-1}}$. Pressures are still mismatched ($P_A = 66.5\,\mathrm{kPa}$ vs $P_B = 26.6\,\mathrm{kPa}$) because the wall is bolted down.
+
+</Step>
+
+<Step fig="fig-9-1a" set={{ view: 'constraints', stage: 'movable' }} id="constraint-movable">
+
+Now unbolt the diathermal wall so both energy and volume move (**Movable**). The system climbs along the $T_A = T_B$ ridge to the summit $(0.333, 0.333)$ where $V_A = 1.00\,\mathrm{L}$, $V_B = 2.00\,\mathrm{L}$, and $P_A = P_B = 33.3\,\mathrm{kPa}$, producing another $\Delta S_2 = +0.0205\,\mathrm{J\,K^{-1}}$ ($\Delta S_{\mathrm{tot}} = +0.0417\,\mathrm{J\,K^{-1}}$). Notice what our ported library *refuses* to do: unbolting the wall *without* letting it conduct heat. That is the famous <Term id="adiabatic-piston">adiabatic piston problem</Term> — static entropy maximisation has no unique solution when $\mathrm{d}Q = 0$ and the piston oscillates and damps, because the final temperatures depend on the piston's friction and dynamics, not just on $S(U, V, N)$.
+
+</Step>
+
+</Explain>
+
+<Explain title="Extensivity, curvature, and stability" id="euler-and-concavity">
+
+<Step fig="fig-9-1a" set={{ view: 'constraints', stage: 'permeable' }} id="gibbs-duhem">
+
+**Euler and Gibbs–Duhem from extensivity alone.** Click **Permeable** in figure 9.1a: punching holes in the wall after $T$ and $P$ already match moves nothing ($\Delta S_{\mathrm{step}} = 0.0000\,\mathrm{J\,K^{-1}}$). Why? Differentiate the extensivity identity $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$ with respect to $\lambda$ by the chain rule and set $\lambda = 1$:
+
+$$
+\left(\frac{\partial S}{\partial U}\right)_{V,N} U + \left(\frac{\partial S}{\partial V}\right)_{U,N} V + \left(\frac{\partial S}{\partial N}\right)_{U,V} N = S
+$$
+
+Substituting the three slopes and multiplying by $T$ gives the <Term id="euler-relation">Euler relation</Term>; taking its full differential $\mathrm{d}U = T\,\mathrm{d}S + S\,\mathrm{d}T - P\,\mathrm{d}V - V\,\mathrm{d}P + \mu\,\mathrm{d}N + N\,\mathrm{d}\mu$ and subtracting $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ leaves the <Term id="gibbs-duhem">Gibbs–Duhem relation</Term>:
+
+<Formula
+  tex="U = T S - P V + \mu N \qquad S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0"
+  label="The Euler relation and the Gibbs–Duhem relation, both forced solely by extensivity"
+/>
+
+Gibbs–Duhem proves that the three intensive variables $(T, P, \mu)$ of a one-component phase are *not* independent: $\mathrm{d}\mu = -(S/N)\,\mathrm{d}T + (V/N)\,\mathrm{d}P$ fixes $\mu$ as a function of $(T, P)$ alone, leaving only two independent intensive degrees of freedom (confirming <LessonLink id="2.1" anchor="postulate">lesson 2.1's state postulate</LessonLink>). Once sides A and B hold the same gas at equal $T$ and $P$, their chemical potentials $\mu(T, P)$ already match — so perforating the wall produces zero net particle flow. When two phases of one substance coexist (liquid and vapour), requiring equal $T$, $P$, and $\mu$ imposes one equation $\mu_{\mathrm{liq}}(T, P) = \mu_{\mathrm{vap}}(T, P)$ on two unknowns, confining coexistence to a 1D boiling curve; three phases leave zero freedom (a triple point). That counting is the <Term id="gibbs-phase-rule">Gibbs phase rule</Term>.
+
+</Step>
+
+<Step fig="fig-9-1a" set={{ view: 'concavity', regime: 'concave', split: 0.25 }} id="concavity-stable">
+
+**Concavity is stability.** Switch figure 9.1a to the **Concavity** view. Take two identical samples of a substance, each at energy $U$, and let a small fluctuation move energy $\delta$ from one to the other. Expanding $S(U + \delta) + S(U - \delta) - 2S(U) = (\partial^2 S/\partial U^2)_{V,N}\,\delta^2 + O(\delta^4)$ shows that the uniform state is a *maximum* of total entropy if and only if $(\partial^2 S/\partial U^2)_{V,N} \le 0$. Differentiating $1/T = (\partial S/\partial U)_{V,N}$ connects curvature directly to the <Term id="heat-capacity">heat capacity</Term> $C_V = (\partial U/\partial T)_{V,N}$, and the full $(U, V)$ Hessian connects joint concavity to the <Term id="isothermal-compressibility">isothermal compressibility</Term> $\kappa_T = -(1/V)(\partial V/\partial P)_{T,N}$:
+
+<Formula
+  tex="\left(\frac{\partial^2 S}{\partial U^2}\right)_{V,N} = -\frac{1}{T^2 C_V} \le 0 \implies C_V \ge 0 \qquad \kappa_T = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_{T,N} \ge 0"
+  label="Concavity of S forces thermal stability (C_V ≥ 0) and mechanical stability (κ_T ≥ 0)"
+/>
+
+On the concave ideal-gas curve ($C_V = +\tfrac{3}{2}N\kB$), the dashed chord connecting $U - \delta$ and $U + \delta$ sits *below* the curve ($\Delta S_{\mathrm{split}} \equiv \tfrac{1}{2}[S(U+\delta) + S(U-\delta)] - S(U) = -0.048\,N\kB$ per sample at $\delta = 0.25\,U$, half of the two-sample sum $-0.097\,N\kB$): any spontaneous energy split lowers total entropy and dies away. That is <Term id="thermal-stability">thermal stability</Term> (and likewise $\kappa_T \ge 0$ is <Term id="mechanical-stability">mechanical stability</Term>).
+
+</Step>
+
+<Step fig="fig-9-1a" set={{ view: 'concavity', regime: 'convex', split: 0.25 }} id="concavity-star">
+
+**What breaks when $S$ is convex: a star.** Switch **Concavity** to **Convex**. Notice carefully that the slope at the centre is still *positive* ($T > 0$): curving upward ($\partial^2 S/\partial U^2 > 0$) does *not* mean negative temperature — it means <Term id="negative-heat-capacity">negative heat capacity</Term> ($C_V < 0$)! Now the chord sits *above* the curve ($\Delta S_{\mathrm{split}} = +0.048\,N\kB$ per sample): splitting into a hotter half and a colder half *raises* total entropy, so any tiny fluctuation runs away without bound.
+
+Real stars do exactly this. By the <Term id="virial-theorem">virial theorem</Term>, a bound self-gravitating classical gas has negative total energy $U = -K = -\tfrac{3}{2}N\kB T$, modelled by $S(U, N) = -\tfrac{3}{2}N\kB\ln[-U/(N^3 E_0)]$ (whose $N^3$ scaling reflects the non-extensive long-range binding) and giving $C = \mathrm{d}U/\mathrm{d}T = -\tfrac{3}{2}N\kB < 0$. When a star radiates energy into cold space, it contracts and heats up! Why does a star escape the concavity postulate? Because long-range gravity scales $U$ nonlinearly with $N$, breaking extensivity: in our ported test suite, the star's Euler residual $|U - TS - \mu N|/|U|$ is not zero — it is $2.000$!
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-9-1b"
+  n="9.1b"
+  caption="The exact entropy ledger of <LessonLink id='1.1'>lesson 1.1</LessonLink>'s quantum-exchange simulation ($n_A = 300$ at $500\,\mathrm{K}$, $n_B = 100$ at $250\,\mathrm{K}$, $\varepsilon/\kB = 5\,\mathrm{K}$, $300\,000$ hops). Top: $T_A(t)$ and $T_B(t)$ converging to the dashed equilibrium temperature $T_{\mathrm{eq}} = 437.5\,\mathrm{K}$. Bottom: exact combinatorial $\Delta S(t)/\kB = \ln\Omega_A + \ln\Omega_B - \ln\Omega_0$ rising from $0$ and plateauing just under the exact integer-partition ceiling ($15.27\,\kB$), below the Stirling-surface prediction ($15.69\,\kB$) and the constant-$C$ contact formula ($15.90\,\kB$), with an inset zooming into the microscopic fluctuations on the plateau. The readouts report $T_{\mathrm{eq}}$, all three ceilings, the fraction of individual steps on which $S$ dipped ($\approx 17.9\%$), the largest single-step drop ($\approx 0.010\,\kB$), and the deepest drawdown below the running maximum ($\approx 0.093\,\kB$)."
+  figure={EntropyLedger}
+  figureProps={{ nA: 300, nB: 100, tA0: 500, tB0: 250, quantum: 5, steps: 300000, seed: 0 }}
+>
+
+<Explain title="Entropy flow, entropy production, and the exact ledger" id="production-and-ledger">
+
+<Step fig="fig-9-1b" set={{ nA: 300, nB: 100, tA0: 500, tB0: 250, quantum: 5, steps: 300000, seed: 0 }} id="flow-vs-gen">
+
+**Flow versus generation.** Every entropy change of a system splits into two distinct parts — <Term id="entropy-flow">entropy flow</Term> carried across the boundary with heat, and <Term id="entropy-generation">entropy generation</Term> created irreversibly inside:
+
+<Formula
+  tex="\Delta S = S_{\mathrm{flow}} + S_{\mathrm{gen}} \qquad S_{\mathrm{gen}} \ge 0"
+  label="Entropy balance: flow across the boundary can have either sign, while internal generation is never negative"
+/>
+
+During a <Term id="reversible-process">reversible</Term> isothermal expansion at $T$, heat $Q$ enters the gas from a bath at the same $T$: entropy $Q/T$ flows *into* the gas and $-Q/T$ leaves the bath, so flow is large while $S_{\mathrm{gen}} = 0$. Now pass the same heat $Q$ across a finite temperature gap from $T_A$ to $T_B < T_A$: it leaves A carrying $Q/T_A$ and enters B delivering $Q/T_B > Q/T_A$, generating $S_{\mathrm{gen}} = Q(1/T_B - 1/T_A) > 0$ in the crossing. Integrating over two bodies of constant heat capacities $C_A, C_B$ settling to $T_{\mathrm{eq}} = (C_A T_{A0} + C_B T_{B0})/(C_A + C_B)$ gives the contact entropy production:
+
+<Formula
+  tex="\Delta S_{\mathrm{tot}} = C_A\ln\frac{T_{\mathrm{eq}}}{T_{A0}} + C_B\ln\frac{T_{\mathrm{eq}}}{T_{B0}} \ge 0 \qquad \Delta S_{\mathrm{free}} = N\kB\ln\frac{V_2}{V_1}"
+  label="Entropy produced by thermal contact across a finite gap (left) and by free expansion of an ideal gas (right)"
+/>
+
+Notice that the hotter body's entropy *falls* ($\Delta S_A < 0$), and nothing is wrong: the second law constrains the *total* entropy of the isolated pair, not each part alone.
+
+</Step>
+
+<Step fig="fig-9-1b" set={{ nA: 300, nB: 100, tA0: 500, tB0: 250, quantum: 5, steps: 300000, seed: 0 }} id="state-function-ds">
+
+**Free expansion — computed without a path.** Let an ideal gas double its volume by leaking into an evacuated chamber ($Q = 0$, $\Won = 0$, $\Delta U = 0$). During the rush the gas is far from equilibrium and has no single temperature or pressure, so $\int \dbar Q/T$ cannot be integrated along the actual trajectory. Yet because $S(U, V, N)$ is a <Term id="state-function">state function</Term>, $\Delta S = S(U, V_2, N) - S(U, V_1, N)$ depends *only* on the equilibrium endpoints. Evaluating Sackur–Tetrode at those two endpoints immediately gives $\Delta S = N\kB\ln(V_2/V_1) > 0$ — agreeing to nine significant digits with both the reversible isothermal integral $\int \dbar Q_{\mathrm{rev}}/T$ and Boltzmann's volume-ratio count. Because no heat crossed the boundary ($S_{\mathrm{flow}} = 0$), every joule-per-kelvin of that $\Delta S$ was generated internally ($S_{\mathrm{gen}} = N\kB\ln(V_2/V_1)$).
+
+</Step>
+
+<Step fig="fig-9-1b" set={{ nA: 300, nB: 100, tA0: 500, tB0: 250, quantum: 5, steps: 300000, seed: 0 }} id="ledger-dips">
+
+**The <Term id="entropy-ledger">entropy ledger</Term> of <LessonLink id="1.1">lesson 1.1</LessonLink>'s simulation.** Figure 9.1b re-runs lesson 1.1's blind random quantum-exchange simulation on $n_A = 300$ oscillators starting at $500\,\mathrm{K}$ and $n_B = 100$ starting at $250\,\mathrm{K}$ ($\varepsilon = (5\,\mathrm{K})\,\kB$, $300\,000$ hops) and records the exact combinatorial total entropy $\ln\Omega_A(q_A, n_A) + \ln\Omega_B(q_B, n_B)$ at every single hop. Nothing in the hop code knows the word "entropy", yet $\Delta S(t)/\kB$ climbs smoothly from $0$ and plateaus at $15.27\,\kB$ at the exact moment the temperatures meet at $437.5\,\mathrm{K}$.
+
+Look closely at the inset and the readouts, however: on **$\approx 17.9\%$ of individual hops**, the exact total entropy steps *down* whenever a quantum happens to jump from the cooler solid to the hotter one — by up to $0.010\,\kB$ in a single hop, with a deepest drawdown below the running maximum of $0.093\,\kB$ (under $1\%$ of the $15.27\,\kB$ rise). That is a <LessonLink id="0.1" anchor="epistemic-labels">numerical observation</LessonLink>: the second law is a statistical law of overwhelming probability, not a microscopic ban on single downward steps in a finite system. Clicking **New seed** confirms the rise and plateau survive across runs, while reminding us that a finite simulation *illustrates* the maximum postulate without proving it for every future trajectory. (Note one subtle model detail: lesson 1.1's hop rule treats quanta as *labelled* particles, so its stationary distribution is binomial — sharing the same mean partition $q_A/n_A = q_B/n_B$ as the unlabelled Einstein count while keeping plateau drawdowns narrower, $\sim 0.09\,\kB$ rather than the $O(1)\,\kB$ jitter of true unlabelled microcanonical dynamics.)
+
+</Step>
+
+<Step fig="fig-9-1b" set={{ nA: 300, nB: 100, tA0: 500, tB0: 250, quantum: 1, steps: 300000, seed: 0 }} id="two-approximations">
+
+**Pricing one contact three ways.** At $\varepsilon/\kB = 5\,\mathrm{K}$, the three horizontal ceilings in figure 9.1b sit at $15.27\,\kB$ (exact combinatorics), $15.69\,\kB$ (Stirling-form $S(U, n)$), and $15.90\,\kB$ (constant-$C$ contact formula with $C = n\kB$). Two separate approximations explain those two gaps:
+
+- **Stirling versus contact ($0.21\,\kB$ at $5\,\mathrm{K}$):** the high-temperature approximation dropping the half-quantum offset. Switch $\varepsilon/\kB$ down to **$1\,\mathrm{K}$** here and watch the gap shrink fivefold to $0.04\,\kB$ ($15.86$ vs $15.90\,\kB$); raise $\varepsilon/\kB$ to **$20\,\mathrm{K}$** and it quadruples to $0.81\,\kB$ ($15.09$ vs $15.90\,\kB$).
+- **Exact versus Stirling ($0.42\,\kB$):** the $O(1)$ finite-size offset left after the $n$-only Stirling terms cancel in $\Delta S$ — half from Stirling's $q$-dependent prefactor $\tfrac{1}{2}\ln[q(q + n)]$ and half from replacing $n - 1$ by $n$, totalling $\approx \ln[T_{\mathrm{eq}}^2/(T_{A0}T_{B0})] \approx 0.42\,\kB$. Notice that changing $\varepsilon/\kB$ from $1\,\mathrm{K}$ to $20\,\mathrm{K}$ barely moves this $0.42\,\kB$ gap at all — it shrinks only *relatively* as system size $n$ grows so $\Delta S \propto n$ dwarfs $O(1)$.
+
+</Step>
+
+<Step fig="fig-9-1b" set={{ nA: 300, nB: 100, tA0: 500, tB0: 250, quantum: 20, steps: 300000, seed: 0 }} id="verify-and-dual">
+
+**The model, specified** in the course's <LessonLink id="0.1" anchor="model-spec">seven fields</LessonLink>:
+
+- **System:** a fundamental relation $S(U, V, N)$ — concretely the Einstein solid $S(U, n)$ and the monatomic ideal gas Sackur–Tetrode $S(U, V, N)$, alone or as two halves of an isolated composite separated by an internal wall.
+- **Dynamics:** none on the static equilibrium surface; releasing an internal wall constraint maximises $S_A + S_B$ over permitted partitions. Lesson 1.1's quantum-exchange simulation supplies one microscopic dynamics whose exact entropy ledger is tracked in figure 9.1b.
+- **Boundary:** outer box isolated; internal wall independently permits or blocks energy, volume, and particle exchange.
+- **Ensemble:** macroscopic equilibrium thermodynamics — every point on $S(U, V, N)$ is an equilibrium state.
+- **Ignored:** macroscopic fluctuations (relative scale $N^{-1/2}$), interface/surface energies, and long-range interactions (except the explicit self-gravitating star counterexample).
+- **Valid when:** each subsystem is macroscopic enough that $S$ is smooth and extensive; Einstein solid where Stirling holds; Sackur–Tetrode in the dilute classical regime ($N\lambda^3/V \ll 1$).
+- **Failure modes:** small $N$ ($\ln N$ extensivity corrections), ultra-low $T$ where classical Sackur–Tetrode diverges to $-\infty$, convex patches marking phase coexistence or gravity, and the adiabatic piston whose final state depends on wall dynamics.
+
+**Computational verification** (all passing in the automated physics test suite): numerical central differences recover Sackur–Tetrode $T, P, \mu$ and Einstein $T(U, n)$ to $10^{-6}$–$10^{-8}$; Euler residuals are $< 10^{-7}$ for both extensive systems and $2.000$ for the star; Gibbs–Duhem midpoint residuals shrink fourfold when the step is halved; second derivatives recover $C_V = \tfrac{3}{2}N\kB$, $C_{\mathrm{star}} = -\tfrac{3}{2}N\kB$, and $\kappa_T = 1/P$ to $10^{-5}$.
+
+**The dual picture: the <Term id="energy-minimum-principle">energy-minimum principle</Term>.** Because $S$ increases monotonically with $U$, we can invert $S(U, V, N)$ into $U(S, V, N)$. The maximum-entropy postulate then has an exact twin: *at fixed total entropy, unconstrained internal variables minimise the total energy $U$*. If equilibrium at fixed $S$ did not minimise $U$, you could reversibly rearrange the system to lower $U$ at the same $S$, extract the excess energy as work, and dump it back as heat — raising $S$ at the original total energy and contradicting the maximum postulate. Both principles pick out the exact same equilibrium states; the energy form $U(S, V, N)$ is the starting point for thermodynamic potentials.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-9-1-1" title="Sharing out the quanta">
+
+Solid A has $n_A = 100$ Einstein oscillators and solid B has $n_B = 300$. Together they hold $Q = 2000$ quanta of size $\varepsilon$ inside an insulated box. Find the equilibrium number of quanta in each solid and their common temperature.
+
+<Solution>
+
+**Given:** $n_A = 100$, $n_B = 300$, total quanta $Q = q_A + q_B = 2000$, quantum size $\varepsilon$.
+
+**General law:** Maximising $S_A(U_A, n_A) + S_B(U_B, n_B)$ at fixed $U_A + U_B$ equates slopes $1/T_A = 1/T_B$, where $1/T = (\kB/\varepsilon)\ln(1 + n/q)$.
+
+**Symbolic result:**
+
+$$
+\frac{q_A}{n_A} = \frac{q_B}{n_B} = \frac{Q}{n_A + n_B} \qquad T = \frac{\varepsilon}{\kB\ln\!\left(1 + \frac{n_A + n_B}{Q}\right)}
+$$
+
+**Limit check:** When $n_A = n_B$, $q_A = q_B = Q/2$ by symmetry; when $n_B \gg n_A$, solid A receives the tiny share $q_A \approx (n_A/n_B)Q$ while B acts as a reservoir. In the high-energy limit $Q \gg n_A + n_B$, $\ln(1 + x) \approx x - x^2/2$ yields $T \approx [Q/(n_A + n_B) + \tfrac{1}{2}]\varepsilon/\kB$.
+
+**Units:** $q_A, q_B$ are dimensionless counts; $[\varepsilon/\kB] = \mathrm{J}/(\mathrm{J\,K^{-1}}) = \mathrm{K}$.
+
+**Substitution:** $q_A/100 = q_B/300 = 2000/400 = 5$, so $q_A = 500$ and $q_B = 1500$. Then $T = \varepsilon/[\kB\ln(1 + 1/5)] = \varepsilon/(0.18232\,\kB) = 5.485\,\varepsilon/\kB$.
+
+**Result:** $q_A = 500$, $q_B = 1500$, and $T = 5.485\,\varepsilon/\kB$ (almost exactly half a quantum above lesson 1.1's high-$T$ estimate $5\,\varepsilon/\kB$). Solid B holds three times A's energy at the exact same temperature.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-9-1-2" title="Mixing hot and cold water">
+
+Half a kilogram of water at $360\,\mathrm{K}$ is poured into $1.5\,\mathrm{kg}$ of water at $280\,\mathrm{K}$ inside an insulated flask ($c = 4184\,\mathrm{J\,kg^{-1}\,K^{-1}}$). Find the final temperature, each part's entropy change, and the entropy produced.
+
+<Solution>
+
+**Given:** $m_A = 0.5\,\mathrm{kg}$, $T_{A0} = 360\,\mathrm{K}$; $m_B = 1.5\,\mathrm{kg}$, $T_{B0} = 280\,\mathrm{K}$; $c = 4184\,\mathrm{J\,kg^{-1}\,K^{-1}}$, insulated flask ($S_{\mathrm{flow}} = 0$).
+
+**General law:** Energy conservation fixes $T_{\mathrm{eq}} = (C_A T_{A0} + C_B T_{B0})/(C_A + C_B)$; for constant $C$, $\Delta S_i = C_i\ln(T_{\mathrm{eq}}/T_{i0})$ and $S_{\mathrm{gen}} = \Delta S_A + \Delta S_B$.
+
+**Symbolic result:**
+
+$$
+T_{\mathrm{eq}} = \frac{m_A T_{A0} + m_B T_{B0}}{m_A + m_B} \qquad \Delta S_{\mathrm{tot}} = C_A\ln\frac{T_{\mathrm{eq}}}{T_{A0}} + C_B\ln\frac{T_{\mathrm{eq}}}{T_{B0}}
+$$
+
+**Limit check:** If $T_{A0} = T_{B0}$, then $T_{\mathrm{eq}} = T_{A0}$ and $\Delta S_{\mathrm{tot}} = 0$ (reversible identity process). If $m_B \gg m_A$, then $T_{\mathrm{eq}} \to T_{B0}$ and $\Delta S_{\mathrm{tot}} \to C_A[\ln(T_{B0}/T_{A0}) + (T_{A0} - T_{B0})/T_{B0}] > 0$ (dropping a hot pebble into a lake).
+
+**Units:** $[C_i] = \mathrm{J\,K^{-1}}$; the logarithm arguments are dimensionless ratios, so $[\Delta S] = \mathrm{J\,K^{-1}}$.
+
+**Substitution:** $C_A = 2092\,\mathrm{J\,K^{-1}}$, $C_B = 6276\,\mathrm{J\,K^{-1}}$, and $T_{\mathrm{eq}} = (0.5 \times 360 + 1.5 \times 280)/2.0 = 300.0\,\mathrm{K}$. Then $\Delta S_A = 2092\ln(300/360) = -381.4\,\mathrm{J\,K^{-1}}$, $\Delta S_B = 6276\ln(300/280) = +433.0\,\mathrm{J\,K^{-1}}$, and $\Delta S_{\mathrm{tot}} = +51.6\,\mathrm{J\,K^{-1}}$.
+
+**Result:** $T_{\mathrm{eq}} = 300.0\,\mathrm{K}$, $\Delta S_{\mathrm{hot}} = -381.4\,\mathrm{J\,K^{-1}}$, $\Delta S_{\mathrm{cold}} = +433.0\,\mathrm{J\,K^{-1}}$, and $S_{\mathrm{gen}} = 51.6\,\mathrm{J\,K^{-1}}$. The same $125.5\,\mathrm{kJ}$ left the hot water carrying less entropy per joule than it delivered to the cold water.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-9-1-3" title="Checking the Euler relation on argon">
+
+For one mole of monatomic argon at $T = 298.15\,\mathrm{K}$ and $P = 1\,\mathrm{bar}$, the Sackur–Tetrode equation gives $S = 154.85\,\mathrm{J\,K^{-1}}$. Compute $U$, $PV$, $TS$, and $\mu N$, and verify the Euler relation $U = TS - PV + \mu N$.
+
+<Solution>
+
+**Given:** $n = 1\,\mathrm{mol}$, $T = 298.15\,\mathrm{K}$, $P = 1.00 \times 10^5\,\mathrm{Pa}$, $S = 154.85\,\mathrm{J\,K^{-1}}$, $R = 8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+
+**General law:** From Sackur–Tetrode slopes, $U = \tfrac{3}{2}RT$, $PV = RT$, and differentiating $S(U, V, N)$ with respect to $N$ gives $\mu = -T(S/N - \tfrac{5}{2}\kB)$.
+
+**Symbolic result:**
+
+$$
+\mu N = -T\left(S - \frac{5}{2}R\right) \qquad TS - PV + \mu N = TS - RT - TS + \frac{5}{2}RT = \frac{3}{2}RT = U
+$$
+
+**Limit check:** Notice the algebraic cancellation holds identically for *any* temperature $T > 0$ and pressure $P > 0$ because Sackur–Tetrode is strictly homogeneous of degree one; if the constant $\tfrac{5}{2}$ were changed, $\mu N$ would shift by minus the same change times $RT$, cancelling the shift in $TS$ so Euler would still close.
+
+**Units:** $[RT] = [TS] = [PV] = [\mu N] = \mathrm{J}$ for $1\,\mathrm{mol}$.
+
+**Substitution:** $U = 1.5 \times 8.3145 \times 298.15 = 3718\,\mathrm{J}$, $PV = 8.3145 \times 298.15 = 2479\,\mathrm{J}$, $TS = 298.15 \times 154.85 = 46\,167\,\mathrm{J}$, and $\mu N = -298.15 \times (154.85 - 20.79) = -39\,970\,\mathrm{J}$. Checking: $46\,167 - 2479 - 39\,970 = 3718\,\mathrm{J} = U$.
+
+**Result:** $U = 3718\,\mathrm{J}$, $PV = 2479\,\mathrm{J}$, $TS = 46\,167\,\mathrm{J}$, $\mu N = -39\,970\,\mathrm{J}$, closing the Euler relation exactly.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-9-1-4" title="Gibbs–Duhem at work">
+
+One mole of argon at $T = 298.15\,\mathrm{K}$ is compressed isothermally from $P_1 = 1\,\mathrm{bar}$ to $P_2 = 2\,\mathrm{bar}$. Use the Gibbs–Duhem relation to find the change in its molar chemical potential.
+
+<Solution>
+
+**Given:** $T = 298.15\,\mathrm{K}$ constant ($\mathrm{d}T = 0$), $P_1 = 1\,\mathrm{bar}$, $P_2 = 2\,\mathrm{bar}$, ideal gas ($V/N = \kB T/P$).
+
+**General law:** Gibbs–Duhem $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$ reduces at constant $T$ to $\mathrm{d}\mu = (V/N)\,\mathrm{d}P$.
+
+**Symbolic result:**
+
+$$
+\Delta\mu_{\mathrm{molar}} = N_A\int_{P_1}^{P_2}\frac{\kB T}{P}\,\mathrm{d}P = R T\ln\frac{P_2}{P_1}
+$$
+
+**Limit check:** When $P_2 = P_1$, $\Delta\mu_{\mathrm{molar}} = 0$. When $P_2 > P_1$, $\Delta\mu_{\mathrm{molar}} > 0$ — squeezing atoms into less room makes each added atom buy less entropy, raising $\mu$ (which is why gas leaks from high pressure to low).
+
+**Units:** $[RT] = \mathrm{J\,mol^{-1}}$; $P_2/P_1$ is dimensionless.
+
+**Substitution:** $\Delta\mu_{\mathrm{molar}} = 8.3145 \times 298.15 \times \ln 2 = 1718\,\mathrm{J\,mol^{-1}}$.
+
+**Result:** $\Delta\mu_{\mathrm{molar}} = +1718\,\mathrm{J\,mol^{-1}}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-9-1-5" title="The price of a free expansion">
+
+One mole of ideal gas at $T = 300\,\mathrm{K}$ doubles its volume by leaking into an evacuated chamber. How much entropy is produced, and how much work was lost compared with a reversible isothermal expansion between the same states?
+
+<Solution>
+
+**Given:** $n = 1\,\mathrm{mol}$, $T = 300\,\mathrm{K}$, $V_2/V_1 = 2$, $Q = 0$, $\Won = 0$ ($\Delta U = 0$).
+
+**General law:** Sackur–Tetrode at constant $(U, N)$ gives $\Delta S = R\ln(V_2/V_1)$; with $S_{\mathrm{flow}} = 0$, $S_{\mathrm{gen}} = \Delta S$. A reversible isotherm delivers $W_{\mathrm{out}}^{\mathrm{rev}} = -\Won^{\mathrm{iso}} = RT\ln(V_2/V_1)$.
+
+**Symbolic result:**
+
+$$
+S_{\mathrm{gen}} = R\ln\frac{V_2}{V_1} \qquad W_{\mathrm{lost}} = W_{\mathrm{out}}^{\mathrm{rev}} - 0 = T S_{\mathrm{gen}} = R T\ln\frac{V_2}{V_1}
+$$
+
+**Limit check:** As $V_2 \to V_1$, both $S_{\mathrm{gen}} \to 0$ and $W_{\mathrm{lost}} \to 0$; as $T \to 0$, the same entropy production costs less work because thermal motion carries less energy per unit entropy.
+
+**Units:** $[R] = \mathrm{J\,mol^{-1}\,K^{-1}}$; $[TS_{\mathrm{gen}}] = \mathrm{K}\cdot\mathrm{J\,K^{-1}} = \mathrm{J}$.
+
+**Substitution:** $S_{\mathrm{gen}} = 8.3145 \times \ln 2 = 5.763\,\mathrm{J\,K^{-1}}$, and $W_{\mathrm{lost}} = 300 \times 5.763 = 1729\,\mathrm{J}$.
+
+**Result:** $S_{\mathrm{gen}} = 5.763\,\mathrm{J\,K^{-1}}$, and $1729\,\mathrm{J}$ of potential work was lost — exactly $T S_{\mathrm{gen}}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-9-1-6" title="A radiating star">
+
+A gravitationally bound star of $N$ monatomic particles radiates energy into space at luminosity $L > 0$ ($\mathrm{d}U/\mathrm{d}t = -L$). Using the virial heat capacity $C = -\tfrac{3}{2}N\kB$, find the rate of change of its temperature $\mathrm{d}T/\mathrm{d}t$.
+
+<Solution>
+
+**Given:** Virial energy $U = -\tfrac{3}{2}N\kB T$, heat capacity $C = \mathrm{d}U/\mathrm{d}T = -\tfrac{3}{2}N\kB$, energy loss rate $\mathrm{d}U/\mathrm{d}t = -L < 0$.
+
+**General law:** By the chain rule, $\mathrm{d}T/\mathrm{d}t = (1/C)\,\mathrm{d}U/\mathrm{d}t$.
+
+**Symbolic result:**
+
+$$
+\frac{\mathrm{d}T}{\mathrm{d}t} = \frac{-L}{-\tfrac{3}{2}N\kB} = +\frac{2L}{3N\kB} > 0
+$$
+
+**Limit check:** When $L \to 0$ (no radiation), $\mathrm{d}T/\mathrm{d}t \to 0$. As $N \to \infty$ at fixed $L$, $\mathrm{d}T/\mathrm{d}t \to 0$ (more particles share the same power loss). Flipping the sign of $C$ back to an ordinary gas ($C = +\tfrac{3}{2}N\kB$) flips $\mathrm{d}T/\mathrm{d}t$ negative so an ordinary gas cools as it radiates.
+
+**Units:** $[L/(N\kB)] = (\mathrm{J\,s^{-1}})/(\mathrm{J\,K^{-1}}) = \mathrm{K\,s^{-1}}$.
+
+**Substitution:** Symbolic answer; for a solar-scale star ($L \sim 3.8 \times 10^{26}\,\mathrm{W}$, $N \sim 10^{57}$), $\mathrm{d}T/\mathrm{d}t \sim 1.8 \times 10^{-8}\,\mathrm{K\,s^{-1}} \approx 0.6\,\mathrm{K\,yr^{-1}}$ in the absence of nuclear fusion.
+
+**Result:** $\mathrm{d}T/\mathrm{d}t = +2L/(3N\kB) > 0$: as the star loses energy it contracts, gravitational potential energy falls by $2L\,\mathrm{d}t$, and half of that heats the gas.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Questions on the lesson"
+  ids={[
+    'Q-9.1-postulate-proved',
+    'Q-9.1-four-postulates',
+    'Q-9.1-extensivity-doubling',
+    'Q-9.1-table-temperature',
+    'Q-9.1-volume-slope',
+    'Q-9.1-mu-sign-slope',
+    'Q-9.1-equal-slopes',
+    'Q-9.1-flow-direction',
+    'Q-9.1-argon-box-thermal',
+    'Q-9.1-euler-numeric',
+    'Q-9.1-gibbs-duhem-freedom',
+    'Q-9.1-perforate-same-tp',
+    'Q-9.1-convex-runaway',
+    'Q-9.1-convex-sign-tf',
+    'Q-9.1-star-heat-capacity',
+    'Q-9.1-flow-vs-gen',
+    'Q-9.1-free-expansion-concept',
+    'Q-9.1-mixing-water-equal',
+    'Q-9.1-einstein-partition',
+    'Q-9.1-ledger-dips',
+    'Q-9.1-ledger-proof-tf',
+  ]}
+/>
+
+<Summary title="What we learned">
+
+- **One surface holds everything.** The fundamental relation $S(U, V, N)$ obeys four model postulates — additivity/extensivity, monotonicity in $U$, concavity, and maximisation at equilibrium — satisfied by both Clausius and Boltzmann entropies.
+- **Slopes are equations of state.** $1/T = (\partial S/\partial U)_{V,N}$, $P/T = (\partial S/\partial V)_{U,N}$, and $-\mu/T = (\partial S/\partial N)_{U,V}$.
+- **Equilibrium matches slopes, not energies.** Maximising $S_A + S_B$ gives $T_A = T_B$ (and $P_A = P_B$, $\mu_A = \mu_B$ when walls slide or pass particles); energy flows toward the steeper slope (colder body).
+- **Extensivity forces Euler and Gibbs–Duhem.** $U = TS - PV + \mu N$ and $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$ leave only two independent intensive variables in a one-component single phase.
+- **Concavity is stability.** $\partial^2 S/\partial U^2 = -1/(T^2 C_V) \le 0$ forces $C_V \ge 0$ and $\kappa_T \ge 0$; a convex patch means negative heat capacity (like a bound star, $C = -\tfrac{3}{2}N\kB$), not negative temperature.
+- **Flow is not generation.** $\Delta S = S_{\mathrm{flow}} + S_{\mathrm{gen}}$ with $S_{\mathrm{gen}} \ge 0$; free expansion has $S_{\mathrm{flow}} = 0$ and $S_{\mathrm{gen}} = N\kB\ln(V_2/V_1)$ straight from the state function $S$.
+- **The ledger is statistical.** Exact combinatorial entropy on lesson 1.1's quantum exchange climbs to $15.27\,\kB$ while dipping on $\approx 18\%$ of single hops — confirming that the second law is probabilistic in finite systems.
+
+</Summary>
+
+</Page>
