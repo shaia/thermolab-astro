@@ -1,0 +1,463 @@
+# Module 09 review problems (exam-level, 25 points each, >= 13 open points, last part open with
+# limit check and rubric). Adapted from ThermoLab's 09-fundamental-relation-problems.md (Problems 1, 2, 3, and 5):
+#   Q-9-bagrut-1: The Einstein solid from scratch (Problem 1)
+#   Q-9-bagrut-2: Euler and Gibbs-Duhem on helium (Problem 2)
+#   Q-9-bagrut-3: Curvature, stability, and a star (Problem 3)
+#   Q-9-bagrut-4: Releasing constraints on a divided argon box (Problem 5)
+# Every number verified with src/physics/fundamental.ts.
+lang: en
+chapter: 9
+questions:
+  - id: Q-9-bagrut-1
+    type: bagrut
+    title: >-
+      The Einstein solid from scratch
+    prompt: >-
+      A solid is modelled as $n$ independent harmonic oscillators sharing $q$ indistinguishable energy quanta of size $\varepsilon$, so its total internal energy is $U = q\varepsilon$. Its exact microstate count is $\Omega(q, n) = \dfrac{(q + n - 1)!}{q!\,(n - 1)!}$, and for $q, n \gg 1$ Stirling's approximation gives the fundamental relation $S(U, n) = \kB\big[(q + n)\ln(q + n) - q\ln q - n\ln n\big]$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-7]
+        prompt: >-
+          Evaluate the exact number of microstates $\Omega(3, 2)$ for $q = 3$ quanta distributed among $n = 2$ oscillators.
+        answer: 4
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Omega(3, 2) = \dfrac{(3 + 2 - 1)!}{3!\,(2 - 1)!} = \dfrac{4!}{3!\,1!} = 4$. Explicitly, the four microstates $(q_1, q_2)$ are $(3, 0)$, $(2, 1)$, $(1, 2)$, and $(0, 3)$.
+        wrongFeedback: >-
+          Substitute $q = 3$ and $n = 2$ into $\Omega(q, n) = \dfrac{(q + n - 1)!}{q!\,(n - 1)!}$, or list all pairs $(q_1, q_2)$ of non-negative integers with $q_1 + q_2 = 3$.
+        commonWrong:
+          - value: 6
+            feedback: >-
+              $6 = 3!$ counts permutations of distinguishable labels, not ways to partition $3$ identical quanta across $2$ oscillators.
+          - value: 8
+            feedback: >-
+              $8 = 2^3$ treats the $3$ quanta as distinguishable particles; here the quanta are indistinguishable, leaving only $4$ states.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-2, OBJ-9.1-7]
+        prompt: >-
+          Differentiating the Stirling fundamental relation yields $\dfrac{1}{T} = \dfrac{\kB}{\varepsilon}\ln\!\left(1 + \dfrac{n}{q}\right)$. For an Einstein solid with $n = 200$ oscillators, $q = 1000$ quanta, and quantum size $\varepsilon/\kB = 5.00\,\text{K}$, compute the temperature $T$, in kelvin.
+        answer: 27.4
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $T = \dfrac{\varepsilon/\kB}{\ln(1 + n/q)} = \dfrac{5.00}{\ln(1 + 200/1000)} = \dfrac{5.00}{\ln(1.2)} = 27.42\,\text{K}$. Notice this sits $\approx 2.42\,\text{K}$ (nearly half a quantum, $\tfrac{1}{2}\varepsilon/\kB = 2.50\,\text{K}$) above the naive equipartition estimate $q\varepsilon/(n\kB) = 25.0\,\text{K}$.
+        wrongFeedback: >-
+          Evaluate $T = (\varepsilon/\kB) / \ln(1 + n/q)$ with $\varepsilon/\kB = 5.00\,\text{K}$ and $n/q = 200/1000 = 0.20$.
+        commonWrong:
+          - value: 25
+            feedback: >-
+              $25.0\,\text{K}$ is the high-$T$ equipartition approximation $q\varepsilon/(n\kB)$, which omits the half-quantum shift. The exact Stirling slope gives $27.4\,\text{K}$.
+          - value: 0.0365
+            feedback: >-
+              $0.0365\,\text{K}^{-1}$ is $1/T = (\kB/\varepsilon)\ln(1.2)$. Invert it to get $T = 27.4\,\text{K}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-5, OBJ-9.1-7]
+        prompt: >-
+          How does the Einstein solid's heat capacity $C_V(T) = (\partial U/\partial T)_n$ behave across temperature from $T \to 0$ to $\kB T \gg \varepsilon$?
+        choices:
+          - text: >-
+              It stays strictly positive for all $T > 0$, vanishes exponentially as $T \to 0$, and rises smoothly to approach the classical constant $n\kB$ from below when $\kB T \gg \varepsilon$.
+            correct: true
+            feedback: >-
+              Right. $C_V(T) = n\kB\left(\dfrac{\varepsilon}{\kB T}\right)^2 \dfrac{e^{\varepsilon/(\kB T)}}{(e^{\varepsilon/(\kB T)} - 1)^2}$ is strictly positive (concavity of $S$), freezes out exponentially when $\kB T \ll \varepsilon$, and saturates at $n\kB$ at high $T$.
+          - text: >-
+              It equals the constant $n\kB$ at every positive temperature $T > 0$.
+            feedback: >-
+              $C_V = n\kB$ is only the high-temperature limit $\kB T \gg \varepsilon$ assumed in lesson 1.1; when $\kB T \lesssim \varepsilon$, discrete quanta suppress energy uptake so $C_V < n\kB$ (for example, $C_V = 0.921\,n\kB$ at $\kB T = \varepsilon$).
+          - text: >-
+              It diverges as $1/T$ when $T \to 0$ because the denominator $e^{\varepsilon/(\kB T)} - 1$ grows rapidly.
+            feedback: >-
+              The exponential in the denominator is *squared* ($e^{2\varepsilon/(\kB T)}$) while the numerator has only one power $e^{\varepsilon/(\kB T)}$, so $C_V \propto (\varepsilon/\kB T)^2 e^{-\varepsilon/(\kB T)} \to 0$ as $T \to 0$.
+          - text: >-
+              It becomes negative at low temperature because quantum discreteness makes $S(U)$ convex.
+            feedback: >-
+              $S(U, n)$ is strictly concave for all $U > 0$: $\partial^2 S/\partial U^2 = -\dfrac{\kB n}{\varepsilon U(U + n\varepsilon)} < 0$, so $C_V(T) > 0$ at every temperature.
+            misconception: MC-convex-negative-t
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-9.1-2, OBJ-9.1-7]
+        prompt: >-
+          Starting from $\Omega(q, n) = \dfrac{(q + n - 1)!}{q!\,(n - 1)!}$ with $q = U/\varepsilon$: (i) apply Stirling's approximation ($\ln m! \approx m\ln m - m$) for $q, n \gg 1$ to derive $S(U, n) = \kB\big[(q + n)\ln(q + n) - q\ln q - n\ln n\big]$; (ii) differentiate to find $1/T = (\partial S/\partial U)_n$, invert to obtain exact closed-form expressions for $U(T)$ and $C_V(T) = (\partial U/\partial T)_n$, and evaluate $C_V/(n\kB)$ at $\kB T = \varepsilon$; (iii) expand $U(T)$ for $\kB T \gg \varepsilon$ through the first correction beyond $n\kB T$ and state what lesson 1.1 assumed; and (iv) check both the high-temperature limit ($\kB T \gg \varepsilon$) and the low-temperature limit ($\kB T \ll \varepsilon$) for $U(T)$ and $C_V(T)$.
+        solution:
+          - kind: law
+            text: >-
+              Boltzmann entropy $S = \kB\ln\Omega(q, n)$; Stirling's approximation $\ln m! \approx m\ln m - m$; fundamental slope $1/T = (\partial S/\partial U)_n$; heat capacity $C_V = (\partial U/\partial T)_n$.
+          - kind: manipulation
+            text: >-
+              For $q, n \gg 1$, replacing $n - 1$ by $n$ gives $\ln\Omega \approx (q + n)\ln(q + n) - (q + n) - [q\ln q - q] - [n\ln n - n] = (q + n)\ln(q + n) - q\ln q - n\ln n$. Differentiating with respect to $U = q\varepsilon$: $\dfrac{1}{T} = \dfrac{1}{\varepsilon}\dfrac{\partial S}{\partial q} = \dfrac{\kB}{\varepsilon}\big[\ln(q + n) + 1 - \ln q - 1\big] = \dfrac{\kB}{\varepsilon}\ln\!\left(1 + \dfrac{n}{q}\right)$. Inverting: $1 + \dfrac{n}{q} = e^{\varepsilon/(\kB T)} \implies U(T) = q\varepsilon = \dfrac{n\varepsilon}{e^{\varepsilon/(\kB T)} - 1}$. Differentiating with respect to $T$ yields $C_V(T) = n\kB\left(\dfrac{\varepsilon}{\kB T}\right)^2 \dfrac{e^{\varepsilon/(\kB T)}}{(e^{\varepsilon/(\kB T)} - 1)^2}$.
+          - kind: formula
+            text: >-
+              $S(U, n) = \kB\big[(q + n)\ln(q + n) - q\ln q - n\ln n\big] \qquad U(T) = \dfrac{n\varepsilon}{e^{\varepsilon/(\kB T)} - 1} \qquad C_V(T) = n\kB\left(\dfrac{\varepsilon}{\kB T}\right)^2 \dfrac{e^{\varepsilon/(\kB T)}}{(e^{\varepsilon/(\kB T)} - 1)^2}$
+          - kind: substitution
+            text: >-
+              At $\kB T = \varepsilon$ ($x \equiv \varepsilon/(\kB T) = 1$): $U = n\varepsilon/(e - 1) = 0.5820\,n\varepsilon$ and $C_V/(n\kB) = e/(e - 1)^2 = 0.9207$. At $n = 200$, $q = 1000$, $\varepsilon/\kB = 5.00\,\text{K}$: $T = 5.00/\ln(1.2) = 27.42\,\text{K}$.
+          - kind: limit
+            text: >-
+              High-$T$ limit ($x = \varepsilon/(\kB T) \ll 1$): $e^x - 1 = x\big(1 + \tfrac{1}{2}x + \tfrac{1}{6}x^2 + \cdots\big)$, so $U(T) = \dfrac{n\varepsilon}{x}\big(1 - \tfrac{1}{2}x + \tfrac{1}{12}x^2 - \cdots\big) = n\kB T - \tfrac{1}{2}n\varepsilon + O(n\varepsilon\,x)$. Equivalently $T \approx U/(n\kB) + \varepsilon/(2\kB)$ and $C_V(T) \to n\kB(1 - x^2/12) \to n\kB$: this derives lesson 1.1's constant-$C$ equipartition map $U \approx n\kB T$ as a high-temperature limit while exposing its missing half-quantum shift $-\tfrac{1}{2}n\varepsilon$. Low-$T$ limit ($x \gg 1$): $e^x - 1 \approx e^x$, so $U(T) \approx n\varepsilon e^{-\varepsilon/(\kB T)} \to 0$ and $C_V(T) \approx n\kB(\varepsilon/\kB T)^2 e^{-\varepsilon/(\kB T)} \to 0$ exponentially as the oscillators freeze out.
+          - kind: units
+            text: >-
+              $q = U/\varepsilon$ and $x = \varepsilon/(\kB T)$ are dimensionless; $[n\varepsilon] = \text{J} = [U]$, and $[n\kB] = \text{J}/\text{K} = [S] = [C_V]$.
+          - kind: result
+            text: >-
+              $U(T) = n\varepsilon/(e^{\varepsilon/(\kB T)} - 1)$ and $C_V(T) = n\kB(\varepsilon/\kB T)^2 e^{\varepsilon/(\kB T)}/(e^{\varepsilon/(\kB T)} - 1)^2$; at high $T$, $U \approx n\kB T - \tfrac{1}{2}n\varepsilon$ and $C_V \to n\kB$, while as $T \to 0$ both $U$ and $C_V$ vanish exponentially.
+        rubric:
+          - text: >-
+              Derives the Stirling entropy $S(U, n) = \kB[(q + n)\ln(q + n) - q\ln q - n\ln n]$ cleanly from $\Omega(q, n)$ for $q, n \gg 1$.
+            weight: 3
+          - text: >-
+              Differentiates to get $1/T = (\kB/\varepsilon)\ln(1 + n/q)$ and inverts to obtain closed-form $U(T)$ and $C_V(T)$, evaluating $C_V/(n\kB) = 0.921$ at $\kB T = \varepsilon$.
+            weight: 4
+          - text: >-
+              Expands $U(T)$ at high $T$ through the $-\tfrac{1}{2}n\varepsilon$ correction and connects it to lesson 1.1's constant-$C$ assumption.
+            weight: 3
+          - text: >-
+              Checks both high-$T$ ($C_V \to n\kB$) and low-$T$ (exponential freeze-out $C_V \to 0$) limits plus dimensional consistency.
+            weight: 3
+
+  - id: Q-9-bagrut-2
+    type: bagrut
+    title: >-
+      Euler and Gibbs–Duhem on helium
+    prompt: >-
+      One mole ($N = N_A$) of monatomic helium ($m = 6.646 \times 10^{-27}\,\text{kg}$) sits in equilibrium at $T = 300\,\text{K}$ and $P = 1.00\,\text{bar} = 1.00 \times 10^5\,\text{Pa}$, described by the Sackur–Tetrode fundamental relation $S(U, V, N) = N\kB\left[\ln\!\left(\dfrac{V}{N}\left(\dfrac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \dfrac{5}{2}\right]$. Take $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$ and $h = 6.6261 \times 10^{-34}\,\text{J}\cdot\text{s}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-2, OBJ-9.1-4]
+        prompt: >-
+          Compute the molar entropy $S$ of helium at $T = 300\,\text{K}$ and $P = 1.00\,\text{bar}$, in $\text{J}/\text{K}$.
+        answer: 126.3
+        unit: J/K
+        tolerance: 0.02
+        correctFeedback: >-
+          With $\lambda = h/\sqrt{2\pi m\kB T} = 50.38\,\text{pm}$ and $V/N = \kB T/P = 4.142 \times 10^{-26}\,\text{m}^3$, we have $V/(N\lambda^3) = 3.239 \times 10^5$, so $S = R\big[\ln(3.239 \times 10^5) + \tfrac{5}{2}\big] = 8.3145(12.688 + 2.500) = 126.28\,\text{J}/\text{K}$.
+        wrongFeedback: >-
+          Use $U/N = \tfrac{3}{2}\kB T$ and $V/N = \kB T / P$ in $S = R\big[\ln\!\big(\frac{\kB T}{P\lambda^3}\big) + \tfrac{5}{2}\big]$ with $\lambda = h/\sqrt{2\pi m\kB T}$.
+        commonWrong:
+          - value: 105.5
+            feedback: >-
+              You dropped the $+\tfrac{5}{2}R = +20.79\,\text{J}/\text{K}$ term inside the Sackur–Tetrode bracket ($126.28 - 20.79 = 105.5\,\text{J}/\text{K}$).
+          - value: 154.8
+            feedback: >-
+              $154.85\,\text{J}/\text{K}$ is the molar entropy of **argon** ($m = 39.95\,\text{u}$) at $298.15\,\text{K}$, not helium ($m = 4.003\,\text{u}$).
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-4]
+        prompt: >-
+          For this mole of helium at $300\,\text{K}$ and $1.00\,\text{bar}$, $U = \tfrac{3}{2}RT = 3741.5\,\text{J}$, $PV = RT = 2494.3\,\text{J}$, and $TS = 37884.4\,\text{J}$. Use the Euler relation $U = TS - PV + \mu N$ to compute $\mu N$, in joules.
+        answer: -31649
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\mu N = U - TS + PV = 3741.5 - 37884.4 + 2494.3 = -31648.6\,\text{J}$ (giving $\mu = -0.328\,\text{eV}$ per helium atom).
+        wrongFeedback: >-
+          Rearrange Euler's relation $U = TS - PV + \mu N$ to $\mu N = U - TS + PV$ and substitute the three given joule values.
+        commonWrong:
+          - value: 31649
+            feedback: >-
+              Sign flipped: $\mu N$ is *negative* ($-31649\,\text{J}$) because $TS$ ($37884\,\text{J}$) far exceeds $U + PV$ ($6236\,\text{J}$).
+          - value: -36637
+            feedback: >-
+              Watch the sign of $PV$: moving $-PV$ from the right-hand side of $U = TS - PV + \mu N$ to the left gives $+PV$, so $\mu N = U - TS + PV = -31649\,\text{J}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-4]
+        prompt: >-
+          Why is helium's chemical potential $\mu(T, P)$ completely fixed once $T$ and $P$ are chosen, with no remaining freedom?
+        choices:
+          - text: >-
+              Because extensivity forces the Euler relation $U = TS - PV + \mu N$, and combining its differential with $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ gives Gibbs–Duhem $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$.
+            correct: true
+            feedback: >-
+              Right. Gibbs–Duhem eliminates one intensive degree of freedom for every extensive one-component phase, leaving only two independent intensive variables ($T$ and $P$).
+          - text: >-
+              Only because helium is treated as an ideal gas; for a real interacting gas $T$, $P$, and $\mu$ can all be varied independently.
+            feedback: >-
+              Gibbs–Duhem rests solely on extensivity ($S(\lambda U, \lambda V, \lambda N) = \lambda S$), never on ideality. It constrains $T, P, \mu$ for every extensive single-component fluid.
+            misconception: MC-intensive-all-independent
+          - text: >-
+              Because $\mu$ is an extensive variable proportional to $N$.
+            feedback: >-
+              $\mu = -T(\partial S/\partial N)_{U,V}$ is *intensive* (independent of sample size $N$ at fixed $T$ and $P$); it is $\mu N$ that is extensive.
+          - text: >-
+              Because helium is monatomic, so its internal energy $U$ is independent of $V$.
+            feedback: >-
+              Even when $U$ depends on $V$ (as in a van der Waals fluid or liquid water), Gibbs–Duhem still holds and fixes $\mathrm{d}\mu = (V\,\mathrm{d}P - S\,\mathrm{d}T)/N$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-9.1-2, OBJ-9.1-4]
+        prompt: >-
+          Starting from the Sackur–Tetrode relation $S(U, V, N)$: (i) prove exact first-degree homogeneity $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$; (ii) differentiate $S(U, V, N)$ to find $1/T$, $P/T$, and $-\mu/T$, recover $U = \tfrac{3}{2}N\kB T$ and $PV = N\kB T$, and verify the Euler relation $U = TS - PV + \mu N$ term by term; (iii) express $\mu$ purely as a function of $T$ and $P$ (using $\lambda = h/\sqrt{2\pi m\kB T}$) and verify the Gibbs–Duhem relation $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$ directly by partial differentiation; and (iv) check the dilute classical limit ($n\lambda^3 \ll 1$) and the low-temperature quantum-degeneracy boundary ($n\lambda^3 \sim 1$).
+        solution:
+          - kind: law
+            text: >-
+              Fundamental differential $\mathrm{d}S = \frac{1}{T}\mathrm{d}U + \frac{P}{T}\mathrm{d}V - \frac{\mu}{T}\mathrm{d}N$; Euler relation $U = TS - PV + \mu N$; Gibbs–Duhem relation $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$.
+          - kind: manipulation
+            text: >-
+              Scaling $(U, V, N) \mapsto (\lambda U, \lambda V, \lambda N)$ leaves $V/N$ and $U/N$ invariant, while the prefactor $N\kB$ picks up $\lambda$, proving $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$. Taking partial derivatives: (1) $1/T = (\partial S/\partial U)_{V,N} = \frac{3N\kB}{2U} \implies U = \tfrac{3}{2}N\kB T$; (2) $P/T = (\partial S/\partial V)_{U,N} = \frac{N\kB}{V} \implies PV = N\kB T$; (3) $-\mu/T = (\partial S/\partial N)_{U,V} = \frac{S}{N} + N\kB\big(-\frac{1}{N} - \frac{3}{2N}\big) = \frac{S}{N} - \frac{5}{2}\kB$. Multiplying (3) by $NT$ immediately yields $TS - PV + \mu N = TS - N\kB T + (-TS + \tfrac{5}{2}N\kB T) = \tfrac{3}{2}N\kB T = U$. Substituting $U/N = \tfrac{3}{2}\kB T$ and $V/N = \kB T/P$ into $-\mu/T = \kB\ln[V/(N\lambda^3)]$ gives $\mu(T, P) = \kB T\ln\!\left(\dfrac{P\lambda^3}{\kB T}\right) = \kB T\ln P - \tfrac{5}{2}\kB T\ln T + \kB T\ln\!\left(\dfrac{h^3}{(2\pi m)^{3/2}\kB^{5/2}}\right)$. Differentiating $\mu(T, P)$: $(\partial\mu/\partial P)_T = \kB T/P = V/N$, and $(\partial\mu/\partial T)_P = \mu/T - \tfrac{5}{2}\kB = -S/N$. Hence $N\,\mathrm{d}\mu = V\,\mathrm{d}P - S\,\mathrm{d}T \iff S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$.
+          - kind: formula
+            text: >-
+              $\mu(T, P) = \kB T\ln\!\left(\dfrac{P\lambda^3}{\kB T}\right) \qquad \left(\dfrac{\partial\mu}{\partial P}\right)_T = \dfrac{V}{N} \qquad \left(\dfrac{\partial\mu}{\partial T}\right)_P = -\dfrac{S}{N}$
+          - kind: substitution
+            text: >-
+              For $1\,\text{mol}$ helium at $300\,\text{K}$ and $1.00\,\text{bar}$: $\lambda = 50.38\,\text{pm}$, $n\lambda^3 = P\lambda^3/(\kB T) = 3.09 \times 10^{-6}$, $TS - PV + \mu N = 37884.4 - 2494.3 - 31648.6 = 3741.5\,\text{J} = U$ to all carried digits.
+          - kind: limit
+            text: >-
+              In the dilute high-temperature classical limit $n\lambda^3 = P\lambda^3/(\kB T) \ll 1$ (here $3.09 \times 10^{-6}$), $\ln(n\lambda^3) \ll 0$, so $\mu < 0$ is large in magnitude and $S > 0$. As $T \to 0$ (or $P \to \infty$) so that $n\lambda^3$ approaches $1$, $\mu$ rises toward $0$ and $S$ plunges toward $-\infty$: the classical Sackur–Tetrode model breaks down where interparticle spacing becomes comparable to the thermal de Broglie wavelength $\lambda$ and quantum statistics take over.
+          - kind: units
+            text: >-
+              $[\lambda^3] = \text{m}^3$ and $[\kB T/P] = \text{J}/\text{Pa} = \text{m}^3$, so $P\lambda^3/(\kB T)$ is dimensionless; $[\mu] = [\kB T] = \text{J}$, and every term in $U = TS - PV + \mu N$ has units of joules.
+          - kind: result
+            text: >-
+              Sackur–Tetrode is strictly extensive; its three slopes reproduce $U = \tfrac{3}{2}N\kB T$, $PV = N\kB T$, and $\mu(T, P) = \kB T\ln(P\lambda^3/\kB T)$, satisfying both Euler ($TS - PV + \mu N = U = 3741.5\,\text{J}$ for helium) and Gibbs–Duhem identically within the dilute classical regime $n\lambda^3 \ll 1$.
+        rubric:
+          - text: >-
+              Proves $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$ and computes all three slopes ($1/T$, $P/T$, $-\mu/T$) cleanly.
+            weight: 3
+          - text: >-
+              Verifies Euler's relation $U = TS - PV + \mu N$ algebraically term by term and checks it against helium's values.
+            weight: 3
+          - text: >-
+              Expresses $\mu(T, P) = \kB T\ln(P\lambda^3/\kB T)$ and verifies $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$ directly by partial differentiation.
+            weight: 4
+          - text: >-
+              Checks both the dilute limit ($n\lambda^3 \ll 1$) and the low-$T$ breakdown ($n\lambda^3 \sim 1$) plus dimensional consistency.
+            weight: 3
+
+  - id: Q-9-bagrut-3
+    type: bagrut
+    title: >-
+      Curvature, stability, and a star
+    prompt: >-
+      For any equilibrium fundamental relation $S(U, V, N)$, the concavity postulate requires $\partial^2 S/\partial U^2 \le 0$ and mechanical stability $\kappa_T \ge 0$. By contrast, a gravitationally bound ball of ideal gas obeys the virial relation $U = -\tfrac{3}{2}N\kB T < 0$, with fundamental relation $S(U, N) = -\tfrac{3}{2}N\kB\ln\!\left(\dfrac{-U}{N^3 E_0}\right)$ (for positive scale $E_0$).
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-5]
+        prompt: >-
+          For $1.00\,\text{mol}$ of an ordinary monatomic ideal gas ($C_V = \tfrac{3}{2}R$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$) at $T = 400\,\text{K}$, compute the entropy curvature $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$, in units of $10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$ (for example, enter `-5.01` for $-5.01 \times 10^{-7}$).
+        answer: -5.01
+        unit: 10^-7/(J K)
+        tolerance: 0.02
+        correctFeedback: >-
+          $C_V = \tfrac{3}{2}(8.3145) = 12.47\,\text{J}/\text{K}$, so $-1/(T^2 C_V) = -1/(400^2 \times 12.47) = -5.01 \times 10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$.
+        wrongFeedback: >-
+          Compute $-1/(T^2 C_V)$ with $T = 400\,\text{K}$ and $C_V = \tfrac{3}{2}R = 12.47\,\text{J}/\text{K}$, then express in units of $10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$.
+        commonWrong:
+          - value: 5.01
+            feedback: >-
+              Missing minus sign: a stable substance with $C_V > 0$ has *negative* curvature $\partial^2 S/\partial U^2 = -1/(T^2 C_V) = -5.01 \times 10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$.
+          - value: -7.52
+            feedback: >-
+              You used $C_V = R$ instead of $C_V = \tfrac{3}{2}R$ for a monatomic ideal gas.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-5]
+        prompt: >-
+          For the virialised self-gravitating gas with $U = -\tfrac{3}{2}N\kB T$, compute its dimensionless heat capacity $C/(N\kB)$.
+        answer: -1.5
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $C = \mathrm{d}U/\mathrm{d}T = -\tfrac{3}{2}N\kB$, so $C/(N\kB) = -1.5$. Radiating energy away ($\mathrm{d}U < 0$) makes the star contract and heat up ($\mathrm{d}T > 0$).
+        wrongFeedback: >-
+          Differentiate $U = -\tfrac{3}{2}N\kB T$ with respect to $T$ at fixed $N$ and divide by $N\kB$.
+        commonWrong:
+          - value: 1.5
+            feedback: >-
+              Watch the minus sign in $U = -\tfrac{3}{2}N\kB T$: gravity makes the virial heat capacity *negative* ($C/(N\kB) = -1.5$).
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-5, OBJ-9.1-1]
+        prompt: >-
+          Two identical self-gravitating stars are placed in weak thermal contact with star $1$ slightly hotter than star $2$ ($T_1 > T_2$). What happens, and which entropy postulates does a single star break?
+        choices:
+          - text: >-
+              Energy flows from star $1$ to star $2$, making star $1$ hotter and star $2$ colder in a thermal runaway; the star violates both **concavity** ($C < 0$) and **extensivity** (Euler residual $= 2.00$).
+            correct: true
+            feedback: >-
+              Right. Because $C < 0$, losing energy raises $T_1$ while gaining energy lowers $T_2$, widening the temperature gap instead of closing it. Long-range gravity also breaks first-degree homogeneity ($S(U, N)$ is not extensive).
+          - text: >-
+              Heat flows from star $1$ to star $2$ until both settle smoothly at the average temperature $(T_1 + T_2)/2$.
+            feedback: >-
+              That happens only when $C > 0$ (concave $S$). With $C < 0$, the equal-temperature state is an unstable *minimum* of $S_1 + S_2$.
+          - text: >-
+              Star $1$ has negative absolute temperature $T_1 < 0$, so heat flows from star $2$ to star $1$.
+            feedback: >-
+              Both stars have positive temperature $T = -2U/(3N\kB) > 0$. Convexity ($\partial^2 S/\partial U^2 > 0$) gives negative *heat capacity* $C < 0$, not negative temperature.
+            misconception: MC-convex-negative-t
+          - text: >-
+              The star satisfies concavity and extensivity, and only fails additivity.
+            feedback: >-
+              A self-gravitating gas violates concavity ($\partial^2 S/\partial U^2 = +3N\kB/(2U^2) > 0$) and extensivity ($S(\lambda U, \lambda N) \ne \lambda S(U, N)$, giving Euler residual $2.00$).
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-9.1-5]
+        prompt: >-
+          (i) Starting from $1/T = (\partial S/\partial U)_{V,N}$, derive $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$. (ii) Consider two identical subsystems each initially at energy $U$ in thermal contact; expand $S_{\mathrm{tot}}(\delta) = S(U + \delta) + S(U - \delta)$ to second order in a small transfer $\delta$ and prove that the equal split $\delta = 0$ is a local maximum of $S_{\mathrm{tot}}$ if and only if $C_V > 0$, then verify the opposite sign for the virial star $S(U, N) = -\tfrac{3}{2}N\kB\ln(-U/(N^3 E_0))$. (iii) Give a physical argument, using a movable wall between two identical samples at fixed temperature $T$, showing why mechanical stability requires $\kappa_T = -(1/V)(\partial V/\partial P)_T \ge 0$. (iv) Check the limits $C_V \to \infty$, $C_V \to 0^+$, and $\kappa_T \to 0^+$.
+        solution:
+          - kind: law
+            text: >-
+              Definition of temperature $1/T = (\partial S/\partial U)_{V,N}$; constant-volume heat capacity $C_V = (\partial U/\partial T)_{V,N}$; entropy maximum principle at equilibrium; isothermal compressibility $\kappa_T = -(1/V)(\partial V/\partial P)_T$.
+          - kind: manipulation
+            text: >-
+              Differentiating $1/T$ with respect to $U$ at fixed $(V, N)$ via the chain rule gives $\left(\dfrac{\partial^2 S}{\partial U^2}\right)_{V,N} = \dfrac{\partial}{\partial T}\!\left(\dfrac{1}{T}\right)\left(\dfrac{\partial T}{\partial U}\right)_{V,N} = -\dfrac{1}{T^2 C_V}$. Next, Taylor-expand $S(U \pm \delta) = S(U) \pm S'(U)\delta + \tfrac{1}{2}S''(U)\delta^2 + O(\delta^3)$: the first-order terms cancel identically, leaving $\Delta S_{\mathrm{tot}}(\delta) = S(U + \delta) + S(U - \delta) - 2S(U) = S''(U)\,\delta^2 + O(\delta^4) = -\dfrac{\delta^2}{T^2 C_V} + O(\delta^4)$. Thus $\delta = 0$ is a local maximum ($\Delta S_{\mathrm{tot}} < 0$ for small $\delta \ne 0$) if and only if $C_V > 0$. For the virial star, $S'(U) = -\tfrac{3N\kB}{2U} = \frac{1}{T} > 0$ (since $U < 0$) and $S''(U) = +\tfrac{3N\kB}{2U^2} = -\frac{1}{T^2(-\frac{3}{2}N\kB)} > 0$, so $\Delta S_{\mathrm{tot}}(\delta) > 0$: any transfer grows into thermal runaway. For mechanical stability, place a movable diathermal wall between two identical samples at the same $(T, P)$ and displace it slightly by $\delta V > 0$ so side $1$ expands to $V + \delta V$ and side $2$ compresses to $V - \delta V$: stability requires the compressed side's pressure to rise above the expanded side's ($P_2 > P_1$) to push the wall back, which demands $(\partial P/\partial V)_T \le 0$, hence $\kappa_T = -(1/V)(\partial V/\partial P)_T \ge 0$.
+          - kind: formula
+            text: >-
+              $\left(\dfrac{\partial^2 S}{\partial U^2}\right)_{V,N} = -\dfrac{1}{T^2 C_V} \qquad \Delta S_{\mathrm{tot}}(\delta) = -\dfrac{\delta^2}{T^2 C_V} + O(\delta^4) \qquad \kappa_T = -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial P}\right)_T \ge 0$
+          - kind: substitution
+            text: >-
+              For $1\,\text{mol}$ ideal gas at $400\,\text{K}$ ($C_V = 12.47\,\text{J}/\text{K}$), $S''(U) = -5.01 \times 10^{-7}\,\text{J}^{-1}\,\text{K}^{-1} < 0$ (stable); for the virial star with $C = -\tfrac{3}{2}N\kB$, $S''(U) > 0$ (unstable) and Euler residual $|U - TS - \mu N|/|U| = 2.00$.
+          - kind: limit
+            text: >-
+              As $C_V \to \infty$ (a thermal bath), $S''(U) \to 0^-$: $S(U)$ becomes a straight line of constant slope $1/T$, absorbing or giving heat with zero temperature change. As $C_V \to 0^+$, $|S''(U)| \to \infty$: the entropy peak becomes infinitely sharp, so even a tiny energy transfer produces a huge temperature swing that immediately opposes it. As $\kappa_T \to 0^+$ (an incompressible solid), $(\partial P/\partial V)_T \to -\infty$: an infinitesimal compression creates an enormous restoring pressure.
+          - kind: units
+            text: >-
+              $[1/(T^2 C_V)] = \text{K}^{-2}\cdot(\text{J}/\text{K})^{-1} = \text{J}^{-1}\,\text{K}^{-1} = [\partial^2 S/\partial U^2]$; $[\delta^2/(T^2 C_V)] = \text{J}/\text{K} = [\Delta S]$; $[\kappa_T] = \text{Pa}^{-1}$.
+          - kind: result
+            text: >-
+              Concavity ($\partial^2 S/\partial U^2 \le 0$) is equivalent to $C_V \ge 0$, ensuring $\Delta S_{\mathrm{tot}}(\delta) = -\delta^2/(T^2 C_V) < 0$ around an equal split, and mechanical stability requires $\kappa_T \ge 0$; a virial star has $C = -\tfrac{3}{2}N\kB < 0$, making thermal contact unstable.
+        rubric:
+          - text: >-
+              Derives $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$ cleanly from $1/T = (\partial S/\partial U)_{V,N}$.
+            weight: 3
+          - text: >-
+              Expands $S(U + \delta) + S(U - \delta)$ to second order, proves stability $\iff C_V > 0$, and checks the opposite sign for the virial star.
+            weight: 4
+          - text: >-
+              Gives a clear physical movable-wall argument proving $\kappa_T \ge 0$ for mechanical stability.
+            weight: 3
+          - text: >-
+              Checks the $C_V \to \infty$, $C_V \to 0^+$, and $\kappa_T \to 0^+$ limits plus dimensional consistency.
+            weight: 3
+
+  - id: Q-9-bagrut-4
+    type: bagrut
+    title: >-
+      Releasing constraints on a divided argon box
+    prompt: >-
+      A rigid, thermally insulated box of total volume $3.00\,\text{L}$ is divided by an internal wall. Side A holds $n_A = 0.0100\,\text{mol}$ of monatomic argon ($C_{V,A} = \tfrac{3}{2}n_A R$) in $V_{A0} = 0.500\,\text{L}$ at $T_{A0} = 600\,\text{K}$; side B holds $n_B = 0.0200\,\text{mol}$ of argon ($C_{V,B} = \tfrac{3}{2}n_B R$) in $V_{B0} = 2.500\,\text{L}$ at $T_{B0} = 300\,\text{K}$. (Take $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.) Constraints are released in three stages: (a) the wall becomes diathermal while remaining fixed and impermeable; (b) the wall is also freed to slide without friction; (c) the wall is perforated so argon atoms can cross freely.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-3, OBJ-9.1-6]
+        prompt: >-
+          In stage (a) (diathermal rigid wall), the two sides equilibrate to $T_{\mathrm{eq}} = 400\,\text{K}$ with pressures $P_A = 66.52\,\text{kPa}$ and $P_B = 26.61\,\text{kPa}$. Compute the entropy produced in stage (a), $\Delta S_a$, in millijoules per kelvin ($\text{mJ}/\text{K}$).
+        answer: 21.2
+        unit: mJ/K
+        tolerance: 0.02
+        correctFeedback: >-
+          With $C_{V,A} = \tfrac{3}{2}(0.0100)R = 0.1247\,\text{J}/\text{K}$ and $C_{V,B} = \tfrac{3}{2}(0.0200)R = 0.2494\,\text{J}/\text{K}$, $\Delta S_a = 0.1247\ln(400/600) + 0.2494\ln(400/300) = -0.05057 + 0.07176 = +0.02119\,\text{J}/\text{K} = 21.2\,\text{mJ}/\text{K}$.
+        wrongFeedback: >-
+          Evaluate $\Delta S_a = \tfrac{3}{2}n_A R\ln(T_{\mathrm{eq}}/T_{A0}) + \tfrac{3}{2}n_B R\ln(T_{\mathrm{eq}}/T_{B0})$ with $T_{\mathrm{eq}} = 400\,\text{K}$, and convert from $\text{J}/\text{K}$ to $\text{mJ}/\text{K}$ (multiply by $1000$).
+        commonWrong:
+          - value: 0
+            feedback: >-
+              Heat crossed a finite temperature gap ($600\,\text{K}$ to $300\,\text{K}$), so entropy was produced: side B gained more entropy ($+71.8\,\text{mJ}/\text{K}$) than side A lost ($-50.6\,\text{mJ}/\text{K}$).
+            misconception: MC-entropy-flow-is-production
+          - value: 14.1
+            feedback: >-
+              You used $C_V = nR$ instead of $C_V = \tfrac{3}{2}nR$ for monatomic argon ($21.19 \times \tfrac{2}{3} = 14.1\,\text{mJ}/\text{K}$).
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-3, OBJ-9.1-6]
+        prompt: >-
+          In stage (b), the diathermal wall is freed to slide, reaching $V_A = 1.00\,\text{L}$, $V_B = 2.00\,\text{L}$ at common pressure $P_{\mathrm{eq}} = 33.26\,\text{kPa}$ and unchanged $T_{\mathrm{eq}} = 400\,\text{K}$. Compute the additional entropy produced in stage (b), $\Delta S_b$, in $\text{mJ}/\text{K}$.
+        answer: 20.5
+        unit: mJ/K
+        tolerance: 0.02
+        correctFeedback: >-
+          At constant $T = 400\,\text{K}$, $\Delta S_b = n_A R\ln(1.00/0.500) + n_B R\ln(2.00/2.500) = 0.05763 - 0.03711 = +0.02053\,\text{J}/\text{K} = 20.5\,\text{mJ}/\text{K}$ (giving total $\Delta S_a + \Delta S_b = 41.7\,\text{mJ}/\text{K}$).
+        wrongFeedback: >-
+          At constant $T$, evaluate $\Delta S_b = n_A R\ln(V_A/V_{A0}) + n_B R\ln(V_B/V_{B0})$ and convert $\text{J}/\text{K}$ to $\text{mJ}/\text{K}$.
+        commonWrong:
+          - value: 57.6
+            feedback: >-
+              $57.6\,\text{mJ}/\text{K}$ is only the entropy *gain* of side A expanding from $0.50\,\text{L}$ to $1.00\,\text{L}$. Add side B's entropy *decrease* ($-37.1\,\text{mJ}/\text{K}$) as it is compressed from $2.50\,\text{L}$ to $2.00\,\text{L}$.
+          - value: 41.7
+            feedback: >-
+              $41.7\,\text{mJ}/\text{K}$ is the *cumulative* total $\Delta S_a + \Delta S_b$. Stage (b) alone produces $20.5\,\text{mJ}/\text{K}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-3, OBJ-9.1-4]
+        prompt: >-
+          In stage (c), the wall is perforated so argon atoms can pass freely between sides A and B. What happens to the total entropy and the particle distribution?
+        choices:
+          - text: >-
+              Nothing changes ($\Delta S_c = 0$ and zero net particle flow), because both sides hold the same pure gas at equal $T = 400\,\text{K}$ and equal $P = 33.26\,\text{kPa}$, so Gibbs–Duhem guarantees $\mu_A = \mu_B$ already.
+            correct: true
+            feedback: >-
+              Right. For a single-component phase, $\mu = \mu(T, P)$ is uniquely fixed by $T$ and $P$ via Gibbs–Duhem. Equal $T$ and $P$ already imply identical molar density ($0.010\,\text{mol}/\text{L}$ on both sides) and $\mu_A = \mu_B$.
+          - text: >-
+              Argon flows from side B to side A until $n_A = n_B = 0.0150\,\text{mol}$, because $\mu$ is independent of $T$ and $P$.
+            feedback: >-
+              $T$, $P$, and $\mu$ are *not* three independent intensive variables: Gibbs–Duhem fixes $\mu(T, P)$, and equal densities already prevail in the $1.00\,\text{L}$ and $2.00\,\text{L}$ compartments.
+            misconception: MC-intensive-all-independent
+          - text: >-
+              Entropy increases by $(n_A + n_B)R\ln 2$ because atoms now have access to the whole $3.00\,\text{L}$ box.
+            feedback: >-
+              Because both sides contain the *same* species (argon) at identical density and temperature, removing the partition does not increase entropy (Gibbs's paradox: indistinguishable atoms).
+          - text: >-
+              Entropy decreases slightly because atoms lose the constraint that separated them.
+            feedback: >-
+              Releasing an internal constraint in an isolated system can never decrease entropy ($\Delta S \ge 0$); here $\Delta S_c = 0$ because equilibrium in the particle channel was already satisfied.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-9.1-2, OBJ-9.1-3, OBJ-9.1-4, OBJ-9.1-6]
+        prompt: >-
+          (i) Derive $T_{\mathrm{eq}}$, $P_A$, $P_B$ for stage (a) and $V_A$, $V_B$, $P_{\mathrm{eq}}$ for stage (b) from maximising $S_A + S_B$ under the active constraints, and compute the total entropy generated $\Delta S_{\mathrm{tot}} = \Delta S_a + \Delta S_b$. (ii) Prove using the Gibbs–Duhem relation why perforating the wall in stage (c) produces $\Delta S_c = 0$. (iii) Explain why releasing the wall to slide *without* allowing heat flow (an adiabatic frictionless piston) is ill-posed in equilibrium thermodynamics alone. (iv) Check the equal-slope limit $T_{A0} = T_{B0}$ and $P_{A0} = P_{B0}$, verifying that $\Delta S_a = \Delta S_b = 0$ and that $V_{A0}/V_{B0} = n_A/n_B$ already holds.
+        solution:
+          - kind: law
+            text: >-
+              Maximum-entropy conditions $\partial S_A/\partial U_A = \partial S_B/\partial U_B$ ($T_A = T_B$) and $\partial S_A/\partial V_A = \partial S_B/\partial V_B$ ($P_A/T_A = P_B/T_B$); ideal monatomic gas $U = \tfrac{3}{2}nRT$ and $PV = nRT$; Gibbs–Duhem $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$.
+          - kind: manipulation
+            text: >-
+              Stage (a) (diathermal rigid wall, fixed $U_A + U_B = U_{\mathrm{tot}}$): maximising $S_A + S_B$ gives $T_A = T_B = T_{\mathrm{eq}}$. Energy conservation $\tfrac{3}{2}(n_A + n_B)RT_{\mathrm{eq}} = \tfrac{3}{2}n_A RT_{A0} + \tfrac{3}{2}n_B RT_{B0}$ gives $T_{\mathrm{eq}} = \dfrac{n_A T_{A0} + n_B T_{B0}}{n_A + n_B}$, with $P_A = n_A R T_{\mathrm{eq}}/V_{A0}$ and $P_B = n_B R T_{\mathrm{eq}}/V_{B0}$. Stage (b) (diathermal movable wall, $U_A + U_B$ and $V_A + V_B = V_{\mathrm{tot}}$ fixed): maximising $S_A + S_B$ over both $U_A$ and $V_A$ gives $T_A = T_B = T_{\mathrm{eq}}$ (unchanged since $U$ of an ideal gas depends only on $T$ and $U_{\mathrm{tot}}$ is fixed) and $P_A = P_B = P_{\mathrm{eq}}$. Hence $n_A/V_A = n_B/V_B = (n_A + n_B)/V_{\mathrm{tot}}$, yielding $V_A = \dfrac{n_A}{n_A + n_B}V_{\mathrm{tot}}$, $V_B = \dfrac{n_B}{n_A + n_B}V_{\mathrm{tot}}$, and $P_{\mathrm{eq}} = \dfrac{(n_A + n_B)R T_{\mathrm{eq}}}{V_{\mathrm{tot}}}$. Stage (c): integrating Gibbs–Duhem $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$ shows that for a single pure species, $\mu$ is a single-valued function of $(T, P)$ alone; since stage (b) already equalised $T_A = T_B$ and $P_A = P_B$, we automatically have $\mu_A = \mu_B$, so $(\partial S_{\mathrm{tot}}/\partial N_A) = (-\mu_A + \mu_B)/T_{\mathrm{eq}} = 0$ and $\Delta S_c = 0$. Adiabatic piston: if the wall slides without conducting heat, mechanical balance sets $P_A = P_B$, leaving one condition for two unknowns $(T_A, T_B)$; the final energy split depends on how the piston's kinetic energy dissipates via viscosity and shocks on each side, so static equilibrium thermodynamics cannot determine the outcome uniquely (which is why `releaseComposite` refuses `['volume']` without `'energy'`).
+          - kind: formula
+            text: >-
+              $T_{\mathrm{eq}} = \dfrac{n_A T_{A0} + n_B T_{B0}}{n_A + n_B} \qquad V_A = \dfrac{n_A}{n_A + n_B}V_{\mathrm{tot}} \qquad P_{\mathrm{eq}} = \dfrac{(n_A + n_B)R T_{\mathrm{eq}}}{V_{\mathrm{tot}}} \qquad \Delta S_{\mathrm{tot}} = \Delta S_a + \Delta S_b$
+          - kind: substitution
+            text: >-
+              Stage (a): $T_{\mathrm{eq}} = (0.0100 \times 600 + 0.0200 \times 300)/0.0300 = 400.0\,\text{K}$, $P_A = 66.52\,\text{kPa}$, $P_B = 26.61\,\text{kPa}$, $\Delta S_a = 21.19\,\text{mJ}/\text{K}$. Stage (b): $V_A = (1/3)(3.00) = 1.00\,\text{L}$, $V_B = 2.00\,\text{L}$, $P_{\mathrm{eq}} = 33.26\,\text{kPa}$, $\Delta S_b = 20.53\,\text{mJ}/\text{K}$. Total: $\Delta S_{\mathrm{tot}} = 41.71\,\text{mJ}/\text{K}$, and $\Delta S_c = 0$.
+          - kind: limit
+            text: >-
+              In the equal-slope limit $T_{A0} = T_{B0} = T_0$ and $P_{A0} = P_{B0} = P_0$, we get $T_{\mathrm{eq}} = T_0$, so $\Delta S_a = \tfrac{3}{2}n_A R\ln 1 + \tfrac{3}{2}n_B R\ln 1 = 0$. Equal initial $T$ and $P$ also imply $V_{A0}/V_{B0} = n_A/n_B$, so $V_A = V_{A0}$, $V_B = V_{B0}$, and $\Delta S_b = n_A R\ln 1 + n_B R\ln 1 = 0$: releasing constraints that are already satisfied at equilibrium moves nothing and generates zero entropy.
+          - kind: units
+            text: >-
+              $[nR] = \text{J}/\text{K}$, ratios $T_{\mathrm{eq}}/T_0$ and $V/V_0$ are dimensionless, so $\Delta S_a, \Delta S_b$ are in $\text{J}/\text{K}$ (or $\text{mJ}/\text{K}$); $[nRT/V] = \text{J}/\text{m}^3 = \text{Pa}$.
+          - kind: result
+            text: >-
+              Stage (a): $T_{\mathrm{eq}} = 400\,\text{K}$, $P_A = 66.52\,\text{kPa}$, $P_B = 26.61\,\text{kPa}$, $\Delta S_a = 21.19\,\text{mJ}/\text{K}$; stage (b): $V_A = 1.00\,\text{L}$, $V_B = 2.00\,\text{L}$, $P_{\mathrm{eq}} = 33.26\,\text{kPa}$, $\Delta S_b = 20.53\,\text{mJ}/\text{K}$ ($\Delta S_{\mathrm{tot}} = 41.71\,\text{mJ}/\text{K}$); stage (c): $\Delta S_c = 0$ by Gibbs–Duhem; an adiabatic sliding wall is underdetermined without specifying dissipation dynamics.
+        rubric:
+          - text: >-
+              Derives $T_{\mathrm{eq}}$, $P_A$, $P_B$, $V_A$, $V_B$, $P_{\mathrm{eq}}$, and $\Delta S_{\mathrm{tot}} = 41.71\,\text{mJ}/\text{K}$ accurately from constrained entropy maximisation.
+            weight: 4
+          - text: >-
+              Proves via Gibbs–Duhem why $\mu_A = \mu_B$ and $\Delta S_c = 0$ upon perforation in stage (c).
+            weight: 3
+          - text: >-
+              Explains clearly why an adiabatic movable piston is ill-posed in equilibrium thermodynamics alone (dissipation/path dependence).
+            weight: 3
+          - text: >-
+              Checks the equal-$T$, equal-$P$ limit ($\Delta S_a = \Delta S_b = 0$, $V_{A0}/V_{B0} = n_A/n_B$) and dimensional consistency.
+            weight: 3

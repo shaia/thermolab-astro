@@ -1,0 +1,463 @@
+# שאלות החזרה של מודול 09 (ברמת בחינה, 25 נקודות כל אחת, >= 13 נקודות פתוחות, סעיף אחרון פתוח עם
+# בדיקת גבולות ומחוון). הותאמו מ-09-fundamental-relation-problems.md של ThermoLab (בעיות 1, 2, 3 ו-5):
+#   Q-9-bagrut-1: מוצק איינשטיין מאפס (בעיה 1)
+#   Q-9-bagrut-2: אוילר וגיבס–דוהם בהליום (בעיה 2)
+#   Q-9-bagrut-3: עקמומיות, יציבות וכוכב (בעיה 3)
+#   Q-9-bagrut-4: שחרור אילוצים בקופסת ארגון מחולקת (בעיה 5)
+# כל מספר אומת בעזרת src/physics/fundamental.ts.
+lang: he
+chapter: 9
+questions:
+  - id: Q-9-bagrut-1
+    type: bagrut
+    title: >-
+      מוצק איינשטיין מאפס
+    prompt: >-
+      מוצק ממודל כ-$n$ מתנדים הרמוניים בלתי תלויים החולקים $q$ קוונטי אנרגיה זהים ובלתי ניתנים להבחנה בגודל $\varepsilon$, כך שהאנרגיה הפנימית הכוללת שלו היא $U = q\varepsilon$. מספר המיקרו-מצבים המדויק שלו הוא $\Omega(q, n) = \dfrac{(q + n - 1)!}{q!\,(n - 1)!}$, ועבור $q, n \gg 1$ קירוב סטירלינג נותן את היחס היסודי $S(U, n) = \kB\big[(q + n)\ln(q + n) - q\ln q - n\ln n\big]$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-7]
+        prompt: >-
+          חשבו את מספר המיקרו-מצבים המדויק $\Omega(3, 2)$ עבור $q = 3$ קוונטים המחולקים בין $n = 2$ מתנדים.
+        answer: 4
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Omega(3, 2) = \dfrac{(3 + 2 - 1)!}{3!\,(2 - 1)!} = \dfrac{4!}{3!\,1!} = 4$. במפורש, ארבעת המיקרו-מצבים $(q_1, q_2)$ הם $(3, 0)$, $(2, 1)$, $(1, 2)$ ו-$(0, 3)$.
+        wrongFeedback: >-
+          הציבו $q = 3$ ו-$n = 2$ בנוסחה $\Omega(q, n) = \dfrac{(q + n - 1)!}{q!\,(n - 1)!}$, או רשמו את כל הזוגות $(q_1, q_2)$ של שלמים אי-שליליים המקיימים $q_1 + q_2 = 3$.
+        commonWrong:
+          - value: 6
+            feedback: >-
+              $6 = 3!$ מונה תמורות של תוויות ניתנות להבחנה, לא דרכים לחלק $3$ קוונטים זהים בין $2$ מתנדים.
+          - value: 8
+            feedback: >-
+              $8 = 2^3$ מתייחס ל-$3$ הקוונטים כאל חלקיקים ניתנים להבחנה; כאן הקוונטים בלתי ניתנים להבחנה, ולכן נותרים רק $4$ מצבים.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-2, OBJ-9.1-7]
+        prompt: >-
+          גזירת היחס היסודי של סטירלינג נותנת $\dfrac{1}{T} = \dfrac{\kB}{\varepsilon}\ln\!\left(1 + \dfrac{n}{q}\right)$. עבור מוצק איינשטיין בעל $n = 200$ מתנדים, $q = 1000$ קוונטים וגודל קוונט $\varepsilon/\kB = 5.00\,\text{K}$, חשבו את הטמפרטורה $T$, בקלווין.
+        answer: 27.4
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $T = \dfrac{\varepsilon/\kB}{\ln(1 + n/q)} = \dfrac{5.00}{\ln(1 + 200/1000)} = \dfrac{5.00}{\ln(1.2)} = 27.42\,\text{K}$. שימו לב שערך זה גבוה ב-$\approx 2.42\,\text{K}$ (כמעט חצי קוונט, $\tfrac{1}{2}\varepsilon/\kB = 2.50\,\text{K}$) מאומדן החלוקה השווה התמים $q\varepsilon/(n\kB) = 25.0\,\text{K}$.
+        wrongFeedback: >-
+          חשבו את $T = (\varepsilon/\kB) / \ln(1 + n/q)$ עם $\varepsilon/\kB = 5.00\,\text{K}$ ו-$n/q = 200/1000 = 0.20$.
+        commonWrong:
+          - value: 25
+            feedback: >-
+              $25.0\,\text{K}$ הוא קירוב החלוקה השווה בטמפרטורה גבוהה $q\varepsilon/(n\kB)$, המשמיט את היסט חצי-הקוונט. שיפוע סטירלינג המדויק נותן $27.4\,\text{K}$.
+          - value: 0.0365
+            feedback: >-
+              $0.0365\,\text{K}^{-1}$ הוא $1/T = (\kB/\varepsilon)\ln(1.2)$. הפכו אותו כדי לקבל $T = 27.4\,\text{K}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-5, OBJ-9.1-7]
+        prompt: >-
+          כיצד מתנהג קיבול החום של מוצק איינשטיין $C_V(T) = (\partial U/\partial T)_n$ לאורך טווח הטמפרטורות מ-$T \to 0$ ועד $\kB T \gg \varepsilon$?
+        choices:
+          - text: >-
+              הוא נשאר חיובי ממש לכל $T > 0$, מתאפס אקספוננציאלית כאשר $T \to 0$, ועולה בצורה חלקה עד שהוא מתקרב מלמטה לקבוע הקלאסי $n\kB$ כאשר $\kB T \gg \varepsilon$.
+            correct: true
+            feedback: >-
+              נכון. $C_V(T) = n\kB\left(\dfrac{\varepsilon}{\kB T}\right)^2 \dfrac{e^{\varepsilon/(\kB T)}}{(e^{\varepsilon/(\kB T)} - 1)^2}$ חיובי ממש (קעירות $S$), קופא אקספוננציאלית כאשר $\kB T \ll \varepsilon$, ומגיע לרוויה ב-$n\kB$ ב-$T$ גבוהה.
+          - text: >-
+              הוא שווה לקבוע $n\kB$ בכל טמפרטורה חיובית $T > 0$.
+            feedback: >-
+              $C_V = n\kB$ הוא רק גבול הטמפרטורה הגבוהה $\kB T \gg \varepsilon$ שהונח בשיעור 1.1; כאשר $\kB T \lesssim \varepsilon$, הבדידות הקוונטית מדכאת קליטת אנרגיה כך ש-$C_V < n\kB$ (לדוגמה, $C_V = 0.921\,n\kB$ ב-$\kB T = \varepsilon$).
+          - text: >-
+              הוא מתבדר כמו $1/T$ כאשר $T \to 0$ משום שהמכנה $e^{\varepsilon/(\kB T)} - 1$ גדל במהירות.
+            feedback: >-
+              האקספוננט במכנה *מועלה בריבוע* ($e^{2\varepsilon/(\kB T)}$) ואילו במונה יש רק חזקה אחת $e^{\varepsilon/(\kB T)}$, ולכן $C_V \propto (\varepsilon/\kB T)^2 e^{-\varepsilon/(\kB T)} \to 0$ כאשר $T \to 0$.
+          - text: >-
+              הוא נעשה שלילי בטמפרטורה נמוכה משום שבדידות קוונטית הופכת את $S(U)$ לקמורה.
+            feedback: >-
+              $S(U, n)$ קעורה ממש לכל $U > 0$: $\partial^2 S/\partial U^2 = -\dfrac{\kB n}{\varepsilon U(U + n\varepsilon)} < 0$, ולכן $C_V(T) > 0$ בכל טמפרטורה.
+            misconception: MC-convex-negative-t
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-9.1-2, OBJ-9.1-7]
+        prompt: >-
+          מתוך $\Omega(q, n) = \dfrac{(q + n - 1)!}{q!\,(n - 1)!}$ עם $q = U/\varepsilon$: ⁦(i)⁩ הפעילו את קירוב סטירלינג ($\ln m! \approx m\ln m - m$) עבור $q, n \gg 1$ כדי לגזור את $S(U, n) = \kB\big[(q + n)\ln(q + n) - q\ln q - n\ln n\big]$; ⁦(ii)⁩ גזרו כדי למצוא את $1/T = (\partial S/\partial U)_n$, הפכו כדי לקבל ביטויים סגורים מדויקים עבור $U(T)$ ו-$C_V(T) = (\partial U/\partial T)_n$, וחשבו את $C_V/(n\kB)$ ב-$\kB T = \varepsilon$; ⁦(iii)⁩ פתחו את $U(T)$ עבור $\kB T \gg \varepsilon$ עד לתיקון הראשון מעבר ל-$n\kB T$ וציינו מה הונח בשיעור 1.1; ו-⁦(iv)⁩ בדקו הן את גבול הטמפרטורה הגבוהה ($\kB T \gg \varepsilon$) והן את גבול הטמפרטורה הנמוכה ($\kB T \ll \varepsilon$) עבור $U(T)$ ו-$C_V(T)$.
+        solution:
+          - kind: law
+            text: >-
+              אנטרופיית בולצמן $S = \kB\ln\Omega(q, n)$; קירוב סטירלינג $\ln m! \approx m\ln m - m$; השיפוע היסודי $1/T = (\partial S/\partial U)_n$; קיבול חום $C_V = (\partial U/\partial T)_n$.
+          - kind: manipulation
+            text: >-
+              עבור $q, n \gg 1$, החלפת $n - 1$ ב-$n$ נותנת $\ln\Omega \approx (q + n)\ln(q + n) - (q + n) - [q\ln q - q] - [n\ln n - n] = (q + n)\ln(q + n) - q\ln q - n\ln n$. בגזירה לפי $U = q\varepsilon$: $\dfrac{1}{T} = \dfrac{1}{\varepsilon}\dfrac{\partial S}{\partial q} = \dfrac{\kB}{\varepsilon}\big[\ln(q + n) + 1 - \ln q - 1\big] = \dfrac{\kB}{\varepsilon}\ln\!\left(1 + \dfrac{n}{q}\right)$. בהיפוך: $1 + \dfrac{n}{q} = e^{\varepsilon/(\kB T)} \implies U(T) = q\varepsilon = \dfrac{n\varepsilon}{e^{\varepsilon/(\kB T)} - 1}$. גזירה לפי $T$ נותנת $C_V(T) = n\kB\left(\dfrac{\varepsilon}{\kB T}\right)^2 \dfrac{e^{\varepsilon/(\kB T)}}{(e^{\varepsilon/(\kB T)} - 1)^2}$.
+          - kind: formula
+            text: >-
+              $S(U, n) = \kB\big[(q + n)\ln(q + n) - q\ln q - n\ln n\big] \qquad U(T) = \dfrac{n\varepsilon}{e^{\varepsilon/(\kB T)} - 1} \qquad C_V(T) = n\kB\left(\dfrac{\varepsilon}{\kB T}\right)^2 \dfrac{e^{\varepsilon/(\kB T)}}{(e^{\varepsilon/(\kB T)} - 1)^2}$
+          - kind: substitution
+            text: >-
+              ב-$\kB T = \varepsilon$ ($x \equiv \varepsilon/(\kB T) = 1$): $U = n\varepsilon/(e - 1) = 0.5820\,n\varepsilon$ ו-$C_V/(n\kB) = e/(e - 1)^2 = 0.9207$. ב-$n = 200$, $q = 1000$, $\varepsilon/\kB = 5.00\,\text{K}$: $T = 5.00/\ln(1.2) = 27.42\,\text{K}$.
+          - kind: limit
+            text: >-
+              גבול טמפרטורה גבוהה ($x = \varepsilon/(\kB T) \ll 1$): $e^x - 1 = x\big(1 + \tfrac{1}{2}x + \tfrac{1}{6}x^2 + \cdots\big)$, ולכן $U(T) = \dfrac{n\varepsilon}{x}\big(1 - \tfrac{1}{2}x + \tfrac{1}{12}x^2 - \cdots\big) = n\kB T - \tfrac{1}{2}n\varepsilon + O(n\varepsilon\,x)$. באופן שקול $T \approx U/(n\kB) + \varepsilon/(2\kB)$ ו-$C_V(T) \to n\kB(1 - x^2/12) \to n\kB$: בכך מתקבל מיפוי החלוקה השווה בקיבול חום קבוע $U \approx n\kB T$ משיעור 1.1 כגבול טמפרטורה גבוהה, תוך חשיפת היסט חצי-הקוונט החסר בו $-\tfrac{1}{2}n\varepsilon$. גבול טמפרטורה נמוכה ($x \gg 1$): $e^x - 1 \approx e^x$, ולכן $U(T) \approx n\varepsilon e^{-\varepsilon/(\kB T)} \to 0$ ו-$C_V(T) \approx n\kB(\varepsilon/\kB T)^2 e^{-\varepsilon/(\kB T)} \to 0$ באופן אקספוננציאלי כשהמתנדים קופאים.
+          - kind: units
+            text: >-
+              $q = U/\varepsilon$ ו-$x = \varepsilon/(\kB T)$ חסרי ממדים; $[n\varepsilon] = \text{J} = [U]$, ו-$[n\kB] = \text{J}/\text{K} = [S] = [C_V]$.
+          - kind: result
+            text: >-
+              $U(T) = n\varepsilon/(e^{\varepsilon/(\kB T)} - 1)$ ו-$C_V(T) = n\kB(\varepsilon/\kB T)^2 e^{\varepsilon/(\kB T)}/(e^{\varepsilon/(\kB T)} - 1)^2$; בטמפרטורה גבוהה $U \approx n\kB T - \tfrac{1}{2}n\varepsilon$ ו-$C_V \to n\kB$, ואילו כאשר $T \to 0$ הן $U$ והן $C_V$ מתאפסים אקספוננציאלית.
+        rubric:
+          - text: >-
+              גזירה נקייה של אנטרופיית סטירלינג $S(U, n) = \kB[(q + n)\ln(q + n) - q\ln q - n\ln n]$ מתוך $\Omega(q, n)$ עבור $q, n \gg 1$.
+            weight: 3
+          - text: >-
+              גזירה לקבלת $1/T = (\kB/\varepsilon)\ln(1 + n/q)$ והיפוך לקבלת ביטויים סגורים של $U(T)$ ו-$C_V(T)$, עם חישוב $C_V/(n\kB) = 0.921$ ב-$\kB T = \varepsilon$.
+            weight: 4
+          - text: >-
+              פיתוח $U(T)$ בטמפרטורה גבוהה עד לתיקון $-\tfrac{1}{2}n\varepsilon$ וקישור להנחת קיבול החום הקבוע בשיעור 1.1.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות — טמפרטורה גבוהה ($C_V \to n\kB$) וטמפרטורה נמוכה (קפיאה אקספוננציאלית $C_V \to 0$) — וכן עקביות יחידות.
+            weight: 3
+
+  - id: Q-9-bagrut-2
+    type: bagrut
+    title: >-
+      אוילר וגיבס–דוהם בהליום
+    prompt: >-
+      מול אחד ($N = N_A$) של הליום חד-אטומי ($m = 6.646 \times 10^{-27}\,\text{kg}$) נמצא בשיווי משקל בטמפרטורה $T = 300\,\text{K}$ ובלחץ $P = 1.00\,\text{bar} = 1.00 \times 10^5\,\text{Pa}$, ומתואר על ידי היחס היסודי של סאקור–טטרודה $S(U, V, N) = N\kB\left[\ln\!\left(\dfrac{V}{N}\left(\dfrac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \dfrac{5}{2}\right]$. קחו $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$ ו-$h = 6.6261 \times 10^{-34}\,\text{J}\cdot\text{s}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-2, OBJ-9.1-4]
+        prompt: >-
+          חשבו את האנטרופיה המולרית $S$ של הליום ב-$T = 300\,\text{K}$ וב-$P = 1.00\,\text{bar}$, ביחידות $\text{J}/\text{K}$.
+        answer: 126.3
+        unit: J/K
+        tolerance: 0.02
+        correctFeedback: >-
+          עם $\lambda = h/\sqrt{2\pi m\kB T} = 50.38\,\text{pm}$ ו-$V/N = \kB T/P = 4.142 \times 10^{-26}\,\text{m}^3$, מתקיים $V/(N\lambda^3) = 3.239 \times 10^5$, ולכן $S = R\big[\ln(3.239 \times 10^5) + \tfrac{5}{2}\big] = 8.3145(12.688 + 2.500) = 126.28\,\text{J}/\text{K}$.
+        wrongFeedback: >-
+          השתמשו ב-$U/N = \tfrac{3}{2}\kB T$ וב-$V/N = \kB T / P$ בתוך $S = R\big[\ln\!\big(\frac{\kB T}{P\lambda^3}\big) + \tfrac{5}{2}\big]$ עם $\lambda = h/\sqrt{2\pi m\kB T}$.
+        commonWrong:
+          - value: 105.5
+            feedback: >-
+              השמטתם את האיבר $+\tfrac{5}{2}R = +20.79\,\text{J}/\text{K}$ שבתוך הסוגריים של סאקור–טטרודה ($126.28 - 20.79 = 105.5\,\text{J}/\text{K}$).
+          - value: 154.8
+            feedback: >-
+              $154.85\,\text{J}/\text{K}$ היא האנטרופיה המולרית של **ארגון** ($m = 39.95\,\text{u}$) ב-$298.15\,\text{K}$, לא של הליום ($m = 4.003\,\text{u}$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-4]
+        prompt: >-
+          עבור מול הליום זה ב-$300\,\text{K}$ וב-$1.00\,\text{bar}$, מתקיים $U = \tfrac{3}{2}RT = 3741.5\,\text{J}$, $PV = RT = 2494.3\,\text{J}$ ו-$TS = 37884.4\,\text{J}$. השתמשו ביחס אוילר $U = TS - PV + \mu N$ כדי לחשב את $\mu N$, בג'אול.
+        answer: -31649
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          $\mu N = U - TS + PV = 3741.5 - 37884.4 + 2494.3 = -31648.6\,\text{J}$ (מה שנותן $\mu = -0.328\,\text{eV}$ לכל אטום הליום).
+        wrongFeedback: >-
+          סדרו את יחס אוילר $U = TS - PV + \mu N$ לצורה $\mu N = U - TS + PV$ והציבו את שלושת הערכים הנתונים בג'אול.
+        commonWrong:
+          - value: 31649
+            feedback: >-
+              הסימן הפוך: $\mu N$ הוא *שלילי* ($-31649\,\text{J}$) משום ש-$TS$ ($37884\,\text{J}$) גדול בהרבה מ-$U + PV$ ($6236\,\text{J}$).
+          - value: -36637
+            feedback: >-
+              שימו לב לסימן של $PV$: העברת $-PV$ מאגף ימין של $U = TS - PV + \mu N$ לשמאל נותנת $+PV$, ולכן $\mu N = U - TS + PV = -31649\,\text{J}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-4]
+        prompt: >-
+          מדוע הפוטנציאל הכימי $\mu(T, P)$ של הליום נקבע לחלוטין ברגע שנבחרו $T$ ו-$P$, ללא כל דרגת חופש נוספת?
+        choices:
+          - text: >-
+              משום שאקסטנסיביות כופה את יחס אוילר $U = TS - PV + \mu N$, ושילוב הדיפרנציאל שלו עם $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ נותן את יחס גיבס–דוהם $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$.
+            correct: true
+            feedback: >-
+              נכון. יחס גיבס–דוהם מבטל דרגת חופש אינטנסיבית אחת בכל פאזה חד-רכיבית אקסטנסיבית, ומשאיר רק שני משתנים אינטנסיביים בלתי תלויים ($T$ ו-$P$).
+          - text: >-
+              רק משום שההליום מטופל כגז אידיאלי; עבור גז ממשי עם אינטראקציות אפשר לשנות את $T$, $P$ ו-$\mu$ באופן בלתי תלוי זה בזה.
+            feedback: >-
+              יחס גיבס–דוהם נשען אך ורק על אקסטנסיביות ($S(\lambda U, \lambda V, \lambda N) = \lambda S$), ולעולם לא על אידיאליות. הוא מאלץ את $T, P, \mu$ בכל זורם חד-רכיבי אקסטנסיבי.
+            misconception: MC-intensive-all-independent
+          - text: >-
+              משום ש-$\mu$ הוא משתנה אקסטנסיבי הפרופורציוני ל-$N$.
+            feedback: >-
+              $\mu = -T(\partial S/\partial N)_{U,V}$ הוא *אינטנסיבי* (אינו תלוי בגודל הדגימה $N$ ב-$T$ וב-$P$ קבועים); המכפלה $\mu N$ היא האקסטנסיבית.
+          - text: >-
+              משום שההליום הוא חד-אטומי, כך שהאנרגיה הפנימית שלו $U$ אינה תלויה ב-$V$.
+            feedback: >-
+              גם כאשר $U$ תלויה ב-$V$ (כמו בזורם ואן דר ואלס או במים נוזליים), יחס גיבס–דוהם עדיין מתקיים וקובע $\mathrm{d}\mu = (V\,\mathrm{d}P - S\,\mathrm{d}T)/N$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-9.1-2, OBJ-9.1-4]
+        prompt: >-
+          מתוך משוואת סאקור–טטרודה $S(U, V, N)$: ⁦(i)⁩ הוכיחו הומוגניות מדויקת ממעלה ראשונה $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$; ⁦(ii)⁩ גזרו את $S(U, V, N)$ כדי למצוא את $1/T$, $P/T$ ו-$-\mu/T$, שחזרו את $U = \tfrac{3}{2}N\kB T$ ואת $PV = N\kB T$, ואמתו את יחס אוילר $U = TS - PV + \mu N$ איבר אחר איבר; ⁦(iii)⁩ בטאו את $\mu$ כפונקציה טהורה של $T$ ושל $P$ (באמצעות $\lambda = h/\sqrt{2\pi m\kB T}$) ואמתו את יחס גיבס–דוהם $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$ ישירות באמצעות גזירה חלקית; ו-⁦(iv)⁩ בדקו את הגבול הקלאסי הדליל ($n\lambda^3 \ll 1$) ואת גבול הניוון הקוונטי בטמפרטורה נמוכה ($n\lambda^3 \sim 1$).
+        solution:
+          - kind: law
+            text: >-
+              הדיפרנציאל היסודי $\mathrm{d}S = \frac{1}{T}\mathrm{d}U + \frac{P}{T}\mathrm{d}V - \frac{\mu}{T}\mathrm{d}N$; יחס אוילר $U = TS - PV + \mu N$; יחס גיבס–דוהם $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$.
+          - kind: manipulation
+            text: >-
+              שינוי קנה המידה $(U, V, N) \mapsto (\lambda U, \lambda V, \lambda N)$ מותיר את $V/N$ ואת $U/N$ אינווריאנטיים, בעוד המקדם $N\kB$ מקבל גורם $\lambda$, מה שמוכיח $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$. בנגזרות חלקיות: (1) $1/T = (\partial S/\partial U)_{V,N} = \frac{3N\kB}{2U} \implies U = \tfrac{3}{2}N\kB T$; (2) $P/T = (\partial S/\partial V)_{U,N} = \frac{N\kB}{V} \implies PV = N\kB T$; (3) $-\mu/T = (\partial S/\partial N)_{U,V} = \frac{S}{N} + N\kB\big(-\frac{1}{N} - \frac{3}{2N}\big) = \frac{S}{N} - \frac{5}{2}\kB$. הכפלת (3) ב-$NT$ נותנת מיד $TS - PV + \mu N = TS - N\kB T + (-TS + \tfrac{5}{2}N\kB T) = \tfrac{3}{2}N\kB T = U$. הצבת $U/N = \tfrac{3}{2}\kB T$ ו-$V/N = \kB T/P$ לתוך $-\mu/T = \kB\ln[V/(N\lambda^3)]$ נותנת $\mu(T, P) = \kB T\ln\!\left(\dfrac{P\lambda^3}{\kB T}\right) = \kB T\ln P - \tfrac{5}{2}\kB T\ln T + \kB T\ln\!\left(\dfrac{h^3}{(2\pi m)^{3/2}\kB^{5/2}}\right)$. גזירת $\mu(T, P)$: $(\partial\mu/\partial P)_T = \kB T/P = V/N$, ו-$(\partial\mu/\partial T)_P = \mu/T - \tfrac{5}{2}\kB = -S/N$. מכאן $N\,\mathrm{d}\mu = V\,\mathrm{d}P - S\,\mathrm{d}T \iff S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$.
+          - kind: formula
+            text: >-
+              $\mu(T, P) = \kB T\ln\!\left(\dfrac{P\lambda^3}{\kB T}\right) \qquad \left(\dfrac{\partial\mu}{\partial P}\right)_T = \dfrac{V}{N} \qquad \left(\dfrac{\partial\mu}{\partial T}\right)_P = -\dfrac{S}{N}$
+          - kind: substitution
+            text: >-
+              עבור $1\,\text{mol}$ הליום ב-$300\,\text{K}$ וב-$1.00\,\text{bar}$: $\lambda = 50.38\,\text{pm}$, $n\lambda^3 = P\lambda^3/(\kB T) = 3.09 \times 10^{-6}$, $TS - PV + \mu N = 37884.4 - 2494.3 - 31648.6 = 3741.5\,\text{J} = U$ עד כל הספרות השמורות.
+          - kind: limit
+            text: >-
+              בגבול הקלאסי הדליל בטמפרטורה גבוהה $n\lambda^3 = P\lambda^3/(\kB T) \ll 1$ (כאן $3.09 \times 10^{-6}$), מתקיים $\ln(n\lambda^3) \ll 0$, כך ש-$\mu < 0$ גדול בערכו המוחלט ו-$S > 0$. כאשר $T \to 0$ (או $P \to \infty$) כך ש-$n\lambda^3$ מתקרב ל-$1$, $\mu$ עולה אל $0$ ו-$S$ צונחת אל $-\infty$: מודל סאקור–טטרודה הקלאסי נשבר במקום שבו המרחק הבין-חלקיקי נעשה בר-השוואה לאורך הגל התרמי של דה ברויי $\lambda$ והסטטיסטיקה הקוונטית משתלטת.
+          - kind: units
+            text: >-
+              $[\lambda^3] = \text{m}^3$ ו-$[\kB T/P] = \text{J}/\text{Pa} = \text{m}^3$, כך ש-$P\lambda^3/(\kB T)$ חסר ממדים; $[\mu] = [\kB T] = \text{J}$, וכל איבר ב-$U = TS - PV + \mu N$ הוא בג'אול.
+          - kind: result
+            text: >-
+              משוואת סאקור–טטרודה אקסטנסיבית במדויק; שלושת שיפועיה משחזרים את $U = \tfrac{3}{2}N\kB T$, את $PV = N\kB T$ ואת $\mu(T, P) = \kB T\ln(P\lambda^3/\kB T)$, ומקיימים זהותית הן את יחס אוילר ($TS - PV + \mu N = U = 3741.5\,\text{J}$ בהליום) והן את יחס גיבס–דוהם בתחום הקלאסי הדליל $n\lambda^3 \ll 1$.
+        rubric:
+          - text: >-
+              הוכחת $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$ וחישוב נקי של כל שלושת השיפועים ($1/T$, $P/T$, $-\mu/T$).
+            weight: 3
+          - text: >-
+              אימות אלגברי של יחס אוילר $U = TS - PV + \mu N$ איבר אחר איבר ובדיקתו מול ערכי ההליום.
+            weight: 3
+          - text: >-
+              ביטוי $\mu(T, P) = \kB T\ln(P\lambda^3/\kB T)$ ואימות ישיר של $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$ באמצעות גזירה חלקית.
+            weight: 4
+          - text: >-
+              בדיקת הגבול הדליל ($n\lambda^3 \ll 1$) ושבירת המודל ב-$T$ נמוכה ($n\lambda^3 \sim 1$) וכן עקביות יחידות.
+            weight: 3
+
+  - id: Q-9-bagrut-3
+    type: bagrut
+    title: >-
+      עקמומיות, יציבות וכוכב
+    prompt: >-
+      עבור כל יחס יסודי בשיווי משקל $S(U, V, N)$, הנחת הקעירות דורשת $\partial^2 S/\partial U^2 \le 0$ ויציבות מכנית $\kappa_T \ge 0$. לעומת זאת, כדור גז אידיאלי הקשור בכבידה עצמית מקיים את יחס הוויריאל $U = -\tfrac{3}{2}N\kB T < 0$, עם היחס היסודי $S(U, N) = -\tfrac{3}{2}N\kB\ln\!\left(\dfrac{-U}{N^3 E_0}\right)$ (עבור קנה מידה חיובי $E_0$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-5]
+        prompt: >-
+          עבור $1.00\,\text{mol}$ של גז אידיאלי חד-אטומי רגיל ($C_V = \tfrac{3}{2}R$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$) בטמפרטורה $T = 400\,\text{K}$, חשבו את עקמומיות האנטרופיה $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$, ביחידות של $10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$ (לדוגמה, הזינו `-5.01` עבור $-5.01 \times 10^{-7}$).
+        answer: -5.01
+        unit: 10^-7/(J K)
+        tolerance: 0.02
+        correctFeedback: >-
+          $C_V = \tfrac{3}{2}(8.3145) = 12.47\,\text{J}/\text{K}$, ולכן $-1/(T^2 C_V) = -1/(400^2 \times 12.47) = -5.01 \times 10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$.
+        wrongFeedback: >-
+          חשבו את $-1/(T^2 C_V)$ עם $T = 400\,\text{K}$ ו-$C_V = \tfrac{3}{2}R = 12.47\,\text{J}/\text{K}$, ואז בטאו ביחידות של $10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$.
+        commonWrong:
+          - value: 5.01
+            feedback: >-
+              חסר סימן מינוס: לחומר יציב עם $C_V > 0$ יש עקמומיות *שלילית* $\partial^2 S/\partial U^2 = -1/(T^2 C_V) = -5.01 \times 10^{-7}\,\text{J}^{-1}\,\text{K}^{-1}$.
+          - value: -7.52
+            feedback: >-
+              השתמשתם ב-$C_V = R$ במקום $C_V = \tfrac{3}{2}R$ עבור גז אידיאלי חד-אטומי.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-5]
+        prompt: >-
+          עבור הגז הוויריאלי הקשור בכבידה עצמית המקיים $U = -\tfrac{3}{2}N\kB T$, חשבו את קיבול החום חסר הממדים שלו $C/(N\kB)$.
+        answer: -1.5
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $C = \mathrm{d}U/\mathrm{d}T = -\tfrac{3}{2}N\kB$, ולכן $C/(N\kB) = -1.5$. הקרנת אנרגיה החוצה ($\mathrm{d}U < 0$) גורמת לכוכב להתכווץ ולהתחמם ($\mathrm{d}T > 0$).
+        wrongFeedback: >-
+          גזרו את $U = -\tfrac{3}{2}N\kB T$ לפי $T$ ב-$N$ קבוע וחלקו ב-$N\kB$.
+        commonWrong:
+          - value: 1.5
+            feedback: >-
+              שימו לב לסימן המינוס ב-$U = -\tfrac{3}{2}N\kB T$: הכבידה הופכת את קיבול החום הוויריאלי ל*שלילי* ($C/(N\kB) = -1.5$).
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-5, OBJ-9.1-1]
+        prompt: >-
+          שני כוכבים זהים הקשורים בכבידה עצמית מובאים למגע תרמי חלש, כאשר כוכב $1$ חם במעט מכוכב $2$ ($T_1 > T_2$). מה מתרחש, ואילו מהנחות היסוד של האנטרופיה מפר כוכב בודד?
+        choices:
+          - text: >-
+              אנרגיה זורמת מכוכב $1$ לכוכב $2$, מה שהופך את כוכב $1$ לחם יותר ואת כוכב $2$ לקר יותר בבריחה תרמית; הכוכב מפר הן **קעירות** ($C < 0$) והן **אקסטנסיביות** (שארית אוילר $= 2.00$).
+            correct: true
+            feedback: >-
+              נכון. מכיוון ש-$C < 0$, איבוד אנרגיה מעלה את $T_1$ בעוד קליטת אנרגיה מורידה את $T_2$, מה שמרחיב את הפרש הטמפרטורות במקום לסגור אותו. כבידה ארוכת-טווח שוברת גם הומוגניות ממעלה ראשונה ($S(U, N)$ אינה אקסטנסיבית).
+          - text: >-
+              חום זורם מכוכב $1$ לכוכב $2$ עד ששניהם מתייצבים בצורה חלקה בטמפרטורה הממוצעת $(T_1 + T_2)/2$.
+            feedback: >-
+              זה קורה רק כאשר $C > 0$ ($S$ קעורה). כאשר $C < 0$, מצב שוויון הטמפרטורות הוא *מינימום* בלתי יציב של $S_1 + S_2$.
+          - text: >-
+              לכוכב $1$ יש טמפרטורה מוחלטת שלילית $T_1 < 0$, ולכן חום זורם מכוכב $2$ לכוכב $1$.
+            feedback: >-
+              לשני הכוכבים טמפרטורה חיובית $T = -2U/(3N\kB) > 0$. קמירות ($\partial^2 S/\partial U^2 > 0$) נותנת *קיבול חום* שלילי $C < 0$, לא טמפרטורה שלילית.
+            misconception: MC-convex-negative-t
+          - text: >-
+              הכוכב מקיים קעירות ואקסטנסיביות, ונכשל רק באדיטיביות.
+            feedback: >-
+              גז בעל כבידה עצמית מפר קעירות ($\partial^2 S/\partial U^2 = +3N\kB/(2U^2) > 0$) ואקסטנסיביות ($S(\lambda U, \lambda N) \ne \lambda S(U, N)$, מה שנותן שארית אוילר $2.00$).
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-9.1-5]
+        prompt: >-
+          ⁦(i)⁩ מתוך $1/T = (\partial S/\partial U)_{V,N}$, גזרו את $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$. ⁦(ii)⁩ התבוננו בשתי תת-מערכות זהות שכל אחת מהן מתחילה באנרגיה $U$ במגע תרמי; פתחו את $S_{\mathrm{tot}}(\delta) = S(U + \delta) + S(U - \delta)$ עד סדר שני בהעברה קטנה $\delta$ והוכיחו שהחלוקה השווה $\delta = 0$ היא מקסימום מקומי של $S_{\mathrm{tot}}$ אם ורק אם $C_V > 0$, ולאחר מכן אמתו את הסימן ההפוך עבור הכוכב הוויריאלי $S(U, N) = -\tfrac{3}{2}N\kB\ln(-U/(N^3 E_0))$. ⁦(iii)⁩ תנו טיעון פיזיקלי, באמצעות דופן ניידת בין שתי דגימות זהות בטמפרטורה $T$ קבועה, המראה מדוע יציבות מכנית דורשת $\kappa_T = -(1/V)(\partial V/\partial P)_T \ge 0$. ⁦(iv)⁩ בדקו את הגבולות $C_V \to \infty$, $C_V \to 0^+$ ו-$\kappa_T \to 0^+$.
+        solution:
+          - kind: law
+            text: >-
+              הגדרת הטמפרטורה $1/T = (\partial S/\partial U)_{V,N}$; קיבול חום בנפח קבוע $C_V = (\partial U/\partial T)_{V,N}$; עקרון מקסימום האנטרופיה בשיווי משקל; דחיסות איזותרמית $\kappa_T = -(1/V)(\partial V/\partial P)_T$.
+          - kind: manipulation
+            text: >-
+              גזירת $1/T$ לפי $U$ ב-$(V, N)$ קבועים לפי כלל השרשרת נותנת $\left(\dfrac{\partial^2 S}{\partial U^2}\right)_{V,N} = \dfrac{\partial}{\partial T}\!\left(\dfrac{1}{T}\right)\left(\dfrac{\partial T}{\partial U}\right)_{V,N} = -\dfrac{1}{T^2 C_V}$. כעת נפתח בטור טיילור $S(U \pm \delta) = S(U) \pm S'(U)\delta + \tfrac{1}{2}S''(U)\delta^2 + O(\delta^3)$: האיברים מסדר ראשון מתבטלים זהותית, ונותר $\Delta S_{\mathrm{tot}}(\delta) = S(U + \delta) + S(U - \delta) - 2S(U) = S''(U)\,\delta^2 + O(\delta^4) = -\dfrac{\delta^2}{T^2 C_V} + O(\delta^4)$. לכן $\delta = 0$ הוא מקסימום מקומי ($\Delta S_{\mathrm{tot}} < 0$ לכל $\delta \ne 0$ קטן) אם ורק אם $C_V > 0$. עבור הכוכב הוויריאלי, $S'(U) = -\tfrac{3N\kB}{2U} = \frac{1}{T} > 0$ (מאחר ש-$U < 0$) ו-$S''(U) = +\tfrac{3N\kB}{2U^2} = -\frac{1}{T^2(-\frac{3}{2}N\kB)} > 0$, ולכן $\Delta S_{\mathrm{tot}}(\delta) > 0$: כל העברה גדלה והופכת לבריחה תרמית. ליציבות מכנית, נציב דופן ניידת ומוליכת חום בין שתי דגימות זהות באותם $(T, P)$ ונזיז אותה במעט ב-$\delta V > 0$ כך שצד $1$ מתפשט ל-$V + \delta V$ וצד $2$ נדחס ל-$V - \delta V$: יציבות מחייבת שלחץ הצד הדחוס יעלה מעל לחץ הצד שהתפשט ($P_2 > P_1$) כדי לדחוף את הדופן חזרה, מה שדורש $(\partial P/\partial V)_T \le 0$, ומכאן $\kappa_T = -(1/V)(\partial V/\partial P)_T \ge 0$.
+          - kind: formula
+            text: >-
+              $\left(\dfrac{\partial^2 S}{\partial U^2}\right)_{V,N} = -\dfrac{1}{T^2 C_V} \qquad \Delta S_{\mathrm{tot}}(\delta) = -\dfrac{\delta^2}{T^2 C_V} + O(\delta^4) \qquad \kappa_T = -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial P}\right)_T \ge 0$
+          - kind: substitution
+            text: >-
+              עבור $1\,\text{mol}$ גז אידיאלי ב-$400\,\text{K}$ ($C_V = 12.47\,\text{J}/\text{K}$), $S''(U) = -5.01 \times 10^{-7}\,\text{J}^{-1}\,\text{K}^{-1} < 0$ (יציב); עבור הכוכב הוויריאלי עם $C = -\tfrac{3}{2}N\kB$, $S''(U) > 0$ (בלתי יציב) ושארית אוילר $|U - TS - \mu N|/|U| = 2.00$.
+          - kind: limit
+            text: >-
+              כאשר $C_V \to \infty$ (מאגר חום), $S''(U) \to 0^-$: $S(U)$ נעשית קו ישר בעל שיפוע קבוע $1/T$, הקולט או מוסר חום בלי שינוי טמפרטורה. כאשר $C_V \to 0^+$, $|S''(U)| \to \infty$: שיא האנטרופיה נעשה חד לאין שיעור, כך שאפילו העברת אנרגיה זעירה יוצרת קפיצת טמפרטורה ענקית המתנגדת לה מיד. כאשר $\kappa_T \to 0^+$ (מוצק בלתי דחיס), $(\partial P/\partial V)_T \to -\infty$: דחיסה אינפיניטסימלית יוצרת לחץ מחזיר עצום.
+          - kind: units
+            text: >-
+              $[1/(T^2 C_V)] = \text{K}^{-2}\cdot(\text{J}/\text{K})^{-1} = \text{J}^{-1}\,\text{K}^{-1} = [\partial^2 S/\partial U^2]$; $[\delta^2/(T^2 C_V)] = \text{J}/\text{K} = [\Delta S]$; $[\kappa_T] = \text{Pa}^{-1}$.
+          - kind: result
+            text: >-
+              קעירות ($\partial^2 S/\partial U^2 \le 0$) שקולה ל-$C_V \ge 0$, ומבטיחה $\Delta S_{\mathrm{tot}}(\delta) = -\delta^2/(T^2 C_V) < 0$ סביב חלוקה שווה, ויציבות מכנית דורשת $\kappa_T \ge 0$; לכוכב ויריאלי יש $C = -\tfrac{3}{2}N\kB < 0$, ההופך מגע תרמי לבלתי יציב.
+        rubric:
+          - text: >-
+              גזירה נקייה של $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$ מתוך $1/T = (\partial S/\partial U)_{V,N}$.
+            weight: 3
+          - text: >-
+              פיתוח $S(U + \delta) + S(U - \delta)$ עד סדר שני, הוכחת יציבות $\iff C_V > 0$, ובדיקת הסימן ההפוך עבור הכוכב הוויריאלי.
+            weight: 4
+          - text: >-
+              טיעון פיזיקלי ברור עם דופן ניידת המוכיח $\kappa_T \ge 0$ ליציבות מכנית.
+            weight: 3
+          - text: >-
+              בדיקת הגבולות $C_V \to \infty$, $C_V \to 0^+$ ו-$\kappa_T \to 0^+$ וכן עקביות יחידות.
+            weight: 3
+
+  - id: Q-9-bagrut-4
+    type: bagrut
+    title: >-
+      שחרור אילוצים בקופסת ארגון מחולקת
+    prompt: >-
+      קופסה קשיחה ומבודדת תרמית בנפח כולל $3.00\,\text{L}$ מחולקת באמצעות דופן פנימית. צד ⁦A⁩ מכיל $n_A = 0.0100\,\text{mol}$ של ארגון חד-אטומי ($C_{V,A} = \tfrac{3}{2}n_A R$) בנפח $V_{A0} = 0.500\,\text{L}$ בטמפרטורה $T_{A0} = 600\,\text{K}$; צד ⁦B⁩ מכיל $n_B = 0.0200\,\text{mol}$ של ארגון ($C_{V,B} = \tfrac{3}{2}n_B R$) בנפח $V_{B0} = 2.500\,\text{L}$ בטמפרטורה $T_{B0} = 300\,\text{K}$. (קחו $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.) האילוצים משוחררים בשלושה שלבים: (א) הדופן נעשית מוליכת חום (דיאתרמית) תוך שהיא נשארת קבועה ואטומה; (ב) הדופן משוחררת גם להחליק ללא חיכוך; (ג) הדופן מנוקבת כך שאטומי הארגון יכולים לעבור בחופשיות.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-3, OBJ-9.1-6]
+        prompt: >-
+          בשלב (א) (דופן דיאתרמית קשיחה), שני הצדדים מגיעים לשיווי משקל ב-$T_{\mathrm{eq}} = 400\,\text{K}$ עם לחצים $P_A = 66.52\,\text{kPa}$ ו-$P_B = 26.61\,\text{kPa}$. חשבו את האנטרופיה המיוצרת בשלב (א), $\Delta S_a$, במיליג'אול לקלווין ($\text{mJ}/\text{K}$).
+        answer: 21.2
+        unit: mJ/K
+        tolerance: 0.02
+        correctFeedback: >-
+          עם $C_{V,A} = \tfrac{3}{2}(0.0100)R = 0.1247\,\text{J}/\text{K}$ ו-$C_{V,B} = \tfrac{3}{2}(0.0200)R = 0.2494\,\text{J}/\text{K}$, מתקיים $\Delta S_a = 0.1247\ln(400/600) + 0.2494\ln(400/300) = -0.05057 + 0.07176 = +0.02119\,\text{J}/\text{K} = 21.2\,\text{mJ}/\text{K}$.
+        wrongFeedback: >-
+          חשבו $\Delta S_a = \tfrac{3}{2}n_A R\ln(T_{\mathrm{eq}}/T_{A0}) + \tfrac{3}{2}n_B R\ln(T_{\mathrm{eq}}/T_{B0})$ עם $T_{\mathrm{eq}} = 400\,\text{K}$, והמירו מ-$\text{J}/\text{K}$ ל-$\text{mJ}/\text{K}$ (הכפילו ב-$1000$).
+        commonWrong:
+          - value: 0
+            feedback: >-
+              חום חצה הפרש טמפרטורות סופי ($600\,\text{K}$ אל $300\,\text{K}$), ולכן נוצרה אנטרופיה: צד ⁦B⁩ קיבל יותר אנטרופיה ($+71.8\,\text{mJ}/\text{K}$) משאיבד צד ⁦A⁩ ($-50.6\,\text{mJ}/\text{K}$).
+            misconception: MC-entropy-flow-is-production
+          - value: 14.1
+            feedback: >-
+              השתמשתם ב-$C_V = nR$ במקום ב-$C_V = \tfrac{3}{2}nR$ עבור ארגון חד-אטומי ($21.19 \times \tfrac{2}{3} = 14.1\,\text{mJ}/\text{K}$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-9.1-3, OBJ-9.1-6]
+        prompt: >-
+          בשלב (ב), הדופן הדיאתרמית משוחררת להחליק, ומגיעה ל-$V_A = 1.00\,\text{L}$ ו-$V_B = 2.00\,\text{L}$ בלחץ משותף $P_{\mathrm{eq}} = 33.26\,\text{kPa}$ ובטמפרטורה ללא שינוי $T_{\mathrm{eq}} = 400\,\text{K}$. חשבו את האנטרופיה הנוספת המיוצרת בשלב (ב), $\Delta S_b$, ביחידות $\text{mJ}/\text{K}$.
+        answer: 20.5
+        unit: mJ/K
+        tolerance: 0.02
+        correctFeedback: >-
+          ב-$T = 400\,\text{K}$ קבועה, $\Delta S_b = n_A R\ln(1.00/0.500) + n_B R\ln(2.00/2.500) = 0.05763 - 0.03711 = +0.02053\,\text{J}/\text{K} = 20.5\,\text{mJ}/\text{K}$ (ובסך הכול $\Delta S_a + \Delta S_b = 41.7\,\text{mJ}/\text{K}$).
+        wrongFeedback: >-
+          ב-$T$ קבועה, חשבו $\Delta S_b = n_A R\ln(V_A/V_{A0}) + n_B R\ln(V_B/V_{B0})$ והמירו מ-$\text{J}/\text{K}$ ל-$\text{mJ}/\text{K}$.
+        commonWrong:
+          - value: 57.6
+            feedback: >-
+              $57.6\,\text{mJ}/\text{K}$ היא רק *העלייה* באנטרופיה של צד ⁦A⁩ המתפשט מ-$0.50\,\text{L}$ ל-$1.00\,\text{L}$. הוסיפו את *הירידה* באנטרופיה של צד ⁦B⁩ ($-37.1\,\text{mJ}/\text{K}$) כשהוא נדחס מ-$2.50\,\text{L}$ ל-$2.00\,\text{L}$.
+          - value: 41.7
+            feedback: >-
+              $41.7\,\text{mJ}/\text{K}$ הוא הסכום *המצטבר* $\Delta S_a + \Delta S_b$. שלב (ב) לבדו מייצר $20.5\,\text{mJ}/\text{K}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-9.1-3, OBJ-9.1-4]
+        prompt: >-
+          בשלב (ג), הדופן מנוקבת כך שאטומי ארגון יכולים לעבור בחופשיות בין צד ⁦A⁩ לצד ⁦B⁩. מה קורה לאנטרופיה הכוללת ולחלוקת החלקיקים?
+        choices:
+          - text: >-
+              שום דבר אינו משתנה ($\Delta S_c = 0$ ואפס זרימת חלקיקים נטו), משום ששני הצדדים מכילים את אותו גז טהור באותם $T = 400\,\text{K}$ ו-$P = 33.26\,\text{kPa}$, כך שיחס גיבס–דוהם מבטיח שכבר מתקיים $\mu_A = \mu_B$.
+            correct: true
+            feedback: >-
+              נכון. עבור פאזה חד-רכיבית, $\mu = \mu(T, P)$ נקבע באופן יחיד על ידי $T$ ו-$P$ דרך גיבס–דוהם. שוויון $T$ ו-$P$ כבר גורר צפיפות מולרית זהה ($0.010\,\text{mol}/\text{L}$ בשני הצדדים) ו-$\mu_A = \mu_B$.
+          - text: >-
+              ארגון זורם מצד ⁦B⁩ אל צד ⁦A⁩ עד ש-$n_A = n_B = 0.0150\,\text{mol}$, משום ש-$\mu$ בלתי תלוי ב-$T$ וב-$P$.
+            feedback: >-
+              $T$, $P$ ו-$\mu$ *אינם* שלושה משתנים אינטנסיביים בלתי תלויים: יחס גיבס–דוהם קובע את $\mu(T, P)$, וצפיפויות שוות כבר שוררות בתאים של $1.00\,\text{L}$ ו-$2.00\,\text{L}$.
+            misconception: MC-intensive-all-independent
+          - text: >-
+              האנטרופיה עולה ב-$(n_A + n_B)R\ln 2$ משום שלאטומים יש כעת גישה לכל קופסת ה-$3.00\,\text{L}$.
+            feedback: >-
+              מכיוון ששני הצדדים מכילים את *אותו* סוג חלקיקים (ארגון) בצפיפות ובטמפרטורה זהות, הסרת המחיצה אינה מגדילה את האנטרופיה (פרדוקס גיבס: אטומים בלתי ניתנים להבחנה).
+          - text: >-
+              האנטרופיה יורדת במעט משום שהאטומים מאבדים את האילוץ שהפריד ביניהם.
+            feedback: >-
+              שחרור אילוץ פנימי במערכת מבודדת לעולם אינו יכול להקטין אנטרופיה ($\Delta S \ge 0$); כאן $\Delta S_c = 0$ משום ששיווי המשקל בערוץ החלקיקים כבר התקיים.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-9.1-2, OBJ-9.1-3, OBJ-9.1-4, OBJ-9.1-6]
+        prompt: >-
+          ⁦(i)⁩ גזרו את $T_{\mathrm{eq}}$, $P_A$, $P_B$ לשלב (א) ואת $V_A$, $V_B$, $P_{\mathrm{eq}}$ לשלב (ב) ממקסום $S_A + S_B$ תחת האילוצים הפעילים, וחשבו את סך האנטרופיה המיוצרת $\Delta S_{\mathrm{tot}} = \Delta S_a + \Delta S_b$. ⁦(ii)⁩ הוכיחו בעזרת יחס גיבס–דוהם מדוע ניקוב הדופן בשלב (ג) מניב $\Delta S_c = 0$. ⁦(iii)⁩ הסבירו מדוע שחרור הדופן להחליק *ללא* מעבר חום (בוכנה אדיאבטית חסרת חיכוך) הוא בעיה שאינה מוגדרת היטב במסגרת תרמודינמיקת שיווי המשקל לבדה. ⁦(iv)⁩ בדקו את גבול השיפועים השווים $T_{A0} = T_{B0}$ ו-$P_{A0} = P_{B0}$, ואמתו כי $\Delta S_a = \Delta S_b = 0$ וכי כבר מתקיים $V_{A0}/V_{B0} = n_A/n_B$.
+        solution:
+          - kind: law
+            text: >-
+              תנאי מקסימום האנטרופיה $\partial S_A/\partial U_A = \partial S_B/\partial U_B$ ($T_A = T_B$) ו-$\partial S_A/\partial V_A = \partial S_B/\partial V_B$ ($P_A/T_A = P_B/T_B$); גז אידיאלי חד-אטומי $U = \tfrac{3}{2}nRT$ ו-$PV = nRT$; יחס גיבס–דוהם $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$.
+          - kind: manipulation
+            text: >-
+              שלב (א) (דופן דיאתרמית קשיחה, $U_A + U_B = U_{\mathrm{tot}}$ קבועה): מקסום $S_A + S_B$ נותן $T_A = T_B = T_{\mathrm{eq}}$. שימור אנרגיה $\tfrac{3}{2}(n_A + n_B)RT_{\mathrm{eq}} = \tfrac{3}{2}n_A RT_{A0} + \tfrac{3}{2}n_B RT_{B0}$ נותן $T_{\mathrm{eq}} = \dfrac{n_A T_{A0} + n_B T_{B0}}{n_A + n_B}$, עם $P_A = n_A R T_{\mathrm{eq}}/V_{A0}$ ו-$P_B = n_B R T_{\mathrm{eq}}/V_{B0}$. שלב (ב) (דופן דיאתרמית ניידת, $U_A + U_B$ ו-$V_A + V_B = V_{\mathrm{tot}}$ קבועים): מקסום $S_A + S_B$ לפי $U_A$ ולפי $V_A$ נותן $T_A = T_B = T_{\mathrm{eq}}$ (ללא שינוי שכן $U$ של גז אידיאלי תלויה רק ב-$T$ ו-$U_{\mathrm{tot}}$ קבועה) ו-$P_A = P_B = P_{\mathrm{eq}}$. מכאן $n_A/V_A = n_B/V_B = (n_A + n_B)/V_{\mathrm{tot}}$, הנותן $V_A = \dfrac{n_A}{n_A + n_B}V_{\mathrm{tot}}$, $V_B = \dfrac{n_B}{n_A + n_B}V_{\mathrm{tot}}$ ו-$P_{\mathrm{eq}} = \dfrac{(n_A + n_B)R T_{\mathrm{eq}}}{V_{\mathrm{tot}}}$. שלב (ג): אינטגרציה של יחס גיבס–דוהם $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$ מראה שעבור חומר טהור יחיד, $\mu$ היא פונקציה חד-ערכית של $(T, P)$ בלבד; מאחר ששלב (ב) כבר השווה $T_A = T_B$ ו-$P_A = P_B$, מתקיים אוטומטית $\mu_A = \mu_B$, כך ש-$(\partial S_{\mathrm{tot}}/\partial N_A) = (-\mu_A + \mu_B)/T_{\mathrm{eq}} = 0$ ו-$\Delta S_c = 0$. בוכנה אדיאבטית: אם הדופן מחליקה בלי להוליך חום, איזון מכני קובע $P_A = P_B$, ומשאיר תנאי אחד לשני נעלמים $(T_A, T_B)$; חלוקת האנרגיה הסופית תלויה באופן שבו האנרגיה הקינטית של הבוכנה מתפזרת (דיסיפציה) באמצעות צמיגות וגלי הלם בכל צד, כך שתרמודינמיקת שיווי משקל סטטית אינה יכולה לקבוע את התוצאה באופן יחיד (וזו הסיבה ש-`releaseComposite` מסרבת ל-`['volume']` ללא `'energy'`).
+          - kind: formula
+            text: >-
+              $T_{\mathrm{eq}} = \dfrac{n_A T_{A0} + n_B T_{B0}}{n_A + n_B} \qquad V_A = \dfrac{n_A}{n_A + n_B}V_{\mathrm{tot}} \qquad P_{\mathrm{eq}} = \dfrac{(n_A + n_B)R T_{\mathrm{eq}}}{V_{\mathrm{tot}}} \qquad \Delta S_{\mathrm{tot}} = \Delta S_a + \Delta S_b$
+          - kind: substitution
+            text: >-
+              שלב (א): $T_{\mathrm{eq}} = (0.0100 \times 600 + 0.0200 \times 300)/0.0300 = 400.0\,\text{K}$, $P_A = 66.52\,\text{kPa}$, $P_B = 26.61\,\text{kPa}$, $\Delta S_a = 21.19\,\text{mJ}/\text{K}$. שלב (ב): $V_A = (1/3)(3.00) = 1.00\,\text{L}$, $V_B = 2.00\,\text{L}$, $P_{\mathrm{eq}} = 33.26\,\text{kPa}$, $\Delta S_b = 20.53\,\text{mJ}/\text{K}$. סך הכול: $\Delta S_{\mathrm{tot}} = 41.71\,\text{mJ}/\text{K}$, ו-$\Delta S_c = 0$.
+          - kind: limit
+            text: >-
+              בגבול השיפועים השווים $T_{A0} = T_{B0} = T_0$ ו-$P_{A0} = P_{B0} = P_0$, מתקבל $T_{\mathrm{eq}} = T_0$, ולכן $\Delta S_a = \tfrac{3}{2}n_A R\ln 1 + \tfrac{3}{2}n_B R\ln 1 = 0$. שוויון $T$ ו-$P$ התחלתי גורר גם $V_{A0}/V_{B0} = n_A/n_B$, ולכן $V_A = V_{A0}$, $V_B = V_{B0}$ ו-$\Delta S_b = n_A R\ln 1 + n_B R\ln 1 = 0$: שחרור אילוצים שכבר מתקיימים בשיווי משקל אינו מזיז דבר ומייצר אפס אנטרופיה.
+          - kind: units
+            text: >-
+              $[nR] = \text{J}/\text{K}$, היחסים $T_{\mathrm{eq}}/T_0$ ו-$V/V_0$ חסרי ממדים, ולכן $\Delta S_a, \Delta S_b$ הם ב-$\text{J}/\text{K}$ (או $\text{mJ}/\text{K}$); $[nRT/V] = \text{J}/\text{m}^3 = \text{Pa}$.
+          - kind: result
+            text: >-
+              שלב (א): $T_{\mathrm{eq}} = 400\,\text{K}$, $P_A = 66.52\,\text{kPa}$, $P_B = 26.61\,\text{kPa}$, $\Delta S_a = 21.19\,\text{mJ}/\text{K}$; שלב (ב): $V_A = 1.00\,\text{L}$, $V_B = 2.00\,\text{L}$, $P_{\mathrm{eq}} = 33.26\,\text{kPa}$, $\Delta S_b = 20.53\,\text{mJ}/\text{K}$ ($\Delta S_{\mathrm{tot}} = 41.71\,\text{mJ}/\text{K}$); שלב (ג): $\Delta S_c = 0$ לפי גיבס–דוהם; דופן אדיאבטית מחליקה אינה נקבעת באופן יחיד ללא פירוט דינמיקת הדיסיפציה.
+        rubric:
+          - text: >-
+              גזירה מדויקת של $T_{\mathrm{eq}}$, $P_A$, $P_B$, $V_A$, $V_B$, $P_{\mathrm{eq}}$ ו-$\Delta S_{\mathrm{tot}} = 41.71\,\text{mJ}/\text{K}$ ממקסום אנטרופיה תחת אילוצים.
+            weight: 4
+          - text: >-
+              הוכחה דרך יחס גיבס–דוהם מדוע $\mu_A = \mu_B$ ו-$\Delta S_c = 0$ עם הניקוב בשלב (ג).
+            weight: 3
+          - text: >-
+              הסבר בהיר מדוע בוכנה אדיאבטית ניידת אינה מוגדרת היטב בתרמודינמיקת שיווי משקל לבדה (תלות בדיסיפציה ובמסלול).
+            weight: 3
+          - text: >-
+              בדיקת גבול שוויון $T$ ושוויון $P$ ($\Delta S_a = \Delta S_b = 0$, $V_{A0}/V_{B0} = n_A/n_B$) ועקביות יחידות.
+            weight: 3

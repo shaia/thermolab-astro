@@ -1,0 +1,467 @@
+# שאלות החזרה של מודול 10 (ברמת בחינה, 25 נקודות כל אחת = 4+4+4+13, סעיף אחרון פתוח עם
+# בדיקת גבולות, בדיקת יחידות, שלב תוצאה ומחוון שסכומו 13). מבוססות על 10-potentials-problems.md
+# של ThermoLab (בעיות 1, 2, 3 ו-5):
+#   Q-10-bagrut-1: יחס מקסוול של גיבס ודחיסה איזותרמית
+#   Q-10-bagrut-2: פוטנציאלים, יחס אוילר ומדוע הצבה נכשלת
+#   Q-10-bagrut-3: פירוק מים: אנרגיית גיבס, מתח ואנתלפיה
+#   Q-10-bagrut-4: אנטרופיה ממד לחץ: גז אידיאלי מול CO2 ואן דר ואלס
+# כל מספר אומת בעזרת src/physics/potentials.ts.
+lang: he
+chapter: 10
+questions:
+  - id: Q-10-bagrut-1
+    type: bagrut
+    title: >-
+      יחס מקסוול של גיבס ודחיסה איזותרמית
+    prompt: >-
+      מול אחד של גז אידיאלי נדחס באופן איזותרמי והפיך ב-$T = 300\,\text{K}$ מ-$P_1 = 1.00\,\text{bar}$ אל $P_2 = 10.0\,\text{bar}$ בעודו במגע תרמי עם אמבט חום ב-$300\,\text{K}$. קחו $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-4]
+        prompt: >-
+          החל מ-$\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$ ב-$N$ קבוע, איזה יחס מקסוול נובע?
+        choices:
+          - text: >-
+              $\left(\dfrac{\partial S}{\partial P}\right)_T = -\left(\dfrac{\partial V}{\partial T}\right)_P$
+            correct: true
+            feedback: >-
+              נכון. השוואת הנגזרות החלקיות המעורבות מסדר שני של $G(T, P)$ נותנת $\partial(-S)/\partial P|_T = \partial V/\partial T|_P$, ומכאן $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$.
+          - text: >-
+              $\left(\dfrac{\partial S}{\partial P}\right)_T = +\left(\dfrac{\partial V}{\partial T}\right)_P$
+            feedback: >-
+              סימן המינוס ב-$-S\,\mathrm{d}T$ נשאר בעת הגזירה לפי $P$.
+          - text: >-
+              $\left(\dfrac{\partial S}{\partial V}\right)_T = \left(\dfrac{\partial P}{\partial T}\right)_V$
+            feedback: >-
+              זהו יחס מקסוול מתוך $F(T, V)$, לא מתוך $G(T, P)$.
+          - text: >-
+              $\left(\dfrac{\partial T}{\partial P}\right)_S = \left(\dfrac{\partial V}{\partial S}\right)_P$
+            feedback: >-
+              זהו יחס מקסוול מתוך $H(S, P)$, לא מתוך $G(T, P)$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-4, OBJ-10.1-5]
+        prompt: >-
+          בעזרת $(\partial S/\partial P)_T = -R/P$ עבור $1.00\,\text{mol}$ של גז אידיאלי, חשבו את שינוי האנטרופיה $\Delta S$ במהלך דחיסה איזותרמית מ-$P_1 = 1.00\,\text{bar}$ אל $P_2 = 10.0\,\text{bar}$, ב-$\text{J/K}$.
+        answer: -19.14
+        unit: 'J/K'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S = -\int_{P_1}^{P_2} (R/P)\,\mathrm{d}P = -R\ln(P_2/P_1) = -8.3145\ln 10 = -19.14\,\text{J/K}$.
+        wrongFeedback: >-
+          בצעו אינטגרציה של $(\partial S/\partial P)_T = -R/P$ מ-$1.00\,\text{bar}$ עד $10.0\,\text{bar}$: $\Delta S = -R\ln(P_2/P_1)$.
+        commonWrong:
+          - value: 19.14
+            feedback: >-
+              הסימן הפוך: דחיסת גז בטמפרטורה קבועה מקטינה את הנפח הנגיש ומורידה את האנטרופיה שלו ($\Delta S = -19.14\,\text{J/K}$).
+          - value: -8.31
+            feedback: >-
+              השמטתם את הגורם $\ln(P_2/P_1) = \ln 10 \approx 2.303$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-3, OBJ-10.1-4]
+        prompt: >-
+          האנטרופיה של הגז יורדת ב-$19.14\,\text{J/K}$ במהלך דחיסה איזותרמית הפיכה זו. לאן הולכת האנטרופיה הזו?
+        choices:
+          - text: >-
+              היא זורמת אל אמבט החום שב-$300\,\text{K}$ יחד עם $5.74\,\text{kJ}$ של חום הנפלט במהלך הדחיסה, ומעלה את אנטרופיית האמבט ב-$+19.14\,\text{J/K}$ כך ש-$\Delta S_{\mathrm{tot}} = 0$.
+            correct: true
+            feedback: >-
+              נכון. עבודה $\Won = +RT\ln 10 = +5.74\,\text{kJ}$ נעשית על הגז; מכיוון ש-$\Delta U = 0$, חום $Q = -5.74\,\text{kJ}$ יוצא אל האמבט ומעלה את $S_{\mathrm{bath}}$ ב-$+5743/300 = +19.14\,\text{J/K}$.
+          - text: >-
+              היא מושמדת על ידי הבוכנה, משום שדחיסת גז מפרה את שימור האנטרופיה.
+            feedback: >-
+              אנטרופיה לעולם אינה מושמדת: החוק השני מחייב $\Delta S_{\mathrm{tot}} \ge 0$, עם שוויון בתהליך הפיך.
+          - text: >-
+              היא מומרת לאנרגיה פנימית $U$ של הגז.
+            feedback: >-
+              ב-$T$ קבועה, האנרגיה הפנימית של גז אידיאלי אינה משתנה ($\Delta U = 0$), ואנטרופיה אינה יכולה להפוך לאנרגיה.
+          - text: >-
+              היא נשארת בתוך הגז כאנרגיה חופשית של הלמהולץ $F$, כך שהאנטרופיה של האמבט אינה משתנה.
+            feedback: >-
+              $F = U - TS$ אכן עולה ב-$+5.74\,\text{kJ}$ משום ש-$-TS$ גדל כאשר $S$ יורדת, אך האנטרופיה שאבדה יוצאת כחום אל האמבט ($\Delta S_{\mathrm{bath}} = +19.14\,\text{J/K}$).
+            misconception: MC-free-energy-stored-energy
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-10.1-4, OBJ-10.1-5]
+        prompt: >-
+          (1) גזרו את $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$ מתוך $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$ והעריכו אותו עבור גז אידיאלי כדי לקבל את $\Delta S(P_1 \to P_2)$ ב-$T$ קבועה. (2) אמתו את הנוסחה באופן בלתי תלוי בעזרת יחס מקסוול של הלמהולץ $(\partial S/\partial V)_T = (\partial P/\partial T)_V$. (3) הסבירו פיזיקלית מדוע דחיסה איזותרמית מורידה את האנטרופיה של הגז ועקבו לאן האנטרופיה הולכת. (4) בדקו את הגבולות $P_2 \to P_1$ ו-$P_2 \gg P_1$, וכן יחידות.
+        solution:
+          - kind: law
+            text: >-
+              ב-$N$ קבוע, $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P$ הוא דיפרנציאל מדויק, ולכן הנגזרות החלקיות המעורבות מסדר שני שלו שוות: $\partial^2 G/(\partial P\,\partial T) = \partial^2 G/(\partial T\,\partial P)$. באופן דומה עבור $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$.
+          - kind: manipulation
+            text: >-
+              מתוך $G$: מתקיימים $(\partial G/\partial T)_P = -S$ ו-$(\partial G/\partial P)_T = V$, ולכן $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$. עבור גז אידיאלי $V = N\kB T/P$, מה שנותן $(\partial V/\partial T)_P = N\kB/P$, ומכאן $(\partial S/\partial P)_T = -N\kB/P$. אינטגרציה ב-$T$ קבועה מניבה $\Delta S = -N\kB\ln(P_2/P_1)$. אימות דרך $F$: מתקיים $(\partial S/\partial V)_T = (\partial P/\partial T)_V = N\kB/V$, ולכן $\Delta S = N\kB\ln(V_2/V_1)$. מכיוון ש-$P_1 V_1 = P_2 V_2$ לאורך איזותרמה, מתקיים $V_2/V_1 = P_1/P_2$ ו-$N\kB\ln(P_1/P_2) = -N\kB\ln(P_2/P_1)$, בהתאמה זהותית.
+          - kind: formula
+            text: >-
+              $\left(\dfrac{\partial S}{\partial P}\right)_T = -\dfrac{N\kB}{P}, \qquad \Delta S = -N\kB\ln\!\left(\dfrac{P_2}{P_1}\right) = N\kB\ln\!\left(\dfrac{V_2}{V_1}\right)$
+          - kind: substitution
+            text: >-
+              עבור $1.00\,\text{mol}$ ($N\kB = R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$) מ-$P_1 = 1.00\,\text{bar}$ אל $P_2 = 10.0\,\text{bar}$: מתקבל $\Delta S = -8.3145\ln 10 = -19.14\,\text{J/K}$. פיזיקלית, דחיסה פי עשרה מקטינה את הנפח המרחבי הזמין לכל מולקולה בגורם $10$ בעוד שהאנרגיה הקינטית (הנקבעת על ידי $T$) נשארת קבועה, וכך מקטינה את הריבוי בגורם $10^N$. מכיוון ש-$\Delta U = 0$, עבודת הדחיסה $\Won = +RT\ln 10 = +5.743\,\text{kJ}$ יוצאת כחום $Q = -5.743\,\text{kJ}$ אל האמבט, ומעלה את $\Delta S_{\mathrm{bath}} = -Q/T = +19.14\,\text{J/K}$ כך ש-$\Delta S_{\mathrm{tot}} = 0$.
+          - kind: limit
+            text: >-
+              כאשר $P_2 \to P_1$, מתקיים $\ln(P_2/P_1) \to 0$ ו-$\Delta S \to 0$ (ללא דחיסה אין שינוי אנטרופיה). כאשר $P_2 \gg P_1$, מתקיים $\Delta S \to -\infty$ לוגריתמית (גבול הגז האידיאלי הקלאסי נשבר בסופו של דבר ברגע שגודל המולקולות $b$ או ניוון קוונטי נעשים משמעותיים).
+          - kind: units
+            text: >-
+              $P_2/P_1$ חסר ממדים; $[N\kB] = [R] = \text{J/K}$ עבור $1\,\text{mol}$, בהתאמה ל-$[\Delta S] = \text{J/K}$. כמו כן $[(\partial V/\partial T)_P] = \text{m}^3/\text{K} = (\text{J/K})/\text{Pa} = [(\partial S/\partial P)_T]$.
+          - kind: result
+            text: >-
+              $(\partial S/\partial P)_T = -N\kB/P$, $\Delta S = -19.14\,\text{J/K}$ (מאומת זהותית הן מיחס מקסוול של $G$ והן מזה של $F$), מאוזן על ידי $\Delta S_{\mathrm{bath}} = +19.14\,\text{J/K}$.
+        rubric:
+          - text: >-
+              גזירת $(\partial S/\partial P)_T = -(\partial V/\partial T)_P$ מתוך $\mathrm{d}G$ והערכת $-N\kB/P$ עבור גז אידיאלי.
+            weight: 3
+          - text: >-
+              אינטגרציה לקבלת $\Delta S = -N\kB\ln(P_2/P_1) = -19.14\,\text{J/K}$ ואימות דרך $(\partial S/\partial V)_T = (\partial P/\partial T)_V$ בעזרת $P_1 V_1 = P_2 V_2$.
+            weight: 3
+          - text: >-
+              הסבר פיזיקלי מדוע דחיסה מרחבית מורידה את $S$ ומעקב אחר $+19.14\,\text{J/K}$ המועברים אל האמבט דרך חום $Q = -5.74\,\text{kJ}$.
+            weight: 3
+          - text: >-
+              בדיקת הגבול $P_2 \to P_1$ וההתנהגות בלחץ גבוה ($P_2 \gg P_1$).
+            weight: 2
+          - text: >-
+              אימות ממדי שני האגפים של יחס מקסוול וממדי $\Delta S$.
+            weight: 2
+
+  - id: Q-10-bagrut-2
+    type: bagrut
+    title: >-
+      פוטנציאלים, יחס אוילר ומדוע הצבה נכשלת
+    prompt: >-
+      נתון $1.00\,\text{mol}$ של ארגון אידיאלי חד-אטומי ב-$T = 300\,\text{K}$ וב-$P = 1.00\,\text{bar}$. במצב זה מתקיימים $U = \tfrac32 RT = 3741.5\,\text{J}$, $PV = RT = 2494.3\,\text{J}$, ואנטרופיית סאקור–טטרודה היא $S = 154.97\,\text{J/K}$ ($R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-1]
+        prompt: >-
+          חשבו את האנתלפיה $H = U + PV$ של מול ארגון זה, בג'אול.
+        answer: 6236
+        unit: J
+        tolerance: 0.01
+        correctFeedback: >-
+          $H = U + PV = 3741.5 + 2494.3 = 6235.8\,\text{J} \approx 6236\,\text{J}$ ($= \tfrac52 RT$).
+        wrongFeedback: >-
+          חברו את $U = 3741.5\,\text{J}$ ואת $PV = 2494.3\,\text{J}$ כדי לקבל $H = U + PV$.
+        commonWrong:
+          - value: 3742
+            feedback: >-
+              זוהי $U$ בלבד; הוסיפו $PV = 2494.3\,\text{J}$ כדי לקבל $H = 6236\,\text{J}$.
+          - value: 1247
+            feedback: >-
+              חיסרתם את $PV$ במקום להוסיף אותו: $H = U + PV = 6236\,\text{J}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-1]
+        prompt: >-
+          חשבו את האנרגיה החופשית של הלמהולץ $F = U - TS$ של מול ארגון זה, בג'אול.
+        answer: -42751
+        unit: J
+        tolerance: 0.01
+        correctFeedback: >-
+          $TS = (300)(154.974) = 46492.3\,\text{J}$, ולכן $F = 3741.5 - 46492.3 = -42750.8\,\text{J} \approx -42751\,\text{J}$.
+        wrongFeedback: >-
+          חשבו את $F = U - TS$ עם $U = 3741.5\,\text{J}$, $T = 300\,\text{K}$ ו-$S = 154.97\,\text{J/K}$.
+        commonWrong:
+          - value: 42751
+            feedback: >-
+              בדקו את הסימן: $TS = 46492\,\text{J}$ גדול מ-$U = 3742\,\text{J}$, ולכן $F = U - TS = -42751\,\text{J}$ שלילית.
+          - value: 3742
+            feedback: >-
+              אנרגיה חופשית אינה האנרגיה הפנימית $U$; יש לחסר $TS = 46492\,\text{J}$.
+            misconception: MC-free-energy-stored-energy
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-2]
+        prompt: >-
+          סטודנט כותב את האנרגיה הפנימית של הגז האידיאלי בתור $U(T, V) = \tfrac32 N\kB T$ ומחשב $-(\partial U/\partial V)_T$ בתקווה למצוא את הלחץ. מה הוא מקבל, ומה השתבש?
+        choices:
+          - text: >-
+              הוא מקבל $0$ במקום $N\kB T/V$: הצבת $T$ במקום $S$ משליכה את התלות בנפח, ואילו רק התמרת לז'נדר $F(T, V) = U - TS$ שומרת את $P = -(\partial F/\partial V)_T$.
+            correct: true
+            feedback: >-
+              נכון. $P = -(\partial U/\partial V)_S$ מתקיים ב*אנטרופיה* קבועה, לא בטמפרטורה קבועה. מעבר מ-$S$ אל $T$ בלי לאבד מידע דורש את $F = U - TS$.
+          - text: >-
+              הוא מקבל $P = N\kB T/V$, משום ש-$U(T, V)$ מכילה אותו מידע כמו $U(S, V)$.
+            feedback: >-
+              ב-$U(T, V) = \tfrac32 N\kB T$ אין $V$ כלל, ולכן הנגזרת החלקית שלה לפי $V$ ב-$T$ קבועה מתאפסת זהותית.
+            misconception: MC-substitute-keeps-info
+          - text: >-
+              הוא מקבל $-P$, משום שסימן העבודה התהפך.
+            feedback: >-
+              הנגזרת מתאפסת זהותית: $\partial(\tfrac32 N\kB T)/\partial V|_T = 0$, לא $-P$.
+          - text: >-
+              הוא מקבל $0$ רק משום שארגון הוא חד-אטומי; עבור גז דו-אטומי $U(T, V)$ הייתה משחזרת את $P$.
+            feedback: >-
+              עבור כל גז אידיאלי (חד-אטומי או רב-אטומי), $U$ תלויה ב-$T$ בלבד, כך ש-$(\partial U/\partial V)_T = 0$ תמיד. הפגם הוא הצבת $T$ במקום $S$ במקום ביצוע התמרת לז'נדר.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-10.1-1, OBJ-10.1-2]
+        prompt: >-
+          (1) מתוך יחס אוילר $U = TS - PV + \mu N$, גזרו את $G = \mu N$, $F = -PV + \mu N$ ו-$H = TS + \mu N$. (2) מתוך $F = U - TS$ ו-$\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, גזרו את $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$. (3) חשבו את $G$ עבור $1.00\,\text{mol}$ ארגון ב-$300\,\text{K}, 1.00\,\text{bar}$ ואמתו התאמה עם $\mu N = -T(S - \tfrac52 R)$. (4) הסבירו מדוע $F(T, V, N)$ משחזרת את $P = -(\partial F/\partial V)_{T,N}$ בעוד $U(T, V, N)$ אינה מסוגלת לכך. (5) בדקו את הגבול $T \to 0$ (הגבול הקלאסי הפורמלי של $F$) ואת הגבול הדליל $V \to \infty$ ב-$T$ קבועה, וכן יחידות.
+        solution:
+          - kind: law
+            text: >-
+              יחס אוילר $U = TS - PV + \mu N$; הדיפרנציאל היסודי $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$; הגדרות התמרות לז'נדר $H = U + PV$, $F = U - TS$, $G = U - TS + PV$.
+          - kind: manipulation
+            text: >-
+              הצבת יחס אוילר בשלוש ההגדרות נותנת מיד $G = (TS - PV + \mu N) - TS + PV = \mu N$, $F = (TS - PV + \mu N) - TS = -PV + \mu N$, ו-$H = (TS - PV + \mu N) + PV = TS + \mu N$. גזירת $F = U - TS$: $\mathrm{d}F = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T = (T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N) - T\,\mathrm{d}S - S\,\mathrm{d}T = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$. מכאן $P = -(\partial F/\partial V)_{T,N}$. לעומת זאת, $U(T, V, N) = \tfrac32 N\kB T$ כבר סילקה את $S$ בהצבה ולא בהתמרת לז'נדר, ומחקה את התלות ב-$V$ ש-$S(T, V, N)$ נשאה אל תוך $F = U - TS$.
+          - kind: formula
+            text: >-
+              $G = \mu N, \quad F = -PV + \mu N, \quad H = TS + \mu N, \qquad \mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$
+          - kind: substitution
+            text: >-
+              עבור $1.00\,\text{mol}$ ארגון ב-$300\,\text{K}, 1.00\,\text{bar}$: $G = H - TS = 6235.8 - 46492.3 = -40256.4\,\text{J}$. בעזרת $\mu N = -T(S - \tfrac52 R)$: $\tfrac52 R = 20.786\,\text{J/K}$, ולכן $S - \tfrac52 R = 154.974 - 20.786 = 134.188\,\text{J/K}$, ו-$\mu N = -300 \times 134.188 = -40256.4\,\text{J}$ — התאמה מדויקת.
+          - kind: limit
+            text: >-
+              בגבול הטמפרטורה הנמוכה $T \to 0$ (עבור כל מערכת עם $S$ סופית), $TS \to 0$ ולכן $F \to U$ ו-$G \to H$: מזעור אנרגיה חופשית מצטמצם למזעור אנרגיה (מכניקה ב-$T = 0$). בגבול הדליל $V \to \infty$ ב-$T, N$ קבועים, $S \sim N\kB\ln V \to +\infty$ בעוד $U$ ו-$PV$ נשארים סופיים, ולכן $F, G \sim -N\kB T\ln V \to -\infty$ ו-$\mu \to -\infty$.
+          - kind: units
+            text: >-
+              $[TS] = \text{K}\cdot(\text{J/K}) = \text{J}$, $[PV] = \text{Pa}\cdot\text{m}^3 = \text{J}$, $[\mu N] = \text{J}$, כך ש-$U, H, F, G$ כולם ביחידות ג'אול.
+          - kind: result
+            text: >-
+              $G = \mu N = -40256\,\text{J}$ (בהתאמה זהותית ל-$-T(S - \tfrac52 R)$), $F = -42751\,\text{J}$, $H = 6236\,\text{J}$; $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ משחזר את $P = -(\partial F/\partial V)_{T,N}$ ואילו $U(T, V)$ מאבדת את $P$.
+        rubric:
+          - text: >-
+              גזירה נקייה של $G = \mu N$, $F = -PV + \mu N$ ו-$H = TS + \mu N$ מתוך יחס אוילר.
+            weight: 3
+          - text: >-
+              גזירת $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ תוך ביטול $T\,\mathrm{d}S$.
+            weight: 3
+          - text: >-
+              חישוב $G = -40256\,\text{J}$ ואימות התאמה מדויקת עם $\mu N = -T(S - \tfrac52 R)$.
+            weight: 3
+          - text: >-
+              הסבר מדוע $F(T, V, N)$ שומרת את $P = -(\partial F/\partial V)_{T,N}$ בעוד $U(T, V, N)$ משמיטה אותו.
+            weight: 2
+          - text: >-
+              בדיקת הגבולות $T \to 0$ ($F \to U$) והגבול הדליל $V \to \infty$ ($F, G \to -\infty$), וכן יחידות.
+            weight: 2
+
+  - id: Q-10-bagrut-3
+    type: bagrut
+    title: >-
+      פירוק מים: אנרגיית גיבס, מתח ואנתלפיה
+    prompt: >-
+      ב-$T = 298\,\text{K}$ וב-$P = 1.00\,\text{bar}$, אלקטרוליזה של מול אחד של מים נוזליים לגז מימן ולגז חמצן ($\text{H}_2\text{O}(l) \to \text{H}_2(g) + \tfrac12\text{O}_2(g)$) כרוכה ב-$\Delta H = 285.8\,\text{kJ}$ וב-$\Delta G = 237.1\,\text{kJ}$. שני אלקטרונים חוצים את המעגל לכל מולקולת מים המתפרקת ($z = 2$), וקבוע פאראדיי הוא $F_{\mathrm{Far}} = 96485\,\text{C/mol}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-3]
+        prompt: >-
+          חשבו את המתח המינימלי $V_{\min}$ הנדרש לפירוק מים באופן הפיך ב-$298\,\text{K}$ וב-$1.00\,\text{bar}$, בוולט.
+        answer: 1.229
+        unit: V
+        tolerance: 0.02
+        correctFeedback: >-
+          $V_{\min} = \Delta G/(2 F_{\mathrm{Far}}) = 237100/(2 \times 96485) = 1.229\,\text{V}$.
+        wrongFeedback: >-
+          הציבו $W_{\mathrm{el,min}} = z F_{\mathrm{Far}} V_{\min} = \Delta G$ עם $z = 2$ ו-$\Delta G = 237.1 \times 10^3\,\text{J/mol}$.
+        commonWrong:
+          - value: 1.481
+            feedback: >-
+              $1.481\,\text{V}$ הוא $\Delta H/(2 F_{\mathrm{Far}})$ (המתח התרמו-ניטרלי). אלקטרוליזה הפיכה דורשת רק עבודה חשמלית השווה ל-$\Delta G$, ומאפשרת לחדר לספק $48.7\,\text{kJ/mol}$ כחום.
+            misconception: MC-enthalpy-heat-content
+          - value: 2.457
+            feedback: >-
+              זכרו $z = 2$ אלקטרונים לכל מולקולת מים: יש לחלק ב-$2 F_{\mathrm{Far}}$, לא ב-$F_{\mathrm{Far}}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-7]
+        prompt: >-
+          תא אלקטרוליזה מעשי פועל במתח $V = 1.80\,\text{V}$. חשבו את העבודה החשמלית $W_{\mathrm{el}}$ הנעשית על התא לכל מול מים שמתפרק, בקילוג'אול.
+        answer: 347.3
+        unit: kJ
+        tolerance: 0.02
+        correctFeedback: >-
+          $W_{\mathrm{el}} = z F_{\mathrm{Far}} V = (2)(96485\,\text{C/mol})(1.80\,\text{V}) = 347.3\,\text{kJ/mol}$.
+        wrongFeedback: >-
+          חשבו את $W_{\mathrm{el}} = z F_{\mathrm{Far}} V$ עם $z = 2$, $F_{\mathrm{Far}} = 96485\,\text{C/mol}$, $V = 1.80\,\text{V}$, והמירו ל-$\text{kJ}$.
+        commonWrong:
+          - value: 173.7
+            feedback: >-
+              השתמשתם ב-$z = 1$ במקום ב-$z = 2$ אלקטרונים לכל מולקולת מים.
+      - label: ג
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-7]
+        prompt: >-
+          עבור התא הפועל ב-$V = 1.80\,\text{V}$, חשבו את החום $Q$ הנכנס לתא לכל מול מים שמתפרק, בקילוג'אול (השתמשו בסימן שלילי אם חום יוצא מן התא אל הסביבה).
+        answer: -61.5
+        unit: kJ
+        tolerance: 0.02
+        correctFeedback: >-
+          בלחץ קבוע, $\Delta H = Q + W_{\mathrm{el}}$, ולכן $Q = \Delta H - W_{\mathrm{el}} = 285.8 - 347.3 = -61.5\,\text{kJ/mol}$: התא *פולט* $61.5\,\text{kJ}$ של חום פסולת אל הסביבה לכל מול מים שמתפרק.
+        wrongFeedback: >-
+          השתמשו ב-$Q = \Delta H - W_{\mathrm{el}}$ עם $\Delta H = 285.8\,\text{kJ}$ ו-$W_{\mathrm{el}} = 347.3\,\text{kJ}$.
+        commonWrong:
+          - value: 285.8
+            feedback: >-
+              $\Delta H = 285.8\,\text{kJ}$ אינו החום $Q$ כאשר קיימת עבודה חשמלית: $Q = \Delta H - W_{\mathrm{el}} = -61.5\,\text{kJ}$.
+            misconception: MC-enthalpy-heat-content
+          - value: 61.5
+            feedback: >-
+              בדקו את הסימן: מכיוון ש-$W_{\mathrm{el}} = 347.3\,\text{kJ}$ עולה על $\Delta H = 285.8\,\text{kJ}$, עודף $61.5\,\text{kJ}$ יוצא מן התא כחום ($Q = -61.5\,\text{kJ}$).
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-10.1-3, OBJ-10.1-7]
+        prompt: >-
+          (1) גזרו מן החוק הראשון והשני המופעלים על התא יחד עם הסביבה שב-$(T, P)$ כי $W_{\mathrm{el}} \ge \Delta G$ וכי $\Delta H = Q_P + W_{\mathrm{el}}$ בלחץ קבוע. (2) מצאו את החום ההפיך הנקלט ב-$V_{\min} = 1.229\,\text{V}$ ואת המתח התרמו-ניטרלי $V_{\mathrm{tn}}$ שבו $Q_P = 0$. (3) הסבירו מדוע ההיגד "$\Delta H$ הוא חום התגובה" נכון כש-$\text{H}_2$ נשרף ב-$\text{O}_2$ בלחץ קבוע ($W_{\mathrm{el}} = 0$) ושגוי עבור תא האלקטרוליזה. (4) בדקו את הגבול ההפיך $V \to V_{\min}^+$ ואת גבול מתח היתר הגבוה $V \gg V_{\mathrm{tn}}$, וכן יחידות.
+        solution:
+          - kind: law
+            text: >-
+              החוק הראשון ב-$P$ קבוע: $\Delta U = Q_P - P\Delta V + W_{\mathrm{el}}$, ומכאן $\Delta H = \Delta U + P\Delta V = Q_P + W_{\mathrm{el}}$. החוק השני על התא והאמבט בטמפרטורה $T$: $\Delta S_{\mathrm{tot}} = \Delta S + \Delta S_{\mathrm{bath}} = \Delta S - Q_P/T \ge 0$.
+          - kind: manipulation
+            text: >-
+              מן החוק השני מתקבל $Q_P \le T\Delta S$. הצבת $Q_P = \Delta H - W_{\mathrm{el}}$ נותנת $\Delta H - W_{\mathrm{el}} \le T\Delta S$, ולכן $W_{\mathrm{el}} \ge \Delta H - T\Delta S = \Delta G$. עם $W_{\mathrm{el}} = z F_{\mathrm{Far}} V$, מתקבל $V \ge V_{\min} = \Delta G/(z F_{\mathrm{Far}})$. החום המוחלף בכל מתח עבודה $V \ge V_{\min}$ הוא $Q_P(V) = \Delta H - z F_{\mathrm{Far}} V$. הדרישה $Q_P = 0$ מגדירה את המתח התרמו-ניטרלי $V_{\mathrm{tn}} = \Delta H/(z F_{\mathrm{Far}})$. כאשר מימן נשרף בחמצן בלהבה פתוחה ב-$P$ קבוע, לא מבוצעת עבודה חשמלית ($W_{\mathrm{el}} = 0$), ולכן $\Delta H = Q_P$ מתקיים בדיוק ($Q_P = -285.8\,\text{kJ/mol}$). בתא האלקטרוליזה $W_{\mathrm{el}} \ne 0$, ולכן $Q_P$ נבדל מ-$\Delta H$ ב-$W_{\mathrm{el}}$ ואף מחליף סימן ב-$V_{\mathrm{tn}}$.
+          - kind: formula
+            text: >-
+              $W_{\mathrm{el}} \ge \Delta G, \qquad Q_P(V) = \Delta H - z F_{\mathrm{Far}} V, \qquad V_{\min} = \dfrac{\Delta G}{z F_{\mathrm{Far}}}, \qquad V_{\mathrm{tn}} = \dfrac{\Delta H}{z F_{\mathrm{Far}}}$
+          - kind: substitution
+            text: >-
+              ב-$V_{\min} = 1.229\,\text{V}$: $W_{\mathrm{el}} = \Delta G = 237.1\,\text{kJ/mol}$, ולכן $Q_{\mathrm{rev}} = \Delta H - \Delta G = +48.7\,\text{kJ/mol}$ (חום *נקלט* מן החדר שב-$298\,\text{K}$ ומקרר את התא מעט!). ב-$Q_P = 0$: $V_{\mathrm{tn}} = 285800/(2 \times 96485) = 1.481\,\text{V}$. ב-$V = 1.80\,\text{V}$: $W_{\mathrm{el}} = 347.3\,\text{kJ/mol}$ ו-$Q_P = -61.5\,\text{kJ/mol}$ (חום נפלט).
+          - kind: limit
+            text: >-
+              בגבול ההפיך $V \to V_{\min}^+$, מתקיים $\Delta S_{\mathrm{tot}} = (W_{\mathrm{el}} - \Delta G)/T \to 0^+$ ו-$Q_P \to T\Delta S = +48.7\,\text{kJ/mol}$ (קליטת החום המרבית מן החדר). בגבול מתח היתר הגבוה $V \gg V_{\mathrm{tn}}$, מתקיים $Q_P \approx -z F_{\mathrm{Far}} V$: כמעט כל האנרגיה החשמלית העודפת מעל $\Delta H$ מתפזרת כחימום ג'אול אל הסביבה, עם ייצור אנטרופיה $\Delta S_{\mathrm{tot}} = z F_{\mathrm{Far}}(V - V_{\min})/T > 0$.
+          - kind: units
+            text: >-
+              $[z F_{\mathrm{Far}} V] = (\text{C/mol})\cdot(\text{J/C}) = \text{J/mol}$, בהתאמה ל-$[\Delta H]$ ול-$[\Delta G]$; $[\Delta G/(z F_{\mathrm{Far}})] = \text{J/C} = \text{V}$.
+          - kind: result
+            text: >-
+              $W_{\mathrm{el}} \ge \Delta G$ ($V_{\min} = 1.229\,\text{V}$); $Q_{\mathrm{rev}} = +48.7\,\text{kJ/mol}$ נקלט; $V_{\mathrm{tn}} = 1.481\,\text{V}$; ב-$1.80\,\text{V}$, $Q_P = -61.5\,\text{kJ/mol}$ נפלט. $\Delta H = Q_P$ מתקיים רק כאשר $W_{\mathrm{el}} = 0$.
+        rubric:
+          - text: >-
+              גזירה נקייה של $\Delta H = Q_P + W_{\mathrm{el}}$ ושל $W_{\mathrm{el}} \ge \Delta G$ מן החוק הראשון והשני על התא והאמבט.
+            weight: 4
+          - text: >-
+              חישוב $Q_{\mathrm{rev}} = +48.7\,\text{kJ/mol}$ ו-$V_{\mathrm{tn}} = 1.481\,\text{V}$ בסימנים וביחידות נכונים.
+            weight: 3
+          - text: >-
+              הסבר בהיר מדוע $\Delta H = Q_P$ מתקיים בבעירה ($W_{\mathrm{el}} = 0$) ונכשל באלקטרוליזה ($W_{\mathrm{el}} \ne 0$).
+            weight: 3
+          - text: >-
+              בדיקת הגבול ההפיך $V \to V_{\min}^+$ וגבול מתח היתר הגבוה $V \gg V_{\mathrm{tn}}$, וכן יחידות.
+            weight: 3
+
+  - id: Q-10-bagrut-4
+    type: bagrut
+    title: >-
+      אנטרופיה ממד לחץ: גז אידיאלי מול $\text{CO}_2$ ואן דר ואלס
+    prompt: >-
+      מול אחד של פחמן דו-חמצני ממודל על ידי משוואת המצב של ואן דר ואלס $P = RT/(V - b) - a/V^2$, עם קבוע הנפח המודר $b = 4.27 \times 10^{-5}\,\text{m}^3/\text{mol}$ ($0.0427\,\text{L/mol}$) ו-$R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$. הגז מתפשט איזותרמית מ-$V_1 = 0.200\,\text{L}$ אל $V_2 = 0.600\,\text{L}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-10.1-4, OBJ-10.1-5]
+        prompt: >-
+          עבור $N$ מולקולות של גז ואן דר ואלס $P = N\kB T/(V - Nb) - a(N/V)^2$, מהו שיפוע הלחץ האיזוכורי $(\partial P/\partial T)_V$?
+        choices:
+          - text: >-
+              $\dfrac{N\kB}{V - Nb}$
+            correct: true
+            feedback: >-
+              נכון. גזירה ב-$V$ קבוע מאפסת את איבר המשיכה הבלתי תלוי בטמפרטורה $-a(N/V)^2$ ומשאירה את $N\kB/(V - Nb)$.
+          - text: >-
+              $\dfrac{N\kB}{V - Nb} - a\left(\dfrac{N}{V}\right)^2$
+            feedback: >-
+              $-a(N/V)^2$ אינו תלוי ב-$T$, ולכן הנגזרת החלקית שלו לפי $T$ ב-$V$ קבוע היא אפס.
+          - text: >-
+              $\dfrac{N\kB}{V}$
+            feedback: >-
+              זהו שיפוע הגז האידיאלי ($b = 0$). שמירת הנפח המודר נותנת $N\kB/(V - Nb)$.
+          - text: >-
+              $-\dfrac{N\kB T}{(V - Nb)^2}$
+            feedback: >-
+              זוהי הנגזרת של האיבר הראשון לפי *הנפח* $V$, לא לפי הטמפרטורה $T$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-5]
+        prompt: >-
+          בעזרת יחס מקסוול של הלמהולץ $(\partial S/\partial V)_T = (\partial P/\partial T)_V$, חשבו את שינוי האנטרופיה האיזותרמי $\Delta S$ של $1.00\,\text{mol}$ של $\text{CO}_2$ ואן דר ואלס המתפשט מ-$V_1 = 0.200\,\text{L}$ אל $V_2 = 0.600\,\text{L}$, ב-$\text{J/K}$.
+        answer: 10.52
+        unit: 'J/K'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S = R\ln[(0.600 - 0.0427)/(0.200 - 0.0427)] = 8.3145\ln(3.543) = 10.52\,\text{J/K}$.
+        wrongFeedback: >-
+          בצעו אינטגרציה של $R/(V - b)$ מ-$V_1 = 0.200\,\text{L}$ עד $V_2 = 0.600\,\text{L}$ עם $b = 0.0427\,\text{L/mol}$.
+        commonWrong:
+          - value: 9.13
+            feedback: >-
+              $9.13\,\text{J/K}$ הוא ערך הגז האידיאלי $R\ln 3$, בהשמטת $b = 0.0427\,\text{L/mol}$.
+      - label: ג
+        type: numeric
+        points: 4
+        objectives: [OBJ-10.1-5]
+        prompt: >-
+          חשבו את שינוי האנטרופיה האיזותרמי $\Delta S_{\mathrm{id}}$ עבור $1.00\,\text{mol}$ של גז אידיאלי ($b = 0$) על פני אותה התפשטות $0.200\,\text{L} \to 0.600\,\text{L}$, ב-$\text{J/K}$.
+        answer: 9.13
+        unit: 'J/K'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Delta S_{\mathrm{id}} = R\ln(V_2/V_1) = 8.3145\ln 3 = 9.13\,\text{J/K}$ — קטן מערך ואן דר ואלס ב-$1.39\,\text{J/K}$ ($15\%$).
+        wrongFeedback: >-
+          עבור גז אידיאלי, $\Delta S_{\mathrm{id}} = R\ln(V_2/V_1) = R\ln 3$.
+        commonWrong:
+          - value: 10.52
+            feedback: >-
+              זהו ערך ואן דר ואלס; עבור גז אידיאלי הציבו $b = 0$ לקבלת $R\ln 3 = 9.13\,\text{J/K}$.
+          - value: 5.76
+            feedback: >-
+              זהו $R\ln 2$; כאן יחס הנפחים הוא $0.600/0.200 = 3$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-10.1-4, OBJ-10.1-5]
+        prompt: >-
+          (1) החל מ-$\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V$, גזרו את $\Delta S = N\kB\ln\!\big[(V_2 - Nb)/(V_1 - Nb)\big]$ עבור גז ואן דר ואלס. (2) הסבירו מדוע קבוע המשיכה $a$ נופל לחלוטין, ומדוע $b$ שונה מאפס הופך את $\Delta S$ ל*גדול* יותר מאשר בגז אידיאלי. (3) נניח שניסיונאי משחזר במקום זאת את $\Delta S = \int_{V_1}^{V_2} (\partial P/\partial T)_V\,\mathrm{d}V$ נומרית מתוך קריאות מד לחץ עם רעש אקראי של $0.5\%$ ב-$M$ תחנות נפח: הסבירו את הפשרה בין שגיאת הדיסקרטיזציה של כלל הטרפז לבין הרעש הסטטיסטי ככל ש-$M$ גדל. (4) בדקו את הגבול הדליל $Nb \ll V_1$ ואת גבול האריזה הצפופה $V_1 \to (Nb)^+$, וכן יחידות.
+        solution:
+          - kind: law
+            text: >-
+              שוויון הנגזרות המעורבות של $F(T, V)$ נותן $(\partial S/\partial V)_T = (\partial P/\partial T)_V$, ולכן ב-$T$ קבועה מתקיים $\Delta S = \int_{V_1}^{V_2} (\partial P/\partial T)_V\,\mathrm{d}V$.
+          - kind: manipulation
+            text: >-
+              גזירת $P = N\kB T/(V - Nb) - a(N/V)^2$ ב-$V$ קבוע מאפסת את $-a(N/V)^2$ משום שאין בו תלות ב-$T$, ומשאירה $(\partial P/\partial T)_V = N\kB/(V - Nb)$. אינטגרציה מ-$V_1$ עד $V_2$ נותנת $\Delta S = N\kB\ln\!\big[(V_2 - Nb)/(V_1 - Nb)\big]$. מכיוון ש-$V_2 > V_1 > Nb$, החסרת $Nb$ מקטינה את המכנה הקטן יותר $V_1 - Nb$ בשבר גדול יותר מאשר את $V_2 - Nb$, ולכן $(V_2 - Nb)/(V_1 - Nb) > V_2/V_1$ ו-$\Delta S > \Delta S_{\mathrm{id}}$: המולקולות הצפופות מרוויחות *יחס* גדול יותר של נפח חופשי נגיש בהתפשטותן. פיזיקלית, משיכות בשדה ממוצע מסיטות את האנרגיה ב-$-aN^2/V$ בלי לשנות את מניין הקונפיגורציות המרחביות ב-$V$ קבוע, ולכן $a$ אינו נכנס ל-$S(T, V)$. בניסוי מד לחץ רועש על פני $M$ תחנות נפח, שגיאת אינטגרציית הטרפז יורדת במהירות כ-$O(M^{-2})$, ואילו עבור מספר קבוע של מדידות בכל תחנה רעש מד לחץ בלתי תלוי הממוצע על פני $M$ שיפועים יורד באיטיות כ-$O(M^{-1/2})$ (ועבור תקציב מדידות כולל קבוע הוא פוגע ברצפת רעש שטוחה); ברגע ש-$M$ גדול דיו כדי ששגיאת האינטגרציה תרד הרחק מתחת לאי-הוודאות הסטטיסטית (בדרך כלל $M \sim 8$–$15$ עבור רעש של $0.5\%$), עידון נוסף של סריג הנפח כמעט אינו מוסיף דיוק אלא אם ממזערים גם את הרעש עצמו על ידי מיצוע נוסף.
+          - kind: formula
+            text: >-
+              $\Delta S_{\mathrm{vdW}} = N\kB\ln\!\left(\dfrac{V_2 - Nb}{V_1 - Nb}\right) > N\kB\ln\!\left(\dfrac{V_2}{V_1}\right) = \Delta S_{\mathrm{id}}$
+          - kind: substitution
+            text: >-
+              עבור $1.00\,\text{mol}$ של $\text{CO}_2$ ($b = 0.0427\,\text{L/mol}$), $V_1 = 0.200\,\text{L}$, $V_2 = 0.600\,\text{L}$: הנפח החופשי גדל מ-$0.1573\,\text{L}$ אל $0.5573\,\text{L}$ (גורם $3.543$), מה שנותן $\Delta S_{\mathrm{vdW}} = 8.3145\ln(3.543) = 10.52\,\text{J/K}$ לעומת $\Delta S_{\mathrm{id}} = 8.3145\ln 3 = 9.13\,\text{J/K}$.
+          - kind: limit
+            text: >-
+              בגבול הדליל $Nb \ll V_1 < V_2$, מתקיים $(V_2 - Nb)/(V_1 - Nb) \to V_2/V_1$ ו-$\Delta S_{\mathrm{vdW}} \to N\kB\ln(V_2/V_1) = \Delta S_{\mathrm{id}}$ (תיקון מסדר ראשון $+N\kB(Nb)(V_1^{-1} - V_2^{-1}) > 0$). בגבול האריזה הצפופה $V_1 \to (Nb)^+$, הנפח החופשי ההתחלתי $V_1 - Nb \to 0^+$ ולכן $\Delta S_{\mathrm{vdW}} \to +\infty$: שחרור מולקולות מכליאה כמעט מלאה מפיק רווח אנטרופיה גדול כרצוננו.
+          - kind: units
+            text: >-
+              $[Nb] = \text{m}^3 = [V]$, כך ש-$(V_2 - Nb)/(V_1 - Nb)$ חסר ממדים ו-$[N\kB] = \text{J/K}$ מתאים ל-$[\Delta S]$. באופן דומה $[(\partial P/\partial T)_V\,\mathrm{d}V] = (\text{Pa/K})\cdot\text{m}^3 = \text{J/K}$.
+          - kind: result
+            text: >-
+              $\Delta S_{\mathrm{vdW}} = N\kB\ln[(V_2 - Nb)/(V_1 - Nb)] = 10.52\,\text{J/K}$ (לעומת $9.13\,\text{J/K}$ בגז אידיאלי); $a$ נופל זהותית משום ש-$-a(N/V)^2$ אינו תלוי ב-$T$, ואילו $b$ מגדיל את יחס הנפח הנגיש.
+        rubric:
+          - text: >-
+              גזירת $(\partial S/\partial V)_T = (\partial P/\partial T)_V = N\kB/(V - Nb)$ ואינטגרציה לקבלת $\Delta S = N\kB\ln[(V_2 - Nb)/(V_1 - Nb)]$.
+            weight: 3
+          - text: >-
+              הסבר מדוע $a$ נופל (אין תלות ב-$T$ ב-$-a(N/V)^2$) ומדוע $b > 0$ גורם ל-$\Delta S_{\mathrm{vdW}} > \Delta S_{\mathrm{id}}$.
+            weight: 3
+          - text: >-
+              הסבר המעבר בין שגיאת דיסקרטיזציית הטרפז $O(M^{-2})$ לבין רעש מד הלחץ הסטטיסטי ככל שסריג הנפח נעשה צפוף יותר.
+            weight: 3
+          - text: >-
+              בדיקת הגבול הדליל $Nb \ll V_1$ (שחזור $\Delta S_{\mathrm{id}}$) וגבול האריזה הצפופה $V_1 \to (Nb)^+$, וכן יחידות.
+            weight: 4

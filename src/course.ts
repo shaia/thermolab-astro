@@ -557,8 +557,130 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),
-  planned(10, 'thermodynamics', 'Thermodynamic potentials', 'פוטנציאלים תרמודינמיים'),
+  {
+    n: 9,
+    part: 'thermodynamics',
+    title: { en: 'The fundamental relation', he: 'היחס היסודי' },
+    lessons: [
+      {
+        id: '9.1',
+        title: { en: 'Why temperatures, not energies? The fundamental relation', he: 'מדוע טמפרטורות ולא אנרגיות? היחס היסודי' },
+        objectives: [
+          {
+            id: 'OBJ-9.1-1',
+            text: {
+              en: 'State the entropy postulates (S is extensive and additive, increasing in U, concave, and maximised over unconstrained variables at equilibrium), classify them as model assumptions, and explain how both Clausius and Boltzmann entropies satisfy them.',
+              he: `לנסח את הנחות היסוד של האנטרופיה (${f('S')} אקסטנסיבית ואדיטיבית, עולה עם ${f('U')}, קעורה, ומקסימלית ביחס למשתנים שאינם מאולצים בשיווי משקל), לסווג אותן כהנחות מודל, ולהסביר כיצד אנטרופיית קלאוזיוס ואנטרופיית בולצמן מקיימות אותן.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-2',
+            text: {
+              en: 'Define temperature, pressure and chemical potential as slopes of the entropy surface — 1/T = (∂S/∂U)_{V,N}, P/T = (∂S/∂V)_{U,N}, −μ/T = (∂S/∂N)_{U,V} — and extract them numerically from a tabulated S(U, V, N).',
+              he: `להגדיר טמפרטורה, לחץ ופוטנציאל כימי כשיפועים של משטח האנטרופיה — ${f('1/T = (∂S/∂U)_{V,N}')}, ${f('P/T = (∂S/∂V)_{U,N}')}, ${f('−μ/T = (∂S/∂N)_{U,V}')} — ולחלץ אותם נומרית מתוך ${f('S(U, V, N)')} הנתונה בטבלה.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-3',
+            text: {
+              en: 'Derive the equal-slope equilibrium conditions by maximising S_tot under U_A + U_B = const (and the volume and particle counterparts), predict flow directions from slope inequalities, and explain why temperatures equalise while energies generally do not.',
+              he: `לגזור את תנאי שיווי המשקל של שיפועים שווים על ידי מקסום ${f('S_tot')} תחת ${f('U_A + U_B = const')} (ואת הגרסאות עבור ${f('V')} ו-${f('N')}), לחזות כיווני זרימה מתוך אי-שוויונות בין שיפועים, ולהסביר מדוע טמפרטורות משתוות בעוד שאנרגיות בדרך כלל אינן משתוות.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-4',
+            text: {
+              en: 'Derive the Euler relation U = T S − P V + μ N from extensivity alone, and from it the Gibbs–Duhem relation S dT − V dP + N dμ = 0.',
+              he: `לגזור את יחס אוילר ${f('U = T S − P V + μ N')} מאקסטנסיביות בלבד, וממנו את יחס גיבס–דוהם ${f('S dT − V dP + N dμ = 0')}.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-5',
+            text: {
+              en: 'Connect concavity of S to stability — C_V ≥ 0 and κ_T ≥ 0 — and describe the runaway that a convex patch allows.',
+              he: `לקשר את הקעירות של ${f('S')} ליציבות — ${f('C_V ≥ 0')} ו-${f('κ_T ≥ 0')} — ולתאר את הבריחה שטלאי קמור היה מאפשר.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-6',
+            text: {
+              en: 'Compute entropy produced in thermal contact across a finite temperature difference, ΔS_tot = C_A ln(T_eq/T_A0) + C_B ln(T_eq/T_B0) > 0, and in free expansion, ΔS = N k_B ln(V_2/V_1), distinguishing entropy that flows from entropy that is produced.',
+              he: `לחשב את ייצור האנטרופיה במגע תרמי על פני הפרש טמפרטורות סופי, ${f('ΔS_tot = C_A ln(T_eq/T_A0) + C_B ln(T_eq/T_B0) > 0')}, ובהתפשטות חופשית, ${f('ΔS = N k_B ln(V_2/V_1)')}, ולהבחין בין אנטרופיה הזורמת לבין אנטרופיה המיוצרת.`,
+            },
+          },
+          {
+            id: 'OBJ-9.1-7',
+            text: {
+              en: 'Use the Einstein solid S(U, n) to predict the equilibrium energy partition between unequal solids, test it against the quantum-exchange simulation of lesson 1.1 with an exact entropy ledger, and state what the ledger’s rise does and does not prove.',
+              he: `להשתמש ב-${f('S(U, n)')} של מוצק איינשטיין כדי לחזות את חלוקת האנרגיה בשיווי משקל בין מוצקים שאינם שווים בגודלם, לבדוק אותה מול סימולציית החלפת הקוונטים של שיעור 1.1 באמצעות מאזן אנטרופיה מדויק, ולנסח מה עליית המאזן מוכיחה ומה אינה מוכיחה.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    n: 10,
+    part: 'thermodynamics',
+    title: { en: 'Thermodynamic potentials', he: 'פוטנציאלים תרמודינמיים' },
+    lessons: [
+      {
+        id: '10.1',
+        title: { en: 'Three tables for one world: thermodynamic potentials', he: 'שלוש טבלאות לעולם אחד: פוטנציאלים תרמודינמיים' },
+        objectives: [
+          {
+            id: 'OBJ-10.1-1',
+            text: {
+              en: 'Construct H = U + PV, F = U − TS and G = U − TS + PV as Legendre transforms of U(S, V, N) and write each differential (dH = T dS + V dP + μ dN; dF = −S dT − P dV + μ dN; dG = −S dT + V dP + μ dN).',
+              he: `לבנות את ${f('H = U + PV')}, את ${f('F = U − TS')} ואת ${f('G = U − TS + PV')} כהתמרות לז'נדר של ${f('U(S, V, N)')} ולכתוב את הדיפרנציאל של כל אחד מהם (${f('dH = T dS + V dP + μ dN')}; ${f('dF = −S dT − P dV + μ dN')}; ${f('dG = −S dT + V dP + μ dN')}).`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-2',
+            text: {
+              en: 'Identify the natural variables of U, H, F and G and select the potential matched to a stated constraint — isolated → S max; fixed T, V → F min; fixed T, P → G min; throttling → H conserved.',
+              he: `לזהות את המשתנים הטבעיים של ${f('U, H, F, G')} ולבחור את הפוטנציאל המתאים לאילוץ נתון — מערכת מבודדת ← ${f('S')} מקסימלית; ${f('T, V')} קבועים ← ${f('F')} מינימלית; ${f('T, P')} קבועים ← ${f('G')} מינימלית; חניקה ← ${f('H')} נשמרת.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-3',
+            text: {
+              en: 'Derive dF ≤ 0 at fixed T, V (and dG ≤ 0 at fixed T, P) from the second law applied to system plus reservoir, and account for what pays when U rises while F falls.',
+              he: `לגזור את ${f('dF ≤ 0')} כאשר ${f('T, V')} קבועים (ואת ${f('dG ≤ 0')} כאשר ${f('T, P')} קבועים) מן החוק השני המופעל על המערכת יחד עם מאגר החום, ולהסביר מה מממן את העלייה ב-${f('U')} בזמן ש-${f('F')} יורדת.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-4',
+            text: {
+              en: 'State the four Maxwell relations as equalities of mixed partials of U, H, F and G, and verify one numerically as a cross-derivative gap.',
+              he: `לנסח את ארבעת יחסי מקסוול כשוויונות בין נגזרות מעורבות של ${f('U, H, F, G')}, ולאמת אחד מהם נומרית כפער בין נגזרות צולבות.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-5',
+            text: {
+              en: 'Use (∂S/∂V)_T = (∂P/∂T)_V to obtain an entropy change from pressure-gauge and thermometer data, ΔS = ∫(∂P/∂T)_V dV at fixed T.',
+              he: `להשתמש ב-${f('(∂S/∂V)_T = (∂P/∂T)_V')} כדי לקבל שינוי אנטרופיה מנתוני מד לחץ ומדחום, ${f('ΔS = ∫(∂P/∂T)_V dV')} בטמפרטורה קבועה.`,
+            },
+          },
+          {
+            id: 'OBJ-10.1-6',
+            text: {
+              en: 'Explain geometrically why the Legendre transform of a strictly convex (or concave) function preserves all information, via the envelope of its tangent lines.',
+              he: "להסביר גאומטרית מדוע התמרת לז'נדר של פונקציה קמורה (או קעורה) ממש שומרת את כל המידע, באמצעות המעטפת של הישרים המשיקים לה.",
+            },
+          },
+          {
+            id: 'OBJ-10.1-7',
+            text: {
+              en: 'Apply ΔH = Q_P to isobaric heating and throttling bookkeeping, and state precisely when ΔH = Q fails (work other than P dV present, or P not constant).',
+              he: `ליישם את ${f('ΔH = Q_P')} לחימום איזוברי ולמאזן חניקה, ולנסח במדויק מתי ${f('ΔH = Q')} נכשל (כשקיימת עבודה שאינה ${f('P dV')}, או כש-${f('P')} אינו קבוע).`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   {
     n: 11,
     part: 'statistical',

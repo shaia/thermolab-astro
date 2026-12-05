@@ -1,0 +1,58 @@
+---
+lang: en
+chapter: 9
+title: 'Module 09 in one page: the fundamental relation'
+---
+
+## The big idea
+
+Every equilibrium property of a thermodynamic system sits inside one function of its extensive variables: the **fundamental relation** $S(U, V, N)$ (or its inverse $U(S, V, N)$). Its **first derivatives** are the equations of state ($1/T$, $P/T$, $-\mu/T$); its **constrained maxima** are the equilibrium states reached when an internal wall lets energy, volume, or particles move; its **extensivity** alone forces both the Euler identity $U = TS - PV + \mu N$ and the Gibbs–Duhem constraint $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$; and its **concavity** is thermodynamic stability ($C_V \ge 0$, $\kappa_T \ge 0$). Temperatures equalise in thermal contact because maximising $S_A + S_B$ matches slopes, never energies. And because $S$ is a state function, entropy produced in irreversible processes — thermal contact across a finite gap or free expansion into vacuum — is computed directly from the equilibrium endpoints, separating entropy that flows across a boundary from entropy generated inside.
+
+## What to remember
+
+<Formula tex="\frac{1}{T} = \left(\frac{\partial S}{\partial U}\right)_{V,N} \qquad \frac{P}{T} = \left(\frac{\partial S}{\partial V}\right)_{U,N} \qquad -\frac{\mu}{T} = \left(\frac{\partial S}{\partial N}\right)_{U,V}" label="Intensive variables as slopes of the entropy surface S(U, V, N)" />
+
+<Formula tex="S(U, V, N) = N\kB\left[\ln\!\left(\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \frac{5}{2}\right] \qquad S(U, n) = \kB\Big[(q+n)\ln(q+n) - q\ln q - n\ln n\Big]" label="Sackur–Tetrode fundamental relation (monatomic ideal gas) and Stirling-form Einstein solid (q = U/ε)" />
+
+<Formula tex="U = T S - P V + \mu N \qquad S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0" label="Euler relation and Gibbs–Duhem relation, both forced solely by first-degree homogeneity" />
+
+<Formula tex="\left(\frac{\partial^2 S}{\partial U^2}\right)_{V,N} = -\frac{1}{T^2 C_V} \le 0 \implies C_V \ge 0 \qquad \kappa_T = -\frac{1}{V}\left(\frac{\partial V}{\partial P}\right)_{T,N} \ge 0" label="Concavity of S(U, V, N) implies thermal stability and mechanical stability" />
+
+<Formula tex="\Delta S = S_{\mathrm{flow}} + S_{\mathrm{gen}} \quad (S_{\mathrm{gen}} \ge 0) \qquad \Delta S_{\mathrm{tot}} = C_A\ln\frac{T_{\mathrm{eq}}}{T_{A0}} + C_B\ln\frac{T_{\mathrm{eq}}}{T_{B0}} \qquad \Delta S_{\mathrm{free}} = N\kB\ln\frac{V_2}{V_1}" label="Entropy balance, contact entropy production for constant heat capacities, and free-expansion entropy" />
+
+- **Four entropy postulates.** Additivity and extensivity ($S(\lambda U, \lambda V, \lambda N) = \lambda S$), monotonic increase in $U$, concavity, and maximisation over unconstrained internal variables at equilibrium — model assumptions satisfied by both Clausius and Boltzmann entropies. See <LessonLink id="9.1" anchor="postulates">postulates and slopes</LessonLink>.
+- **Slopes equalise, not energies.** Maximising $S_A + S_B$ at fixed $U_A + U_B$ gives $1/T_A = 1/T_B$; energy flows into the steeper slope (the colder body). Unequal bodies end with energies proportional to size ($1{:}10$ solids split $1/11$ to $10/11$). See <LessonLink id="9.1" anchor="equal-slopes">equal slopes</LessonLink> and <LessonLink id="9.1" anchor="ex-9-1-1">sharing out the quanta</LessonLink>.
+- **Sequential constraint release.** Diathermal rigid wall equalises $T$; diathermal movable wall equalises $T$ and $P$; perforating the wall afterwards moves nothing for identical ideal gases because Gibbs–Duhem already fixed $\mu(T, P)$. Releasing volume without energy (the adiabatic piston) is ill-posed statically. See <LessonLink id="9.1" anchor="constraint-movable">releasing constraints</LessonLink>.
+- **Euler and Gibbs–Duhem.** Extensivity alone forces $U = TS - PV + \mu N$ and $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$, leaving only two independent intensive variables in one phase (and one along a two-phase coexistence curve). See <LessonLink id="9.1" anchor="gibbs-duhem">Euler and Gibbs–Duhem</LessonLink> and <LessonLink id="9.1" anchor="ex-9-1-3">argon Euler check</LessonLink>.
+- **Concavity versus stars.** Concavity gives $C_V \ge 0$ and $\kappa_T \ge 0$. A convex patch gives $C_V < 0$ (not $T < 0$!) and thermal runaway — realized by self-gravitating stars ($U = -\tfrac{3}{2}N\kB T$, $C = -\tfrac{3}{2}N\kB$), which escape extensivity (Euler residual $= 2.000$). See <LessonLink id="9.1" anchor="concavity-star">stars and convexity</LessonLink> and <LessonLink id="9.1" anchor="ex-9-1-6">a radiating star</LessonLink>.
+- **Flow versus production.** Reversible isothermal heat intake has $S_{\mathrm{flow}} = Q/T$ and $S_{\mathrm{gen}} = 0$; free expansion has $S_{\mathrm{flow}} = 0$ and $S_{\mathrm{gen}} = N\kB\ln(V_2/V_1)$; finite-gap heat flow produces $S_{\mathrm{gen}} > 0$ even though the hot body loses entropy. See <LessonLink id="9.1" anchor="flow-vs-gen">flow vs generation</LessonLink> and <LessonLink id="9.1" anchor="state-function-ds">free expansion</LessonLink>.
+- **Exact entropy ledger.** On lesson 1.1's quantum-exchange simulation ($300$ vs $100$ oscillators, $500\,\mathrm{K}$ vs $250\,\mathrm{K}$, $\varepsilon/\kB = 5\,\mathrm{K}$), exact $\Delta S$ climbs to $15.27\,\kB$ (Stirling $15.69\,\kB$, contact $15.90\,\kB$) while dipping on $\approx 18\%$ of single hops — showing the statistical nature of the second law. See <LessonLink id="9.1" anchor="ledger-dips">the exact ledger</LessonLink>.
+- **Dual energy-minimum principle.** Inverting to $U(S, V, N)$, equilibrium at fixed total entropy minimises total energy. See <LessonLink id="9.1" anchor="verify-and-dual">the energy-minimum principle</LessonLink>.
+
+## Common mistakes
+
+- **Assuming equilibrium means equal energies.** Only identical bodies share energy equally; in general, equilibrium matches slopes ($T_A = T_B$), leaving energy proportional to heat capacity / size. See <LessonLink id="9.1" anchor="equal-slopes">equal slopes</LessonLink>.
+- **Equating entropy flow with entropy generation.** Reversible isothermal expansion has large entropy flow ($Q/T$) and zero production; a cooling hot body has $\Delta S_{\mathrm{hot}} < 0$ without violating the second law. See <LessonLink id="9.1" anchor="flow-vs-gen">flow vs generation</LessonLink>.
+- **Claiming $\Delta S$ is undefined or zero for free expansion.** $S$ is a state function: $\Delta S = S_{\mathrm{final}} - S_{\mathrm{initial}} = N\kB\ln(V_2/V_1) > 0$ regardless of the non-equilibrium interior or $Q = 0$. See <LessonLink id="9.1" anchor="state-function-ds">free expansion</LessonLink>.
+- **Treating $T, P, \mu$ as three independent knobs.** Gibbs–Duhem fixes $\mathrm{d}\mu$ from $\mathrm{d}T$ and $\mathrm{d}P$, leaving only two independent intensive variables in a single-component phase. See <LessonLink id="9.1" anchor="gibbs-duhem">Gibbs–Duhem</LessonLink>.
+- **Confusing convex $S(U)$ with negative temperature.** The sign of $T$ is the *first* derivative $1/T = \partial S/\partial U$; upward curvature $\partial^2 S/\partial U^2 > 0$ means negative heat capacity $C_V < 0$ while $T > 0$. See <LessonLink id="9.1" anchor="concavity-star">stars and convexity</LessonLink>.
+- **Expecting exact monotonicity on every hop of a finite system.** In a finite microscopic run, individual reverse hops lower $S$ by tiny amounts ($\sim 0.01\,\kB$) almost a fifth of the time; overwhelming probability governs the macroscopic rise. See <LessonLink id="9.1" anchor="ledger-dips">the ledger</LessonLink>.
+
+## How to solve
+
+1. **Identify the fundamental relation and variables.** Write $S(U, V, N)$ (or $S(U, n)$) and check whether it is extensive ($S(\lambda U, \lambda V, \lambda N) = \lambda S$).
+2. **Extract equations of state by partial differentiation.** $1/T = (\partial S/\partial U)_{V,N}$, $P/T = (\partial S/\partial V)_{U,N}$, $-\mu/T = (\partial S/\partial N)_{U,V}$; from a table, use central differences.
+3. **Solve constrained equilibrium by matching slopes.** Match $1/T_A = 1/T_B$ for diathermal walls, $P_A/T_A = P_B/T_B$ when also movable, and $\mu_A/T_A = \mu_B/T_B$ when also permeable, together with conservation of total $U, V, N$.
+4. **Use Euler and Gibbs–Duhem as shortcuts.** Obtain $\mu$ quickly via $\mu N = U - TS + PV$, and find $\Delta\mu$ along isotherms via $\mathrm{d}\mu = (V/N)\,\mathrm{d}P$ or along isobars via $\mathrm{d}\mu = -(S/N)\,\mathrm{d}T$.
+5. **Check stability from second derivatives.** Compute $S_{UU} = -1/(T^2 C_V)$ and $\kappa_T$; require $C_V \ge 0$ and $\kappa_T \ge 0$.
+6. **Compute entropy production from equilibrium endpoints.** Split $\Delta S = S_{\mathrm{flow}} + S_{\mathrm{gen}}$; for an isolated pair $S_{\mathrm{flow}} = 0$, so $S_{\mathrm{gen}} = \Delta S_A + \Delta S_B \ge 0$.
+7. **Always run a limit check.** Equal initial temperatures or equal volumes must give $S_{\mathrm{gen}} = 0$; identical subsystems must split energy $50/50$; high-$T$ Einstein solid must approach $U \approx n\kB T$ with the half-quantum offset.
+
+## Checklist before an exam
+
+- I can state the four entropy postulates as model assumptions and explain how Clausius and Boltzmann entropies satisfy them.
+- I can compute $T$, $P$, and $\mu$ analytically from $S(U, V, N)$ or numerically by central differences from a table.
+- I can derive equal-slope equilibrium conditions, predict flow directions, and solve multi-stage constraint release on gases and Einstein solids.
+- I can derive Euler's relation from degree-1 homogeneity and Gibbs–Duhem from Euler, and explain why perforating a wall at equal $T, P$ changes nothing for identical ideal gases.
+- I can prove $(\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$, connect concavity to $C_V \ge 0$ and $\kappa_T \ge 0$, and explain why a bound star heats up as it radiates.
+- I can compute contact entropy production and free-expansion entropy, distinguish flow from generation, and interpret the exact entropy ledger's small downward steps.

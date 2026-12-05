@@ -1,0 +1,56 @@
+---
+lang: en
+chapter: 10
+title: 'Module 10 in one page: thermodynamic potentials'
+---
+
+## The big idea
+
+A single fundamental relation $U(S, V, N)$ already holds all equilibrium thermodynamics, yet no laboratory holds entropy fixed. Replacing $S$ with $T$ by plain substitution throws away information ($U(T, V) = \tfrac{3}{2}N\kB T$ cannot recover $P$). The **Legendre transform** $g(p) = f(x) - px$ swaps a variable for its slope while keeping the entire **tangent envelope**, producing three equally complete **thermodynamic potentials** matched to laboratory controls: **enthalpy** $H(S, P, N) = U + PV$, **Helmholtz free energy** $F(T, V, N) = U - TS$, and **Gibbs free energy** $G(T, P, N) = U - TS + PV = \mu N$. Applying the second law to system plus ideal reservoir turns $\Delta S_{\mathrm{tot}} \ge 0$ into $\mathrm{d}F \le 0$ at fixed $(T, V)$ and $\mathrm{d}G \le 0$ at fixed $(T, P)$ — allowing $U$ to *rise* while $F$ falls — and caps extractable work at $-\Delta F$ (or $-\Delta G$ for non-$PV$ work). Exactness of the four differentials gives four **Maxwell relations**, turning a pressure gauge and thermometer (or a rubber band on a force gauge) into an entropy meter.
+
+## What to remember
+
+<Formula tex="g(p) = f(x) - p x \qquad p = f'(x) \qquad \mathrm{d}g = -x\,\mathrm{d}p" label="Legendre transform: trades x for slope p = f'(x) without losing information when f is strictly convex or concave" />
+
+<Formula tex="\begin{aligned} \mathrm{d}H &= T\,\mathrm{d}S + V\,\mathrm{d}P + \mu\,\mathrm{d}N & (H &= U + PV) \\ \mathrm{d}F &= -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N & (F &= U - TS) \\ \mathrm{d}G &= -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N & (G &= U - TS + PV = \mu N) \end{aligned}" label="The three Legendre transforms of U(S, V, N) and their exact differentials" />
+
+<Formula tex="\left(\frac{\partial T}{\partial V}\right)_S = -\left(\frac{\partial P}{\partial S}\right)_V \qquad \left(\frac{\partial T}{\partial P}\right)_S = \left(\frac{\partial V}{\partial S}\right)_P \qquad \left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V \qquad \left(\frac{\partial S}{\partial P}\right)_T = -\left(\frac{\partial V}{\partial T}\right)_P" label="The four Maxwell relations from symmetry of mixed second partial derivatives" />
+
+<Formula tex="\Delta S_{\mathrm{tot}} = -\frac{\Delta F}{T} \ge 0 \qquad W_{\mathrm{out}} \le -\Delta F \qquad W_{\mathrm{other,out}} \le -\Delta G \qquad \Delta H = Q_P + W_{\mathrm{other}}" label="Free-energy minimum, maximum work principles, and enthalpy balance with non-PV work" />
+
+<Formula tex="\Delta S = \int_{V_1}^{V_2}\left(\frac{\partial P}{\partial T}\right)_V\mathrm{d}V \qquad \left(\frac{\partial S}{\partial L}\right)_T = -\left(\frac{\partial f}{\partial T}\right)_L" label="Measuring entropy from a pressure gauge (left) and from a clamped rubber band (right)" />
+
+- **Substitution versus Legendre.** Substituting $T$ into $U(S, V)$ loses $P$; recording tangent intercepts $F(T) = U - TS$ keeps the full envelope whenever $U(S)$ is strictly convex ($C_V > 0$). See <LessonLink id="10.1" anchor="why-legendre">why Legendre keeps all information</LessonLink>.
+- **Match potential to constraint.** Isolated $(U, V, N) \to S_{\max}$; rigid + bath $(T, V, N) \to F_{\min}$; open bench $(T, P, N) \to G_{\min}$; steady insulated throttle $\to H_{\mathrm{in}} = H_{\mathrm{out}}$. See <LessonLink id="10.1" anchor="four-potentials">the four potentials</LessonLink> and <LessonLink id="10.1" anchor="ex-10-1-6">choosing a potential</LessonLink>.
+- **Energy can rise while free energy falls.** In a $300\,\mathrm{K}$ bath, expanding dense van der Waals argon raises $U$ by $+282.3\,\mathrm{J}$ (paid by bath heat) while $F$ drops by $-2763.0\,\mathrm{J}$ and $S_{\mathrm{tot}}$ rises by $+9.210\,\mathrm{J\,K^{-1}}$. See <LessonLink id="10.1" anchor="free-energy-min">free-energy minimisation</LessonLink>.
+- **Free energy is available work, not stored energy.** Two $1\,\mathrm{mol}$ argon cylinders at $300\,\mathrm{K}$ ($1\,\mathrm{L}$ vs $10\,\mathrm{L}$) have identical $U$ yet differ in $F$ by $RT\ln 10 = 5.74\,\mathrm{kJ}$ — work delivered using heat drawn from the room. See <LessonLink id="10.1" anchor="max-work">maximum work</LessonLink> and <LessonLink id="10.1" anchor="ex-10-1-2">isothermal work</LessonLink>.
+- **Maxwell consistency test.** Genuine van der Waals $(S, P)$ drives the relative cross-derivative gap down at $O(h^2)$; mismatched ideal-$S$ + vdW-$P$ stalls at $Nb/(2V - Nb) = 0.119$. See <LessonLink id="10.1" anchor="maxwell-relations">Maxwell relations</LessonLink>.
+- **Entropy from pressure and rubber-band gauges.** Integrating $(\partial P/\partial T)_V$ gives $\Delta S = R\ln[(V_2 - b_m)/(V_1 - b_m)]$ (independent of $a_m$); clamped rubber gives $(\partial f/\partial T)_L = +5.79\,\mathrm{mN\,K^{-1}} \implies (\partial S/\partial L)_T < 0$, explaining why stretched rubber warms and contracts on heating ($85\%$ entropic). See <LessonLink id="10.1" anchor="gauge-and-rubber">gauge and rubber band</LessonLink>.
+- **Enthalpy bookkeeping and throttling.** $\Delta H = Q_P$ only at constant $P$ with $W_{\mathrm{other}} = 0$. In water electrolysis ($\Delta H = 285.8$, $\Delta G = 237.1\,\mathrm{kJ}$), $V_{\min} = 1.229\,\mathrm{V}$ absorbs $48.7\,\mathrm{kJ}$ of heat while $1.481\,\mathrm{V}$ needs $Q = 0$. Throttling vdW argon $50 \to 1\,\mathrm{bar}$ conserves $H$, cools by $18.26\,\mathrm{K}$, and raises $U$ by $+50\,\mathrm{J\,mol^{-1}}$. See <LessonLink id="10.1" anchor="enthalpy-books">enthalpy and throttling</LessonLink> and <LessonLink id="10.1" anchor="ex-10-1-5">splitting water</LessonLink>.
+- **Non-convex dent.** Below $T_c$, a non-convex bump in $F(V)$ folds $G(P)$ into a three-branch swallowtail whose branch crossing marks liquid–vapour coexistence. See <LessonLink id="10.1" anchor="legendre-dent">the swallowtail fold</LessonLink>.
+
+## Common mistakes
+
+- **Claiming "systems always minimise their energy."** Only at fixed $S$ (or $T = 0$); in contact with a bath at fixed $(T, V)$, $F$ is minimised and $U$ can rise (paid by bath heat). See <LessonLink id="10.1" anchor="free-energy-min">free-energy minimisation</LessonLink>.
+- **Treating free energy as stored energy.** Equal $U$ does not mean equal $F$ or equal extractable work; entropy differences at fixed $T$ create $T\,\Delta S$ of available work drawn from the bath. See <LessonLink id="10.1" anchor="max-work">maximum work</LessonLink>.
+- **Writing $\Delta H = Q$ unconditionally.** $\Delta H = Q_P$ fails whenever $P$ varies or non-$PV$ work (like electrical cell work) is present; use $\Delta H = Q_P + W_{\mathrm{other}}$. See <LessonLink id="10.1" anchor="enthalpy-books">enthalpy bookkeeping</LessonLink>.
+- **Assuming $U(T, V)$ is a fundamental relation.** Substituting $T$ for $S$ throws away volume information; only a potential in its *natural* variables is complete. See <LessonLink id="10.1" anchor="why-legendre">why Legendre works</LessonLink>.
+- **Predicting that a stretched rubber band expands when heated.** Because $(\partial S/\partial L)_T < 0$, Maxwell's relation forces $(\partial f/\partial T)_L > 0$, so heated rubber pulls harder and *contracts*. See <LessonLink id="10.1" anchor="verify-rubber">rubber elasticity</LessonLink>.
+- **Assuming Legendre transforms are always single-valued.** Without strict convexity (e.g., subcritical vdW $F(V)$), one slope names three points and $G(P)$ folds into a swallowtail. See <LessonLink id="10.1" anchor="legendre-dent">the swallowtail fold</LessonLink>.
+
+## How to solve
+
+1. **Identify what is held fixed.** Choose the potential whose natural variables match: $(U, V, N) \to S$; $(T, V, N) \to F$; $(T, P, N) \to G$; steady throttle $\to H$.
+2. **Write the exact differential.** Never memorise Maxwell relations blindly: read the mixed partials straight off $\mathrm{d}U, \mathrm{d}H, \mathrm{d}F, \mathrm{d}G$ (or $\mathrm{d}F = -S\,\mathrm{d}T + f\,\mathrm{d}L$ for rubber).
+3. **Track signs carefully.** Check Maxwell signs against an ideal gas: $(\partial S/\partial V)_T = N\kB/V > 0$, $(\partial S/\partial P)_T = -N\kB/P < 0$.
+4. **Separate $P\,\mathrm{d}V$ work from $W_{\mathrm{other}}$.** At constant $P$, $\Delta H = Q_P + W_{\mathrm{other}}$; at constant $T, P$, $W_{\mathrm{other,in}} \ge \Delta G$ (for cells, $W_{\mathrm{el}} = z F_{\mathrm{Far}} V$).
+5. **Compute isothermal $\Delta S$ from an equation of state.** Differentiate $P(T, V)$ with respect to $T$ at fixed $V$ and integrate $\int (\partial P/\partial T)_V\,\mathrm{d}V$.
+6. **Check limits and units.** Let $b_m \to 0$ or $a_m \to 0$ to recover ideal-gas results; let $V_2 \to V_1$ or $\Delta T \to 0$ to verify $\Delta S, \Delta F, \Delta H \to 0$; verify $[TS] = [PV] = [F_{\mathrm{Far}} V] = \mathrm{J}$.
+
+## Checklist before an exam
+
+- I can construct $H, F, G$ as Legendre transforms of $U(S, V, N)$, write all four differentials, and explain geometrically why convexity makes the tangent envelope invertible.
+- I can match any experimental constraint to the right extremal/conserved potential and show why $U(T, V)$ is incomplete.
+- I can derive $\mathrm{d}F \le 0$, $\mathrm{d}G \le 0$, and $W_{\mathrm{out}} \le -\Delta F$ from $\mathrm{d}S_{\mathrm{sys}} + \mathrm{d}S_{\mathrm{res}} \ge 0$, and explain how $U$ can rise while $F$ falls.
+- I can derive all four Maxwell relations (plus the rubber-band relation) in one line each and verify $(\partial S/\partial V)_T = (\partial P/\partial T)_V$ from noisy pressure-gauge data.
+- I can apply $\Delta H = Q_P + W_{\mathrm{other}}$ to constant-pressure heating, electrochemical cells, and Joule–Thomson throttling, stating when $\Delta H = Q$ holds and when it fails.
