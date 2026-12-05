@@ -372,7 +372,57 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(6, 'thermodynamics', 'Thermodynamic processes', 'תהליכים תרמודינמיים'),
+  {
+    n: 6,
+    part: 'thermodynamics',
+    title: { en: 'Thermodynamic processes', he: 'תהליכים תרמודינמיים' },
+    lessons: [
+      {
+        id: '6.1',
+        title: {
+          en: 'Two ways to double a volume: thermodynamic processes',
+          he: 'שתי דרכים להכפיל נפח: תהליכים תרמודינמיים',
+        },
+        objectives: [
+          {
+            id: 'OBJ-6.1-1',
+            text: {
+              en: 'Identify the four quasistatic process families and give the first-law signature of each.',
+              he: 'לזהות את ארבע משפחות התהליכים הכמו-סטטיים ולתת לכל אחת מהן את חתימתה בחוק הראשון.',
+            },
+          },
+          {
+            id: 'OBJ-6.1-2',
+            text: {
+              en: 'Derive P V^γ = constant for a quasistatic adiabatic process of an ideal gas.',
+              he: `לגזור ש-${f('P V^γ')} קבוע עבור תהליך אדיאבטי כמו-סטטי של גז אידיאלי.`,
+            },
+          },
+          {
+            id: 'OBJ-6.1-3',
+            text: {
+              en: 'Relate C_V, C_P and γ for an ideal gas, and explain physically why C_P exceeds C_V.',
+              he: `לקשור בין ${f('C_V')}, ${f('C_P')} ו-${f('γ')} עבור גז אידיאלי, ולהסביר פיזיקלית מדוע ${f('C_P')} גדול מ-${f('C_V')}.`,
+            },
+          },
+          {
+            id: 'OBJ-6.1-4',
+            text: {
+              en: 'Compute the work in an irreversible process from the pressure acting at the boundary.',
+              he: 'לחשב את העבודה בתהליך בלתי הפיך מתוך הלחץ הפועל על הגבול.',
+            },
+          },
+          {
+            id: 'OBJ-6.1-5',
+            text: {
+              en: 'Analyse the free expansion, and explain why it is adiabatic yet does not obey P V^γ = constant.',
+              he: `לנתח את ההתפשטות החופשית, ולהסביר מדוע היא אדיאבטית ובכל זאת אינה מקיימת ש-${f('P V^γ')} קבוע.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   {
     n: 7,
     part: 'thermodynamics',
@@ -522,7 +572,78 @@ export const chapters: Chapter[] = [
     ],
   },
   planned(16, 'advanced', 'Thermal radiation and the heat capacity of solids', 'קרינה תרמית וקיבול החום של מוצקים'),
-  planned(17, 'advanced', 'Quantum gases', 'גזים קוונטיים'),
+  {
+    n: 17,
+    part: 'advanced',
+    title: { en: 'Quantum gases', he: 'גזים קוונטיים' },
+    lessons: [
+      {
+        id: '17.1',
+        title: {
+          en: 'Identical particles, opposite habits: Bose–Einstein and Fermi–Dirac gases',
+          he: 'חלקיקים זהים, הרגלים הפוכים: גזי בוז–איינשטיין ופרמי–דיראק',
+        },
+        objectives: [
+          {
+            id: 'OBJ-17.1-1',
+            text: {
+              en: 'State the symmetry postulate — a single-particle state holds any number of identical bosons but at most one identical fermion — and count two-particle states under classical, Bose and Fermi rules (4 / 3 / 1).',
+              he: `לנסח את אקסיומת הסימטריה — מצב חד-חלקיקי מכיל כל מספר של בוזונים זהים אך לכל היותר פרמיון זהה אחד — ולספור מצבי שני חלקיקים לפי הכלל הקלאסי, כלל בוז וכלל פרמי (${f('4 / 3 / 1')}).`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-2',
+            text: {
+              en: 'Derive the mean occupations n_BE = 1/(exp((ε − μ)/(k_B T)) − 1) and n_FD = 1/(exp((ε − μ)/(k_B T)) + 1) from the grand-canonical sum over one state, and explain why a Bose gas requires μ < ε_0 while n_FD needs no such bound.',
+              he: `לגזור את האכלוסים הממוצעים ${f('n_BE = 1/(exp((ε − μ)/(k_B T)) − 1)')} ו-${f('n_FD = 1/(exp((ε − μ)/(k_B T)) + 1)')} מהסכום הגרנד-קנוני על מצב אחד, ולהסביר מדוע גז בוז מחייב ${f('μ < ε_0')} בעוד ${f('n_FD')} אינו זקוק לחסם כזה.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-3',
+            text: {
+              en: 'Show that both quantum occupations reduce to n_MB = exp(−(ε − μ)/(k_B T)) when exp((ε − μ)/(k_B T)) ≫ 1, and apply the classical criterion n λ³ ≪ 1 with λ = h/√(2π m k_B T).',
+              he: `להראות ששני האכלוסים הקוונטיים מצטמצמים אל ${f('n_MB = exp(−(ε − μ)/(k_B T))')} כאשר ${f('exp((ε − μ)/(k_B T)) ≫ 1')}, וליישם את הקריטריון הקלאסי ${f('n λ³ ≪ 1')} עם ${f('λ = h/√(2π m k_B T)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-4',
+            text: {
+              en: 'Count standing-wave states in a 3D box to obtain g(ε) ∝ √ε, and use n λ³ = g_s F(μ/(k_B T)) to determine μ(T; N) and predict how it moves as T falls for classical, Bose and Fermi gases.',
+              he: `לספור מצבי גלים עומדים בתיבה תלת-ממדית כדי לקבל ${f('g(ε) ∝ √ε')}, ולהשתמש ב-${f('n λ³ = g_s F(μ/(k_B T))')} כדי לקבוע את ${f('μ(T; N)')} ולחזות לאן הוא נע כשהטמפרטורה יורדת בגז קלאסי, בגז בוז ובגז פרמי.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-5',
+            text: {
+              en: 'Explain Bose–Einstein condensation as saturation of excited states below T_c = (2π ħ²/(m k_B))(n/(g_s ζ(3/2)))^(2/3), giving N_0/N = 1 − (T/T_c)^(3/2) and density-independent pressure P = ζ(5/2) g_s k_B T / λ³.',
+              he: `להסביר עיבוי בוז–איינשטיין כרוויה של המצבים המעוררים מתחת ל-${f('T_c = (2π ħ²/(m k_B))(n/(g_s ζ(3/2)))^(2/3)')}, המניבה ${f('N_0/N = 1 − (T/T_c)^(3/2)')} ולחץ בלתי תלוי בצפיפות ${f('P = ζ(5/2) g_s k_B T / λ³')}.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-6',
+            text: {
+              en: 'Compute ε_F = (ħ²/(2m))(3π² n)^(2/3), T_F = ε_F/k_B, ground-state energy U = (3/5) N ε_F and degeneracy pressure P = (2/5) n ε_F of an ideal Fermi gas, and compare P with classical n k_B T.',
+              he: `לחשב את ${f('ε_F = (ħ²/(2m))(3π² n)^(2/3)')}, את ${f('T_F = ε_F/k_B')}, את אנרגיית מצב היסוד ${f('U = (3/5) N ε_F')} ואת לחץ הניוון ${f('P = (2/5) n ε_F')} של גז פרמי אידיאלי, ולהשוות את ${f('P')} אל ${f('n k_B T')} הקלאסי.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-7',
+            text: {
+              en: 'Explain why a metal\'s electronic heat capacity is linear in T and tiny at room temperature (C_el = (π²/2) N k_B T/T_F from the k_B T shell at ε_F), and separate γT from βT³ in low-temperature C/T vs T² data.',
+              he: `להסביר מדוע קיבול החום האלקטרוני של מתכת ליניארי ב-${f('T')} וזעיר בטמפרטורת החדר (${f('C_el = (π²/2) N k_B T/T_F')} מהקליפה בעובי ${f('k_B T')} ב-${f('ε_F')}), ולהפריד בין ${f('γT')} ל-${f('βT³')} בנתוני ${f('C/T')} מול ${f('T²')} בטמפרטורות נמוכות.`,
+            },
+          },
+          {
+            id: 'OBJ-17.1-8',
+            text: {
+              en: 'Reconstruct Planck\'s spectral energy density as the μ = 0 Bose–Einstein occupation times the photon mode density, and explain why non-conserved cavity photons have μ = 0 and do not condense.',
+              he: `לשחזר את צפיפות האנרגיה הספקטרלית של פלאנק כמכפלת אכלוס בוז–איינשטיין ב-${f('μ = 0')} בצפיפות אופני הפוטונים, ולהסביר מדוע לפוטוני חלל שמספרם אינו נשמר יש ${f('μ = 0')} והם אינם מתעבים.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(18, 'advanced', 'Fluctuations and transport', 'פלוקטואציות והובלה'),
 ];
 

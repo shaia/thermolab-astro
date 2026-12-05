@@ -1,0 +1,537 @@
+# Lesson 17.1 workbook. Incorporates all eight ThermoLab Module 17 problems (W-17.1-02, 03, 05, 06, 07, 08, 09, 10)
+# plus two conceptual diagnostic problems (W-17.1-01, 04) and two MIT 8.044 Spring 2013 Final Exam challenge problems.
+# Constants: h = 6.626e-34 J s, hbar = 1.055e-34 J s, k_B = 1.381e-23 J/K, m_e = 9.109e-31 kg, m_u = 1.661e-27 kg,
+# N_A = 6.022e23 mol^-1, R = 8.314 J/(mol K), G = 6.674e-11 m^3/(kg s^2), 1 eV = 1.602e-19 J, M_sun = 1.9884e30 kg.
+# Integrals: zeta(3/2) = 2.612, zeta(5/2) = 1.341, zeta(3) = 1.202.
+lang: en
+lesson: '17.1'
+practice:
+  - id: W-17.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-17.1-1, OBJ-17.1-2, OBJ-17.1-3]
+    prompt: >-
+      Judge each of the following four claims about identical particles, mean occupations and the classical limit, in two or three sentences each.
+      (a) "Quantum statistics matters only near absolute zero; at room temperature every gas is classical."
+      (b) "At the same value of $(\varepsilon - \mu)/(k_B T)$, a fermion state holds more particles on average than a boson state, because fermions fill up every low-energy state."
+      (c) "If you pack enough bosons into a box at fixed temperature, their chemical potential $\mu$ rises above the ground-state energy $\varepsilon_0$, just as it does for fermions."
+      (d) "The Gibbs factor $1/N!$ in classical statistical mechanics is an ad hoc fix that disappears once you use quantum statistics."
+    answer: >-
+      All four are wrong. (a) Degeneracy is set by $n\lambda^3$, not $T$ alone: copper's conduction electrons at $300\,\mathrm{K}$ have $n\lambda^3 \approx 6800$ because electrons are light and dense. (b) At equal $x = (\varepsilon - \mu)/(k_B T)$, $e^x - 1 < e^x < e^x + 1$ gives $n_{\mathrm{BE}} > n_{\mathrm{MB}} > n_{\mathrm{FD}}$ everywhere. (c) For bosons, $\mu < \varepsilon_0$ is strict: as $\mu \to \varepsilon_0^-$, $n_{\mathrm{BE}}(\varepsilon_0) \to \infty$ absorbs any number of particles into the ground state. (d) Dividing by $N!$ is the common dilute limit ($M \gg N$) of both $\binom{M+N-1}{N}$ and $\binom{M}{N}$.
+    solution:
+      - kind: reasoning
+        text: >-
+          (a) The classical criterion is $n\lambda^3 \ll 1$, with $\lambda = h/\sqrt{2\pi m k_B T}$. Temperature is only one of three ingredients: a light mass $m$ and a high number density $n$ drive $n\lambda^3$ well above $1$ even when $T$ is high. Conduction electrons in copper at $300\,\mathrm{K}$ have $n\lambda^3 \approx 6800$ and are deeply degenerate, while a sufficiently rarefied atomic gas stays classical down to millikelvin temperatures.
+      - kind: reasoning
+        text: >-
+          (b) Compare the denominators of $n_{\mathrm{BE}} = (e^x - 1)^{-1}$, $n_{\mathrm{MB}} = e^{-x}$ and $n_{\mathrm{FD}} = (e^x + 1)^{-1}$ at the same $x = (\varepsilon - \mu)/(k_B T) > 0$. Because $e^x - 1 < e^x < e^x + 1$, the strict ordering is $n_{\mathrm{BE}} > n_{\mathrm{MB}} > n_{\mathrm{FD}}$. Fermions fill low states up to $\varepsilon_F$ only because their $\mu$ rises far above $\varepsilon_0$, not because $n_{\mathrm{FD}}$ exceeds $n_{\mathrm{BE}}$ at equal $x$.
+      - kind: reasoning
+        text: >-
+          (c) The boson grand partition function $\Xi_{\mathrm{BE}} = \sum_{n=0}^{\infty} e^{-n(\varepsilon_0 - \mu)/(k_B T)}$ converges only for $\mu < \varepsilon_0$; for $\mu \ge \varepsilon_0$, $n_{\mathrm{BE}}(\varepsilon_0)$ diverges or turns negative. Packing more bosons in pushes $\mu$ closer to $\varepsilon_0$ from below (as $\varepsilon_0 - \mu \approx k_B T / N_0$), letting the single ground state hold an arbitrarily large fraction of them without $\mu$ ever crossing $\varepsilon_0$.
+      - kind: reasoning
+        text: >-
+          (d) The exact quantum microstate counts for $N$ particles in $M$ single-particle states are $\binom{M+N-1}{N}$ for bosons and $\binom{M}{N}$ for fermions. When $M \gg N$, almost no two particles share a state, and both counts reduce to $M^N/N!$. Thus $1/N!$ is not discarded by quantum statistics; it is the dilute shadow of quantum indistinguishability.
+      - kind: result
+        text: >-
+          Every claim fails: degeneracy is governed by $n\lambda^3$, occupations obey $n_{\mathrm{BE}} > n_{\mathrm{MB}} > n_{\mathrm{FD}}$ at fixed $x$, bosons strictly satisfy $\mu < \varepsilon_0$, and $1/N!$ is the dilute limit of quantum counting.
+
+  - id: W-17.1-02
+    level: basic
+    objectives: [OBJ-17.1-1, OBJ-17.1-2]
+    prompt: >-
+      Counting microstates and the grand-canonical occupation of one single-particle state.
+      (a) List every state of three particles in two single-particle states ($a$ and $b$) for classical (labelled) particles, identical bosons and identical fermions. If all microstates are equally likely, what is the probability that all three particles occupy the same state, for classical particles and for bosons? What does the fermion count tell you?
+      (b) Show that $N$ identical bosons can be placed in $M$ single-particle states in $\binom{M+N-1}{N}$ ways and $N$ identical fermions in $\binom{M}{N}$ ways. Show that for $M \gg N$ both approach $M^N/N!$, and explain what this says about the classical Gibbs factor $1/N!$.
+      (c) A single-particle state of energy $\varepsilon$ exchanges energy and particles with a reservoir at temperature $T$ and chemical potential $\mu$. Write its grand partition function $\Xi$ for bosons and for fermions, and derive $n_{\mathrm{BE}}$ and $n_{\mathrm{FD}}$ from $\langle n\rangle = k_B T\,\partial\ln\Xi/\partial\mu$.
+      (d) Show that the variance of the occupation is $\bar{n}(1 + \bar{n})$ for bosons and $\bar{n}(1 - \bar{n})$ for fermions, where $\bar{n} = \langle n\rangle$. Find the variance for classical particles, whose grand sum carries a factor $1/n!$, and interpret the three results.
+      (e) Explain why a Bose gas requires $\mu < \varepsilon_0$, whereas nothing of the kind constrains a Fermi gas.
+    answer: >-
+      (a) Counts: $8$ classical, $4$ Bose, $0$ Fermi; probability all three share one state is $2/8 = 1/4$ (classical) and $2/4 = 1/2$ (bosons); no microstate exists for three identical fermions in two states. (b) Both $\binom{M+N-1}{N}$ and $\binom{M}{N}$ equal $M^N/N![1 + O(N^2/M)]$, showing that $1/N!$ is the dilute limit of quantum indistinguishability. (c) $\Xi_{\mathrm{BE}} = (1 - e^{-x})^{-1} \implies n_{\mathrm{BE}} = (e^x - 1)^{-1}$; $\Xi_{\mathrm{FD}} = 1 + e^{-x} \implies n_{\mathrm{FD}} = (e^x + 1)^{-1}$, with $x = (\varepsilon - \mu)/(k_B T)$. (d) Classical variance is $\bar{n}$ (Poisson); bosons are super-Poissonian (bunching) and fermions sub-Poissonian (anti-bunching). (e) $\Xi_{\mathrm{BE}}$ diverges unless $\mu < \varepsilon_0$, while $\Xi_{\mathrm{FD}}$ is a finite two-term sum for every real $\mu$.
+    solution:
+      - kind: given
+        text: >-
+          $N = 3$ particles in $M = 2$ states ($a, b$) in (a); general $N, M$ in (b); one state of energy $\varepsilon$ at $(T, \mu)$ with $x = (\varepsilon - \mu)/(k_B T)$ in (c)–(e).
+      - kind: law
+        text: >-
+          Identical-particle states are specified solely by occupation numbers $\{n_i\}$: $n_i \in \{0, 1, 2, \dots\}$ for bosons and $n_i \in \{0, 1\}$ for fermions. For one state, $\Xi = \sum_n e^{-nx}$, $\bar{n} = -\partial\ln\Xi/\partial x$ and $\mathrm{Var}(n) = -\partial\bar{n}/\partial x$.
+      - kind: manipulation
+        text: >-
+          (a) Classical (labelled $1,2,3$): $2^3 = 8$ states: $aaa$; $aab, aba, baa$; $abb, bab, bba$; $bbb$. Two of the eight ($aaa, bbb$) put all three together: probability $2/8 = 1/4$. Bosons, specified by $(n_a, n_b)$: $(3,0), (2,1), (1,2), (0,3)$, four states; two of the four put all three together: probability $2/4 = 1/2$. Fermions: at most $1$ per state allows at most $2$ particles in $2$ states, so $0$ microstates exist.
+      - kind: manipulation
+        text: >-
+          (b) For bosons, placing $N$ identical markers and $M - 1$ dividers in a row chooses $N$ positions from $M + N - 1$, giving $\binom{M+N-1}{N} = M(M+1)\cdots(M+N-1)/N!$. For fermions, choosing which $N$ of the $M$ states are occupied gives $\binom{M}{N} = M(M-1)\cdots(M-N+1)/N!$. When $M \gg N$, every factor $M \pm k$ approaches $M$, so both counts approach $M^N/N!$.
+      - kind: manipulation
+        text: >-
+          (c) Bosons: $\Xi_{\mathrm{BE}} = \sum_{n=0}^{\infty} e^{-nx} = (1 - e^{-x})^{-1}$ (requiring $x > 0$), so $\ln\Xi_{\mathrm{BE}} = -\ln(1 - e^{-x})$ and $\bar{n}_{\mathrm{BE}} = -\partial\ln\Xi_{\mathrm{BE}}/\partial x = e^{-x}/(1 - e^{-x}) = (e^x - 1)^{-1}$. Fermions: $\Xi_{\mathrm{FD}} = 1 + e^{-x}$, so $\bar{n}_{\mathrm{FD}} = e^{-x}/(1 + e^{-x}) = (e^x + 1)^{-1}$.
+      - kind: formula
+        text: >-
+          $\mathrm{Var}_{\mathrm{BE}}(n) = \dfrac{e^x}{(e^x - 1)^2} = \bar{n}(1 + \bar{n}), \qquad \mathrm{Var}_{\mathrm{FD}}(n) = \dfrac{e^x}{(e^x + 1)^2} = \bar{n}(1 - \bar{n}), \qquad \mathrm{Var}_{\mathrm{MB}}(n) = \bar{n}$
+      - kind: manipulation
+        text: >-
+          (d) Differentiating gives $-\partial(e^x \mp 1)^{-1}/\partial x = e^x/(e^x \mp 1)^2 = \bar{n}(1 \pm \bar{n})$. For classical particles, $\Xi_{\mathrm{MB}} = \sum_{n=0}^{\infty} e^{-nx}/n! = \exp(e^{-x})$, so $\ln\Xi_{\mathrm{MB}} = e^{-x}$, $\bar{n}_{\mathrm{MB}} = e^{-x}$ and $\mathrm{Var}_{\mathrm{MB}}(n) = -\partial(e^{-x})/\partial x = e^{-x} = \bar{n}$.
+      - kind: limit
+        text: >-
+          In the dilute limit $\bar{n} \ll 1$, $\bar{n}(1 \pm \bar{n}) \to \bar{n}$: all three variances become Poissonian. For large $\bar{n}$, boson fluctuations grow as $\bar{n}$ itself (bunching, like thermal photons), whereas for fermions $\bar{n}(1 - \bar{n})$ vanishes at both $\bar{n} = 0$ and $\bar{n} = 1$ (a Bernoulli variable).
+      - kind: units
+        text: >-
+          $x = (\varepsilon - \mu)/(k_B T)$, $\Xi$, $\bar{n}$ and $\mathrm{Var}(n)$ are all dimensionless.
+      - kind: reasoning
+        text: >-
+          (e) The geometric series for $\Xi_{\mathrm{BE}}$ converges only if $e^{-x} < 1$, meaning $\mu < \varepsilon$ for every single-particle state and hence $\mu < \varepsilon_0$. For fermions the sum has only two terms ($n = 0, 1$), which are positive and finite for every real $\mu$, keeping $0 < n_{\mathrm{FD}} < 1$ everywhere.
+      - kind: result
+        text: >-
+          (a) $8 / 4 / 0$ states; pile-up probabilities $1/4$ (classical) and $1/2$ (bosons); fermions are forbidden ($0$). (b) $\binom{M+N-1}{N}, \binom{M}{N} \to M^N/N!$ for $M \gg N$. (c) $n_{\mathrm{BE}} = (e^x - 1)^{-1}$, $n_{\mathrm{FD}} = (e^x + 1)^{-1}$. (d) Variances $\bar{n}(1+\bar{n})$, $\bar{n}(1-\bar{n})$ and $\bar{n}$. (e) Convergence of $\Xi_{\mathrm{BE}}$ enforces $\mu < \varepsilon_0$; $\Xi_{\mathrm{FD}}$ needs no bound.
+
+  - id: W-17.1-03
+    level: basic
+    objectives: [OBJ-17.1-3, OBJ-17.1-4]
+    prompt: >-
+      The density of states of a 3D box and the classical criterion $n\lambda^3 \ll 1$.
+      (a) The standing-wave states of a hard-walled cube of side $L$ have $\mathbf{k} = (\pi/L)(n_x, n_y, n_z)$ with positive integers $n_x, n_y, n_z$. Derive the density of states $g(\varepsilon) = (g_s V / 4\pi^2)(2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$. Which step is an approximation, and when does it fail?
+      (b) Show that $N = \int_0^{\infty} g(\varepsilon)\,n(\varepsilon)\,\mathrm{d}\varepsilon$ becomes $n\lambda^3 = g_s F(\mu/(k_B T))$ with $\lambda = h/\sqrt{2\pi m k_B T}$ and $F(\eta) = (2/\sqrt{\pi})\int_0^{\infty}\sqrt{x}\,n(x - \eta)\,\mathrm{d}x$.
+      (c) For classical particles, evaluate $F_{\mathrm{MB}}(\eta)$ and show $\mu = k_B T\ln(n\lambda^3/g_s)$. Compare with the quantum concentration formula $\mu = k_B T\ln(n/n_Q)$.
+      (d) Compute $n\lambda^3$ for: (i) nitrogen gas ($\mathrm{N}_2$, $m = 28.0\,m_u$) at $300\,\mathrm{K}$ and $1\,\mathrm{atm}$ ($1.013 \times 10^5\,\mathrm{Pa}$); (ii) liquid helium-4 ($m = 4.0026\,m_u$, $\rho = 146.1\,\mathrm{kg\,m^{-3}}$) at $2.2\,\mathrm{K}$; (iii) the conduction electrons of copper ($n = 8.49 \times 10^{28}\,\mathrm{m^{-3}}$) at $300\,\mathrm{K}$. Classify each as classical or quantum.
+      (e) At the density of nitrogen at $1\,\mathrm{atm}$ and $300\,\mathrm{K}$, below what temperature would $n\lambda^3$ exceed $1$? Why has nobody ever seen degenerate nitrogen gas?
+    answer: >-
+      (a) $g(\varepsilon) = (g_s V / 4\pi^2)(2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$; replacing the discrete lattice sum by a continuum octant volume fails when level spacing is comparable to $k_B T$ (or $\varepsilon_F$), or at the single ground state during BEC. (b) Substituting $x = \varepsilon/(k_B T)$ collects the prefactor into $2/(\sqrt{\pi}\lambda^3)$. (c) $F_{\mathrm{MB}}(\eta) = e^{\eta} \implies \mu = k_B T\ln(n\lambda^3/g_s)$, identifying $n_Q = g_s/\lambda^3$. (d) $\mathrm{N}_2$: $1.69 \times 10^{-7}$ (deeply classical); liquid $^4\mathrm{He}$: $4.48$ (quantum); Cu electrons: $6767$ (deeply quantum). (e) $9.2\,\mathrm{mK}$; nitrogen liquefies at $77\,\mathrm{K}$ and freezes at $63\,\mathrm{K}$, nearly four orders of magnitude warmer.
+    solution:
+      - kind: given
+        text: >-
+          Hard-walled cube $V = L^3$, $\varepsilon = \hbar^2 k^2/(2m)$; $\mathrm{N}_2$ at $T = 300\,\mathrm{K}$, $P = 1.013 \times 10^5\,\mathrm{Pa}$, $m = 28.0\,m_u$; $^4\mathrm{He}$ at $2.2\,\mathrm{K}$, $\rho = 146.1\,\mathrm{kg\,m^{-3}}$; Cu electrons at $300\,\mathrm{K}$, $n = 8.49 \times 10^{28}\,\mathrm{m^{-3}}$.
+      - kind: law
+        text: >-
+          $N(\varepsilon)$ is $g_s$ times the number of positive-integer triples inside the octant of radius $R_n = (L/\pi)\sqrt{2m\varepsilon}/\hbar$, and $g(\varepsilon) = \mathrm{d}N/\mathrm{d}\varepsilon$.
+      - kind: manipulation
+        text: >-
+          (a) Approximating the lattice count by the octant's volume gives $N(\varepsilon) = g_s \cdot \tfrac{1}{8} \cdot \tfrac{4}{3}\pi R_n^3 = \dfrac{g_s V}{6\pi^2}\left(\dfrac{2m\varepsilon}{\hbar^2}\right)^{3/2}$. Differentiating yields $g(\varepsilon) = \dfrac{g_s V}{4\pi^2}\left(\dfrac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon}$. Replacing the discrete sum by an integral misses the $n_i = 0$ boundary faces (relative error $\sim (9/4)/R_n$) and fails when $R_n$ is not large ($\varepsilon_1 \gtrsim k_B T$) or when one discrete state ($\varepsilon = 0$) carries a macroscopic occupation.
+      - kind: manipulation
+        text: >-
+          (b) Set $x = \varepsilon/(k_B T)$ and $\eta = \mu/(k_B T)$ in $N = \int_0^{\infty} g(\varepsilon)\,n(\varepsilon)\,\mathrm{d}\varepsilon$. Using $\hbar = h/(2\pi)$, $\dfrac{1}{4\pi^2}\left(\dfrac{2m k_B T}{\hbar^2}\right)^{3/2} = \dfrac{1}{4\pi^2}(4\pi)^{3/2}\left(\dfrac{2\pi m k_B T}{h^2}\right)^{3/2} = \dfrac{2}{\sqrt{\pi}\lambda^3}$, so $n = N/V = (g_s/\lambda^3) F(\eta)$.
+      - kind: formula
+        text: >-
+          $n\lambda^3 = g_s F\!\left(\dfrac{\mu}{k_B T}\right), \qquad F_{\mathrm{MB}}(\eta) = \dfrac{2}{\sqrt{\pi}} e^{\eta}\int_0^{\infty}\sqrt{x}\,e^{-x}\,\mathrm{d}x = e^{\eta}$
+      - kind: manipulation
+        text: >-
+          (c) Since $\int_0^{\infty}\sqrt{x}\,e^{-x}\,\mathrm{d}x = \Gamma(3/2) = \sqrt{\pi}/2$, we get $F_{\mathrm{MB}}(\eta) = e^{\eta}$ and $\mu = k_B T\ln(n\lambda^3/g_s)$. Comparing with $\mu = k_B T\ln(n/n_Q)$ identifies the quantum concentration as $n_Q = g_s/\lambda^3$.
+      - kind: limit
+        text: >-
+          As $T \to \infty$ or $n \to 0$, $\lambda \to 0$, $n\lambda^3 \to 0$, $\mu \to -\infty$ and every state occupation $e^{-(\varepsilon-\mu)/(k_B T)} \ll 1$, justifying the classical limit. At fixed $n$, $n\lambda^3 \propto T^{-3/2}$ diverges as $T \to 0$, so every non-condensing gas eventually becomes quantum.
+      - kind: units
+        text: >-
+          $\lambda = h/\sqrt{2\pi m k_B T}$ has units $\mathrm{J\,s}/\sqrt{\mathrm{kg\cdot J}} = \mathrm{m}$; $n$ is $\mathrm{m^{-3}}$, so $n\lambda^3$ is dimensionless. $g(\varepsilon)$ has units $\mathrm{J^{-1}}$.
+      - kind: substitution
+        text: >-
+          (d)(i) $\mathrm{N}_2$: $n = P/(k_B T) = 2.446 \times 10^{25}\,\mathrm{m^{-3}}$, $m = 4.650 \times 10^{-26}\,\mathrm{kg}$, $\lambda = 1.905 \times 10^{-11}\,\mathrm{m}$, so $n\lambda^3 = 1.69 \times 10^{-7}$ (classical). (ii) Liquid $^4\mathrm{He}$: $m = 6.646 \times 10^{-27}\,\mathrm{kg}$, $n = \rho/m = 2.198 \times 10^{28}\,\mathrm{m^{-3}}$, $\lambda(2.2\,\mathrm{K}) = 0.588\,\mathrm{nm}$, so $n\lambda^3 = 4.48$ (quantum). (iii) Cu electrons: $\lambda(300\,\mathrm{K}) = 4.30\,\mathrm{nm}$, so $n\lambda^3 = 8.49 \times 10^{28} \times (4.303 \times 10^{-9})^3 = 6767$ (deeply quantum). (e) Since $n\lambda^3 \propto T^{-3/2}$, $T_{\mathrm{deg}} = 300\,\mathrm{K} \times (1.69 \times 10^{-7})^{2/3} = 9.2 \times 10^{-3}\,\mathrm{K} = 9.2\,\mathrm{mK}$.
+      - kind: reasoning
+        text: >-
+          (e) Nitrogen boils at $77\,\mathrm{K}$ and freezes into a molecular crystal at $63\,\mathrm{K}$. By $9.2\,\mathrm{mK}$ its equilibrium vapour pressure is effectively zero, so intermolecular attractions turn it into a solid long before gas-phase degeneracy can occur.
+      - kind: result
+        text: >-
+          (a)–(c) Derived $g(\varepsilon)$, $n\lambda^3 = g_s F(\eta)$ and $n_Q = g_s/\lambda^3$. (d) $n\lambda^3 = 1.69 \times 10^{-7}$ ($\mathrm{N}_2$, classical), $4.48$ ($^4\mathrm{He}$, quantum), $6767$ (Cu electrons, deeply quantum). (e) $T_{\mathrm{deg}} = 9.2\,\mathrm{mK}$, unreachable for gaseous $\mathrm{N}_2$ because it freezes at $63\,\mathrm{K}$.
+
+  - id: W-17.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-17.1-5, OBJ-17.1-6, OBJ-17.1-7]
+    prompt: >-
+      Judge each of the following four claims contrasting Bose–Einstein condensates and degenerate Fermi gases, in two or three sentences each.
+      (a) "Below $T_c$, a Bose–Einstein condensate exerts zero pressure on its container because the condensed atoms sit in the lowest state with zero kinetic energy."
+      (b) "If you double the number of bosons in a box at fixed temperature $T < T_c$ and fixed volume $V$, the pressure doubles just as in an ideal gas."
+      (c) "A metal's conduction electrons contribute almost nothing to its room-temperature heat capacity for the same reason molecular vibrations freeze out: the spacing between adjacent box energy levels exceeds $k_B T$."
+      (d) "Liquid $^3\mathrm{He}$ and liquid $^4\mathrm{He}$ have identical interatomic forces and nearly the same mass, so both should undergo Bose–Einstein condensation near $2$–$3\,\mathrm{K}$."
+    answer: >-
+      All four are wrong. (a) Only the condensed fraction $N_0$ carries zero momentum; the excited fraction $N_{\mathrm{ex}} = N(T/T_c)^{3/2}$ moves and produces nonzero pressure $P = 1.341\,g_s k_B T/\lambda^3$. (b) The pressure stays completely unchanged: the excited states are already saturated, so every added boson enters the zero-momentum condensate. (c) Box level spacings in a macroscopic metal are around $10^{-19}\,\mathrm{eV} \ll k_B T$; electrons are frozen out by Pauli exclusion blocking deep-sea transitions, not by a large level gap. (d) $^3\mathrm{He}$ has nuclear spin $1/2$ and is a fermion, so it cannot condense directly and forms a Fermi liquid down to millikelvin temperatures (where atoms must pair up into composite bosons to become superfluid).
+    solution:
+      - kind: reasoning
+        text: >-
+          (a) Condensation below $T_c$ does not mean every atom stops moving. At temperature $T < T_c$, the excited states hold $N_{\mathrm{ex}} = N(T/T_c)^{3/2}$ atoms with nonzero kinetic energy, which bounce off the walls and generate $P = \tfrac{2}{3}U/V = \zeta(5/2)\,g_s k_B T/\lambda^3$. Only at $T = 0$ does the pressure vanish.
+      - kind: reasoning
+        text: >-
+          (b) Below $T_c$, the excited-state capacity $N_{\mathrm{ex}}^{\max} = \zeta(3/2)\,g_s V/\lambda^3$ depends only on $T$ and $V$. Doubling $N$ at fixed $T$ and $V$ leaves $N_{\mathrm{ex}}$ unchanged and sends all extra atoms into the ground state, which carries no momentum to the walls; thus $P$ is independent of density.
+      - kind: reasoning
+        text: >-
+          (c) In a centimetre-scale piece of metal, the spacing between neighbouring electron box levels is far below $k_B T$ at room temperature — the spectrum is effectively continuous. Electrons deep inside the Fermi sea fail to absorb heat not because the next energy level is too far away, but because every level within $k_B T$ is already occupied by another electron (Pauli exclusion).
+      - kind: reasoning
+        text: >-
+          (d) A $^4\mathrm{He}$ atom (2 protons, 2 neutrons, 2 electrons) has integer total spin ($0$) and is a boson, so it condenses into a superfluid at $2.177\,\mathrm{K}$. A $^3\mathrm{He}$ atom has one fewer neutron, giving half-integer spin ($1/2$), so it is a fermion: Pauli exclusion forbids direct BEC, and it becomes superfluid only below $\sim 2.5\,\mathrm{mK}$ via Cooper pairing into composite bosons.
+      - kind: result
+        text: >-
+          All four claims fail: below $T_c$ excited bosons sustain a density-independent pressure, metallic heat capacity is suppressed by Pauli blocking rather than level spacing, and spin statistics splits $^3\mathrm{He}$ and $^4\mathrm{He}$ into opposite quantum fluids.
+
+  - id: W-17.1-05
+    level: mid
+    objectives: [OBJ-17.1-4]
+    prompt: >-
+      The trajectory of the chemical potential $\mu(T)$ at fixed density, using the mass and density of liquid helium-4 ($m = 4.0026\,m_u$, $n = 2.198 \times 10^{28}\,\mathrm{m^{-3}}$) and $g_s = 1$ for classical particles, bosons and (hypothetical spinless) fermions, so $T_c = 3.15\,\mathrm{K}$.
+      (a) Describe how $\mu/(k_B T_c)$ evolves for all three statistics as $T/T_c$ falls from $10$ to $0.5$, and evaluate $\mu/(k_B T_c)$ at $T/T_c = 10$.
+      (b) At what ratio $T/T_c$ does the classical chemical potential cross zero? Prove that the answer is $\zeta(3/2)^{2/3} = 2.612^{2/3}$, evaluate it, and explain what goes wrong with the classical description below that temperature.
+      (c) Where does the bosons' $\mu$ reach zero, and what happens below that temperature? By expanding $F_{\mathrm{BE}}(\eta)$ for small negative $\eta$, show whether $\mu$ approaches zero linearly in $T - T_c$ or faster just above $T_c$.
+      (d) Show that the fermions' $\mu$ tends to $\varepsilon_F$ as $T \to 0$, compute the exact ratio $\varepsilon_F/(k_B T_c)$ for $g_s = 1$ (and $T_F$ in kelvin), and evaluate the Sommerfeld correction $\mu/\varepsilon_F = 1 - (\pi^2/12)(T/T_F)^2$ at $T = 0.1\,T_F$.
+      (e) Using the dilute expansion $F(\eta) \approx e^{\eta} \pm 2^{-3/2} e^{2\eta}$, find the value of $n\lambda^3$ (and corresponding $T/T_c$) at which all three curves agree to within $0.01\,k_B T$.
+    answer: >-
+      (a) All three start near $\mu/(k_B T_c) \approx -24.9$ at $T/T_c = 10$ and climb as $T$ drops, separating near $n\lambda^3 \sim 0.1$–$1$: fermions climb to $+\varepsilon_F/(k_B T_c) = 2.293$, classical crosses zero linearly into an unphysical region, and bosons touch zero smoothly at $T = T_c$ and stay at $0$. (b) $T/T_c = 2.612^{2/3} = 1.897$ ($T = 5.97\,\mathrm{K}$); below it $\mu_{\mathrm{MB}} > 0$ predicts $n_{\mathrm{MB}}(\varepsilon) > 1$ for low states. (c) Reaches $0$ at $T = T_c$ and stays pinned there as the condensate forms; just above $T_c$, $-\mu/(k_B T_c) \approx 1.22\,(T/T_c - 1)^2$, faster than linear (quadratic). (d) $\varepsilon_F/(k_B T_c) = [3\sqrt{\pi}\zeta(3/2)/4]^{2/3} = 2.293$ ($T_F = 7.22\,\mathrm{K}$); at $T = 0.1\,T_F$, $\mu/\varepsilon_F = 0.9918$. (e) Spread $\eta_{\mathrm{FD}} - \eta_{\mathrm{BE}} \approx n\lambda^3/\sqrt{2} = 0.01$ gives $n\lambda^3 \approx 0.014$ ($T/T_c \approx 32$; each quantum curve lies within $0.01\,k_B T$ of classical below $n\lambda^3 \approx 0.028$, $T/T_c \approx 20$).
+    solution:
+      - kind: given
+        text: >-
+          $n = 2.198 \times 10^{28}\,\mathrm{m^{-3}}$, $m = 4.0026\,m_u$, $g_s = 1$, $T_c = 3.15\,\mathrm{K}$, $\zeta(3/2) = 2.6124$.
+      - kind: law
+        text: >-
+          $n\lambda^3 = F(\eta)$ with $\eta = \mu/(k_B T)$, and since $n\lambda^3(T_c) = \zeta(3/2)$, $n\lambda^3(T) = \zeta(3/2)(T_c/T)^{3/2}$.
+      - kind: manipulation
+        text: >-
+          (b) For classical particles, $\mu = k_B T\ln(n\lambda^3) = 0$ when $n\lambda^3 = 1$, so $\zeta(3/2)(T_c/T)^{3/2} = 1$, giving $T/T_c = \zeta(3/2)^{2/3}$.
+      - kind: manipulation
+        text: >-
+          (c) For small $a = -\eta > 0$, $F_{\mathrm{BE}}(0) - F_{\mathrm{BE}}(-a) = \dfrac{2}{\sqrt{\pi}}\int_0^{\infty}\sqrt{x}\left(\dfrac{1}{e^x - 1} - \dfrac{1}{e^{x+a} - 1}\right)\mathrm{d}x \approx \dfrac{2}{\sqrt{\pi}}\int_0^{\infty}\dfrac{a\,\mathrm{d}x}{\sqrt{x}(x + a)} = 2\sqrt{\pi a}$. Setting this equal to $\zeta(3/2)[1 - (T_c/T)^{3/2}] \approx \tfrac{3}{2}\zeta(3/2)(T/T_c - 1)$ yields $a \approx \dfrac{9\zeta(3/2)^2}{16\pi}(T/T_c - 1)^2$.
+      - kind: manipulation
+        text: >-
+          (d) At $T \to 0$, $n_{\mathrm{FD}}(\varepsilon)$ becomes a unit step at $\mu(0) = \varepsilon_F = (\hbar^2/2m)(6\pi^2 n)^{2/3}$ ($g_s = 1$). Dividing by $k_B T_c = (2\pi\hbar^2/m)[n/\zeta(3/2)]^{2/3}$ gives $\varepsilon_F/(k_B T_c) = [3\sqrt{\pi}\zeta(3/2)/4]^{2/3}$.
+      - kind: manipulation
+        text: >-
+          (e) Expanding $n_{\mathrm{BE,FD}}(x - \eta) = e^{\eta - x} \pm e^{2(\eta - x)} + \cdots$ and integrating against $(2/\sqrt{\pi})\sqrt{x}$ gives $d \equiv n\lambda^3 = z \pm 2^{-3/2} z^2 + \cdots$ with $z = e^{\eta}$. Inverting gives $\eta = \ln d \mp d/(2\sqrt{2})$, so $\eta_{\mathrm{FD}} - \eta_{\mathrm{BE}} \approx d/\sqrt{2}$ and $|\eta_{\mathrm{BE,FD}} - \eta_{\mathrm{MB}}| \approx d/(2\sqrt{2})$.
+      - kind: formula
+        text: >-
+          $\left(\dfrac{T}{T_c}\right)_{\mu_{\mathrm{MB}}=0} = \zeta(3/2)^{2/3}, \qquad \dfrac{\varepsilon_F}{k_B T_c} = \left(\dfrac{3\sqrt{\pi}\,\zeta(3/2)}{4}\right)^{2/3}, \qquad \eta_{\mathrm{FD}} - \eta_{\mathrm{BE}} \approx \dfrac{n\lambda^3}{\sqrt{2}}$
+      - kind: limit
+        text: >-
+          As $T/T_c \to \infty$, $n\lambda^3 \to 0$ and $\eta_{\mathrm{FD}} - \eta_{\mathrm{BE}} \to 0$: all three curves collapse onto the classical logarithm. As $T \to T_c^+$, $-\mu \propto (T - T_c)^2$ meets $\mu = 0$ with zero slope, matching the constant $\mu = 0$ below $T_c$ smoothly in value and first derivative.
+      - kind: units
+        text: >-
+          $T/T_c$, $\mu/(k_B T_c)$, $\varepsilon_F/(k_B T_c)$ and $n\lambda^3$ are all dimensionless ratios.
+      - kind: substitution
+        text: >-
+          (a) At $T/T_c = 10$, $n\lambda^3 = 2.6124 \times 10^{-3/2} = 0.0826$, $\ln(0.0826) = -2.494$, so $\mu/(k_B T_c) = -24.9$. (b) $2.6124^{2/3} = 1.897$ ($T = 5.97\,\mathrm{K}$). (c) $9(2.6124)^2/(16\pi) = 1.222$, so $-\mu/(k_B T_c) \approx 1.22\,(T/T_c - 1)^2$. (d) $(3\sqrt{\pi}\times 2.6124/4)^{2/3} = 3.4727^{2/3} = 2.293$, giving $T_F = 2.293 \times 3.15 = 7.22\,\mathrm{K}$; at $T = 0.1\,T_F$, $1 - (\pi^2/12)(0.01) = 0.9918$. (e) $d/\sqrt{2} = 0.01 \implies d = 0.0141$, $T/T_c = (2.6124/0.0141)^{2/3} = 32.4$; for $|\eta - \eta_{\mathrm{MB}}| = 0.01$, $d = 0.0283$ and $T/T_c = 20.4$.
+      - kind: reasoning
+        text: >-
+          (b) Below $T = 1.897\,T_c$, $\mu_{\mathrm{MB}} > 0$ implies $n_{\mathrm{MB}}(\varepsilon) = e^{-(\varepsilon-\mu)/(k_B T)} > 1$ for states with $\varepsilon < \mu$: the classical formula predicts multiple particles per state, outside the dilute regime ($n \ll 1$) where it is valid.
+      - kind: result
+        text: >-
+          (a) All three merge near $-24.9$ at $10\,T_c$ and diverge below $n\lambda^3 \sim 0.1$. (b) Classical $\mu = 0$ at $T/T_c = 1.897$. (c) Boson $\mu$ hits $0$ quadratically at $T_c$, $-\mu/(k_B T_c) \approx 1.22\,(T/T_c - 1)^2$. (d) $\varepsilon_F/(k_B T_c) = 2.293$, $T_F = 7.22\,\mathrm{K}$, $\mu(0.1\,T_F) = 0.9918\,\varepsilon_F$. (e) Agreement within $0.01\,k_B T$ requires $n\lambda^3 \le 0.014$ ($T/T_c \ge 32$).
+
+  - id: W-17.1-06
+    level: mid
+    objectives: [OBJ-17.1-5]
+    prompt: >-
+      Bose–Einstein condensation in a box, in a harmonic trap, in liquid helium-4 and in a finite box.
+      (a) Using $F_{\mathrm{BE}}(0) = \zeta(3/2) = 2.612$, derive the condensation temperature $T_c$ and show that below $T_c$ the condensate fraction is $N_0/N = 1 - (T/T_c)^{3/2}$. Why must the ground state be added to the integral by hand?
+      (b) Show that below $T_c$ the energy is $U = \tfrac{3}{2}\zeta(5/2)\,g_s k_B T V/\lambda^3$ and the pressure is $P = \zeta(5/2)\,g_s k_B T/\lambda^3$, independent of density (with $\zeta(5/2) = 1.341$). Compute $P/(n k_B T)$ at $T_c$. What does this pressure tell you about the motion of the atoms below $T_c$?
+      (c) Ultracold atoms are often held in an isotropic 3D harmonic trap with levels $\varepsilon = \hbar\omega(n_x + n_y + n_z)$, whose cumulative state count is $N(\varepsilon) \approx \varepsilon^3/[6(\hbar\omega)^3]$. Find $g(\varepsilon)$, show that $N = \zeta(3)(k_B T_c/\hbar\omega)^3$ at condensation (with $\zeta(3) = 1.202$), and show that below $T_c$, $N_0/N = 1 - (T/T_c)^3$.
+      (d) Liquid helium-4 at its superfluid transition has density $146.1\,\mathrm{kg\,m^{-3}}$ ($n = 2.198 \times 10^{28}\,\mathrm{m^{-3}}$, $g_s = 1$). Compute the ideal-gas $T_c$ and compare it with the measured lambda point, $2.177\,\mathrm{K}$. Name two ways in which liquid helium violates the ideal-gas specification, and comment on how they shift $T_c$.
+      (e) Exact level-by-level sums for spinless bosons in a hard-walled cube at $T = T_c/2$ give $N_0/N = 0.782$, $0.732$, $0.698$ and $0.676$ for $N = 10^3$, $10^4$, $10^5$ and $10^6$ atoms. Find how much each exceeds the ideal-limit value, test whether the excess scales as $N^{-1/3}$ or as $N^{-1/3}\ln N$, and explain why a surface effect produces the $N^{-1/3}$ factor.
+    answer: >-
+      (a) $k_B T_c = (2\pi\hbar^2/m)[n/(g_s\zeta(3/2))]^{2/3}$, $N_0/N = 1 - (T/T_c)^{3/2}$; $g(0) = 0$ gives the ground state zero weight in the continuum integral. (b) $P/(n k_B T_c) = \zeta(5/2)/\zeta(3/2) = 0.5135$; excited atoms remain thermally active below $T_c$, while added atoms enter the zero-momentum condensate. (c) $g(\varepsilon) = \varepsilon^2/[2(\hbar\omega)^3]$, $N = 1.202\,(k_B T_c/\hbar\omega)^3$, $N_0/N = 1 - (T/T_c)^3$. (d) $T_c = 3.15\,\mathrm{K}$ vs $2.177\,\mathrm{K}$ ($45\%$ high); strong hard-core repulsion and liquid Van der Waals correlations break the noninteracting-gas assumption. (e) Excesses $\Delta = 0.136, 0.086, 0.052, 0.030$ above $0.646$; $\Delta N^{1/3}/\ln N \approx 0.20$–$0.22$ is nearly constant (whereas $\Delta N^{1/3}$ doubles from $1.36$ to $3.00$), because missing $n_i = 0$ boundary faces remove a surface fraction $\propto \lambda/L \propto N^{-1/3}$ of low-lying excited states.
+    solution:
+      - kind: given
+        text: >-
+          $\zeta(3/2) = 2.6124$, $\zeta(5/2) = 1.3415$, $\zeta(3) = 1.2021$; liquid $^4\mathrm{He}$ with $\rho = 146.1\,\mathrm{kg\,m^{-3}}$, $m = 4.0026\,m_u$, $n = 2.198 \times 10^{28}\,\mathrm{m^{-3}}$, $T_\lambda = 2.177\,\mathrm{K}$; finite-box $N_0/N(T_c/2) = 0.782, 0.732, 0.698, 0.676$ for $N = 10^3, 10^4, 10^5, 10^6$.
+      - kind: law
+        text: >-
+          $N_{\mathrm{ex}}^{\max} = g_s V F_{\mathrm{BE}}(0)/\lambda^3$ at $\mu = 0$; $U = \int_0^{\infty}\varepsilon\,g(\varepsilon)\,n_{\mathrm{BE}}(\varepsilon)\,\mathrm{d}\varepsilon$; $P = \tfrac{2}{3}U/V$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $N_{\mathrm{ex}}^{\max}(T_c) = N$ gives $n\lambda_c^3 = g_s\zeta(3/2)$, so $k_B T_c = (2\pi\hbar^2/m)[n/(g_s\zeta(3/2))]^{2/3}$. Below $T_c$, $N_{\mathrm{ex}}^{\max}(T) \propto T^{3/2}$, so $N_{\mathrm{ex}}^{\max}/N = (T/T_c)^{3/2}$ and $N_0/N = 1 - (T/T_c)^{3/2}$. Because $g(\varepsilon) \propto \sqrt{\varepsilon}$ vanishes at $\varepsilon = 0$, the integral assigns zero weight to the ground state and misses $N_0$ unless it is added separately.
+      - kind: manipulation
+        text: >-
+          (b) At $\mu = 0$ with $x = \varepsilon/(k_B T)$, $U = \dfrac{2 g_s V k_B T}{\sqrt{\pi}\lambda^3}\int_0^{\infty}\dfrac{x^{3/2}\,\mathrm{d}x}{e^x - 1} = \dfrac{2 g_s V k_B T}{\sqrt{\pi}\lambda^3}\cdot\dfrac{3\sqrt{\pi}}{4}\zeta(5/2) = \dfrac{3}{2}\zeta(5/2)\,g_s k_B T\,V/\lambda^3$. Then $P = \tfrac{2}{3}U/V = \zeta(5/2)\,g_s k_B T/\lambda^3$, independent of $n$. At $T_c$, $g_s/\lambda_c^3 = n/\zeta(3/2)$, so $P(T_c)/(n k_B T_c) = \zeta(5/2)/\zeta(3/2)$.
+      - kind: manipulation
+        text: >-
+          (c) Differentiating $N(\varepsilon) = \varepsilon^3/[6(\hbar\omega)^3]$ gives $g(\varepsilon) = \varepsilon^2/[2(\hbar\omega)^3]$. At $\mu = 0$, $N_{\mathrm{ex}}^{\max}(T) = \dfrac{1}{2}\left(\dfrac{k_B T}{\hbar\omega}\right)^3\int_0^{\infty}\dfrac{x^2\,\mathrm{d}x}{e^x - 1} = \dfrac{1}{2}\left(\dfrac{k_B T}{\hbar\omega}\right)^3 \cdot 2\zeta(3) = \zeta(3)\left(\dfrac{k_B T}{\hbar\omega}\right)^3$. Setting $T = T_c$ gives $N = \zeta(3)(k_B T_c/\hbar\omega)^3$, and below $T_c$, $N_0/N = 1 - (T/T_c)^3$.
+      - kind: formula
+        text: >-
+          $k_B T_c^{\mathrm{box}} = \dfrac{2\pi\hbar^2}{m}\left(\dfrac{n}{g_s\zeta(3/2)}\right)^{2/3}, \qquad k_B T_c^{\mathrm{trap}} = \hbar\omega\left(\dfrac{N}{\zeta(3)}\right)^{1/3}, \qquad \dfrac{P(T_c)}{n k_B T_c} = \dfrac{\zeta(5/2)}{\zeta(3/2)}$
+      - kind: limit
+        text: >-
+          As $T \to 0$, $N_0/N \to 1$ and $P \propto T^{5/2} \to 0$ in the box. As $N \to \infty$, the finite-box surface correction $N^{-1/3}\ln N \to 0$, recovering the sharp transition at $T_c$.
+      - kind: units
+        text: >-
+          In $k_B T_c$, $\hbar^2 n^{2/3}/m$ has units $\mathrm{J^2\,s^2\,m^{-2}\,kg^{-1}} = \mathrm{J}$. In $P$, $k_B T/\lambda^3$ has units $\mathrm{J\,m^{-3}} = \mathrm{Pa}$.
+      - kind: substitution
+        text: >-
+          (b) $P(T_c)/(n k_B T_c) = 1.3415/2.6124 = 0.5135$. (d) For $^4\mathrm{He}$, $(2\pi\hbar^2)/(m k_B) = 7.615 \times 10^{-19}\,\mathrm{K\,m^2}$ and $(n/\zeta(3/2))^{2/3} = 4.137 \times 10^{18}\,\mathrm{m^{-2}}$, so $T_c = 3.15\,\mathrm{K}$ ($45\%$ above $2.177\,\mathrm{K}$). (e) Ideal $1 - 0.5^{3/2} = 0.646$, so excesses are $\Delta = 0.136, 0.086, 0.052, 0.030$. Computing $\Delta N^{1/3}$ gives $1.36, 1.85, 2.41, 3.00$ (not constant), whereas $\Delta N^{1/3}/\ln N$ gives $0.197, 0.201, 0.209, 0.217$ (constant to within $10\%$).
+      - kind: reasoning
+        text: >-
+          (b) Nonzero density-independent pressure shows that thermal excited atoms continue to move and strike the walls below $T_c$, while the condensate itself carries zero momentum. (d) Liquid $^4\mathrm{He}$ violates the ideal gas through strong short-range hard-core repulsion (interatomic spacing $0.36\,\mathrm{nm} < \lambda = 0.59\,\mathrm{nm}$) and Van der Waals attractions that bind it into a strongly correlated liquid; these interactions are non-perturbative, so the ideal model locates the phenomenon but cannot predict the direction or exact size of the shift on its own (in dense helium, strong correlations reduce $T_\lambda$ to $2.177\,\mathrm{K}$ and deplete the $T = 0$ condensate fraction to $< 10\%$). (e) Hard walls exclude the $n_i = 0$ faces of the octant, whose surface-to-volume ratio scales as $1/R_n \sim \lambda/L \propto N^{-1/3}$ at fixed density; fewer excited states make condensation start earlier, and integrating the $1/\varepsilon$ Bose factor over the constant 2D face density of states adds the $\ln N$ factor.
+      - kind: result
+        text: >-
+          (a) $N_0/N = 1 - (T/T_c)^{3/2}$. (b) $P = 1.341\,g_s k_B T/\lambda^3$, $P(T_c)/(n k_B T_c) = 0.5135$. (c) Harmonic trap: $N_0/N = 1 - (T/T_c)^3$. (d) Ideal $^4\mathrm{He}$ $T_c = 3.15\,\mathrm{K}$ vs $2.177\,\mathrm{K}$. (e) Finite-box excess scales as $\approx 0.21\,N^{-1/3}\ln N$, a hard-wall surface effect.
+
+  - id: W-17.1-07
+    level: mid
+    objectives: [OBJ-17.1-6]
+    prompt: >-
+      The degenerate Fermi gas and the stiffness of copper.
+      (a) At $T = 0$, an ideal Fermi gas fills every state up to $\varepsilon_F$. Derive $\varepsilon_F = (\hbar^2/2m)(6\pi^2 n/g_s)^{2/3}$ and $U = \tfrac{3}{5}N\varepsilon_F$.
+      (b) Derive the degeneracy pressure twice: first from $P = \tfrac{2}{3}U/V$, and second from the first law in the course sign convention, using $\delta Q = 0$ and $\mathrm{d}U = \delta W_{\mathrm{on}} = -P\,\mathrm{d}V$ for a slow compression at $T = 0$ where every box level scales as $V^{-2/3}$. Show both give $P = \tfrac{2}{5}n\varepsilon_F$.
+      (c) For copper ($n = 8.49 \times 10^{28}\,\mathrm{m^{-3}}$, $g_s = 2$), compute $\varepsilon_F$ (in $\mathrm{eV}$), $T_F$, the Fermi velocity $v_F = \hbar k_F/m_e$ and the degeneracy pressure $P$. Compare $P$ with the classical $n k_B T$ at $300\,\mathrm{K}$, and $v_F$ with the classical root-mean-square speed of an electron at $300\,\mathrm{K}$.
+      (d) The bulk modulus is $B = -V\,\mathrm{d}P/\mathrm{d}V$. Show that a free-electron gas has $B = \tfrac{5}{3}P$, compute it for copper, and compare with copper's measured bulk modulus, $1.4 \times 10^{11}\,\mathrm{Pa}$. What does the comparison suggest about what makes a metal stiff?
+      (e) A student says: "The electrons in copper resist compression because they repel one another through the Pauli exclusion principle." Explain what is right and what is wrong in this sentence, referring to the model's Ignored line.
+    answer: >-
+      (a) $\varepsilon_F = (\hbar^2/2m)(6\pi^2 n/g_s)^{2/3}$, $U = \tfrac{3}{5}N\varepsilon_F$. (b) Both routes give $P = \tfrac{2}{5}n\varepsilon_F$. (c) $\varepsilon_F = 7.044\,\mathrm{eV}$, $T_F = 81\,740\,\mathrm{K}$, $v_F = 1.574 \times 10^6\,\mathrm{m\,s^{-1}}$ ($13.5$ times $v_{\mathrm{rms}} = 1.17 \times 10^5\,\mathrm{m\,s^{-1}}$), $P = 3.833 \times 10^{10}\,\mathrm{Pa}$ ($109$ times $n k_B T = 3.52 \times 10^8\,\mathrm{Pa}$). (d) $B = \tfrac{5}{3}P = 6.388 \times 10^{10}\,\mathrm{Pa}$, nearly half ($46\%$) of measured $1.4 \times 10^{11}\,\mathrm{Pa}$, showing degeneracy pressure supplies a major share of metallic stiffness. (e) Right: exclusion forces electrons into high-momentum levels that rise on compression; wrong: it is not a repulsive force — the model ignores all electron-electron interactions.
+    solution:
+      - kind: given
+        text: >-
+          Copper conduction electrons: $n = 8.49 \times 10^{28}\,\mathrm{m^{-3}}$, $g_s = 2$, $m_e = 9.109 \times 10^{-31}\,\mathrm{kg}$, $T = 300\,\mathrm{K}$, $B_{\mathrm{meas}} = 1.4 \times 10^{11}\,\mathrm{Pa}$.
+      - kind: law
+        text: >-
+          $N = \int_0^{\varepsilon_F} g(\varepsilon)\,\mathrm{d}\varepsilon$, $U = \int_0^{\varepsilon_F} \varepsilon\,g(\varepsilon)\,\mathrm{d}\varepsilon$, $P = \tfrac{2}{3}U/V$, $\mathrm{d}U = \delta Q - P\,\mathrm{d}V$ and $B = -V\,\mathrm{d}P/\mathrm{d}V$.
+      - kind: manipulation
+        text: >-
+          (a) With $g(\varepsilon) = (g_s V / 4\pi^2)(2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$, integrating gives $N = \dfrac{g_s V}{6\pi^2}\left(\dfrac{2m\varepsilon_F}{\hbar^2}\right)^{3/2}$, so $\varepsilon_F = \dfrac{\hbar^2}{2m}\left(\dfrac{6\pi^2 n}{g_s}\right)^{2/3}$. The energy is $U = \dfrac{g_s V}{4\pi^2}\left(\dfrac{2m}{\hbar^2}\right)^{3/2}\cdot\dfrac{2}{5}\varepsilon_F^{5/2} = \dfrac{3}{5}N\varepsilon_F$.
+      - kind: manipulation
+        text: >-
+          (b) Route 1: $P = \tfrac{2}{3}U/V = \tfrac{2}{3}\cdot\tfrac{3}{5}(N/V)\varepsilon_F = \tfrac{2}{5}n\varepsilon_F$. Route 2: every box level scales as $L^{-2} = V^{-2/3}$, so with occupations frozen at $T = 0$ ($\delta Q = 0$), $U(V) = C V^{-2/3}$. Thus $P = -\mathrm{d}U/\mathrm{d}V = \tfrac{2}{3}C V^{-5/3} = \tfrac{2}{3}U/V = \tfrac{2}{5}n\varepsilon_F$.
+      - kind: manipulation
+        text: >-
+          (d) Since $n = N/V \propto V^{-1}$ and $\varepsilon_F \propto n^{2/3} \propto V^{-2/3}$, we have $P \propto V^{-5/3}$. Therefore $B = -V\,\mathrm{d}P/\mathrm{d}V = -V(-\tfrac{5}{3}P/V) = \tfrac{5}{3}P$.
+      - kind: formula
+        text: >-
+          $\varepsilon_F = \dfrac{\hbar^2}{2m}\left(\dfrac{6\pi^2 n}{g_s}\right)^{2/3}, \qquad P = \dfrac{2}{5}n\varepsilon_F, \qquad B = \dfrac{5}{3}P = \dfrac{2}{3}n\varepsilon_F$
+      - kind: limit
+        text: >-
+          As $n \to 0$, $\varepsilon_F \propto n^{2/3} \to 0$ and $P, B \propto n^{5/3} \to 0$. Because $P \propto 1/m$, heavier fermions at the same density exert proportionally less degeneracy pressure.
+      - kind: units
+        text: >-
+          $n\varepsilon_F$ has units $\mathrm{m^{-3}\cdot J} = \mathrm{Pa}$, matching both $P$ and $B$. $\hbar k_F/m_e$ has units $\mathrm{J\,s\cdot m^{-1}\,kg^{-1}} = \mathrm{m\,s^{-1}}$.
+      - kind: substitution
+        text: >-
+          (c) $k_F = (3\pi^2 n)^{1/3} = 1.360 \times 10^{10}\,\mathrm{m^{-1}}$; $\varepsilon_F = \hbar^2 k_F^2/(2m_e) = 1.129 \times 10^{-18}\,\mathrm{J} = 7.044\,\mathrm{eV}$; $T_F = \varepsilon_F/k_B = 81\,740\,\mathrm{K}$; $v_F = \hbar k_F/m_e = 1.574 \times 10^6\,\mathrm{m\,s^{-1}}$; $P = 0.4 \times 8.49 \times 10^{28} \times 1.129 \times 10^{-18} = 3.833 \times 10^{10}\,\mathrm{Pa}$. Classical at $300\,\mathrm{K}$: $n k_B T = 3.52 \times 10^8\,\mathrm{Pa}$ ($P$ is $109$ times larger) and $v_{\mathrm{rms}} = \sqrt{3k_B T/m_e} = 1.17 \times 10^5\,\mathrm{m\,s^{-1}}$ ($v_F$ is $13.5$ times faster). (d) $B = \tfrac{5}{3}(3.833 \times 10^{10}) = 6.388 \times 10^{10}\,\mathrm{Pa}$, which is $46\%$ of copper's measured $1.4 \times 10^{11}\,\mathrm{Pa}$.
+      - kind: reasoning
+        text: >-
+          (d) Free-electron degeneracy pressure accounts for roughly half of copper's bulk modulus (ion-core $d$-band overlap and electrostatic binding supply the rest): electron counting sets the stiffness scale of solid metals. (e) The student is right that Pauli exclusion causes the resistance to compression, by forcing electrons up to $k_F$, but wrong to call it a repulsion or force: the model's Ignored line removes every interaction between electrons. The pressure is pure kinetic momentum flux from confined standing waves whose energies rise as $V^{-2/3}$.
+      - kind: result
+        text: >-
+          (a)–(b) Derived $\varepsilon_F$, $U = \tfrac{3}{5}N\varepsilon_F$ and $P = \tfrac{2}{5}n\varepsilon_F$. (c) $\varepsilon_F = 7.044\,\mathrm{eV}$, $T_F = 81\,740\,\mathrm{K}$, $v_F = 1.574 \times 10^6\,\mathrm{m\,s^{-1}}$, $P = 3.833 \times 10^{10}\,\mathrm{Pa}$. (d) $B = 6.388 \times 10^{10}\,\mathrm{Pa}$ ($46\%$ of measured). (e) Degeneracy pressure is kinetic energy from counting, not an interparticle force.
+
+  - id: W-17.1-08
+    level: bagrut
+    objectives: [OBJ-17.1-7]
+    prompt: >-
+      Measuring the conduction electrons in silver and comparing real metals with the free-electron gas. NIST (Smith and Fickett, 1995) tabulates silver's molar heat capacity ($M = 0.1078682\,\mathrm{kg\,mol^{-1}}$, $\rho = 10\,490\,\mathrm{kg\,m^{-3}}$) as $C/T = 0.818, 1.325, 2.167, 3.349, 4.861$ and $6.717\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$ at $T = 1, 2, 3, 4, 5$ and $6\,\mathrm{K}$, and $C(300\,\mathrm{K}) = 25.37\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
+      (a) Estimate the electronic heat capacity using the Fermi-shell argument ($g(\varepsilon_F)\,k_B T$ active electrons each absorbing $\sim k_B T$), showing $C_{\mathrm{el}} \sim N k_B T/T_F$. Compare the exact Sommerfeld value for copper ($T_F = 81\,740\,\mathrm{K}$) at $300\,\mathrm{K}$ with the classical $\tfrac{3}{2}R$.
+      (b) An ordinary least-squares fit of $C/T = \gamma + \beta T^2$ to the $1$–$6\,\mathrm{K}$ silver data gives $\gamma = 0.651 \pm 0.001\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$ and $\beta = 0.1685\,\mathrm{mJ\,mol^{-1}\,K^{-4}}$ (corresponding to $\theta_D = 226.0\,\mathrm{K}$). Ending the fit window at $4\,\mathrm{K}$ gives $\gamma = 0.649$, while extending it to $8\,\mathrm{K}$ gives $\gamma = 0.626\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$. Verify the intercept and slope from the $1$ and $6\,\mathrm{K}$ points, and explain why the $8\,\mathrm{K}$ shift far exceeds the $0.001$ statistical error bar.
+      (c) Assuming one conduction electron per silver atom ($z = 1$), compute silver's electron density $n$, $\varepsilon_F$, $T_F$ and free-electron coefficient $\gamma_{\mathrm{free}} = (\pi^2/2) R/T_F$, and compare with (b).
+      (d) Find the crossover temperature $T^*$ below which electrons carry more of silver's heat capacity than the lattice does, and compute the electrons' percentage share of $C$ at $300\,\mathrm{K}$.
+      (e) Kittel tabulates measured $\gamma$ values of $0.646$ ($\mathrm{Ag}$), $0.729$ ($\mathrm{Au}$), $0.695$ ($\mathrm{Cu}$) and $1.35\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$ ($\mathrm{Al}$). Compute $\gamma_{\mathrm{free}}$ for copper and the thermal effective mass ratio $\gamma_{\mathrm{meas}}/\gamma_{\mathrm{free}}$. Given $C_{\mathrm{el}} = (\pi^2/3) k_B^2 T\,g(\varepsilon_F)$, what physical quantity does this ratio measure?
+    answer: >-
+      (a) $C_{\mathrm{el}} \sim N k_B T/T_F$; for Cu at $300\,\mathrm{K}$, $C_{\mathrm{el}} = 0.151\,\mathrm{J\,mol^{-1}\,K^{-1}}$, just $1.2\%$ of $\tfrac{3}{2}R = 12.47\,\mathrm{J\,mol^{-1}\,K^{-1}}$. (b) Two-point check gives $\beta \approx 0.1685\,\mathrm{mJ\,mol^{-1}\,K^{-4}}$ and $\gamma \approx 0.650\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$; extending to $8\,\mathrm{K}$ introduces systematic departure from Debye $T^3$ lattice behaviour, tilting the line steeper and pulling the intercept down. (c) $n = 5.856 \times 10^{28}\,\mathrm{m^{-3}}$, $\varepsilon_F = 5.50\,\mathrm{eV}$, $T_F = 63\,814\,\mathrm{K}$, $\gamma_{\mathrm{free}} = 0.643\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$ (measured $0.651$ is $1.01$ times free-electron). (d) $T^* \approx 1.97\,\mathrm{K}$ ($1.95\,\mathrm{K}$ with $\gamma_{\mathrm{free}}$); room-temperature electron share is $0.77\%$ ($\approx 0.8\%$). (e) Copper $\gamma_{\mathrm{free}} = 0.502\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$, ratio $0.695/0.502 = 1.38$; it measures $g_{\mathrm{real}}(\varepsilon_F)/g_{\mathrm{free}}(\varepsilon_F)$, how crystal band structure and interactions modify the density of states at the Fermi surface.
+    solution:
+      - kind: given
+        text: >-
+          Silver: $M = 0.1078682\,\mathrm{kg\,mol^{-1}}$, $\rho = 10\,490\,\mathrm{kg\,m^{-3}}$, $z = 1$, $C(300\,\mathrm{K}) = 25.37\,\mathrm{J\,mol^{-1}\,K^{-1}}$, fit $\gamma = 0.651 \pm 0.001\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$, $\beta = 0.1685\,\mathrm{mJ\,mol^{-1}\,K^{-4}}$ ($\theta_D = 226.0\,\mathrm{K}$). Copper: $T_F = 81\,740\,\mathrm{K}$, $\gamma_{\mathrm{meas}} = 0.695\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$.
+      - kind: law
+        text: >-
+          Low-$T$ molar heat capacity of a metal: $C = \gamma T + \beta T^3$, with Sommerfeld's $\gamma_{\mathrm{free}} = (\pi^2/2) z R / T_F$ and Debye's $\beta = (12\pi^4/5) R/\theta_D^3$.
+      - kind: manipulation
+        text: >-
+          (a) Only electrons within $\sim k_B T$ of $\varepsilon_F$ can be thermally excited. Their number is $N_{\mathrm{eff}} \sim g(\varepsilon_F)\,k_B T = \tfrac{3}{2}N(T/T_F)$, and each gains energy $\sim k_B T$, so $\Delta U \sim N k_B T^2/T_F$ and $C_{\mathrm{el}} = \mathrm{d}U/\mathrm{d}T \sim N k_B T/T_F$. (d) Electrons equal the lattice when $\gamma T^* = \beta (T^*)^3$, so $T^* = \sqrt{\gamma/\beta}$.
+      - kind: formula
+        text: >-
+          $\gamma_{\mathrm{free}} = \dfrac{\pi^2}{2}\dfrac{z R}{T_F}, \qquad T^* = \sqrt{\dfrac{\gamma}{\beta}}, \qquad \dfrac{\gamma_{\mathrm{meas}}}{\gamma_{\mathrm{free}}} = \dfrac{g_{\mathrm{real}}(\varepsilon_F)}{g_{\mathrm{free}}(\varepsilon_F)}$
+      - kind: limit
+        text: >-
+          As $T \to 0$, $\beta T^3$ shrinks faster than $\gamma T$, so electrons always dominate below $T^*$. As $T \gg T^*$, the lattice dominates (up to Dulong–Petit $3R$), while the electronic share stays tiny as long as $T \ll T_F$.
+      - kind: units
+        text: >-
+          $\gamma$ has units $\mathrm{J\,mol^{-1}\,K^{-2}}$ and $\beta$ has units $\mathrm{J\,mol^{-1}\,K^{-4}}$, so $\sqrt{\gamma/\beta}$ has units $\mathrm{K}$.
+      - kind: substitution
+        text: >-
+          (a) Cu at $300\,\mathrm{K}$: $C_{\mathrm{el}} = (\pi^2/2)(8.314)(300/81\,740) = 0.151\,\mathrm{J\,mol^{-1}\,K^{-1}}$, which is $1.2\%$ of $\tfrac{3}{2}R = 12.47\,\mathrm{J\,mol^{-1}\,K^{-1}}$. (b) From $T = 1$ and $6\,\mathrm{K}$: $\beta \approx (6.717 - 0.818)/(36 - 1) = 0.1685\,\mathrm{mJ\,mol^{-1}\,K^{-4}}$ and $\gamma \approx 0.818 - 0.1685(1) = 0.650\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$; check $\theta_D = (12\pi^4 R / (5\beta))^{1/3} = 226.0\,\mathrm{K}$. (c) Ag: $n = (\rho/M)N_A = 5.856 \times 10^{28}\,\mathrm{m^{-3}}$, $\varepsilon_F = (\hbar^2/2m_e)(3\pi^2 n)^{2/3} = 5.50\,\mathrm{eV}$, $T_F = 63\,814\,\mathrm{K}$, $\gamma_{\mathrm{free}} = (\pi^2/2)(8.3145/63\,814) = 0.643\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$. (d) $T^* = \sqrt{0.651/0.1685} = 1.97\,\mathrm{K}$ (or $1.95\,\mathrm{K}$ using $\gamma_{\mathrm{free}} = 0.643$); at $300\,\mathrm{K}$, $\gamma T/C = (0.651 \times 10^{-3} \times 300)/25.37 = 0.0077 = 0.77\%$. (e) Cu: $\gamma_{\mathrm{free}} = (\pi^2/2)(8.3145/81\,740) = 0.502\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$, ratio $0.695/0.502 = 1.38$.
+      - kind: reasoning
+        text: >-
+          (b) The $0.001$ error bar captures only random scatter about a straight line inside $1$–$6\,\mathrm{K}$. Extending to $8\,\mathrm{K}$ brings in real phonon-dispersion terms ($\propto T^5$) that curve $C/T$ upward at larger $T^2$, steepening the linear fit and dragging the $T^2 = 0$ intercept systematically downward to $0.626$. (e) Because $C_{\mathrm{el}} = (\pi^2/3)k_B^2 T\,g(\varepsilon_F)$, the ratio $\gamma_{\mathrm{meas}}/\gamma_{\mathrm{free}}$ directly measures the ratio of the true density of states at the Fermi surface to the free-electron box value (modified by crystal band structure and electron-phonon coupling).
+      - kind: result
+        text: >-
+          (a) Cu $C_{\mathrm{el}}(300\,\mathrm{K}) = 0.151\,\mathrm{J\,mol^{-1}\,K^{-1}}$. (b) NIST Ag $\gamma = 0.651 \pm 0.001\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$, $\theta_D = 226.0\,\mathrm{K}$; higher-$T$ curvature causes systematic intercept drift. (c) Ag $\gamma_{\mathrm{free}} = 0.643\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$ (within $1.2\%$). (d) Crossover $T^* \approx 1.95$–$1.97\,\mathrm{K}$; room-$T$ share $0.77\%$. (e) Cu $\gamma_{\mathrm{free}} = 0.502\,\mathrm{mJ\,mol^{-1}\,K^{-2}}$, ratio $1.38$, measuring $g_{\mathrm{real}}(\varepsilon_F)/g_{\mathrm{free}}(\varepsilon_F)$.
+
+  - id: W-17.1-09
+    level: bagrut
+    objectives: [OBJ-17.1-6]
+    prompt: >-
+      A white dwarf of mass $M$ and radius $R$ is a degenerate ball of carbon and oxygen nuclei with $N_e = Y_e M/m_u = M/(2m_u)$ electrons ($Y_e = 0.5$). Treat it as uniform.
+      (a) Write its total energy as $E(R) = \tfrac{3}{5}N_e\varepsilon_F - \tfrac{3}{5}G M^2/R$, with $\varepsilon_F$ from the mean electron density. Show that $E(R)$ has a minimum and derive $R(M)$, showing how $R$ scales with $M$.
+      (b) Evaluate $R$ for one solar mass ($M_{\odot} = 1.9884 \times 10^{30}\,\mathrm{kg}$), and compare with the radius of the Earth ($6371\,\mathrm{km}$) and with Sirius B ($1.018\,M_{\odot}$, measured radius $5630\,\mathrm{km}$).
+      (c) Why do the carbon and oxygen nuclei contribute almost nothing to the degeneracy pressure, although they carry nearly all the mass?
+      (d) Compute the Fermi momentum $p_F = \hbar k_F$ at the mean density of the $1\,M_{\odot}$ star and evaluate $p_F/(m_e c)$. What does this ratio say about the validity of part (a)?
+      (e) For ultrarelativistic electrons, $\varepsilon = pc$ and the mean kinetic energy per electron is $\tfrac{3}{4}p_F c$. Show that the kinetic term then scales as $1/R$, just like gravity, and explain why above a critical mass (Chandrasekhar's careful calculation gives $\sim 1.4\,M_{\odot}$) no equilibrium radius exists.
+    answer: >-
+      (a) $R = \dfrac{\hbar^2}{m_e}\left(\dfrac{9\pi}{4}\right)^{2/3}\dfrac{N_e^{5/3}}{G M^2} \propto M^{-1/3}$: a heavier white dwarf is smaller. (b) $R = 7247\,\mathrm{km}$ ($\approx 7250\,\mathrm{km}$), comparable to Earth ($6371\,\mathrm{km}$) and $28\%$ larger than Sirius B ($5630\,\mathrm{km}$). (c) $P \propto n^{5/3}/m$, and carbon/oxygen nuclei are over $20\,000$ times heavier and $6$–$8$ times less numerous than electrons, so their degeneracy pressure is smaller by more than $10^5$. (d) $p_F/(m_e c) = 0.862$: the electrons are already semi-relativistic, pushing part (a) to the edge of its nonrelativistic domain. (e) $E_{\mathrm{rel}}(R) = [\tfrac{3}{4}\hbar c (9\pi/4)^{1/3} N_e^{4/3} - \tfrac{3}{5}G M^2]/R$: kinetic energy grows as $M^{4/3}$ while gravity grows as $M^2$, so above the Chandrasekhar mass the bracket turns negative and $E \to -\infty$ as $R \to 0$.
+    solution:
+      - kind: given
+        text: >-
+          $N_e = M/(2m_u)$, $g_s = 2$, $M_{\odot} = 1.9884 \times 10^{30}\,\mathrm{kg}$, $R_{\mathrm{Earth}} = 6371\,\mathrm{km}$, Sirius B: $1.018\,M_{\odot}$, $R = 5630\,\mathrm{km}$.
+      - kind: law
+        text: >-
+          $E(R) = U_e(R) + U_{\mathrm{grav}}(R) = \tfrac{3}{5}N_e\varepsilon_F - \tfrac{3}{5}G M^2/R$; mechanical equilibrium minimizes $E(R)$ ($\mathrm{d}E/\mathrm{d}R = 0$).
+      - kind: manipulation
+        text: >-
+          (a) With $n_e = N_e/(\tfrac{4}{3}\pi R^3)$, $3\pi^2 n_e = 9\pi N_e/(4R^3)$, so $\varepsilon_F = \dfrac{\hbar^2}{2m_e}\left(\dfrac{9\pi}{4}\right)^{2/3}\dfrac{N_e^{2/3}}{R^2}$ and $E(R) = \dfrac{A}{R^2} - \dfrac{B}{R}$ with $A = \dfrac{3\hbar^2}{10 m_e}\left(\dfrac{9\pi}{4}\right)^{2/3}N_e^{5/3}$ and $B = \dfrac{3}{5}G M^2$. Since $A, B > 0$, $E \to +\infty$ as $R \to 0$ and $E \to 0^-$ as $R \to \infty$, giving a unique minimum where $\mathrm{d}E/\mathrm{d}R = -2A/R^3 + B/R^2 = 0$, i.e. $R = 2A/B$.
+      - kind: formula
+        text: >-
+          $R(M) = \dfrac{\hbar^2}{m_e}\left(\dfrac{9\pi}{4}\right)^{2/3}\dfrac{N_e^{5/3}}{G M^2} = \dfrac{\hbar^2}{m_e G}\left(\dfrac{9\pi}{4}\right)^{2/3}\dfrac{1}{(2m_u)^{5/3}}\,M^{-1/3}$
+      - kind: manipulation
+        text: >-
+          (e) For $\varepsilon = pc$, $p_F = \hbar(3\pi^2 n_e)^{1/3} = \hbar(9\pi/4)^{1/3} N_e^{1/3}/R$, so $E_{\mathrm{rel}}(R) = \dfrac{1}{R}\left[\dfrac{3}{4}\hbar c\left(\dfrac{9\pi}{4}\right)^{1/3} N_e^{4/3} - \dfrac{3}{5}G M^2\right]$. Both terms scale as $1/R$.
+      - kind: limit
+        text: >-
+          In the nonrelativistic model, $R \propto M^{-1/3}$ shrinks as mass increases, pushing $p_F \propto M^{2/3}$ upward until $p_F \sim m_e c$ and the ultrarelativistic instability takes over. Setting the ultrarelativistic bracket to zero gives a uniform-sphere upper limit $M_{\max} = (5/4)^{3/2}(9\pi/4)^{1/2}(\hbar c/G)^{3/2}/(2m_u)^2 \approx 1.75\,M_{\odot}$ (Chandrasekhar's exact polytrope gives $1.44\,M_{\odot}$).
+      - kind: units
+        text: >-
+          In $R$, $\hbar^2/(m_e G M^{1/3} m_u^{5/3})$ has units $(\mathrm{J^2\,s^2})/(\mathrm{kg\cdot m^3\,kg^{-1}\,s^{-2}\cdot kg^2}) = \mathrm{m}$. Also $p_F/(m_e c)$ is dimensionless.
+      - kind: substitution
+        text: >-
+          (b) For $1\,M_{\odot}$, $N_e = 5.987 \times 10^{56}$, giving $R = 7247\,\mathrm{km}$ (for Sirius B's $1.018\,M_{\odot}$, $7204\,\mathrm{km}$ vs measured $5630\,\mathrm{km}$, $28\%$ high). (d) $V = \tfrac{4}{3}\pi R^3 = 1.594 \times 10^{21}\,\mathrm{m^3}$, $n_e = 3.756 \times 10^{35}\,\mathrm{m^{-3}}$, $k_F = (3\pi^2 n_e)^{1/3} = 2.232 \times 10^{12}\,\mathrm{m^{-1}}$, $p_F = \hbar k_F = 2.354 \times 10^{-22}\,\mathrm{kg\,m\,s^{-1}}$, and $m_e c = 2.731 \times 10^{-22}\,\mathrm{kg\,m\,s^{-1}}$, so $p_F/(m_e c) = 0.862$.
+      - kind: reasoning
+        text: >-
+          (c) Degeneracy pressure scales as $n^{5/3}/m$. Carbon nuclei have $m_C \approx 22\,000\,m_e$ and $n_C = n_e/6$, making their degeneracy pressure smaller by a factor of over $10^5$. (d) Since $p_F/(m_e c) = 0.862$ is already of order unity, relativistic softening cannot be ignored (and explains much of why Sirius B is smaller than $7200\,\mathrm{km}$). (e) Above the critical mass, gravity ($\propto M^2/R$) permanently outweighs relativistic kinetic energy ($\propto M^{4/3}/R$) at every $R$, so no radius stabilizes the star.
+      - kind: result
+        text: >-
+          (a) $R \propto M^{-1/3}$. (b) $R(1\,M_{\odot}) = 7247\,\mathrm{km}$, Earth-sized and $28\%$ above Sirius B. (c) Nuclei are too heavy to contribute to degeneracy pressure. (d) $p_F/(m_e c) = 0.862$ (semi-relativistic). (e) Relativistic $U_e \propto 1/R$ fails to outpace gravity above the Chandrasekhar limit ($\sim 1.4\,M_{\odot}$).
+
+  - id: W-17.1-10
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-17.1-8]
+    prompt: >-
+      The photon gas as a Bose gas with $\mu = 0$, and how photons can be made to condense.
+      (a) Photons have dispersion $\varepsilon = \hbar c k$ and two independent polarizations ($g_s = 2$). Using the hard-walled cube standing-wave count, show that their density of states is $g(\varepsilon) = 8\pi V\varepsilon^2/(hc)^3$.
+      (b) With $\mu = 0$, write $U = \int_0^{\infty} \varepsilon\,g(\varepsilon)\,n_{\mathrm{BE}}(\varepsilon)\,\mathrm{d}\varepsilon$ and show by substitution, without evaluating the remaining integral, that $U \propto V T^4$. Then show that the integrand reproduces Planck's spectral energy density per unit frequency, $u_\nu = (8\pi\nu^2/c^3)\,h\nu/(e^{h\nu/(k_B T)} - 1)$.
+      (c) Every photon level in the box scales as $1/L = V^{-1/3}$. Repeat the adiabatic-compression argument ($\delta Q = 0$, $\mathrm{d}U = -P\,\mathrm{d}V$) to show $P = U/(3V)$ for photons, and explain physically why the prefactor is $\tfrac{1}{3}$ rather than $\tfrac{2}{3}$.
+      (d) Explain why photons in an ordinary blackbody cavity cannot undergo Bose–Einstein condensation as the cavity is cooled.
+      (e) In 2010, Klaers and colleagues (Bonn) produced a Bose–Einstein condensate of photons in a tiny dye-filled optical microcavity. There the photons are absorbed and re-emitted by the dye many times before they escape, the mirror spacing gives every photon a minimum cutoff energy $\varepsilon_0 > 0$, and the photon number is effectively conserved. Explain why each of these three features is essential for condensation.
+    answer: >-
+      (a) $g(\varepsilon) = 8\pi V\varepsilon^2/(hc)^3$. (b) Substituting $x = \varepsilon/(k_B T)$ pulls out $V T^4$, and setting $\varepsilon = h\nu$ recovers $u_\nu = (8\pi h\nu^3/c^3)/(e^{h\nu/(k_B T)} - 1)$. (c) $\varepsilon \propto V^{-1/3}$ gives $U \propto V^{-1/3}$ and $P = -\partial U/\partial V|_S = U/(3V)$, half of $\tfrac{2}{3}U/V$ because $\varepsilon = pc$ rather than $p^2/(2m)$. (d) Cavity walls freely absorb and emit photons, so $N$ is not conserved, $\mu = 0$ always, and cooling destroys photons ($N \propto V T^3$) instead of forcing them into a ground mode. (e) Dye scattering thermalizes the photons to room temperature $T$; the mirror cutoff $\varepsilon_0$ provides a lowest-energy ground mode with an effective transverse mass (and curved mirrors provide harmonic trapping in 2D); conserved $N$ lets $\mu$ become nonzero and approach $\varepsilon_0$ so excited modes saturate.
+    solution:
+      - kind: law
+        text: >-
+          Hard-walled cube standing waves $\mathbf{k} = (\pi/L)(n_x, n_y, n_z)$ ($n_i \ge 1$), $\varepsilon = \hbar c k$, $g_s = 2$; Bose–Einstein occupation $n_{\mathrm{BE}}(\varepsilon) = (e^{(\varepsilon-\mu)/(k_B T)} - 1)^{-1}$; first law $\mathrm{d}U = \delta Q - P\,\mathrm{d}V$.
+      - kind: manipulation
+        text: >-
+          (a) Since $\varepsilon = \hbar c (\pi/L)|\mathbf{n}| = (hc/2L)|\mathbf{n}|$, the octant radius is $|\mathbf{n}| = 2L\varepsilon/(hc)$. Counting two polarizations in the positive octant gives $N(\varepsilon) = 2 \cdot \tfrac{1}{8} \cdot \tfrac{4}{3}\pi |\mathbf{n}|^3 = \dfrac{8\pi V \varepsilon^3}{3(hc)^3}$, and differentiating yields $g(\varepsilon) = \dfrac{8\pi V \varepsilon^2}{(hc)^3}$.
+      - kind: manipulation
+        text: >-
+          (b) With $\mu = 0$ and $x = \varepsilon/(k_B T)$, $U = \int_0^{\infty} \dfrac{8\pi V \varepsilon^3}{(hc)^3}\dfrac{\mathrm{d}\varepsilon}{e^{\varepsilon/(k_B T)} - 1} = \dfrac{8\pi V (k_B T)^4}{(hc)^3}\int_0^{\infty}\dfrac{x^3\,\mathrm{d}x}{e^x - 1} \propto V T^4$. Substituting $\varepsilon = h\nu$, $\mathrm{d}\varepsilon = h\,\mathrm{d}\nu$ and dividing by $V$ gives $u_\nu\,\mathrm{d}\nu = \dfrac{8\pi \nu^2}{c^3}\cdot\dfrac{h\nu}{e^{h\nu/(k_B T)} - 1}\,\mathrm{d}\nu$.
+      - kind: manipulation
+        text: >-
+          (c) In a slow adiabatic volume change ($\delta Q = 0$), mode occupations stay fixed while every level scales as $\varepsilon_{\mathbf{n}} \propto L^{-1} = V^{-1/3}$, so $U(V) = C V^{-1/3}$ and $P = -\partial U/\partial V|_S = \tfrac{1}{3}C V^{-4/3} = U/(3V)$.
+      - kind: formula
+        text: >-
+          $g(\varepsilon) = \dfrac{8\pi V\varepsilon^2}{(hc)^3}, \qquad u_\nu = \dfrac{8\pi h\nu^3}{c^3}\dfrac{1}{e^{h\nu/(k_B T)} - 1}, \qquad P = \dfrac{U}{3V}$
+      - kind: limit
+        text: >-
+          For $h\nu \ll k_B T$, $n_{\mathrm{BE}} \approx k_B T/(h\nu)$ reproduces Rayleigh–Jeans ($u_\nu \propto \nu^2 T$). For $h\nu \gg k_B T$, $n_{\mathrm{BE}} \approx e^{-h\nu/(k_B T)}$ reproduces Wien's exponential tail. In kinetic terms, $P = \tfrac{1}{3}n\langle p\,v\rangle$ gives $\tfrac{2}{3}U/V$ when $p\,v = 2\varepsilon$ (nonrelativistic $\varepsilon = p^2/2m$) and $\tfrac{1}{3}U/V$ when $p\,v = pc = \varepsilon$ (photons).
+      - kind: units
+        text: >-
+          $g(\varepsilon)$ has units $\mathrm{m^3\cdot J^2/(J\,m)^3} = \mathrm{J^{-1}}$; $u_\nu$ has units $\mathrm{J\,m^{-3}\,Hz^{-1}}$; $U/(3V)$ has units $\mathrm{J\,m^{-3}} = \mathrm{Pa}$.
+      - kind: reasoning
+        text: >-
+          (d) Condensation occurs when a fixed number of bosons forces $\mu$ up to $\varepsilon_0$ so that excited states saturate. In a blackbody cavity, walls absorb and emit photons freely, so $N$ is unconstrained, minimizing $F$ fixes $\mu = 0$ at every $T$, and cooling simply reduces $N \propto V T^3$ rather than piling photons into a ground state.
+      - kind: reasoning
+        text: >-
+          (e) Each ingredient of the Bonn dye-cavity experiment restores one missing prerequisite of BEC: (1) repeated absorption and re-emission by the dye brings photons into thermal equilibrium at the dye's temperature $T$ before they escape; (2) closely spaced curved mirrors impose a longitudinal cutoff energy $\varepsilon_0 > 0$, giving the remaining transverse degrees of freedom an effective mass, a well-defined ground mode and a 2D harmonic trap (needed for finite-$T_c$ condensation in 2D); (3) keeping photon losses slow preserves an effectively fixed photon number $N$, freeing $\mu$ to climb toward $\varepsilon_0$ until the excited transverse modes saturate and photons condense into the lowest mode.
+      - kind: result
+        text: >-
+          (a)–(c) Derived $g(\varepsilon) = 8\pi V\varepsilon^2/(hc)^3$, Planck's $u_\nu$ with $U \propto V T^4$, and $P = U/(3V)$. (d)–(e) Cavity photons cannot condense because $N$ is unconserved ($\mu = 0$); the dye microcavity achieves photon BEC by combining thermalization, a cutoff ground mode and effective number conservation.
+
+challenge:
+  - id: W-17.1-c1
+    stars: 1
+    objectives: [OBJ-17.1-4, OBJ-17.1-6, OBJ-17.1-7]
+    prompt: >-
+      Graphene: two-dimensional massless Dirac fermions. Electrons in a graphene sheet of area $A = L_x L_y$ obey a linear dispersion relation $\varepsilon(\mathbf{k}) = \hbar v|\mathbf{k}|$ in the conduction band, with allowed periodic-boundary wavevectors $\mathbf{k} = (2\pi/L_x)m\hat{x} + (2\pi/L_y)n\hat{y}$ ($m, n \in \mathbb{Z}$) and spin degeneracy $g_s = 2$ (ignoring valley degeneracy for this model).
+      (a) Find the density of allowed wavevectors $D(\mathbf{k})$ and the conduction-band density of states $g_c(\varepsilon)$ for $\varepsilon > 0$. The valence band ($\varepsilon < 0$) is its mirror image, $g_v(\varepsilon) = g_c(-\varepsilon)$, touching the conduction band at $\varepsilon = 0$ with no energy gap. Write the total density of states $g(\varepsilon)$.
+      (b) In undoped graphene at $T = 0$, the valence band is completely full and the conduction band is completely empty. Where is $\mu$ at $T = 0$? As $T$ increases, does $\mu(T)$ move up, stay fixed, or move down? Prove your answer.
+      (c) Taking $U(T = 0, A) = 0$, derive an expression for the internal energy $U(T, A)$ of undoped graphene in terms of a dimensionless integral, and determine the exponent $\alpha$ in the low-temperature heat capacity $C_A(T, A) \propto T^{\alpha}$. Why does this differ from the linear-$T$ electronic heat capacity of a 3D metal?
+      (d) Now dope the sheet with an excess surface density $n_s = N/A$ of conduction electrons at $T = 0$. Find the Fermi energy $\varepsilon_F(n_s)$, the excess ground-state energy $U_0$ in terms of $N$ and $\varepsilon_F$, and the 2D degeneracy pressure $P_{\mathrm{2D}} = -\mathrm{d}U_0/\mathrm{d}A$.
+    answer: >-
+      (a) $D(\mathbf{k}) = A/(2\pi)^2$, $g_c(\varepsilon) = A\varepsilon/(\pi\hbar^2 v^2)$ ($\varepsilon > 0$), total $g(\varepsilon) = A|\varepsilon|/(\pi\hbar^2 v^2)$. (b) $\mu(T) = 0$ at every temperature, by exact particle-hole symmetry $g(-\varepsilon) = g(\varepsilon)$. (c) $U(T, A) = \dfrac{2A(k_B T)^3}{\pi\hbar^2 v^2}\int_0^{\infty}\dfrac{x^2\,\mathrm{d}x}{e^x + 1} = \dfrac{3\zeta(3)}{\pi}\dfrac{A(k_B T)^3}{\hbar^2 v^2}$, giving $C_A \propto T^2$ ($\alpha = 2$), because $g(\varepsilon) \propto |\varepsilon|$ vanishes linearly at $\mu = 0$ rather than being finite. (d) $\varepsilon_F = \hbar v\sqrt{2\pi n_s}$, $U_0 = \tfrac{2}{3}N\varepsilon_F$, $P_{\mathrm{2D}} = U_0/(2A) = \tfrac{1}{3}n_s\varepsilon_F$.
+    solution:
+      - kind: given
+        text: >-
+          2D sheet of area $A = L_x L_y$, periodic boundary conditions, linear dispersion $\varepsilon(\mathbf{k}) = \hbar v|\mathbf{k}|$, $g_s = 2$, mirror valence band $g_v(\varepsilon) = g_c(-\varepsilon)$.
+      - kind: law
+        text: >-
+          Number of states in an annulus of radius $k$ and width $\mathrm{d}k$: $g_c(\varepsilon)\,\mathrm{d}\varepsilon = g_s D(\mathbf{k})\cdot 2\pi k\,\mathrm{d}k$. Fermi–Dirac occupation: $n_{\mathrm{FD}}(\varepsilon) = (e^{(\varepsilon-\mu)/(k_B T)} + 1)^{-1}$.
+      - kind: manipulation
+        text: >-
+          (a) Each allowed wavevector occupies area $(2\pi/L_x)(2\pi/L_y) = (2\pi)^2/A$, so $D(\mathbf{k}) = A/(2\pi)^2$. With $k = \varepsilon/(\hbar v)$ and $\mathrm{d}k = \mathrm{d}\varepsilon/(\hbar v)$, $g_c(\varepsilon) = 2 \cdot \dfrac{A}{4\pi^2} \cdot 2\pi \dfrac{\varepsilon}{\hbar^2 v^2} = \dfrac{A\varepsilon}{\pi\hbar^2 v^2}$ for $\varepsilon \ge 0$. Adding the mirror valence band $g_v(\varepsilon) = g_c(-\varepsilon)$ for $\varepsilon \le 0$ gives $g(\varepsilon) = \dfrac{A|\varepsilon|}{\pi\hbar^2 v^2}$ for all $\varepsilon$.
+      - kind: manipulation
+        text: >-
+          (b) At $T = 0$, $n_{\mathrm{FD}}$ steps from $1$ ($\varepsilon < 0$) to $0$ ($\varepsilon > 0$), so $\mu(0) = 0$. At any $T > 0$ with $\mu = 0$, the number of thermally excited electrons in $\varepsilon > 0$ is $N_e = \int_0^{\infty} g_c(\varepsilon)(e^{\varepsilon/(k_B T)} + 1)^{-1}\,\mathrm{d}\varepsilon$, while the number of empty states (holes) left in $\varepsilon < 0$ is $N_h = \int_{-\infty}^0 g_v(\varepsilon)[1 - (e^{\varepsilon/(k_B T)} + 1)^{-1}]\,\mathrm{d}\varepsilon = \int_0^{\infty} g_c(\varepsilon')(e^{\varepsilon'/(k_B T)} + 1)^{-1}\,\mathrm{d}\varepsilon' = N_e$. Particle number is therefore conserved at $\mu = 0$ for every $T$.
+      - kind: manipulation
+        text: >-
+          (c) Relative to $U(0, A) = 0$, each electron promoted from $-\varepsilon$ to $+\varepsilon$ adds energy $\varepsilon$ above $0$ plus leaves a hole of deficit $\varepsilon$ below $0$ (equivalently $U = \int_0^{\infty}\varepsilon g_c n_{\mathrm{FD}}\,\mathrm{d}\varepsilon + \int_{-\infty}^0 (-\varepsilon)g_v(1 - n_{\mathrm{FD}})\,\mathrm{d}\varepsilon = 2\int_0^{\infty}\varepsilon g_c(\varepsilon) n_{\mathrm{FD}}(\varepsilon)\,\mathrm{d}\varepsilon$). Substituting $x = \varepsilon/(k_B T)$ yields $U(T, A) = \dfrac{2A(k_B T)^3}{\pi\hbar^2 v^2}\int_0^{\infty}\dfrac{x^2\,\mathrm{d}x}{e^x + 1}$. Differentiating with respect to $T$ at fixed $A$ gives $C_A \propto T^2$.
+      - kind: manipulation
+        text: >-
+          (d) Filling the conduction band up to $\varepsilon_F$: $N = \int_0^{\varepsilon_F}\dfrac{A\varepsilon}{\pi\hbar^2 v^2}\,\mathrm{d}\varepsilon = \dfrac{A\varepsilon_F^2}{2\pi\hbar^2 v^2} \implies \varepsilon_F = \hbar v\sqrt{2\pi n_s}$. The excess energy is $U_0 = \int_0^{\varepsilon_F}\dfrac{A\varepsilon^2}{\pi\hbar^2 v^2}\,\mathrm{d}\varepsilon = \dfrac{A\varepsilon_F^3}{3\pi\hbar^2 v^2} = \dfrac{2}{3}N\varepsilon_F$. Since $\varepsilon_F \propto n_s^{1/2} \propto A^{-1/2}$, $U_0 \propto A^{-1/2}$, so $P_{\mathrm{2D}} = -\mathrm{d}U_0/\mathrm{d}A = \tfrac{1}{2}U_0/A = \tfrac{1}{3}n_s\varepsilon_F$.
+      - kind: formula
+        text: >-
+          $g(\varepsilon) = \dfrac{A|\varepsilon|}{\pi\hbar^2 v^2}, \qquad U(T, A) = \dfrac{2A(k_B T)^3}{\pi\hbar^2 v^2}\int_0^{\infty}\dfrac{x^2\,\mathrm{d}x}{e^x + 1}, \qquad \varepsilon_F = \hbar v\sqrt{2\pi n_s}, \qquad P_{\mathrm{2D}} = \dfrac{1}{3}n_s\varepsilon_F$
+      - kind: limit
+        text: >-
+          In doped graphene with $k_B T \ll \varepsilon_F$, $g_c(\varepsilon_F) > 0$ is finite, so Sommerfeld's $C_A = (\pi^2/3)k_B^2 T\,g_c(\varepsilon_F) \propto T$ restores ordinary linear-$T$ metallic behaviour; as $n_s \to 0$, $\varepsilon_F \to 0$ and the number of thermally active carriers in the $k_B T$ shell scales as $g(k_B T)\,k_B T \propto T^2$, giving $U \propto T^3$ and $C_A \propto T^2$. Notice also that $P_{\mathrm{2D}} = U_0/(2A)$ is the 2D ultrarelativistic relation $P = U/(d A)$ for $d = 2$ and linear dispersion $\varepsilon \propto k^1$.
+      - kind: units
+        text: >-
+          $g(\varepsilon)$ has units $\mathrm{m^2\cdot J/(J\,s\cdot m\,s^{-1})^2} = \mathrm{J^{-1}}$; $U(T, A)$ has units $\mathrm{m^2\cdot J^3/(J\,m)^2} = \mathrm{J}$; $P_{\mathrm{2D}}$ has units $\mathrm{m^{-2}\cdot J} = \mathrm{N\,m^{-1}}$ (force per unit length).
+      - kind: reasoning
+        text: >-
+          (c) The shell argument explains $\alpha = 2$ immediately: in a 3D metal $g(\varepsilon_F)$ is a nonzero constant, so $N_{\mathrm{eff}} \sim g(\varepsilon_F) k_B T \propto T$ and $U \propto T^2 \implies C \propto T$. In undoped graphene $g(\varepsilon) \propto |\varepsilon|$ vanishes right at $\mu = 0$, so the active thermal band of width $k_B T$ contains $N_{\mathrm{eff}} \sim g(k_B T)\,k_B T \propto T^2$ carriers, giving $U \propto T^3$ and $C_A \propto T^2$. (Real graphene adds a valley degeneracy of $2$, doubling $g(\varepsilon)$ and $U$ without altering $\mu = 0$ or $\alpha = 2$.)
+      - kind: result
+        text: >-
+          (a) $g(\varepsilon) = A|\varepsilon|/(\pi\hbar^2 v^2)$. (b) $\mu(T) = 0$ at all $T$. (c) $U(T, A) = [2A(k_B T)^3/(\pi\hbar^2 v^2)]\int_0^{\infty} x^2(e^x + 1)^{-1}\,\mathrm{d}x$, so $C_A \propto T^2$ ($\alpha = 2$). (d) Doped sheet: $\varepsilon_F = \hbar v\sqrt{2\pi n_s}$, $U_0 = \tfrac{2}{3}N\varepsilon_F$ and $P_{\mathrm{2D}} = \tfrac{1}{3}n_s\varepsilon_F$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Final Exam, Problem 4 (Graphene)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/27d79144664793039a264b1564296b8f_MIT8_044S13_Final.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-17.1-c2
+    stars: 2
+    objectives: [OBJ-17.1-2, OBJ-17.1-4, OBJ-17.1-5]
+    prompt: >-
+      Why negative $\mu$ in a Bose gas does not mean adding a particle lowers the energy. Consider a 3D gas of noninteracting spinless bosons ($g_s = 1$) with density of states $g(\varepsilon) = [V/(4\pi^2)](2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$. Write $\beta = 1/(k_B T)$ and $y = \beta\mu \le 0$.
+      (a) Derive the general relation between number density $n = N/V$, $\beta$ and $y$ in terms of the dimensionless integral $I(y) = \int_0^{\infty}\sqrt{x}\,(e^{x - y} - 1)^{-1}\,\mathrm{d}x$.
+      (b) Using part (a), write the relation between $T_c$ and $n$ at which Bose–Einstein condensation begins, in terms of $I(0)$.
+      (c) It is sometimes mistakenly stated that $\mu$ equals $(\partial U/\partial N)_{T,V}$, which would imply that adding a boson lowers the internal energy since $\mu \le 0$. Using the fundamental relation and a Maxwell relation from the Helmholtz free energy $F(T, V, N)$, prove the exact identity $\left.\dfrac{\partial U}{\partial N}\right|_{T,V} = \mu - T\left.\dfrac{\partial\mu}{\partial T}\right|_{N,V} = \left.\dfrac{\partial y}{\partial\beta}\right|_{N,V}$, and use it to show that $(\partial U/\partial N)_{T,V} = 0$ throughout the Bose-condensed phase ($T < T_c$).
+      (d) Now consider the uncondensed phase ($T > T_c$, $y < 0$). Using part (a), express $(\partial U/\partial N)_{T,V}$ in terms of $I(y)$ and $I'(y)$, prove that $(\partial U/\partial N)_{T,V}$ can never be negative for an ideal Bose gas, and check both the classical limit ($y \to -\infty$) and the condensation limit ($y \to 0^-$).
+    answer: >-
+      (a) $n = [1/(4\pi^2)](2m/(\hbar^2\beta))^{3/2} I(y) = 2 I(y)/(\sqrt{\pi}\lambda^3)$. (b) $n = [1/(4\pi^2)](2m k_B T_c/\hbar^2)^{3/2} I(0)$ (equivalently $n\lambda_c^3 = \zeta(3/2)$). (c) From $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ and $(\partial S/\partial N)_{T,V} = -(\partial\mu/\partial T)_{N,V}$, $(\partial U/\partial N)_{T,V} = \mu - T(\partial\mu/\partial T)_{N,V} = (\partial y/\partial\beta)_{N,V}$; below $T_c$, $y = 0$ identically, so $(\partial U/\partial N)_{T,V} = 0$. (d) $(\partial U/\partial N)_{T,V} = \tfrac{3}{2}k_B T\,I(y)/I'(y) > 0$ strictly because both $I(y) > 0$ and $I'(y) > 0$ for all $y < 0$; it approaches $\tfrac{3}{2}k_B T$ as $y \to -\infty$ and $0^+$ as $y \to 0^-$.
+    solution:
+      - kind: given
+        text: >-
+          3D spinless ideal Bose gas: $g(\varepsilon) = [V/(4\pi^2)](2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$, $\beta = 1/(k_B T)$, $y = \beta\mu \le 0$.
+      - kind: law
+        text: >-
+          $N = \int_0^{\infty} g(\varepsilon)(e^{\beta(\varepsilon - \mu)} - 1)^{-1}\,\mathrm{d}\varepsilon$; fundamental relations $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ and $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$.
+      - kind: manipulation
+        text: >-
+          (a) Substitute $x = \beta\varepsilon$, $\mathrm{d}\varepsilon = \beta^{-1}\,\mathrm{d}x$, into $n = N/V$: $n = \dfrac{1}{4\pi^2}\left(\dfrac{2m}{\hbar^2\beta}\right)^{3/2}\int_0^{\infty}\dfrac{\sqrt{x}\,\mathrm{d}x}{e^{x - y} - 1} = \dfrac{1}{4\pi^2}\left(\dfrac{2m}{\hbar^2\beta}\right)^{3/2} I(y)$. (b) Condensation begins when $y$ reaches its upper bound $y = 0$, giving $n = \dfrac{1}{4\pi^2}\left(\dfrac{2m k_B T_c}{\hbar^2}\right)^{3/2} I(0)$ with $I(0) = \tfrac{\sqrt{\pi}}{2}\zeta(3/2)$.
+      - kind: manipulation
+        text: >-
+          (c) Differentiating $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ with respect to $N$ at fixed $T, V$ yields $\left.\dfrac{\partial U}{\partial N}\right|_{T,V} = \mu + T\left.\dfrac{\partial S}{\partial N}\right|_{T,V}$. Equality of mixed second derivatives of $F(T, V, N)$ gives the Maxwell relation $\left.\dfrac{\partial S}{\partial N}\right|_{T,V} = -\left.\dfrac{\partial\mu}{\partial T}\right|_{N,V}$, so $\left.\dfrac{\partial U}{\partial N}\right|_{T,V} = \mu - T\left.\dfrac{\partial\mu}{\partial T}\right|_{N,V}$. Using $\mu = y/\beta$ and $T\,\partial/\partial T = -\beta\,\partial/\partial\beta$, we get $\dfrac{y}{\beta} + \beta\left.\dfrac{\partial(y/\beta)}{\partial\beta}\right|_{N,V} = \dfrac{y}{\beta} + \left.\dfrac{\partial y}{\partial\beta}\right|_{N,V} - \dfrac{y}{\beta} = \left.\dfrac{\partial y}{\partial\beta}\right|_{N,V}$. Below $T_c$, $\mu = 0$ identically, so $y = 0$ and $(\partial U/\partial N)_{T,V} = 0$.
+      - kind: manipulation
+        text: >-
+          (d) Above $T_c$, hold $N$ and $V$ (hence $n$) fixed and differentiate $n = \mathrm{const}\cdot\beta^{-3/2} I(y)$ with respect to $\beta$: $0 = -\tfrac{3}{2}\beta^{-5/2} I(y) + \beta^{-3/2} I'(y)(\partial y/\partial\beta)_{N,V}$. Solving for $(\partial y/\partial\beta)_{N,V}$ gives $\left.\dfrac{\partial U}{\partial N}\right|_{T,V} = \dfrac{3}{2\beta}\dfrac{I(y)}{I'(y)} = \dfrac{3}{2}k_B T\,\dfrac{I(y)}{I'(y)}$.
+      - kind: formula
+        text: >-
+          $\left.\dfrac{\partial U}{\partial N}\right|_{T,V} = \left.\dfrac{\partial y}{\partial\beta}\right|_{N,V} = \dfrac{3}{2}k_B T\,\dfrac{I(y)}{I'(y)}, \qquad I'(y) = \int_0^{\infty}\dfrac{\sqrt{x}\,e^{x - y}}{(e^{x - y} - 1)^2}\,\mathrm{d}x$
+      - kind: reasoning
+        text: >-
+          For every $y < 0$ and $x > 0$, we have $x - y > 0$, so both $e^{x - y} - 1 > 0$ and $e^{x - y} > 0$. Hence both integrands are strictly positive everywhere on $(0, \infty)$, guaranteeing $I(y) > 0$ and $I'(y) > 0$, and therefore $(\partial U/\partial N)_{T,V} > 0$ strictly above $T_c$. Combined with $0$ below $T_c$, $(\partial U/\partial N)_{T,V} \ge 0$ everywhere. The confusion arose because $\mu = (\partial F/\partial N)_{T,V} = (\partial U/\partial N)_{T,V} - T(\partial S/\partial N)_{T,V}$: adding a boson increases the entropy enough for $-T\Delta S$ to outweigh $+\Delta U$, making $\mu < 0$ while $U$ still rises.
+      - kind: limit
+        text: >-
+          Classical limit ($y \to -\infty$): $e^{x - y} - 1 \approx e^{x - y}$, so $I(y) \approx \tfrac{\sqrt{\pi}}{2}e^y = I'(y)$ and $(\partial U/\partial N)_{T,V} \to \tfrac{3}{2}k_B T$, the classical energy per particle. Condensation limit ($y \to 0^-$): $I(y) \to \tfrac{\sqrt{\pi}}{2}\zeta(3/2)$ stays finite while $I'(y) \sim \int_0^{\infty}\sqrt{x}(x - y)^{-2}\,\mathrm{d}x = \pi/(2\sqrt{-y}) \to +\infty$, so $(\partial U/\partial N)_{T,V} \to 0^+$, matching the condensed phase continuously (adding a particle below $T_c$ simply drops it into the zero-energy ground state).
+      - kind: units
+        text: >-
+          $y = \beta\mu$ is dimensionless and $\beta = (k_B T)^{-1}$ has units $\mathrm{J^{-1}}$, so $(\partial y/\partial\beta)_{N,V}$ has units $\mathrm{J}$, matching $(\partial U/\partial N)_{T,V}$. $I(y)$ and $I'(y)$ are dimensionless, so $\tfrac{3}{2}k_B T\,I(y)/I'(y)$ has units $\mathrm{J}$.
+      - kind: result
+        text: >-
+          (a)–(b) $n = [1/(4\pi^2)](2m/(\hbar^2\beta))^{3/2} I(y)$, condensing at $y = 0$. (c) $(\partial U/\partial N)_{T,V} = \mu - T(\partial\mu/\partial T)_{N,V} = (\partial y/\partial\beta)_{N,V}$, which vanishes below $T_c$. (d) Above $T_c$, $(\partial U/\partial N)_{T,V} = \tfrac{3}{2}k_B T\,I(y)/I'(y) > 0$, interpolating continuously from $\tfrac{3}{2}k_B T$ (classical) to $0$ (BEC) and never turning negative.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Final Exam, Problem 5 (BEC)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/27d79144664793039a264b1564296b8f_MIT8_044S13_Final.pdf'
+      verified: '2026-12-05'
+      adapted: true

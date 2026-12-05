@@ -1,0 +1,580 @@
+# Lesson 6.1 workbook: thermodynamic processes — the four quasistatic families, heat capacities,
+# adiabatic laws, polytropes, irreversible processes, and free expansion (ideal and real).
+# Every numerical value was verified against src/physics/processes.ts (R_GAS = 8.314462618 J/(mol K),
+# isochoric, isobaric, isothermal, adiabatic, polytropic, adiabaticAgainstConstantPressure,
+# externalPressureForEquilibriumAt, dofFromGamma).
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Problem Set 4, Problem 1, and Exam 1,
+# Problem 2, downloaded and read on 2026-12-04.
+lang: en
+lesson: '6.1'
+practice:
+  - id: W-6.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      The four quasistatic families and their zero-channel signatures. An ideal gas undergoes quasistatic processes obeying $\Delta U = Q + \Won$.
+      (a) List the four named quasistatic process families (isochoric, isobaric, isothermal, adiabatic), state which quantity is held fixed in each, and identify which single term in $\Delta U = Q + \Won$ vanishes in each (explaining why none vanishes in the fourth).
+      (b) Four mystery quasistatic processes — one from each of the four named families — leave the same ideal gas with the following energy ledgers $(\Won, Q, \Delta U)$:
+      Process I: $(0, +1800\,\text{J}, +1800\,\text{J})$;
+      Process II: $(-900\,\text{J}, +900\,\text{J}, 0)$;
+      Process III: $(-1200\,\text{J}, 0, -1200\,\text{J})$;
+      Process IV: $(-1000\,\text{J}, +3500\,\text{J}, +2500\,\text{J})$.
+      Identify each family without needing $P$, $V$, or $T$, and from Process IV deduce the gas's number of active degrees of freedom $f$ and its adiabatic index $\gamma$.
+      (c) Why does $\Delta U = C_V\Delta T$ hold in every row of the ideal-gas process table — including the isobaric row, where pressure rather than volume is held fixed?
+      (d) To warm the same ideal gas by the same $\Delta T > 0$, explain why an isobaric process requires more heat than an isochoric one, and name the exact channel that absorbs the difference.
+    answer: >-
+      (a) Isochoric ($V$ fixed): $\Won = 0$; isothermal ($T$ fixed): $\Delta U = 0$; adiabatic ($Q = 0$): $Q = 0$; isobaric ($P$ fixed): no term vanishes because $V$ and $T$ both change, so heat enters and pays for both warming and expansion work. (b) I = isochoric, II = isothermal, III = adiabatic, IV = isobaric; along an isobar $\Delta U / |\Won| = f/2 = 2500/1000 = 2.5$, so $f = 5$ (diatomic) and $\gamma = 7/5 = 1.40$. (c) $U$ is a state function of $T$ alone for an ideal gas, so $\Delta U$ depends only on $\Delta T$, never on the path constraint. (d) Isobaric heating also expands the gas against the piston; the extra heat equals the expansion work $|\Won| = P\Delta V = N\kB\Delta T$.
+    solution:
+      - kind: law
+        text: >-
+          First law with project sign convention: $\Delta U = Q + \Won$. For an ideal gas with $f$ active quadratic degrees of freedom, $U = \tfrac{f}{2}N\kB T = C_V T$ depends on temperature alone, and quasistatic work is $\Won = -\int P\,\mathrm{d}V$.
+      - kind: reasoning
+        text: >-
+          (a) Three of the four constraints directly zero out one entry of $\Delta U = Q + \Won$: constant volume ($\mathrm{d}V = 0$) sets $\Won = 0$ (isochoric, so $Q = \Delta U$); constant temperature ($\Delta T = 0$) sets $\Delta U = 0$ (isothermal, so $Q = -\Won$); thermal insulation sets $Q = 0$ (adiabatic, so $\Delta U = \Won$). Constant pressure (isobaric) zeroes none of the three: by $V = N\kB T/P$, changing $T$ forces $V$ to change in proportion, so $\Delta U$, $\Won$, and $Q$ are all nonzero.
+      - kind: manipulation
+        text: >-
+          (b) Reading the zero entry of each ledger immediately identifies I ($\Won = 0$) as isochoric, II ($\Delta U = 0$) as isothermal, and III ($Q = 0$) as adiabatic. By elimination, IV (all three nonzero) is isobaric. Along an isobar, $\Won = -P\Delta V = -N\kB\Delta T$ and $\Delta U = \tfrac{f}{2}N\kB\Delta T$, so $\Delta U / |\Won| = f/2$. From Process IV, $f/2 = 2500/1000 = 2.5 \implies f = 5$ and $\gamma = (f + 2)/f = 7/5 = 1.40$ (consistent with $Q/\Delta U = 3500/2500 = 1.40 = \gamma$).
+      - kind: reasoning
+        text: >-
+          (c) Because internal energy $U$ is a state function and for an ideal gas $U = U(T)$ is independent of $V$ and $P$, the change $\Delta U = U(T_2) - U(T_1) = C_V(T_2 - T_1)$ depends solely on the initial and final temperatures. The subscript $V$ on $C_V$ tells you how $C_V$ is measured ($Q/\Delta T$ when $\Won = 0$), not that $\Delta U = C_V\Delta T$ is restricted to constant-volume paths. (d) At constant volume all heat raises $U$, whereas at constant pressure the gas also expands and pushes the piston outward ($\Won = -P\Delta V = -N\kB\Delta T < 0$), so the heat source must supply both $\Delta U = C_V\Delta T$ and the expansion work $|\Won| = N\kB\Delta T$.
+      - kind: limit
+        text: >-
+          In the limit $\Delta T \to 0$ (or $V_2 \to V_1$), all three entries $(\Won, Q, \Delta U)$ vanish together in every family, while the dimensionless isobaric ratios $\Delta U/|\Won| = f/2$ and $Q/\Delta U = \gamma$ remain constant.
+      - kind: result
+        text: >-
+          (a) Zero channels: isochoric ($\Won = 0$), isothermal ($\Delta U = 0$), adiabatic ($Q = 0$), isobaric (none). (b) I isochoric, II isothermal, III adiabatic, IV isobaric with $f = 5$, $\gamma = 7/5$. (c) $U(T)$ is a state function of $T$ alone, so $\Delta U = C_V\Delta T$ along every path. (d) Isobaric heating takes more heat by $N\kB\Delta T$, which leaves through the work channel as expansion work.
+
+  - id: W-6.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      Heat capacities, Mayer's relation, and quantum freeze-out in hydrogen.
+      (a) Explain in words, without writing an equation, why warming a gas by $1\,\text{K}$ requires more heat at constant pressure than at constant volume, and why the excess per mole ($C_{P,m} - C_{V,m} = R$) is identical for monatomic helium, diatomic nitrogen, and polyatomic methane (when treated as ideal gases).
+      (b) Compute the classical ideal-gas values of $C_{V,m}/R$, $C_{P,m}/R$, and $\gamma = C_P/C_V = (f + 2)/f$ for a monatomic gas ($f = 3$), a rigid diatomic gas ($f = 5$), and a vibrating diatomic gas ($f = 7$).
+      (c) The measured adiabatic index $\gamma$ of molecular hydrogen ($\mathrm{H}_2$) is about $1.33$ at $2000\,\text{K}$, $1.41$ at $300\,\text{K}$, and $1.60$ at $50\,\text{K}$. Compute the effective number of degrees of freedom $f_{\mathrm{eff}} = 2/(\gamma - 1)$ at each temperature, explain the upward trend as $T$ falls in terms of quantum freeze-out, and explain what the non-integer values of $f_{\mathrm{eff}}$ reveal about how molecular modes switch on.
+      (d) Would Mayer's relation $C_P - C_V = nR$ still hold for a van der Waals gas? Answer yes or no and name the specific ideal-gas assumptions in the derivation that fail.
+    answer: >-
+      (a) At constant volume all heat raises molecular energy; at constant pressure the gas also expands and pushes back the piston, and the ideal-gas expansion work per kelvin per mole is universally $R$, independent of internal structure. (b) $f = 3$: $3/2, 5/2, 5/3 = 1.667$; $f = 5$: $5/2, 7/2, 7/5 = 1.400$; $f = 7$: $7/2, 9/2, 9/7 = 1.286$. (c) $f_{\mathrm{eff}} = 6.06$ ($2000\,\text{K}$), $4.88$ ($300\,\text{K}$), $3.33$ ($50\,\text{K}$): cooling freezes out first the high-energy vibrational mode and then the rotational modes until $\mathrm{H}_2$ behaves nearly like a monatomic gas ($f \to 3$). Non-integer values show that quantum modes turn on smoothly as $\kB T$ crosses their discrete level spacing, never abruptly at a single temperature. (d) No: for a van der Waals gas $U$ depends on volume ($(\partial U/\partial V)_T \ne 0$, because pulling attracting molecules apart costs energy) and $PV \ne nRT$ (so $P(\partial V/\partial T)_P \ne nR$).
+    solution:
+      - kind: law
+        text: >-
+          For an ideal gas with $f$ active quadratic degrees of freedom, $C_{V,m} = \tfrac{f}{2}R$, Mayer's relation gives $C_{P,m} = C_{V,m} + R = \tfrac{f + 2}{2}R$, and $\gamma \equiv C_P/C_V = (f + 2)/f$, which inverts to $f_{\mathrm{eff}} = 2/(\gamma - 1)$.
+      - kind: reasoning
+        text: >-
+          (a) Raising temperature at fixed volume puts every joule of supplied heat into the molecules' internal energy because the rigid walls allow no work. Raising temperature at fixed pressure forces the gas to expand so its pressure stays balanced against the outside; the gas must push back its boundary and do expansion work, so the heater has to pay for both the internal warming and that outward work. Because ideal-gas pressure comes solely from translational center-of-mass impacts ($PV = nRT$), every ideal gas expands by the exact same volume per kelvin per mole, regardless of whether its molecules rotate or vibrate — hence $C_{P,m} - C_{V,m} = R$ is universal across ideal gases.
+      - kind: substitution
+        text: >-
+          (b) Classical equipartition values:
+          $f = 3$ (translation only): $C_{V,m}/R = 3/2$, $C_{P,m}/R = 5/2$, $\gamma = 5/3 \approx 1.667$.
+          $f = 5$ (translation + $2$ rotations): $C_{V,m}/R = 5/2$, $C_{P,m}/R = 7/2$, $\gamma = 7/5 = 1.400$.
+          $f = 7$ (translation + $2$ rotations + $2$ quadratic vibrational terms, kinetic and potential): $C_{V,m}/R = 7/2$, $C_{P,m}/R = 9/2$, $\gamma = 9/7 \approx 1.286$.
+          (c) Inverting $f_{\mathrm{eff}} = 2/(\gamma - 1)$ for $\mathrm{H}_2$:
+          at $2000\,\text{K}$ ($\gamma = 1.33$): $f_{\mathrm{eff}} = 2/0.33 = 6.06$;
+          at $300\,\text{K}$ ($\gamma = 1.41$): $f_{\mathrm{eff}} = 2/0.41 = 4.88$;
+          at $50\,\text{K}$ ($\gamma = 1.60$): $f_{\mathrm{eff}} = 2/0.60 = 3.33$.
+      - kind: reasoning
+        text: >-
+          (c) Purely classical equipartition predicts a single temperature-independent value ($f = 7, \gamma = 1.286$ for a vibrating dumbbell, or $f = 5, \gamma = 1.40$ if assumed perfectly rigid) and cannot explain why $\gamma$ varies with $T$. In quantum mechanics, vibrational levels are separated by $\Delta E_{\mathrm{vib}}/\kB \approx 6000\,\text{K}$, while for light $\mathrm{H}_2$ the characteristic rotational temperature is $\Theta_{\mathrm{rot}} = \hbar^2/(2I\kB) \approx 85.4\,\text{K}$, giving a lowest rotational level spacing of $\Delta E_{0 \to 1}/\kB = 2\Theta_{\mathrm{rot}} \approx 171\,\text{K}$ (and $6\Theta_{\mathrm{rot}} \approx 512\,\text{K}$ for the $0 \to 2$ transition of para-$\mathrm{H}_2$). At $2000\,\text{K}$, rotations are fully active and vibration is roughly half-excited ($f_{\mathrm{eff}} \approx 6.06$); at $300\,\text{K}$, vibration is frozen out and rotation is almost fully active ($f_{\mathrm{eff}} \approx 4.88$); at $50\,\text{K}$, even rotation is mostly frozen out and $\mathrm{H}_2$ approaches the monatomic limit $f = 3$ ($\gamma = 5/3$). Because thermal excitation across discrete levels is governed by smooth Boltzmann factors $e^{-\Delta E/(\kB T)}$, each mode switches on gradually over a broad temperature range, yielding non-integer $f_{\mathrm{eff}}$.
+      - kind: reasoning
+        text: >-
+          (d) No. Deriving $C_P - C_V = nR$ from $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ uses two ideal-gas properties: first, $(\partial U/\partial V)_T = 0$ so $(\partial U/\partial T)_P = (\partial U/\partial T)_V = C_V$; second, $PV = nRT$ so $P(\partial V/\partial T)_P = nR$. Both fail for a van der Waals gas: intermolecular attractions give $(\partial U/\partial V)_T = a_m n^2/V^2 > 0$ (expanding at constant $P$ also costs internal potential energy), and the excluded volume $b$ plus attraction $a_m$ modify $(\partial V/\partial T)_P$.
+      - kind: limit
+        text: >-
+          As $T \to 0$ (while remaining a gas), all internal modes freeze out and $f_{\mathrm{eff}} \to 3$, pushing $\gamma \to 5/3 = 1.667$; as $T$ rises well above $\Delta E_{\mathrm{vib}}/\kB$ (before molecular dissociation), $f_{\mathrm{eff}} \to 7$ and $\gamma \to 9/7 = 1.286$. For the van der Waals gas in the dilute limit $V/n \to \infty$, both $(\partial U/\partial V)_T \to 0$ and $P(\partial V/\partial T)_P \to nR$, recovering Mayer's relation.
+      - kind: result
+        text: >-
+          (a) $C_P > C_V$ because constant-pressure heating also pays for expansion work, which is universally $R$ per mole per kelvin for any ideal gas. (b) $(C_{V,m}/R, C_{P,m}/R, \gamma) = (\tfrac32, \tfrac52, \tfrac53)$, $(\tfrac52, \tfrac72, \tfrac75)$, $(\tfrac72, \tfrac92, \tfrac97)$ for $f = 3, 5, 7$. (c) $f_{\mathrm{eff}} = 6.06, 4.88, 3.33$ at $2000, 300, 50\,\text{K}$ due to smooth quantum freeze-out of vibration and rotation. (d) No — both $(\partial U/\partial V)_T = 0$ and $PV = nRT$ fail for a van der Waals gas.
+
+  - id: W-6.1-03
+    level: basic
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      Quasistatic adiabatic expansion of neon and compression of nitrogen.
+      (a) A cylinder holds $n = 1.50\,\text{mol}$ of neon (monatomic ideal gas, $f = 3$, $\gamma = 5/3$) at $T_1 = 400\,\text{K}$ and $P_1 = 320\,\text{kPa}$. It expands quasistatically and adiabatically to $V_2 = 2.50\,V_1$. Compute $V_1$, $V_2$, $T_2$, $P_2$, and the work $\Won$ done on the gas.
+      (b) Separately, $n = 2.00\,\text{mol}$ of nitrogen (diatomic ideal gas at room temperature, $f = 5$, $\gamma = 7/5$) at $T_1 = 300\,\text{K}$ and $P_1 = 100\,\text{kPa}$ is compressed quasistatically and adiabatically until its pressure reaches $P_2 = 800\,\text{kPa}$. Using $T^\gamma P^{1 - \gamma} = \text{const}$, find $T_2$, the compression ratio $V_1/V_2$, and $\Won$.
+      (c) If neon had been compressed quasistatically and adiabatically from $300\,\text{K}$ across the same pressure ratio $P_2/P_1 = 8$, what final temperature would it reach? Explain both from the exponent $(\gamma - 1)/\gamma$ and physically why neon heats up more than nitrogen.
+    answer: >-
+      (a) $V_1 = 15.6\,\text{L}$, $V_2 = 39.0\,\text{L}$, $T_2 = 217.2\,\text{K}$, $P_2 = 69.5\,\text{kPa}$, $\Won = -3421\,\text{J}$. (b) $T_2 = 543.4\,\text{K}$, $V_1/V_2 = 4.42$, $\Won = +10.12\,\text{kJ}$. (c) Neon reaches $T_2 = 689.2\,\text{K}$ ($146\,\text{K}$ hotter than $\mathrm{N}_2$): $(\gamma - 1)/\gamma = 2/(f + 2)$ is larger for $f = 3$ ($2/5 = 0.400$) than for $f = 5$ ($2/7 = 0.286$) because neon has no rotational modes to absorb part of the compression work, so all incoming work goes into translational kinetic energy (temperature).
+    solution:
+      - kind: given
+        text: >-
+          $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$. (a) Neon: $n = 1.50\,\text{mol}$, $f = 3$, $\gamma = 5/3$, $T_1 = 400\,\text{K}$, $P_1 = 320\,\text{kPa}$, $V_2/V_1 = 2.50$. (b) Nitrogen: $n = 2.00\,\text{mol}$, $f = 5$, $\gamma = 7/5$, $T_1 = 300\,\text{K}$, $P_1 = 100\,\text{kPa}$, $P_2 = 800\,\text{kPa}$.
+      - kind: law
+        text: >-
+          Ideal gas law $PV = nRT$; quasistatic adiabatic invariants $PV^\gamma = \text{const}$, $TV^{\gamma - 1} = \text{const}$, and $T^\gamma P^{1 - \gamma} = \text{const}$; first law with $Q = 0$: $\Won = \Delta U = \tfrac{f}{2}nR(T_2 - T_1)$.
+      - kind: manipulation
+        text: >-
+          (a) From $TV^{\gamma - 1} = \text{const}$ and $PV^\gamma = \text{const}$: $T_2 = T_1(V_1/V_2)^{\gamma - 1}$ and $P_2 = P_1(V_1/V_2)^\gamma$. (b) Solving $T_2^\gamma P_2^{1 - \gamma} = T_1^\gamma P_1^{1 - \gamma}$ for $T_2$ gives $T_2 = T_1(P_2/P_1)^{(\gamma - 1)/\gamma}$. Notice $(\gamma - 1)/\gamma = \frac{2/f}{(f+2)/f} = \frac{2}{f + 2}$. From $P_1 V_1^\gamma = P_2 V_2^\gamma$, the compression ratio is $V_1/V_2 = (P_2/P_1)^{1/\gamma}$.
+      - kind: formula
+        text: >-
+          $T_2 = T_1\left(\dfrac{V_1}{V_2}\right)^{\gamma - 1} \qquad T_2 = T_1\left(\dfrac{P_2}{P_1}\right)^{(\gamma - 1)/\gamma} \qquad \dfrac{V_1}{V_2} = \left(\dfrac{P_2}{P_1}\right)^{1/\gamma} \qquad \Won = \dfrac{f}{2}nR(T_2 - T_1)$
+      - kind: substitution
+        text: >-
+          (a) $V_1 = nRT_1/P_1 = (1.50)(8.3145)(400)/(3.20 \times 10^5) = 0.01559\,\text{m}^3 = 15.59\,\text{L}$, so $V_2 = 2.50\,V_1 = 38.97\,\text{L}$. With $\gamma - 1 = 2/3$: $T_2 = 400 \times (2.50)^{-2/3} = 217.15\,\text{K}$; $P_2 = 320 \times (2.50)^{-5/3} = 69.49\,\text{kPa}$. Work: $\Won = \tfrac32(1.50)(8.3145)(217.15 - 400) = -3421\,\text{J}$ (check via $(P_2 V_2 - P_1 V_1)/(\gamma - 1) = \tfrac32(2708.3 - 4988.7) = -3421\,\text{J}$).
+          (b) For $\mathrm{N}_2$ ($f = 5$, $\gamma = 7/5$, $(\gamma - 1)/\gamma = 2/7$): $T_2 = 300 \times 8^{2/7} = 543.43\,\text{K}$; $V_1/V_2 = 8^{5/7} = 4.416$ (from $V_1 = 49.89\,\text{L}$ to $V_2 = 11.30\,\text{L}$); $\Won = \tfrac52(2.00)(8.3145)(543.43 - 300) = +10\,120\,\text{J} = +10.12\,\text{kJ}$.
+          (c) For neon ($f = 3$, $(\gamma - 1)/\gamma = 2/5 = 0.400$): $T_2 = 300 \times 8^{2/5} = 689.22\,\text{K}$.
+      - kind: reasoning
+        text: >-
+          (c) Because $(\gamma - 1)/\gamma = 2/(f + 2)$ strictly decreases with $f$, neon ($2/5$) heats up far more than nitrogen ($2/7$) for the same pressure boost. Physically, every joule of compression work done on neon must go into translational kinetic energy (which directly sets $T$), whereas nitrogen diverts $2/5$ of its internal-energy gain into spinning its molecules (rotational modes), leaving a smaller temperature rise.
+      - kind: limit
+        text: >-
+          If $V_2 \to V_1$ in (a) or $P_2 \to P_1$ in (b), $T_2 \to T_1$ and $\Won \to 0$. In (c), letting $f \to \infty$ sends $(\gamma - 1)/\gamma = 2/(f + 2) \to 0$, so $T_2 \to T_1$: an infinite internal-mode reservoir absorbs compression work without warming.
+      - kind: units
+        text: >-
+          $[nRT/P] = \text{J}/(\text{N}/\text{m}^2) = \text{m}^3$; $[nR\Delta T] = \text{J}$; pressure and volume ratios and $\gamma$ are dimensionless.
+      - kind: result
+        text: >-
+          (a) Neon: $V_1 = 15.6\,\text{L}$, $V_2 = 39.0\,\text{L}$, $T_2 = 217.2\,\text{K}$, $P_2 = 69.5\,\text{kPa}$, $\Won = -3421\,\text{J}$. (b) Nitrogen: $T_2 = 543.4\,\text{K}$, $V_1/V_2 = 4.42$, $\Won = +10.12\,\text{kJ}$. (c) Neon reaches $689.2\,\text{K}$ ($146\,\text{K}$ hotter than $\mathrm{N}_2$) because it has no rotational modes to share the compression work.
+
+  - id: W-6.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-4, OBJ-6.1-5]
+    prompt: >-
+      Free expansion versus isothermal expansion versus quasistatic adiabatic expansion. One mole of an ideal gas initially in equilibrium at $(V_1, P_1, T_1)$ doubles its volume to $2V_1$ by three different routes:
+      Route 1 — quasistatic isothermal expansion in contact with a reservoir at $T_1$;
+      Route 2 — quasistatic adiabatic expansion against a slowly lightened piston;
+      Route 3 — adiabatic free expansion into an evacuated chamber of volume $V_1$ inside rigid, insulated walls.
+      (a) Routes 1 and 3 start at the exact same state $(V_1, P_1, T_1)$ and end at the exact same equilibrium state $(2V_1, P_1/2, T_1)$, with $\Delta T = 0$ and $\Delta U = 0$. List every physical and thermodynamic way in which they nonetheless differ.
+      (b) Routes 2 and 3 are both strictly adiabatic ($Q = 0$). Explain why Route 2 cools and obeys $PV^\gamma = \text{const}$ while Route 3 does not cool and violates $PV^\gamma = \text{const}$, pinpointing the exact step in the derivation of $PV^\gamma = \text{const}$ that fails for Route 3.
+      (c) Diagnose and refute each of the following three student statements:
+      (i) "In free expansion the gas does not cool because the partition is removed too fast for the temperature to change."
+      (ii) "Because $T_2 = T_1$ in free expansion, the gas follows the isotherm $PV = \text{const}$, so the work is $\Won = -RT_1\ln 2$."
+      (iii) "A dashed curve connecting $(V_1, P_1)$ to $(2V_1, P_1/2)$ on the $P$–$V$ diagram shows the path of the free expansion."
+    answer: >-
+      (a) Route 1 is diathermal, quasistatic, and reversible, with $\Won = -RT_1\ln 2$, $Q = +RT_1\ln 2$, and a well-defined $P$–$V$ curve $PV = \text{const}$; Route 3 is adiabatic ($Q = 0$), non-quasistatic, and irreversible, with $\Won = 0$ and no $P$–$V$ curve between its endpoints. (b) Route 2 does work on the piston ($\Won < 0$) and pays for it from $U$, cooling the gas; Route 3 pushes against vacuum ($P_{\mathrm{ext}} = 0 \implies \Won = 0, \Delta U = 0 \implies \Delta T = 0$). The derivation of $PV^\gamma = \text{const}$ fails at its very first line $\dbar\Won = -P\,\mathrm{d}V$, which requires $P_{\mathrm{ext}} = P$ (quasistatic equilibrium). (c) (i) Speed is not the reason: a fast expansion against a piston still cools; $\Delta T = 0$ follows from $Q = \Won = 0 \implies \Delta U = 0$ plus $U = U(T)$. (ii) Only the endpoints share $T_1$; $P_{\mathrm{ext}} = 0$ gives $\Won = 0$, not $-\int P\,\mathrm{d}V$. (iii) The $P$–$V$ plane contains equilibrium states only; during the turbulent rush the gas has no single $P$ or $T$, so no curve exists between the two dots.
+    solution:
+      - kind: law
+        text: >-
+          First law $\Delta U = Q + \Won$ with general boundary work $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V$. The substitution $P_{\mathrm{ext}} = P = N\kB T/V$ is valid only for a quasistatic process passing through equilibrium states.
+      - kind: reasoning
+        text: >-
+          (a) Although Routes 1 and 3 share identical starting and ending equilibrium states — and therefore identical changes in every state function ($\Delta U = 0, \Delta T = 0, \Delta P = -P_1/2$) — they differ in every path and process property: (1) thermal boundary: Route 1 is in contact with a $T_1$ reservoir ($Q = +RT_1\ln 2 > 0$), whereas Route 3 is thermally insulated ($Q = 0$); (2) work: Route 1 delivers mechanical work to the surroundings ($\Won = -RT_1\ln 2 < 0$), whereas Route 3 pushes against vacuum ($\Won = 0$); (3) intermediate states: Route 1 stays in equilibrium along $PV = RT_1$ at every instant, whereas Route 3 passes through turbulent non-equilibrium states with no defined $P$ or $T$; (4) reversibility: Route 1 is reversible (recompressing isothermally restores both gas and surroundings), whereas Route 3 is irreversible (recompressing leaves $+RT_1\ln 2$ of work degraded into reservoir heat).
+      - kind: reasoning
+        text: >-
+          (b) Both Routes 2 and 3 have $Q = 0$, so $\Delta U = \Won$ in both. In Route 2 the gas pushes back a loaded piston ($P_{\mathrm{ext}} = P > 0$), doing negative work on itself ($\Won < 0$), so $\Delta U < 0$ and the gas cools ($T_2 = 2^{1 - \gamma}T_1 < T_1$). In Route 3 the gas expands into vacuum ($P_{\mathrm{ext}} = 0$), doing zero work ($\Won = 0$), so $\Delta U = 0$; since $U = \tfrac{f}{2}RT$ for an ideal gas, $\Delta T = 0$. The derivation of $PV^\gamma = \text{const}$ begins by replacing $\dbar\Won = -P_{\mathrm{ext}}\,\mathrm{d}V$ with $-P\,\mathrm{d}V$ (and using $PV = RT$ to eliminate $\mathrm{d}T$); in free expansion $P_{\mathrm{ext}} = 0$ while the gas has no uniform equilibrium pressure $P$ at all, so the derivation breaks at its very first step.
+      - kind: reasoning
+        text: >-
+          (c) (i) False: fastness does not prevent cooling — a rapid adiabatic expansion against a constant external pressure $P_{\mathrm{ext}} > 0$ cools the gas substantially. Free expansion keeps $T$ constant solely because no energy leaves through either channel ($Q = 0$ and $\Won = 0 \implies \Delta U = 0$) and an ideal gas's $U$ depends on $T$ alone. (ii) False: having $T_2 = T_1$ at the two endpoints does not mean the gas followed the isotherm $PV = RT_1$ in between, nor can you compute work as $-\int P\,\mathrm{d}V$ when $P_{\mathrm{ext}} = 0 \ne P$. The honest work is $\Won = -\int P_{\mathrm{ext}}\,\mathrm{d}V = 0$. (iii) False: every point in the $P$–$V$ plane represents a homogeneous equilibrium state. While the gas rushes into the evacuated half, density and pressure vary wildly across the box and no single $(P, V)$ pair exists; the honest diagram shows two isolated equilibrium dots with nothing drawn between them.
+      - kind: limit
+        text: >-
+          Consider an irreversible adiabatic expansion against a fixed external load $P_{\mathrm{ext}}$ to a rigid stop at $2V_1$: as $P_{\mathrm{ext}} \to 0$, $\Won = -P_{\mathrm{ext}} V_1 \to 0$ and $T_2 = T_1 - P_{\mathrm{ext}} V_1/C_V \to T_1$, smoothly recovering Route 3 — confirming that it is the vanishing external pressure, not speed, that eliminates cooling.
+      - kind: result
+        text: >-
+          (a) Routes 1 and 3 differ in heat ($+RT_1\ln 2$ vs $0$), work ($-RT_1\ln 2$ vs $0$), intermediate equilibrium states (curve vs none), and reversibility (reversible vs irreversible). (b) Route 3 is exempt from $PV^\gamma = \text{const}$ because $P_{\mathrm{ext}} = 0 \ne P$ breaks $\dbar\Won = -P\,\mathrm{d}V$ at line one. (c) Free expansion holds $T$ constant because $Q = \Won = 0$ (not speed), does $\Won = 0$ (not $-RT_1\ln 2$), and has no curve in the $P$–$V$ plane.
+
+  - id: W-6.1-05
+    level: mid
+    objectives: [OBJ-6.1-1, OBJ-6.1-3]
+    prompt: >-
+      Comparing isochoric, isobaric, and isothermal routes — and accounting for every joule of heat. Two moles ($n = 2.00\,\text{mol}$) of a diatomic ideal gas ($f = 5$, $\gamma = 7/5$) start in equilibrium at $T_1 = 300\,\text{K}$ and $V_1 = 20.0\,\text{L}$. Three separate quasistatic processes each begin from this exact same starting state:
+      Process A: isochoric heating to $T_2 = 600\,\text{K}$;
+      Process B: isobaric expansion to $V_2 = 40.0\,\text{L}$;
+      Process C: isothermal expansion to $V_2 = 40.0\,\text{L}$.
+      (a) Compute the initial pressure $P_1$, and for each of A, B, and C find the final state $(P_2, V_2, T_2)$ as well as $\Won$, $\Delta U$, and $Q$ in kilojoules.
+      (b) Without redoing the arithmetic, state which process has $\Won = 0$, which has $Q = -\Won$, and why Processes A and B have the exact same $\Delta U$ despite having different final volumes and pressures.
+      (c) Between the exact same volumes $20.0\,\text{L}$ and $40.0\,\text{L}$, the isobaric expansion (B) absorbs roughly $5.05$ times as much heat as the isothermal expansion (C), yet delivers only $1/\ln 2 \approx 1.44$ times as much work. Account both symbolically (in terms of $nRT_1$ and $f$) and numerically (in kilojoules) for the entire heat difference $Q_B - Q_C$, splitting it cleanly between the extra work channel and the internal-energy channel.
+    answer: >-
+      (a) $P_1 = 249.4\,\text{kPa}$. A (isochoric): $(498.9\,\text{kPa}, 20.0\,\text{L}, 600\,\text{K})$, $\Won = 0$, $\Delta U = +12.47\,\text{kJ}$, $Q = +12.47\,\text{kJ}$. B (isobaric): $(249.4\,\text{kPa}, 40.0\,\text{L}, 600\,\text{K})$, $\Won = -4.99\,\text{kJ}$, $\Delta U = +12.47\,\text{kJ}$, $Q = +17.46\,\text{kJ}$. C (isothermal): $(124.7\,\text{kPa}, 40.0\,\text{L}, 300\,\text{K})$, $\Won = -3.46\,\text{kJ}$, $\Delta U = 0$, $Q = +3.46\,\text{kJ}$. (b) A has $\Won = 0$ (fixed $V$); C has $Q = -\Won$ ($\Delta U = 0$); A and B share $\Delta U$ because both go from $300\,\text{K}$ to $600\,\text{K}$ and $U = U(T)$. (c) $Q_B - Q_C = \big[\tfrac{f}{2} + (1 - \ln 2)\big]nRT_1 = 14.00\,\text{kJ}$, of which $12.47\,\text{kJ}$ ($89.1\%$) raised internal energy ($\Delta U_B$) and only $1.53\,\text{kJ}$ ($10.9\%$) paid for the extra expansion work ($|\Won^{(B)}| - |\Won^{(C)}|$).
+    solution:
+      - kind: given
+        text: >-
+          $n = 2.00\,\text{mol}$, $f = 5$ ($C_V = \tfrac52 nR$, $C_P = \tfrac72 nR$), $T_1 = 300\,\text{K}$, $V_1 = 0.0200\,\text{m}^3$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, so $nRT_1 = (2.00)(8.3145)(300) = 4988.7\,\text{J} = 4.9887\,\text{kJ}$.
+      - kind: law
+        text: >-
+          Ideal gas $PV = nRT$; ideal-gas internal energy $\Delta U = C_V\Delta T = \tfrac{f}{2}nR\Delta T$; first law $Q = \Delta U - \Won$; quasistatic works $\Won^{\mathrm{chor}} = 0$, $\Won^{\mathrm{bar}} = -P_1(V_2 - V_1)$, $\Won^{\mathrm{iso}} = -nRT_1\ln(V_2/V_1)$.
+      - kind: manipulation
+        text: >-
+          For doubling volume ($V_2 = 2V_1$) or doubling temperature ($T_2 = 2T_1$):
+          Process A (isochoric to $2T_1$): $P_2 = 2P_1$, $\Won^{(A)} = 0$, $\Delta U_A = Q_A = \tfrac{f}{2}nRT_1$.
+          Process B (isobaric to $2V_1$): $T_2 = (V_2/V_1)T_1 = 2T_1$, $\Won^{(B)} = -P_1 V_1 = -nRT_1$, $\Delta U_B = \tfrac{f}{2}nRT_1$, $Q_B = C_P T_1 = \tfrac{f + 2}{2}nRT_1$.
+          Process C (isothermal to $2V_1$): $P_2 = P_1/2$, $T_2 = T_1$, $\Delta U_C = 0$, $\Won^{(C)} = -nRT_1\ln 2$, $Q_C = +nRT_1\ln 2$.
+          Comparing B and C: $Q_B/Q_C = \frac{f + 2}{2\ln 2}$ and $|\Won^{(B)}|/|\Won^{(C)}| = \frac{1}{\ln 2}$. Taking the difference $Q_B - Q_C = (\Delta U_B - \Delta U_C) + (|\Won^{(B)}| - |\Won^{(C)}|) = \tfrac{f}{2}nRT_1 + (1 - \ln 2)nRT_1$.
+      - kind: formula
+        text: >-
+          $Q_B - Q_C = \underbrace{\dfrac{f}{2}nRT_1}_{\Delta U_B - \Delta U_C} + \underbrace{(1 - \ln 2)nRT_1}_{|\Won^{(B)}| - |\Won^{(C)}|} \qquad \dfrac{Q_B}{Q_C} = \dfrac{f + 2}{2\ln 2}$
+      - kind: substitution
+        text: >-
+          (a) $P_1 = nRT_1/V_1 = 4988.7/0.0200 = 2.4943 \times 10^5\,\text{Pa} = 249.4\,\text{kPa}$.
+          Process A: $P_2 = 498.9\,\text{kPa}$, $V_2 = 20.0\,\text{L}$, $T_2 = 600\,\text{K}$; $\Won^{(A)} = 0$, $\Delta U_A = 2.5(4.9887) = +12.47\,\text{kJ}$, $Q_A = +12.47\,\text{kJ}$.
+          Process B: $P_2 = 249.4\,\text{kPa}$, $V_2 = 40.0\,\text{L}$, $T_2 = 600\,\text{K}$; $\Won^{(B)} = -4.989\,\text{kJ}$, $\Delta U_B = +12.47\,\text{kJ}$, $Q_B = 3.5(4.9887) = +17.46\,\text{kJ}$ (check: $12.47 - (-4.99) = 17.46\,\text{kJ}$).
+          Process C: $P_2 = 124.7\,\text{kPa}$, $V_2 = 40.0\,\text{L}$, $T_2 = 300\,\text{K}$; $\Won^{(C)} = -4.9887\ln 2 = -3.458\,\text{kJ}$, $\Delta U_C = 0$, $Q_C = +3.458\,\text{kJ}$.
+          (c) Ratios: $Q_B/Q_C = 7/(2\ln 2) = 5.049$; $|\Won^{(B)}|/|\Won^{(C)}| = 1/\ln 2 = 1.443$. Difference: $Q_B - Q_C = 17.460 - 3.458 = 14.00\,\text{kJ}$, composed of $\Delta U_B = 12.47\,\text{kJ}$ ($89.1\%$) and $|\Won^{(B)}| - |\Won^{(C)}| = 4.989 - 3.458 = 1.531\,\text{kJ}$ ($10.9\%$).
+      - kind: reasoning
+        text: >-
+          (b) Process A keeps the piston locked ($\mathrm{d}V = 0$), so $\Won = 0$; Process C holds $T$ fixed ($\Delta U = 0$), so $Q = -\Won$; Processes A and B both start at $300\,\text{K}$ and finish at $600\,\text{K}$, and since $U(T)$ is a state function of $T$ alone for an ideal gas, both have the exact same $\Delta U = C_V(300\,\text{K})$. (c) Nearly $90\%$ of the extra heat absorbed by the isobar went into doubling the gas's temperature (storing thermal energy in its $5$ molecular degrees of freedom), while only $1.53\,\text{kJ}$ went into pushing the piston at higher constant pressure instead of falling isothermal pressure.
+      - kind: limit
+        text: >-
+          For a monatomic gas ($f = 3$), $Q_B/Q_C = 5/(2\ln 2) = 3.607$ (roughly $3.6\times$, as in ThermoLab Problem 1), and the internal-energy share of $Q_B - Q_C$ drops from $89.1\%$ to $1.5/(1.5 + 1 - \ln 2) = 83.0\%$. If instead we replace volume doubling with an infinitesimal expansion $V_2/V_1 = 1 + \epsilon$, then $|\Won^{(B)}| - |\Won^{(C)}| = O(\epsilon^2)$ while $\Delta U_B = \tfrac{f}{2}nRT_1\,\epsilon = O(\epsilon)$, so $100\%$ of the leading heat difference goes into internal energy.
+      - kind: units
+        text: >-
+          $[nRT_1] = \text{J}$, $[nRT_1/V_1] = \text{Pa}$; $Q_B/Q_C$ and $|\Won^{(B)}|/|\Won^{(C)}|$ are dimensionless.
+      - kind: result
+        text: >-
+          (a) $P_1 = 249.4\,\text{kPa}$; A: $(0, +12.47, +12.47)\,\text{kJ}$; B: $(-4.99, +12.47, +17.46)\,\text{kJ}$; C: $(-3.46, 0, +3.46)\,\text{kJ}$ for $(\Won, \Delta U, Q)$. (b) A has $\Won = 0$, C has $Q = -\Won$, and A & B share $\Delta U$ via $T_2 = 600\,\text{K}$. (c) Of $Q_B - Q_C = 14.00\,\text{kJ}$, $12.47\,\text{kJ}$ ($89.1\%$) raised internal energy and $1.53\,\text{kJ}$ ($10.9\%$) did extra expansion work.
+
+  - id: W-6.1-06
+    level: mid
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      Deriving the adiabat, proving it is steeper than the isotherm, and comparing degrees of freedom.
+      (a) Starting from $\mathrm{d}U = \dbar Q + \dbar\Won$ with $\dbar Q = 0$, $U = \tfrac{f}{2}N\kB T$, and $PV = N\kB T$, derive $PV^\gamma = \text{const}$ (where $\gamma = (f + 2)/f$), and show it can be rewritten as $TV^{\gamma - 1} = \text{const}$ and $T^\gamma P^{1 - \gamma} = \text{const}$. Identify the exact line where the quasistatic assumption enters and explain what breaks without it.
+      (b) Through any common point $(V_0, P_0)$ in the $P$–$V$ plane, prove that the slope of the quasistatic adiabat is steeper than the slope of the isotherm by the exact factor $\gamma$:
+      $\left(\dfrac{\partial P}{\partial V}\right)_{\mathrm{ad}} = \gamma\left(\dfrac{\partial P}{\partial V}\right)_T = -\gamma\dfrac{P_0}{V_0}$.
+      (c) An ideal gas at $T_1 = 300\,\text{K}$ doubles its volume quasistatically and adiabatically ($V_2 = 2V_1$). Compute $T_2$ and the percentage temperature drop for $f = 3$ (monatomic), $f = 5$ (diatomic at $300\,\text{K}$), and $f = 6$ (nonlinear triatomic). Explain physically why adding degrees of freedom flattens the adiabat toward the isotherm, and find the mathematical limit as $f \to \infty$.
+    answer: >-
+      (a) Setting $C_V\,\mathrm{d}T = -P\,\mathrm{d}V$ (which requires quasistatic $P_{\mathrm{ext}} = P$) and eliminating $\mathrm{d}T = (P\,\mathrm{d}V + V\,\mathrm{d}P)/(N\kB)$ yields $\mathrm{d}P/P + \gamma\,\mathrm{d}V/V = 0 \implies PV^\gamma = \text{const}$, and substituting $P = N\kB T/V$ or $V = N\kB T/P$ gives $TV^{\gamma - 1} = \text{const}$ and $T^\gamma P^{1 - \gamma} = \text{const}$. (b) Differentiating $PV = \text{const}$ gives $(\partial P/\partial V)_T = -P_0/V_0$, while $PV^\gamma = \text{const}$ gives $(\partial P/\partial V)_{\mathrm{ad}} = -\gamma P_0/V_0 = \gamma(\partial P/\partial V)_T$, strictly steeper since $\gamma > 1$. (c) $f = 3$: $189.0\,\text{K}$ ($37.0\%$ drop); $f = 5$: $227.4\,\text{K}$ ($24.2\%$ drop); $f = 6$: $238.1\,\text{K}$ ($20.6\%$ drop). More internal modes provide a larger internal energy reservoir $C_V = \tfrac{f}{2}N\kB$ per kelvin, so paying the expansion work lowers $T$ less; as $f \to \infty$, $\gamma \to 1$ and the adiabat coincides with the isotherm.
+    solution:
+      - kind: law
+        text: >-
+          First law $\mathrm{d}U = \dbar Q + \dbar\Won$; ideal gas $PV = N\kB T$, $U = C_V T = \tfrac{f}{2}N\kB T$, $C_P = C_V + N\kB$, $\gamma = C_P/C_V = 1 + 2/f$, so $C_V = N\kB/(\gamma - 1)$.
+      - kind: manipulation
+        text: >-
+          (a) Set $\dbar Q = 0$ (adiabatic) and $\dbar\Won = -P\,\mathrm{d}V$ (quasistatic: $P_{\mathrm{ext}} = P$, the gas has a single well-defined pressure; without this, $P$ does not exist during the process and the derivation stops here). Then $C_V\,\mathrm{d}T = -P\,\mathrm{d}V$. Differentiate $PV = N\kB T$ to get $N\kB\,\mathrm{d}T = P\,\mathrm{d}V + V\,\mathrm{d}P$, and substitute $\mathrm{d}T$ with $C_V/(N\kB) = 1/(\gamma - 1)$:
+          $\frac{P\,\mathrm{d}V + V\,\mathrm{d}P}{\gamma - 1} = -P\,\mathrm{d}V \implies V\,\mathrm{d}P + \gamma P\,\mathrm{d}V = 0 \implies \frac{\mathrm{d}P}{P} + \gamma\frac{\mathrm{d}V}{V} = 0$.
+          Integrating with constant $\gamma$ gives $\ln P + \gamma\ln V = \text{const}$, i.e. $PV^\gamma = \text{const}$. Substituting $P = N\kB T/V$ gives $T V^{\gamma - 1} = \text{const}$; substituting $V = N\kB T/P$ gives $P(N\kB T/P)^\gamma = \text{const} \implies T^\gamma P^{1 - \gamma} = \text{const}$.
+      - kind: manipulation
+        text: >-
+          (b) Along an isotherm through $(V_0, P_0)$, $PV = P_0 V_0$, so differentiating with respect to $V$ gives $P\,\mathrm{d}V + V\,\mathrm{d}P = 0 \implies (\partial P/\partial V)_T = -P_0/V_0$. Along a quasistatic adiabat through $(V_0, P_0)$, $PV^\gamma = P_0 V_0^\gamma$, so $V^\gamma\,\mathrm{d}P + \gamma P V^{\gamma - 1}\,\mathrm{d}V = 0 \implies (\partial P/\partial V)_{\mathrm{ad}} = -\gamma P_0/V_0 = \gamma(\partial P/\partial V)_T$. Since $f > 0$ implies $\gamma = 1 + 2/f > 1$, the adiabatic slope has strictly larger magnitude than the isothermal slope at every point $(V_0, P_0)$.
+      - kind: formula
+        text: >-
+          $P V^{\gamma} = \text{const} \qquad \left(\dfrac{\partial P}{\partial V}\right)_{\mathrm{ad}} = \gamma\left(\dfrac{\partial P}{\partial V}\right)_T = -\gamma\dfrac{P_0}{V_0} \qquad \dfrac{T_2}{T_1} = \left(\dfrac{V_1}{V_2}\right)^{2/f}$
+      - kind: substitution
+        text: >-
+          (c) With $T_1 = 300\,\text{K}$ and $V_2/V_1 = 2$, $T_2 = 300 \times 2^{-2/f}$:
+          $f = 3$ ($\gamma = 5/3$): $T_2 = 300 \times 2^{-2/3} = 188.99\,\text{K}$, fractional drop $(300 - 188.99)/300 = 37.0\%$.
+          $f = 5$ ($\gamma = 7/5$): $T_2 = 300 \times 2^{-2/5} = 227.36\,\text{K}$, fractional drop $24.2\%$.
+          $f = 6$ ($\gamma = 4/3$): $T_2 = 300 \times 2^{-1/3} = 238.11\,\text{K}$, fractional drop $20.6\%$.
+      - kind: reasoning
+        text: >-
+          (c) Physically, an expanding adiabat cools because the gas pays for expansion work out of its internal energy $U = \tfrac{f}{2}N\kB T$. A molecule with more active degrees of freedom stores more internal energy per kelvin (larger $C_V = \tfrac{f}{2}N\kB$), so surrendering a given amount of work requires a smaller drop in temperature $\Delta T = \Won/C_V$. Because $T$ falls less, $P = N\kB T/V$ also falls less steeply, flattening the adiabat toward the isotherm.
+      - kind: limit
+        text: >-
+          As $f \to \infty$, $\gamma = 1 + 2/f \to 1$, $T_2 = T_1 (V_1/V_2)^{2/f} \to T_1$, and $(\partial P/\partial V)_{\mathrm{ad}} \to (\partial P/\partial V)_T$: the internal degrees of freedom act like an infinite built-in heat reservoir, making an adiabatic expansion isothermal!
+      - kind: result
+        text: >-
+          (a) $PV^\gamma$, $TV^{\gamma - 1}$, and $T^\gamma P^{1 - \gamma}$ are constant; quasistatic $P_{\mathrm{ext}} = P$ enters at $\dbar\Won = -P\,\mathrm{d}V$. (b) $(\partial P/\partial V)_{\mathrm{ad}} = \gamma(\partial P/\partial V)_T = -\gamma P_0/V_0$, steeper by $\gamma > 1$. (c) Doubling $V$ from $300\,\text{K}$ gives $189.0\,\text{K}$ ($f = 3$), $227.4\,\text{K}$ ($f = 5$), and $238.1\,\text{K}$ ($f = 6$); as $f \to \infty$, $\gamma \to 1$ and the adiabat flattens onto the isotherm.
+
+  - id: W-6.1-07
+    level: mid
+    objectives: [OBJ-6.1-4]
+    prompt: >-
+      Irreversible adiabatic motion against a constant load — and the hard compression floor. An insulated cylinder ($Q = 0$) holds an ideal gas with $f$ active degrees of freedom in initial equilibrium $(P_1, V_1, T_1)$. The piston is released against a constant external pressure $P_{\mathrm{ext}} > 0$ and comes to rest in mechanical equilibrium at $P_2 = P_{\mathrm{ext}}$.
+      (a) Using $\Delta U = \Won = -P_{\mathrm{ext}}(V_2 - V_1)$ and the ideal-gas law, derive:
+      $T_2 = \dfrac{C_V T_1 + P_{\mathrm{ext}} V_1}{C_P}$ and $\dfrac{V_2}{V_1} = \dfrac{f(P_1/P_{\mathrm{ext}}) + 2}{f + 2}$.
+      Invert the volume ratio to express $P_{\mathrm{ext}}/P_1$ in terms of $r = V_2/V_1$ and $f$.
+      (b) Take $n = 1.50\,\text{mol}$ of argon ($f = 3$, $\gamma = 5/3$) at $T_1 = 350\,\text{K}$ and $V_1 = 12.0\,\text{L}$. Find the constant external pressure $P_{\mathrm{ext}}$ that brings the gas to rest at $V_2 = 30.0\,\text{L}$ ($r = 2.50$), the final temperature $T_2$, and $\Won$. Compare $T_2$ and $|\Won|$ with a quasistatic adiabatic expansion from the same start to $30.0\,\text{L}$.
+      (c) Now consider a single sudden adiabatic compression ($P_{\mathrm{ext}} > P_1$). Show from your formula for $V_2/V_1$ that no matter how massive the weight dropped onto the piston ($P_{\mathrm{ext}}/P_1 \to \infty$), a single sudden compression can never shrink the gas below the hard floor $V_2/V_1 \to 2/(f + 2)$ ($2/5 = 0.400$ for a monatomic gas, $2/7 = 0.286$ for a diatomic gas). Explain physically why this floor exists, and find how $T_2$ and $\Won$ behave as $P_{\mathrm{ext}} \to \infty$.
+    answer: >-
+      (a) $T_2 = (C_V T_1 + P_{\mathrm{ext}} V_1)/C_P$, $V_2/V_1 = [f(P_1/P_{\mathrm{ext}}) + 2]/(f + 2)$, and $P_{\mathrm{ext}}/P_1 = f/[r(f + 2) - 2]$. (b) $P_1 = 363.8\,\text{kPa}$, $P_{\mathrm{ext}} = \tfrac27 P_1 = 103.9\,\text{kPa}$, $T_2 = 250.0\,\text{K}$, $\Won = -1871\,\text{J}$ (against quasistatic $T_{\mathrm{ad}} = 190.0\,\text{K}$ and $\Won^{\mathrm{ad}} = -2993\,\text{J}$: the sudden route forfeits $1122\,\text{J}$ of work and ends $60.0\,\text{K}$ warmer). (c) As $P_{\mathrm{ext}}/P_1 \to \infty$, $V_2/V_1 \to 2/(f + 2)$ ($0.400$ for $f = 3$, $0.286$ for $f = 5$): every boost in $P_{\mathrm{ext}}$ dumps linearly proportional work $\Won \approx \tfrac{f}{f + 2}P_{\mathrm{ext}} V_1$ into internal energy, raising $T_2 \approx \tfrac{2}{f + 2}(P_{\mathrm{ext}}/P_1)T_1$ linearly with $P_{\mathrm{ext}}$ so the gas pushes back just as hard as the load!
+    solution:
+      - kind: given
+        text: >-
+          $Q = 0$, ideal gas with $C_V = \tfrac{f}{2}N\kB$ and $C_P = \tfrac{f + 2}{2}N\kB$, constant external pressure $P_{\mathrm{ext}} > 0$, final mechanical equilibrium $P_2 = P_{\mathrm{ext}}$. Part (b): $n = 1.50\,\text{mol}$, $f = 3$, $T_1 = 350\,\text{K}$, $V_1 = 0.0120\,\text{m}^3$, $V_2 = 0.0300\,\text{m}^3$ ($r = 2.50$).
+      - kind: law
+        text: >-
+          First law with $Q = 0$: $\Delta U = C_V(T_2 - T_1) = \Won = -P_{\mathrm{ext}}(V_2 - V_1)$; ideal gas equation of state $P_1 V_1 = N\kB T_1$ and $P_{\mathrm{ext}} V_2 = N\kB T_2$.
+      - kind: manipulation
+        text: >-
+          (a) Substitute $P_{\mathrm{ext}} V_2 = N\kB T_2$ into $C_V(T_2 - T_1) = -P_{\mathrm{ext}} V_2 + P_{\mathrm{ext}} V_1$:
+          $C_V T_2 + N\kB T_2 = C_V T_1 + P_{\mathrm{ext}} V_1$.
+          Since $C_V + N\kB = C_P$, dividing by $C_P$ gives $T_2 = (C_V T_1 + P_{\mathrm{ext}} V_1)/C_P$.
+          Now divide $V_2 = N\kB T_2/P_{\mathrm{ext}}$ by $V_1 = N\kB T_1/P_1$:
+          $\frac{V_2}{V_1} = \frac{P_1}{P_{\mathrm{ext}}}\frac{T_2}{T_1} = \frac{P_1}{P_{\mathrm{ext}}}\,\frac{C_V + P_{\mathrm{ext}} V_1/T_1}{C_P} = \frac{P_1}{P_{\mathrm{ext}}}\,\frac{\tfrac{f}{2} + P_{\mathrm{ext}}/P_1}{\tfrac{f + 2}{2}} = \frac{f(P_1/P_{\mathrm{ext}}) + 2}{f + 2}$.
+          Setting $r = V_2/V_1$ and solving for $P_{\mathrm{ext}}/P_1$ yields $r(f + 2) - 2 = f(P_1/P_{\mathrm{ext}}) \implies P_{\mathrm{ext}}/P_1 = \frac{f}{r(f + 2) - 2}$ (requiring $r > 2/(f + 2)$ for positive $P_{\mathrm{ext}}$!).
+      - kind: formula
+        text: >-
+          $T_2 = \dfrac{C_V T_1 + P_{\mathrm{ext}} V_1}{C_P} \qquad \dfrac{V_2}{V_1} = \dfrac{f(P_1/P_{\mathrm{ext}}) + 2}{f + 2} \qquad \dfrac{P_{\mathrm{ext}}}{P_1} = \dfrac{f}{r(f + 2) - 2}$
+      - kind: substitution
+        text: >-
+          (b) Initial pressure: $P_1 = nRT_1/V_1 = (1.50)(8.3145)(350)/0.0120 = 363.76\,\text{kPa}$. For $f = 3$ and $r = 2.50$: $P_{\mathrm{ext}}/P_1 = 3 / (2.50 \times 5 - 2) = 3/10.5 = 2/7 = 0.2857$, so $P_{\mathrm{ext}} = 103.93\,\text{kPa}$. Final temperature: $T_2 = \frac{3 + 2(2/7)}{5}T_1 = \frac{5}{7}(350\,\text{K}) = 250.0\,\text{K}$. Work: $\Won = -P_{\mathrm{ext}}(V_2 - V_1) = -(103.93 \times 10^3)(0.0180) = -1870.8\,\text{J}$ (check: $C_V(T_2 - T_1) = \tfrac32(1.50)(8.3145)(-100) = -1870.8\,\text{J}$). Along a quasistatic adiabat to $30.0\,\text{L}$: $T_{\mathrm{ad}} = 350 \times (2.50)^{-2/3} = 190.0\,\text{K}$, $\Won^{\mathrm{ad}} = \tfrac32(1.50)(8.3145)(190.01 - 350) = -2993.0\,\text{J}$. The sudden expansion delivers $1122\,\text{J}$ less work and ends $60.0\,\text{K}$ hotter.
+      - kind: limit
+        text: >-
+          (c) In $V_2/V_1 = [f(P_1/P_{\mathrm{ext}}) + 2]/(f + 2)$, send $P_{\mathrm{ext}}/P_1 \to \infty$: the first term vanishes, leaving the strict lower bound $V_2/V_1 \to 2/(f + 2)$ — namely $2/5 = 0.400$ for a monatomic gas ($f = 3$) and $2/7 = 0.286$ for a diatomic gas ($f = 5$). Equivalently, the denominator $r(f + 2) - 2$ in $P_{\mathrm{ext}}/P_1$ hits zero at $r = 2/(f + 2)$, so no finite constant load can ever compress the gas past that ratio in one shot! Meanwhile $T_2 = \frac{f + 2(P_{\mathrm{ext}}/P_1)}{f + 2}T_1 \sim \frac{2}{f + 2}\frac{P_{\mathrm{ext}}}{P_1}T_1 \to \infty$ and $\Won = P_{\mathrm{ext}}(V_1 - V_2) \sim \frac{f}{f + 2}P_{\mathrm{ext}} V_1 \to \infty$. Physically, slamming a heavier weight injects work proportional to $P_{\mathrm{ext}}$, which heats the insulated gas proportionally to $P_{\mathrm{ext}}$, inflating its internal pressure $P_2 \propto T_2/V_2$ at the exact same rate — so the two factors of $P_{\mathrm{ext}}$ cancel in $V_2 = N\kB T_2/P_{\mathrm{ext}}$! By contrast, a quasistatic compression avoids that shock heating and can reach arbitrarily small $V_2$ (with $P_2 \propto V_2^{-\gamma}$), as can a multi-step compression staircase.
+      - kind: units
+        text: >-
+          $[P_{\mathrm{ext}} V_1 / C_P] = \text{J}/(\text{J/K}) = \text{K}$; $f$, $r$, and $P_{\mathrm{ext}}/P_1$ are dimensionless.
+      - kind: result
+        text: >-
+          (a) $T_2 = (C_V T_1 + P_{\mathrm{ext}} V_1)/C_P$, $V_2/V_1 = [f(P_1/P_{\mathrm{ext}}) + 2]/(f + 2)$, $P_{\mathrm{ext}}/P_1 = f/[r(f + 2) - 2]$. (b) $P_{\mathrm{ext}} = 103.9\,\text{kPa}$, $T_2 = 250.0\,\text{K}$, $\Won = -1871\,\text{J}$ (vs quasistatic $190.0\,\text{K}$ and $-2993\,\text{J}$). (c) A single sudden adiabatic compression has a hard volume floor $V_2/V_1 > 2/(f + 2)$ ($0.400$ monatomic, $0.286$ diatomic) because shock heating raises $T_2 \propto P_{\mathrm{ext}}$ as fast as the load increases.
+
+  - id: W-6.1-08
+    level: bagrut
+    objectives: [OBJ-6.1-2, OBJ-6.1-3]
+    prompt: >-
+      The speed of sound: Newton's isothermal error and Laplace's adiabatic correction. A longitudinal acoustic wave in a fluid of mass density $\rho$ propagates at speed $c = \sqrt{B/\rho}$, where the bulk modulus is $B \equiv -V(\partial P/\partial V)$ evaluated along the thermodynamic process followed by each fluid element.
+      (a) For an ideal gas, compute both the isothermal bulk modulus $B_T = -V(\partial P/\partial V)_T$ (assumed by Newton in 1687) and the quasistatic adiabatic bulk modulus $B_S = -V(\partial P/\partial V)_{\mathrm{ad}}$ (introduced by Laplace in 1816). Show that $B_T = P$ and $B_S = \gamma P$.
+      (b) Using $\rho = P M/(RT)$, where $M$ is the molar mass, derive $c_{\mathrm{ad}} = \sqrt{\gamma R T / M}$ and $c_{\mathrm{iso}} = \sqrt{R T / M}$. Show that $c_{\mathrm{ad}}$ is independent of pressure at fixed temperature and proportional to $\sqrt{T}$.
+      (c) Evaluate $c_{\mathrm{ad}}$ and $c_{\mathrm{iso}}$ for dry air at $T = 300.0\,\text{K}$ ($M = 28.97\,\text{g/mol}$, $\gamma = 1.40$). Compare $c_{\mathrm{ad}}$ with the molecular RMS speed $v_{\mathrm{rms}} = \sqrt{3RT/M}$, showing generally that $c_{\mathrm{ad}}/v_{\mathrm{rms}} = \sqrt{\gamma/3} < 1$, and evaluate this ratio for dry air and for helium ($\gamma = 5/3$).
+      (d) Explain physically why sound waves at audible frequencies are adiabatic rather than isothermal by comparing the thermal diffusion length $\ell_{\mathrm{th}} \sim \sqrt{D_{\mathrm{th}}/f_{\mathrm{ac}}}$ with the acoustic wavelength $\lambda = c_{\mathrm{ad}}/f_{\mathrm{ac}}$ at $f_{\mathrm{ac}} = 1.0\,\text{kHz}$ in air (thermal diffusivity $D_{\mathrm{th}} \approx 2.2 \times 10^{-5}\,\text{m}^2/\text{s}$). Estimate the crossover frequency $f_\times \sim c_{\mathrm{ad}}^2/D_{\mathrm{th}}$ above which thermal conduction would catch up with compression.
+    answer: >-
+      (a) $B_T = P$, $B_S = \gamma P$ (since $(\partial P/\partial V)_{\mathrm{ad}} = \gamma(\partial P/\partial V)_T$). (b) $c_{\mathrm{ad}} = \sqrt{\gamma RT/M}$ and $c_{\mathrm{iso}} = \sqrt{RT/M}$; $P$ cancels identically between $B \propto P$ and $\rho \propto P$. (c) For dry air at $300.0\,\text{K}$: $c_{\mathrm{ad}} = 347.2\,\text{m/s}$ (matching experiment), $c_{\mathrm{iso}} = 293.4\,\text{m/s}$ ($15.5\%$ too low), $v_{\mathrm{rms}} = 508.2\,\text{m/s}$; $c_{\mathrm{ad}}/v_{\mathrm{rms}} = \sqrt{\gamma/3} = 0.683$ (air) and $0.745$ (helium). (d) At $1.0\,\text{kHz}$, $\lambda = 0.347\,\text{m}$ while $\ell_{\mathrm{th}} \approx 0.148\,\text{mm} \ll \lambda$, so heat cannot diffuse from compressed crests to rarefied troughs within a cycle; $f_\times \sim 5.5\,\text{GHz}$ (comparable to the molecular collision rate, where continuum acoustics breaks down anyway).
+    solution:
+      - kind: given
+        text: >-
+          $c = \sqrt{B/\rho}$, $B = -V(\partial P/\partial V)$, dry air at $T = 300.0\,\text{K}$: $M = 0.02897\,\text{kg/mol}$, $\gamma = 1.40$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$, $f_{\mathrm{ac}} = 1000\,\text{Hz}$, $D_{\mathrm{th}} = 2.2 \times 10^{-5}\,\text{m}^2/\text{s}$.
+      - kind: law
+        text: >-
+          Ideal gas law $PV = nRT$ (hence $\rho = nM/V = PM/(RT)$); isotherm $PV = \text{const}$; quasistatic adiabat $PV^\gamma = \text{const}$; molecular RMS speed $v_{\mathrm{rms}} = \sqrt{3RT/M}$.
+      - kind: manipulation
+        text: >-
+          (a) Along an isotherm, $(\partial P/\partial V)_T = -P/V$, so $B_T = -V(-P/V) = P$. Along a quasistatic adiabat, $(\partial P/\partial V)_{\mathrm{ad}} = -\gamma P/V$, so $B_S = -V(-\gamma P/V) = \gamma P$: an insulated gas is stiffer to compression by the factor $\gamma$ because adiabatic compression warms the gas and boosts its resisting pressure.
+          (b) Substituting $B_S = \gamma P$ and $\rho = PM/(RT)$ into $c = \sqrt{B/\rho}$ cancels $P$ identically: $c_{\mathrm{ad}} = \sqrt{\gamma P / (PM/(RT))} = \sqrt{\gamma RT/M}$, while Newton's isothermal assumption gives $c_{\mathrm{iso}} = \sqrt{RT/M} = c_{\mathrm{ad}}/\sqrt{\gamma}$.
+          (c) Dividing by $v_{\mathrm{rms}} = \sqrt{3RT/M}$ cancels $RT/M$, leaving $c_{\mathrm{ad}}/v_{\mathrm{rms}} = \sqrt{\gamma/3}$. Because $\gamma = (f + 2)/f \le 5/3 < 3$ for any 3D gas ($f \ge 3$), sound always travels slower than the molecular RMS speed — it is a collective collision wave carried by molecules moving at speed $\sim v_{\mathrm{rms}}$.
+      - kind: formula
+        text: >-
+          $B_T = P \qquad B_S = \gamma P \qquad c_{\mathrm{ad}} = \sqrt{\dfrac{\gamma R T}{M}} \qquad \dfrac{c_{\mathrm{ad}}}{v_{\mathrm{rms}}} = \sqrt{\dfrac{\gamma}{3}}$
+      - kind: substitution
+        text: >-
+          (c) $RT/M = (8.3145)(300.0)/0.02897 = 86\,100.7\,\text{m}^2/\text{s}^2$. Thus $c_{\mathrm{iso}} = \sqrt{86\,100.7} = 293.4\,\text{m/s}$, $c_{\mathrm{ad}} = \sqrt{1.40 \times 86\,100.7} = 347.2\,\text{m/s}$ (Newton's value is too low by $1 - 1/\sqrt{1.40} = 15.5\%$), and $v_{\mathrm{rms}} = \sqrt{3 \times 86\,100.7} = 508.2\,\text{m/s}$. Ratios: $\sqrt{1.40/3} = 0.6831$ for air; $\sqrt{(5/3)/3} = \sqrt{5}/3 = 0.7454$ for helium.
+          (d) At $f_{\mathrm{ac}} = 1000\,\text{Hz}$: $\lambda = 347.2/1000 = 0.347\,\text{m}$, whereas $\ell_{\mathrm{th}} \sim \sqrt{2.2 \times 10^{-5}/1000} = 1.48 \times 10^{-4}\,\text{m} = 0.148\,\text{mm}$. The crossover $\ell_{\mathrm{th}} \sim \lambda$ occurs at $f_\times \sim c_{\mathrm{ad}}^2/D_{\mathrm{th}} = (347.2)^2/(2.2 \times 10^{-5}) \approx 5.5 \times 10^9\,\text{Hz} = 5.5\,\text{GHz}$.
+      - kind: reasoning
+        text: >-
+          (d) A compression crest is separated from the neighbouring rarefaction trough by $\lambda/2 \approx 17\,\text{cm}$, more than $1000$ times farther than heat can diffuse in one oscillation period ($\ell_{\mathrm{th}} \approx 0.15\,\text{mm}$). Each parcel of air therefore compresses and expands with virtually zero heat exchange ($\dbar Q \approx 0$), yet at audible frequencies the period ($1\,\text{ms}$) is millions of times longer than the molecular collision time ($\sim 10^{-10}\,\text{s}$), so each parcel remains in local equilibrium — making sound a textbook quasistatic adiabat. Only near $f_\times \sim 5.5\,\text{GHz}$ would heat conduction keep up, by which point $\lambda$ approaches the mean free path and continuum gas acoustics ceases to apply.
+      - kind: limit
+        text: >-
+          Sending $T \to 0$ sends $c_{\mathrm{ad}} \to 0$; sending $M \to 0$ (lighter gas like helium, $M = 4.00\,\text{g/mol}$, $\gamma = 5/3$) raises $c_{\mathrm{ad}}$ sharply to $\approx 1020\,\text{m/s}$ (why breathing helium raises vocal formant frequencies). Sending $f \to \infty$ sends $\gamma \to 1$, collapsing $B_S \to B_T$ and $c_{\mathrm{ad}} \to c_{\mathrm{iso}}$.
+      - kind: units
+        text: >-
+          $[RT/M] = (\text{J}/(\text{mol}\cdot\text{K}))\cdot\text{K}/(\text{kg/mol}) = \text{J/kg} = \text{m}^2/\text{s}^2$, so $[\sqrt{\gamma RT/M}] = \text{m/s}$; $[c^2/D_{\mathrm{th}}] = (\text{m}^2/\text{s}^2)/(\text{m}^2/\text{s}) = \text{s}^{-1} = \text{Hz}$.
+      - kind: result
+        text: >-
+          (a) $B_T = P$ and $B_S = \gamma P$. (b) $c_{\mathrm{ad}} = \sqrt{\gamma RT/M}$ (independent of $P$, proportional to $\sqrt{T}$). (c) Dry air at $300\,\text{K}$: $c_{\mathrm{ad}} = 347.2\,\text{m/s}$ vs Newton's $293.4\,\text{m/s}$; $c_{\mathrm{ad}}/v_{\mathrm{rms}} = \sqrt{\gamma/3} = 0.683$ (air), $0.745$ (He). (d) $\ell_{\mathrm{th}} \approx 0.15\,\text{mm} \ll \lambda = 0.347\,\text{m}$ keeps audible sound adiabatic; thermal crossover lies at $f_\times \sim 5.5\,\text{GHz}$.
+
+  - id: W-6.1-09
+    level: bagrut
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      Polytropic processes, negative heat capacity, and the $n \to 1$ logarithmic limit. A quasistatic polytropic process of an ideal gas obeys $PV^n = \text{const}$, where $n$ is any real constant.
+      (a) Identify the four values of $n$ that reproduce the four named quasistatic families, and derive $\Won = (P_2 V_2 - P_1 V_1)/(n - 1)$ for $n \ne 1$.
+      (b) Setting $r = V_2/V_1$, prove that $\lim_{n \to 1} \Won = -P_1 V_1\ln r$ (recovering the isotherm). Explain why evaluating $(P_2 V_2 - P_1 V_1)/(n - 1)$ directly at $n = 1 + 10^{-15}$ in double-precision arithmetic produces garbage, and why switching to the logarithm on the combined parameter $|(n - 1)\ln r| < 10^{-8}$ avoids both cancellation and premature approximation.
+      (c) For one mole of ideal gas along $PV^n = \text{const}$, start from $\dbar Q = C_{V,m}\,\mathrm{d}T + P\,\mathrm{d}V$ to derive the constant molar polytropic heat capacity:
+      $C_n \equiv \left(\dfrac{\dbar Q}{\mathrm{d}T}\right)_n = C_{V,m} + \dfrac{R}{1 - n} = C_{V,m}\,\dfrac{n - \gamma}{n - 1}$.
+      Check that $C_n$ recovers the expected values at $n = 0$, $n = 1$, $n = \gamma$, and $n \to \pm\infty$.
+      (d) Show that $C_n < 0$ whenever $1 < n < \gamma$. Evaluate $C_n$, $T_2$, $\Won$, $\Delta U$, and $Q$ for $1.00\,\text{mol}$ of air ($f = 5$, $\gamma = 1.40$) compressed quasistatically along $PV^{1.25} = \text{const}$ (a water-cooled compressor) from $T_1 = 300\,\text{K}$ to half its volume ($V_2 = V_1/2$), and explain physically how a gas can warm up while heat flows out of it.
+    answer: >-
+      (a) $n = 0$ isobaric, $n = 1$ isothermal, $n = \gamma$ adiabatic, $n \to \pm\infty$ isochoric; $\Won = (P_2 V_2 - P_1 V_1)/(n - 1)$. (b) Expanding $r^{1 - n} = e^{-(n - 1)\ln r} = 1 - (n - 1)\ln r + O((n - 1)^2\ln^2 r)$ gives $\Won \to -P_1 V_1\ln r$; at $|(n - 1)\ln r| \sim 10^{-15}$, subtracting $P_2 V_2 - P_1 V_1$ loses almost all $16$ significant digits of IEEE-754 precision. (c) $C_n = C_{V,m} + R/(1 - n) = C_{V,m}(n - \gamma)/(n - 1)$, giving $C_{P,m}$ ($n = 0$), $\pm\infty$ ($n = 1$), $0$ ($n = \gamma$), and $C_{V,m}$ ($n \to \pm\infty$). (d) For $1 < n < \gamma$, $n - \gamma < 0$ and $n - 1 > 0$, so $C_n < 0$. At $n = 1.25$: $C_n = -1.50\,R = -12.47\,\text{J/(mol}\cdot\text{K)}$, $T_2 = 356.8\,\text{K}$, $\Won = +1888\,\text{J}$, $\Delta U = +1180\,\text{J}$, $Q = -708\,\text{J}$: the compressor puts in more mechanical work than the cooling jacket removes as heat, so internal energy and $T$ rise even though $Q < 0$.
+    solution:
+      - kind: given
+        text: >-
+          Polytropic curve $P V^n = P_1 V_1^n$ for an ideal gas; part (d): $1.00\,\text{mol}$ diatomic gas ($f = 5$, $C_{V,m} = \tfrac52 R$, $\gamma = 1.40$), $n = 1.25$, $T_1 = 300\,\text{K}$, $V_2/V_1 = 1/2$, $R = 8.3145\,\text{J}/(\text{mol}\cdot\text{K})$.
+      - kind: law
+        text: >-
+          Quasistatic work $\Won = -\int_{V_1}^{V_2} P\,\mathrm{d}V$; ideal gas $PV = RT$ (for $1\,\text{mol}$); first law $\dbar Q = C_{V,m}\,\mathrm{d}T + P\,\mathrm{d}V$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $n = 0$ gives $P = \text{const}$ (isobar); $n = 1$ gives $PV = \text{const}$ (isotherm); $n = \gamma$ gives $PV^\gamma = \text{const}$ (adiabat); rewriting as $P^{1/n} V = \text{const}$ and sending $n \to \pm\infty$ gives $V = \text{const}$ (isochore). For $n \ne 1$, integrate $P(V) = P_1 V_1^n V^{-n}$:
+          $\Won = -P_1 V_1^n \int_{V_1}^{V_2} V^{-n}\,\mathrm{d}V = -P_1 V_1^n \left[\frac{V^{1 - n}}{1 - n}\right]_{V_1}^{V_2} = \frac{P_1 V_1^n V_2^{1 - n} - P_1 V_1}{n - 1} = \frac{P_2 V_2 - P_1 V_1}{n - 1}$, since $P_1 V_1^n V_2^{-n} = P_2$.
+      - kind: manipulation
+        text: >-
+          (b) Rewrite $\Won = P_1 V_1\,\frac{r^{1 - n} - 1}{n - 1}$ with $r = V_2/V_1$. Setting $u = (n - 1)\ln r$ gives $r^{1 - n} = e^{-u} = 1 - u + \tfrac12 u^2 - \dots$, so $\frac{r^{1 - n} - 1}{n - 1} = -\ln r\left(1 - \tfrac12 u + O(u^2)\right) \to -\ln r$ as $u \to 0$ (equivalently by L'Hôpital's rule, $\lim_{n \to 1}\frac{\mathrm{d}(r^{1 - n})/\mathrm{d}n}{1} = -\ln r$). In 64-bit floating point ($\epsilon_{\mathrm{mach}} \approx 2.2 \times 10^{-16}$), computing $P_2 V_2 - P_1 V_1$ incurs relative cancellation error $\sim \epsilon_{\mathrm{mach}}/|u|$, whereas replacing the rational form by the logarithm incurs truncation error $\approx \tfrac12|u|$. The two errors cross near $|u| \approx \sqrt{2\epsilon_{\mathrm{mach}}} \approx 2 \times 10^{-8}$, which is why branching on $|(n - 1)\ln r| < 10^{-8}$ preserves accuracy near $n = 1$ without degrading near-isothermal curves like $n = 1 + 10^{-5}$.
+      - kind: manipulation
+        text: >-
+          (c) Along $PV^n = \text{const}$ for $1\,\text{mol}$, $PV = RT \implies P\,\mathrm{d}V + V\,\mathrm{d}P = R\,\mathrm{d}T$, while differentiating $PV^n = \text{const}$ gives $V\,\mathrm{d}P = -n P\,\mathrm{d}V$. Substituting $V\,\mathrm{d}P$ yields $(1 - n)P\,\mathrm{d}V = R\,\mathrm{d}T \implies P\,\mathrm{d}V = \frac{R}{1 - n}\,\mathrm{d}T$. Plugging into $\dbar Q = C_{V,m}\,\mathrm{d}T + P\,\mathrm{d}V$ gives $C_n = C_{V,m} + \frac{R}{1 - n}$. Using $R = C_{V,m}(\gamma - 1)$ factors this into $C_n = C_{V,m}\left(1 - \frac{\gamma - 1}{n - 1}\right) = C_{V,m}\,\frac{n - \gamma}{n - 1}$.
+          Checks: $n = 0 \implies C_0 = C_{V,m} + R = C_{P,m}$; $n \to 1 \implies |C_n| \to \infty$ ($\mathrm{d}T = 0$ with nonzero $\dbar Q$); $n = \gamma \implies C_\gamma = 0$ (adiabatic, $\dbar Q = 0$); $n \to \pm\infty \implies C_n \to C_{V,m}$.
+      - kind: formula
+        text: >-
+          $\Won = \dfrac{P_2 V_2 - P_1 V_1}{n - 1} \qquad C_n = C_{V,m} + \dfrac{R}{1 - n} = C_{V,m}\,\dfrac{n - \gamma}{n - 1} \qquad \dfrac{T_2}{T_1} = \left(\dfrac{V_1}{V_2}\right)^{n - 1}$
+      - kind: substitution
+        text: >-
+          (d) Since $\gamma > 1$, for every $n \in (1, \gamma)$ the numerator $n - \gamma < 0$ while the denominator $n - 1 > 0$, forcing $C_n < 0$. For $f = 5$ ($\gamma = 1.40$, $C_{V,m} = 2.50\,R = 20.786\,\text{J/(mol}\cdot\text{K)}$) and $n = 1.25$:
+          $C_n = 2.50\,R + R/(1 - 1.25) = (2.50 - 4.00)R = -1.50\,R = -12.472\,\text{J/(mol}\cdot\text{K)}$.
+          Final temperature: $T_2 = T_1 (V_1/V_2)^{n - 1} = 300 \times 2^{0.25} = 356.76\,\text{K}$ ($\Delta T = +56.76\,\text{K}$).
+          Energies: $\Won = R(T_2 - T_1)/(n - 1) = (8.3145)(56.762)/0.25 = +1887.8\,\text{J}$;
+          $\Delta U = C_{V,m}\Delta T = (20.786)(56.762) = +1179.9\,\text{J}$;
+          $Q = \Delta U - \Won = 1179.9 - 1887.8 = -707.9\,\text{J}$ (matching $C_n\Delta T = (-12.472)(56.762) = -707.9\,\text{J}$!).
+      - kind: reasoning
+        text: >-
+          (d) A negative heat capacity $C_n = \dbar Q/\mathrm{d}T < 0$ is not mysterious once the work channel is tracked: during water-cooled compression, the piston pumps $+1888\,\text{J}$ of work into the gas while the cooling jacket carries only $708\,\text{J}$ of heat out ($Q = -708\,\text{J} < 0$). Because work in exceeds heat out, the gas's internal energy rises by $+1180\,\text{J}$ and its temperature climbs by $+56.8\,\text{K}$ — heat leaves while temperature rises!
+      - kind: limit
+        text: >-
+          As $n \to \gamma = 1.40$ from below (turning off the cooling jacket), $C_n \to 0$, $Q \to 0$, and $T_2 \to 300 \times 2^{0.40} = 395.9\,\text{K}$; as $n \to 1$ from above (infinitely effective cooling jacket), $T_2 \to 300\,\text{K}$, $\Delta U \to 0$, and $Q \to -\Won = -RT_1\ln 2 = -1729\,\text{J}$.
+      - kind: units
+        text: >-
+          $[C_n] = [C_{V,m}] = [R] = \text{J/(mol}\cdot\text{K)}$; $[R\Delta T/(n - 1)] = \text{J}$; $n$ and $\gamma$ are dimensionless.
+      - kind: result
+        text: >-
+          (a) $n = 0, 1, \gamma, \pm\infty$ give isobar, isotherm, adiabat, isochore; $\Won = (P_2 V_2 - P_1 V_1)/(n - 1)$. (b) $\lim_{n \to 1}\Won = -P_1 V_1\ln(V_2/V_1)$; branching on $|(n - 1)\ln r| < 10^{-8}$ beats cancellation without losing accuracy. (c) $C_n = C_{V,m} + R/(1 - n) = C_{V,m}(n - \gamma)/(n - 1)$. (d) $C_n < 0$ on $1 < n < \gamma$; at $n = 1.25$, $C_n = -12.47\,\text{J/(mol}\cdot\text{K)}$, $T_2 = 356.8\,\text{K}$, $\Won = +1888\,\text{J}$, $\Delta U = +1180\,\text{J}$, $Q = -708\,\text{J}$ (work in exceeds heat out, so $T$ rises while $Q < 0$).
+
+  - id: W-6.1-10
+    level: bagrut
+    objectives: [OBJ-6.1-4, OBJ-6.1-5]
+    prompt: >-
+      Free expansion of a real (van der Waals) gas and the Joule coefficient. For a van der Waals gas of $n$ moles ($N = n N_A$ molecules), intermolecular attractions add a negative volume-dependent potential-energy term to the internal energy:
+      $U(T, V) = \dfrac{f}{2}N\kB T - \dfrac{a N^2}{V} = n C_{V,m} T - \dfrac{a_m n^2}{V}$,
+      where $a_m = N_A^2 a > 0$ is the molar van der Waals attraction parameter and $C_{V,m}$ is taken constant over the temperature interval of interest.
+      (a) Explain why $\Delta U = 0$ still holds strictly for free expansion of a real gas into vacuum inside rigid, thermally insulated walls, yet $\Delta T = 0$ no longer follows.
+      (b) Using $\mathrm{d}U = (\partial U/\partial T)_V\,\mathrm{d}T + (\partial U/\partial V)_T\,\mathrm{d}V = 0$, prove that the Joule coefficient is $\mu_J \equiv \left(\dfrac{\partial T}{\partial V}\right)_U = -\dfrac{1}{C_V}\left(\dfrac{\partial U}{\partial V}\right)_T$, and evaluate it for the van der Waals gas. Explain the negative sign physically.
+      (c) Integrate $\Delta U = 0$ from $V_1$ to $V_2$ to obtain the exact temperature change $\Delta T$ for a free expansion of the van der Waals gas. Evaluate $\Delta T$ for $n = 1.00\,\text{mol}$ of $\mathrm{CO}_2$ ($a_m = 0.364\,\text{Pa}\cdot\text{m}^6/\text{mol}^2$, $C_{V,m} = 28.5\,\text{J/(mol}\cdot\text{K)}$) expanding freely from $V_1 = 1.00\,\text{L}$ to $V_2 = 2.00\,\text{L}$, and also find the maximum possible cooling if it expands freely into an arbitrarily large vacuum ($V_2 \to \infty$).
+      (d) Contrast this with an ideal gas by checking both the non-interacting limit ($a_m \to 0$) and the dilute limit ($V_1 \to \infty$), and explain why Joule's original 1845 water-bath experiment could not detect this cooling.
+    answer: >-
+      (a) Rigid insulated walls and expansion into vacuum still enforce $Q = 0$ and $\Won = 0$, so $\Delta U = 0$ is universal; for a real gas $U$ depends on both $T$ and $V$, so keeping $U$ fixed while $V$ grows forces $T$ to change. (b) $\mu_J = -(\partial U/\partial V)_T / C_V = -a N^2/(C_V V^2) = -a_m n^2/(C_V V^2) < 0$: pulling mutually attracting molecules farther apart raises their potential energy, which must be paid out of kinetic energy, cooling the gas. (c) $\Delta T = -\dfrac{a_m n^2}{C_V}\left(\dfrac{1}{V_1} - \dfrac{1}{V_2}\right)$; for $1.00\,\text{mol}$ $\mathrm{CO}_2$ ($1.00\,\text{L} \to 2.00\,\text{L}$), $\Delta T = -6.39\,\text{K}$ (potential energy rises by $+182\,\text{J}$ at the expense of kinetic energy); as $V_2 \to \infty$, $\Delta T_{\max} = -12.8\,\text{K}$. (d) Both $a_m \to 0$ and $V_1 \to \infty$ send $\Delta T \to 0$ (ideal-gas behavior); Joule's large water bath had a heat capacity thousands of times larger than the gas's, diluting a few-kelvin gas drop into an undetectable millikelvin bath shift.
+    solution:
+      - kind: given
+        text: >-
+          Van der Waals internal energy $U(T, V) = n C_{V,m} T - a_m n^2/V$ (with $C_V = n C_{V,m}$); $\mathrm{CO}_2$: $n = 1.00\,\text{mol}$, $a_m = 0.364\,\text{Pa}\cdot\text{m}^6/\text{mol}^2$, $C_{V,m} = 28.5\,\text{J/(mol}\cdot\text{K)}$, $V_1 = 1.00 \times 10^{-3}\,\text{m}^3$, $V_2 = 2.00 \times 10^{-3}\,\text{m}^3$.
+      - kind: law
+        text: >-
+          First law $\Delta U = Q + \Won$; total differential $\mathrm{d}U = (\partial U/\partial T)_V\,\mathrm{d}T + (\partial U/\partial V)_T\,\mathrm{d}V$, with $C_V \equiv (\partial U/\partial T)_V$.
+      - kind: reasoning
+        text: >-
+          (a) The first law makes no ideal-gas assumption: insulated walls give $Q = 0$ and expanding into vacuum inside a rigid outer box gives $P_{\mathrm{ext}} = 0 \implies \Won = 0$, so $\Delta U = 0$ holds for every fluid, ideal or real. What fails for a real gas is the second inference ($\Delta U = 0 \implies \Delta T = 0$), because $U$ is now a sum of kinetic energy (set by $T$) and intermolecular potential energy (set by $V$).
+      - kind: manipulation
+        text: >-
+          (b) Setting $\mathrm{d}U = C_V\,\mathrm{d}T + (\partial U/\partial V)_T\,\mathrm{d}V = 0$ and solving for $\mathrm{d}T/\mathrm{d}V$ at constant $U$ gives $\mu_J \equiv (\partial T/\partial V)_U = -\frac{1}{C_V}(\partial U/\partial V)_T$. Differentiating $U(T, V) = C_V T - a_m n^2/V$ at fixed $T$ gives $(\partial U/\partial V)_T = +a_m n^2/V^2 = +a N^2/V^2 > 0$ (the negative potential energy becomes less negative — increases — as molecules separate). Hence $\mu_J = -\frac{a_m n^2}{C_V V^2} = -\frac{a N^2}{C_V V^2} < 0$.
+          (c) Because $U$ is a state function, we do not even need a path to integrate: simply equate $U(T_2, V_2) = U(T_1, V_1)$:
+          $C_V T_2 - \frac{a_m n^2}{V_2} = C_V T_1 - \frac{a_m n^2}{V_1} \implies \Delta T = T_2 - T_1 = -\frac{a_m n^2}{C_V}\left(\frac{1}{V_1} - \frac{1}{V_2}\right)$.
+      - kind: formula
+        text: >-
+          $\mu_J \equiv \left(\dfrac{\partial T}{\partial V}\right)_U = -\dfrac{a N^2}{C_V V^2} = -\dfrac{a_m n^2}{C_V V^2} \qquad \Delta T = -\dfrac{a_m n^2}{C_V}\left(\dfrac{1}{V_1} - \dfrac{1}{V_2}\right)$
+      - kind: substitution
+        text: >-
+          (c) For $n = 1.00\,\text{mol}$ of $\mathrm{CO}_2$, $C_V = 28.5\,\text{J/K}$, $1/V_1 - 1/V_2 = 1000 - 500 = 500\,\text{m}^{-3}$:
+          Potential-energy increase: $\Delta U_{\mathrm{pot}} = a_m n^2(1/V_1 - 1/V_2) = (0.364)(1.00)^2(500) = +182.0\,\text{J}$.
+          Temperature drop: $\Delta T = -182.0 / 28.5 = -6.386\,\text{K} \approx -6.39\,\text{K}$.
+          Expanding freely into an arbitrarily large vacuum ($V_2 \to \infty$, $1/V_2 \to 0$): $\Delta T_{\max} = -(0.364)(1000)/28.5 = -12.77\,\text{K} \approx -12.8\,\text{K}$.
+      - kind: reasoning
+        text: >-
+          (b)–(d) Physically, attractive forces pull $\mathrm{CO}_2$ molecules back as they fly into the empty half, doing internal negative work that converts $182\,\text{J}$ of random kinetic energy into intermolecular potential energy while total $U$ stays unchanged — no external work was done, yet the gas cools by $6.4\,\text{K}$. Notice that the excluded-volume parameter $b$ does not enter $U$ (hard-sphere repulsion carries zero potential energy outside contact) and therefore does not affect free expansion. In Joule's 1845 experiment, the double copper vessel sat immersed in a heavy water bath whose heat capacity ($C_{\mathrm{bath}} \sim 10^4\,\text{J/K}$) was hundreds to thousands of times larger than $C_V$ of the compressed air; absorbing $\sim 10\,\text{J}$ of cooling changed the bath temperature by only a few millikelvins, below the resolution of Joule's thermometer.
+      - kind: limit
+        text: >-
+          Turn off attractions ($a_m \to 0$) or start from a dilute gas ($V_1 \to \infty$ at fixed $V_2/V_1$): in both limits $\mu_J \to 0$ and $\Delta T \to 0$, smoothly recovering the ideal-gas theorem $\Delta T = 0$! Also, as $V_2 \to V_1$, $\Delta T \to 0$.
+      - kind: units
+        text: >-
+          $[a_m n^2 / (C_V V)] = (\text{Pa}\cdot\text{m}^6/\text{mol}^2)\cdot\text{mol}^2 / ((\text{J/K})\cdot\text{m}^3) = (\text{Pa}\cdot\text{m}^3)/(\text{J/K}) = \text{J}/(\text{J/K}) = \text{K}$.
+      - kind: result
+        text: >-
+          (a) $\Delta U = 0$ still holds (no heat, no external work), but $U(T, V)$ depends on $V$, so $\Delta T \ne 0$. (b) $\mu_J = -a N^2/(C_V V^2) < 0$ (molecules lose kinetic energy overcoming mutual attraction). (c) $\Delta T = -6.39\,\text{K}$ for $1.00\,\text{mol}$ $\mathrm{CO}_2$ ($1.00\,\text{L} \to 2.00\,\text{L}$), with maximum cooling $-12.8\,\text{K}$ as $V_2 \to \infty$. (d) Both $a_m \to 0$ and $V_1 \to \infty$ recover $\Delta T = 0$; Joule's huge water bath swamped the tiny temperature change.
+
+challenge:
+  - id: W-6.1-c1
+    stars: 2
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      Heat capacity at constant pressure in an arbitrary simple fluid — and liquid water below $4\,^\circ\text{C}$. Consider any simple compressible fluid (not necessarily an ideal gas) undergoing a quasistatic process, with isobaric thermal expansion coefficient $\alpha \equiv \dfrac{1}{V}\left(\dfrac{\partial V}{\partial T}\right)_P$.
+      (a) Starting from the first law $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$, choose $(T, P)$ as independent state variables, expand $\mathrm{d}U$ and $\mathrm{d}V$, and prove that
+      $C_P \equiv \left(\dfrac{\dbar Q}{\mathrm{d}T}\right)_P = \left(\dfrac{\partial U}{\partial T}\right)_P + \alpha V P$.
+      (b) Now expand $U$ in the independent variables $(T, V)$ to relate $(\partial U/\partial T)_P$ to $C_V = (\partial U/\partial T)_V$, and deduce the general heat-capacity difference valid for any simple fluid:
+      $C_P - C_V = \left[\left(\dfrac{\partial U}{\partial V}\right)_T + P\right]\alpha V$.
+      (c) Verify explicitly how both formulas reduce to Mayer's relation $C_P = C_V + N\kB$ for an ideal gas ($PV = N\kB T$, $(\partial U/\partial V)_T = 0$), and find $\alpha$ for an ideal gas.
+      (d) Liquid water between $0\,^\circ\text{C}$ and $4\,^\circ\text{C}$ at $P = 1.013 \times 10^5\,\text{Pa}$ contracts upon warming ($\alpha < 0$; at $1\,^\circ\text{C}$, $\alpha \approx -5.0 \times 10^{-5}\,\text{K}^{-1}$ and molar volume $V_m \approx 1.80 \times 10^{-5}\,\text{m}^3/\text{mol}$). Show that $C_P < (\partial U/\partial T)_P$ in this range, explain physically why (in terms of work done by the atmosphere), evaluate $\alpha V_m P$ numerically, and explain why $C_P < (\partial U/\partial T)_P$ does *not* contradict the general thermodynamic inequality $C_P \ge C_V$.
+    answer: >-
+      (a) Expanding $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ in $(T, P)$ and setting $\mathrm{d}P = 0$ gives $C_P = (\partial U/\partial T)_P + P(\partial V/\partial T)_P = (\partial U/\partial T)_P + \alpha V P$. (b) Writing $(\partial U/\partial T)_P = C_V + (\partial U/\partial V)_T(\partial V/\partial T)_P$ yields $C_P - C_V = [(\partial U/\partial V)_T + P]\alpha V$. (c) For an ideal gas, $\alpha = 1/T$ so $\alpha V P = N\kB$, and $(\partial U/\partial V)_T = 0$ so $(\partial U/\partial T)_P = C_V$, giving $C_P - C_V = N\kB$. (d) Because $\alpha < 0$, $\alpha V_m P = -9.1 \times 10^{-5}\,\text{J/(mol}\cdot\text{K)} < 0$, so $C_P < (\partial U/\partial T)_P$: as water contracts upon warming, the atmosphere does positive work *on* the water, supplying part of the rise in $U$ so less heat is needed. Yet $C_P \ge C_V$ still holds because $(\partial U/\partial V)_T + P$ is also negative below $4\,^\circ\text{C}$ (in fact, by the second law $C_P - C_V = TV\alpha^2/\kappa_T \ge 0$, vanishing at the $4\,^\circ\text{C}$ density maximum where $\alpha = 0$).
+    solution:
+      - kind: law
+        text: >-
+          Quasistatic first law for any simple compressible fluid: $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$; definitions $C_V \equiv (\dbar Q/\mathrm{d}T)_V = (\partial U/\partial T)_V$, $C_P \equiv (\dbar Q/\mathrm{d}T)_P$, and $\alpha \equiv \tfrac{1}{V}(\partial V/\partial T)_P$.
+      - kind: manipulation
+        text: >-
+          (a) Treat $U = U(T, P)$ and $V = V(T, P)$ as functions of $(T, P)$:
+          $\mathrm{d}U = \left(\frac{\partial U}{\partial T}\right)_P \mathrm{d}T + \left(\frac{\partial U}{\partial P}\right)_T \mathrm{d}P$,
+          $\mathrm{d}V = \left(\frac{\partial V}{\partial T}\right)_P \mathrm{d}T + \left(\frac{\partial V}{\partial P}\right)_T \mathrm{d}P$.
+          Substituting into $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ gives
+          $\dbar Q = \left[\left(\frac{\partial U}{\partial T}\right)_P + P\left(\frac{\partial V}{\partial T}\right)_P\right]\mathrm{d}T + \left[\left(\frac{\partial U}{\partial P}\right)_T + P\left(\frac{\partial V}{\partial P}\right)_T\right]\mathrm{d}P$.
+          Holding $P$ constant ($\mathrm{d}P = 0$) and substituting $(\partial V/\partial T)_P = \alpha V$ yields $C_P = (\partial U/\partial T)_P + \alpha V P$.
+      - kind: manipulation
+        text: >-
+          (b) Now treat $U = U(T, V)$ as a function of $(T, V)$:
+          $\mathrm{d}U = \left(\frac{\partial U}{\partial T}\right)_V \mathrm{d}T + \left(\frac{\partial U}{\partial V}\right)_T \mathrm{d}V$.
+          Dividing by $\mathrm{d}T$ along a path of constant $P$ gives
+          $\left(\frac{\partial U}{\partial T}\right)_P = C_V + \left(\frac{\partial U}{\partial V}\right)_T\left(\frac{\partial V}{\partial T}\right)_P = C_V + \alpha V \left(\frac{\partial U}{\partial V}\right)_T$.
+          Substituting this into (a) produces the general fluid identity $C_P - C_V = \big[(\partial U/\partial V)_T + P\big]\alpha V$.
+      - kind: manipulation
+        text: >-
+          (c) For an ideal gas, $V = N\kB T/P \implies (\partial V/\partial T)_P = N\kB/P = V/T$, so $\alpha = 1/T$ and $\alpha V P = PV/T = N\kB$. Moreover, $U = U(T)$ implies $(\partial U/\partial V)_T = 0$, so $(\partial U/\partial T)_P = C_V$. Both (a) and (b) immediately collapse to Mayer's relation $C_P - C_V = N\kB$.
+      - kind: formula
+        text: >-
+          $C_P = \left(\dfrac{\partial U}{\partial T}\right)_P + \alpha V P \qquad C_P - C_V = \left[\left(\dfrac{\partial U}{\partial V}\right)_T + P\right]\alpha V$
+      - kind: substitution
+        text: >-
+          (d) For liquid water at $1\,^\circ\text{C}$ ($P = 1.013 \times 10^5\,\text{Pa}$, $\alpha = -5.0 \times 10^{-5}\,\text{K}^{-1}$, $V_m = 1.80 \times 10^{-5}\,\text{m}^3/\text{mol}$):
+          $\alpha V_m P = (-5.0 \times 10^{-5})(1.80 \times 10^{-5})(1.013 \times 10^5) = -9.12 \times 10^{-5}\,\text{J/(mol}\cdot\text{K)} < 0$, so $C_{P,m} < (\partial U_m/\partial T)_P$.
+      - kind: reasoning
+        text: >-
+          (d) Physically, heating water from $0\,^\circ\text{C}$ to $4\,^\circ\text{C}$ collapses open hydrogen-bonded ice-like clusters, making the liquid *contract* ($\mathrm{d}V < 0$). Because the surrounding atmosphere pushes inward as the volume shrinks, the surroundings do *positive* work $\dbar\Won = -P\,\mathrm{d}V = -\alpha V P\,\mathrm{d}T > 0$ on the water; that incoming mechanical work helps raise $U$, so the heat source needs to supply slightly *less* energy than $(\partial U/\partial T)_P$. Why does $C_P \ge C_V$ nevertheless remain true? Look at part (b): $C_P - C_V$ is proportional to $[(\partial U/\partial V)_T + P]\alpha V$. As will be proven from the second law in module 10, $(\partial U/\partial V)_T + P = T(\partial P/\partial T)_V = T\alpha/\kappa_T$ (where $\kappa_T > 0$ is the isothermal compressibility), so $[(\partial U/\partial V)_T + P]$ flips sign together with $\alpha$! Below $4\,^\circ\text{C}$, both $\alpha < 0$ and $(\partial U/\partial V)_T + P < 0$ (breaking low-energy open hydrogen-bonded clusters by shrinking $V$ raises $U$ at fixed $T$ — equivalently, expanding $V$ lets more open hydrogen bonds form and lowers $U$ by more than $+P$, so $(\partial U/\partial V)_T < -P < 0$), so their product $C_P - C_V = TV\alpha^2/\kappa_T$ remains non-negative!
+      - kind: limit
+        text: >-
+          At the exact density maximum of water ($T \approx 4.0\,^\circ\text{C}$), $\alpha = 0$: then $\alpha V P = 0$, $C_P = (\partial U/\partial T)_P = C_V$ identically, and both differences vanish smoothly. For an incompressible fluid ($\alpha = 0$ everywhere), $C_P = C_V$ identically.
+      - kind: units
+        text: >-
+          $[\alpha] = \text{K}^{-1}$, so $[\alpha V P] = \text{K}^{-1}\cdot\text{m}^3\cdot\text{Pa} = \text{J/K} = [C_P]$; $[(\partial U/\partial V)_T] = \text{J/m}^3 = \text{Pa} = [P]$.
+      - kind: result
+        text: >-
+          (a) $C_P = (\partial U/\partial T)_P + \alpha V P$. (b) $C_P - C_V = [(\partial U/\partial V)_T + P]\alpha V$. (c) Ideal gas has $\alpha = 1/T$ and $(\partial U/\partial V)_T = 0$, reducing both to $C_P - C_V = N\kB$. (d) Water below $4\,^\circ\text{C}$ has $\alpha < 0$ ($\alpha V_m P = -9.1 \times 10^{-5}\,\text{J/(mol}\cdot\text{K)}$), so $C_P < (\partial U/\partial T)_P$ because atmospheric compression helps warm the contracting water, while $C_P \ge C_V$ still holds because $[(\partial U/\partial V)_T + P]$ is also negative.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 4, Problem 1 (Heat Capacity at Constant Pressure in a Simple Fluid)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/f7b8910bfe299d327f60ae36e856718c_MIT8_044S13_ps4.pdf'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-6.1-c2
+    stars: 2
+    objectives: [OBJ-6.1-2, OBJ-6.1-3, OBJ-6.1-5]
+    prompt: >-
+      Adiabatic and free expansion of a non-ideal (degenerate Fermi) gas. A theoretical model for a non-ideal gas (which describes a low-temperature 3D non-relativistic degenerate Fermi gas) has internal energy and pressure given by
+      $U(T, V) = a V^{-2/3} + b V^{2/3} T^2$ and $P(T, V) = \dfrac{2}{3} a V^{-5/3} + \dfrac{2}{3} b V^{-1/3} T^2$,
+      where $a > 0$ and $b > 0$ are positive constants absorbing the dependence on the fixed particle number $N$.
+      (a) Compute the heat capacity $C_V = (\partial U/\partial T)_V$ and the volume derivative $(\partial U/\partial V)_T$, and verify that $PV = \tfrac23 U$ holds identically at every $(T, V)$.
+      (b) Using $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V = 0$, derive the exact quasistatic adiabatic path $V = V(T, T_0, V_0)$ passing through $(T_0, V_0)$ in the $(T, V)$ plane. Show that $T V^{2/3} = \text{const}$ and $P V^{5/3} = \text{const}$ both hold along this adiabat — with the exact same exponents as a classical monatomic ideal gas, despite the completely non-ideal $U(T, V)$ and $P(T, V)$!
+      (c) Now suppose this gas undergoes an adiabatic **free expansion** ($\Delta U = 0$) from initial equilibrium state $(T_0, V_0)$ to final volume $V_f = 2V_0$. Solve for $T_f^2$ in terms of $T_0$, $V_0$, $a$, and $b$. Introducing the dimensionless ratio of initial thermal energy to zero-point energy $\eta \equiv \dfrac{b V_0^{2/3} T_0^2}{a V_0^{-2/3}} = \dfrac{b V_0^{4/3} T_0^2}{a}$, determine the exact condition on $\eta$ for the gas to *warm up* ($T_f > T_0$) versus cool down ($T_f < T_0$), evaluate $T_f/T_0$ in the degenerate regime $\eta = 0.10$, and explain physically why a degenerate Fermi gas warms upon free expansion.
+      (d) Verify that $T_f > T_{\mathrm{ad}}$ (the quasistatic adiabatic temperature at $2V_0$) holds for *every* $a \ge 0$, $b > 0$, and $T_0 > 0$, even if $a = 0$.
+    answer: >-
+      (a) $C_V = 2b V^{2/3} T$, $(\partial U/\partial V)_T = -\tfrac23 a V^{-5/3} + \tfrac23 b V^{-1/3} T^2$, and $PV = \tfrac23 a V^{-2/3} + \tfrac23 b V^{2/3} T^2 = \tfrac23 U$. (b) The $a V^{-5/3}$ terms cancel in $\dbar Q = 0$, leaving $2b V^{2/3} T\,\mathrm{d}T + \tfrac43 b V^{-1/3} T^2\,\mathrm{d}V = 0 \implies T V^{2/3} = T_0 V_0^{2/3}$, so $V(T) = V_0(T_0/T)^{3/2}$ and $P V^{5/3} = \tfrac23 a + \tfrac23 b(T V^{2/3})^2 = \text{const}$. (c) $T_f^2 = 2^{-2/3} T_0^2 + \dfrac{a}{b V_0^{4/3}} 2^{-2/3}(1 - 2^{-2/3})$, so $T_f > T_0 \iff \eta < 2^{-2/3} \approx 0.630$ (always satisfied in the low-$T$ degenerate regime $\eta \ll 1$); at $\eta = 0.10$, $T_f/T_0 = 1.721$ (the gas warms by $72\%$ as falling Pauli zero-point energy $a V^{-2/3}$ converts into thermal energy $b V^{2/3} T^2$). (d) $T_f^2 \ge 2^{-2/3} T_0^2 > 2^{-4/3} T_0^2 = T_{\mathrm{ad}}^2$ for all $a \ge 0$: free expansion keeps all energy inside instead of spending it on piston work.
+    solution:
+      - kind: given
+        text: >-
+          $U(T, V) = a V^{-2/3} + b V^{2/3} T^2$, $P(T, V) = \tfrac23 a V^{-5/3} + \tfrac23 b V^{-1/3} T^2$ with $a > 0, b > 0$; initial state $(T_0, V_0)$, doubled volume $V_f = 2V_0$, dimensionless thermal-to-zero-point ratio $\eta \equiv b V_0^{4/3} T_0^2 / a$.
+      - kind: law
+        text: >-
+          Quasistatic adiabatic condition $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V = 0$; free expansion condition $\Delta U = 0$ (since $Q = 0$ and $\Won = 0$).
+      - kind: manipulation
+        text: >-
+          (a) Differentiating $U(T, V)$ directly gives $C_V = (\partial U/\partial T)_V = 2 b V^{2/3} T$ and $(\partial U/\partial V)_T = -\tfrac23 a V^{-5/3} + \tfrac23 b V^{-1/3} T^2$. Multiplying $P(T, V)$ by $V$ yields $PV = \tfrac23 a V^{-2/3} + \tfrac23 b V^{2/3} T^2 = \tfrac23 U$ identically (the universal kinetic-virial relation of any 3D non-relativistic free gas, classical or quantum).
+      - kind: manipulation
+        text: >-
+          (b) Compute $\dbar Q = C_V\,\mathrm{d}T + \big[(\partial U/\partial V)_T + P\big]\mathrm{d}V$:
+          $(\partial U/\partial V)_T + P = \left(-\tfrac23 a V^{-5/3} + \tfrac23 b V^{-1/3} T^2\right) + \left(\tfrac23 a V^{-5/3} + \tfrac23 b V^{-1/3} T^2\right) = \tfrac43 b V^{-1/3} T^2$.
+          The zero-point $a V^{-5/3}$ terms cancel identically! Setting $\dbar Q = 0$ gives
+          $2 b V^{2/3} T\,\mathrm{d}T + \tfrac43 b V^{-1/3} T^2\,\mathrm{d}V = 0$.
+          Dividing by $2 b V^{2/3} T^2$ (for $T > 0$) yields $\frac{\mathrm{d}T}{T} + \frac{2}{3}\frac{\mathrm{d}V}{V} = 0$, which integrates to $\ln T + \tfrac23\ln V = \text{const}$, i.e. $T V^{2/3} = T_0 V_0^{2/3}$, or $V(T) = V_0(T_0/T)^{3/2}$.
+          Evaluating $P V^{5/3}$ along this curve gives $P V^{5/3} = \tfrac23 a + \tfrac23 b (V^{2/3} T)^2 = \text{const}$ — directly guaranteed by $PV = \tfrac23 U$ since $\mathrm{d}(\tfrac32 PV) + P\,\mathrm{d}V = 0 \implies PV^{5/3} = \text{const}$ regardless of the temperature dependence! (Note also that $\dbar Q/T = 2b V^{2/3}\,\mathrm{d}T + \tfrac43 b V^{-1/3} T\,\mathrm{d}V = \mathrm{d}(2b V^{2/3} T) = \mathrm{d}S$, so the adiabat is simply constant entropy $S = 2b V^{2/3} T$.)
+      - kind: manipulation
+        text: >-
+          (c) For free expansion from $(T_0, V_0)$ to $V_f = 2V_0$, set $U(T_f, 2V_0) = U(T_0, V_0)$:
+          $a(2V_0)^{-2/3} + b(2V_0)^{2/3} T_f^2 = a V_0^{-2/3} + b V_0^{2/3} T_0^2$.
+          Solving for $T_f^2$ gives
+          $T_f^2 = 2^{-2/3} T_0^2 + \frac{a}{b V_0^{4/3}}\,2^{-2/3}\left(1 - 2^{-2/3}\right) = T_0^2\left[2^{-2/3} + \frac{2^{-2/3}(1 - 2^{-2/3})}{\eta}\right]$.
+          Subtracting $T_0^2$ factors cleanly:
+          $\frac{T_f^2 - T_0^2}{T_0^2} = \left(1 - 2^{-2/3}\right)\left(\frac{2^{-2/3}}{\eta} - 1\right)$.
+          Thus $T_f > T_0 \iff \eta < 2^{-2/3} \approx 0.630$, $T_f = T_0 \iff \eta = 2^{-2/3}$, and $T_f < T_0 \iff \eta > 2^{-2/3}$.
+      - kind: formula
+        text: >-
+          $V(T) = V_0\left(\dfrac{T_0}{T}\right)^{3/2} \qquad P V^{5/3} = \text{const} \qquad \dfrac{T_f^2}{T_0^2} = 2^{-2/3}\left(1 + \dfrac{1 - 2^{-2/3}}{\eta}\right)$
+      - kind: substitution
+        text: >-
+          (c) With $2^{-2/3} = 0.62996$ and $1 - 2^{-2/3} = 0.37004$, in the degenerate regime $\eta = 0.10$:
+          $T_f^2/T_0^2 = 0.62996 + (0.62996)(0.37004)/0.10 = 0.62996 + 2.3311 = 2.9611 \implies T_f/T_0 = \sqrt{2.9611} = 1.721$ (a $72.1\%$ temperature increase!).
+          At the crossover $\eta = 2^{-2/3} = 0.6300$, $T_f/T_0 = 1.000$; at $\eta = 1.00$ (where the low-$T$ expansion is already leaving its validity range), $T_f/T_0 = \sqrt{0.8631} = 0.929$.
+      - kind: reasoning
+        text: >-
+          (c)–(d) In a degenerate Fermi gas ($\eta \ll 1$, i.e. $\kB T_0 \ll E_F$), the Pauli exclusion principle forces fermions into high-momentum zero-point states of total energy $U_0 = a V^{-2/3}$. Doubling the box volume relaxes this quantum confinement and drops the ground-state energy by $37\%$; because free expansion does no external work, all of that released zero-point energy must convert into thermal excitations $b V^{2/3} T^2$, warming the gas dramatically (consistent with the local Joule coefficient $\mu_J = -(\partial U/\partial V)_T/C_V = (U_0 - U_{\mathrm{th}})/(3 b V^{5/3} T) > 0$ whenever $U_0 > U_{\mathrm{th}}$). In contrast, along the quasistatic adiabat, the falling zero-point pressure $\tfrac23 a V^{-5/3}$ does external work on the piston ($\mathrm{d}U_0 = -P_0\,\mathrm{d}V$ cancels identically!), so zero-point energy leaves through the piston rather than heating the gas, and $T_{\mathrm{ad}} = 2^{-2/3} T_0 = 0.630\,T_0$. Finally, for every $a \ge 0$, $T_f^2 \ge 2^{-2/3} T_0^2 > 2^{-4/3} T_0^2 = T_{\mathrm{ad}}^2$, so $T_f > T_{\mathrm{ad}}$ always (and entropy $S_f/S_0 = 2^{2/3} T_f/T_0 \ge 2^{1/3} > 1$ always increases during free expansion).
+      - kind: limit
+        text: >-
+          Take $a \to 0$ ($\eta \to \infty$): $T_f \to 2^{-1/3} T_0 = 0.794\,T_0$ (free expansion cools because $(\partial U/\partial V)_T = +\tfrac23 b V^{-1/3} T^2 > 0$, yet still lands warmer than $T_{\mathrm{ad}} = 2^{-2/3} T_0 = 0.630\,T_0$). Take $T_0 \to 0$ ($\eta \to 0$) at fixed $a > 0$: even a zero-temperature Fermi gas warms to a finite temperature $T_f = \sqrt{(a/(b V_0^{4/3}))\,2^{-2/3}(1 - 2^{-2/3})} > 0$ after free expansion! Take $V_f \to V_0$: both $T_{\mathrm{ad}} \to T_0$ and $T_f \to T_0$.
+      - kind: units
+        text: >-
+          $[a] = \text{J}\cdot\text{m}^2$, $[b] = \text{J}/(\text{m}^2\cdot\text{K}^2)$, so $[a/(b V_0^{4/3})] = (\text{J}\cdot\text{m}^2)/(\text{J}\cdot\text{m}^{-2}\cdot\text{K}^{-2}\cdot\text{m}^4) = \text{K}^2 = [T^2]$, and $\eta$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) $C_V = 2b V^{2/3} T$, $(\partial U/\partial V)_T = -\tfrac23 a V^{-5/3} + \tfrac23 b V^{-1/3} T^2$, and $PV = \tfrac23 U$. (b) Adiabat: $V(T) = V_0(T_0/T)^{3/2}$ ($T V^{2/3} = \text{const}$ and $P V^{5/3} = \text{const}$). (c) Free expansion to $2V_0$ gives $T_f^2/T_0^2 = 2^{-2/3}[1 + (1 - 2^{-2/3})/\eta]$, warming whenever $\eta < 2^{-2/3} \approx 0.630$ ($T_f/T_0 = 1.721$ at $\eta = 0.10$) as Pauli zero-point energy converts into thermal energy. (d) $T_f > T_{\mathrm{ad}} = 2^{-2/3} T_0$ for all $a \ge 0, b > 0$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Exam 1, Problem 2 (A Real Gas)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/1a5203153fc7d5edb1cbc2772afa6ca0_MIT8_044S13_E1_b.pdf'
+      verified: '2026-12-04'
+      adapted: true
