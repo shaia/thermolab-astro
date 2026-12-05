@@ -1,0 +1,576 @@
+# Lesson 8.1 workbook: entropy, multiplicity, equal a priori probability, Stirling's approximation,
+# finite-N extensivity, subsystem entropy, and Shannon entropy.
+# Every problem is fresh and does not repeat lesson 8.1's worked examples.
+# Every numerical value was verified against src/physics/multiplicity.ts (K_B = 1.380649e-23 J/K,
+# logMultiplicity, stirlingLogFactorial, extensivityCheck, twoSubsystemChange, mixingEntropyPerObject).
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Problem Set 4, Problem 5 (A Strange Chain)
+# and Problem Set 5, Problem 1 (Correct Boltzmann Counting), downloaded and read on 2026-12-04.
+lang: en
+lesson: '8.1'
+practice:
+  - id: W-8.1-01
+    level: basic
+    objectives: [OBJ-8.1-2, OBJ-8.1-3]
+    prompt: >-
+      Exact counting for twelve molecules in a divided box. Twelve distinguishable gas molecules ($N = 12$) move freely inside an isolated box divided mentally into equal left and right halves, with zero energy difference between the two halves. A macrostate is specified by the count $n$ of molecules in the left half.
+      (a) Compute the total number of accessible microstates $2^N$, and evaluate the exact multiplicity $\Omega(12, n) = \binom{12}{n}$ for $n = 0, 1, 2, 4, 5, 6$. Verify that the unique peak sits at the even split $n = 6$.
+      (b) Under the fundamental assumption of statistical mechanics, compute the exact probabilities $P(n = 6)$, $P(n = 0)$, and the probability $P(5 \le n \le 7)$ of finding the gas within one molecule of the even split.
+      (c) Compute the multiplicity ratio $\Omega(12, 6)/\Omega(12, 0)$ and the Boltzmann entropy difference $[S(12, 6) - S(12, 0)]/\kB$, as well as $S(12, 6)$ in $\mathrm{J/K}$.
+      (d) Suppose an external electric field lowers the potential energy in the left half relative to the right half. Explain why the equal-probability formula $P(n) = \Omega(12, n)/2^{12}$ no longer applies, and state why equal a priori probability is a postulate rather than a theorem derived from Newton's laws.
+    answer: >-
+      (a) $2^{12} = 4096$; $\Omega(12, n) = 1, 12, 66, 495, 792, 924$ for $n = 0, 1, 2, 4, 5, 6$, peaking at $n = 6$. (b) $P(6) = 924/4096 = 0.2256$, $P(0) = 1/4096 = 2.441 \times 10^{-4}$, $P(5 \le n \le 7) = 2508/4096 = 0.6123$. (c) $\Omega(12, 6)/\Omega(12, 0) = 924$; $\Delta S/\kB = \ln 924 = 6.829$; $S(12, 6) = 9.428 \times 10^{-23}\,\mathrm{J/K}$. (d) With unequal energies, microstates at fixed total energy no longer share equal spatial weight; equal a priori probability is a foundational postulate tested through its predictions, not a theorem proved from mechanics.
+    solution:
+      - kind: given
+        text: >-
+          $N = 12$ distinguishable two-state molecules, energetically equivalent left and right halves, $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$.
+      - kind: law
+        text: >-
+          Two-state multiplicity $\Omega(N, n) = \binom{N}{n} = \dfrac{N!}{n!(N - n)!}$, total microstates $\sum_{n=0}^{N} \Omega(N, n) = 2^N$. Fundamental assumption of statistical mechanics: every accessible microstate of an isolated system has equal probability $2^{-N}$, so $P(n) = \Omega(N, n)/2^N$. Boltzmann entropy $S = \kB \ln \Omega$.
+      - kind: manipulation
+        text: >-
+          The ratio of consecutive multiplicities is $\dfrac{\Omega(N, n + 1)}{\Omega(N, n)} = \dfrac{N - n}{n + 1}$. For $N = 12$, this ratio exceeds $1$ for $n \le 5$ and falls below $1$ for $n \ge 6$, proving that $\Omega(12, n)$ rises monotonically to a unique maximum at $n = 6$ and falls symmetrically afterward because $\Omega(12, 12 - n) = \Omega(12, n)$.
+      - kind: formula
+        text: >-
+          $\Omega(N, n) = \dfrac{N!}{n!(N - n)!} \qquad P(n) = \dfrac{\Omega(N, n)}{2^N} \qquad \dfrac{S(N, n_2) - S(N, n_1)}{\kB} = \ln\dfrac{\Omega(N, n_2)}{\Omega(N, n_1)}$
+      - kind: substitution
+        text: >-
+          (a) Total microstates: $2^{12} = 4096$. Exact counts: $\Omega(12, 0) = 1$, $\Omega(12, 1) = 12$, $\Omega(12, 2) = \frac{12 \times 11}{2} = 66$, $\Omega(12, 4) = \frac{12 \times 11 \times 10 \times 9}{24} = 495$, $\Omega(12, 5) = \frac{12 \times 11 \times 10 \times 9 \times 8}{120} = 792$, $\Omega(12, 6) = \frac{792 \times 7}{6} = 924$.
+          (b) $P(6) = 924/4096 = 0.22559$; $P(0) = 1/4096 = 2.4414 \times 10^{-4}$. By symmetry $\Omega(12, 7) = \Omega(12, 5) = 792$, so $P(5 \le n \le 7) = (792 + 924 + 792)/4096 = 2508/4096 = 0.61230$ ($61.2\%$).
+          (c) $\Omega(12, 6)/\Omega(12, 0) = 924/1 = 924$. Since $S(12, 0) = \kB\ln 1 = 0$, $[S(12, 6) - S(12, 0)]/\kB = \ln 924 = 6.8287$, and $S(12, 6) = (1.380649 \times 10^{-23}\,\mathrm{J/K})(6.8287) = 9.428 \times 10^{-23}\,\mathrm{J/K}$.
+      - kind: reasoning
+        text: >-
+          (d) Equal a priori probability applies to all microstates sharing the same fixed total energy of an isolated system. If an external field lowers the potential energy of the left half, a configuration with more molecules on the left has lower potential energy and therefore leaves more kinetic energy (and more momentum microstates) than one with more molecules on the right, so the spatial counts alone no longer carry equal weight. Moreover, Newton's laws and energy conservation specify which microstates are dynamically accessible, never how likely each one is — equal a priori probability is an independent postulate validated by the agreement of statistical mechanics with experiment.
+      - kind: limit
+        text: >-
+          Check the boundary macrostates $n = 0$ and $n = 12$: $\Omega(12, 0) = \Omega(12, 12) = 1$, giving $S = 0$ and $P = 2^{-12}$. Even at $N = 12$, the three central macrostates ($23\%$ of the $13$ possible macrostates) already hold $61.2\%$ of all microstates.
+      - kind: units
+        text: >-
+          $\Omega$ and $P(n)$ are dimensionless; $[\kB\ln\Omega] = [\kB] = \mathrm{J/K}$.
+      - kind: result
+        text: >-
+          (a) $2^{12} = 4096$; $\Omega = 1, 12, 66, 495, 792, 924$ for $n = 0, 1, 2, 4, 5, 6$, uniquely peaking at $n = 6$. (b) $P(6) = 0.2256$, $P(0) = 2.441 \times 10^{-4}$, $P(5 \le n \le 7) = 0.6123$. (c) Ratio $= 924$, $\Delta S/\kB = 6.829$, $S(12, 6) = 9.428 \times 10^{-23}\,\mathrm{J/K}$. (d) Unequal energies break spatial symmetry; equal a priori probability is a postulate, not a theorem of mechanics.
+
+  - id: W-8.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-1, OBJ-8.1-2]
+    prompt: >-
+      Ehrenfest urn drift, Loschmidt's paradox, and recurrence timescales. In the Ehrenfest two-box urn, $N$ distinguishable particles start all in the left box ($n = N$). At each discrete step, one particle is chosen uniformly at random and moved to the opposite box.
+      (a) When the left box holds $n$ particles, write the one-step transition probabilities $p_{n \to n - 1}$ and $p_{n \to n + 1}$. Explain why the system drifts reliably toward $n = N/2$ even though no mechanical force pushes particles rightward and every single microstate transition $a \to b$ has the exact same probability $1/N$ as its reverse $b \to a$.
+      (b) Reconcile macroscopic one-way expansion with Loschmidt's paradox: if a gas expands from the left half of an isolated box into the full box and an external agent instantaneously reverses every molecular velocity, Newton's laws guarantee that the gas retraces its trajectory back into the left half. Why does this exact time-reversal symmetry not contradict the statistical second law?
+      (c) Once in equilibrium, the mean number of steps between returns to the corner state $n = N$ scales as $2^N$. At a stepping rate of $10^6\,\mathrm{s}^{-1}$, estimate the mean recurrence time for $N = 8$, $N = 50$, and $N = 1000$ (compare with the age of the universe, $\approx 1.4 \times 10^{10}\,\mathrm{yr}$), and explain the meaning of "nothing forbids the corner."
+      (d) State the epistemic status of the equal-probability rule behind $P(n) = \Omega(N, n)/2^N$: why is it a postulate rather than a theorem proved from conservation of energy?
+    answer: >-
+      (a) $p_{n \to n - 1} = n/N$ and $p_{n \to n + 1} = (N - n)/N$; when $n > N/2$, more single-particle moves point out of the crowded box than into it purely by counting, with zero force and symmetric microstate transitions. (b) Reversed-velocity microstates are mechanically valid, but they occupy an exponentially tiny fraction ($\sim 2^{-N}$) of equilibrium phase space, so an arbitrary equilibrium microstate almost never lies on a regathering trajectory. (c) $N = 8$: $2.56 \times 10^{-4}\,\mathrm{s}$; $N = 50$: $1.13 \times 10^{9}\,\mathrm{s} \approx 35.7\,\mathrm{yr}$; $N = 1000$: $\approx 10^{295}\,\mathrm{s} \approx 10^{288}\,\mathrm{yr}$ ($10^{277}$ universe ages). Return is permitted, never forbidden, just overwhelmingly improbable at large $N$. (d) Energy conservation identifies which microstates are accessible, not their probabilities; equal a priori probability is a postulate validated by experiment.
+    solution:
+      - kind: law
+        text: >-
+          In the Ehrenfest urn, each of the $N$ particles has probability $1/N$ of being selected on a given step, making every pair of adjacent microstates symmetric ($p(a \to b) = p(b \to a) = 1/N$). Under equal a priori probability, the equilibrium fraction of time spent in any single microstate is $2^{-N}$, so the mean recurrence time to the unique corner microstate $n = N$ is $2^N$ steps.
+      - kind: manipulation
+        text: >-
+          (a) From any microstate with $n$ particles in the left box, $n$ choices reduce $n$ by $1$ and $N - n$ choices increase $n$ by $1$, giving $p_{n \to n - 1} = n/N$ and $p_{n \to n + 1} = (N - n)/N$. The expected one-step change is $\langle \Delta n \rangle = (N - n)/N - n/N = 1 - 2n/N = -\dfrac{2}{N}\!\left(n - \dfrac{N}{2}\right)$, which is negative whenever $n > N/2$ and positive whenever $n < N/2$.
+      - kind: formula
+        text: >-
+          $p_{n \to n - 1} = \dfrac{n}{N} \qquad p_{n \to n + 1} = \dfrac{N - n}{N} \qquad \langle \Delta n \rangle = -\dfrac{2}{N}\!\left(n - \dfrac{N}{2}\right) \qquad \tau_{\mathrm{rec}} \sim \dfrac{2^N}{r}$
+      - kind: reasoning
+        text: >-
+          (a) No particle feels a rightward push, and reversing any individual move has the exact same probability $1/N$. The drift toward $n = N/2$ exists solely because when $n > N/2$, more of the $N$ equally likely picks happen to live in the fuller box — equivalently, there are vastly more microstates with $n - 1$ than with $n + 1$.
+          (b) Loschmidt's paradox notes that Newton's equations are invariant under $t \to -t$, $\mathbf{v}_i \to -\mathbf{v}_i$. Indeed, reversing every velocity sends the gas back into the left half. There is no contradiction with the statistical second law because the second law does not forbid regathering; it states that starting from a low-multiplicity macrostate, overwhelming probability carries the system into the vastly larger equilibrium macrostate, whereas hitting one of the rare equilibrium microstates whose velocities conspire to regather requires precision of order $2^{-N}$ and never occurs spontaneously.
+      - kind: substitution
+        text: >-
+          (c) With rate $r = 10^6\,\mathrm{s}^{-1}$ and $1\,\mathrm{yr} = 3.1558 \times 10^7\,\mathrm{s}$:
+          For $N = 8$: $2^8 = 256$ steps, $\tau_{\mathrm{rec}} = 256 / 10^6 = 2.56 \times 10^{-4}\,\mathrm{s}$ (happens thousands of times per second).
+          For $N = 50$: $2^{50} = 1.126 \times 10^{15}$ steps, $\tau_{\mathrm{rec}} = 1.126 \times 10^9\,\mathrm{s} \approx 35.7\,\mathrm{yr}$ (a human lifetime).
+          For $N = 1000$: $\log_{10}(2^{1000}) = 1000\log_{10} 2 = 301.03$, so $\tau_{\mathrm{rec}} \approx 10^{295.0}\,\mathrm{s} \approx 3.4 \times 10^{287}\,\mathrm{yr}$, exceeding the age of the universe ($\sim 1.4 \times 10^{10}\,\mathrm{yr}$) by a factor of more than $10^{277}$ (over $277$ orders of magnitude).
+      - kind: reasoning
+        text: >-
+          (d) Conservation of energy restricts an isolated system to the constant-energy surface of accessible microstates, but it says nothing about the probability weight of one accessible microstate versus another. Assigning equal probability to all accessible microstates is the fundamental postulate of statistical mechanics — motivated by symmetry and ergodicity, and accepted because every thermodynamic consequence built on it matches experiment.
+      - kind: limit
+        text: >-
+          At $n = N/2$, $p_{n \to n - 1} = p_{n \to n + 1} = 1/2$ and $\langle \Delta n \rangle = 0$: equilibrium is dynamic, with particles constantly crossing both ways while the net drift vanishes. At small $N$ ($N = 8$), spontaneous returns to $n = N$ occur routinely; as $N \to \infty$, $\tau_{\mathrm{rec}} \propto 2^N$ diverges exponentially, creating effective one-way irreversibility from completely reversible rules.
+      - kind: result
+        text: >-
+          (a) $p_{n \to n - 1} = n/N$ and $p_{n \to n + 1} = (N - n)/N$ drive statistical drift toward $n = N/2$ by pure counting with symmetric microstate transitions. (b) Time-reversed regathering trajectories are mechanically allowed but exponentially rare ($\sim 2^{-N}$), resolving Loschmidt's paradox. (c) Mean recurrence times jump from $2.56 \times 10^{-4}\,\mathrm{s}$ ($N = 8$) to $35.7\,\mathrm{yr}$ ($N = 50$) to $\sim 10^{288}\,\mathrm{yr}$ ($N = 1000$): nothing forbids the corner, yet macroscopic return never happens. (d) Equal a priori probability is a postulate, not a theorem derived from energy conservation.
+
+  - id: W-8.1-03
+    level: basic
+    objectives: [OBJ-8.1-4]
+    prompt: >-
+      Why Boltzmann's entropy must be a logarithm. Consider two independent spin subsystems: subsystem $A$ has $N_A = 8$ distinguishable spins with $n_A = 4$ pointing up, and subsystem $B$ has $N_B = 10$ distinguishable spins with $n_B = 5$ pointing up.
+      (a) Compute $\Omega_A$, $\Omega_B$, and the combined multiplicity $\Omega_{AB}$ of the composite macrostate $(n_A = 4, n_B = 5)$.
+      (b) Compute $S_A/\kB$, $S_B/\kB$, and $S_{AB}/\kB$ from $S = \kB \ln \Omega$, verify numerically that $S_{AB} = S_A + S_B$, and evaluate $S_{AB}$ in $\mathrm{J/K}$.
+      (c) A student proposes two alternative definitions of entropy: $S_1(\Omega) = c\sqrt{\Omega}$ and $S_2(\Omega) = c(\Omega - 1)$ (with constant $c > 0$). Test numerically on subsystems $A$ and $B$ whether either satisfies additivity $S(\Omega_A \Omega_B) = S(\Omega_A) + S(\Omega_B)$, and prove by differentiating $f(xy) = f(x) + f(y)$ with respect to $x$ (holding $y$ fixed) that the only smooth additive function is $f(\Omega) = c\ln\Omega$.
+      (d) What value must $f(1)$ take for any additive entropy function, and what does this imply for a system with a single accessible microstate ($\Omega = 1$)?
+    answer: >-
+      (a) $\Omega_A = 70$, $\Omega_B = 252$, $\Omega_{AB} = 17\,640$. (b) $S_A/\kB = 4.2485$, $S_B/\kB = 5.5294$, $S_{AB}/\kB = 9.7779 = S_A/\kB + S_B/\kB$; $S_{AB} = 1.350 \times 10^{-22}\,\mathrm{J/K}$. (c) Both fail badly: $\sqrt{17\,640} = 132.8 \ne 8.37 + 15.87 = 24.24$, and $17\,639 \ne 69 + 251 = 320$. Differentiating $f(xy) = f(x) + f(y)$ gives $y f'(xy) = f'(x)$; setting $x = 1$ yields $f'(y) = f'(1)/y$, so $f(\Omega) = c\ln\Omega$. (d) Setting $x = y = 1$ forces $f(1) = 0$, so a unique microstate ($\Omega = 1$) has $S = 0$.
+    solution:
+      - kind: given
+        text: >-
+          Independent subsystems $A$: $(N_A = 8, n_A = 4)$ and $B$: $(N_B = 10, n_B = 5)$; $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$.
+      - kind: law
+        text: >-
+          For independent subsystems, multiplicities multiply: $\Omega_{AB} = \Omega_A \Omega_B$. Thermodynamic entropy must be additive across independent subsystems: $S_{AB} = S_A + S_B$, which forces $S(\Omega) = \kB \ln \Omega$.
+      - kind: manipulation
+        text: >-
+          (c) Seek every differentiable function $f(\Omega)$ on $\Omega > 0$ satisfying $f(xy) = f(x) + f(y)$ for all $x, y > 0$. Differentiate both sides with respect to $x$ at fixed $y$ using the chain rule: $y f'(xy) = f'(x)$. Now set $x = 1$ and write $c \equiv f'(1)$: $y f'(y) = c$, so $f'(y) = c/y$. Integrating gives $f(y) = c\ln y + C_0$. Substituting $x = y = 1$ into $f(xy) = f(x) + f(y)$ gives $f(1) = 2f(1)$, forcing $f(1) = 0$, hence $C_0 = 0$ and $f(\Omega) = c\ln\Omega$. Physics fixes the scale constant $c = \kB$ to match thermodynamic temperature and units.
+      - kind: formula
+        text: >-
+          $\Omega_{AB} = \Omega_A \Omega_B \qquad f(xy) = f(x) + f(y) \implies f(\Omega) = c\ln\Omega \qquad S = \kB\ln\Omega$
+      - kind: substitution
+        text: >-
+          (a) $\Omega_A = \binom{8}{4} = \frac{8 \times 7 \times 6 \times 5}{24} = 70$; $\Omega_B = \binom{10}{5} = \frac{10 \times 9 \times 8 \times 7 \times 6}{120} = 252$; $\Omega_{AB} = 70 \times 252 = 17\,640$.
+          (b) $S_A/\kB = \ln 70 = 4.24850$; $S_B/\kB = \ln 252 = 5.52943$; $S_A/\kB + S_B/\kB = 9.77792$; directly, $S_{AB}/\kB = \ln(17\,640) = 9.77792$, matching identically. In SI units, $S_{AB} = (1.380649 \times 10^{-23}\,\mathrm{J/K})(9.77792) = 1.3500 \times 10^{-22}\,\mathrm{J/K}$.
+          (c) Testing $S_1(\Omega) = c\sqrt{\Omega}$: $S_1(\Omega_{AB})/c = \sqrt{17\,640} = 132.82$, whereas $(S_1(\Omega_A) + S_1(\Omega_B))/c = \sqrt{70} + \sqrt{252} = 8.367 + 15.875 = 24.241$ (off by a factor of $5.5$). Testing $S_2(\Omega) = c(\Omega - 1)$: $S_2(\Omega_{AB})/c = 17\,639$, whereas $(S_2(\Omega_A) + S_2(\Omega_B))/c = 69 + 251 = 320$ (off by a factor of $55$).
+      - kind: limit
+        text: >-
+          (d) Setting $\Omega_A = 1$ (a frozen subsystem with only one accessible microstate) leaves $\Omega_{AB} = 1 \cdot \Omega_B = \Omega_B$, so additivity $S_{AB} = S(1) + S_B = S_B$ forces $S(1) = 0$ uniquely. Adding a subsystem with zero configurational freedom adds zero entropy.
+      - kind: units
+        text: >-
+          $\ln\Omega$ is dimensionless; $S = \kB\ln\Omega$ carries the units of $\kB$, namely $\mathrm{J/K}$.
+      - kind: result
+        text: >-
+          (a) $\Omega_A = 70$, $\Omega_B = 252$, $\Omega_{AB} = 17\,640$. (b) $S_A/\kB = 4.2485$, $S_B/\kB = 5.5294$, $S_{AB}/\kB = 9.7779 = S_A/\kB + S_B/\kB$, $S_{AB} = 1.350 \times 10^{-22}\,\mathrm{J/K}$. (c) Both non-logarithmic proposals fail additivity; differentiating $f(xy) = f(x) + f(y)$ proves $f(\Omega) = c\ln\Omega$ uniquely. (d) $S(1) = 0$ is forced by additivity.
+
+  - id: W-8.1-04
+    level: mid
+    objectives: [OBJ-8.1-3, OBJ-8.1-5]
+    prompt: >-
+      Gaussian peak approximation and $10\%$ off-peak suppression. For $N$ independent two-state objects, define the fractional deviation from the even split by $\epsilon \equiv (n - N/2)/N$, so $n = N(\tfrac12 + \epsilon)$. Near the peak ($|\epsilon| \ll 1$), expanding $\ln\Omega(N, n)$ around $n = N/2$ gives the Gaussian approximation $\Omega(N, n)/\Omega(N, N/2) \approx \exp\!\big(-2(\Delta n)^2/N\big) = \exp(-2\epsilon^2 N)$, with standard deviation $\sigma = \sqrt{N}/2$.
+      (a) Consider a $60/40$ split ($\epsilon = 0.10$, a $10\%$ shift in the left-half fraction away from $50\%$). Compute the Gaussian prediction $\exp(-2\epsilon^2 N)$ and its natural logarithm $-2\epsilon^2 N$ for $N = 400$ and $N = 2500$, and compare with the exact values $\ln\big[\Omega(400, 240)/\Omega(400, 200)\big] = -8.0338$ and $\ln\big[\Omega(2500, 1500)/\Omega(2500, 1250)\big] = -50.3184$.
+      (b) Using the 2-term Stirling expansion of $\ln\big[\Omega(N, N(\tfrac12 + \epsilon))/\Omega(N, N/2)\big] \approx -N\big[(\tfrac12 + \epsilon)\ln(1 + 2\epsilon) + (\tfrac12 - \epsilon)\ln(1 - 2\epsilon)\big]$ through order $\epsilon^4$, show that the next correction is $-\tfrac{4}{3}N\epsilon^4 < 0$, and explain why the exact binomial tail drops slightly faster than the Gaussian prediction at $\epsilon = 0.10$.
+      (c) Using the Gaussian formula, find the smallest multiple of $10$ for $N$ at which a $60/40$ split is suppressed below $10^{-10}$ of the peak (so that $0.6N$ is an integer), and check how the quartic correction shifts this threshold slightly downward.
+      (d) Compute $\sigma = \sqrt{N}/2$, the relative peak width $\sigma/(N/2) = 1/\sqrt{N}$, and the number of standard deviations $z = |\Delta n|/\sigma$ corresponding to $\epsilon = 0.10$ for both $N = 400$ and $N = 2500$, explaining why a fixed fractional shift $\epsilon$ moves ever deeper into the tail as $N$ grows.
+    answer: >-
+      (a) $N = 400$: Gaussian $\ln R = -8.000$ ($R = 3.355 \times 10^{-4}$) vs exact $-8.0338$ ($3.243 \times 10^{-4}$). $N = 2500$: Gaussian $\ln R = -50.000$ ($R = 1.929 \times 10^{-22}$) vs exact $-50.3184$ ($1.403 \times 10^{-22}$). (b) Expanding to $\epsilon^4$ gives $-2N\epsilon^2 - \tfrac{4}{3}N\epsilon^4$; the negative quartic term makes exact tails decay slightly faster than the Gaussian. (c) Gaussian requires $N > 500\ln 10 = 1151.3$, so $N = 1160$; with the exact quartic tail, $N = 1150$ already drops to $8.96 \times 10^{-11} < 10^{-10}$. (d) $N = 400$: $\sigma = 10$, $\sigma/(N/2) = 0.050$, $z = 4.0$; $N = 2500$: $\sigma = 25$, $\sigma/(N/2) = 0.020$, $z = 10.0$; in general $z = 2\epsilon\sqrt{N}$ grows as $\sqrt{N}$.
+    solution:
+      - kind: given
+        text: >-
+          Fractional shift $\epsilon = (n - N/2)/N = 0.10$ ($n = 0.6N$); $N = 400$ and $N = 2500$; exact log-ratios $-8.0338$ ($N = 400$) and $-50.3184$ ($N = 2500$).
+      - kind: law
+        text: >-
+          Near the peak $n = N/2$, $\Omega(N, n)/\Omega(N, N/2) \approx \exp\!\left(-\dfrac{(\Delta n)^2}{2\sigma^2}\right)$ with $\sigma = \dfrac{\sqrt{N}}{2}$, so $\dfrac{(\Delta n)^2}{2\sigma^2} = \dfrac{2(\Delta n)^2}{N} = 2\epsilon^2 N$.
+      - kind: manipulation
+        text: >-
+          (b) Using 2-term Stirling $\ln(k!) \approx k\ln k - k$,
+          $\ln\Omega(N, N(\tfrac12 + \epsilon)) \approx N\ln 2 - N\big[(\tfrac12 + \epsilon)\ln(1 + 2\epsilon) + (\tfrac12 - \epsilon)\ln(1 - 2\epsilon)\big]$.
+          Expand $\ln(1 \pm u) = \pm u - \tfrac12 u^2 \pm \tfrac13 u^3 - \tfrac14 u^4 + \cdots$ with $u = 2\epsilon$:
+          $(\tfrac12 + \tfrac{u}{2})(u - \tfrac12 u^2 + \tfrac13 u^3 - \tfrac14 u^4) + (\tfrac12 - \tfrac{u}{2})(-u - \tfrac12 u^2 - \tfrac13 u^3 - \tfrac14 u^4) = \tfrac12 u^2 + \tfrac{1}{12} u^4 + \cdots = 2\epsilon^2 + \tfrac{4}{3}\epsilon^4 + \cdots$.
+          Hence $\ln\dfrac{\Omega(N, n)}{\Omega(N, N/2)} \approx -2N\epsilon^2 - \dfrac{4}{3}N\epsilon^4$. Every higher even term in the series ($-\tfrac{32}{15}N\epsilon^6 - \cdots$) is also negative, pulling the exact binomial tail strictly below the Gaussian curve at fixed $\epsilon$ (notice that adding the 3-term Stirling prefactor $-\tfrac12\ln(1 - 4\epsilon^2) = +0.0204$ at $\epsilon = 0.10$ to the full 2-term Stirling expression gives $-8.0338$ at $N = 400$ and $-50.3184$ at $N = 2500$, matching exact counting).
+      - kind: formula
+        text: >-
+          $\ln\dfrac{\Omega(N, N(\tfrac12 + \epsilon))}{\Omega(N, N/2)} = -2N\epsilon^2 - \dfrac{4}{3}N\epsilon^4 + O(N\epsilon^6) \qquad \sigma = \dfrac{\sqrt{N}}{2} \qquad \dfrac{\sigma}{N/2} = \dfrac{1}{\sqrt{N}} \qquad z = 2\epsilon\sqrt{N}$
+      - kind: substitution
+        text: >-
+          (a) For $\epsilon = 0.10$, $2\epsilon^2 = 0.0200$:
+          At $N = 400$: Gaussian gives $\ln R = -0.02(400) = -8.000$, $R = e^{-8} = 3.355 \times 10^{-4}$; exact gives $e^{-8.0338} = 3.243 \times 10^{-4}$ (Gaussian is $3.4\%$ high).
+          At $N = 2500$: Gaussian gives $\ln R = -0.02(2500) = -50.000$, $R = e^{-50} = 1.929 \times 10^{-22}$; exact gives $e^{-50.3184} = 1.403 \times 10^{-22}$ (the quartic shift $-\tfrac{4}{3}(2500)(10^{-4}) = -0.333$ together with higher-order and prefactor terms yields a net shift of $-0.318$, multiplying $R$ by $e^{-0.318} = 0.727$).
+          (c) Gaussian threshold: $e^{-0.02 N} < 10^{-10} \implies 0.02 N > 10\ln 10 = 23.026 \implies N > 1151.3$, so the smallest multiple of $10$ is $N = 1160$. With the exact exponent $-0.020136 N$, the threshold drops to $23.026 / 0.020136 = 1143.5$, so $N = 1150$ already gives $\ln R = -23.135$ ($R = 8.96 \times 10^{-11} < 10^{-10}$).
+          (d) At $N = 400$: $\sigma = \sqrt{400}/2 = 10$, $\sigma/(N/2) = 1/20 = 0.050$ ($5.0\%$), $z = 40/10 = 4.0$. At $N = 2500$: $\sigma = \sqrt{2500}/2 = 25$, $\sigma/(N/2) = 1/50 = 0.020$ ($2.0\%$), $z = 250/25 = 10.0$.
+      - kind: limit
+        text: >-
+          Hold $z = 2\epsilon\sqrt{N}$ fixed as $N \to \infty$: then $\epsilon = z/(2\sqrt{N}) \to 0$, so the quartic term $-\tfrac{4}{3}N\epsilon^4 = -z^4/(12N) \to 0$ and the Gaussian becomes exact everywhere within a fixed number of standard deviations. Hold $\epsilon > 0$ fixed instead: then $z = 2\epsilon\sqrt{N} \to \infty$ and the suppression vanishes exponentially as $e^{-c(\epsilon)N}$.
+      - kind: units
+        text: >-
+          $N$, $\epsilon$, $z$, and $\Omega/\Omega_{\max}$ are all dimensionless.
+      - kind: result
+        text: >-
+          (a) $N = 400$: $3.355 \times 10^{-4}$ (Gaussian) vs $3.243 \times 10^{-4}$ (exact); $N = 2500$: $1.929 \times 10^{-22}$ vs $1.403 \times 10^{-22}$. (b) The quartic term $-\tfrac{4}{3}N\epsilon^4 < 0$ makes exact tails decay slightly faster than the Gaussian. (c) $N = 1160$ by the Gaussian formula ($N = 1150$ exactly). (d) $\sigma = 10$ ($5.0\%$, $z = 4$) at $N = 400$ and $\sigma = 25$ ($2.0\%$, $z = 10$) at $N = 2500$; $z = 2\epsilon\sqrt{N}$ grows as $\sqrt{N}$.
+
+  - id: W-8.1-05
+    level: mid
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      Fluctuation width from a mole-scale flask down to a nanopore. A sealed laboratory flask holds $0.500\,\mathrm{mol}$ of nitrogen gas ($N = 3.011 \times 10^{23}$ molecules) in equilibrium, divided mentally into equal left and right halves.
+      (a) Compute the equilibrium mean left-half count $\bar{n} = N/2$, the absolute standard deviation $\sigma = \sqrt{N}/2$, and the relative fluctuation width $\sigma/\bar{n} = 1/\sqrt{N}$.
+      (b) Suppose an ultra-sensitive density gauge watches the flask for a spontaneous one-part-in-a-billion excess in the left half: $\epsilon = \Delta n / N = 1.0 \times 10^{-9}$ (so $n/N = 0.5 + 10^{-9}$). Express this tiny deviation in units of $\sigma$, and estimate $\log_{10}\!\big[\Omega(N, n)/\Omega(N, N/2)\big]$.
+      (c) Compare with a nanoscopic pore holding only $N = 1.0 \times 10^4$ gas molecules: compute $\sigma$, $\sigma/\bar{n}$, and the suppression ratio $\Omega(N, n)/\Omega(N, N/2)$ for a $1\%$ excess ($\epsilon = 0.01$, i.e., $n = 5100$ vs $5000$). Explain why macroscopic thermodynamics states a sharp equilibrium density without error bars, whereas nanoscale systems exhibit measurable density fluctuations.
+      (d) A student argues: "Because $\sigma = 2.74 \times 10^{11}$ molecules in the flask is over five billion times larger than $\sigma = 50$ molecules in the nanopore, the macroscopic flask must be wildly noisier and less predictable." Refute this claim precisely.
+    answer: >-
+      (a) $\bar{n} = 1.506 \times 10^{23}$, $\sigma = 2.744 \times 10^{11}$, $\sigma/\bar{n} = 1.822 \times 10^{-12}$. (b) $z = 1.097 \times 10^{3}\,\sigma$; $\log_{10}(\Omega/\Omega_{\max}) = -2.615 \times 10^{5}$ (a suppression of $\sim 10^{-261\,500}$). (c) Nanopore ($N = 10^4$): $\sigma = 50$, $\sigma/\bar{n} = 0.010$ ($1.0\%$); for $\epsilon = 0.01$, $\Omega/\Omega_{\max} = e^{-2} = 0.1353$ (quite common!). (d) Predictability of a macroscopic density depends on the *relative* scatter $\sigma/\bar{n} = 1/\sqrt{N}$, which shrinks by $10^{10}$ from the nanopore ($1\%$) to the flask ($1.8 \times 10^{-12}$), even though the absolute count spread $\sigma \propto \sqrt{N}$ grows.
+    solution:
+      - kind: given
+        text: >-
+          Flask: $n_{\mathrm{mol}} = 0.500\,\mathrm{mol}$, $N_A = 6.02214 \times 10^{23}\,\mathrm{mol}^{-1}$, so $N = 3.0111 \times 10^{23}$; fractional excess $\epsilon = 1.0 \times 10^{-9}$. Nanopore: $N = 1.0 \times 10^4$, $\epsilon = 0.01$.
+      - kind: law
+        text: >-
+          For an $N$-object symmetric two-state system, $\bar{n} = N/2$, $\sigma = \sqrt{N}/2$, relative width $\sigma/\bar{n} = 1/\sqrt{N}$, and near the peak $\ln[\Omega(N, n)/\Omega(N, N/2)] \approx -2\epsilon^2 N = -\tfrac12 z^2$ with $z = 2\epsilon\sqrt{N}$.
+      - kind: formula
+        text: >-
+          $\bar{n} = \dfrac{N}{2} \qquad \sigma = \dfrac{\sqrt{N}}{2} \qquad \dfrac{\sigma}{\bar{n}} = \dfrac{1}{\sqrt{N}} \qquad \log_{10}\dfrac{\Omega(N, n)}{\Omega(N, N/2)} \approx -\dfrac{2\epsilon^2 N}{\ln 10}$
+      - kind: substitution
+        text: >-
+          (a) $\bar{n} = 3.0111 \times 10^{23}/2 = 1.5055 \times 10^{23}$; $\sqrt{N} = 5.4873 \times 10^{11}$; $\sigma = 5.4873 \times 10^{11}/2 = 2.7437 \times 10^{11}$; $\sigma/\bar{n} = 1/(5.4873 \times 10^{11}) = 1.8224 \times 10^{-12}$.
+          (b) For $\epsilon = 10^{-9}$, $\Delta n = \epsilon N = 3.0111 \times 10^{14}$, so $z = \Delta n/\sigma = 2\epsilon\sqrt{N} = 2(10^{-9})(5.4873 \times 10^{11}) = 1097.5$. Then $\ln(\Omega/\Omega_{\max}) \approx -2(10^{-18})(3.0111 \times 10^{23}) = -6.0221 \times 10^{5}$, giving $\log_{10}(\Omega/\Omega_{\max}) = -6.0221 \times 10^5 / 2.30259 = -2.6154 \times 10^{5}$ — a suppression factor of $10^{-261\,540}$!
+          (c) For the nanopore ($N = 10^4$): $\bar{n} = 5000$, $\sigma = \sqrt{10^4}/2 = 50$, $\sigma/\bar{n} = 1/100 = 0.010$ ($1.0\%$). At $\epsilon = 0.01$ ($\Delta n = 100 = 2\sigma$), $\ln(\Omega/\Omega_{\max}) \approx -2(10^{-4})(10^4) = -2.000$ (exact $-1.99993$), so $\Omega(10^4, 5100)/\Omega(10^4, 5000) = e^{-2} = 0.1353$ — over one-eighth as likely as the exact peak!
+      - kind: reasoning
+        text: >-
+          (c)–(d) Comparing $\sigma = 2.74 \times 10^{11}$ directly against $\sigma = 50$ ignores the fact that the mean count $\bar{n} = N/2$ grew even faster — by $3 \times 10^{19}$, not just $5.5 \times 10^9$. Macroscopic sensors measure intensive quantities such as density $\rho = n/(V/2)$ or fraction $n/N$, whose scatter is the *relative* width $\sigma/\bar{n} = 1/\sqrt{N}$. In the $10^4$-molecule pore, $1\%$ density swings happen routinely ($e^{-2} \approx 14\%$ of peak height); in the $0.50\,\mathrm{mol}$ flask, even a $10^{-9}$ swing sits more than a thousand standard deviations into the tail and will never be seen.
+      - kind: limit
+        text: >-
+          Notice that the quartic correction at $\epsilon = 10^{-9}$ is $-\tfrac43 N\epsilon^4 \approx -4 \times 10^{-13}$, completely negligible compared with $-6.02 \times 10^5$: the Gaussian exponent is exact to $17$ significant figures at $\epsilon = 10^{-9}$! As $N \to \infty$, $\sigma \to \infty$ while $\sigma/\bar{n} = 1/\sqrt{N} \to 0$.
+      - kind: units
+        text: >-
+          $N$, $\bar{n}$, $\sigma$, $\epsilon$, and $z$ are pure counts or dimensionless ratios; $[N_A] = \mathrm{mol}^{-1}$ so $[n_{\mathrm{mol}} N_A] = 1$.
+      - kind: result
+        text: >-
+          (a) $\bar{n} = 1.506 \times 10^{23}$, $\sigma = 2.744 \times 10^{11}$, $\sigma/\bar{n} = 1.822 \times 10^{-12}$. (b) $z = 1097\,\sigma$, $\log_{10}(\Omega/\Omega_{\max}) = -2.615 \times 10^{5}$. (c) Nanopore ($N = 10^4$): $\sigma = 50$, $\sigma/\bar{n} = 1.0\%$, and a $1\%$ excess sits at $e^{-2} = 0.1353$ of the peak. (d) Macroscopic predictability is governed by the relative scatter $1/\sqrt{N}$, which shrinks to $1.8 \times 10^{-12}$ even as absolute $\sigma$ grows.
+
+  - id: W-8.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-4, OBJ-8.1-6]
+    prompt: >-
+      Isotope-mixing crystal entropy and why entropy is not "visible disorder." Two flawless silicon crystals each contain $N = 2000$ atoms on identical diamond-cubic lattices at the same temperature and spacing. Crystal 1 is $100\%$ pure $^{28}\mathrm{Si}$. Crystal 2 contains $500$ atoms of $^{29}\mathrm{Si}$ ($\alpha = 0.25$) and $1500$ atoms of $^{28}\mathrm{Si}$ distributed randomly across the lattice sites. Because $^{28}\mathrm{Si}$ and $^{29}\mathrm{Si}$ are chemically identical, both crystals have identical geometry, Bragg diffraction spots, and visual perfection.
+      (a) Compute the configurational multiplicity logarithm $\ln\Omega$ and configurational Boltzmann entropy $S/\kB$ (and $S$ in $\mathrm{J/K}$) for both Crystal 1 and Crystal 2 (give the 2-term Stirling estimate $N[-\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)]$ and compare with the exact value $\ln\binom{2000}{500} = 1120.79$). Explain why identifying entropy with "visible messiness" fails on this pair.
+      (b) Now consider Crystal 3, which holds the exact same $500$ atoms of $^{29}\mathrm{Si}$ and $1500$ atoms of $^{28}\mathrm{Si}$, but strictly segregated: all $500$ atoms of $^{29}\mathrm{Si}$ occupy the left quarter of the crystal and all $1500$ atoms of $^{28}\mathrm{Si}$ occupy the right three quarters. What are $\Omega$ and $S$ of Crystal 3, and what drives isotopic interdiffusion when the crystal is annealed?
+      (c) A student says: "Freezing liquid water into a geometrically ordered ice crystal inside a household freezer violates the second law of thermodynamics, because the water's entropy drops." Refute this statement by identifying which entropy decreases, which entropy increases, and which entropy the second law actually constrains.
+    answer: >-
+      (a) Crystal 1: $\Omega = 1$, $S = 0$. Crystal 2: 2-term Stirling gives $\ln\Omega \approx 1124.67$ (exact $1120.79$, $\Omega = 5.65 \times 10^{486}$), $S = 1120.8\,\kB = 1.547 \times 10^{-20}\,\mathrm{J/K}$. Both crystals look identically ordered, proving entropy counts accessible microstates, not visual messiness. (b) Crystal 3 has $\Omega = 1$, $S = 0$; annealing lets atoms exchange sites, overwhelmingly populating the $\sim 10^{487}$ mixed configurations. (c) The water is not isolated: its entropy drops ($\Delta S_{\mathrm{water}} < 0$), while the freezer rejects latent heat plus electrical work into the kitchen air ($\Delta S_{\mathrm{room}} > |\Delta S_{\mathrm{water}}|$), so the total entropy of the isolated whole satisfies $\Delta S_{\mathrm{tot}} = \Delta S_{\mathrm{water}} + \Delta S_{\mathrm{room}} > 0$.
+    solution:
+      - kind: given
+        text: >-
+          $N = 2000$ lattice sites; Crystal 1: $n = 0$ atoms of $^{29}\mathrm{Si}$; Crystal 2: $n = 500$ ($\alpha = 0.25$) randomly mixed; Crystal 3: $n = 500$ segregated to a specified block of $500$ sites; $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$.
+      - kind: law
+        text: >-
+          Boltzmann entropy $S = \kB \ln \Omega$, where $\Omega$ counts distinct accessible microstates consistent with the macrostate. For $\alpha N$ atoms of one isotope and $(1 - \alpha)N$ of another on $N$ lattice sites, $\Omega = \binom{N}{\alpha N}$ and 2-term Stirling gives $\ln\Omega \approx N\big[-\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)\big]$. The second law constrains the total entropy $S_{\mathrm{tot}}$ of an isolated system, not an open subsystem.
+      - kind: formula
+        text: >-
+          $\Omega = \binom{N}{n} \qquad \dfrac{S_{\mathrm{mix}}}{N\kB} \approx -\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)$
+      - kind: substitution
+        text: >-
+          (a) Crystal 1 has only one arrangement ($\Omega = 1$), so $S_1 = \kB\ln 1 = 0$. For Crystal 2 ($\alpha = 0.25$, $1 - \alpha = 0.75$): per site, $s_{\mathrm{mix}}(0.25) = -(0.25\ln 0.25 + 0.75\ln 0.75) = -(0.25(-1.38629) + 0.75(-0.28768)) = 0.34657 + 0.21576 = 0.56234$. Multiplying by $N = 2000$ gives 2-term Stirling $\ln\Omega \approx 1124.67$. Subtracting the 3-term logarithmic correction $\tfrac12\ln[2\pi N\alpha(1 - \alpha)] = \tfrac12\ln(2356.2) = 3.8824$ gives $1120.79$, matching the exact value $\ln\binom{2000}{500} = 1120.788$ ($\Omega = 5.648 \times 10^{486}$). Thus $S_2 = 1120.8\,\kB = (1.380649 \times 10^{-23}\,\mathrm{J/K})(1120.79) = 1.547 \times 10^{-20}\,\mathrm{J/K}$.
+      - kind: reasoning
+        text: >-
+          (a) Visually and crystallographically, Crystal 1 and Crystal 2 are indistinguishable — every atom sits on an exact lattice point. Yet Crystal 2 has $5.6 \times 10^{486}$ distinct isotopic arrangements sharing the same macroscopic appearance and energy, whereas Crystal 1 has only $1$. Calling entropy "disorder" wrongly predicts $S_2 \approx S_1 = 0$; Boltzmann's counting definition gets the exact entropy of mixing immediately.
+          (b) Requiring all $500$ atoms of $^{29}\mathrm{Si}$ to sit on the specified left quarter leaves $\Omega_3 = 1$ and $S_3 = 0$. When annealed so atoms can swap neighboring sites by thermal agitation, there is no chemical energy favoring mixing, yet random hops overwhelmingly carry the crystal from its $1$ segregated microstate into the $5.6 \times 10^{486}$ mixed microstates.
+          (c) Freezing water in a freezer does lower the water's entropy ($\Delta S_{\mathrm{water}} < 0$), because molecules lose translational microstates when locked into ice. That never violates the second law because the water is not isolated: the freezer compressor extracts heat from the water and dumps both that heat and the electrical work it consumes into the warmer room air, increasing the room's entropy by $\Delta S_{\mathrm{room}} > |\Delta S_{\mathrm{water}}|$. Only the combined isolated system (water $+$ freezer $+$ power source $+$ room) is constrained, and its total entropy strictly increases: $\Delta S_{\mathrm{tot}} > 0$.
+      - kind: limit
+        text: >-
+          Send $\alpha \to 0$ or $\alpha \to 1$: using $\lim_{\alpha \to 0^+} \alpha\ln\alpha = 0$, $s_{\mathrm{mix}}(\alpha) \to 0$ and Crystal 2 smoothly recovers the pure Crystal 1 ($S = 0$). Setting $\alpha = 0.5$ maximizes $s_{\mathrm{mix}}$ at $\ln 2 = 0.6931$ per site.
+      - kind: units
+        text: >-
+          $\alpha$ and $s_{\mathrm{mix}}(\alpha)$ are dimensionless; $[S] = [\kB] = \mathrm{J/K}$.
+      - kind: result
+        text: >-
+          (a) Crystal 1: $\Omega = 1, S = 0$; Crystal 2: $\ln\Omega = 1120.8$ (2-term Stirling $1124.7$), $S = 1.547 \times 10^{-20}\,\mathrm{J/K}$, refuting "entropy = visual disorder." (b) Crystal 3 has $\Omega = 1, S = 0$; random site exchanges drive mixing purely by multiplicity. (c) Water freezing lowers $S_{\mathrm{water}}$ ($\Delta S_{\mathrm{water}} < 0$) while raising $S_{\mathrm{room}}$ by more, keeping $\Delta S_{\mathrm{tot}} > 0$.
+
+  - id: W-8.1-07
+    level: mid
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      Stirling's approximation across orders: why absolute and relative errors behave differently. Consider the three truncated forms of Stirling's asymptotic series for $\ln(N!)$:
+      2-term $L_0(N) = N\ln N - N$,
+      3-term $L_1(N) = N\ln N - N + \tfrac12\ln(2\pi N)$,
+      and 4-term $L_2(N) = N\ln N - N + \tfrac12\ln(2\pi N) + \dfrac{1}{12N}$.
+      (a) Evaluate exact $\ln(N!)$ alongside $L_0(N)$, $L_1(N)$, and $L_2(N)$ for $N = 5$, $N = 50$, and $N = 500$ (note: $\ln(5!) = 4.787492$, $\ln(50!) = 148.477767$, $\ln(500!) = 2611.330458$). Tabulate the absolute error $\ln(N!) - L_k(N)$ and relative error $[\ln(N!) - L_k(N)]/\ln(N!)$ for $k = 0, 1$.
+      (b) Explain the apparent paradox in the 2-term formula $L_0(N)$: its absolute error *grows* steadily with $N$ ($1.74 \to 2.88 \to 4.03$), yet its relative error *shrinks* rapidly toward zero ($36.4\% \to 1.94\% \to 0.154\%$).
+      (c) Compare the 3-term absolute error $\ln(N!) - L_1(N)$ against $1/(12N)$ at $N = 5, 50, 500$, and check that $L_1(500)$ is already accurate to better than $2 \times 10^{-4}$ in absolute value.
+      (d) Substitute $L_0$ and $L_1$ into $\ln\Omega(N, N/2) = \ln(N!) - 2\ln((N/2)!)$ to obtain the 2-term estimate $N\ln 2$ and the 3-term estimate $N\ln 2 - \tfrac12\ln(\pi N/2)$. Evaluate both at $N = 50$ (exact $32.471$) and $N = 500$ (exact $343.240$), and state clearly when dropping the $\tfrac12\ln(\pi N/2)$ term is harmless (computing entropy per particle $S/(N\kB)$) and when it causes a huge error (computing $\Omega$ itself!).
+    answer: >-
+      (a) $N = 5$: $L_0 = 3.0472$ (abs err $1.740$, rel $36.4\%$), $L_1 = 4.7708$ (abs err $0.01665$, rel $0.348\%$), $L_2 = 4.78751$. $N = 50$: $L_0 = 145.601$ (abs err $2.877$, rel $1.94\%$), $L_1 = 148.4761$ (abs err $1.667 \times 10^{-3}$, rel $1.12 \times 10^{-5}$), $L_2 = 148.47777$. $N = 500$: $L_0 = 2607.304$ (abs err $4.026$, rel $0.154\%$), $L_1 = 2611.3303$ (abs err $1.667 \times 10^{-4}$, rel $6.38 \times 10^{-8}$), $L_2 = 2611.33046$. (b) The omitted term $\tfrac12\ln(2\pi N)$ diverges logarithmically, while $\ln(N!) \sim N\ln N$ grows much faster, so their ratio vanishes as $\ln(2\pi N)/(2N\ln N)$. (c) $1/(12N) = 1.667 \times 10^{-2}, 1.667 \times 10^{-3}, 1.667 \times 10^{-4}$, matching $\ln(N!) - L_1(N)$ to $3$–$6$ digits. (d) At $N = 50$: $34.657$ (2-term) vs $32.476$ (3-term, exact $32.471$); at $N = 500$: $346.574$ vs $343.240$ (exact $343.240$). Dropping $\tfrac12\ln(\pi N/2)$ barely changes $S/(N\kB)$ for large $N$, but exponentiating it overestimates $\Omega$ itself by the diverging factor $\sqrt{\pi N/2}$ ($8.86\times$ at $N = 50$, $28.0\times$ at $N = 500$).
+    solution:
+      - kind: given
+        text: >-
+          $N = 5, 50, 500$; exact $\ln(5!) = 4.787492$, $\ln(50!) = 148.477767$, $\ln(500!) = 2611.330458$; exact $\ln\Omega(50, 25) = 32.47056$, $\ln\Omega(500, 250) = 343.23999$.
+      - kind: law
+        text: >-
+          Stirling's asymptotic expansion: $\ln(N!) = N\ln N - N + \tfrac12\ln(2\pi N) + \dfrac{1}{12N} - \dfrac{1}{360N^3} + \cdots$, where for every $N \ge 1$ the error of the 3-term formula $L_1(N)$ satisfies $0 < \ln(N!) - L_1(N) < \dfrac{1}{12N}$.
+      - kind: manipulation
+        text: >-
+          (d) Substitute $L_0(N)$ into $\ln\Omega(N, N/2) = \ln(N!) - 2\ln((N/2)!)$:
+          $(N\ln N - N) - 2\big[\tfrac{N}{2}\ln(N/2) - \tfrac{N}{2}\big] = N\ln N - N(\ln N - \ln 2) = N\ln 2$.
+          Now include the 3-term $\tfrac12\ln(2\pi k)$ correction:
+          $\tfrac12\ln(2\pi N) - 2\cdot\tfrac12\ln(2\pi \cdot N/2) = \tfrac12\ln(2\pi N) - \ln(\pi N) = \tfrac12\ln\dfrac{2\pi N}{\pi^2 N^2} = -\tfrac12\ln\dfrac{\pi N}{2}$.
+          Thus the 3-term peak formula is $\ln\Omega(N, N/2) \approx N\ln 2 - \tfrac12\ln(\pi N/2)$, corresponding to $\Omega(N, N/2) \approx 2^N / \sqrt{\pi N/2}$.
+      - kind: formula
+        text: >-
+          $L_1(N) = N\ln N - N + \dfrac{1}{2}\ln(2\pi N) \qquad \ln(N!) - L_1(N) \approx \dfrac{1}{12N} \qquad \ln\Omega\!\left(N, \dfrac{N}{2}\right) \approx N\ln 2 - \dfrac{1}{2}\ln\!\left(\dfrac{\pi N}{2}\right)$
+      - kind: substitution
+        text: >-
+          (a) & (c) Evaluating at $N = 5, 50, 500$:
+          $N = 5$: $L_0 = 5\ln 5 - 5 = 3.047190$ (abs err $1.74030$, rel $36.35\%$); $\tfrac12\ln(10\pi) = 1.723657$, so $L_1 = 4.770847$ (abs err $1.6645 \times 10^{-2}$ vs $1/60 = 1.6667 \times 10^{-2}$, rel $3.48 \times 10^{-3}$); $L_2 = 4.787514$ (abs err $-2.20 \times 10^{-5}$).
+          $N = 50$: $L_0 = 50\ln 50 - 50 = 145.601150$ (abs err $2.87662$, rel $1.937\%$); $\tfrac12\ln(100\pi) = 2.874950$, so $L_1 = 148.476100$ (abs err $1.6666 \times 10^{-3}$ vs $1/600 = 1.6667 \times 10^{-3}$, rel $1.12 \times 10^{-5}$); $L_2 = 148.477767$ (abs err $-2.22 \times 10^{-8}$).
+          $N = 500$: $L_0 = 500\ln 500 - 500 = 2607.304049$ (abs err $4.02641$, rel $0.1542\%$); $\tfrac12\ln(1000\pi) = 4.026243$, so $L_1 = 2611.330292$ (abs err $1.6667 \times 10^{-4} < 2 \times 10^{-4}$, matching $1/6000 = 1.6667 \times 10^{-4}$, rel $6.38 \times 10^{-8}$); $L_2 = 2611.330458$ (abs err $-2.23 \times 10^{-11}$).
+          (d) Peak $\ln\Omega(N, N/2)$: at $N = 50$, 2-term gives $50\ln 2 = 34.65736$ while 3-term gives $34.65736 - \tfrac12\ln(25\pi) = 32.47556$ (exact $32.47056$, gap $-1/(4N) = -0.00500$). At $N = 500$, 2-term gives $346.57359$ while 3-term gives $346.57359 - \tfrac12\ln(250\pi) = 343.24049$ (exact $343.23999$, gap $-1/(4N) = -0.00050$).
+      - kind: reasoning
+        text: >-
+          (b) The leading term omitted by $L_0(N)$ is $+\tfrac12\ln(2\pi N)$, which increases slowly to $+\infty$ as $N \to \infty$ (jumping by $\tfrac12\ln 10 = 1.151$ per decade of $N$). Yet $\ln(N!) \sim N\ln N$ grows far faster, so the relative error $\tfrac{\ln(2\pi N)}{2N\ln N} \to 0$.
+          (d) In entropy per particle $S/(N\kB) = \ln 2 - \tfrac{\ln(\pi N/2)}{2N}$, the logarithmic term vanishes as $\ln N / N \to 0$ and can safely be dropped in the thermodynamic limit. By contrast, exponentiating $\ln\Omega$ turns an additive error $+\tfrac12\ln(\pi N/2)$ into a *multiplicative* error $\sqrt{\pi N/2}$: dropping it overestimates $\Omega(50, 25)$ by a factor of $8.9$ and $\Omega(500, 250)$ by a factor of $28.0$ (and would make $P(N/2) = \Omega/2^N \approx 1$ instead of $1/\sqrt{\pi N/2}$, breaking normalization!).
+      - kind: limit
+        text: >-
+          As $N \to \infty$, $\ln(N!) - L_0(N) \sim \tfrac12\ln(2\pi N) \to +\infty$, $\ln(N!) - L_1(N) \sim \tfrac{1}{12N} \to 0^+$, and $\ln(N!) - L_2(N) \sim -\tfrac{1}{360N^3} \to 0^-$. Note that Stirling's series is asymptotic: at fixed $N$, adding too many terms eventually diverges, while truncating at a fixed order becomes arbitrarily accurate as $N \to \infty$.
+      - kind: result
+        text: >-
+          (a) $L_0$ has growing absolute error ($1.74, 2.88, 4.03$) but shrinking relative error ($36.4\%, 1.94\%, 0.154\%$); $L_1$ has error $1.66 \times 10^{-2}, 1.67 \times 10^{-3}, 1.67 \times 10^{-4}$. (b) $\tfrac12\ln(2\pi N)$ diverges while $\tfrac{\ln(2\pi N)}{2N\ln N} \to 0$. (c) $\ln(N!) - L_1(N)$ tracks $1/(12N)$ closely ($< 2 \times 10^{-4}$ at $N = 500$). (d) 3-term peak $N\ln 2 - \tfrac12\ln(\pi N/2)$ matches exact $\ln\Omega$ to $0.005$ at $N = 50$ and $0.0005$ at $N = 500$; keep the $\ln$ term for $\Omega$ and probabilities, drop it only in extensive $S/N$ at large $N$.
+
+  - id: W-8.1-08
+    level: bagrut
+    objectives: [OBJ-8.1-4, OBJ-8.1-5]
+    prompt: >-
+      Finite-$N$ extensivity of Boltzmann entropy. Thermodynamic extensivity asserts that doubling a system doubles its equilibrium entropy: $S(2N) = 2S(N)$. For a two-state system of even size $N$, define the equilibrium (peak) Boltzmann entropy $S(N) \equiv \kB\ln\Omega(N, N/2)$ and the finite-$N$ extensivity excess $\Delta S_{\mathrm{ext}}(N) \equiv S(2N) - 2S(N)$.
+      (a) Using 4-term Stirling $\ln(k!) = k\ln k - k + \tfrac12\ln(2\pi k) + \dfrac{1}{12k} + O(k^{-3})$, show that $\ln\Omega(N, N/2) = N\ln 2 - \tfrac12\ln(\pi N/2) - \dfrac{1}{4N} + O(N^{-3})$, and deduce that
+      $\dfrac{\Delta S_{\mathrm{ext}}(N)}{\kB} = \dfrac{1}{2}\ln\!\left(\dfrac{\pi N}{4}\right) + \dfrac{3}{8N} + O(N^{-3}) > 0$,
+      proving that $S(2N)$ strictly exceeds $2S(N)$ at every large finite $N$.
+      (b) Give an exact combinatorial proof — valid for *every* even integer $N \ge 2$, without Stirling — that $\Omega(2N, N) > [\Omega(N, N/2)]^2$ and therefore $S(2N) > 2S(N)$, by interpreting Vandermonde's identity $\binom{2N}{N} = \sum_{k=0}^{N} \binom{N}{k}^2$ physically for two joined boxes.
+      (c) Evaluate $\Delta S_{\mathrm{ext}}(N)/\kB$ and the relative extensivity discrepancy $\delta(N) \equiv [S(2N) - 2S(N)]/S(2N)$ at $N = 100$, $N = 1000$, $N = 10^5$, and estimate $\delta(10^{23})$ for a mole-scale system (exact values: $\ln\Omega(200, 100) = 135.7532$, $\ln\Omega(100, 50) = 66.7838$; $\ln\Omega(2000, 1000) = 1382.2680$, $\ln\Omega(1000, 500) = 689.4673$; $\ln\Omega(2 \times 10^5, 10^5) = 138\,623.1073$, $\ln\Omega(10^5, 5 \times 10^4) = 69\,308.7358$).
+      (d) Show that $\delta(N) \sim \dfrac{\ln(\pi N/4)}{4N\ln 2} \to 0$ as $N \to \infty$, and explain why extensivity is an emergent property of the thermodynamic limit rather than a finite-$N$ algebraic identity.
+    answer: >-
+      (a) $\ln\Omega(N, N/2) = N\ln 2 - \tfrac12\ln(\pi N/2) - \tfrac{1}{4N} + O(N^{-3})$ yields $\Delta S_{\mathrm{ext}}(N)/\kB = \tfrac12\ln(\pi N/4) + \tfrac{3}{8N} + O(N^{-3}) > 0$. (b) Joining two halves lets the first $N$ objects take any count $k \in \{0, \dots, N\}$ while the second $N$ take $N - k$, giving $\binom{2N}{N} = \sum_{k=0}^{N}\binom{N}{k}^2 > \binom{N}{N/2}^2$ strictly because every $k \ne N/2$ adds positive microstates. (c) $N = 100$: $\Delta S_{\mathrm{ext}}/\kB = 2.186$, $\delta = 1.610\%$; $N = 1000$: $3.333$, $0.241\%$; $N = 10^5$: $5.636$, $0.00407\%$; $N = 10^{23}$: $26.36$, $\delta = 1.90 \times 10^{-22}$. (d) Although $\Delta S_{\mathrm{ext}}/\kB$ grows like $\tfrac12\ln N$, $S(2N)/\kB \sim 2N\ln 2$ grows linearly in $N$, so the fractional discrepancy $\delta(N) \sim \ln(\pi N/4)/(4N\ln 2) \to 0$ in the thermodynamic limit.
+    solution:
+      - kind: given
+        text: >-
+          Peak entropy $S(N) = \kB\ln\Omega(N, N/2)$ for even $N$; exact $\ln\Omega$ values at $N = 100, 1000, 10^5$ and mole scale $N = 10^{23}$.
+      - kind: law
+        text: >-
+          4-term Stirling $\ln(k!) = k\ln k - k + \tfrac12\ln(2\pi k) + \dfrac{1}{12k} + O(k^{-3})$; Vandermonde's identity $\binom{2N}{N} = \sum_{k=0}^{N}\binom{N}{k}\binom{N}{N - k} = \sum_{k=0}^{N}\binom{N}{k}^2$.
+      - kind: manipulation
+        text: >-
+          (a) Compute $\ln\Omega(N, N/2) = \ln(N!) - 2\ln((N/2)!)$ term by term:
+          leading terms: $(N\ln N - N) - 2\big[\tfrac{N}{2}\ln(N/2) - \tfrac{N}{2}\big] = N\ln 2$;
+          logarithmic terms: $\tfrac12\ln(2\pi N) - \ln(\pi N) = -\tfrac12\ln(\pi N/2)$;
+          $1/N$ terms: $\dfrac{1}{12N} - 2\cdot\dfrac{1}{12(N/2)} = \dfrac{1}{12N} - \dfrac{4}{12N} = -\dfrac{1}{4N}$.
+          Now form $\ln\Omega(2N, N) - 2\ln\Omega(N, N/2)$:
+          $2N\ln 2 - 2N\ln 2 = 0$;
+          $-\tfrac12\ln(\pi N) - 2\big[-\tfrac12\ln(\pi N/2)\big] = \ln\!\left(\dfrac{\pi N/2}{\sqrt{\pi N}}\right) = \dfrac{1}{2}\ln\!\left(\dfrac{\pi N}{4}\right)$;
+          $-\dfrac{1}{8N} - 2\left(-\dfrac{1}{4N}\right) = +\dfrac{3}{8N}$.
+      - kind: formula
+        text: >-
+          $\dfrac{\Delta S_{\mathrm{ext}}(N)}{\kB} = \dfrac{1}{2}\ln\!\left(\dfrac{\pi N}{4}\right) + \dfrac{3}{8N} + O(N^{-3}) \qquad \delta(N) = \dfrac{S(2N) - 2S(N)}{S(2N)} \sim \dfrac{\ln(\pi N/4)}{4N\ln 2}$
+      - kind: reasoning
+        text: >-
+          (b) Two separate systems of size $N$ each constrained to an exact $N/2 : N/2$ split have combined multiplicity $\binom{N}{N/2}^2$. When merged into a single $2N$-object system constrained only to a global $N : N$ split, the first $N$ objects can hold any number $k \in \{0, 1, \dots, N\}$ in state 1 while the second $N$ hold the complementary $N - k$. Because $\binom{N}{N - k} = \binom{N}{k}$, summing over all $k$ gives $\binom{2N}{N} = \sum_{k=0}^{N} \binom{N}{k}^2$. The $k = N/2$ term alone equals $\binom{N}{N/2}^2$, and every $k \ne N/2$ adds strictly positive terms, proving $\Omega(2N, N) > [\Omega(N, N/2)]^2$ and $S(2N) > 2S(N)$ for every even $N \ge 2$! Physically, relaxing the internal constraint unlocks fluctuations between the two halves (width $\sim \sqrt{N}$), multiplying $\Omega$ by $\sim \sqrt{\pi N/4}$ and adding $\tfrac12\kB\ln(\pi N/4)$ to $S$.
+      - kind: substitution
+        text: >-
+          (c) $N = 100$: exact $\Delta S_{\mathrm{ext}}/\kB = 135.75324 - 2(66.78384) = 2.18555$ (asymptotic $\tfrac12\ln(25\pi) + \tfrac{3}{800} = 2.18180 + 0.00375 = 2.18555$ — exact to 6 digits!); $\delta(100) = 2.18555/135.75324 = 0.01610$ ($1.610\%$).
+          $N = 1000$: exact $\Delta S_{\mathrm{ext}}/\kB = 1382.26799 - 2(689.46726) = 3.33347$ (asymptotic $3.33310 + 0.000375 = 3.33347$); $\delta(1000) = 3.33347/1382.2680 = 2.412 \times 10^{-3}$ ($0.241\%$).
+          $N = 10^5$: exact $\Delta S_{\mathrm{ext}}/\kB = 138\,623.10728 - 2(69\,308.73580) = 5.63568$ (asymptotic $5.63568$); $\delta(10^5) = 5.63568/138\,623.1 = 4.066 \times 10^{-5}$ ($0.00407\%$).
+          $N = 10^{23}$: $\Delta S_{\mathrm{ext}}/\kB \approx \tfrac12\ln(\pi \times 10^{23}/4) = 26.359$, while $S(2N)/\kB \approx 2(10^{23})\ln 2 = 1.3863 \times 10^{23}$, giving $\delta(10^{23}) = 1.901 \times 10^{-22}$.
+      - kind: limit
+        text: >-
+          (d) Check the smallest even case $N = 2$: $\Omega(4, 2) = 6 > 2^2 = 4$, giving exact $\Delta S_{\mathrm{ext}}(2)/\kB = \ln(6/4) = 0.4055$ (the asymptotic formula gives $\tfrac12\ln(\pi/2) + \tfrac{3}{16} = 0.4133$, already within $2\%$!). As $N \to \infty$, $\Delta S_{\mathrm{ext}}/\kB \sim \tfrac12\ln N$ diverges slowly, yet $S(2N)/\kB \sim 2N\ln 2$ grows linearly, so $\delta(N) \sim \ln(\pi N/4)/(4N\ln 2) \to 0$. Extensivity holds to $10^{-22}$ at mole scale not because $S(2N) = 2S(N)$ is an exact identity, but because sub-extensive boundary and fluctuation terms are $O(\ln N)$ while bulk entropy is $O(N)$.
+      - kind: units
+        text: >-
+          $\Delta S_{\mathrm{ext}}/\kB$ and $\delta(N)$ are dimensionless; $\Delta S_{\mathrm{ext}}$ has units $\mathrm{J/K}$.
+      - kind: result
+        text: >-
+          (a) $\Delta S_{\mathrm{ext}}(N)/\kB = \tfrac12\ln(\pi N/4) + \tfrac{3}{8N} + O(N^{-3}) > 0$. (b) Vandermonde's identity $\binom{2N}{N} = \sum_{k=0}^N \binom{N}{k}^2 > \binom{N}{N/2}^2$ proves $S(2N) > 2S(N)$ for every even $N \ge 2$. (c) Relative discrepancy $\delta(N)$ falls from $1.610\%$ ($N = 100$) to $0.241\%$ ($1000$), $0.00407\%$ ($10^5$), and $1.90 \times 10^{-22}$ ($10^{23}$). (d) $\delta(N) \sim \ln(\pi N/4)/(4N\ln 2) \to 0$, showing extensivity emerges in the thermodynamic limit.
+
+  - id: W-8.1-09
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-4, OBJ-8.1-6]
+    prompt: >-
+      Negative entropy change in one subsystem alongside positive total entropy change. Two independent two-state subsystems $A$ and $B$ ($N_A = 400$ and $N_B = 400$ distinguishable spins) together form an isolated composite system. Initially, $A$ sits at its equilibrium peak ($n_A^{(0)} = 200$) while $B$ sits far from equilibrium ($n_B^{(0)} = 360$). In a coupled transition, $A$ is pushed slightly *away* from its peak to $n_A^{(1)} = 190$, while $B$ relaxes to its peak $n_B^{(1)} = 200$.
+      (a) Using the exact multiplicity logarithms $\ln\Omega(400, 200) = 274.0367$, $\ln\Omega(400, 190) = 273.5378$, and $\ln\Omega(400, 360) = 127.3204$, compute $\Delta S_A/\kB$, $\Delta S_B/\kB$, and $\Delta S_{\mathrm{tot}}/\kB = (\Delta S_A + \Delta S_B)/\kB$. Cross-check $\Delta S_A/\kB$ against the Gaussian formula $-2(\Delta n_A)^2/N_A$.
+      (b) Compute the factor $\Omega_A^{(1)}/\Omega_A^{(0)}$ by which subsystem $A$'s multiplicity shrinks and the factor $\Omega_{\mathrm{tot}}^{(1)}/\Omega_{\mathrm{tot}}^{(0)}$ by which the composite system's accessible microstates expand.
+      (c) A classmate insists that this transition violates the second law of thermodynamics because $\Delta S_A < 0$. Refute the claim by explaining how multiplicity multiplication ($\Omega_{AB} = \Omega_A \Omega_B$) pins the second law to $S_{\mathrm{tot}}$ rather than individual subsystems, and give two concrete macroscopic examples where one subsystem's entropy falls while the total entropy rises.
+      (d) Holding $B$'s transition fixed ($360 \to 200$) and starting $A$ at $n_A^{(0)} = 200$, find the full range of final states $n_A^{(1)}$ for which $\Delta S_{\mathrm{tot}} > 0$ remains strictly satisfied.
+    answer: >-
+      (a) $\Delta S_A/\kB = -0.4990$ (Gaussian $-0.5000$), $\Delta S_B/\kB = +146.7163$, $\Delta S_{\mathrm{tot}}/\kB = +146.2174$. (b) $\Omega_A$ shrinks by $0.6072$, yet $\Omega_{\mathrm{tot}}$ explodes by $e^{146.22} = 3.17 \times 10^{63}$. (c) Equal probability acts on the composite microstate count $\Omega_{AB} = \Omega_A\Omega_B$, so the second law requires $\Delta S_{\mathrm{tot}} = \Delta S_A + \Delta S_B \ge 0$, allowing $\Delta S_A < 0$ whenever $\Delta S_B > |\Delta S_A|$. Examples: a refrigerator cooling food while warming the room; a hot metal bar cooling down while heating surrounding water. (d) By symmetry of $N_A = N_B = 400$, $\Delta S_{\mathrm{tot}} > 0$ holds for every $41 \le n_A^{(1)} \le 359$ (with $\Delta S_{\mathrm{tot}} = 0$ at $n_A^{(1)} = 40$ and $360$).
+    solution:
+      - kind: given
+        text: >-
+          $N_A = N_B = 400$; initial $(n_A^{(0)}, n_B^{(0)}) = (200, 360)$, final $(n_A^{(1)}, n_B^{(1)}) = (190, 200)$; exact $\ln\Omega(400, 200) = 274.0367$, $\ln\Omega(400, 190) = 273.5378$, $\ln\Omega(400, 360) = 127.3204$.
+      - kind: law
+        text: >-
+          For independent subsystems forming an isolated whole, $\Omega_{\mathrm{tot}} = \Omega_A \Omega_B$, hence $S_{\mathrm{tot}} = S_A + S_B$ and $\Delta S_{\mathrm{tot}} = \Delta S_A + \Delta S_B$. The statistical second law requires $\Delta S_{\mathrm{tot}} \ge 0$ for spontaneous evolution of the isolated whole, placing no sign constraint on $\Delta S_A$ alone.
+      - kind: formula
+        text: >-
+          $\dfrac{\Delta S_A}{\kB} = \ln\dfrac{\Omega_A^{(1)}}{\Omega_A^{(0)}} \qquad \dfrac{\Delta S_{\mathrm{tot}}}{\kB} = \dfrac{\Delta S_A}{\kB} + \dfrac{\Delta S_B}{\kB} \qquad \dfrac{\Omega_{\mathrm{tot}}^{(1)}}{\Omega_{\mathrm{tot}}^{(0)}} = \exp\!\left(\dfrac{\Delta S_{\mathrm{tot}}}{\kB}\right)$
+      - kind: substitution
+        text: >-
+          (a) $\Delta S_A/\kB = 273.5378 - 274.0367 = -0.4990$ (Gaussian check: $-2(10)^2/400 = -0.5000$, agreeing to $0.2\%$). $\Delta S_B/\kB = 274.0367 - 127.3204 = +146.7163$. Total: $\Delta S_{\mathrm{tot}}/\kB = -0.4990 + 146.7163 = +146.2174$.
+          (b) Subsystem $A$'s multiplicity factor is $\Omega_A^{(1)}/\Omega_A^{(0)} = e^{-0.4990} = 0.6072$ (a $39\%$ drop). Yet the composite multiplicity factor is $\Omega_{\mathrm{tot}}^{(1)}/\Omega_{\mathrm{tot}}^{(0)} = e^{146.2174} = 10^{146.2174 / \ln 10} = 10^{63.501} = 3.17 \times 10^{63}$!
+      - kind: reasoning
+        text: >-
+          (c) Under the fundamental assumption, the isolated universe $A + B$ samples all composite microstates $(a, b)$ equally; the probability of a macrostate is proportional to the *product* $\Omega_A \Omega_B$, not to $\Omega_A$ alone. Shrinking $\Omega_A$ by $0.61$ while expanding $\Omega_B$ by $5.2 \times 10^{63}$ still leaves $3.2 \times 10^{63}$ times more composite microstates after the transition than before. Therefore the second law forbids only $\Delta S_{\mathrm{tot}} < 0$, never $\Delta S_A < 0$. Everyday examples: (1) a refrigerator cools food ($\Delta S_{\mathrm{food}} < 0$) while rejecting a larger heat flow to the room air ($\Delta S_{\mathrm{room}} > |\Delta S_{\mathrm{food}}|$); (2) a hot block of iron immersed in cool water loses entropy ($\Delta S_{\mathrm{iron}} < 0$) while the cooler water gains strictly more entropy ($\Delta S_{\mathrm{water}} > |\Delta S_{\mathrm{iron}}|$), or living organisms build ordered macromolecules while exporting heat and waste that increase environmental entropy.
+      - kind: manipulation
+        text: >-
+          (d) We need $\Delta S_{\mathrm{tot}}/\kB = \big[\ln\Omega(400, n_A^{(1)}) - \ln\Omega(400, 200)\big] + \big[\ln\Omega(400, 200) - \ln\Omega(400, 360)\big] > 0$. Notice that $\ln\Omega(400, 200)$ cancels identically! The condition reduces simply to $\ln\Omega(400, n_A^{(1)}) > \ln\Omega(400, 360)$, i.e., $\Omega(400, n_A^{(1)}) > \Omega(400, 360) = \Omega(400, 40)$. Because $\Omega(400, n)$ rises strictly from $n = 0$ to $n = 200$ and falls symmetrically to $n = 400$, this holds for every integer $n_A^{(1)}$ strictly between $40$ and $360$: $41 \le n_A^{(1)} \le 359$.
+      - kind: limit
+        text: >-
+          At the exact boundary $n_A^{(1)} = 360$ (or $40$), subsystems $A$ and $B$ have simply swapped their macrostates: $(200, 360) \to (360, 200)$ gives $\Delta S_{\mathrm{tot}} = 0$ identically (a reversible swap of equal multiplicities). Pushing $A$ any further ($n_A^{(1)} \le 39$ or $\ge 361$) makes $\Delta S_{\mathrm{tot}} < 0$, which is overwhelmingly suppressed.
+      - kind: units
+        text: >-
+          All entropy changes here are expressed in dimensionless multiples of $\kB$; multiplying by $\kB$ converts to $\mathrm{J/K}$.
+      - kind: result
+        text: >-
+          (a) $\Delta S_A/\kB = -0.4990$ (Gaussian $-0.5000$), $\Delta S_B/\kB = +146.7163$, $\Delta S_{\mathrm{tot}}/\kB = +146.2174$. (b) $\Omega_A$ falls by $0.6072$ while $\Omega_{\mathrm{tot}}$ rises by $3.17 \times 10^{63}$. (c) $\Omega_{AB} = \Omega_A\Omega_B$ makes the second law govern only $S_{\mathrm{tot}} = S_A + S_B$, allowing $\Delta S_A < 0$ (as in refrigerators and cooling bodies). (d) $\Delta S_{\mathrm{tot}} > 0$ holds for every $41 \le n_A^{(1)} \le 359$.
+
+  - id: W-8.1-10
+    level: bagrut
+    objectives: [OBJ-8.1-4, OBJ-8.1-5]
+    prompt: >-
+      Shannon entropy of a biased binary source from Boltzmann counting. A digital source emits a long message of $N \gg 1$ independent binary symbols, each being `1` with probability $p \in (0, 1)$ and `0` with probability $1 - p$.
+      (a) By the law of large numbers, almost every emitted message is "typical," containing $n \approx Np$ ones and $N - n \approx N(1 - p)$ zeros. Write the multiplicity $\Omega_{\mathrm{typ}}(N, p) = \binom{N}{Np}$ of such typical messages, apply 2-term Stirling, and prove that
+      $\lim_{N \to \infty} \dfrac{1}{N}\ln\Omega_{\mathrm{typ}}(N, p) = H(p) \equiv -p\ln p - (1 - p)\ln(1 - p)$
+      (the Shannon entropy in natural units, nats per symbol).
+      (b) In information theory, Shannon entropy is measured in bits per symbol via $H_2(p) = H(p)/\ln 2 = -p\log_2 p - (1 - p)\log_2(1 - p)$. Evaluate $H(p)$ (nats) and $H_2(p)$ (bits) for $p = 0.50$, $p = 0.20$, and $p = 0.05$. How many bits are needed in principle to store a lossless compressed version of a $10\,000$-symbol message from the $p = 0.05$ source?
+      (c) Use calculus ($H'(p) = 0$ and $H''(p) < 0$) to prove that $H(p)$ has a unique maximum at $p = 1/2$ with $H(1/2) = \ln 2$ ($1\,\mathrm{bit}$), and check the limits $p \to 0^+$ and $p \to 1^-$. Connect this directly to the isotope-mixing entropy $s_{\mathrm{mix}}(\alpha)$ and to why the even split dominates a two-state system.
+      (d) Consider two independent discrete sources with outcome probabilities $\{p_i\}$ and $\{q_j\}$, so joint pairs occur with probability $P_{ij} = p_i q_j$. Prove that $H_{\mathrm{joint}} = -\sum_{i,j} P_{ij}\ln P_{ij} = H_1 + H_2$, explaining why Boltzmann entropy and Shannon entropy share the exact same logarithmic structure.
+    answer: >-
+      (a) 2-term Stirling on $\binom{N}{Np}$ cancels $N\ln N$ and $-N$, leaving $\frac{1}{N}\ln\Omega_{\mathrm{typ}} \to -p\ln p - (1 - p)\ln(1 - p) = H(p)$. (b) $p = 0.50$: $0.6931\,\mathrm{nat}$, $1.0000\,\mathrm{bit}$; $p = 0.20$: $0.5004\,\mathrm{nat}$, $0.7219\,\mathrm{bit}$; $p = 0.05$: $0.1985\,\mathrm{nat}$, $0.2864\,\mathrm{bit}$; a $10\,000$-symbol message at $p = 0.05$ compresses to $\approx 2864\,\mathrm{bits}$. (c) $H'(p) = \ln[(1 - p)/p] = 0$ at $p = 1/2$ and $H''(p) = -1/[p(1 - p)] < 0$, proving a unique concave maximum $\ln 2$; $H \to 0$ as $p \to 0^+$ or $1^-$. Identical to $s_{\mathrm{mix}}(\alpha)$. (d) $\ln(p_i q_j) = \ln p_i + \ln q_j$ splits the double sum into $H_1 + H_2$ because the logarithm turns independent product probabilities into additive entropies.
+    solution:
+      - kind: given
+        text: >-
+          Binary source of length $N \gg 1$ with symbol probability $p \in (0, 1)$; test values $p = 0.50, 0.20, 0.05$; message length $N = 10\,000$.
+      - kind: law
+        text: >-
+          2-term Stirling $\ln(k!) = k\ln k - k + O(\ln k)$; Shannon entropy $H = -\sum_i p_i\ln p_i$ (nats) and $H_2 = H/\ln 2$ (bits). Lossless compression needs at least $\log_2 \Omega_{\mathrm{typ}} \approx N H_2(p)$ bits to index the typical messages.
+      - kind: manipulation
+        text: >-
+          (a) Write $n = Np$ and $N - n = N(1 - p)$. Applying 2-term Stirling to $\ln\Omega_{\mathrm{typ}} = \ln(N!) - \ln(n!) - \ln((N - n)!)$:
+          $\ln\Omega_{\mathrm{typ}} = (N\ln N - N) - (Np\ln(Np) - Np) - (N(1 - p)\ln(N(1 - p)) - N(1 - p)) + O(\ln N)$.
+          The linear $-N + Np + N(1 - p) = 0$ cancels, and expanding $\ln(Np) = \ln N + \ln p$ cancels $N\ln N - Np\ln N - N(1 - p)\ln N = 0$, leaving
+          $\ln\Omega_{\mathrm{typ}} = N\big[-p\ln p - (1 - p)\ln(1 - p)\big] + O(\ln N)$.
+          Dividing by $N$ and taking $N \to \infty$ kills the $O(\ln N / N)$ remainder and yields $H(p)$.
+      - kind: manipulation
+        text: >-
+          (c) Differentiate $H(p) = -p\ln p - (1 - p)\ln(1 - p)$:
+          $H'(p) = -\ln p - 1 + \ln(1 - p) + 1 = \ln\dfrac{1 - p}{p}$, which vanishes uniquely when $1 - p = p$, i.e., $p = 1/2$.
+          The second derivative is $H''(p) = -\dfrac{1}{p} - \dfrac{1}{1 - p} = -\dfrac{1}{p(1 - p)} < 0$ on $(0, 1)$, so $H(p)$ is strictly concave and $p = 1/2$ is the unique global maximum, with $H(1/2) = \ln 2$.
+          (d) For independent sources with $P_{ij} = p_i q_j$ and $\sum_i p_i = \sum_j q_j = 1$:
+          $H_{\mathrm{joint}} = -\sum_{i,j} p_i q_j (\ln p_i + \ln q_j) = -\left(\sum_j q_j\right)\sum_i p_i\ln p_i - \left(\sum_i p_i\right)\sum_j q_j\ln q_j = H_1 + H_2$.
+      - kind: formula
+        text: >-
+          $H(p) = -p\ln p - (1 - p)\ln(1 - p) \qquad H_2(p) = \dfrac{H(p)}{\ln 2} \qquad H_{\mathrm{joint}} = H_1 + H_2$
+      - kind: substitution
+        text: >-
+          (b) $p = 0.50$: $H = \ln 2 = 0.69315\,\mathrm{nat}$, $H_2 = 1.0000\,\mathrm{bit}$.
+          $p = 0.20$: $H = -(0.20\ln 0.20 + 0.80\ln 0.80) = 0.32189 + 0.17851 = 0.50040\,\mathrm{nat}$, $H_2 = 0.50040 / 0.69315 = 0.72193\,\mathrm{bit}$.
+          $p = 0.05$: $H = -(0.05\ln 0.05 + 0.95\ln 0.95) = 0.14979 + 0.04873 = 0.19852\,\mathrm{nat}$, $H_2 = 0.19852 / 0.69315 = 0.28640\,\mathrm{bit}$.
+          For $N = 10\,000$ symbols at $p = 0.05$, the number of typical messages is $\Omega_{\mathrm{typ}} \approx 2^{N H_2(0.05)} = 2^{2864}$, so lossless compression requires at least $10\,000 \times 0.28640 = 2864\,\mathrm{bits}$ (less than $29\%$ of the raw $10\,000$-bit stream!).
+      - kind: reasoning
+        text: >-
+          (c) & (d) Because $H(p)$ is literally the same function as $s_{\mathrm{mix}}(\alpha) = S_{\mathrm{mix}}/(N\kB)$, the physical fact that a 50/50 split maximizes multiplicity is mathematically identical to the information-theoretic fact that a fair coin carries the maximum uncertainty ($1\,\mathrm{bit}$ per flip). Both Boltzmann entropy ($S = \kB\ln\Omega$) and Shannon entropy ($H = -\sum p_i\ln p_i$) use the logarithm for the same fundamental reason: independent events multiply probabilities and multiplicities, and only the logarithm turns multiplication into addition.
+      - kind: limit
+        text: >-
+          As $p \to 0^+$, $-p\ln p \to 0$ (by L'Hôpital's rule, $\lim_{p \to 0^+} \frac{\ln p}{1/p} = \lim_{p \to 0^+}(-p) = 0$) and $-(1 - p)\ln(1 - p) \to 0$, so $H(0) = 0$; by symmetry $H(1) = 0$. A deterministic source emitting only `0`s has $\Omega_{\mathrm{typ}} = 1$ and carries zero uncertainty ($0\,\mathrm{bits}$).
+      - kind: result
+        text: >-
+          (a) $\frac{1}{N}\ln\Omega_{\mathrm{typ}} \to H(p) = -p\ln p - (1 - p)\ln(1 - p)$. (b) $(H, H_2) = (0.6931, 1.0000)$, $(0.5004, 0.7219)$, and $(0.1985, 0.2864)$ at $p = 0.50, 0.20, 0.05$; compressing $10\,000$ symbols at $p = 0.05$ requires $\approx 2864\,\mathrm{bits}$. (c) Unique maximum $\ln 2$ at $p = 1/2$, vanishing at $p \to 0, 1$, matching $s_{\mathrm{mix}}(\alpha)$. (d) $H_{\mathrm{joint}} = H_1 + H_2$, sharing Boltzmann entropy's logarithmic additivity.
+
+challenge:
+  - id: W-8.1-c1
+    stars: 1
+    objectives: [OBJ-8.1-3, OBJ-8.1-4, OBJ-8.1-5]
+    prompt: >-
+      A one-dimensional polymer chain and entropic elasticity. A simplified model of a rubber-band polymer is a 1D chain of $N$ identical rigid links, each of length $\ell$. Each link independently points either right ($+$, total count $n_+$) or left ($-$, total count $n_- = N - n_+$), with zero energy difference between the two orientations ($\Delta U = 0$ for every configuration). The net end-to-end length is $L = \ell(n_+ - n_-) = \ell(2n_+ - N)$, and the fractional extension is $x \equiv L/(N\ell) \in (-1, 1)$.
+      (a) Express $n_+$ and $n_-$ in terms of $N$ and $x$, write the exact multiplicity $\Omega(N, n_+)$ of a macrostate with end-to-end length $L$, and use 2-term Stirling's approximation to derive the Boltzmann entropy
+      $S(N, L) \approx N\kB\ln 2 - \dfrac{N\kB}{2}\Big[(1 + x)\ln(1 + x) + (1 - x)\ln(1 - x)\Big]$.
+      (b) Expand this entropy for small extensions ($|x| \ll 1$) through order $x^4$ to obtain the quadratic (Gaussian) approximation $S(N, L) \approx N\kB\ln 2 - \dfrac{\kB L^2}{2N\ell^2}$ (plus the leading quartic correction $-\dfrac{N\kB}{12}x^4$), and identify the RMS end-to-end length $\sigma_L = \ell\sqrt{N}$ of an unconstrained equilibrium chain.
+      (c) A chain of $N = 1000$ links is stretched from $L = 0$ ($n_+ = 500$) to $L = 200\ell$ ($n_+ = 600$, $x = 0.20$). Compute the entropy change $\Delta S/\kB = [S(N, L) - S(N, 0)]/\kB$ using: (i) the exact multiplicity logarithm $\ln\Omega(1000, 600) - \ln\Omega(1000, 500) = -20.1151$; (ii) the 2-term Stirling formula from (a); (iii) the 3-term Stirling correction (adding $-\tfrac12\ln(1 - x^2)$); and (iv) the small-$x$ quadratic formula from (b). Explain qualitatively why pulling the chain taut produces an inward restoring tension even though stretching stores zero internal energy ($\Delta U = 0$).
+      (d) Check the physical limits $x \to 0$ (unconstrained equilibrium) and $|x| \to 1$ (fully stretched chain) for both the exact multiplicity and the 2-term Stirling formula.
+    answer: >-
+      (a) $n_\pm = \tfrac{N}{2}(1 \pm x)$, $\Omega = \binom{N}{n_+}$, and 2-term Stirling gives $S(N, L) \approx N\kB\ln 2 - \tfrac{N\kB}{2}[(1 + x)\ln(1 + x) + (1 - x)\ln(1 - x)]$. (b) $S(N, L) \approx N\kB\ln 2 - \dfrac{\kB L^2}{2N\ell^2} - \dfrac{N\kB}{12}x^4$, matching a Gaussian $\Omega \propto \exp(-L^2/(2\sigma_L^2))$ with RMS width $\sigma_L = \ell\sqrt{N}$. (c) For $N = 1000, x = 0.20$: exact $\Delta S/\kB = -20.115$; 2-term Stirling $-20.136$; 3-term Stirling $-20.115$; quadratic $-20.000$. Stretching reduces the number of accessible link arrangements by $e^{-20.12} = 1.84 \times 10^{-9}$, so thermal agitation overwhelmingly pulls the ends back toward $L = 0$ (entropic elasticity). (d) At $x \to 0$, $S \to N\kB\ln 2$ (maximum); at $|x| \to 1$, $\Omega = 1$ and both exact $S$ and the 2-term Stirling limit give $S = 0$.
+    solution:
+      - kind: given
+        text: >-
+          $N$ independent rigid links of length $\ell$, orientations $\pm$ with $\Delta U = 0$, $L = \ell(n_+ - n_-)$, $x = L/(N\ell) \in (-1, 1)$; numerical test $N = 1000$, $L = 200\ell$ ($n_+ = 600$, $x = 0.20$).
+      - kind: law
+        text: >-
+          Two-state multiplicity $\Omega(N, n_+) = \dfrac{N!}{n_+! n_-!}$, Boltzmann entropy $S = \kB\ln\Omega$, and 2-term Stirling $\ln(k!) \approx k\ln k - k$.
+      - kind: manipulation
+        text: >-
+          (a) Solving $n_+ + n_- = N$ and $n_+ - n_- = L/\ell = Nx$ gives $n_+ = \tfrac{N}{2}(1 + x)$ and $n_- = \tfrac{N}{2}(1 - x)$. Applying 2-term Stirling to $\ln\Omega = \ln(N!) - \ln(n_+!) - \ln(n_-!)$ cancels $-N + n_+ + n_- = 0$, leaving
+          $\ln\Omega \approx N\ln N - \dfrac{N}{2}(1 + x)\ln\!\left[\dfrac{N}{2}(1 + x)\right] - \dfrac{N}{2}(1 - x)\ln\!\left[\dfrac{N}{2}(1 - x)\right]$.
+          Splitting $\ln\big[\tfrac{N}{2}(1 \pm x)\big] = \ln N - \ln 2 + \ln(1 \pm x)$ cancels $N\ln N$ identically and collects $+\tfrac{N}{2}(1 + x + 1 - x)\ln 2 = N\ln 2$, giving
+          $S(N, L) \approx N\kB\ln 2 - \dfrac{N\kB}{2}\Big[(1 + x)\ln(1 + x) + (1 - x)\ln(1 - x)\Big]$.
+      - kind: manipulation
+        text: >-
+          (b) For $|x| \ll 1$, expand $\ln(1 \pm x) = \pm x - \tfrac12 x^2 \pm \tfrac13 x^3 - \tfrac14 x^4 + O(x^5)$:
+          $(1 + x)\ln(1 + x) = x + \tfrac12 x^2 - \tfrac16 x^3 + \tfrac{1}{12}x^4 + O(x^5)$, and replacing $x \to -x$ flips the odd powers while keeping the even powers identical. Summing cancels every odd power:
+          $(1 + x)\ln(1 + x) + (1 - x)\ln(1 - x) = x^2 + \dfrac{1}{6}x^4 + O(x^6)$.
+          Multiplying by $-\tfrac{N\kB}{2}$ gives $S(N, L) \approx N\kB\ln 2 - \dfrac{N\kB}{2}x^2 - \dfrac{N\kB}{12}x^4$. Substituting $x = L/(N\ell)$ turns the quadratic term into $-\dfrac{\kB L^2}{2N\ell^2}$. Exponentiating $\Omega(N, L) \propto \exp(S/\kB) \propto \exp\!\left(-\dfrac{L^2}{2N\ell^2}\right)$ matches a Gaussian $\exp\!\left(-\dfrac{L^2}{2\sigma_L^2}\right)$ with RMS end-to-end width $\sigma_L = \ell\sqrt{N}$.
+      - kind: formula
+        text: >-
+          $S(N, L) \approx N\kB\ln 2 - \dfrac{N\kB}{2}\Big[(1 + x)\ln(1 + x) + (1 - x)\ln(1 - x)\Big] \approx N\kB\ln 2 - \dfrac{\kB L^2}{2N\ell^2} \qquad \sigma_L = \ell\sqrt{N}$
+      - kind: substitution
+        text: >-
+          (c) For $N = 1000$ and $L = 200\ell$ ($n_+ = 600, x = 0.20$, sitting at $L/\sigma_L = 200/\sqrt{1000} = 6.32\,\sigma_L$):
+          (i) Exact: $\Delta S/\kB = \ln\Omega(1000, 600) - \ln\Omega(1000, 500) = 669.3521 - 689.4673 = -20.1151$ (multiplicity drops by $e^{-20.1151} = 1.837 \times 10^{-9}$).
+          (ii) 2-term Stirling: $-\tfrac{1000}{2}\big[1.2\ln(1.2) + 0.8\ln(0.8)\big] = -500\big[0.218786 - 0.178515\big] = -500(0.040271) = -20.1355$ (within $0.10\%$ of exact).
+          (iii) 3-term Stirling adds $-\tfrac12\ln(1 - x^2) = -\tfrac12\ln(0.96) = +0.02041$, giving $-20.1355 + 0.02041 = -20.1151$ (matching exact to $6$ digits!).
+          (iv) Small-$x$ quadratic: $-\tfrac12(1000)(0.20)^2 = -20.0000$ (within $0.6\%$ of exact; adding the quartic term $-\tfrac{1000}{12}(0.20)^4 = -0.1333$ gives $-20.1333$, right onto the 2-term Stirling value).
+      - kind: reasoning
+        text: >-
+          (c) Even though every configuration has the exact same internal energy ($\Delta U = 0$ — no stretched chemical bonds!), there are $5.4 \times 10^8$ times as many coiled microstates at $L = 0$ as stretched microstates at $L = 200\ell$. Whenever thermal fluctuations flip individual links, far more moves shorten the chain toward the huge multiplicity peak at $L = 0$ than lengthen it. Holding the ends at $L = 200\ell$ therefore requires an outward pulling force to oppose this statistical pull — the essence of entropic elasticity in rubber bands.
+      - kind: limit
+        text: >-
+          (d) As $x \to 0$ ($L \to 0$), $(1 \pm x)\ln(1 \pm x) \to 0$, so $S(N, 0) \to N\kB\ln 2$ (matching 2-term Stirling for the peak $\binom{N}{N/2}$, with zero slope $\partial S/\partial L = 0$ and zero restoring tension). As $x \to 1^-$ ($n_+ \to N$, fully stretched rightward), $(1 - x)\ln(1 - x) \to 0$ and $(1 + x)\ln(1 + x) \to 2\ln 2$, so $S(N, N\ell) \to N\kB\ln 2 - \tfrac{N\kB}{2}(2\ln 2) = 0$ — matching the exact $\Omega(N, N) = 1$, $S = 0$ identically! By symmetry, $x \to -1^+$ also yields $S = 0$. Note that the small-$x$ quadratic formula breaks down completely near $|x| = 1$, giving $N\kB(\ln 2 - \tfrac12) = 0.193\,N\kB \ne 0$.
+      - kind: units
+        text: >-
+          $x = L/(N\ell)$ is dimensionless; $[\sigma_L] = [\ell] = \mathrm{m}$; $[S] = [\kB] = \mathrm{J/K}$.
+      - kind: result
+        text: >-
+          (a) $S(N, L) \approx N\kB\ln 2 - \tfrac{N\kB}{2}[(1 + x)\ln(1 + x) + (1 - x)\ln(1 - x)]$. (b) Small-$x$ expansion gives $S \approx N\kB\ln 2 - \kB L^2/(2N\ell^2)$ with Gaussian RMS width $\sigma_L = \ell\sqrt{N}$. (c) At $N = 1000, L = 200\ell$: $\Delta S/\kB = -20.115$ (exact and 3-term Stirling), $-20.136$ (2-term Stirling), and $-20.000$ (quadratic); the restoring force is purely entropic because stretching slashes $\Omega$ by $1.84 \times 10^{-9}$ at $\Delta U = 0$. (d) $S \to N\kB\ln 2$ as $x \to 0$ and $S \to 0$ ($\Omega = 1$) as $|x| \to 1$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 4, Problem 5 (A Strange Chain)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/f7b8910bfe299d327f60ae36e856718c_MIT8_044S13_ps4.pdf'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-8.1-c2
+    stars: 2
+    objectives: [OBJ-8.1-4, OBJ-8.1-5, OBJ-8.1-6]
+    prompt: >-
+      Entropy of mixing, Gibbs' paradox, and correct Boltzmann counting. A rigid, insulated box of total volume $V$ is divided by a thin removable partition into volume $V_1 = \alpha V$ holding $N_1 = \alpha N$ ideal-gas atoms of species 1 and volume $V_2 = (1 - \alpha)V$ holding $N_2 = (1 - \alpha)N$ ideal-gas atoms of species 2 ($\alpha \in (0, 1)$). Both sides start at the same temperature $T$ and pressure $P$, so their number densities are identical: $N_1/V_1 = N_2/V_2 = N/V$. Because temperature is unchanged when the partition is slid out, only the positional multiplicity changes. Model the positional multiplicity of $k$ distinguishable atoms in volume $V_k$ by dividing $V_k$ into $M_k = V_k/v_0 \gg k$ tiny cells of fixed reference volume $v_0$, giving $\Omega_{\mathrm{pos}}(k, V_k) = (V_k/v_0)^k$.
+      (a) Using $S_{\mathrm{pos}} = \kB\ln\Omega_{\mathrm{pos}}$, compute the initial combined positional entropy $S_{\mathrm{init}} = S_{\mathrm{pos}}(N_1, V_1) + S_{\mathrm{pos}}(N_2, V_2)$ and the final entropy $S_{\mathrm{fin}} = S_{\mathrm{pos}}(N_1, V) + S_{\mathrm{pos}}(N_2, V)$ after the partition is removed when species 1 and 2 are distinguishable. Show that the mixing entropy is
+      $\Delta S_{\mathrm{mix}} = N\kB\left[\alpha\ln\!\left(\dfrac{1}{\alpha}\right) + (1 - \alpha)\ln\!\left(\dfrac{1}{1 - \alpha}\right)\right]$,
+      identical to the two-state isotope-lattice mixing formula.
+      (b) Evaluate $\Delta S_{\mathrm{mix}}/(N\kB)$ at $\alpha = 1/2$ and $\alpha = 0.20$, compute $\Delta S_{\mathrm{mix}}$ in $\mathrm{J/K}$ for $1.00\,\mathrm{mol}$ at both fractions ($R = N_A\kB = 8.3145\,\mathrm{J/(mol\cdot K)}$), and check the limits $\alpha \to 0^+$ and $\alpha \to 1^-$.
+      (c) Explain Gibbs' paradox: suppose species 1 and species 2 are actually the *exact same* isotope at the same $T$ and $P$. Sliding the partition out and gently reinserting it is completely reversible with $Q = 0$ and $\Won = 0$, so macroscopic thermodynamics requires $\Delta S = 0$. Why does the naive counting formula $\Omega_{\mathrm{pos}} = (V/v_0)^N$ contradict this?
+      (d) For $k$ *indistinguishable* atoms, permuting atom labels produces the same physical microstate, so correct Boltzmann counting divides the naive multiplicity by $k!$: $\Omega_{\mathrm{corr}}(k, V_k) = \dfrac{(V_k/v_0)^k}{k!}$. Apply 2-term Stirling ($\ln(k!) \approx k\ln k - k$) to obtain $S_{\mathrm{corr}}(k, V_k) \approx k\kB\left[\ln\!\left(\dfrac{V_k}{k v_0}\right) + 1\right]$, and prove that this single $1/k!$ factor simultaneously (i) makes $\Delta S = 0$ identically when identical gases are joined, (ii) preserves the full $\Delta S_{\mathrm{mix}} > 0$ from (a) when species 1 and 2 are distinguishable, and (iii) restores exact extensivity $S_{\mathrm{corr}}(\lambda N, \lambda V) = \lambda S_{\mathrm{corr}}(N, V)$, whereas naive $S_{\mathrm{pos}}$ fails extensivity by $\lambda N\kB\ln\lambda$.
+    answer: >-
+      (a) $\Delta S_{\mathrm{mix}} = N_1\kB\ln(V/V_1) + N_2\kB\ln(V/V_2) = N\kB[\alpha\ln(1/\alpha) + (1 - \alpha)\ln(1/(1 - \alpha))]$. (b) $\alpha = 0.5$: $0.6931$ ($5.763\,\mathrm{J/K}$ for $1\,\mathrm{mol}$); $\alpha = 0.2$: $0.5004$ ($4.161\,\mathrm{J/K}$); $\Delta S_{\mathrm{mix}} \to 0$ as $\alpha \to 0^+$ or $1^-$. (c) Naive distinguishable counting treats swapping two identical atoms across the partition as a new microstate, spuriously predicting $\Delta S = \Delta S_{\mathrm{mix}} > 0$ (e.g. $N\kB\ln 2$ at $\alpha = 1/2$) even when nothing macroscopically irreversible happened. (d) Dividing by $k!$ yields $S_{\mathrm{corr}}(k, V_k) = k\kB[\ln(V_k/(k v_0)) + 1]$, which depends only on the intensive density $k/V_k$: identical gases have $N/V = N_1/V_1 = N_2/V_2$ giving $\Delta S = 0$, distinguishable gases divide separately by $N_1!$ and $N_2!$ (canceling in $\Delta S$) and keep $\Delta S_{\mathrm{mix}} > 0$, and $S_{\mathrm{corr}}(\lambda N, \lambda V) = \lambda S_{\mathrm{corr}}(N, V)$ is exactly extensive.
+    solution:
+      - kind: given
+        text: >-
+          Total volume $V$, total atoms $N$; partition splits $V_1 = \alpha V$, $N_1 = \alpha N$, $V_2 = (1 - \alpha)V$, $N_2 = (1 - \alpha)N$ at equal density $N_1/V_1 = N_2/V_2 = N/V$ and constant $T$; $R = 8.3145\,\mathrm{J/(mol\cdot K)}$.
+      - kind: law
+        text: >-
+          Boltzmann entropy $S = \kB\ln\Omega$; naive distinguishable positional count $\Omega_{\mathrm{pos}}(k, V_k) = (V_k/v_0)^k$; correct Boltzmann counting for indistinguishable particles $\Omega_{\mathrm{corr}}(k, V_k) = (V_k/v_0)^k / k!$; 2-term Stirling $\ln(k!) \approx k\ln k - k$.
+      - kind: manipulation
+        text: >-
+          (a) With distinguishable species 1 and 2, the two gases occupy the available volumes independently:
+          $S_{\mathrm{init}} = N_1\kB\ln(V_1/v_0) + N_2\kB\ln(V_2/v_0)$,
+          $S_{\mathrm{fin}} = N_1\kB\ln(V/v_0) + N_2\kB\ln(V/v_0)$.
+          Subtracting cancels $v_0$ completely:
+          $\Delta S_{\mathrm{mix}} = N_1\kB\ln\!\left(\dfrac{V}{V_1}\right) + N_2\kB\ln\!\left(\dfrac{V}{V_2}\right) = N\kB\left[\alpha\ln\!\left(\dfrac{1}{\alpha}\right) + (1 - \alpha)\ln\!\left(\dfrac{1}{1 - \alpha}\right)\right]$.
+          Equivalently, $\Delta S_{\mathrm{mix}} = N\kB[-\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)]$, the exact same formula as interleaving $\alpha N$ and $(1 - \alpha)N$ isotopes on a crystal lattice.
+      - kind: manipulation
+        text: >-
+          (d) Divide $\Omega_{\mathrm{pos}}(k, V_k)$ by $k!$ and apply 2-term Stirling:
+          $S_{\mathrm{corr}}(k, V_k) = \kB\big[k\ln(V_k/v_0) - (k\ln k - k)\big] = k\kB\left[\ln\!\left(\dfrac{V_k}{k v_0}\right) + 1\right]$.
+          Check all three properties:
+          (i) *Identical gases*: initially there are $N_1$ identical atoms in $V_1$ and $N_2$ in $V_2$ (kept separate by the partition), and finally $N = N_1 + N_2$ indistinguishable atoms in $V$ (dividing by $N!$, not $N_1! N_2!$). Since $V_1/N_1 = V_2/N_2 = V/N$, the bracket $\ln(V/(N v_0)) + 1$ is identical in every term, so $S_{\mathrm{fin}} - S_{\mathrm{init}} = (N - N_1 - N_2)\kB[\ln(V/(N v_0)) + 1] = 0$ identically! (Equivalently, the extra factor $\dfrac{N_1! N_2!}{N!} = \binom{N}{N_1}^{-1}$ subtracts $\kB\ln\binom{N}{\alpha N} \approx \Delta S_{\mathrm{mix}}$.)
+          (ii) *Distinguishable gases*: species 1 atoms can only permute among themselves ($1/N_1!$) and species 2 among themselves ($1/N_2!$) both before and after removing the partition. In $S_{\mathrm{fin}} - S_{\mathrm{init}}$, the $-\kB\ln(N_1!)$ and $-\kB\ln(N_2!)$ terms cancel identically, preserving the full positive $\Delta S_{\mathrm{mix}}$ from (a)!
+          (iii) *Extensivity*: scaling $(N, V) \to (\lambda N, \lambda V)$ leaves the ratio $(\lambda V)/(\lambda N v_0) = V/(N v_0)$ unchanged, so $S_{\mathrm{corr}}(\lambda N, \lambda V) = \lambda S_{\mathrm{corr}}(N, V)$ identically. By contrast, naive counting gives $S_{\mathrm{pos}}(\lambda N, \lambda V) = \lambda N\kB\ln(\lambda V/v_0) = \lambda S_{\mathrm{pos}}(N, V) + \lambda N\kB\ln\lambda \ne \lambda S_{\mathrm{pos}}(N, V)$!
+      - kind: formula
+        text: >-
+          $\Delta S_{\mathrm{mix}} = N\kB\left[\alpha\ln\!\left(\dfrac{1}{\alpha}\right) + (1 - \alpha)\ln\!\left(\dfrac{1}{1 - \alpha}\right)\right] \qquad S_{\mathrm{corr}}(N, V) = N\kB\left[\ln\!\left(\dfrac{V}{N v_0}\right) + 1\right]$
+      - kind: substitution
+        text: >-
+          (b) At $\alpha = 1/2$: $\Delta S_{\mathrm{mix}}/(N\kB) = \tfrac12\ln 2 + \tfrac12\ln 2 = \ln 2 = 0.69315$; for $1.00\,\mathrm{mol}$, $\Delta S_{\mathrm{mix}} = R\ln 2 = (8.3145)(0.69315) = 5.763\,\mathrm{J/K}$.
+          At $\alpha = 0.20$: $\Delta S_{\mathrm{mix}}/(N\kB) = 0.20\ln 5 + 0.80\ln(1.25) = 0.32189 + 0.17851 = 0.50040$; for $1.00\,\mathrm{mol}$, $\Delta S_{\mathrm{mix}} = (8.3145)(0.50040) = 4.161\,\mathrm{J/K}$.
+      - kind: reasoning
+        text: >-
+          (c) If both chambers hold the exact same gas at the same $T$ and $P$, pulling the partition out and sliding it back in restores the exact macroscopic state with $Q = 0$ and $\Won = 0$; no irreversible mixing took place, so $\Delta S$ must vanish. Naive counting fails because $(V/v_0)^N$ treats swapping identical atom #1 (originally left) with identical atom #2 (originally right) as a distinct new microstate, overcounting the accessible microstates of $N$ identical atoms by $N!$. Notice the deep conceptual link: Gibbs' paradox and the non-extensivity of naive $N\kB\ln V$ are two symptoms of the exact same overcounting error, and dividing by $N!$ cures both at once.
+      - kind: limit
+        text: >-
+          (b) As $\alpha \to 0^+$ (species 1 vanishes, leaving pure species 2 in $V$), $\alpha\ln(1/\alpha) \to 0$ and $(1 - \alpha)\ln(1/(1 - \alpha)) \to 0$, so $\Delta S_{\mathrm{mix}} \to 0$; by symmetry $\Delta S_{\mathrm{mix}} \to 0$ as $\alpha \to 1^-$. Note also the non-continuity of Gibbs' paradox: any physical difference between species 1 and 2 (even a single extra neutron in an isotope!) allows the two species to be distinguished in principle and produces the full $\Delta S_{\mathrm{mix}}$, whereas truly identical quantum particles yield $\Delta S = 0$.
+      - kind: units
+        text: >-
+          $V/V_1$, $V/(N v_0)$, and $\alpha$ are dimensionless; $[N\kB] = [R] = \mathrm{J/K}$ (for $1\,\mathrm{mol}$).
+      - kind: result
+        text: >-
+          (a) $\Delta S_{\mathrm{mix}} = N\kB[\alpha\ln(1/\alpha) + (1 - \alpha)\ln(1/(1 - \alpha))]$. (b) $\Delta S_{\mathrm{mix}}/(N\kB) = 0.6931$ ($5.763\,\mathrm{J/K}$ per mole) at $\alpha = 1/2$ and $0.5004$ ($4.161\,\mathrm{J/K}$ per mole) at $\alpha = 0.20$, vanishing as $\alpha \to 0$ or $1$. (c) Naive distinguishable counting overcounts identical-particle swaps, creating the spurious $\Delta S > 0$ of Gibbs' paradox. (d) Dividing by $k!$ yields $S_{\mathrm{corr}} = k\kB[\ln(V_k/(k v_0)) + 1]$, which zeroes identical-gas mixing, preserves distinguishable mixing, and restores exact extensivity $S_{\mathrm{corr}}(\lambda N, \lambda V) = \lambda S_{\mathrm{corr}}(N, V)$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 5, Problem 1 (Correct Boltzmann Counting)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/d5b462ac40444a528e1ffc144a403a72_MIT8_044S13_ps5.pdf'
+      verified: '2026-12-04'
+      adapted: true

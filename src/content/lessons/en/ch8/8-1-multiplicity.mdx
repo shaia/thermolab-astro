@@ -1,0 +1,520 @@
+---
+lang: en
+id: '8.1'
+chapter: 8
+order: 1
+title: 'Nothing forbids the corner: entropy and multiplicity'
+subtitle: Time-reversible microscopic motion drives an isolated system toward equilibrium without any mechanical force favouring spread-out states; counting microstates reveals a peak narrowing as 1/√N, forces Boltzmann's logarithm S = k_B ln Ω, and separates entropy from visual disorder
+minutes: 120
+objectives:
+  - id: OBJ-8.1-1
+    text: "Explain why an isolated system's drift toward equilibrium is a statement about counting microstates, not a mechanical law, and why time-reversible dynamics is fully consistent with it."
+  - id: OBJ-8.1-2
+    text: 'State the fundamental assumption of statistical mechanics — equal a priori probability of accessible microstates — and identify it correctly as a postulate, not a derived theorem.'
+  - id: OBJ-8.1-3
+    text: "Compute the multiplicity Ω(N, n) of a two-state system, explain why the even split dominates, and state how the peak's relative width scales as N^(−1/2)."
+  - id: OBJ-8.1-4
+    text: 'Derive the Boltzmann entropy S = k_B ln Ω and explain why the logarithm is required for entropy to be additive across independent subsystems.'
+  - id: OBJ-8.1-5
+    text: "Use Stirling's approximation to connect microscopic counting to macroscopic, extensive thermodynamics, and state the size of the logarithmic and 1/(12N) corrections it neglects."
+  - id: OBJ-8.1-6
+    text: 'Distinguish entropy as a count of accessible microstates from "disorder," and state correctly which entropy the second law requires to increase.'
+prerequisites: ['0.1', '3.1', '4.1', '5.1']
+figures: [fig-8-1a, fig-8-1b]
+---
+
+import EhrenfestUrn from '~/sims/EhrenfestUrn.astro';
+import MultiplicityPeak from '~/sims/MultiplicityPeak.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-8-1a"
+  n="8.1a"
+  caption="The Ehrenfest two-box urn model, computed live from the ported multiplicity library. Left: $N$ distinguishable objects divided between two boxes, with one randomly chosen object switching box at each step from initial occupancy $n_0$. Right: the left-box occupancy fraction $n(t)/N$ over time against the $1/2$ equilibrium line and the $\pm\sigma/N = \pm 1/(2\sqrt{N})$ fluctuation band. The readout reports the current count $n$ and fraction $n/N$, log-multiplicity $\ln\Omega$, the theoretical standard deviation $\sigma/N$, and the measured late-half mean occupancy fraction and spread."
+  figure={EhrenfestUrn}
+  figureProps={{ nObjects: 200, nStart: 200, nSteps: 4000, seed: 7, tasks: ['equilibrate', 'spread-n', 'starting-split'] }}
+>
+
+<Hook id="puzzle" title="Nothing forbids the corner">
+
+Open a valve between a chamber full of gas and an identical chamber that has been pumped out, and the gas rushes through until both halves hold the same density. Wait as long as you like and it never rushes back. Release a drop of perfume in a still room and the scent spreads through the whole space; it never spontaneously regathers into the bottle.
+
+Here is what makes this strange. Every collision between two gas molecules obeys Newton's laws, and Newton's laws do not care which way time runs — reverse every velocity in a movie of colliding billiard balls, and you get another perfectly valid movie of colliding billiard balls. Microscopically, there is nothing that forbids the gas molecules from happening to collide their way back into one corner. No law of mechanics singles out "spread out" as special.
+
+If the microscopic laws are indifferent to the direction of time, why does the macroscopic world have such a strong preference for it? Why does gas spread and never regather, why does cream mixed into coffee never unmix, and why does a shuffled deck never sort itself?
+
+The answer this lesson builds has nothing to do with forces becoming one-directional. It has to do with *how many ways* each outcome can happen. "Spread out" is not special because it is mechanically favoured — it is special because there are astronomically more arrangements of the molecules that look spread out than arrangements that look gathered in a corner. Once you can count those arrangements, the puzzle dissolves into arithmetic.
+
+</Hook>
+
+<Predict
+  id="pred-8-1"
+  prompt="You flip $4$ fair coins and find that $6/16 = 37.5\%$ of outcomes have exactly $2$ heads; next you flip $100$ fair coins. Meanwhile, two crystals of the same element share the exact same lattice and look identical under a microscope, except one is made of a single pure isotope and the other is a random 50/50 mixture of two isotopes. Which statement is right?"
+  choices={[
+    'The exact-50% fraction is larger for 100 coins (more flips cluster closer to half), and both crystals have the same entropy because both lattices are equally ordered.',
+    'The exact-50% fraction is smaller for 100 coins (about 8% vs 37.5%), yet the peak is far sharper in relative width; and the mixed-isotope crystal has vastly higher entropy.',
+    'The exact-50% fraction stays at 37.5% for any even number of coins, and the mixed-isotope crystal has higher entropy only if the two isotopes have different chemical bonds.',
+    'The exact-50% fraction is smaller for 100 coins because larger systems are noisier and less predictable, and the pure crystal has higher entropy because its lattice is more uniform.',
+  ]}
+  answer={1}
+>
+
+Hold on to your answer. Spread 8.1a tests how the occupancy peak narrows as $N$ grows; spread 8.1b counts the isotope crystal's arrangements and separates entropy from visual appearance.
+
+</Predict>
+
+<Explore title="Watch the urn settle">
+
+<Step fig="fig-8-1a" set={{ nObjects: 20, nStart: 20, nSteps: 2000, seed: 7 }} id="urn-small">
+
+Start small: $N = 20$ distinguishable objects begin entirely in the left box ($n_0 = 20$), and at every step one randomly chosen object hops to the other box. The occupancy drops rapidly and first hits $50\%$ around step $34$. After that, watch how restless it stays: the theoretical fractional spread is $\sigma/N = 1/(2\sqrt{20}) = 0.1118$ (measured late-time spread $0.1038$), so the trace makes large, frequent excursions well away from $0.5$. With only twenty objects, significant imbalances are still common.
+
+</Step>
+
+<Step fig="fig-8-1a" set={{ nObjects: 200, nStart: 200, nSteps: 4000, seed: 7 }} id="urn-default">
+
+Now multiply the population by ten: $N = 200$, still starting entirely in the left box ($n_0 = 200$). It takes longer to drain — entering within $5\%$ of $50\%$ at step $257$ (and first hitting $50\%$ at step $436$) — because only one object moves per step. Once near the even split, it settles around $0.508$ with a measured late-time spread of $0.0449$ against the theoretical $\sigma/N = 1/(2\sqrt{200}) = 0.0354$. The band has tightened dramatically, and the trace never wanders anywhere near the corner it started from.
+
+</Step>
+
+<Step fig="fig-8-1a" set={{ nObjects: 400, nStart: 400, nSteps: 40000, seed: 42 }} id="urn-large">
+
+Double the population again to $N = 400$ and run for $40{,}000$ steps (seed $42$). It enters within $5\%$ of $50\%$ at step $387$ (first crossing $50\%$ at step $756$) and then spends the remaining thirty-nine thousand steps hugging the midline inside $0.4985 \pm 0.0239$, matching the theoretical $\sigma/N = 1/(2\sqrt{400}) = 0.0250$. Notice what the trace does *not* do: it does not overshoot through $0.5$ to the empty corner, and it does not drift back to $n = 400$.
+
+</Step>
+
+<Step fig="fig-8-1a" set={{ nObjects: 200, nStart: 100, nSteps: 4000, seed: 7 }} id="urn-equilibrium">
+
+Finally, start already at the even split ($N = 200$, $n_0 = 100$). Nothing dramatic happens: the occupancy fluctuates calmly around $1/2$ from step $0$ onward and never spontaneously gathers back into $n = 200$. Every individual hop is completely symmetric between left and right — yet starting far from $1/2$ produces rapid one-way relaxation, while starting at $1/2$ stays there.
+
+</Step>
+
+<Lab notebook="08-multiplicity" />
+
+</Explore>
+
+<Explain title="Microstates, macrostates, and the fundamental assumption" id="postulate">
+
+<Step fig="fig-8-1a" set={{ nObjects: 200, nStart: 200, nSteps: 4000, seed: 7 }} id="model-spec">
+
+**The model, specified** in the course's <LessonLink id="0.1" anchor="model-spec">seven fields</LessonLink>:
+
+- **System:** $N$ distinguishable objects, each independently in one of two states — particles in the left or right half of a box, coins showing heads or tails, or spins pointing up or down.
+- **Dynamics:** for the sampled (<Term id="ehrenfest-urn">Ehrenfest urn model</Term>) version, one randomly chosen object switches state per step.
+- **Boundary:** closed and <Term id="isolated-system">isolated</Term>; $N$ is fixed throughout.
+- **Ensemble:** microcanonical in the specific sense that every accessible microstate is postulated equally probable — this assumption is the object this lesson examines, not a background detail.
+- **Ignored:** interactions between objects, any energy difference between the two states, and any dynamics favouring one state over the other.
+- **Valid when:** the two states are energetically equivalent and the objects act independently.
+- **Failure modes:** interacting systems (such as an Ising magnet below its ordering temperature, <LessonLink id="15.1" anchor="model">lesson 15.1</LessonLink>), or states with different energies, where the Boltzmann factor — not equal weighting — governs the probabilities.
+
+**Microstate versus macrostate.** A <Term id="microstate">microstate</Term> specifies the state of every object individually — for $N$ coins, the full ordered sequence of heads and tails, or for $N$ labelled particles, which box each particle occupies. A <Term id="macrostate">macrostate</Term> specifies only a coarse summary — just the total number $n$ of objects in the first state. Many microstates share one macrostate; the number that do is the macrostate's <Term id="multiplicity">multiplicity</Term>, $\Omega(N, n)$.
+
+**The fundamental assumption.** Every result in this lesson rests on one foundation — the <Term id="fundamental-assumption">fundamental assumption of statistical mechanics</Term>: *every accessible microstate of an isolated system is equally probable.*
+
+<Note kind="warn">
+
+**Postulate, not theorem.** Nothing in this lesson derives equal a priori probability from Newton's laws or from conservation of energy. Conservation of energy selects *which* microstates are accessible, not how likely each one is. The dynamical motivation is <Term id="ergodicity">ergodicity</Term> — the hypothesis that an isolated trajectory visits equal regions of accessible state space for equal fractions of time — yet proving ergodicity for realistic many-body systems is notoriously hard and sometimes false. Equal probability is a foundational *postulate*, justified because every thermodynamic prediction built on it matches experiment. Likewise, the Ehrenfest simulation supports the counting picture; it does not prove that every isolated physical system is ergodic.
+
+</Note>
+
+</Step>
+
+<Step fig="fig-8-1a" set={{ nObjects: 20, nStart: 20, nSteps: 2000, seed: 7 }} id="counting">
+
+**Counting the multiplicity.** Under the fundamental assumption, the probability of observing macrostate $n$ is simply the fraction of all microstates belonging to it. Since each of the $N$ distinguishable objects independently has $2$ choices, there are $2^N$ total microstates. Choosing *which* $n$ objects occupy the first state is a <Term id="binomial-coefficient">binomial coefficient</Term> (<LessonLink id="3.1" anchor="binomial">lesson 3.1</LessonLink>):
+
+<Formula tex="P(n) = \frac{\Omega(N, n)}{2^N} \qquad \Omega(N, n) = \binom{N}{n} = \frac{N!}{n!\,(N - n)!}" label="Macrostate probability and multiplicity for N distinguishable two-state objects" />
+
+Check the endpoints carefully: $n = 0$ means *zero* objects are in the first state (all $N$ sit in the second state), while $n = N$ means *every* object is in the first state. Both extremes have only a single arrangement, $\Omega(N, 0) = \Omega(N, N) = 1$, because there is only one way to choose none and one way to choose all.
+
+Even for $N = 10$, the contrast is already striking. Direct integer counting gives $\Omega(10, 0) = \Omega(10, 10) = 1$, $\Omega(10, 5) = 252$, and $\sum_{n=0}^{10} \Omega(10, n) = 1024 = 2^{10}$. The even split $n = 5$ accounts for $252/1024 = 24.6\%$ of all microstates, while $n = 0$ accounts for $1/1024 \approx 0.098\%$ — the even split is already $252$ times more probable than either extreme, and that ratio explodes exponentially as $N$ grows.
+
+</Step>
+
+</Explain>
+
+<Explain title="Why the even split dominates: the Gaussian width and irreversibility" id="gaussian-width">
+
+<Step fig="fig-8-1a" set={{ nObjects: 400, nStart: 400, nSteps: 40000, seed: 42 }} id="gaussian-limit">
+
+**The Gaussian peak and $1/\sqrt{N}$ scaling.** Because $P(n)$ is a symmetric <Term id="binomial-distribution">binomial distribution</Term> with $p = 1/2$, its peak sits at $n = N/2$ (for even $N$), its mean is $\langle n \rangle = N/2$, and its standard deviation is $\sigma = \sqrt{N}/2$. Expanding $\ln\Omega(N, n)$ to second order in $n - N/2$ yields the <Term id="gaussian">Gaussian</Term> limit — the <Term id="central-limit-theorem">central limit theorem</Term> in its sharpest combinatorial form (<LessonLink id="3.1" anchor="de-moivre">de Moivre–Laplace</LessonLink>):
+
+<Formula tex="\frac{\Omega(N, n)}{2^N} \approx \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left[-\frac{(n - N/2)^2}{2\sigma^2}\right] \qquad \sigma = \frac{\sqrt{N}}{2} \qquad \frac{\sigma}{N/2} = \frac{1}{\sqrt{N}}" label="Gaussian approximation near the peak and its relative width" />
+
+Hold two facts together without confusing them. First, the *absolute* spread $\sigma = \sqrt{N}/2$ grows with $N$: the peak covers more individual integer bins as $N$ increases, which is why the single exact-half bin shrinks from $P(2) = 6/16 = 37.5\%$ at $N = 4$ coins down to $P(50) = \binom{100}{50}/2^{100} \approx 7.96\%$ at $N = 100$ coins (answering the first half of your prediction). Second, the centre $N/2$ grows *faster*, as $N$, so the *relative* width $\sigma/(N/2) = 1/\sqrt{N}$ — equivalently $\sigma/N = 1/(2\sqrt{N})$ in fractional occupancy — shrinks steadily to zero. Quadrupling $N$ halves the relative scatter. This is the exact same $N^{-1/2}$ law behind steady pressure <Term id="fluctuation">fluctuations</Term> in <LessonLink id="4.1" anchor="steady">lesson 4.1</LessonLink>.
+
+<Note kind="note">
+
+**Scope of the Gaussian approximation.** The Gaussian matches the exact combinatorial probability only near the peak. At $N = 4000$ ($\sigma = 31.62$), the pointwise relative error stays below $1\%$ inside $|n - 2000| \le 158$ — within $\pm 5.0\sigma$ of the centre (for example, $0.78\%$ at $n = 1850$, $4.74\sigma$). Farther out in the tail, at $n = 1700$ ($9.49\sigma$ off-peak), the omitted quartic term in $\ln\Omega(N, n)$ causes the Gaussian to *overestimate* the exact binomial probability by $17.2\%$, even though the error relative to the peak height is tiny ($4.2 \times 10^{-21}$, well below $10^{-4}$). Never trust the Gaussian for far-tail probabilities; use exact $\ln\Omega$ or Stirling there.
+
+</Note>
+
+</Step>
+
+<Step fig="fig-8-1a" set={{ nObjects: 200, nStart: 100, nSteps: 4000, seed: 7 }} id="irreversibility">
+
+**Loschmidt's paradox and Poincaré recurrence.** If every microscopic collision obeys time-reversible equations of motion, a sharp objection arises — <Term id="loschmidt-paradox">Loschmidt's paradox</Term>: for every trajectory that spreads out from a corner, reversing all velocities gives an equally valid trajectory that gathers back into the corner. Furthermore, <Term id="poincare-recurrence">Poincaré recurrence</Term> proves that an isolated, bounded, energy-conserving mechanical system eventually returns arbitrarily close to any earlier microstate, corner states included.
+
+The counting above reconciles both facts with everyday observation. Nothing forbids the corner mechanically — the gas exhibits <Term id="statistical-irreversibility">statistical irreversibility</Term>, not mechanical prohibition (contrast this with dissipative friction in <LessonLink id="5.1" anchor="reversibility">lesson 5.1</LessonLink>). For $N = 10$, a corner return happens about once every $1024$ independent configurations; you would see it easily. For a macroscopic gas with $N \sim 10^{23}$, the fraction of microstates with all molecules in one half is $2^{-10^{23}}$, and the expected Poincaré recurrence time exceeds the age of the universe by factors so vast that writing the number of digits is impossible. Time-reversible microscopic laws and macroscopic one-way drift are both true at once; the numbers bridge them.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-8-1b"
+  n="8.1b"
+  caption="Peak sharpening, Stirling's approximation and extensivity, and coupled subsystems, computed live from the ported multiplicity library. Peak view: the relative multiplicity $\Omega(N, n)/\Omega(N, N/2)$ against fractional occupancy $n/N$, highlighting the suppression factor at a fractional offset $\delta$ from the peak. Stirling view: log–log plots of the absolute errors of two-term and three-term Stirling's approximation against the $1/(12N)$ bound, and the percentage relative extensivity discrepancy at finite $N$. Subsystems view: two independent populations $L$ and $R$ ($N = 300$ each), showing that $L$ can lose entropy while $R$ gains far more so the total rises."
+  figure={MultiplicityPeak}
+  figureProps={{ view: 'peak', nObjects: 100, offsetFrac: 0.1, nHalf: 200, nL: 145, nR0: 280, tasks: ['narrowing', 'stirling', 'two-subsystems'] }}
+>
+
+<Explain title="The sharpening peak and Boltzmann entropy" id="boltzmann">
+
+<Step fig="fig-8-1b" set={{ view: 'peak', nObjects: 100, offsetFrac: 0.1 }} id="peak-100">
+
+Look at figure 8.1b in the peak view for $N = 100$, marking a macrostate $10\%$ above the even split ($\delta = 0.10$, so $n = 60$ instead of $50$). At $N = 100$, the curve is still visibly broad: $\Omega(100, 60)/\Omega(100, 50) = 0.136$. A $10\%$ imbalance is about $13.6\%$ as probable as the peak — completely ordinary and easy to observe.
+
+</Step>
+
+<Step fig="fig-8-1b" set={{ view: 'peak', nObjects: 10000, offsetFrac: 0.1 }} id="peak-10000">
+
+Now raise $N$ to $10{,}000$ while keeping the *exact same* $10\%$ relative offset ($\delta = 0.10$, so $n = 6000$ instead of $5000$). The curve collapses into a needle around $n/N = 0.5$, and the relative multiplicity plunges to $\Omega(10000, 6000)/\Omega(10000, 5000) = 3.64 \times 10^{-88}$. Nothing in the underlying rules changed — only $N$ did. That single ratio is the quantitative reason a macroscopic gas never regathers.
+
+**Boltzmann entropy.** Working directly with numbers like $10^{300}$ or $10^{10^{23}}$ is unwieldy, and multiplicities themselves are not additive. Ludwig Boltzmann bridged counting to thermodynamics with the <Term id="boltzmann-entropy">Boltzmann entropy</Term>:
+
+<Formula tex="S = \kB \ln \Omega" label="Boltzmann's statistical definition of entropy" />
+
+where $\kB = 1.380649 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ is the exact <Term id="boltzmann-constant">Boltzmann constant</Term>, converting the dimensionless logarithm into thermodynamic <Term id="entropy">entropy</Term> in $\mathrm{J/K}$ (<LessonLink id="5.1" anchor="exactness">lesson 5.1</LessonLink>). A macrostate realized by a single microstate has $\Omega = 1$ and $S = 0$ — the anchor of the entropy scale; every macrostate with $\Omega > 1$ has strictly positive entropy.
+
+**Why the logarithm is forced, not chosen.** Consider two independent subsystems $A$ and $B$ with multiplicities $\Omega_A$ and $\Omega_B$. Every microstate of $A$ pairs independently with every microstate of $B$, so multiplicities *multiply*: $\Omega_{AB} = \Omega_A \Omega_B$. Yet thermodynamic entropy must be additive (<Term id="extensive">extensive</Term>) across separate systems, just like $N$ and $V$. The unique smooth function turning products into sums is, up to a multiplicative constant, the logarithm:
+
+<Formula tex="\Omega_{AB} = \Omega_A \Omega_B \implies S_{AB} = \kB \ln(\Omega_A \Omega_B) = \kB \ln \Omega_A + \kB \ln \Omega_B = S_A + S_B" label="Multiplicities multiply across independent subsystems, so the logarithm makes entropy additive" />
+
+</Step>
+
+</Explain>
+
+<Explain title="Entropy counts arrangements, not appearance" id="isotope">
+
+<Step fig="fig-8-1b" set={{ view: 'peak', nObjects: 1000, offsetFrac: 0.1 }} id="isotope-crystal">
+
+Take a crystal lattice of $N = 1000$ atomic sites. Build one crystal entirely from a single pure isotope: every site holds the same species ($n = 0$ or $n = 1000$), so there is only $\Omega = 1$ arrangement and $S = 0$. Now build a second crystal on the *exact same lattice* from a random 50/50 mixture of two isotopes of the same element. Chemically and visually, the two crystals are indistinguishable — same geometry, same lattice spacing, same tidy appearance under any optical microscope.
+
+Yet count the microstates. There are $\Omega(1000, 500) = \binom{1000}{500} \approx 2.70 \times 10^{299}$ distinct ways to place $500$ atoms of each isotope on the $1000$ lattice sites. Taking the logarithm gives $\ln\Omega(1000, 500) = 689.47$ and
+
+$$
+S = \kB \ln\Omega(1000, 500) = 9.52 \times 10^{-21}\,\mathrm{J/K}
+$$
+
+against the pure crystal's exact zero.
+
+**Your prediction gets its full answer here.** Nothing about the mixed crystal *looks* messier or more broken — its atoms sit on a flawless crystal lattice. It has vastly higher entropy because entropy counts *accessible microstates*, not visual disorder. "Entropy is disorder" is a convenient cartoon when appearance and multiplicity happen to move together (such as shuffling a deck of cards), and it fails cleanly whenever they part ways. For any mixing fraction $\alpha = n/N$ of two distinguishable species on $N$ sites, applying Stirling's formula below yields the macroscopic <Term id="entropy-of-mixing">entropy of mixing</Term>:
+
+<Formula tex="\Delta S_{\mathrm{mix}} = N\kB\big[-\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)\big]" label="Binary entropy of mixing in the large-N limit, with fraction α = n/N" />
+
+</Step>
+
+</Explain>
+
+<Explain title="Stirling's approximation and the thermodynamic limit" id="stirling">
+
+<Step fig="fig-8-1b" set={{ view: 'stirling', nHalf: 200 }} id="stirling-finite">
+
+For macroscopic $N$, computing $N!$ directly overflows any computer, yet $\ln N!$ is handled cleanly by <Term id="stirling-approximation">Stirling's approximation</Term>:
+
+<Formula tex="\ln N! = N\ln N - N + \frac{1}{2}\ln(2\pi N) + \frac{1}{12N} - \frac{1}{360N^3} + \cdots" label="Stirling's asymptotic expansion for ln(N!)" />
+
+Switch figure 8.1b to the Stirling view and compare the two-term version ($N\ln N - N$) with the three-term version ($+\tfrac12\ln(2\pi N)$). Because the two-term form omits $\tfrac12\ln(2\pi N)$, its *absolute* error actually grows slowly with $N$: from $2.08$ at $N = 10$ to $5.52$ at $N = 10^4$ (though its *relative* error still vanishes). The three-term form captures that logarithmic piece and leaves an error strictly below $1/(12N)$: $8.33 \times 10^{-3}$ at $N = 10$, dropping to $8.33 \times 10^{-6}$ at $N = 10^4$.
+
+Stirling's expansion is a classic <Term id="asymptotic-series">asymptotic series</Term>: for any *fixed* number of terms $K$, the truncation error shrinks to zero as $N \to \infty$ (bounded in magnitude by the first omitted term), even though holding $N$ fixed and summing infinitely many terms ($K \to \infty$) actually diverges.
+
+**Extensivity is a thermodynamic-limit statement.** Substituting the three-term expansion into $\ln\Omega(N, N/2) = \ln N! - 2\ln(N/2)!$ gives
+
+<Formula tex="\ln \Omega(N, N/2) = N\ln 2 - \frac{1}{2}\ln\!\left(\frac{\pi N}{2}\right) + O\!\left(\frac{1}{N}\right)" label="Asymptotic peak log-multiplicity of N two-state objects" />
+
+The leading term $N\ln 2$ is strictly extensive — doubling $N$ doubles it. The sub-leading correction $-\tfrac12\ln(\pi N/2)$ is *not* extensive. If you combine two halves of $N$ objects (each at its own even split $n = N/2$) into a single system of $2N$ objects at its even split $n = N$, exact extensivity would require $S(2N, N) = 2\,S(N, N/2)$. Instead, the combined system has slightly *more* entropy because its two halves no longer have to balance separately:
+
+<Formula tex="\ln \Omega(2N, N) - 2\ln \Omega(N, N/2) = \frac{1}{2}\ln\!\left(\frac{\pi N}{4}\right) + O\!\left(\frac{1}{N}\right)" label="Finite-N extensivity discrepancy between one combined system and two separate halves" />
+
+Watch the discrepancy shrink in figure 8.1b as $N$ grows: relative to $\ln\Omega(2N, N)$, the gap is $0.923\%$ at $N = 200$, $0.133\%$ at $N = 2000$, $0.0174\%$ at $N = 20{,}000$, and $0.00216\%$ at $N = 200{,}000$. Extensivity is not an exact identity at finite $N$; it emerges in the <Term id="thermodynamic-limit">thermodynamic limit</Term> ($N \to \infty$), and the logarithmic approach is quantitatively measurable.
+
+**Five computational checks** (<LessonLink id="0.1" anchor="epistemic-labels">numerical observations</LessonLink> verified in the automated test suite): (1) log-gamma $\Omega(N, n)$ matches exact integer $\binom{N}{n}$ for every $n$ at $N = 1, 2, 10, 25$; (2) $\Omega(100, n)$ achieves its unique maximum at $n = 50$; (3) at $N = 4000$, the Gaussian matches exact $P(n)$ to better than $1\%$ pointwise inside $|n - 2000| \le 158$ ($\pm 5.0\sigma$, e.g. $0.78\%$ at $n = 1850$), while overestimating by $17.2\%$ at $n = 1700$; (4) three-term Stirling error stays below $1.01/(12N)$ at $N = 10, 100, 1000, 10^4$; (5) the Ehrenfest urn at $N = 400$ over $40{,}000$ steps holds its late-time mean within $2\%$ of $1/2$ and spread under $4\%$.
+
+</Step>
+
+</Explain>
+
+<Explain title="Subsystems and beyond two states" id="subsystems">
+
+<Step fig="fig-8-1b" set={{ view: 'subsystems', nL: 145, nR0: 280 }} id="coupled-subsystems">
+
+**A subsystem's entropy can fall while the total rises.** Switch figure 8.1b to the subsystems view. Take two independent two-state populations, $L$ and $R$, each with $N = 300$ objects, so $S_{LR} = S_L + S_R$. Suppose $L$ starts at its own peak, $n_L = 150$ ($\ln\Omega_L = 204.866$), while $R$ starts far from equilibrium at $n_R = 280$ ($\ln\Omega_R = 71.093$). Now let $L$ shift slightly off-peak to $n_L = 145$ ($\ln\Omega_L = 204.699$) while $R$ relaxes to its peak $n_R = 150$ ($\ln\Omega_R = 204.866$):
+
+$$
+\frac{\Delta S_L}{\kB} = -0.166 \qquad \frac{\Delta S_R}{\kB} = +133.773 \qquad \frac{\Delta S_{\mathrm{tot}}}{\kB} = +133.607
+$$
+
+Subsystem $L$'s entropy strictly *decreased*, yet the combined isolated system's entropy rose by $+133.61\,\kB$ — multiplying the total number of accessible microstates by $e^{133.61} \approx 10^{58}$. The statistical second law constrains only the entropy of the *isolated total system*; it never demands that every individual subsystem's entropy increase on its own.
+
+Read this arithmetic honestly: in our energy-free two-state model, nothing physically couples $L$ and $R$, so the shift of $L$ is stipulated to prove compatibility, not dynamically driven. In a real coupled system — a refrigerator cooling its interior while warming the room, or ice freezing in a freezer — the subsystems exchange a conserved quantity (energy or particles), and the total multiplicity $\Omega_L \Omega_R$ drives the exchange. A piece can always lose entropy as long as the rest of the isolated whole gains more.
+
+**Where this same counting reappears:**
+
+- **Free expansion and diffusion.** Gas rushing into a vacuum or perfume spreading through a room follows the identical counting: spread-out macrostates hold overwhelmingly more microstates than concentrated ones, with no force pulling molecules apart.
+- **Entropic elasticity.** Stretch a rubber band and it pulls back not primarily because chemical bonds stretch, but because aligning polymer chains slashes the number of accessible chain conformations — <Term id="entropic-elasticity">entropic elasticity</Term>, a restoring force born purely of multiplicity.
+- **Shannon information entropy.** Claude Shannon's measure of missing information for a probability distribution $\{p_i\}$,
+
+<Formula tex="H = -\sum_i p_i \ln p_i" label="Shannon information entropy, additive over independent choices for the same logarithmic reason" />
+
+is called <Term id="shannon-entropy">Shannon entropy</Term>. When all $\Omega$ outcomes are equally likely ($p_i = 1/\Omega$), $H = \ln\Omega$: the same logarithmic form forced by the same additivity requirement.
+- **Gibbs paradox, briefly.** Our isotope-mixing count relied on the two isotopes being *genuinely distinguishable* species. Mixing two samples of the *exact same* substance produces zero entropy of mixing, because swapping two identical particles does not create a new microstate. Treating identical particles as distinguishable leads to the spurious prediction known as the <Term id="gibbs-paradox">Gibbs paradox</Term>, resolved by dividing the naive microstate count by $N!$. Our two-state model avoids the issue by keeping its $N$ lattice sites or coin flips explicitly distinguishable throughout.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-8-1-1" title="Small-N counting by hand">
+
+A two-state system consists of $N = 10$ distinguishable particles, each independently in the left or right half of a box. Let $n$ be the number of particles in the left half.
+
+(a) Find the total number of microstates, and compute $\Omega(10, 0)$, $\Omega(10, 10)$, and $\Omega(10, 5)$. State what physical configuration $n = 0$ and $n = 10$ each represent.
+
+(b) Under the fundamental assumption of statistical mechanics, compute $P(5)$ and $P(0)$, and find the ratio $P(5)/P(0)$.
+
+(c) Would you be surprised to see all $10$ particles gather on one side while watching for a few minutes?
+
+<Solution>
+
+**Given:** $N = 10$ distinguishable two-state particles; macrostate labelled by $n \in \{0, 1, \dots, 10\}$, the number in the left half.
+
+**General law:** total microstates $= 2^N$; multiplicity $\Omega(N, n) = \binom{N}{n} = N!/[n!(N - n)!]$; under equal a priori probability, $P(n) = \Omega(N, n)/2^N$.
+
+**Symbolic result:**
+
+$$
+\Omega(N, 0) = \Omega(N, N) = 1 \qquad \Omega(N, N/2) = \frac{N!}{[(N/2)!]^2} \qquad \frac{P(N/2)}{P(0)} = \Omega(N, N/2)
+$$
+
+**Limit check:** set $N = 2$: total microstates $2^2 = 4$, $\Omega(2, 0) = \Omega(2, 2) = 1$, $\Omega(2, 1) = 2$, and $1 + 2 + 1 = 4 = 2^2$. For any $N$, $\sum_{n=0}^N \Omega(N, n) = (1 + 1)^N = 2^N$, so $\sum_{n=0}^N P(n) = 1$ identically.
+
+**Units:** $\Omega(N, n)$ is a dimensionless integer count; $P(n)$ and $P(5)/P(0)$ are dimensionless probabilities and ratios.
+
+**Substitution:** (a) $2^{10} = 1024$; $\Omega(10, 0) = 10!/(0!\,10!) = 1$ (zero particles in the left half — all $10$ in the right); $\Omega(10, 10) = 1$ (all $10$ particles in the left half); $\Omega(10, 5) = 10!/(5!\,5!) = 3{,}628{,}800 / (120 \times 120) = 252$. (b) $P(5) = 252/1024 = 0.2461$ ($24.6\%$); $P(0) = 1/1024 = 9.77 \times 10^{-4}$ ($0.098\%$); ratio $P(5)/P(0) = 252$.
+
+**Result:** (a) $1024$ microstates total; $\Omega(10, 0) = \Omega(10, 10) = 1$ (zero left / all ten left) and $\Omega(10, 5) = 252$. (b) $P(5) = 24.6\%$, $P(0) = 0.098\%$, ratio $252$. (c) Not surprised: a $1$-in-$1024$ event (or $2$-in-$1024 \approx 0.2\%$ for *either* side) occurs routinely within a few thousand molecular crossing times.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-2" title="How fast the peak narrows">
+
+For $N$ independent two-state objects, the binomial distribution of $n$ has mean $\langle n \rangle = N/2$ and standard deviation $\sigma = \sqrt{N}/2$.
+
+(a) Compute both the absolute width $\sigma$ and the relative width $\sigma/(N/2)$ for $N = 400$, $N = 40{,}000$, and $N = 10^6$.
+
+(b) By what factor does $N$ need to increase to cut the relative width in half?
+
+(c) Evaluate the relative width for one mole of gas molecules ($N_A = 6.022 \times 10^{23}$).
+
+<Solution>
+
+**Given:** $\langle n \rangle = N/2$, $\sigma = \sqrt{N}/2$; $N \in \{400,\, 40{,}000,\, 10^6,\, 6.022 \times 10^{23}\}$.
+
+**General law:** absolute width $\sigma = \sqrt{N}/2$; relative width $\sigma/(N/2) = 1/\sqrt{N}$ (equivalently $\sigma/N = 1/(2\sqrt{N})$ in fractional occupancy).
+
+**Symbolic result:**
+
+$$
+\sigma = \frac{\sqrt{N}}{2} \qquad \frac{\sigma}{N/2} = \frac{1}{\sqrt{N}} \qquad \frac{\sigma_2/(N_2/2)}{\sigma_1/(N_1/2)} = \sqrt{\frac{N_1}{N_2}}
+$$
+
+**Limit check:** as $N \to \infty$, $\sigma \to \infty$ while $\sigma/(N/2) = 1/\sqrt{N} \to 0$: the distribution spreads over more integer bins yet collapses to a sharp spike in fractional occupancy $n/N$. At $N = 1$, $\sigma = 1/2$ and $\sigma/(N/2) = 1$, matching a single coin flip ($n \in \{0, 1\}$ with mean $1/2$ and standard deviation $1/2$).
+
+**Units:** $N$ and $\sigma$ are dimensionless particle counts; $\sigma/(N/2)$ is a dimensionless fraction.
+
+**Substitution:** (a) $N = 400$: $\sigma = 10$, relative width $1/20 = 0.050$ ($5.0\%$). $N = 40{,}000$: $\sigma = 100$, relative width $1/200 = 0.0050$ ($0.50\%$). $N = 10^6$: $\sigma = 500$, relative width $1/1000 = 0.0010$ ($0.10\%$). (b) Setting $\sqrt{N_1/N_2} = 1/2$ gives $N_2 = 4N_1$. (c) $1/\sqrt{6.022 \times 10^{23}} = 1.29 \times 10^{-12}$.
+
+**Result:** (a) $(\sigma,\; \sigma/(N/2)) = (10,\; 5.0\%)$ at $N = 400$; $(100,\; 0.50\%)$ at $N = 40{,}000$; $(500,\; 0.10\%)$ at $N = 10^6$. (b) Quadrupling $N$ halves the relative width. (c) For one mole, $\sigma/(N_A/2) = 1.29 \times 10^{-12}$ — equilibrium density is stable to twelve significant figures.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-3" title="Ten percent off the peak: N = 100 versus N = 10,000">
+
+Consider a macrostate whose fractional occupancy sits $10$ percentage points of $N$ above the even split: $\delta = n/N - 0.50 = 0.10$, so $n/N = 0.60$ ($n = 0.60\,N$, i.e. $20\%$ above $N/2$).
+
+(a) Using the Gaussian approximation, derive the suppression ratio $\Omega(N, 0.60\,N)/\Omega(N, 0.50\,N)$ as a function of $N$.
+
+(b) Evaluate both the Gaussian estimate and the exact combinatorial ratio (via $\ln\Omega$) at $N = 100$ ($n = 60$) and at $N = 10{,}000$ ($n = 6000$).
+
+(c) Explain how this single calculation resolves Loschmidt's paradox and Poincaré recurrence in practice.
+
+<Solution>
+
+**Given:** $n/N = 0.60$ ($n - N/2 = 0.10\,N$), compared against $n = N/2$; $N = 100$ and $N = 10{,}000$.
+
+**General law:** Gaussian ratio $\Omega(N, n)/\Omega(N, N/2) \approx \exp[-(n - N/2)^2/(2\sigma^2)]$ with $\sigma^2 = N/4$; exact ratio $\exp[\ln\Omega(N, n) - \ln\Omega(N, N/2)]$, whose large-$N$ leading behaviour from Stirling is $\exp[-N(0.60\ln 0.60 + 0.40\ln 0.40 + \ln 2)]$.
+
+**Symbolic result:**
+
+$$
+\left(\frac{\Omega(N, 0.60\,N)}{\Omega(N, 0.50\,N)}\right)_{\mathrm{G}} = \exp\!\left(-\frac{(0.10\,N)^2}{2(N/4)}\right) = e^{-0.02\,N}
+$$
+
+Using the exact binary entropy $h(p) = -p\ln p - (1 - p)\ln(1 - p)$ gives the sharper Stirling exponent:
+
+$$
+\frac{\Omega(N, pN)}{\Omega(N, N/2)} \approx \frac{1}{\sqrt{4p(1 - p)}}\exp\!\left[-N\big(\ln 2 - h(p)\big)\right]
+$$
+
+**Limit check:** let $p \to 1/2$: $h(p) \to \ln 2$, $4p(1 - p) \to 1$, and both expressions return $1$ identically. Expand $h(1/2 + \varepsilon) = \ln 2 - 2\varepsilon^2 - \tfrac43\varepsilon^4 - \cdots$: at $\varepsilon = 0.10$, the quadratic term is $2(0.01) = 0.02$ (reproducing $e^{-0.02\,N}$), while the quartic term adds $1.33 \times 10^{-4}$ per particle — negligible at $N = 100$ ($0.013$) but a factor of $e^{-1.33}$ from the quartic term alone ($e^{-1.36}$ including all higher even orders) at $N = 10{,}000$, showing again why the Gaussian fails in the far tail ($20\sigma$ out!).
+
+**Units:** $N$, $p$, and multiplicity ratios are dimensionless.
+
+**Substitution:** (b) At $N = 100$ ($n = 60$, $2\sigma$ off-peak): Gaussian gives $e^{-2} = 0.1353$; exact combinatorics gives $\binom{100}{60}/\binom{100}{50} = 0.1362$ ($13.6\%$). At $N = 10{,}000$ ($n = 6000$, $20\sigma$ off-peak): $\ln 2 - h(0.60) = 0.0201355$, so the exact ratio is $3.64 \times 10^{-88}$ (whereas the Gaussian $e^{-200} = 1.38 \times 10^{-87}$ overestimates by nearly a factor of $4$ at $20\sigma$!).
+
+**Result:** (a) Gaussian estimate $e^{-0.02\,N}$; exact exponent $-0.0201355\,N$. (b) $0.136$ ($13.6\%$) at $N = 100$ versus $3.64 \times 10^{-88}$ at $N = 10{,}000$. (c) Nothing forbids the $60/40$ imbalance mechanically — time-reversed trajectories exist and Poincaré recurrence guarantees eventual return — yet even at $N = 10{,}000$ a $10\%$ imbalance is suppressed by $10^{-88}$, making spontaneous macroscopic unmixing unobservable over cosmic timescales.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-4" title="The isotope crystal and binary mixing entropy">
+
+A crystal lattice has $N = 1000$ atomic sites. Compare three crystals built on the exact same lattice: (i) a pure crystal of isotope A ($n = 0$); (ii) a random 50/50 mixture of isotopes A and B ($n = 500$); and (iii) a random 25/75 mixture ($n = 250$).
+
+(a) Compute the multiplicity $\Omega$, $\ln\Omega$, and Boltzmann entropy $S$ (in $\mathrm{J/K}$) for crystals (i) and (ii).
+
+(b) Derive the macroscopic mixing entropy $\Delta S_{\mathrm{mix}}(\alpha)$ for fraction $\alpha = n/N$ using two-term Stirling, and evaluate it for crystal (iii) ($\alpha = 0.25$).
+
+(c) Explain why comparing crystals (i) and (ii) falsifies the claim that entropy is simply visible disorder.
+
+<Solution>
+
+**Given:** $N = 1000$, $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$; cases $n = 0$, $n = 500$, and $n = 250$ ($\alpha = 0.25$).
+
+**General law:** $\Omega(N, n) = \binom{N}{n}$; $S = \kB \ln\Omega$; Stirling $\ln M! \approx M\ln M - M$.
+
+**Symbolic result:** writing $n = \alpha N$ and $N - n = (1 - \alpha)N$ in $\ln\Omega = \ln N! - \ln n! - \ln(N - n)!$:
+
+$$
+\ln\Omega(N, \alpha N) \approx N\ln N - N - \big[\alpha N\ln(\alpha N) - \alpha N\big] - \big[(1 - \alpha)N\ln\big((1 - \alpha)N\big) - (1 - \alpha)N\big]
+$$
+
+The $N\ln N$ and $-N$ terms cancel identically, leaving
+
+$$
+\Delta S_{\mathrm{mix}} = N\kB\big[-\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)\big]
+$$
+
+**Limit check:** let $\alpha \to 0$ or $\alpha \to 1$: since $\lim_{x\to 0^+} x\ln x = 0$, $\Delta S_{\mathrm{mix}} \to 0$, recovering the pure crystal ($S = 0$). At $\alpha = 1/2$, $-\tfrac12\ln\tfrac12 - \tfrac12\ln\tfrac12 = \ln 2$, giving $S \approx N\kB\ln 2$ — the leading term of the peak entropy, and symmetric under $\alpha \leftrightarrow 1 - \alpha$.
+
+**Units:** $\alpha$ and $\ln\Omega$ are dimensionless; $[N\kB] = \mathrm{J/K}$, matching entropy.
+
+**Substitution:** (a) Pure crystal (i): $\Omega(1000, 0) = 1$, $\ln\Omega = 0$, $S = 0$. Mixed 50/50 crystal (ii): exact $\ln\Omega(1000, 500) = 689.47$ (note $N\ln 2 = 693.15$, minus the logarithmic correction $\tfrac12\ln(500\pi) = 3.68$), so $\Omega = e^{689.47} = 2.70 \times 10^{299}$ and $S = (1.380649 \times 10^{-23})(689.47) = 9.52 \times 10^{-21}\,\mathrm{J/K}$. (b) At $\alpha = 0.25$: $-0.25\ln 0.25 - 0.75\ln 0.75 = 0.3466 + 0.2158 = 0.5623$, giving $\Delta S_{\mathrm{mix}} \approx 562.3\,\kB = 7.76 \times 10^{-21}\,\mathrm{J/K}$ (exact $\ln\Omega(1000, 250) = 558.80$ after the $-3.54$ logarithmic correction, giving $7.72 \times 10^{-21}\,\mathrm{J/K}$).
+
+**Result:** (a) Pure: $\Omega = 1, S = 0$; 50/50 mixed: $\Omega = 2.70 \times 10^{299}$, $\ln\Omega = 689.47$, $S = 9.52 \times 10^{-21}\,\mathrm{J/K}$. (b) $\Delta S_{\mathrm{mix}} = N\kB[-\alpha\ln\alpha - (1 - \alpha)\ln(1 - \alpha)]$, giving $7.76 \times 10^{-21}\,\mathrm{J/K}$ (exact $7.72 \times 10^{-21}\,\mathrm{J/K}$) at $\alpha = 0.25$. (c) Crystals (i) and (ii) sit on the identical tidy lattice and look indistinguishable, proving that entropy counts distinct accessible microstates rather than visual messiness.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-5" title="Stirling accuracy and the finite-N extensivity gap">
+
+(a) Compare the exact value of $\ln N!$ with the two-term ($N\ln N - N$) and three-term ($N\ln N - N + \tfrac12\ln(2\pi N)$) Stirling approximations at $N = 10$ and $N = 10^4$, and check the $1/(12N)$ bound.
+
+(b) Derive the finite-$N$ extensivity discrepancy $\Delta = \ln\Omega(2N, N) - 2\ln\Omega(N, N/2)$ using three-term Stirling, and evaluate its relative size $\Delta/\ln\Omega(2N, N)$ at $N = 200$ and $N = 200{,}000$.
+
+<Solution>
+
+**Given:** $N = 10$ and $N = 10^4$ for Stirling; $N = 200$ and $N = 200{,}000$ for extensivity.
+
+**General law:** $\ln N! = N\ln N - N + \tfrac12\ln(2\pi N) + \tfrac{1}{12N} - O(N^{-3})$; $\ln\Omega(N, N/2) = N\ln 2 - \tfrac12\ln(\pi N/2) + O(1/N)$.
+
+**Symbolic result:**
+
+$$
+\ln\Omega(2N, N) - 2\ln\Omega(N, N/2) = \left[2N\ln 2 - \frac{1}{2}\ln(\pi N)\right] - 2\left[N\ln 2 - \frac{1}{2}\ln\!\left(\frac{\pi N}{2}\right)\right] + O\!\left(\frac{1}{N}\right)
+$$
+
+The $2N\ln 2$ terms cancel exactly, leaving
+
+$$
+\Delta = \frac{1}{2}\ln\!\left(\frac{\pi N}{4}\right) + O\!\left(\frac{1}{N}\right) \qquad \frac{\Delta}{\ln\Omega(2N, N)} \approx \frac{\ln(\pi N/4)}{4N\ln 2}
+$$
+
+**Limit check:** as $N \to \infty$, $\Delta \sim \tfrac12\ln N$ grows slowly in absolute terms while the relative gap $\Delta/\ln\Omega(2N, N) \sim (\ln N)/N \to 0$: exact extensivity is recovered in the thermodynamic limit. Check $N = 2$: exact $\ln\Omega(4, 2) - 2\ln\Omega(2, 1) = \ln 6 - 2\ln 2 = \ln(3/2) = 0.4055$, already positive because the combined system allows imbalanced halves ($0+2$ and $2+0$) that two separately balanced halves forbid.
+
+**Units:** all logarithms and relative discrepancies are dimensionless.
+
+**Substitution:** (a) At $N = 10$: exact $\ln(10!) = 15.1044$; two-term gives $13.0259$ (error $2.079$); three-term gives $15.0961$ (error $8.331 \times 10^{-3}$, strictly below $1/120 = 8.333 \times 10^{-3}$). At $N = 10^4$: exact $\ln(10^4!) = 82{,}108.9278$; two-term error is $5.524$ (larger than at $N = 10$!); three-term error is $8.333 \times 10^{-6}$, matching $1/(12 \times 10^4) = 8.333 \times 10^{-6}$. (b) At $N = 200$: $\Delta \approx \tfrac12\ln(50\pi) = 2.528$ (exact $2.530$) out of $\ln\Omega(400, 200) = 274.04$, a relative discrepancy of $0.923\%$. At $N = 200{,}000$: $\Delta \approx \tfrac12\ln(50{,}000\pi) = 5.982$ out of $\ln\Omega(400{,}000, 200{,}000) = 277{,}252$, a relative discrepancy of $0.00216\%$.
+
+**Result:** (a) Two-term error grows from $2.08$ ($N = 10$) to $5.52$ ($N = 10^4$); three-term error drops from $8.33 \times 10^{-3}$ to $8.33 \times 10^{-6}$, obeying the $1/(12N)$ bound. (b) $\Delta = \tfrac12\ln(\pi N/4) + O(1/N)$, giving a relative extensivity gap of $0.923\%$ at $N = 200$ and $0.00216\%$ at $N = 200{,}000$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-8-1-6" title="When one subsystem loses entropy and the whole gains">
+
+Two independent two-state populations, $L$ and $R$, each contain $N = 300$ distinguishable objects. Initially $L$ is at its peak ($n_L = 150$) and $R$ is far off-peak ($n_R = 280$). After a process coupling them, $L$ shifts slightly off-peak to $n_L' = 145$ while $R$ relaxes to its peak $n_R' = 150$.
+
+(a) Compute $\Delta S_L/\kB$, $\Delta S_R/\kB$, and $\Delta S_{\mathrm{tot}}/\kB$.
+
+(b) By what factor does the total number of accessible microstates $\Omega_{LR} = \Omega_L \Omega_R$ change?
+
+(c) Does the decrease in $S_L$ violate the second law? What real device operates on this exact bookkeeping?
+
+<Solution>
+
+**Given:** $N_L = N_R = 300$; $L: 150 \to 145$; $R: 280 \to 150$.
+
+**General law:** for independent subsystems, $\Omega_{LR} = \Omega_L \Omega_R$ and $S_{LR} = S_L + S_R = \kB(\ln\Omega_L + \ln\Omega_R)$; the ratio of final to initial total multiplicity is $\Omega_{LR}'/\Omega_{LR} = \exp(\Delta S_{\mathrm{tot}}/\kB)$.
+
+**Symbolic result:**
+
+$$
+\frac{\Delta S_L}{\kB} = \ln\frac{\Omega(300, 145)}{\Omega(300, 150)} \qquad \frac{\Delta S_R}{\kB} = \ln\frac{\Omega(300, 150)}{\Omega(300, 280)} \qquad \frac{\Delta S_{\mathrm{tot}}}{\kB} = \frac{\Delta S_L}{\kB} + \frac{\Delta S_R}{\kB}
+$$
+
+**Limit check:** if $L$ stays at $150$, $\Delta S_L = 0$ and $\Delta S_{\mathrm{tot}} = \Delta S_R > 0$. Notice why moving $L$ by $5$ objects off its peak costs so little: near a maximum the first derivative vanishes, so $\Delta S_L/\kB \approx -(\Delta n_L)^2/(2\sigma^2) = -25/(2 \times 75) = -1/6 = -0.167$, quadratic and tiny, whereas $R$ is on a steep slope far from its peak and gains linearly at first.
+
+**Units:** $\Delta S/\kB$ and the multiplicity ratio $\Omega_{LR}'/\Omega_{LR}$ are dimensionless.
+
+**Substitution:** (a) $\ln\Omega(300, 150) = 204.866$, $\ln\Omega(300, 145) = 204.699$, and $\ln\Omega(300, 280) = 71.093$. Therefore $\Delta S_L/\kB = 204.699 - 204.866 = -0.166$, $\Delta S_R/\kB = 204.866 - 71.093 = +133.773$, and $\Delta S_{\mathrm{tot}}/\kB = -0.166 + 133.773 = +133.607$. (b) $\Omega_{LR}'/\Omega_{LR} = e^{133.607} \approx 1.06 \times 10^{58}$.
+
+**Result:** (a) $\Delta S_L = -0.166\,\kB$, $\Delta S_R = +133.773\,\kB$, and $\Delta S_{\mathrm{tot}} = +133.607\,\kB$. (b) Total multiplicity multiplies by $1.06 \times 10^{58}$. (c) No violation: the second law requires only the *isolated total* entropy to increase, never every subsystem's entropy separately. A refrigerator or freezer uses this exact balance — lowering the entropy inside the cold compartment while raising the room's entropy by more.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Questions on the lesson"
+  ids={['Q-8.1-time-reversal', 'Q-8.1-postulate', 'Q-8.1-quadruple-n', 'Q-8.1-million-width', 'Q-8.1-isotope-crystal', 'Q-8.1-subsystem-decrease', 'Q-8.1-extensivity-gap', 'Q-8.1-stirling-three-term']}
+/>
+
+<Summary title="What we learned">
+
+- **Counting, not one-way forces:** Newton's laws are exactly time-reversible; an isolated gas spreads out and stays spread out because macrostates near equilibrium contain overwhelmingly more microstates than corner states (statistical irreversibility, reconciling Loschmidt's paradox and Poincaré recurrence).
+- **The fundamental assumption:** every accessible microstate of an isolated system is equally probable. This is a foundational *postulate* motivated by ergodicity and validated by experiment, never a theorem proved from mechanics.
+- **Multiplicity and the $1/\sqrt{N}$ peak:** for $N$ distinguishable two-state objects, $\Omega(N, n) = \binom{N}{n}$ peaks at $n = N/2$. Near the peak it approaches a Gaussian of width $\sigma = \sqrt{N}/2$, so the relative width $\sigma/(N/2) = 1/\sqrt{N}$ collapses as $N$ grows — a $10\%$ off-peak offset is $13.6\%$ of the peak at $N = 100$ but $3.64 \times 10^{-88}$ at $N = 10{,}000$.
+- **Boltzmann entropy:** $S = \kB \ln \Omega$. Because independent multiplicities multiply ($\Omega_{AB} = \Omega_A \Omega_B$), the logarithm is required to make entropy additive ($S_{AB} = S_A + S_B$).
+- **Stirling and the thermodynamic limit:** three-term Stirling $\ln N! \approx N\ln N - N + \tfrac12\ln(2\pi N)$ holds error below $1/(12N)$ and gives $\ln\Omega(N, N/2) = N\ln 2 - \tfrac12\ln(\pi N/2) + O(1/N)$. Extensivity fails by $\tfrac12\ln(\pi N/4)$ at finite $N$ ($0.923\%$ at $N = 200$, $0.00216\%$ at $N = 200{,}000$) and becomes exact only as $N \to \infty$.
+- **Arrangements, not disorder, and total entropy:** a 50/50 mixed-isotope crystal looks identical to a pure crystal yet has $S = 689.5\,\kB$ versus $0$; and one subsystem's entropy can strictly fall ($-0.166\,\kB$) while another gains far more ($+133.77\,\kB$), because the second law constrains only the isolated total.
+
+<Revisit id="pred-8-1" />
+
+</Summary>
+
+</Page>
