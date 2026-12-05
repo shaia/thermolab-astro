@@ -1,0 +1,471 @@
+# שאלות החזרה של מודול 16 (ברמת בחינה, 25 נקודות לכל שאלה: סעיפים א, ב, ג בבדיקה אוטומטית,
+# 4 נקודות לכל אחד; סעיף ד פתוח, 13 נקודות, עם פתרון בן 7 שלבים ומחוון בן 4 סעיפים שסכומם 13).
+# עובדו והורחבו מתוך דף הבעיות של ThermoLab (content/en/advanced/16-radiation-solids-problems.md):
+#   Q-16-bagrut-1: חוק פלאנק, היעקוביאן ושלושת שיאי וין (כולל הצפיפות הלוגריתמית)
+#   Q-16-bagrut-2: גז הפוטונים וקרינת הרקע הקוסמית של COBE/FIRAS
+#   Q-16-bagrut-3: מוצקי איינשטיין ודבאי במבחן נתוני הכסף של NIST (טמפרטורות נמוכות, גבוהות ו-C_P - C_V)
+#   Q-16-bagrut-4: טמפרטורות דבאי אלסטיות (יהלום וכסף) ומאזן קרינה פלנטרי
+# המזהים, הסעיפים, התשובות והמחוונים זהים לאלו שבקובץ האנגלי.
+lang: he
+chapter: 16
+questions:
+  - id: Q-16-bagrut-1
+    type: bagrut
+    title: >-
+      חוק פלאנק, היעקוביאן ושלושת שיאי וין
+    prompt: >-
+      לקרינה תרמית בחלל בשיווי משקל בטמפרטורה $T$ צפיפות אנרגיה ספקטרלית ליחידת תדירות $u_\nu(\nu, T) = \frac{8\pi h}{c^3}\,\frac{\nu^3}{e^{h\nu/(\kB T)} - 1}$. נבחן כיצד מיקום השיא תלוי בשאלה אם הספקטרום משורטט ליחידת תדירות $\nu$, ליחידת אורך גל $\lambda$, או ליחידת מרווח לוגריתמי $\ln\nu$, תוך שימוש בשמש ($T = 5772\,\mathrm{K}$) כנקודת ייחוס. השתמשו ב-$h = 6.626 \times 10^{-34}\,\mathrm{J\cdot s}$, $c = 2.998 \times 10^8\,\mathrm{m/s}$, $\kB = 1.381 \times 10^{-23}\,\mathrm{J/K}$ ו-$hc/\kB = 1.4388 \times 10^{-2}\,\mathrm{m\cdot K}$.
+    parts:
+      - label: א
+        type: mc
+        points: 4
+        objectives: [OBJ-16.1-3]
+        prompt: >-
+          באמצעות שמירות האנרגיה בתחום ספקטרלי צר, $u_\lambda(\lambda)\,|\mathrm{d}\lambda| = u_\nu(\nu)\,|\mathrm{d}\nu|$ עם $\nu = c/\lambda$, איזה ביטוי נותן את צפיפות האנרגיה הספקטרלית ליחידת אורך גל $u_\lambda(\lambda, T)$?
+        choices:
+          - text: >-
+              $u_\lambda(\lambda, T) = \frac{8\pi hc}{\lambda^5}\,\frac{1}{e^{hc/(\lambda\kB T)} - 1}$
+            correct: true
+            feedback: >-
+              נכון. הצבת $\nu = c/\lambda$ בתוך $u_\nu$ נותנת $8\pi h / (\lambda^3 (e^{hc/(\lambda\kB T)} - 1))$, וכפל ביעקוביאן $|\mathrm{d}\nu/\mathrm{d}\lambda| = c/\lambda^2$ מעלה את המקדם ל-$8\pi hc / \lambda^5$.
+          - text: >-
+              $u_\lambda(\lambda, T) = \frac{8\pi h}{\lambda^3}\,\frac{1}{e^{hc/(\lambda\kB T)} - 1}$
+            feedback: >-
+              הצבתם $\nu = c/\lambda$ ישירות בתוך $u_\nu$ בלי לכפול ביעקוביאן $|\mathrm{d}\nu/\mathrm{d}\lambda| = c/\lambda^2$. התוצאה שגויה הן ממדית ($[u_\lambda] = \mathrm{J/m^4}$) והן פיזיקלית.
+            misconception: MC-blackbody-peak-absolute
+          - text: >-
+              $u_\lambda(\lambda, T) = \frac{8\pi h c^2}{\lambda^4}\,\frac{1}{e^{hc/(\lambda\kB T)} - 1}$
+            feedback: >-
+              בדקו את החזקות של $c$ ושל $\lambda$: $(c/\lambda)^3 / c^3 = 1/\lambda^3$, וכפל ב-$c/\lambda^2$ מניב $c/\lambda^5$, לא $c^2/\lambda^4$.
+          - text: >-
+              $u_\lambda(\lambda, T) = \frac{8\pi \kB T}{\lambda^4}$
+            feedback: >-
+              זוהי צפיפות אורך הגל הקלאסית של ריילי–ג'ינס, התקפה רק כאשר $hc/(\lambda\kB T) \ll 1$; היא מתבדרת כאשר $\lambda \to 0$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-3, OBJ-16.1-4]
+        prompt: >-
+          צפיפות התדירות $u_\nu$ מגיעה לשיא ב-$x_\nu = h\nu_{\max}/(\kB T) = 2.8214$. עבור השמש ב-$T = 5772\,\mathrm{K}$, חשבו את אורך הגל $c/\nu_{\max}$ (ב-$\mathrm{nm}$) של הפוטון בשיא ה**תדירות** $\nu_{\max}$.
+        answer: 883
+        unit: nm
+        tolerance: 0.02
+        correctFeedback: >-
+          $c/\nu_{\max} = (hc/\kB)/(x_\nu T) = (1.4388 \times 10^{-2}) / (2.8214 \times 5772) = 8.835 \times 10^{-7}\,\mathrm{m} = 883\,\mathrm{nm}$, בתחום התת-אדום הקרוב (בעוד $u_\lambda$ מגיעה לשיא ב-$502\,\mathrm{nm}$).
+        wrongFeedback: >-
+          חשבו את $\nu_{\max} = 2.8214\,\kB T/h$ (הנותן $339\,\mathrm{THz}$) ואחר כך את $c/\nu_{\max}$, או חשבו ישירות את $(hc/\kB)/(2.8214\,T)$ והמירו מטרים לננומטרים.
+        commonWrong:
+          - value: 502
+            feedback: >-
+              $502\,\mathrm{nm}$ הוא $\lambda_{\max}$, השיא של $u_\lambda$ (בעזרת $x_\lambda = 4.9651$). השיא של $u_\nu$ נופל על פוטון אחר: $339\,\mathrm{THz} \leftrightarrow 883\,\mathrm{nm}$.
+            misconception: MC-blackbody-peak-absolute
+          - value: 339
+            feedback: >-
+              $339$ היא תדירות השיא $\nu_{\max}$ ב-$\mathrm{THz}$. המירו לאורך גל באמצעות $c/\nu_{\max} = 883\,\mathrm{nm}$.
+      - label: ג
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-3, OBJ-16.1-4]
+        prompt: >-
+          עתה שרטטו את הספקטרום ליחידת מרווח לוגריתמי, $u_{\ln\nu} = \nu\,u_\nu$, ששיאו מקיים $x = 4(1 - e^{-x})$ עם השורש החיובי $x_{\ln} = 3.9207$. חשבו את קבוע ההסטה המתאים $\lambda_{\ln} T = (hc/\kB)/x_{\ln}$ ב-$\mathrm{mm\cdot K}$.
+        answer: 3.67
+        unit: mm·K
+        tolerance: 0.02
+        correctFeedback: >-
+          $\lambda_{\ln} T = (14.388\,\mathrm{mm\cdot K}) / 3.9207 = 3.670\,\mathrm{mm\cdot K} = 3.670 \times 10^{-3}\,\mathrm{m\cdot K}$, ערך היושב בצורה נקייה בין $\lambda_{\max} T = 2.898\,\mathrm{mm\cdot K}$ לבין $(c/\nu_{\max}) T = 5.100\,\mathrm{mm\cdot K}$.
+        wrongFeedback: >-
+          חלקו את $hc/\kB = 14.388\,\mathrm{mm\cdot K}$ ב-$x_{\ln} = 3.9207$.
+        commonWrong:
+          - value: 2.90
+            feedback: >-
+              $2.90\,\mathrm{mm\cdot K}$ משתמש ב-$x_\lambda = 4.9651$ (השיא של $u_\lambda$), לא ב-$x_{\ln} = 3.9207$.
+          - value: 5.10
+            feedback: >-
+              $5.10\,\mathrm{mm\cdot K}$ משתמש ב-$x_\nu = 2.8214$ (השיא של $u_\nu$), לא ב-$x_{\ln} = 3.9207$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-16.1-3, OBJ-16.1-4]
+        prompt: >-
+          גזרו את תנאי הקיצון עבור $u_\nu$, $u_\lambda$ והצפיפות הלוגריתמית $\nu u_\nu$, והראו ששלושתם שייכים לאותה משפחה $x = p(1 - e^{-x})$ עם $p = 3, 5, 4$. הוכיחו כי $\nu u_\nu = \lambda u_\lambda$ באופן זהותי כך שלגרף הלוגריתמי יש פוטון שיא יחיד בלתי תלוי בקואורדינטות, וחשבו את שלושת אורכי גל השיא עבור השמש ($5772\,\mathrm{K}$). הסבירו מדוע איטרציית הנקודה הקבועה $x_{k+1} = p(1 - e^{-x_k})$ מתכנסת במהירות, ובדקו את הגבולות $p \to 1^+$ ו-$p \gg 1$.
+        solution:
+          - kind: law
+            text: >-
+              צפיפות האנרגיה הספקטרלית של פלאנק $u_\nu(\nu, T) = \frac{8\pi h}{c^3}\frac{\nu^3}{e^{h\nu/(\kB T)} - 1}$ ויחס שמירות האנרגיה בתחום $u_\lambda\,|\mathrm{d}\lambda| = u_\nu\,|\mathrm{d}\nu| = (\nu u_\nu)\,|\mathrm{d}(\ln\nu)|$.
+          - kind: manipulation
+            text: >-
+              נסמן $x = h\nu/(\kB T) = hc/(\lambda\kB T)$. עד כדי מקדמים התלויים ב-$T$ בלבד, $u_\nu \propto x^3/(e^x - 1)$, $u_\lambda = u_\nu(c/\lambda^2) \propto x^5/(e^x - 1)$ ו-$\nu u_\nu \propto x^4/(e^x - 1)$. עבור $f_p(x) = x^p/(e^x - 1)$, גזירה נותנת $f_p'(x) = x^{p-1}[p(e^x - 1) - x e^x]/(e^x - 1)^2 = 0$, המצטמצם ל-$x = p(1 - e^{-x})$. עבור משתנים לוגריתמיים, $\ln\nu = \ln c - \ln\lambda$ נותן $|\mathrm{d}(\ln\nu)/\mathrm{d}(\ln\lambda)| = 1$, ולכן $\lambda u_\lambda = \lambda(u_\nu c/\lambda^2) = (c/\lambda)u_\nu = \nu u_\nu$ באופן זהותי: שתי הצפיפויות הלוגריתמיות הן אותה פונקציה בדיוק של אנרגיית הפוטון $x$, כך שהן חולקות שיא יחיד ב-$p = 4$.
+          - kind: formula
+            text: >-
+              $x_* = p(1 - e^{-x_*}) \quad (p = 3, 4, 5), \qquad \nu u_\nu = \lambda u_\lambda, \qquad \lambda_p T = \frac{hc}{\kB x_*(p)}$
+          - kind: substitution
+            text: >-
+              איטרציה של $x_{k+1} = p(1 - e^{-x_k})$ מ-$x_0 = p$ היא בעלת גורם כיווץ $|g'(x_*)| = p e^{-x_*} = p - x_*$: $0.179$ עבור $p = 3$, $0.079$ עבור $p = 4$ ו-$0.035$ עבור $p = 5$ — כולם קטנים ממש מ-$1$, ומוסיפים בערך ספרה מדויקת אחת בכל צעד לקבלת $x_\nu = 2.8214$, $x_{\ln} = 3.9207$ ו-$x_\lambda = 4.9651$. מכאן $\lambda_{\ln} T = (1.4388 \times 10^{-2})/3.9207 = 3.670 \times 10^{-3}\,\mathrm{m\cdot K}$. עבור השמש ($T = 5772\,\mathrm{K}$): $\lambda_{\max} = 502\,\mathrm{nm}$ ($u_\lambda$), $\lambda_{\ln} = 636\,\mathrm{nm}$ ($\nu u_\nu = \lambda u_\lambda$) ו-$c/\nu_{\max} = 883\,\mathrm{nm}$ ($u_\nu$).
+          - kind: limit
+            text: >-
+              כאשר $p \to 1^+$, $f_p(x) \sim x^{p-1}$ בקרבת $x = 0$, ופיתוח $p(1 - e^{-x}) \approx p(x - \tfrac12 x^2)$ מניב $x_* \approx 2(p - 1) \to 0^+$; עבור $p \le 1$ הפונקציה יורדת מונוטונית ואין לה מקסימום פנימי. כאשר $p \gg 1$, $e^{-x_*}$ זעיר באופן מעריכי ולכן $x_* \to p - p e^{-p} \approx p$, וגורם הכיווץ $p e^{-p} \to 0$ הופך את ההתכנסות לכמעט מיידית.
+          - kind: units
+            text: >-
+              $x = h\nu/(\kB T)$ חסר ממדים; $[hc/\kB] = (\mathrm{J\cdot s})(\mathrm{m/s})/(\mathrm{J/K}) = \mathrm{m\cdot K}$, כך של-$\lambda_p = (hc/\kB)/(x_* T)$ יחידות של מטרים. במקביל $[\nu u_\nu] = \mathrm{Hz}\cdot(\mathrm{J\cdot s/m^3}) = \mathrm{J/m^3} = [\lambda u_\lambda]$.
+          - kind: result
+            text: >-
+              השורשים הם $x_\nu = 2.8214$ ($p = 3$), $x_{\ln} = 3.9207$ ($p = 4$, הנותן $\lambda_{\ln} T = 3.670 \times 10^{-3}\,\mathrm{m\cdot K}$) ו-$x_\lambda = 4.9651$ ($p = 5$); הזהות $\nu u_\nu = \lambda u_\lambda$ נותנת שיא יחיד בלתי תלוי בקואורדינטות ב-$636\,\mathrm{nm}$ עבור השמש (בין $502\,\mathrm{nm}$ ל-$883\,\mathrm{nm}$).
+        rubric:
+          - text: >-
+              גזירה נקייה של $x = p(1 - e^{-x})$ לכל שלוש הצפיפויות ($p = 3$ עבור $u_\nu$, $p = 5$ עבור $u_\lambda$, $p = 4$ עבור $\nu u_\nu$).
+            weight: 4
+          - text: >-
+              הוכחת $\nu u_\nu = \lambda u_\lambda$ מתוך היעקוביאן הלוגריתמי השווה לאחד $|\mathrm{d}(\ln\nu)/\mathrm{d}(\ln\lambda)| = 1$ והסבר מדוע הדבר מסלק את עמימות השיא.
+            weight: 3
+          - text: >-
+              חישוב $x_{\ln} = 3.9207$, $\lambda_{\ln} T = 3.670 \times 10^{-3}\,\mathrm{m\cdot K}$, ושלושת אורכי גל השיא של השמש ($502$, $636$, $883\,\mathrm{nm}$).
+            weight: 3
+          - text: >-
+              הצדקת ההתכנסות המהירה של איטרציית הנקודה הקבועה באמצעות $|g'(x_*)| = p - x_* < 1$ ובדיקת שני הגבולות ($p \to 1^+$, $p \gg 1$) והיחידות.
+            weight: 3
+
+  - id: Q-16-bagrut-2
+    type: bagrut
+    title: >-
+      גז הפוטונים וקרינת הרקע הקוסמית של ⁦COBE/FIRAS⁩
+    prompt: >-
+      קרינה תרמית בשיווי משקל בחלל בנפח $V$ ובטמפרטורה $T$ יוצרת גז פוטונים בעל צפיפות אנרגיה כוללת $u = a T^4$ ($a = 7.566 \times 10^{-16}\,\mathrm{J/(m^3\cdot K^4)}$) וצפיפות מספר פוטונים $n = 16\pi\zeta(3)(\kB T/(hc))^3$ ($\zeta(3) = 1.202$, $hc/\kB = 1.4388 \times 10^{-2}\,\mathrm{m\cdot K}$). הלוויין ⁦COBE/FIRAS⁩ מדד את ספקטרום המונופול של קרינת הרקע הקוסמית על פני $43$ מספרי גל מ-$2.27$ עד $21.33\,\mathrm{cm}^{-1}$, ומצא טמפרטורת גוף שחור $T_{\mathrm{CMB}} = 2.725\,\mathrm{K}$ עם רדיאנס שיא של $383.5\,\mathrm{MJy/sr}$ בקרבת $\tilde\nu = 5.45\,\mathrm{cm}^{-1}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-5]
+        prompt: >-
+          חשבו את צפיפות מספר הפוטונים בשיווי משקל $n$ של קרינת הרקע הקוסמית ב-$T = 2.725\,\mathrm{K}$, ב-$\mathrm{cm}^{-3}$.
+        answer: 411
+        unit: cm^-3
+        tolerance: 0.02
+        correctFeedback: >-
+          $n = 16\pi(1.202)\,(2.725 / 0.014388)^3 = 4.105 \times 10^8\,\mathrm{m}^{-3} = 411\,\mathrm{cm}^{-3}$.
+        wrongFeedback: >-
+          חשבו את $16\pi\zeta(3)(\kB T/(hc))^3$ ב-$\mathrm{m}^{-3}$ וחלקו ב-$10^6\,\mathrm{cm^3/m^3}$.
+        commonWrong:
+          - value: 205
+            feedback: >-
+              השמטת הגורם $2$ עבור שני הקיטובים הרוחביים מקטינה את הצפיפות בחצי אל $205\,\mathrm{cm}^{-3}$.
+          - value: 131
+            feedback: >-
+              בדקו את המקדם $16\pi\zeta(3) = 60.42$ וודאו שהעליתם בחזקה שלישית את $\kB T/(hc) = 189.4\,\mathrm{m}^{-1}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-5]
+        prompt: >-
+          חשבו את האנרגיה הממוצעת לפוטון, $u / (n\kB T) = \pi^4 / (30\zeta(3))$, בחלל של גוף שחור בכל טמפרטורה $T$.
+        answer: 2.70
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $u/(n\kB T) = \pi^4/(30\zeta(3)) = 97.409 / 36.062 = 2.701$: פוטון של גוף שחור נושא בממוצע $2.70\,\kB T$, מעט מתחת לערך הקלאסי האולטרה-יחסותי של בולצמן $3\kB T$, משום שהתקבצות בוז מאכלסת יותר את המצבים בעלי האנרגיה הנמוכה.
+        wrongFeedback: >-
+          חלקו את $\pi^4 = 97.409$ ב-$30\zeta(3) = 36.062$ (או חשבו את $aT^4 / (n\kB T)$).
+        commonWrong:
+          - value: 1.5
+            feedback: >-
+              $1.5$ ($\tfrac32\kB T$) היא האנרגיה הקינטית הממוצעת של אטום בגז אידיאלי חד-אטומי לא-יחסותי, לא של פוטון.
+          - value: 3
+            feedback: >-
+              $3\kB T$ היא האנרגיה הממוצעת של חלקיק אולטרה-יחסותי קלאסי (מקסוול–בולצמן); סטטיסטיקת בוז–איינשטיין מורידה את ממוצע הפוטון ל-$2.701\,\kB T$.
+          - value: 1
+            feedback: >-
+              $\kB T$ היא אנרגיית חלוקת האנרגיה השווה הקלאסית ל**אופן**, לא האנרגיה הממוצעת ל**פוטון**.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-16.1-4, OBJ-16.1-5]
+        prompt: >-
+          טבלת ⁦COBE/FIRAS⁩ שפורסמה בונה את עמודת הספקטרום שלה כעקומת פלאנק של $2.725\,\mathrm{K}$ בתוספת השאריות שנמדדו (שאי-הוודאות שלהן ברמת $1\sigma$ היא סביב $15$–$25\,\mathrm{kJy/sr}$ בקרבת שיא של $383.5\,\mathrm{MJy/sr}$). מה מוכיחה התאמת $\chi^2$ של חוק פלאנק לטבלה זו, ומה מגביל בפועל את הדיוק המוחלט של $T_{\mathrm{CMB}}$?
+        choices:
+          - text: >-
+              ערך $\chi^2$ מצומצם של כ-$1$ מוכיח שקרינת הרקע הקוסמית תואמת **צורה** פלאנקיאנית בדיוק טוב מ-$50$ חלקים למיליון; הטמפרטורה המוחלטת ($2.72548 \pm 0.00057\,\mathrm{K}$) מוגבלת על ידי הכיול השיטתי של הגוף השחור החיצוני לייחוס שעל הלוויין, ולא על ידי הפיזור הסטטיסטי.
+            correct: true
+            feedback: >-
+              נכון. מאחר שהנתונים נרשמים כשאריות מייחוס של $2.725\,\mathrm{K}$, אי-הוודאות הסטטיסטית הזעירה ($\pm 8\,\mu\mathrm{K}$) מודדת רק באיזו הדוקות העקומה עוקבת אחר הצורה הספקטרלית של פלאנק, בעוד אי-הוודאות המוחלטת של $\pm 0.57\,\mathrm{mK}$ נובעת מכיול מדי החום של מקור הייחוס ב-⁦FIRAS⁩.
+          - text: >-
+              ההתאמה קובעת את הטמפרטורה המוחלטת של היקום בדיוק של $\pm 0.00001\,\mathrm{K}$, משום שפס השגיאה הסטטיסטי של התאמת $\chi^2$ הוא אי-הוודאות הניסיונית הכוללת.
+            feedback: >-
+              אי-הוודאות הסטטיסטית מהשאריות זעירה ($\pm 8\,\mu\mathrm{K}$), אך הכיול השיטתי של הגוף השחור החיצוני לייחוס מגביל את הטמפרטורה המוחלטת ל-$\pm 0.57\,\mathrm{mK}$ — גדול ביותר מפי שבעים.
+          - text: >-
+              השאריות מוכיחות שלקרינת הרקע הקוסמית יש פוטנציאל כימי גדול ושונה מאפס, המפר את $\mu = 0$.
+            feedback: >-
+              השאריות מתפזרות סביב אפס עם $\chi^2$ מצומצם של כ-$1$, ומציבות את אחד החסמים העליונים ההדוקים ביותר בפיזיקה על פוטנציאל כימי כלשהו של פוטונים ($|\mu|/(\kB T) < 9 \times 10^{-5}$).
+          - text: >-
+              משום שהשיא נמצא ב-$5.34\,\mathrm{cm}^{-1}$ ($160\,\mathrm{GHz}$), הנתונים נופלים כולם בזנב ריילי–ג'ינס ואינם יכולים לבחון את המכנה הקוונטי של פלאנק.
+            feedback: >-
+              ⁦FIRAS⁩ מכסה את $x = h\nu/(\kB T)$ מ-$1.2$ עד $11.3$, כולל את השיא ($x = 2.821$) ועמוק אל תוך זנב וין המעריכי — מבחן ישיר של עקומת פלאנק המלאה.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-16.1-5]
+        prompt: >-
+          מתוך $u = aT^4$ ונוסחת הלחץ הקינטי $P = \tfrac13 n\langle p v\rangle$: ⁦(1)⁩ הוכיחו ש-$P = u/3$ עבור פוטונים; ⁦(2)⁩ גזרו את האנטרופיה $S(T, V) = \tfrac43 aVT^3$ בנפח קבוע, תוך ציון היכן נכנס החוק השלישי, אמתו את זהות אוילר $U = TS - PV$ עם $\mu = 0$, והסבירו תרמודינמית מדוע $\mu = 0$; ⁦(3)⁩ גזרו את החוק האדיאבטי ההפיך $VT^3 = \mathrm{const}$, חשבו את $u_{\mathrm{CMB}}$ ב-$2.725\,\mathrm{K}$, ובדקו הן את הגבול $T \to 0$ והן מדוע ההתפשטות הקוסמית שומרת על ספקטרום פלאנקיאני מדויק כאשר $T$ יורדת ביחס הפוך לקנה המידה הליניארי $L$.
+        solution:
+          - kind: law
+            text: >-
+              לחץ קינטי $P = \tfrac13 n\langle p v\rangle$ עם יחס הנפיצה של פוטונים $E = pc$ ו-$v = c$; היחס היסודי $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$; החוק השלישי $S(T \to 0) = 0$.
+          - kind: manipulation
+            text: >-
+              ⁦(1)⁩ לכל פוטון $p v = (E/c)c = E$, ולכן $P = \tfrac13 n\langle E\rangle = u/3 = \tfrac13 aT^4$. ⁦(2)⁩ ב-$V$ קבוע, $\mathrm{d}S = \mathrm{d}U/T = (4aVT^3\,\mathrm{d}T)/T = 4aVT^2\,\mathrm{d}T$. אינטגרציה מ-$T = 0$ עם $S(0, V) = 0$ (החוק השלישי) נותנת $S = \tfrac43 aVT^3$. בדיקת זהות אוילר: $TS - PV = \tfrac43 aVT^4 - \tfrac13 aVT^4 = aVT^4 = U$, מה שמשאיר $\mu N = 0$. תרמודינמית, משום שדפנות החלל יוצרות ומשמידות פוטונים בחופשיות, $N$ הוא משתנה פנימי בלתי מאולץ הממזער את $F(T, V, N)$ ב-$T, V$ קבועים, וקובע $\mu = (\partial F/\partial N)_{T,V} = 0$. ⁦(3)⁩ לאורך אדיאבטה הפיכה $\mathrm{d}S = 0 \implies VT^3 = \mathrm{const}$, כך ש-$T \propto V^{-1/3} \propto 1/L$ ו-$U = aVT^4 = a(VT^3)T \propto V^{-1/3}$; במהלך ההתפשטות הקרינה מבצעת עבודה חיובית על הדפנות ($\Won < 0$) ומאבדת אנרגיה פנימית.
+          - kind: formula
+            text: >-
+              $P = \frac{1}{3}aT^4, \qquad S = \frac{4}{3}aVT^3, \qquad U = TS - PV \; (\mu = 0), \qquad VT^3 = \mathrm{const}$
+          - kind: substitution
+            text: >-
+              ב-$T_{\mathrm{CMB}} = 2.725\,\mathrm{K}$: $u_{\mathrm{CMB}} = (7.566 \times 10^{-16})(2.725)^4 = 4.17 \times 10^{-14}\,\mathrm{J/m^3}$ (בר-השוואה לאור הכוכבים בגלקסיה, $\sim 10^{-13}\,\mathrm{J/m^3}$), $P_{\mathrm{CMB}} = 1.39 \times 10^{-14}\,\mathrm{Pa}$ ו-$s_{\mathrm{CMB}} = S/V = 2.04 \times 10^{-14}\,\mathrm{J/(m^3\cdot K)}$ ($3.60\,\kB$ לפוטון).
+          - kind: limit
+            text: >-
+              כאשר $T \to 0$, $S = \tfrac43 aVT^3 \to 0$ ו-$C_V = 4aVT^3 \to 0$, בהתאמה מלאה לחוק השלישי. בהתפשטות אדיאבטית $V \propto L^3 \to \infty$, כל תדירות של גל עומד עוברת הסחה לאדום כמו $\nu \propto 1/L$ בזמן ש-$T \propto 1/L$, כך שהיחס $h\nu/(\kB T)$ שמור עבור כל אופן; בו-זמנית $N = nV \propto VT^3 = \mathrm{const}$ משמר את מספר הפוטונים, ומשאיר את הספקטרום כעקומת פלאנק מדויקת בטמפרטורה $T \propto 1/L$ גם ללא דפנות שיביאו אותו מחדש לשיווי משקל תרמי.
+          - kind: units
+            text: >-
+              $[aT^4] = (\mathrm{J/(m^3\cdot K^4)})\mathrm{K}^4 = \mathrm{J/m^3} = \mathrm{Pa}$; $[S] = (\mathrm{J/(m^3\cdot K^4)})\mathrm{m}^3\mathrm{K}^3 = \mathrm{J/K}$; $[TS] = [PV] = [U] = \mathrm{J}$.
+          - kind: result
+            text: >-
+              $P = u/3$, $S = \tfrac43 aVT^3$, $U = TS - PV$ ($\mu = 0$ מאי-שימור), $VT^3 = \mathrm{const}$ (הקירור הקוסמי האדיאבטי שומר על צורת פלאנק), ו-$u_{\mathrm{CMB}} = 4.17 \times 10^{-14}\,\mathrm{J/m^3}$.
+        rubric:
+          - text: >-
+              גזירת $P = u/3$ מתוך $P = \tfrac13 n\langle p v\rangle$ ו-$E = pc$, ואינטגרציה של $\mathrm{d}S = \mathrm{d}U/T$ עם החוק השלישי לקבלת $S = \tfrac43 aVT^3$.
+            weight: 4
+          - text: >-
+              אימות זהות אוילר $U = TS - PV$ עם $\mu = 0$ וציון הסיבה התרמודינמית ל-$\mu = 0$ (אי-שימור הממזער את $F$).
+            weight: 3
+          - text: >-
+              גזירת $VT^3 = \mathrm{const}$ ($T \propto V^{-1/3}$, $U \propto V^{-1/3}$) וחישוב $u_{\mathrm{CMB}} = 4.17 \times 10^{-14}\,\mathrm{J/m^3}$.
+            weight: 3
+          - text: >-
+              בדיקת $T \to 0$ (החוק השלישי), היחידות, והסבר מדוע שמירות $h\nu/(\kB T)$ שומרת את קרינת הרקע הקוסמית המתפשטת פלאנקיאנית במדויק.
+            weight: 3
+
+  - id: Q-16-bagrut-3
+    type: bagrut
+    title: >-
+      מוצקי איינשטיין ודבאי במבחן נתוני הכסף של ⁦NIST⁩
+    prompt: >-
+      לכסף טהור ($M = 0.10787\,\mathrm{kg/mol}$) מקדם זומרפלד אלקטרוני $\gamma = 0.641\,\mathrm{mJ/(mol\cdot K^2)}$ וטמפרטורת דבאי בטמפרטורות נמוכות $\theta_D = 226\,\mathrm{K}$. ב-$300\,\mathrm{K}$, לכסף מקדם התפשטות תרמית נפחית $\alpha = 5.7 \times 10^{-5}\,\mathrm{K}^{-1}$, דחיסות איזותרמית $\kappa_T = 1.0 \times 10^{-11}\,\mathrm{Pa}^{-1}$ ונפח מולרי $V_m = 1.03 \times 10^{-5}\,\mathrm{m^3/mol}$. השתמשו ב-$R = 8.3145\,\mathrm{J/(mol\cdot K)}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-6, OBJ-16.1-7]
+        prompt: >-
+          בטמפרטורות גבוהות, קיבול החום של איינשטיין מתפתח לטור $C_E/(3R) = 1 - \frac{1}{12}(\theta_E/T)^2 + O(T^{-4})$ ואילו קיבול החום של דבאי מתפתח לטור $C_D/(3R) = 1 - \frac{1}{20}(\theta_D/T)^2 + O(T^{-4})$. חשבו את היחס $\theta_E / \theta_D$ שבו שני המודלים מסכימים עד סדר $T^{-2}$.
+        answer: 0.775
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          השוואת $\theta_E^2/12 = \theta_D^2/20$ נותנת $\theta_E/\theta_D = \sqrt{12/20} = \sqrt{3/5} = 0.775$: התדירות היחידה של איינשטיין חייבת לשבת בשורש ממוצע הריבועים של התדירות בספקטרום $\omega^2$ של דבאי.
+        wrongFeedback: >-
+          השוו $\theta_E^2/12 = \theta_D^2/20$ ופתרו עבור $\theta_E/\theta_D = \sqrt{3/5}$.
+        commonWrong:
+          - value: 0.6
+            feedback: >-
+              $0.6 = 3/5$ הוא $(\theta_E/\theta_D)^2$; הוציאו שורש ריבועי כדי לקבל $\sqrt{3/5} = 0.775$.
+          - value: 1.29
+            feedback: >-
+              $1.29 = \sqrt{5/3}$ הוא היחס ההפוך $\theta_D/\theta_E$. משום שכל אופני דבאי נמצאים בתדירות $\omega_D$ או מתחתיה, התדירות היחידה התואמת $\theta_E$ קטנה מ-$\theta_D$.
+          - value: 1
+            feedback: >-
+              קביעת $\theta_E = \theta_D$ ממקמת את כל מתנדי איינשטיין בתדירות ה**מקסימלית** $\omega_D$ של דבאי, מה שגורם לאיינשטיין לקפוא מוקדם מדי בטמפרטורות גבוהות.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-7]
+        prompt: >-
+          חשבו את קיבול החום המולרי של הסריג לפי דבאי $C_{\mathrm{lat}} = \frac{12\pi^4}{5} R (T/\theta_D)^3$ של כסף ב-$T = 4.0\,\mathrm{K}$ עם $\theta_D = 226\,\mathrm{K}$, ב-$\mathrm{J/(mol\cdot K)}$.
+        answer: 0.0108
+        unit: J/(mol·K)
+        tolerance: 0.03
+        correctFeedback: >-
+          $\frac{12\pi^4}{5}(8.3145) = 1943.8\,\mathrm{J/(mol\cdot K)}$, ו-$(4.0/226)^3 = 5.544 \times 10^{-6}$, מה שנותן $C_{\mathrm{lat}} = 0.0108\,\mathrm{J/(mol\cdot K)}$.
+        wrongFeedback: >-
+          חשבו את $\frac{12\pi^4}{5} R (T/\theta_D)^3$ עם $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, $T = 4.0\,\mathrm{K}$ ו-$\theta_D = 226\,\mathrm{K}$.
+        commonWrong:
+          - value: 0.0133
+            feedback: >-
+              $0.0133\,\mathrm{J/(mol\cdot K)}$ כולל את האיבר האלקטרוני $\gamma T = 0.00256\,\mathrm{J/(mol\cdot K)}$. סעיף זה מבקש את איבר ה**סריג** בלבד.
+          - value: 0.00256
+            feedback: >-
+              $0.00256\,\mathrm{J/(mol\cdot K)}$ הוא האיבר של אלקטרוני ההולכה $\gamma T$, לא איבר הסריג של דבאי $\frac{12\pi^4}{5} R (T/\theta_D)^3$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-16.1-7]
+        prompt: >-
+          מתחת ל-$6\,\mathrm{K}$, שרטוט $C/T$ כנגד $T^2$ עבור נתוני הכסף של ⁦NIST⁩ נותן קו ישר $C/T = \gamma + \beta T^2$. אולם בין $1\,\mathrm{K}$ ל-$3\,\mathrm{K}$, שיפוע הלוג–לוג של הנתונים ה**גולמיים** $C(T)$ הוא כ-$1.9$, ואילו לאחר חיסור $\gamma T$ השיפוע חוזר ל-$3.0$. מדוע?
+        choices:
+          - text: >-
+              מתחת לכ-$2\,\mathrm{K}$, קיבול החום האלקטרוני הליניארי $\gamma T$ גובר על איבר הסריג המעוקב $\beta T^3$ ומושך את שיפוע חוק החזקה האפקטיבי מ-$3$ מטה לעבר $1$; חיסור $\gamma T$ מבודד את הפונונים האקוסטיים.
+            correct: true
+            feedback: >-
+              נכון. ב-$T = 1.95\,\mathrm{K}$ מתקיים $\gamma T = \beta T^3 = 0.00125\,\mathrm{J/(mol\cdot K)}$: מתחת לטמפרטורת מעבר זו, האלקטרונים שולטים בקיבול החום של המתכת בעוד הסריג ממשיך לציית מתחתיהם לחוק $T^3$ של דבאי.
+          - text: >-
+              מתחת ל-$3\,\mathrm{K}$, הדעיכה המעריכית של איינשטיין משתלטת על חוק $T^3$ של דבאי.
+            feedback: >-
+              דעיכה מעריכית הייתה הופכת את שיפוע הלוג–לוג ל**גדול** יותר מ-$3$ (השואף ל-$\theta_E/T \gg 3$), לא לקטן יותר. שיפוע הנע לעבר $1$ מאותת על איבר ליניארי $\gamma T$.
+            misconception: MC-einstein-fits-low-t
+          - text: >-
+              מתחת ל-$3\,\mathrm{K}$, אטומי הכסף מפסיקים לנוע לחלוטין, מה שמשטח את העקומה.
+            feedback: >-
+              אטומים שומרים על תנועת נקודת האפס בכל טמפרטורה, וקיבול החום של סריג הכסף ממשיך לרדת בצורה חלקה כמו $T^3$; קיבול החום הנוסף נישא על ידי אלקטרוני ההולכה.
+            misconception: MC-cold-solid-motion-stops
+          - text: >-
+              רעש מדידה מאלץ תמיד כל שיפוע לוג–לוג להתקרב ל-$2$ בקרבת $1\,\mathrm{K}$.
+            feedback: >-
+              נתוני הכסף של ⁦NIST⁩ חלקים בדיוק טוב מ-$1\%$; שינוי השיפוע מ-$3$ לעבר $1$ הוא החתימה הקלאסית בספרי הלימוד של אלקטרוני הולכה במתכת ($\gamma T$).
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-16.1-6, OBJ-16.1-7]
+        prompt: >-
+          ⁦(1)⁩ גזרו את הפיתוח לטמפרטורות גבוהות של איינשטיין $C_E/(3R) = 1 - x_E^2/12 + O(x_E^4)$ מתוך $x_E^2 e^{x_E}/(e^{x_E} - 1)^2$, מצעו אותו על פני התפלגות האופנים של דבאי $3\omega^2/\omega_D^3$ בקטע $[0, \omega_D]$ לקבלת $C_D/(3R) = 1 - x_D^2/20 + O(x_D^4)$, ואמתו כי $\theta_E/\theta_D = \sqrt{3/5}$. ⁦(2)⁩ חשבו את קיבול החום הכולל של כסף בטמפרטורה נמוכה $C = \gamma T + \beta T^3$ ב-$4.0\,\mathrm{K}$ ומצאו את טמפרטורת המעבר $T_*$ שבה אלקטרונים והסריג תורמים במידה שווה. ⁦(3)⁩ מעל $260\,\mathrm{K}$, $C_P$ של כסף בנתוני ⁦NIST⁩ עולה מעל $3R = 24.94\,\mathrm{J/(mol\cdot K)}$: חשבו את $C_P - C_V = T V_m \alpha^2/\kappa_T$ ב-$300\,\mathrm{K}$, השוו אותו ל-$\gamma T$, ובדקו את שני הגבולות $T \ll \theta_D$ ו-$T \gg \theta_D$.
+        solution:
+          - kind: law
+            text: >-
+              קיבול החום של איינשטיין $C_E/(3R) = x^2 e^x/(e^x - 1)^2 = [x/(2\sinh(x/2))]^2$; מיצוע דבאי $C_D = \int_0^{\omega_D} C_{\mathrm{mode}}(\omega)\,(3\omega^2/\omega_D^3)\,\mathrm{d}\omega$; קיבול חום של מתכת בטמפרטורות נמוכות $C = \gamma T + \beta T^3$ עם $\beta = \frac{12\pi^4}{5}R/\theta_D^3$; הזהות התרמודינמית $C_P - C_V = T V_m \alpha^2/\kappa_T$.
+          - kind: manipulation
+            text: >-
+              ⁦(1)⁩ עבור $x$ קטן, $2\sinh(x/2) = x + x^3/24 + O(x^5) = x(1 + x^2/24 + \cdots)$, ולכן $[x/(2\sinh(x/2))]^2 = (1 + x^2/24 + \cdots)^{-2} = 1 - x^2/12 + O(x^4)$. מיצוע $x^2 = (\hbar\omega/(\kB T))^2 = x_D^2(\omega/\omega_D)^2$ לפי $3(\omega/\omega_D)^2\,\mathrm{d}(\omega/\omega_D)$ בקטע $[0, 1]$ נותן $\langle (\omega/\omega_D)^2\rangle = \int_0^1 3u^4\,\mathrm{d}u = 3/5$, ומכאן $C_D/(3R) = 1 - \tfrac35(x_D^2/12) + O(x_D^4) = 1 - x_D^2/20 + O(x_D^4)$. התאמת איברי $T^{-2}$ דורשת $\theta_E^2/12 = \theta_D^2/20 \implies \theta_E/\theta_D = \sqrt{3/5}$. ⁦(2)⁩ השוואת $\gamma T_* = \beta T_*^3$ נותנת $T_* = \sqrt{\gamma/\beta}$. ⁦(3)⁩ התפשטות תרמית כנגד קשיחות הסריג מוסיפה $C_P - C_V = T V_m \alpha^2/\kappa_T$ מעל $C_V^{\mathrm{lat}} + \gamma T$.
+          - kind: formula
+            text: >-
+              $\frac{C_E}{3R} = 1 - \frac{x_E^2}{12} + O(x_E^4), \quad \frac{C_D}{3R} = 1 - \frac{x_D^2}{20} + O(x_D^4), \quad T_* = \sqrt{\frac{\gamma}{\beta}}, \quad C_P - C_V = \frac{T V_m \alpha^2}{\kappa_T}$
+          - kind: substitution
+            text: >-
+              היחס $\theta_E/\theta_D = \sqrt{3/5} = 0.775$. עבור כסף ($\theta_D = 226\,\mathrm{K}$): $\beta = 1943.8 / 226^3 = 1.684 \times 10^{-4}\,\mathrm{J/(mol\cdot K^4)}$. ב-$4.0\,\mathrm{K}$: $C_{\mathrm{lat}} = 0.0108$, $C_{\mathrm{el}} = 0.00256$, סך הכול $C = 0.0133\,\mathrm{J/(mol\cdot K)}$. טמפרטורת המעבר: $T_* = \sqrt{6.41 \times 10^{-4} / (1.684 \times 10^{-4})} = 1.95\,\mathrm{K}$. ב-$300\,\mathrm{K}$: $C_P - C_V = 300 \times (1.03 \times 10^{-5}) \times (5.7 \times 10^{-5})^2 / (1.0 \times 10^{-11}) = 1.004\,\mathrm{J/(mol\cdot K)}$, יותר מפי חמישה מהאיבר האלקטרוני $\gamma T = 0.192\,\mathrm{J/(mol\cdot K)}$ — כך שההתפשטות התרמית היא הסיבה הדומיננטית לכך ש-$C_P(300\,\mathrm{K}) = 25.37\,\mathrm{J/(mol\cdot K)}$ עולה על $3R = 24.94\,\mathrm{J/(mol\cdot K)}$.
+          - kind: limit
+            text: >-
+              כאשר $T \to 0$ ($T \ll \theta_D$), דבאי נותן $C_{\mathrm{lat}} \propto T^3$ (איטי בהרבה מה-$x_E^2 e^{-x_E}$ של איינשטיין), $\gamma T$ שולט מתחת ל-$T_* = 1.95\,\mathrm{K}$, ו-$C_P - C_V \to 0$ מהר יותר מ-$C_V$ משום ש-$\alpha \to 0$. כאשר $T \gg \theta_D$, שני מודלי הסריג ההרמוני הקוונטי מתכנסים לדולונג–פטי $C_V^{\mathrm{lat}} \to 3R$, בעוד $C_P$ הממשי ממשיך לעלות לאט בגלל $C_P - C_V$, $\gamma T$ ואי-הרמוניות של הסריג.
+          - kind: units
+            text: >-
+              $[\gamma/\beta] = [\mathrm{J/(mol\cdot K^2)}]/[\mathrm{J/(mol\cdot K^4)}] = \mathrm{K}^2 \implies [T_*] = \mathrm{K}$. $[T V_m \alpha^2/\kappa_T] = \mathrm{K}\cdot(\mathrm{m^3/mol})\cdot\mathrm{K}^{-2}/\mathrm{Pa}^{-1} = (\mathrm{Pa\cdot m^3})/(\mathrm{mol\cdot K}) = \mathrm{J/(mol\cdot K)}$.
+          - kind: result
+            text: >-
+              $\theta_E/\theta_D = \sqrt{3/5} = 0.775$; ב-$4.0\,\mathrm{K}$, $C = 0.0133\,\mathrm{J/(mol\cdot K)}$ עם טמפרטורת מעבר אלקטרון–סריג $T_* = 1.95\,\mathrm{K}$; ב-$300\,\mathrm{K}$, $C_P - C_V = 1.004\,\mathrm{J/(mol\cdot K)}$ גובר על $\gamma T = 0.192\,\mathrm{J/(mol\cdot K)}$.
+        rubric:
+          - text: >-
+              גזירת שני טורי הטמפרטורות הגבוהות ($1 - x_E^2/12$ ו-$1 - x_D^2/20$ באמצעות $\langle u^2\rangle = 3/5$) וקבלת $\theta_E/\theta_D = \sqrt{3/5} = 0.775$.
+            weight: 4
+          - text: >-
+              חישוב קיבול החום הכולל של כסף ב-$4.0\,\mathrm{K}$, $C = 0.0133\,\mathrm{J/(mol\cdot K)}$, וטמפרטורת המעבר אלקטרון–סריג $T_* = 1.95\,\mathrm{K}$.
+            weight: 3
+          - text: >-
+              חישוב $C_P - C_V = 1.004\,\mathrm{J/(mol\cdot K)}$ ב-$300\,\mathrm{K}$ והשוואתו בצורה ברורה ל-$\gamma T = 0.192\,\mathrm{J/(mol\cdot K)}$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות $T \ll \theta_D$ ו-$T \gg \theta_D$ ואימות היחידות של $T_*$ ושל $C_P - C_V$.
+            weight: 3
+
+  - id: Q-16-bagrut-4
+    type: bagrut
+    title: >-
+      טמפרטורות דבאי אלסטיות ומאזן קרינה פלנטרי
+    prompt: >-
+      שני יישומים כמותיים של חוקי הליבה של פרק 16. **חלק ראשון (אלסטיות דבאי):** קיטוע דבאי $\omega_D^3 = 6\pi^2 n c_s^3$ מנבא $\theta_D = \hbar\omega_D/\kB$ מתוך צפיפות האטומים $n = \rho N_A / M$ ומהירויות הגלים האלסטיים ($v_L$ אורכי, $v_T$ שני אופנים רוחביים) לפי $3/c_s^3 = 1/v_L^3 + 2/v_T^3$. לכסף $\rho = 10\,490\,\mathrm{kg/m^3}$, $M = 107.87\,\mathrm{g/mol}$, $v_L = 3.65\,\mathrm{km/s}$, $v_T = 1.66\,\mathrm{km/s}$; ליהלום $\rho = 3515\,\mathrm{kg/m^3}$, $M = 12.011\,\mathrm{g/mol}$, $v_L = 18.0\,\mathrm{km/s}$, $v_T = 12.4\,\mathrm{km/s}$. **חלק שני (אפקט חממה פלנטרי):** כדור הארץ מקבל קבוע השמש $S = 1361\,\mathrm{W/m^2}$ עם אלבדו בונד $A = 0.30$ ($\sigma = 5.670 \times 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$, $\hbar/\kB = 7.638 \times 10^{-12}\,\mathrm{s\cdot K}$, $N_A = 6.022 \times 10^{23}\,\mathrm{mol}^{-1}$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-7]
+        prompt: >-
+          חשבו את טמפרטורת דבאי האלסטית $\theta_D$ של **כסף** מתוך צפיפותו ומהירויות הקול שלו, בקלווין.
+        answer: 216.4
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $n = (10\,490)(6.022 \times 10^{23})/0.10787 = 5.856 \times 10^{28}\,\mathrm{m}^{-3}$, $c_s = [3/(3650^{-3} + 2\cdot 1660^{-3})]^{1/3} = 1871\,\mathrm{m/s}$, מה שנותן $\theta_D = (\hbar/\kB)(6\pi^2 n)^{1/3} c_s = 216.4\,\mathrm{K}$ — בתוך $4\%$ מטמפרטורת דבאי הקלורימטרית של הכסף, $\theta_D = 226\,\mathrm{K}$.
+        wrongFeedback: >-
+          חשבו את $n = \rho N_A / M$ (תוך המרת $M$ ל-$\mathrm{kg/mol}$), מצאו את $c_s$ מתוך $3/c_s^3 = 1/v_L^3 + 2/v_T^3$, ואז חשבו את $\theta_D = (\hbar/\kB)(6\pi^2 n)^{1/3} c_s$.
+        commonWrong:
+          - value: 268.6
+            feedback: >-
+              $268.6\,\mathrm{K}$ השתמש בממוצע החשבוני $(v_L + 2v_T)/3 = 2323\,\mathrm{m/s}$. משום שצפיפות האופנים גדלה כמו $1/v^3$, האופנים הרוחביים האיטיים יותר שולטים בממוצע דרך $3/c_s^3 = 1/v_L^3 + 2/v_T^3$.
+          - value: 422
+            feedback: >-
+              $422\,\mathrm{K}$ השתמש ב-$v_L = 3.65\,\mathrm{km/s}$ בלבד, תוך התעלמות משני האופנים הרוחביים האיטיים בהרבה ($1.66\,\mathrm{km/s}$).
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-7]
+        prompt: >-
+          חזרו על החישוב האלסטי עבור **יהלום** ($\rho = 3515\,\mathrm{kg/m^3}$, $M = 12.011\,\mathrm{g/mol}$, $v_L = 18.0\,\mathrm{km/s}$, $v_T = 12.4\,\mathrm{km/s}$) כדי למצוא את טמפרטורת דבאי שלו $\theta_D$, בקלווין.
+        answer: 2253
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $n = 1.762 \times 10^{29}\,\mathrm{m}^{-3}$ ו-$c_s = 13.50\,\mathrm{km/s}$, הנותנים $\theta_D = 2253\,\mathrm{K}$ — תואם לערך הקלורימטרי של היהלום בטמפרטורות נמוכות ($\approx 2230\,\mathrm{K}$) בדיוק של $1\%$, בלי דבר מלבד סרגל, מאזניים ושעון עצר.
+        wrongFeedback: >-
+          השתמשו ב-$n = \rho N_A / M = 1.762 \times 10^{29}\,\mathrm{m}^{-3}$ וב-$3/c_s^3 = 1/v_L^3 + 2/v_T^3$ ($c_s = 13.50\,\mathrm{km/s}$), ואחר כך ב-$\theta_D = (\hbar/\kB)(6\pi^2 n)^{1/3} c_s$.
+        commonWrong:
+          - value: 2382
+            feedback: >-
+              $2382\,\mathrm{K}$ השתמש בממוצע החשבוני $(v_L + 2v_T)/3 = 14.27\,\mathrm{km/s}$ במקום בממוצע ההופכי המעוקב $c_s = 13.50\,\mathrm{km/s}$.
+          - value: 3004
+            feedback: >-
+              $3004\,\mathrm{K}$ השתמש ב-$v_L = 18.0\,\mathrm{km/s}$ בלבד, תוך השמטת שני הענפים הרוחביים.
+      - label: ג
+        type: numeric
+        points: 4
+        objectives: [OBJ-16.1-4]
+        prompt: >-
+          חשבו את טמפרטורת הקרינה האפקטיבית של כדור הארץ החשוף $T_e$ מתוך מאזן הקרינה $\sigma T_e^4 = (1 - A)S/4$ עם $S = 1361\,\mathrm{W/m^2}$ ו-$A = 0.30$, בקלווין.
+        answer: 255
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          השטף הנבלע הממוצע על פני הכדור הוא $(1 - 0.30)(1361)/4 = 238.2\,\mathrm{W/m^2}$, הנותן $T_e = (238.2 / (5.670 \times 10^{-8}))^{1/4} = 254.6 \approx 255\,\mathrm{K}$ ($-19^{\circ}\mathrm{C}$), הרבה מתחת ל-$288\,\mathrm{K}$ הנמדדים בכדור הארץ.
+        wrongFeedback: >-
+          פתרו את $\sigma T_e^4 = (1 - A)S/4$ עבור $T_e$: זכרו את הגורם $1/4$ הנובע מהיחס בין שטח החתך $\pi R^2$ לבין שטח הפנים $4\pi R^2$.
+        commonWrong:
+          - value: 360
+            feedback: >-
+              $360\,\mathrm{K}$ השמיט את הגורם הגאומטרי $1/4$ (כדור קולט אור שמש על שטח $\pi R^2$ אך מקרין תת-אדום תרמי מכל שטח פניו $4\pi R^2$).
+          - value: 278
+            feedback: >-
+              $278\,\mathrm{K}$ השמיט את גורם האלבדו $(1 - A) = 0.70$, והתייחס אל כדור הארץ כבולע $100\%$ מאור השמש הפוגע בו.
+          - value: 303
+            feedback: >-
+              $303\,\mathrm{K}$ הוא $2^{1/4} T_e$, טמפרטורת פני השטח **עם** שכבת חממה שחורה אחת, לא טמפרטורת כוכב הלכת החשוף $T_e$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-16.1-4, OBJ-16.1-7]
+        prompt: >-
+          ⁦(1)⁩ גזרו את $3/c_s^3 = 1/v_L^3 + 2/v_T^3$ על ידי ספירת אופנים אקוסטיים בכל קיטוב עד $\omega_D$, והסבירו מדוע מהירויות הגלים האלסטיים תואמות כל כך מקרוב דווקא את $\theta_D$ הקלורימטרית **בטמפרטורות נמוכות**. ⁦(2)⁩ הציבו שכבה אטמוספרית אחת מעל כדור הארץ המעבירה אור שמש בחופשיות ובולעת חלק $\varepsilon$ מהקרינה התרמית הארצית (ופולטת $\varepsilon\sigma T_a^4$ מכל צד לפי חוק קירכהוף). גזרו את $T_s = T_e\,[2/(2 - \varepsilon)]^{1/4}$, חשבו את $T_s$ עבור $\varepsilon = 1$ ואת $\varepsilon$ הנדרש כדי להתאים לטמפרטורה הנמדדת בכדור הארץ $T_s = 288\,\mathrm{K}$, ובדקו את הגבולות $\varepsilon \to 0$, $\varepsilon \to 1$ ו-$n$ שכבות שחורות.
+        solution:
+          - kind: law
+            text: >-
+              צפיפות אופנים אקוסטיים תלת-ממדית לקיטוב $g_\alpha(\omega) = V\omega^2/(2\pi^2 v_\alpha^3)$ עם סך הכול $3N$ אופנים; שטף סטפן–בולצמן $\sigma T^4$ וחוק קירכהוף (מקדם הפליטה שווה למקדם הבליעה $\varepsilon$ באורכי גל תרמיים).
+          - kind: manipulation
+            text: >-
+              ⁦(1)⁩ סיכום ענף אורכי אחד ושני ענפים רוחביים נותן $g(\omega) = \frac{V\omega^2}{2\pi^2}(v_L^{-3} + 2v_T^{-3}) \equiv \frac{3V\omega^2}{2\pi^2 c_s^3}$, המגדיר $3/c_s^3 = 1/v_L^3 + 2/v_T^3$. אינטגרציה $\int_0^{\omega_D} g(\omega)\,\mathrm{d}\omega = 3N$ מניבה $\omega_D^3 = 6\pi^2 n c_s^3$. משום שמהירויות קול מאקרוסקופיות מודדות את שיפוע יחס הנפיצה המדויק $\omega = v_\alpha k$ של פונונים ארוכי גל ($k \to 0$) — ורק אותם אופנים ארוכי גל פעילים תרמית כאשר $T \ll \theta_D$ — טמפרטורת $\theta_D$ האלסטית מסכימה בצורה הטובה ביותר עם קלורימטריה בטמפרטורות נמוכות. ⁦(2)⁩ עבור שכבה אפורה בטמפרטורה $T_a$ מעל פני שטח בטמפרטורה $T_s$, מאזן השכבה הוא $\varepsilon\sigma T_s^4 = 2\varepsilon\sigma T_a^4 \implies T_a^4 = \tfrac12 T_s^4$. המאזן בראש האטמוספרה (שטף פני השטח המועבר ועוד פליטת השכבה כלפי מעלה שווים לאור השמש הנבלע $\sigma T_e^4$) הוא $(1 - \varepsilon)\sigma T_s^4 + \varepsilon\sigma T_a^4 = \sigma T_e^4$. הצבת $T_a^4 = \tfrac12 T_s^4$ נותנת $(1 - \tfrac12\varepsilon)T_s^4 = T_e^4$, ומכאן $T_s = T_e\,[2/(2 - \varepsilon)]^{1/4}$ ו-$\varepsilon = 2[1 - (T_e/T_s)^4]$.
+          - kind: formula
+            text: >-
+              $\frac{3}{c_s^3} = \frac{1}{v_L^3} + \frac{2}{v_T^3}, \qquad T_s = T_e\left(\frac{2}{2 - \varepsilon}\right)^{1/4}, \qquad \varepsilon = 2\left[1 - \left(\frac{T_e}{T_s}\right)^4\right]$
+          - kind: substitution
+            text: >-
+              $\theta_D$ אלסטית לעומת קלורימטרית בטמפרטורות נמוכות: כסף $216.4\,\mathrm{K}$ לעומת $226\,\mathrm{K}$; יהלום $2253\,\mathrm{K}$ לעומת $\approx 2230\,\mathrm{K}$. עבור כדור הארץ ($T_e = 255\,\mathrm{K}$): שכבה שחורה אחת ($\varepsilon = 1$) נותנת $T_s = 2^{1/4}(254.6) = 303\,\mathrm{K}$ (מעל $288\,\mathrm{K}$); התאמה ל-$T_s = 288\,\mathrm{K}$ דורשת $\varepsilon = 2[1 - (255/288)^4] = 2(1 - 0.615) = 0.77$ (או $0.78$ עם $T_e = 254.6\,\mathrm{K}$).
+          - kind: limit
+            text: >-
+              עבור $\varepsilon \to 0$ (אטמוספרה שקופה), $2/(2 - \varepsilon) \to 1$ כך ש-$T_s \to T_e = 255\,\mathrm{K}$, ומשוחזר כוכב הלכת החשוף. עבור $\varepsilon \to 1$ (שכבה אחת שחורה לתת-אדום), $T_s \to 2^{1/4} T_e = 303\,\mathrm{K}$, בהתאמה למקרה $n = 1$ של ערימת $n$ שכבות שחורות $T_s = (n + 1)^{1/4} T_e$. חוק וין מצדיק התייחסות אל השכבה כאל שקופה לאור שמש אך בולעת תת-אדום משום שאור השמש מגיע לשיא ב-$0.50\,\mu\mathrm{m}$ ואילו הפליטה הארצית מגיעה לשיא בקרבת $10\,\mu\mathrm{m}$.
+          - kind: units
+            text: >-
+              $[v_\alpha^{-3}] = \mathrm{s^3/m^3} \implies [c_s] = \mathrm{m/s}$ ו-$[(\hbar/\kB)(n^{1/3} c_s)] = (\mathrm{s\cdot K})(\mathrm{m}^{-1})(\mathrm{m/s}) = \mathrm{K}$. $\varepsilon$ ו-$2/(2 - \varepsilon)$ חסרי ממדים, כך ש-$[T_s] = [T_e] = \mathrm{K}$.
+          - kind: result
+            text: >-
+              $3/c_s^3 = 1/v_L^3 + 2/v_T^3$ מניב $\theta_D = 216.4\,\mathrm{K}$ (כסף) ו-$2253\,\mathrm{K}$ (יהלום); אפקט החממה האפור $T_s = T_e[2/(2 - \varepsilon)]^{1/4}$ נותן $303\,\mathrm{K}$ ב-$\varepsilon = 1$ ו-$\varepsilon \approx 0.77$ עבור $288\,\mathrm{K}$ של כדור הארץ.
+        rubric:
+          - text: >-
+              גזירת $3/c_s^3 = 1/v_L^3 + 2/v_T^3$ מתוך צפיפויות אופנים תלת-ממדיות של ענף אורכי $1$ ו-$2$ ענפים רוחביים והסבר מדוע $\theta_D$ האלסטית תואמת בצורה הטובה ביותר קלורימטריה בטמפרטורות נמוכות.
+            weight: 4
+          - text: >-
+              רישום שתי משוואות מאזן הקרינה (השכבה וראש האטמוספרה) באמצעות חוק קירכהוף וגזירת $T_s = T_e[2/(2 - \varepsilon)]^{1/4}$.
+            weight: 3
+          - text: >-
+              חישוב $T_s(\varepsilon = 1) = 303\,\mathrm{K}$ ו-$\varepsilon \approx 0.77$ עבור $T_s = 288\,\mathrm{K}$, תוך ציון כסף ($216.4\,\mathrm{K}$) ויהלום ($2253\,\mathrm{K}$).
+            weight: 3
+          - text: >-
+              בדיקת גבולות ($\varepsilon \to 0$, $\varepsilon \to 1$, $n$ שכבות), הסתמכות על חוק וין להפרדה בין אור השמש לתת-אדום, ואימות יחידות.
+            weight: 3
