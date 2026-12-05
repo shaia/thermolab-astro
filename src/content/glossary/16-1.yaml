@@ -1,0 +1,229 @@
+- id: blackbody-radiation
+  lesson: '16.1'
+  term:
+    en: blackbody radiation
+    he: קרינת גוף שחור
+  definition:
+    en: >-
+      Thermal electromagnetic radiation in equilibrium with the walls of an enclosed cavity at
+      temperature $T$; its spectrum depends solely on $T$ and not on the wall material or cavity
+      shape.
+    he: >-
+      קרינה אלקטרומגנטית תרמית בשיווי משקל עם דפנות חלל סגור בטמפרטורה $T$; הספקטרום שלה תלוי
+      ב-$T$ בלבד ולא בחומר הדפנות או בצורת החלל.
+
+- id: planck-quantum
+  lesson: '16.1'
+  term:
+    en: Planck quantum
+    he: קוונט פלאנק
+  definition:
+    en: >-
+      The indivisible packet of energy $h\nu = \hbar\omega$ ($h = 6.626 \times 10^{-34}\,\mathrm{J\cdot s}$)
+      by which a harmonic mode of frequency $\nu$ can exchange energy with a thermal bath, giving
+      mean energy $\langle E\rangle = h\nu/(e^{h\nu/(\kB T)} - 1)$ above the ground state.
+    he: >-
+      מנת האנרגיה הבלתי ניתנת לחלוקה $h\nu = \hbar\omega$ ($h = 6.626 \times 10^{-34}\,\mathrm{J\cdot s}$)
+      שבה אופן הרמוני בתדירות $\nu$ יכול להחליף אנרגיה עם אמבט חום, המניבה אנרגיה ממוצעת
+      $\langle E\rangle = h\nu/(e^{h\nu/(\kB T)} - 1)$ מעל מצב היסוד.
+
+- id: ultraviolet-catastrophe
+  lesson: '16.1'
+  term:
+    en: ultraviolet catastrophe
+    he: הקטסטרופה האולטרה-סגולה
+  definition:
+    en: >-
+      The classical prediction that equilibrium radiation in a warm cavity holds infinite energy,
+      arising because the mode density $g(\nu) \propto \nu^2$ grows without bound while classical
+      equipartition assigns $\kB T$ to every mode.
+    he: >-
+      החיזוי הקלאסי שלפיו קרינה בשיווי משקל בחלל חם מכילה אנרגיה אינסופית, הנובע מכך שצפיפות
+      האופנים $g(\nu) \propto \nu^2$ גדלה ללא גבול בעוד חלוקת האנרגיה השווה הקלאסית מעניקה $\kB T$
+      לכל אופן.
+
+- id: rayleigh-jeans-law
+  lesson: '16.1'
+  term:
+    en: Rayleigh–Jeans law
+    he: חוק ריילי–ג'ינס
+  definition:
+    en: >-
+      The classical spectral energy density $u_\nu = (8\pi\nu^2/c^3)\kB T$, accurate in the
+      low-frequency limit $h\nu \ll \kB T$ and diverging quadratically at high frequencies.
+    he: >-
+      צפיפות האנרגיה הספקטרלית הקלאסית $u_\nu = (8\pi\nu^2/c^3)\kB T$, המדויקת בגבול התדירות
+      הנמוכה $h\nu \ll \kB T$ ומתבדרת באופן ריבועי בתדירויות גבוהות.
+
+- id: planck-law
+  lesson: '16.1'
+  term:
+    en: Planck's law
+    he: חוק פלאנק
+  definition:
+    en: >-
+      The quantum spectral energy density of blackbody radiation,
+      $u_\nu = (8\pi h\nu^3/c^3)/(e^{h\nu/(\kB T)} - 1)$ per unit frequency, or
+      $u_\lambda = (8\pi hc/\lambda^5)/(e^{hc/(\lambda\kB T)} - 1)$ per unit wavelength.
+    he: >-
+      צפיפות האנרגיה הספקטרלית הקוונטית של קרינת גוף שחור,
+      $u_\nu = (8\pi h\nu^3/c^3)/(e^{h\nu/(\kB T)} - 1)$ ליחידת תדירות, או
+      $u_\lambda = (8\pi hc/\lambda^5)/(e^{hc/(\lambda\kB T)} - 1)$ ליחידת אורך גל.
+
+- id: spectral-energy-density
+  lesson: '16.1'
+  term:
+    en: spectral energy density
+    he: צפיפות אנרגיה ספקטרלית
+  definition:
+    en: >-
+      Energy per unit volume per unit spectral variable ($u_\nu$ per $\mathrm{Hz}$ or $u_\lambda$
+      per $\mathrm{m}$); changing variable requires the Jacobian $u_\lambda = u_\nu|\mathrm{d}\nu/\mathrm{d}\lambda|$,
+      which shifts the location of the peak while preserving the energy in every band.
+    he: >-
+      אנרגיה ליחידת נפח וליחידת משתנה ספקטרלי ($u_\nu$ ל-$\mathrm{Hz}$ או $u_\lambda$ ל-$\mathrm{m}$);
+      החלפת משתנה דורשת את היעקוביאן $u_\lambda = u_\nu|\mathrm{d}\nu/\mathrm{d}\lambda|$, המסיט את
+      מיקום השיא תוך שמירה על האנרגיה בכל תחום.
+
+- id: wien-displacement-law
+  lesson: '16.1'
+  term:
+    en: Wien's displacement law
+    he: חוק ההסטה של וין
+  definition:
+    en: >-
+      The linear scaling of blackbody spectral peaks with temperature:
+      $\lambda_{\max} T = b = 2.898 \times 10^{-3}\,\mathrm{m\cdot K}$ for $u_\lambda$ and
+      $\nu_{\max} = 2.821\,\kB T/h$ for $u_\nu$, satisfying $\nu_{\max}\lambda_{\max}/c = 0.568$ at
+      every $T$.
+    he: >-
+      התלות הליניארית של שיאי ספקטרום גוף שחור בטמפרטורה:
+      $\lambda_{\max} T = b = 2.898 \times 10^{-3}\,\mathrm{m\cdot K}$ עבור $u_\lambda$ ו-$\nu_{\max} = 2.821\,\kB T/h$
+      עבור $u_\nu$, המקיימים $\nu_{\max}\lambda_{\max}/c = 0.568$ בכל $T$.
+
+- id: stefan-boltzmann-law
+  lesson: '16.1'
+  term:
+    en: Stefan–Boltzmann law
+    he: חוק סטפן–בולצמן
+  definition:
+    en: >-
+      The $T^4$ law for total blackbody radiation: energy density $u = aT^4$ with
+      $a = 8\pi^5\kB^4/(15h^3c^3)$ and radiated flux $j = \sigma T^4$ with
+      $\sigma = ac/4 = 5.670 \times 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$.
+    he: >-
+      חוק $T^4$ לקרינת גוף שחור כוללת: צפיפות אנרגיה $u = aT^4$ עם
+      $a = 8\pi^5\kB^4/(15h^3c^3)$ ושטף מוקרן $j = \sigma T^4$ עם
+      $\sigma = ac/4 = 5.670 \times 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$.
+
+- id: photon-gas
+  lesson: '16.1'
+  term:
+    en: photon gas
+    he: גז פוטונים
+  definition:
+    en: >-
+      Equilibrium cavity radiation treated as a thermodynamic fluid of non-conserved massless quanta
+      obeying $u = aT^4$, $P = u/3$, $s = \tfrac{4}{3}aT^3$, $n \propto T^3$, and $\mu = 0$.
+    he: >-
+      קרינת חלל בשיווי משקל המטופלת כזורם תרמודינמי של קוונטים חסרי מסה שמספרם אינו נשמר,
+      המקיים $u = aT^4$, $P = u/3$, $s = \tfrac{4}{3}aT^3$, $n \propto T^3$ ו-$\mu = 0$.
+
+- id: radiation-pressure
+  lesson: '16.1'
+  term:
+    en: radiation pressure
+    he: לחץ קרינה
+  definition:
+    en: >-
+      The momentum flux exerted by isotropic electromagnetic radiation on its walls, $P = u/3$
+      (half the nonrelativistic gas ratio $2u/3$ because photons obey $E = pc$ rather than
+      $E = p^2/(2m)$).
+    he: >-
+      שטף התנע שמפעילה קרינה אלקטרומגנטית איזוטרופית על דפנותיה, $P = u/3$ (מחצית מהיחס $2u/3$
+      של גז לא-יחסותי משום שפוטונים מקיימים $E = pc$ ולא $E = p^2/(2m)$).
+
+- id: cosmic-microwave-background
+  lesson: '16.1'
+  term:
+    en: cosmic microwave background
+    he: קרינת הרקע הקוסמית
+  definition:
+    en: >-
+      The relic blackbody radiation filling the universe at $T = 2.725\,\mathrm{K}$ ($411$ photons
+      per $\mathrm{cm}^3$), measured by COBE/FIRAS to match a Planck spectrum to parts in $10^5$.
+    he: >-
+      קרינת הגוף השחור השרידית הממלאת את היקום ב-$T = 2.725\,\mathrm{K}$ ($411$ פוטונים
+      ל-$\mathrm{cm}^3$), שנמדדה בלוויין ⁦COBE/FIRAS⁩ בהתאמה לספקטרום פלאנק עד חלקים ב-$10^5$.
+
+- id: einstein-temperature
+  lesson: '16.1'
+  term:
+    en: Einstein temperature
+    he: טמפרטורת איינשטיין
+  definition:
+    en: >-
+      The single characteristic temperature $\theta_E = \hbar\omega_E/\kB$ of Einstein's crystal
+      model, separating the high-$T$ Dulong–Petit plateau ($T \gg \theta_E$) from exponential
+      freeze-out ($T \ll \theta_E$).
+    he: >-
+      הטמפרטורה האופיינית היחידה $\theta_E = \hbar\omega_E/\kB$ במודל הגביש של איינשטיין,
+      המפרידה בין מישור דולונג–פטי בטמפרטורות גבוהות ($T \gg \theta_E$) לבין קפיאה מעריכית
+      בטמפרטורות נמוכות ($T \ll \theta_E$).
+
+- id: debye-model
+  lesson: '16.1'
+  term:
+    en: Debye model
+    he: מודל דבאי
+  definition:
+    en: >-
+      The lattice heat-capacity model replacing Einstein's single frequency with a continuum of
+      acoustic sound modes $g(\omega) = 3V\omega^2/(2\pi^2 c_s^3)$ cut off at $\omega_D$ so that
+      total modes equal $3N$.
+    he: >-
+      מודל קיבול החום של הסריג המחליף את התדירות היחידה של איינשטיין ברצף של אופני קול
+      אקוסטיים $g(\omega) = 3V\omega^2/(2\pi^2 c_s^3)$ הקטוע ב-$\omega_D$ כך שמספר האופנים הכולל
+      שווה ל-$3N$.
+
+- id: debye-temperature
+  lesson: '16.1'
+  term:
+    en: Debye temperature
+    he: טמפרטורת דבאי
+  definition:
+    en: >-
+      The cutoff temperature $\theta_D = \hbar\omega_D/\kB$ of a crystal's highest acoustic phonon
+      mode (roughly $226\,\mathrm{K}$ for silver and $2230\,\mathrm{K}$ for diamond), setting the
+      scale where lattice modes freeze out.
+    he: >-
+      טמפרטורת הקיטוע $\theta_D = \hbar\omega_D/\kB$ של אופן הפונון האקוסטי הגבוה ביותר בגביש
+      (כ-$226\,\mathrm{K}$ לכסף וכ-$2230\,\mathrm{K}$ ליהלום), הקובעת את קנה המידה שבו אופני
+      הסריג קופאים.
+
+- id: phonon
+  lesson: '16.1'
+  term:
+    en: phonon
+    he: פונון
+  definition:
+    en: >-
+      A quantum $\hbar\omega$ of a collective normal-mode vibration (sound wave) in a crystal
+      lattice, obeying the same mode occupation $1/(e^{\hbar\omega/(\kB T)} - 1)$ as a photon.
+    he: >-
+      קוונט $\hbar\omega$ של אופן תנודה קולקטיבי (גל קול) בסריג גבישי, המציית לאותה תפוסת אופן
+      $1/(e^{\hbar\omega/(\kB T)} - 1)$ כמו פוטון.
+
+- id: debye-t3-law
+  lesson: '16.1'
+  term:
+    en: Debye T³ law
+    he: חוק ⁦T³⁩ של דבאי
+  definition:
+    en: >-
+      The low-temperature lattice heat capacity $C_V = (12\pi^4/5)N\kB(T/\theta_D)^3$ for
+      $T \ll \theta_D$, arising because long-wavelength sound modes remain affordable down to
+      arbitrarily low frequency.
+    he: >-
+      קיבול החום של הסריג בטמפרטורות נמוכות $C_V = (12\pi^4/5)N\kB(T/\theta_D)^3$ עבור
+      $T \ll \theta_D$, הנובע מכך שאופני קול ארוכי גל נשארים ברי-השגה עד תדירות נמוכה כרצוננו.

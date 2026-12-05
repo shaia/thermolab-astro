@@ -1,0 +1,100 @@
+# Terms lesson 8.1 introduces. Already-defined terms from earlier lessons (microstate, fluctuation: 4.1;
+# entropy, irreversible-process: 5.1; stirling-approximation, binomial-distribution, binomial-coefficient,
+# gaussian, central-limit-theorem: 3.1; extensive, intensive: 2.1; isolated-system: 1.1) are referenced
+# directly via <Term>.
+- id: macrostate
+  term: { en: macrostate, he: מאקרו-מצב }
+  definition:
+    en: A coarse macroscopic specification of a system — such as the total count $n$ of objects in the left half of a box — shared by many individual microstates.
+    he: אפיון מאקרוסקופי גס של מערכת — כגון הספירה הכוללת $n$ של עצמים בחצי השמאלי של קופסה — המשותף למיקרו-מצבים פרטניים רבים.
+  lesson: '8.1'
+- id: multiplicity
+  term: { en: multiplicity, he: ריבוי מצבים }
+  definition:
+    en: The number $\Omega$ of distinct accessible microstates that belong to a single macrostate; for $N$ distinguishable two-state objects with $n$ in the first state, $\Omega(N, n) = \binom{N}{n}$.
+    he: המספר $\Omega$ של מיקרו-מצבים נגישים שונים השייכים למאקרו-מצב אחד; עבור $N$ עצמים דו-מצביים ניתנים להבחנה עם $n$ במצב הראשון, $\Omega(N, n) = \binom{N}{n}$.
+  lesson: '8.1'
+- id: fundamental-assumption
+  term: { en: fundamental assumption of statistical mechanics, he: הנחת היסוד של המכניקה הסטטיסטית }
+  definition:
+    en: The postulate that every accessible microstate of an isolated system is equally probable. It is not a theorem proved from mechanics; it is the foundational assumption tested through its consequences.
+    he: הנחת היסוד שכל מיקרו-מצב נגיש של מערכת מבודדת הוא שווה-הסתברות. אין זה משפט המוכח מן המכניקה, אלא הנחת הבסיס הנבחנת דרך תוצאותיה.
+  lesson: '8.1'
+- id: boltzmann-entropy
+  term: { en: Boltzmann entropy, he: אנטרופיית בולצמן }
+  definition:
+    en: The statistical definition of entropy, $S = k_B \ln \Omega$, linking the logarithm of a macrostate's multiplicity to macroscopic thermodynamics and making entropy additive across independent subsystems.
+    he: ההגדרה הסטטיסטית של האנטרופיה, $S = k_B \ln \Omega$, המקשרת בין הלוגריתם של ריבוי המצבים של מאקרו-מצב לתרמודינמיקה המאקרוסקופית והופכת את האנטרופיה לאדיטיבית על פני תת-מערכות בלתי תלויות.
+  lesson: '8.1'
+- id: boltzmann-constant
+  term: { en: Boltzmann constant, he: קבוע בולצמן }
+  definition:
+    en: The exact SI conversion factor $k_B = 1.380649 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ connecting the dimensionless count $\ln \Omega$ to thermodynamic entropy in joules per kelvin.
+    he: קבוע ההמרה המדויק במערכת SI, $k_B = 1.380649 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, המקשר בין הגודל חסר הממדים $\ln \Omega$ לאנטרופיה התרמודינמית בג'אול לקלווין.
+  lesson: '8.1'
+- id: ehrenfest-urn
+  term: { en: Ehrenfest urn model, he: מודל כד ארנפסט }
+  definition:
+    en: A stochastic model of $N$ distinguishable objects distributed between two boxes in which one randomly chosen object switches box at each step, illustrating drift from an extreme macrostate to the overwhelmingly populated even split.
+    he: מודל הסתברותי של $N$ עצמים ניתנים להבחנה המחולקים בין שתי קופסאות, שבו עצם אחד שנבחר באקראי מחליף קופסה בכל צעד, הממחיש סחיפה ממאקרו-מצב קיצוני אל החלוקה השווה המאוכלסת באופן מכריע.
+  lesson: '8.1'
+- id: thermodynamic-limit
+  term: { en: thermodynamic limit, he: הגבול התרמודינמי }
+  definition:
+    en: The limit $N \to \infty$ (with intensive densities held fixed) in which sub-leading corrections such as $\tfrac{1}{2}\ln(\pi N/2)$ vanish relative to extensive leading terms and relative fluctuations $1/\sqrt{N}$ shrink to zero.
+    he: הגבול $N \to \infty$ (כאשר צפיפויות אינטנסיביות מוחזקות קבועות) שבו תיקונים משניים כגון $\tfrac{1}{2}\ln(\pi N/2)$ מתאפסים ביחס לאיברים האקסטנסיביים המובילים ופלוקטואציות יחסיות $1/\sqrt{N}$ מצטמצמות לאפס.
+  lesson: '8.1'
+- id: entropy-of-mixing
+  term: { en: entropy of mixing, he: אנטרופיית ערבוב }
+  definition:
+    en: The extra Boltzmann entropy gained when distinguishable species (such as two isotopes on a lattice or two different gases) interleave, $\Delta S_{\mathrm{mix}} = N k_B[-\alpha\ln\alpha - (1-\alpha)\ln(1-\alpha)]$, even when their appearance or energy is unchanged.
+    he: אנטרופיית בולצמן הנוספת המתקבלת כאשר מינים ניתנים להבחנה (כגון שני איזוטופים על סריג או שני גזים שונים) משתזרים זה בזה, $\Delta S_{\mathrm{mix}} = N k_B[-\alpha\ln\alpha - (1-\alpha)\ln(1-\alpha)]$, גם כשמראם או האנרגיה שלהם אינם משתנים.
+  lesson: '8.1'
+- id: entropic-elasticity
+  term: { en: entropic elasticity, he: אלסטיות אנטרופית }
+  definition:
+    en: A restoring force produced not by internal energy changes when stretching a chain, but by the drop in accessible microstates $\Omega$ as polymer segments align and lose configurational freedom.
+    he: כוח מחזיר שאינו נובע משינויי אנרגיה פנימית בעת מתיחת שרשרת, אלא מירידת מספר המיקרו-מצבים הנגישים $\Omega$ כאשר מקטעי פולימר מתיישרים ומאבדים חופש תצורה.
+  lesson: '8.1'
+- id: shannon-entropy
+  term: { en: Shannon entropy, he: אנטרופיית שאנון }
+  definition:
+    en: "The information-theoretic measure $H = -\\sum_i p_i \\ln p_i$, sharing the logarithmic form of Boltzmann entropy for the same mathematical reason: it is the unique smooth measure additive over independent choices."
+    he: "מדד תורת המידע $H = -\\sum_i p_i \\ln p_i$, החולק את הצורה הלוגריתמית של אנטרופיית בולצמן מאותה סיבה מתמטית: זהו המדד החלק היחיד האדיטיבי על פני בחירות בלתי תלויות."
+  lesson: '8.1'
+- id: statistical-irreversibility
+  term: { en: statistical irreversibility, he: אי-הפיכות סטטיסטית }
+  definition:
+    en: Irreversibility arising not because the reverse process violates microscopic laws of motion, but because the microstates leading backward occupy such a vanishingly small fraction of phase space that reversal is never seen in practice.
+    he: אי-הפיכות הנובעת לא מכך שהתהליך ההפוך מפר את חוקי התנועה המיקרוסקופיים, אלא מכך שהמיקרו-מצבים המובילים לאחור תופסים שבר זעיר עד אפס ממרחב הפאזות כך שהיפוך אינו נצפה לעולם בפועל.
+  lesson: '8.1'
+- id: loschmidt-paradox
+  term: { en: Loschmidt's paradox, he: הפרדוקס של לושמידט }
+  definition:
+    en: The puzzle of how macroscopic one-way drift toward equilibrium emerges from microscopic laws that are exactly invariant under time reversal, resolved by the overwhelming multiplicity ratio favouring equilibrium states.
+    he: החידה כיצד סחיפה מאקרוסקופית חד-כיוונית אל שיווי משקל נובעת מחוקים מיקרוסקופיים שאינם משתנים במדויק תחת היפוך זמן, הנפתרת באמצעות יחס ריבוי המצבים המכריע לטובת מצבי שיווי משקל.
+  lesson: '8.1'
+- id: poincare-recurrence
+  term: { en: Poincaré recurrence, he: משפט החזרה של פואנקרה }
+  definition:
+    en: The theorem that an isolated, bounded, energy-conserving mechanical system eventually returns arbitrarily close to any earlier microstate; for macroscopic $N$, the expected recurrence time exceeds the age of the universe by unimaginable factors.
+    he: המשפט שלפיו מערכת מכנית מבודדת, חסומה ומשמרת אנרגיה חוזרת בסופו של דבר קרוב באופן שרירותי לכל מיקרו-מצב קודם; עבור $N$ מאקרוסקופי זמן החזרה הצפוי עולה על גיל היקום בגורמים מעבר לכל תפיסה.
+  lesson: '8.1'
+- id: gibbs-paradox
+  term: { en: Gibbs paradox, he: הפרדוקס של גיבס }
+  definition:
+    en: The unphysical prediction of a positive mixing entropy when two samples of the exact same substance are joined, arising from treating identical particles as distinguishable and resolved by dividing the naive count by $N!$.
+    he: התחזית הבלתי-פיזיקלית לאנטרופיית ערבוב חיובית בעת חיבור שני מדגמים של אותו חומר ממש, הנובעת מהתייחסות לחלקיקים זהים כניתנים להבחנה ונפתרת בחלוקת הספירה הנאיבית ב-$N!$.
+  lesson: '8.1'
+- id: ergodicity
+  term: { en: ergodicity, he: ארגודיות }
+  definition:
+    en: The dynamical property that a single trajectory of an isolated system spends equal fractions of time in equal-volume regions of its accessible microstate space, motivating the equal-probability postulate.
+    he: התכונה הדינמית שלפיה מסלול יחיד של מערכת מבודדת שוהה שברי זמן שווים באזורים שווי-נפח של מרחב המיקרו-מצבים הנגישים שלה, המשמשת מוטיבציה להנחת ההסתברות השווה.
+  lesson: '8.1'
+- id: asymptotic-series
+  term: { en: asymptotic series, he: טור אסימפטוטי }
+  definition:
+    en: An expansion such as Stirling's series whose error for a fixed number of terms vanishes as $N \to \infty$ (bounded by the first omitted term), even though summing infinitely many terms at fixed $N$ diverges.
+    he: פיתוח כגון הטור של סטירלינג ששגיאתו עבור מספר קבוע של איברים שואפת לאפס כש-$N \to \infty$ (וחסומה על ידי האיבר הראשון שהושמט), אף על פי שסכימת אינסוף איברים עבור $N$ קבוע מתבדרת.
+  lesson: '8.1'

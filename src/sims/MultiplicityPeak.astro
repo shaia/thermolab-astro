@@ -1,0 +1,7 @@
+---
+/** The multiplicity peak, Stirling & extensivity, and two-subsystem entropy figure for lesson 8.1 MDX: <Spread fig="fig-8-1b" ... figure={MultiplicityPeak} figureProps={{ view: 'peak', nObjects: 100, offsetFrac: 0.10 }}>. */
+import MultiplicityPeak, { type MultiplicityPeakProps } from './MultiplicityPeak';
+type Props = MultiplicityPeakProps;
+---
+
+<MultiplicityPeak client:visible {...Astro.props} />

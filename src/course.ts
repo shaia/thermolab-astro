@@ -502,7 +502,61 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(8, 'statistical', 'Entropy and multiplicity', 'אנטרופיה וריבוי מצבים'),
+  {
+    n: 8,
+    part: 'statistical',
+    title: { en: 'Entropy and multiplicity', he: 'אנטרופיה וריבוי מצבים' },
+    lessons: [
+      {
+        id: '8.1',
+        title: { en: 'Nothing forbids the corner: entropy and multiplicity', he: 'שום דבר אינו אוסר את הפינה: אנטרופיה וריבוי מצבים' },
+        objectives: [
+          {
+            id: 'OBJ-8.1-1',
+            text: {
+              en: 'Explain why an isolated system\'s drift toward equilibrium is a statement about counting microstates, not a mechanical law, and why time-reversible dynamics is fully consistent with it.',
+              he: 'להסביר מדוע הנטייה של מערכת מבודדת לכיוון שיווי משקל היא טענה על ספירת מיקרו-מצבים, ולא חוק מכני, ומדוע דינמיקה הפיכה בזמן עקבית לחלוטין עמה.',
+            },
+          },
+          {
+            id: 'OBJ-8.1-2',
+            text: {
+              en: 'State the fundamental assumption of statistical mechanics — equal a priori probability of accessible microstates — and identify it correctly as a postulate, not a derived theorem.',
+              he: 'לנסח את הנחת היסוד של המכניקה הסטטיסטית — הסתברות אפריורית שווה למיקרו-מצבים נגישים — ולזהות אותה נכונה כהנחת יסוד, לא כמשפט נגזר.',
+            },
+          },
+          {
+            id: 'OBJ-8.1-3',
+            text: {
+              en: 'Compute the multiplicity Ω(N, n) of a two-state system, explain why the even split dominates, and state how the peak\'s relative width scales as N^(−1/2).',
+              he: `לחשב את ריבוי המצבים ${f('Ω(N, n)')} של מערכת דו-מצבית, להסביר מדוע החלוקה השווה שולטת, ולנסח כיצד הרוחב היחסי של השיא מתנהג כמו ${f('N^(−1/2)')}.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-4',
+            text: {
+              en: 'Derive the Boltzmann entropy S = k_B ln Ω and explain why the logarithm is required for entropy to be additive across independent subsystems.',
+              he: `לגזור את אנטרופיית בולצמן ${f('S = k_B ln Ω')} ולהסביר מדוע הלוגריתם נדרש כדי שהאנטרופיה תהיה אדיטיבית על פני תת-מערכות בלתי תלויות.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-5',
+            text: {
+              en: 'Use Stirling\'s approximation to connect microscopic counting to macroscopic, extensive thermodynamics, and state the size of the logarithmic and 1/(12N) corrections it neglects.',
+              he: `להשתמש בקירוב סטירלינג כדי לקשר בין ספירה מיקרוסקופית לתרמודינמיקה מאקרוסקופית ואקסטנסיבית, ולנסח את גודל התיקון הלוגריתמי ותיקון ${f('1/(12N)')} שהוא מזניח.`,
+            },
+          },
+          {
+            id: 'OBJ-8.1-6',
+            text: {
+              en: 'Distinguish entropy as a count of accessible microstates from "disorder," and state correctly which entropy the second law requires to increase.',
+              he: 'להבחין בין אנטרופיה כספירה של מיקרו-מצבים נגישים לבין "אי-סדר", ולנסח נכונה איזו אנטרופיה מחייב החוק השני שתגדל.',
+            },
+          },
+        ],
+      },
+    ],
+  },
   planned(9, 'thermodynamics', 'The fundamental relation', 'היחס היסודי'),
   {
     n: 10,
@@ -632,7 +686,71 @@ export const chapters: Chapter[] = [
       },
     ],
   },
-  planned(16, 'advanced', 'Thermal radiation and the heat capacity of solids', 'קרינה תרמית וקיבול החום של מוצקים'),
+  {
+    n: 16,
+    part: 'advanced',
+    title: { en: 'Thermal radiation and the heat capacity of solids', he: 'קרינה תרמית וקיבול החום של מוצקים' },
+    lessons: [
+      {
+        id: '16.1',
+        title: {
+          en: 'Two catastrophes, one assumption: thermal radiation and solids',
+          he: 'שתי קטסטרופות, הנחה אחת: קרינה תרמית ומוצקים',
+        },
+        objectives: [
+          {
+            id: 'OBJ-16.1-1',
+            text: {
+              en: 'Derive the mean energy of a single quantized harmonic mode, ⟨E⟩ = hν/(exp(hν/(k_B T)) − 1), from the oscillator partition function, and recover classical equipartition k_B T when hν ≪ k_B T.',
+              he: `לגזור את האנרגיה הממוצעת של אופן הרמוני מקוונטט יחיד, ${f('⟨E⟩ = hν/(exp(hν/(k_B T)) − 1)')}, מפונקציית החלוקה של המתנד, ולשחזר את חלוקת האנרגיה השווה הקלאסית ${f('k_B T')} כאשר ${f('hν ≪ k_B T')}.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-2',
+            text: {
+              en: 'Count standing-wave modes in a cavity to obtain g(ν) dν = (8πV/c³) ν² dν, and explain why equipartition over those modes predicts infinite energy density (the ultraviolet catastrophe).',
+              he: `לספור את אופני הגלים העומדים בחלל כדי לקבל ${f('g(ν) dν = (8πV/c³) ν² dν')}, ולהסביר מדוע חלוקת אנרגיה שווה על פני האופנים הללו חוזה צפיפות אנרגיה אינסופית (הקטסטרופה האולטרה-סגולה).`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-3',
+            text: {
+              en: 'State Planck\'s law in both spectral variables, convert via the Jacobian u_λ = u_ν |dν/dλ| = u_ν c/λ², and explain why the frequency peak and wavelength peak fall at different photons.',
+              he: `לנסח את חוק פלאנק בשני המשתנים הספקטרליים, לעבור ביניהם דרך היעקוביאן ${f('u_λ = u_ν |dν/dλ| = u_ν c/λ²')}, ולהסביר מדוע שיא התדירות ושיא אורך הגל נופלים על פוטונים שונים.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-4',
+            text: {
+              en: 'Compute both Wien peaks (ν_max = 2.821 k_B T/h, λ_max T = 2.898 × 10⁻³ m·K) and the Stefan–Boltzmann total energy density u = aT⁴ and radiated flux σT⁴, predicting how total power and spectral shape change with T.',
+              he: `לחשב את שני שיאי וין (${f('ν_max = 2.821 k_B T/h')}, ${f('λ_max T = 2.898 × 10⁻³ m·K')}) ואת צפיפות האנרגיה הכוללת של סטפן–בולצמן ${f('u = aT⁴')} ושטף הקרינה ${f('σT⁴')}, ולחזות כיצד ההספק הכולל וצורת הספקטרום משתנים עם ${f('T')}.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-5',
+            text: {
+              en: 'State the photon-gas thermodynamics P = u/3, S/V = (4/3)aT³, n ∝ T³, and μ = 0, and give the one-line thermodynamic reason why non-conserved photons have zero chemical potential.',
+              he: `לנסח את תרמודינמיקת גז הפוטונים ${f('P = u/3')}, ${f('S/V = (4/3)aT³')}, ${f('n ∝ T³')} ו-${f('μ = 0')}, ולתת את הנימוק התרמודינמי החד לכך שלפוטונים שמספרם אינו נשמר יש פוטנציאל כימי אפס.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-6',
+            text: {
+              en: 'Derive the Einstein heat capacity C(T) = 3Nk_B (θ_E/T)² exp(θ_E/T)/(exp(θ_E/T) − 1)² and its high-T Dulong–Petit limit 3Nk_B and low-T exponential freeze-out, distinguishing freeze-out from zero-point motion.',
+              he: `לגזור את קיבול החום של איינשטיין ${f('C(T) = 3Nk_B (θ_E/T)² exp(θ_E/T)/(exp(θ_E/T) − 1)²')} ואת גבולותיו — דולונג–פטי ${f('3Nk_B')} ב-${f('T')} גבוהה וקפיאה מעריכית ב-${f('T')} נמוכה — תוך הבחנה בין קפיאה לבין תנועת נקודת האפס.`,
+            },
+          },
+          {
+            id: 'OBJ-16.1-7',
+            text: {
+              en: 'Explain Debye\'s phonon-spectrum correction, evaluate C(T) from the Debye integral, extract the low-temperature T³ law C = (12π⁴/5)Nk_B(T/θ_D)³, and fit θ_D to measured calorimetric data.',
+              he: `להסביר את תיקון ספקטרום הפונונים של דבאי, לחשב את ${f('C(T)')} מאינטגרל דבאי, לחלץ את חוק ה-${f('T³')} בטמפרטורות נמוכות ${f('C = (12π⁴/5)Nk_B(T/θ_D)³')}, ולהתאים את ${f('θ_D')} לנתונים קלורימטריים מדודים.`,
+            },
+          },
+        ],
+      },
+    ],
+  },
   {
     n: 17,
     part: 'advanced',

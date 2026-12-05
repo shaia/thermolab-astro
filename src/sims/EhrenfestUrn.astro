@@ -1,0 +1,7 @@
+---
+/** The Ehrenfest two-box urn figure for lesson 8.1 MDX: <Spread fig="fig-8-1a" ... figure={EhrenfestUrn} figureProps={{ nObjects: 200, nStart: 200, nSteps: 4000, seed: 7 }}>. */
+import EhrenfestUrn, { type EhrenfestUrnProps } from './EhrenfestUrn';
+type Props = EhrenfestUrnProps;
+---
+
+<EhrenfestUrn client:visible {...Astro.props} />

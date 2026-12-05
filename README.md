@@ -27,7 +27,7 @@ What the ports find wrong in ThermoLab is collected in [docs/thermolab-errata.md
 | 05 Work and thermodynamic paths | 5.1 | done |
 | 06 Thermodynamic processes | 6.1 | done |
 | 07 The second law and heat engines | 7.1 | done |
-| 08 Entropy and multiplicity | 8.1 | |
+| 08 Entropy and multiplicity | 8.1 | done |
 | 09 The fundamental relation | 9.1 | |
 | 10 Thermodynamic potentials | 10.1 | done |
 | 11 Statistical ensembles | 11.1 | |
@@ -35,7 +35,7 @@ What the ports find wrong in ThermoLab is collected in [docs/thermolab-errata.md
 | 13 Chemical potential | 13.1 | |
 | 14 Phase coexistence | 14.1 | |
 | 15 Phase transitions and the Ising model | 15.1 | done (pilot, #4) |
-| 16 Thermal radiation and the heat capacity of solids | 16.1 | |
+| 16 Thermal radiation and the heat capacity of solids | 16.1 | done |
 | 17 Quantum gases | 17.1 | done |
 | 18 Fluctuations and transport | 18.1 | done |
 
