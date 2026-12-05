@@ -1,0 +1,223 @@
+- id: symmetry-postulate
+  lesson: '17.1'
+  term:
+    en: symmetry postulate
+    he: אקסיומת הסימטריה
+  definition:
+    en: >-
+      The quantum rule that identical particles carry no labels, so a many-particle state is fixed
+      solely by its occupation numbers: any integer per state for bosons, and at most one per state
+      for fermions.
+    he: >-
+      הכלל הקוונטי שלפיו חלקיקים זהים אינם נושאים תוויות כלל, כך שמצב רב-חלקיקי נקבע אך ורק לפי
+      מספרי האכלוס שלו: כל מספר שלם למצב עבור בוזונים, ולכל היותר אחד למצב עבור פרמיונים.
+
+- id: boson
+  lesson: '17.1'
+  term:
+    en: boson
+    he: בוזון
+  definition:
+    en: >-
+      An identical particle of integer spin (such as a photon, helium-4 atom, or rubidium-87 atom)
+      for which any number of particles may share the same single-particle quantum state.
+    he: >-
+      חלקיק זהה בעל ספין שלם (כגון פוטון, אטום הליום-4 או אטום רובידיום-87) שמספר בלתי מוגבל של
+      חלקיקים מסוגו יכולים לחלוק את אותו מצב קוונטי חד-חלקיקי.
+
+- id: fermion
+  lesson: '17.1'
+  term:
+    en: fermion
+    he: פרמיון
+  definition:
+    en: >-
+      An identical particle of half-integer spin (such as an electron, proton, neutron, or helium-3
+      atom) restricted by the Pauli exclusion principle to at most one particle per quantum state.
+    he: >-
+      חלקיק זהה בעל ספין חצי-שלם (כגון אלקטרון, פרוטון, נייטרון או אטום הליום-3) המוגבל לפי עקרון
+      האיסור של פאולי לחלקיק אחד לכל היותר בכל מצב קוונטי.
+
+- id: pauli-exclusion-principle
+  lesson: '17.1'
+  term:
+    en: Pauli exclusion principle
+    he: עקרון האיסור של פאולי
+  definition:
+    en: >-
+      The rule that no two identical fermions may occupy the same single-particle quantum state
+      (including spin); it is a counting restriction on allowed states, not a repulsive force.
+    he: >-
+      הכלל שלפיו שני פרמיונים זהים אינם יכולים לאכלס את אותו מצב קוונטי חד-חלקיקי (כולל ספין); זהו
+      אילוץ ספירה על המצבים המותרים, ולא כוח דחייה.
+
+- id: occupation-number
+  lesson: '17.1'
+  term:
+    en: occupation number
+    he: מספר אכלוס
+  definition:
+    en: >-
+      The number $n$ of identical particles occupying a given single-particle state; a complete
+      microstate of identical particles is specified by listing $n$ for every state.
+    he: >-
+      המספר $n$ של חלקיקים זהים המאכלסים מצב חד-חלקיקי נתון; מיקרו-מצב מלא של חלקיקים זהים נקבע
+      על ידי ציון $n$ לכל מצב.
+
+- id: bose-einstein-distribution
+  lesson: '17.1'
+  term:
+    en: Bose–Einstein distribution
+    he: התפלגות בוז–איינשטיין
+  definition:
+    en: >-
+      The equilibrium mean occupation $n_{\mathrm{BE}}(\varepsilon) = 1/(e^{(\varepsilon - \mu)/(\kB T)} - 1)$
+      of a single-particle state of energy $\varepsilon$ in a gas of bosons, requiring $\mu < \varepsilon_0$
+      so the grand-canonical geometric series converges.
+    he: >-
+      האכלוס הממוצע בשיווי משקל $n_{\mathrm{BE}}(\varepsilon) = 1/(e^{(\varepsilon - \mu)/(\kB T)} - 1)$
+      של מצב חד-חלקיקי באנרגיה $\varepsilon$ בגז של בוזונים, המחייב $\mu < \varepsilon_0$ כדי
+      שהטור ההנדסי הגרנד-קנוני יתכנס.
+
+- id: fermi-dirac-distribution
+  lesson: '17.1'
+  term:
+    en: Fermi–Dirac distribution
+    he: התפלגות פרמי–דיראק
+  definition:
+    en: >-
+      The equilibrium mean occupation $n_{\mathrm{FD}}(\varepsilon) = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$
+      of a single-particle state in a gas of fermions, bounded between $0$ and $1$ for every $\mu$
+      and equalling $\tfrac12$ at $\varepsilon = \mu$.
+    he: >-
+      האכלוס הממוצע בשיווי משקל $n_{\mathrm{FD}}(\varepsilon) = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$
+      של מצב חד-חלקיקי בגז של פרמיונים, החסום בין $0$ ל-$1$ לכל $\mu$ ושווה ל-$\tfrac12$ כאשר
+      $\varepsilon = \mu$.
+
+- id: density-of-states
+  lesson: '17.1'
+  term:
+    en: density of states
+    he: צפיפות מצבים
+  definition:
+    en: >-
+      The number of single-particle states per unit energy, $g(\varepsilon)\,\mathrm{d}\varepsilon$;
+      for nonrelativistic particles of mass $m$ and spin degeneracy $g_s$ in a 3D box of volume $V$,
+      $g(\varepsilon) = (g_s V/(4\pi^2))(2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$.
+    he: >-
+      מספר המצבים החד-חלקיקיים ליחידת אנרגיה, $g(\varepsilon)\,\mathrm{d}\varepsilon$; עבור חלקיקים
+      לא-יחסותיים בעלי מסה $m$ וניוון ספין $g_s$ בתיבה תלת-ממדית בנפח $V$,
+      $g(\varepsilon) = (g_s V/(4\pi^2))(2m/\hbar^2)^{3/2}\sqrt{\varepsilon}$.
+
+- id: degeneracy-parameter
+  lesson: '17.1'
+  term:
+    en: degeneracy parameter
+    he: פרמטר הניוון
+  definition:
+    en: >-
+      The dimensionless product $n\lambda^3$ of particle number density $n$ and the cube of the
+      thermal wavelength $\lambda = h/\sqrt{2\pi m\kB T}$; a gas is classical when $n\lambda^3 \ll 1$
+      and quantum degenerate when $n\lambda^3 \gtrsim 1$.
+    he: >-
+      המכפלה חסרת הממד $n\lambda^3$ של צפיפות החלקיקים $n$ ושל אורך הגל התרמי בשלישית
+      $\lambda = h/\sqrt{2\pi m\kB T}$; גז הוא קלאסי כאשר $n\lambda^3 \ll 1$ ומנוון קוונטית כאשר
+      $n\lambda^3 \gtrsim 1$.
+
+- id: bose-einstein-condensation
+  lesson: '17.1'
+  term:
+    en: Bose–Einstein condensation
+    he: עיבוי בוז–איינשטיין
+  definition:
+    en: >-
+      The macroscopic occupation of the single lowest quantum state in a conserved Bose gas cooled
+      below $T_c$, triggered when $\mu$ reaches the ground energy and the excited states saturate.
+    he: >-
+      אכלוס מאקרוסקופי של המצב הקוונטי הנמוך ביותר היחיד בגז בוזונים שמספר חלקיקיו נשמר בעת קירור
+      מתחת ל-$T_c$, המתרחש כאשר $\mu$ מגיע לאנרגיית היסוד והמצבים המעוררים מגיעים לרוויה.
+
+- id: condensation-temperature
+  lesson: '17.1'
+  term:
+    en: condensation temperature
+    he: טמפרטורת העיבוי
+  definition:
+    en: >-
+      The critical temperature $\kB T_c = (2\pi\hbar^2/m)(n/(g_s\zeta(3/2)))^{2/3}$ (with
+      $\zeta(3/2) = 2.612$) at which the excited states of an ideal 3D Bose gas just hold all $N$
+      particles.
+    he: >-
+      הטמפרטורה הקריטית $\kB T_c = (2\pi\hbar^2/m)(n/(g_s\zeta(3/2)))^{2/3}$ (עם
+      $\zeta(3/2) = 2.612$) שבה המצבים המעוררים של גז בוז אידיאלי תלת-ממדי מסוגלים בדיוק להכיל את
+      כל $N$ החלקיקים.
+
+- id: condensate-fraction
+  lesson: '17.1'
+  term:
+    en: condensate fraction
+    he: שבר העיבוי
+  definition:
+    en: >-
+      The fraction $N_0/N$ of bosons occupying the single ground state; in an infinite uniform 3D
+      box, $N_0/N = 1 - (T/T_c)^{3/2}$ for $T < T_c$ and $0$ above $T_c$.
+    he: >-
+      החלק $N_0/N$ מן הבוזונים המאכלס את מצב היסוד היחיד; בתיבה תלת-ממדית אחידה ואינסופית,
+      $N_0/N = 1 - (T/T_c)^{3/2}$ עבור $T < T_c$ ו-$0$ מעל $T_c$.
+
+- id: fermi-energy
+  lesson: '17.1'
+  term:
+    en: Fermi energy
+    he: אנרגיית פרמי
+  definition:
+    en: >-
+      The energy $\varepsilon_F = (\hbar^2/(2m))(6\pi^2 n/g_s)^{2/3}$ of the highest occupied
+      single-particle state in an ideal Fermi gas at $T = 0$, fixed solely by particle density and
+      mass.
+    he: >-
+      האנרגיה $\varepsilon_F = (\hbar^2/(2m))(6\pi^2 n/g_s)^{2/3}$ של המצב החד-חלקיקי הגבוה ביותר
+      המאוכלס בגז פרמי אידיאלי ב-$T = 0$, הנקבעת על ידי צפיפות החלקיקים והמסה בלבד.
+
+- id: fermi-temperature
+  lesson: '17.1'
+  term:
+    en: Fermi temperature
+    he: טמפרטורת פרמי
+  definition:
+    en: >-
+      The temperature scale $T_F = \varepsilon_F/\kB$ separating degenerate ($T \ll T_F$) from
+      classical ($T \gg T_F$) behaviour in a Fermi gas — about $81\,700\,\mathrm{K}$ for copper's
+      conduction electrons.
+    he: >-
+      קנה המידה של הטמפרטורה $T_F = \varepsilon_F/\kB$ המפריד בין התנהגות מנוונת ($T \ll T_F$) לבין
+      התנהגות קלאסית ($T \gg T_F$) בגז פרמי — כ-$81\,700\,\mathrm{K}$ עבור אלקטרוני ההולכה בנחושת.
+
+- id: degeneracy-pressure
+  lesson: '17.1'
+  term:
+    en: degeneracy pressure
+    he: לחץ ניוון
+  definition:
+    en: >-
+      The zero-temperature pressure $P = \tfrac25 n\varepsilon_F = \tfrac23 U/V$ of a degenerate
+      Fermi gas, arising from kinetic energy forced into high-momentum states by Pauli exclusion
+      rather than from any interparticle force.
+    he: >-
+      הלחץ באפס המוחלט $P = \tfrac25 n\varepsilon_F = \tfrac23 U/V$ של גז פרמי מנוון, הנובע מאנרגיה
+      קינטית הנכפית על מצבים בעלי תנע גבוה עקב איסור פאולי ולא מכוח בין-חלקיקי כלשהו.
+
+- id: sommerfeld-expansion
+  lesson: '17.1'
+  term:
+    en: Sommerfeld expansion
+    he: פיתוח זומרפלד
+  definition:
+    en: >-
+      The low-temperature expansion ($T \ll T_F$) of Fermi–Dirac integrals about the sharp Fermi
+      step, giving $\mu \approx \varepsilon_F[1 - (\pi^2/12)(T/T_F)^2]$ and electronic heat capacity
+      $C_{\mathrm{el}} = (\pi^2/2)N\kB(T/T_F)$.
+    he: >-
+      הפיתוח לטמפרטורות נמוכות ($T \ll T_F$) של אינטגרלי פרמי–דיראק סביב המדרגה החדה של פרמי,
+      הנותן $\mu \approx \varepsilon_F[1 - (\pi^2/12)(T/T_F)^2]$ וקיבול חום אלקטרוני
+      $C_{\mathrm{el}} = (\pi^2/2)N\kB(T/T_F)$.
