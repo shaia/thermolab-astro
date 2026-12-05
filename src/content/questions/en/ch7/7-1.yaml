@@ -1,0 +1,797 @@
+# Lesson 7.1 check questions. Ported from ThermoLab's assessment/quizzes/07-second-law.en.yml
+# (all 10 embedded checks plus Q-07-3, Q-07-8, Q-07-12) and extended to 30 questions covering all
+# 9 objectives OBJ-7.1-1..OBJ-7.1-9 (>= 3 questions and >= 1 qualitative each, all 3 levels:
+# basic, mid, bagrut) and all 6 misconceptions in src/content/misconceptions/7-1.yaml. Every number
+# verified with src/physics/engines.ts.
+lang: en
+chapter: 7
+questions:
+  # ---------------------------------------------------------------- OBJ-7.1-1: Kelvin & Clausius equivalence
+  - id: Q-7.1-kelvin-violator
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      Which of these machines, if built, would violate the Kelvin statement of the second law?
+    choices:
+      - text: >-
+          A ship that draws heat from the ocean and converts it entirely to propulsion, cycle after cycle, changing nothing else.
+        correct: true
+        feedback: >-
+          Correct: this is a cyclic machine whose sole result is heat drawn from a single reservoir appearing as work. Both qualifiers matter — it repeats, and nothing else anywhere is left changed. Energy is conserved, which is why the first law has nothing to say about it.
+      - text: >-
+          A gas expanding isothermally, absorbing heat and doing an equal amount of work.
+        feedback: >-
+          This converts heat entirely to work at 100%, and it is completely legal — because it is not cyclic. The gas ends up larger and at lower pressure, so the trick cannot be repeated without first paying to compress it back.
+      - text: >-
+          A refrigerator moving heat from its cold interior to the warmer kitchen.
+        feedback: >-
+          Legal, and sitting in your kitchen. The Clausius statement forbids moving heat from cold to hot only as a **sole** result; a refrigerator also consumes electrical work, so something else is left changed.
+      - text: >-
+          An engine achieving an efficiency of $0.35$ between reservoirs at $600\,\mathrm{K}$ and $300\,\mathrm{K}$.
+        feedback: >-
+          Completely legal: $0.35$ sits below the Carnot ceiling $1 - 300/600 = 0.50$. The second law sets an upper bound, and this engine is under it.
+
+  - id: Q-7.1-kelvin-to-clausius
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      Suppose you possess a cyclic Kelvin violator that draws heat $Q$ from a hot reservoir at $T_h$ and converts all of it into work $W = Q$. How do you combine it with an ordinary refrigerator between $T_c$ and $T_h$ to violate the Clausius statement?
+    choices:
+      - text: >-
+          Feed the work $W = Q$ directly into the refrigerator, which draws $Q_c$ from $T_c$ and dumps $Q_c + W = Q_c + Q$ into $T_h$; the net result is moving $Q_c$ from $T_c$ to $T_h$ with zero net work.
+        correct: true
+        feedback: >-
+          Right. The hot reservoir loses $Q$ to the Kelvin violator and receives $Q_c + Q$ from the refrigerator, for a net gain of $Q_c$, while the cold reservoir loses $Q_c$ and no net work enters or leaves — a pure Clausius violation.
+      - text: >-
+          Couple the Kelvin violator to an ordinary heat engine between $T_h$ and $T_c$ so the combined machine produces extra work.
+        feedback: >-
+          Pairing two work-producing machines simply yields more work from heat; it does not transfer heat from the cold reservoir to the hot reservoir with zero net work.
+      - text: >-
+          Run the refrigerator backwards (as an engine) driven by the work from the Kelvin violator.
+        feedback: >-
+          A refrigerator run backwards is a heat engine that moves heat from hot to cold — the natural direction — rather than pumping heat from cold to hot.
+      - text: >-
+          You can violate the Clausius statement only if the paired refrigerator is Carnot-reversible.
+        feedback: >-
+          Reversibility is not needed here. Any ordinary, irreversible refrigerator with $Q_c > 0$ driven by $W = Q$ delivers a net transfer of $Q_c$ from $T_c$ to $T_h$ with no net work left over.
+
+  - id: Q-7.1-clausius-to-kelvin
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      Suppose a cyclic Clausius violator transfers heat $Q_c$ from a cold reservoir at $T_c$ to a hot reservoir at $T_h$ with no work input. You pair it with an ordinary heat engine between $T_h$ and $T_c$ that absorbs $Q_h$, rejects that exact $Q_c$ to the cold reservoir, and delivers work $W = Q_h - Q_c$. What is the net effect of the combined cyclic machine?
+    choices:
+      - text: >-
+          The cold reservoir has zero net heat exchange, the hot reservoir loses net heat $Q_h - Q_c = W$, and that exact amount appears as work $W$ — violating the Kelvin statement.
+        correct: true
+        feedback: >-
+          Right. Matching the rejected heat $Q_c$ erases the cold reservoir from the balance sheet: the composite machine operates cyclically, exchanges net heat $W$ with only $T_h$, and converts it completely into work $W$.
+      - text: >-
+          The hot reservoir has zero net heat exchange while the cold reservoir loses heat $W$ and converts it completely into work $W$.
+        feedback: >-
+          Here we matched the heat $Q_c$ at the cold reservoir, so the cold reservoir is the one with zero net change ($+Q_c - Q_c = 0$), while the hot reservoir loses $Q_h - Q_c = W$.
+      - text: >-
+          Both reservoirs return to their exact initial states and the combined machine produces work $W$ from nothing, violating the first law.
+        feedback: >-
+          Energy is strictly conserved: the hot reservoir loses net heat $Q_h - Q_c = W$, equal to the work delivered. The first law is obeyed; the Kelvin statement of the second law is broken.
+      - text: >-
+          The combination violates the Kelvin statement only if the paired heat engine is reversible.
+        feedback: >-
+          Any heat engine delivering $W = Q_h - Q_c > 0$ works once its cycle is scaled so that its rejected heat matches the Clausius violator's $Q_c$.
+
+  # ---------------------------------------------------------------- OBJ-7.1-2: cyclic restriction & two reservoirs
+  - id: Q-7.1-rejected-heat
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      An engine absorbs $1000\,\mathrm{J}$ of heat from a furnace each cycle and delivers $400\,\mathrm{J}$ of work. What is the status of the other $600\,\mathrm{J}$?
+    choices:
+      - text: >-
+          It must be dumped into a colder reservoir; no cyclic design can recover all of it.
+        correct: true
+        feedback: >-
+          Right. Around a cycle $\Delta U = 0$, so the work delivered is $Q_h - Q_c$, and the second law forces $Q_c > 0$ for any cyclic engine. The rejected heat is a structural requirement, not a leak — even the best conceivable engine between two reservoirs still rejects $Q_c/Q_h = T_c/T_h$ of what it took in.
+      - text: >-
+          It is lost to friction and heat leaks, and better engineering could recover most or all of it.
+        feedback: >-
+          This is the most common misreading of the second law. Friction and leaks are real and do cost work, but they are not what the law is about: a completely frictionless, perfectly insulated engine with reversible strokes still rejects heat. Set every loss to zero and the bound $1 - T_c/T_h$ remains.
+        misconception: MC-efficiency-is-engineering
+      - text: >-
+          It is stored in the working substance and released on a later cycle.
+        feedback: >-
+          A cycle returns the working substance to its exact starting state, so its internal energy is the same at the end as at the beginning ($\Delta U = 0$). There is nowhere for energy to accumulate, which is why $W = Q_h - Q_c$ is exact.
+      - text: >-
+          It was never really absorbed; the $1000\,\mathrm{J}$ figure must be a measurement error.
+        feedback: >-
+          The heat drawn from the furnace and the work delivered are independently measurable and routinely differ by this kind of factor. Nothing is wrong with the numbers; an efficiency of $0.40$ is ordinary.
+
+  - id: Q-7.1-single-isotherm-vs-cycle
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      An ideal gas in thermal contact with a single reservoir at $300\,\mathrm{K}$ expands quasistatically and isothermally, absorbing $500\,\mathrm{J}$ of heat and delivering $500\,\mathrm{J}$ of work. Why does this 100% conversion of heat into work not violate the Kelvin statement?
+    choices:
+      - text: >-
+          Because the process is not cyclic: the gas ends at a larger volume and lower pressure, so delivering work was not the sole result, and resetting the gas requires spending work back.
+        correct: true
+        feedback: >-
+          Right. The Kelvin statement forbids 100% heat-to-work conversion from one reservoir **in a cycle** (as a sole result). A single isothermal expansion leaves the gas permanently expanded; you cannot repeat it without paying back work to compress the gas.
+      - text: >-
+          Because the Kelvin statement restricts only real engines with friction, not frictionless ideal gases.
+        feedback: >-
+          The Kelvin statement is a universal law that holds for frictionless ideal gases just as strictly as for real machines; it restricts cyclic machines, not friction.
+        misconception: MC-efficiency-is-engineering
+      - text: >-
+          Because an ideal gas actually converts only part of the $500\,\mathrm{J}$ into work and stores the rest as internal energy.
+        feedback: >-
+          For an ideal gas, internal energy depends only on temperature, so at constant $T = 300\,\mathrm{K}$ we have $\Delta U = 0$ and the work delivered equals the full $500\,\mathrm{J}$ of heat absorbed.
+      - text: >-
+          Because $300\,\mathrm{K}$ is too close to room temperature for the second law to apply.
+        feedback: >-
+          The Kelvin statement holds at every positive temperature, regardless of how warm or cold the single reservoir is.
+
+  - id: Q-7.1-one-reservoir-pv-area
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      An ideal gas stays in thermal contact with only a single reservoir at temperature $T$ while a frictionless piston expands it quasistatically from $V_1$ to $V_2$ and then compresses it quasistatically back to $V_1$. Why is the net work output over the closed loop necessarily zero?
+    choices:
+      - text: >-
+          Both strokes lie on the same isotherm $P(V) = N\kB T/V$, so the return compression retraces the expansion curve and encloses zero area in the $P$–$V$ plane.
+        correct: true
+        feedback: >-
+          Right. To enclose positive area clockwise in the $P$–$V$ plane, the return compression must run at a lower pressure — which for the same volumes means a lower temperature, requiring a second, colder reservoir.
+      - text: >-
+          Because $\Delta U = 0$ around any closed loop, which always forces the net work of a cycle to vanish.
+        feedback: >-
+          $\Delta U = 0$ holds around **every** closed cycle, including two-reservoir engines that deliver positive net work $W = Q_h - Q_c > 0$. What kills the work here is having only one temperature, not closing the loop.
+      - text: >-
+          Because piston friction on the return stroke consumes the exact work produced during expansion.
+        feedback: >-
+          The piston is frictionless by construction, yet the net work is still identically zero. Rejecting heat to a colder reservoir is needed to enclose area, not to overcome friction.
+        misconception: MC-efficiency-is-engineering
+      - text: >-
+          Because no heat can enter or leave a gas that touches only one reservoir.
+        feedback: >-
+          Heat $Q = N\kB T\ln(V_2/V_1)$ enters during expansion and the exact same amount leaves during compression; the net heat is zero because the two equal-and-opposite transfers cancel.
+
+  # ---------------------------------------------------------------- OBJ-7.1-3: Carnot's theorem
+  - id: Q-7.1-steam-vs-helium
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      Two engines run between the same furnace and the same river. One uses steam, the other helium. Which can be made more efficient?
+    choices:
+      - text: >-
+          Neither — the maximum efficiency is the same, because it depends only on the two reservoir temperatures.
+        correct: true
+        feedback: >-
+          Correct, and this is the striking half of Carnot's theorem. The proof never opens either engine: it uses only that one produces work from two reservoirs and that the other can be reversed. Since the working substance never enters the argument, it cannot appear in the answer.
+      - text: >-
+          Steam, because its phase change lets it absorb much more heat per kilogram.
+        feedback: >-
+          Steam really does carry more heat per kilogram, which matters enormously for the size and cost of a plant. Efficiency, however, is a ratio of work to heat absorbed, and the extra heat scales both numerator and denominator equally — the ceiling does not move.
+        misconception: MC-carnot-depends-on-substance
+      - text: >-
+          Helium, because a monatomic gas has no internal modes to waste energy in.
+        feedback: >-
+          Energy stored in rotational or vibrational modes is not wasted — it is returned when the gas cools again around the closed cycle. In the ideal-gas Carnot derivation, $\gamma$ cancels completely and $\eta_{\mathrm{C}} = 1 - T_c/T_h$ for every $f$.
+        misconception: MC-carnot-depends-on-substance
+      - text: >-
+          Whichever has the higher heat capacity, since it moves more energy per cycle.
+        feedback: >-
+          More energy per cycle makes a more powerful engine, not a more efficient one. Power and efficiency are distinct quantities, and Carnot's ceiling depends on neither heat capacity nor substance.
+
+  - id: Q-7.1-why-r-reversible
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      In the proof of Carnot's theorem, we suppose an engine $E$ beats a reversible engine $R$ between $T_h$ and $T_c$ ($\eta_E > \eta_R$) and use $E$'s work output to drive $R$ backwards, producing a Clausius violation. Why must $R$ be reversible in this proof, whereas $E$ need not be?
+    choices:
+      - text: >-
+          Only $R$ is run backwards with all its heat and work flows negated; $E$ runs only forward, so the proof bounds every engine (reversible or not) by $\eta_R$, and swapping two reversible engines then forces them to have equal efficiency.
+        correct: true
+        feedback: >-
+          Right. Running $R$ backwards requires $R$ to be reversible so that supplying work $W$ lifts the exact same $Q_c$ and delivers $Q_h = Q_c + W$. Because $E$ is never reversed, $\eta_E \le \eta_R$ holds for every engine regardless of its internal losses or working substance.
+      - text: >-
+          Both $E$ and $R$ must be reversed during the proof, so Carnot's theorem bounds only reversible engines.
+        feedback: >-
+          $E$ is only ever run forward in the proof, which is precisely why $\eta_E \le \eta_R$ applies to irreversible engines as well as reversible ones.
+      - text: >-
+          $R$ must be reversible so that its working substance can be an ideal gas, whereas $E$ may use another fluid.
+        feedback: >-
+          Reversibility is a property of how a cycle operates, not a choice of substance. Neither $R$ nor $E$ needs to use an ideal gas anywhere in Carnot's proof.
+        misconception: MC-carnot-depends-on-substance
+      - text: >-
+          $R$ must be reversible only to remove piston friction; any frictionless engine would work just as well in the proof.
+        feedback: >-
+          Being frictionless is not enough to reverse a cycle with identical heat and work magnitudes: heat transfer across a finite temperature difference or unrestrained expansion also prevents exact reversal.
+
+  - id: Q-7.1-inventor-claim
+    type: mc
+    level: bagrut
+    qualitative: false
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      An inventor claims to have built a cyclic engine using a proprietary liquid-metal working fluid that absorbs $1000\,\mathrm{J}$ from a reservoir at $500\,\mathrm{K}$, delivers $450\,\mathrm{J}$ of work, and rejects $550\,\mathrm{J}$ to a reservoir at $300\,\mathrm{K}$. How should you evaluate this claim?
+    choices:
+      - text: >-
+          Reject it without opening the blueprint: it obeys the first law ($450 + 550 = 1000$), yet its efficiency $0.45$ exceeds the Carnot ceiling $1 - 300/500 = 0.40$, so coupling it to a reversed Carnot engine would violate the Clausius statement.
+        correct: true
+        feedback: >-
+          Right. Between $500\,\mathrm{K}$ and $300\,\mathrm{K}$ the maximum work from $1000\,\mathrm{J}$ is $400\,\mathrm{J}$ ($\eta_{\mathrm{C}} = 0.40$). Carnot's theorem forbids $450\,\mathrm{J}$ for every working fluid without exception.
+      - text: >-
+          Inspect the liquid metal's thermal properties first, because $\eta_{\mathrm{C}} = 0.40$ is derived for an ideal gas and a denser fluid might beat it.
+        feedback: >-
+          The ideal-gas Carnot cycle is only one convenient way to evaluate the bound; Carnot's theorem proves that no working substance — liquid metal, steam, or anything else — can exceed $1 - T_c/T_h$.
+        misconception: MC-carnot-depends-on-substance
+      - text: >-
+          Reject it immediately because it violates the first law of thermodynamics ($Q_h \ne W + Q_c$).
+        feedback: >-
+          Check the arithmetic: $450\,\mathrm{J} + 550\,\mathrm{J} = 1000\,\mathrm{J}$, so the first law is satisfied. It is the **second** law (Carnot's theorem) that rules the machine out.
+      - text: >-
+          Accept it as plausible, because $0.45$ is well below 100% and the engine still rejects $550\,\mathrm{J}$ to the cold reservoir.
+        feedback: >-
+          Rejecting some heat is necessary, not sufficient. Between $500\,\mathrm{K}$ and $300\,\mathrm{K}$ the engine must reject at least $Q_h(T_c/T_h) = 600\,\mathrm{J}$, leaving at most $400\,\mathrm{J}$ of work.
+        misconception: MC-efficiency-is-engineering
+
+  # ---------------------------------------------------------------- OBJ-7.1-4: Carnot bound vs real engines
+  - id: Q-7.1-power-station-eta
+    type: numeric
+    level: basic
+    objectives: [OBJ-7.1-4]
+    prompt: >-
+      A power station's boiler is at $811\,\mathrm{K}$ ($538\,^\circ\mathrm{C}$) and its condenser at $311\,\mathrm{K}$ ($38\,^\circ\mathrm{C}$). Compute the maximum possible efficiency $\eta_{\mathrm{C}}$, as a decimal fraction between $0$ and $1$.
+    answer: 0.6165
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\eta_{\mathrm{C}} = 1 - T_c/T_h = 1 - 311/811 = 0.6165$. A real plant between these temperatures achieves roughly $0.40$, because running at finite power requires temperature drops across the boiler and condenser.
+    wrongFeedback: >-
+      Compute $\eta_{\mathrm{C}} = 1 - T_c/T_h$ using the absolute (Kelvin) temperatures $T_c = 311\,\mathrm{K}$ and $T_h = 811\,\mathrm{K}$.
+    commonWrong:
+      - value: 0.3835
+        feedback: >-
+          That is $T_c/T_h = 311/811 = 0.3835$, the minimum fraction of heat rejected to the condenser. Subtract it from $1$ to get $\eta_{\mathrm{C}} = 1 - 0.3835 = 0.6165$.
+      - value: 0.93
+        feedback: >-
+          You plugged Celsius temperatures into the ratio ($1 - 38/538 \approx 0.93$). Only absolute (Kelvin) temperatures satisfy $Q_c/Q_h = T_c/T_h$; using $311\,\mathrm{K}$ and $811\,\mathrm{K}$ gives $0.6165$.
+        misconception: MC-celsius-in-carnot
+
+  - id: Q-7.1-celsius-trap
+    type: numeric
+    level: mid
+    objectives: [OBJ-7.1-4]
+    prompt: >-
+      A geothermal plant operates between a hot brine source at $150\,^\circ\mathrm{C}$ and cooling air at $25\,^\circ\mathrm{C}$. Compute its maximum possible efficiency $\eta_{\mathrm{C}}$, as a decimal fraction between $0$ and $1$.
+    answer: 0.2954
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      Converting to Kelvin first gives $T_h = 150 + 273.15 = 423.15\,\mathrm{K}$ and $T_c = 25 + 273.15 = 298.15\,\mathrm{K}$, so $\eta_{\mathrm{C}} = 1 - 298.15/423.15 = 0.2954$ (about 29.5%).
+    wrongFeedback: >-
+      Convert both temperatures to Kelvin by adding $273.15$ before evaluating $\eta_{\mathrm{C}} = 1 - T_c/T_h$.
+    commonWrong:
+      - value: 0.8333
+        feedback: >-
+          You evaluated $1 - 25/150 = 0.833$ in degrees Celsius — nearly three times too high. Shifting the zero point ruins the ratio $T_c/T_h$; convert to $423.15\,\mathrm{K}$ and $298.15\,\mathrm{K}$ to get $0.2954$.
+        misconception: MC-celsius-in-carnot
+      - value: 0.7046
+        feedback: >-
+          That is $T_c/T_h = 298.15/423.15 = 0.7046$, the minimum rejected-heat fraction. Subtract it from $1$ to obtain $\eta_{\mathrm{C}} = 0.2954$.
+
+  - id: Q-7.1-otto-shortfall
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-4]
+    prompt: >-
+      An idealised petrol (Otto) engine has no friction and every one of its four strokes is internally reversible, yet its efficiency $\eta_{\mathrm{Otto}} = 1 - r^{1-\gamma}$ is well below $1 - T_{\mathrm{min}}/T_{\mathrm{max}}$, where $T_{\mathrm{min}}$ and $T_{\mathrm{max}}$ are the coldest and hottest temperatures its gas reaches. Why?
+    choices:
+      - text: >-
+          It takes in heat while its gas is still heating up, below $T_{\mathrm{max}}$, and rejects heat while cooling down, above $T_{\mathrm{min}}$.
+        correct: true
+        feedback: >-
+          Correct. The Carnot bound $1 - T_{\mathrm{min}}/T_{\mathrm{max}}$ is reached only if all heat enters at $T_{\mathrm{max}}$ and all heat leaves at $T_{\mathrm{min}}$. Slicing the Otto cycle with adiabats shows each slice is a tiny Carnot engine operating across a narrower span than $T_{\mathrm{max}}$ to $T_{\mathrm{min}}$.
+      - text: >-
+          Some of the work is always lost to friction in the pistons.
+        feedback: >-
+          The idealised Otto engine has zero friction by construction, and it still falls short of $1 - T_{\mathrm{min}}/T_{\mathrm{max}}$. Friction lowers real engines further, but it is not what separates the ideal Otto cycle from Carnot.
+        misconception: MC-efficiency-is-engineering
+      - text: >-
+          Air is not an ideal gas, so the Carnot bound does not apply to it.
+        feedback: >-
+          The Carnot bound applies to every working substance — that is the content of Carnot's theorem. In the air-standard Otto model air is treated as an ideal gas anyway, and the shortfall remains.
+        misconception: MC-carnot-depends-on-substance
+      - text: >-
+          Its compression ratio $r$ is too low; at a high enough finite ratio it would reach $1 - T_{\mathrm{min}}/T_{\mathrm{max}}$.
+        feedback: >-
+          Raising $r$ raises $\eta_{\mathrm{Otto}}$, but heat still enters isochorically over a range of temperatures up to $T_{\mathrm{max}}$ and leaves over a range down to $T_{\mathrm{min}}$, so at every finite $r$ the engine stays below $1 - T_{\mathrm{min}}/T_{\mathrm{max}}$.
+
+  - id: Q-7.1-carnot-vs-curzon-ahlborn
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-4]
+    prompt: >-
+      A real steam power plant between $811\,\mathrm{K}$ and $311\,\mathrm{K}$ operates near an efficiency of $0.40$ — far below the Carnot bound $\eta_{\mathrm{C}} = 0.617$, and close to the Curzon–Ahlborn value $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h} = 0.381$. Why does a working power plant not approach $\eta_{\mathrm{C}}$?
+    choices:
+      - text: >-
+          Approaching $\eta_{\mathrm{C}}$ requires vanishing temperature drops across the heat exchangers, which drives the heat-transfer rate and therefore the power output to zero; producing useful power requires finite temperature gaps that trade efficiency for power.
+        correct: true
+        feedback: >-
+          Right. $\eta_{\mathrm{C}}$ is the zero-power ceiling of a reversible machine. To deliver megawatts, heat must flow quickly across finite gaps $\Delta T_h$ and $\Delta T_c$, reducing efficiency toward the maximum-power regime captured by $\eta_{\mathrm{CA}}$.
+      - text: >-
+          Solely because of mechanical friction and uninsulated pipes; eliminating mechanical losses would let the full-power plant reach $0.617$.
+        feedback: >-
+          Even a completely frictionless, perfectly insulated endoreversible engine delivers zero power at $\eta_{\mathrm{C}}$; the drop from $0.617$ toward $0.381$ comes from finite-rate heat transfer across temperature gaps.
+        misconception: MC-efficiency-is-engineering
+      - text: >-
+          Because $\eta_{\mathrm{CA}} = 1 - \sqrt{T_c/T_h}$ is a stricter law-of-nature ceiling than $1 - T_c/T_h$ that no real engine can ever beat.
+        feedback: >-
+          $\eta_{\mathrm{CA}}$ is **not** a second-law ceiling: it is the efficiency at maximum power of a specific endoreversible model. A slower engine operating with smaller temperature gaps can exceed $\eta_{\mathrm{CA}}$ and climb arbitrarily close to $\eta_{\mathrm{C}}$.
+      - text: >-
+          Because $1 - T_c/T_h$ holds only for monatomic gases, whereas steam is a polyatomic vapour.
+        feedback: >-
+          Carnot's bound $1 - T_c/T_h$ is independent of the working substance; steam's shortfall here is due to finite-rate heat exchange and non-isothermal heating, not its molecular structure.
+        misconception: MC-carnot-depends-on-substance
+
+  # ---------------------------------------------------------------- OBJ-7.1-5: refrigerators & heat pumps
+  - id: Q-7.1-heat-pump-cop
+    type: numeric
+    level: basic
+    objectives: [OBJ-7.1-5]
+    prompt: >-
+      A heat pump warms a house at $295\,\mathrm{K}$ using outside air at $273\,\mathrm{K}$. Compute its maximum possible coefficient of performance $\mathrm{COP}_{\mathrm{pump}} = Q_h/W$.
+    answer: 13.41
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\mathrm{COP}_{\mathrm{pump}} = T_h/(T_h - T_c) = 295/22 = 13.41$. A value far above $1$ violates nothing: energy is being moved from cold to hot rather than created, and moving it costs less work than the thermal energy lifted.
+    wrongFeedback: >-
+      For a reversible heat pump, the desired output is the heat delivered to the warm house $Q_h$, giving $\mathrm{COP}_{\mathrm{pump}} = T_h/(T_h - T_c)$.
+    commonWrong:
+      - value: 12.41
+        feedback: >-
+          That is the refrigerator coefficient $\mathrm{COP}_{\mathrm{fridge}} = T_c/(T_h - T_c) = 273/22 = 12.41$. Because the work input $W$ also arrives as heat inside the warm house, $\mathrm{COP}_{\mathrm{pump}} = \mathrm{COP}_{\mathrm{fridge}} + 1 = 13.41$.
+
+  - id: Q-7.1-fridge-entropy
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-5]
+    prompt: >-
+      A refrigerator lowers the entropy of the food inside it. Does this violate the second law?
+    choices:
+      - text: >-
+          No — the entropy dumped into the warm kitchen exceeds the entropy removed from the cold interior, so total entropy increases.
+        correct: true
+        feedback: >-
+          Exactly. The second law constrains the total entropy of system plus surroundings, never one subsystem alone. Rejecting $Q_h = Q_c + W$ into the kitchen at $T_h$ raises the kitchen's entropy by $(Q_c + W)/T_h \ge Q_c/T_c$, with equality only for a reversible refrigerator.
+      - text: >-
+          Yes, but only slightly, and real refrigerators are allowed a small violation.
+        feedback: >-
+          The second law admits no violations, small or otherwise. Nothing needs excusing here: the universe's total entropy genuinely rises while the refrigerator runs.
+        misconception: MC-refrigerator-lowers-total-entropy
+      - text: >-
+          No, because entropy does not apply to objects as ordinary as food.
+        feedback: >-
+          Entropy is defined for any macroscopic matter in local equilibrium, food included. The resolution is not that the law fails to apply, but that the boundary was drawn too small — include the kitchen.
+      - text: >-
+          Yes, which is why refrigerators require a continuous supply of electricity to overcome the violation.
+        feedback: >-
+          Electricity is indeed required, but the conclusion is backwards: the work input is what makes the refrigerator **obey** the Clausius statement, because moving heat from cold to hot is forbidden only as a **sole** result.
+        misconception: MC-refrigerator-lowers-total-entropy
+
+  - id: Q-7.1-cop-above-one
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-5]
+    prompt: >-
+      A commercial heat pump operates at $\mathrm{COP}_{\mathrm{pump}} = 3.5$: for every $100\,\mathrm{J}$ of electrical work it consumes, it delivers $350\,\mathrm{J}$ of heat into a room. How is a value greater than $1$ consistent with energy conservation?
+    choices:
+      - text: >-
+          The machine does not create $350\,\mathrm{J}$ from $100\,\mathrm{J}$; it draws $250\,\mathrm{J}$ of existing thermal energy from the colder outdoors and adds the $100\,\mathrm{J}$ of work, so $Q_h = Q_c + W$ is conserved exactly.
+        correct: true
+        feedback: >-
+          Right. A coefficient of performance is not a conversion efficiency bounded by $1$: the heat pump acts like a thermal conveyor belt, spending $W$ to lift pre-existing heat $Q_c$ uphill into the room.
+      - text: >-
+          It is not consistent — any $\mathrm{COP} > 1$ creates energy out of nothing and must be impossible.
+        feedback: >-
+          No energy is created: $250\,\mathrm{J}$ leaves the cold outdoor air and $100\,\mathrm{J}$ enters as electricity, summing to the $350\,\mathrm{J}$ delivered to the room. Only conversion efficiency $W/Q_h$ is bounded by $1$.
+        misconception: MC-cop-below-one
+      - text: >-
+          It violates energy conservation locally, which is allowed because refrigerators are governed by the second law rather than the first.
+        feedback: >-
+          Every thermodynamic machine obeys both laws simultaneously. Energy conservation holds identically: $Q_h = Q_c + W = 250\,\mathrm{J} + 100\,\mathrm{J} = 350\,\mathrm{J}$.
+        misconception: MC-cop-below-one
+      - text: >-
+          It is consistent only because $\mathrm{COP}_{\mathrm{pump}}$ is less than $1$ on the Kelvin scale; $3.5$ comes from measuring temperatures in Celsius.
+        feedback: >-
+          In Kelvin, a reversible heat pump between $295\,\mathrm{K}$ and $273\,\mathrm{K}$ has $\mathrm{COP}_{\mathrm{pump}} = 295/22 = 13.41$, far above $1$. In fact, $\mathrm{COP}_{\mathrm{pump}} = T_h/(T_h - T_c)$ is **always** strictly greater than $1$.
+
+  - id: Q-7.1-open-fridge-kitchen
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-5]
+    prompt: >-
+      On a hot afternoon, someone leaves a plugged-in refrigerator's door wide open inside a thermally sealed kitchen. Over time, what happens to the kitchen's average temperature, and how are $\mathrm{COP}_{\mathrm{pump}}$ and $\mathrm{COP}_{\mathrm{fridge}}$ linked by the same bookkeeping?
+    choices:
+      - text: >-
+          The kitchen warms up, because the coils reject $Q_h = Q_c + W$ into the same room from which $Q_c$ is removed, adding net energy $+W$; that same identity gives $\mathrm{COP}_{\mathrm{pump}} = Q_h/W = Q_c/W + 1 = \mathrm{COP}_{\mathrm{fridge}} + 1$.
+        correct: true
+        feedback: >-
+          Right. Drawing the system boundary around the sealed kitchen, electrical work $W$ enters across the wall while no heat escapes, so the room's internal energy rises by $+W$ each cycle. The exact same first-law identity $Q_h = Q_c + W$ ensures $\mathrm{COP}_{\mathrm{pump}} = \mathrm{COP}_{\mathrm{fridge}} + 1$.
+      - text: >-
+          The kitchen cools down, because $\mathrm{COP}_{\mathrm{fridge}} > 1$ means more heat $Q_c$ is removed from the air than electrical work $W$ is supplied.
+        feedback: >-
+          Both the cold evaporator (absorbing $Q_c$) and the warm condenser coils (rejecting $Q_c + W$) sit inside the same sealed kitchen. The $Q_c$ terms cancel inside the room, leaving a net heating of $+W$.
+      - text: >-
+          The kitchen's average temperature stays constant, because the heat removed at the front equals the heat rejected at the back coils.
+        feedback: >-
+          The back coils do not reject $Q_c$; by the first law they reject $Q_h = Q_c + W$, which exceeds $Q_c$ by the electrical power drawn from the wall socket.
+      - text: >-
+          The kitchen warms up only because of compressor friction; a reversible Carnot refrigerator with its door open would keep the room's temperature constant.
+        feedback: >-
+          Even an ideal, frictionless Carnot refrigerator still requires positive work $W > 0$ to lift heat from cold to hot and therefore still dumps $Q_c + W$ into the room, warming it by $+W$.
+        misconception: MC-efficiency-is-engineering
+
+  # ---------------------------------------------------------------- OBJ-7.1-6: thermodynamic temperature scale
+  - id: Q-7.1-temp-scale
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-6]
+    prompt: >-
+      Why can the ratio of heats exchanged by a reversible engine be used to define an absolute temperature scale?
+    choices:
+      - text: >-
+          Because Carnot's theorem makes $Q_c/Q_h$ the same for every reversible engine between the same two reservoirs, whatever it is made of.
+        correct: true
+        feedback: >-
+          Exactly. A fundamental definition must not depend on the apparatus used to apply it, and this ratio provably does not. Fixing one reference point then fixes the whole scale without referring to any material — which is what absolute means here.
+      - text: >-
+          Because heat is easier to measure accurately than temperature.
+        feedback: >-
+          In practice it is the other way round, and a truly reversible engine takes infinitely long per cycle and cannot be built. The value of Kelvin's definition is conceptual: it defines what temperature is independently of any thermometer.
+      - text: >-
+          Because the ideal gas law already relates pressure and temperature linearly.
+        feedback: >-
+          That gives the ideal-gas scale, a useful empirical thermometer that still relies on a substance behaving ideally. The thermodynamic definition needs no substance at all (and then proves that the ideal-gas scale agrees with it).
+      - text: >-
+          Because entropy is defined as heat divided by temperature.
+        feedback: >-
+          This reverses the logical order. The reversible heat ratio comes first and defines $T$; entropy is then constructed from $\dbar Q_{\mathrm{rev}}/T$. Using entropy to define $T$ here would be circular.
+
+  - id: Q-7.1-unknown-reservoir-temp
+    type: numeric
+    level: basic
+    objectives: [OBJ-7.1-6]
+    prompt: >-
+      A reversible Carnot engine absorbs $600\,\mathrm{J}$ of heat from a reservoir at an unknown thermodynamic temperature $T_h$ and rejects $240\,\mathrm{J}$ of heat to a reference reservoir held at the triple point of water, $T_{\mathrm{ref}} = 273.16\,\mathrm{K}$. Compute $T_h$, in kelvin.
+    answer: 682.9
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      By the thermodynamic temperature definition, $T_h / T_{\mathrm{ref}} = Q_h / Q_c$, so $T_h = 273.16\,\mathrm{K} \times (600/240) = 682.9\,\mathrm{K}$.
+    wrongFeedback: >-
+      Use Kelvin's ratio $T_h / T_{\mathrm{ref}} = Q_h / Q_c$ with $Q_h = 600\,\mathrm{J}$, $Q_c = 240\,\mathrm{J}$, and $T_{\mathrm{ref}} = 273.16\,\mathrm{K}$.
+    commonWrong:
+      - value: 109.3
+        feedback: >-
+          You inverted the ratio ($273.16 \times 240/600 = 109.3\,\mathrm{K}$). The reservoir absorbing the larger heat $Q_h = 600\,\mathrm{J}$ must be hotter than $273.16\,\mathrm{K}$, giving $T_h = 273.16 \times 600/240 = 682.9\,\mathrm{K}$.
+      - value: 409.7
+        feedback: >-
+          You used the work ratio $W/Q_c = (600 - 240)/240 = 1.5$ instead of the heat ratio $Q_h/Q_c = 600/240 = 2.5$. Since $T_h/T_c = Q_h/Q_c$, we get $T_h = 682.9\,\mathrm{K}$.
+
+  - id: Q-7.1-stacked-carnot-factorisation
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-6]
+    prompt: >-
+      Two reversible engines are stacked in series using an intermediate reservoir at empirical temperature $t_2$: engine 1 absorbs $Q_3$ at $t_3$ and rejects $Q_2$ at $t_2$; engine 2 absorbs that exact $Q_2$ at $t_2$ and rejects $Q_1$ at $t_1$. Together they act as one reversible engine between $t_3$ and $t_1$, forcing the heat-ratio function to satisfy $f(t_3, t_1) = f(t_3, t_2)\,f(t_2, t_1)$. What does this factorisation prove?
+    choices:
+      - text: >-
+          Because $t_2$ does not appear on the left-hand side, it must cancel from the product, forcing $f(t_3, t_1) = \phi(t_3)/\phi(t_1)$ for a single-variable function $\phi(t)$ — defining the thermodynamic temperature $T = \phi(t)$ up to one multiplicative constant.
+        correct: true
+        feedback: >-
+          Right. Setting the cold reference $t_1 = t_0$ gives $f(t_3, t_2) = f(t_3, t_0)/f(t_2, t_0) = \phi(t_3)/\phi(t_2)$ (with $\phi(t) \propto f(t, t_0)$). Choosing the numerical value of $\phi$ at one reference state fixes the absolute scale everywhere.
+      - text: >-
+          That the efficiency of two stacked reversible engines equals the sum of their individual efficiencies, $\eta_{\mathrm{tot}} = \eta_1 + \eta_2$.
+        feedback: >-
+          The heat ratios multiply, which means $(1 - \eta_{\mathrm{tot}}) = (1 - \eta_1)(1 - \eta_2)$, so $\eta_{\mathrm{tot}} = \eta_1 + \eta_2 - \eta_1\eta_2$, strictly less than $\eta_1 + \eta_2$.
+      - text: >-
+          That the intermediate temperature $t_2$ must equal the arithmetic mean $\tfrac12(t_1 + t_3)$ for the combined engine to stay reversible.
+        feedback: >-
+          The factorisation holds for **every** intermediate temperature $t_2$ between $t_1$ and $t_3$; that freedom in $t_2$ is precisely what forces $t_2$ to cancel out.
+      - text: >-
+          That $f(t_3, t_1)$ depends only on the difference $t_3 - t_1$, so any linear scale such as Celsius works directly in $1 - T_c/T_h$.
+        feedback: >-
+          A function of differences $g(t_3 - t_1)$ satisfies $g(a + b) = g(a)g(b)$ only as an exponential, not as a ratio of Celsius readings. Shifting the zero point changes $T_c/T_h$; only a ratio of absolute temperatures $\phi(t_3)/\phi(t_1)$ works.
+        misconception: MC-celsius-in-carnot
+
+  # ---------------------------------------------------------------- OBJ-7.1-7: entropy production & lost work
+  - id: Q-7.1-heat-leak-sgen
+    type: numeric
+    level: basic
+    objectives: [OBJ-7.1-7]
+    prompt: >-
+      $1000\,\mathrm{J}$ of heat conducts through a metal bar from a reservoir at $800\,\mathrm{K}$ to a reservoir at $400\,\mathrm{K}$. The bar ends in the same state it began. How much entropy $S_{\mathrm{gen}}$ is produced, in $\mathrm{J/K}$?
+    answer: 1.25
+    unit: J/K
+    tolerance: 0.02
+    correctFeedback: >-
+      $S_{\mathrm{gen}} = 1000/400 - 1000/800 = 2.50 - 1.25 = 1.25\,\mathrm{J/K}$. The cold reservoir gains more entropy than the hot reservoir loses because the same heat is divided by a smaller temperature. Multiplying by $T_c$ gives the lost work $400 \times 1.25 = 500\,\mathrm{J}$ — exactly what a Carnot engine across the same gap would have delivered.
+    wrongFeedback: >-
+      Add the entropy changes of both reservoirs: $\Delta S_h = -Q/T_h$ and $\Delta S_c = +Q/T_c$, so $S_{\mathrm{gen}} = Q/T_c - Q/T_h$.
+    commonWrong:
+      - value: -1.25
+        feedback: >-
+          You swapped the signs. The hot reservoir loses $1.25\,\mathrm{J/K}$ while the cold reservoir gains $2.50\,\mathrm{J/K}$, so entropy produced is positive: $S_{\mathrm{gen}} = +1.25\,\mathrm{J/K}$.
+
+  - id: Q-7.1-endoreversible-lost-work
+    type: numeric
+    level: mid
+    objectives: [OBJ-7.1-7]
+    prompt: >-
+      An endoreversible engine runs between outer reservoirs at $T_h = 600\,\mathrm{K}$ and $T_c = 300\,\mathrm{K}$, but imperfect heat exchangers leave its gas at $560\,\mathrm{K}$ while absorbing $Q_h = 1000\,\mathrm{J}$ and at $340\,\mathrm{K}$ while rejecting heat. Every stroke of the gas is internally reversible. Compute the lost work $W_{\mathrm{lost}} = W_{\mathrm{C}} - W$ per cycle, in joules.
+    answer: 107.1
+    unit: J
+    tolerance: 0.02
+    correctFeedback: >-
+      The gas achieves $\eta = 1 - 340/560 = 0.3929$, delivering $W = 392.9\,\mathrm{J}$ against the Carnot bound $W_{\mathrm{C}} = 500\,\mathrm{J}$, so $W_{\mathrm{lost}} = 500 - 392.9 = 107.1\,\mathrm{J}$. Equivalently, the entropy produced across the two temperature gaps is $S_{\mathrm{gen}} = 607.1/300 - 1000/600 = 0.357\,\mathrm{J/K}$, and $T_c S_{\mathrm{gen}} = 300 \times 0.357 = 107.1\,\mathrm{J}$.
+    wrongFeedback: >-
+      Compare the Carnot work $W_{\mathrm{C}} = Q_h(1 - T_c/T_h)$ with the actual work $W = Q_h(1 - 340/560)$, or compute $T_c S_{\mathrm{gen}} = T_c(Q_c/T_c - Q_h/T_h)$.
+    commonWrong:
+      - value: 392.9
+        feedback: >-
+          That is the actual work output $W = 1000(1 - 340/560) = 392.9\,\mathrm{J}$. Subtract it from the Carnot work $W_{\mathrm{C}} = 500\,\mathrm{J}$ to get $W_{\mathrm{lost}} = 107.1\,\mathrm{J}$.
+      - value: 0.357
+        feedback: >-
+          That is the entropy produced per cycle, $S_{\mathrm{gen}} = 0.357\,\mathrm{J/K}$. Multiply by $T_c = 300\,\mathrm{K}$ (Gouy–Stodola) to get the lost work $W_{\mathrm{lost}} = 107.1\,\mathrm{J}$.
+      - value: 500
+        feedback: >-
+          That is the full Carnot work $W_{\mathrm{C}} = 500\,\mathrm{J}$ between $600\,\mathrm{K}$ and $300\,\mathrm{K}$, not the shortfall caused by the $40\,\mathrm{K}$ heat-exchanger gaps.
+
+  - id: Q-7.1-gouy-stodola-scaling
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-7]
+    prompt: >-
+      An endoreversible engine absorbs a fixed heat $Q_h$ per cycle between reservoirs at $T_h$ and $T_c$ across small heat-exchanger temperature drops $\Delta T_h$ and $\Delta T_c$. How are the lost work $W_{\mathrm{lost}}$ and entropy produced $S_{\mathrm{gen}}$ related, and what happens to both if those small temperature drops are halved?
+    choices:
+      - text: >-
+          $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$, and for small gaps $S_{\mathrm{gen}}$ scales linearly with $\Delta T$, so halving both temperature drops cuts $S_{\mathrm{gen}}$ and $W_{\mathrm{lost}}$ approximately in half.
+        correct: true
+        feedback: >-
+          Right. For any two-reservoir cycle, the Gouy–Stodola theorem gives $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$ (with the cold reservoir temperature $T_c$), and expanding $1/(T - \Delta T) - 1/T \approx \Delta T/T^2$ shows $S_{\mathrm{gen}}$ is linear in small gaps $\Delta T$ at fixed $Q_h$.
+      - text: >-
+          $W_{\mathrm{lost}} = T_h S_{\mathrm{gen}}$, and $S_{\mathrm{gen}}$ scales linearly with $\Delta T$.
+        feedback: >-
+          The proportionality constant in Gouy–Stodola is the **cold** reservoir temperature $T_c$, not $T_h$: the lost work is the extra heat forced into the sink at $T_c$.
+      - text: >-
+          $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$, and $S_{\mathrm{gen}}$ scales as $(\Delta T)^2$, so halving both small gaps cuts lost work by a factor of four.
+        feedback: >-
+          For a fixed heat $Q$ crossing a small gap $\Delta T$, $Q[1/(T - \Delta T) - 1/T] \approx Q\,\Delta T/T^2$ is first-order (linear) in $\Delta T$, not quadratic.
+      - text: >-
+          $W_{\mathrm{lost}} = 0$ as long as every stroke of the gas is carried out infinitely slowly, because slow strokes produce no entropy.
+        feedback: >-
+          Running the gas infinitely slowly makes the cycle internally reversible, not totally reversible: heat still crosses finite gaps $\Delta T_h$ and $\Delta T_c$, generating $S_{\mathrm{gen}} > 0$ and losing $W_{\mathrm{lost}} = T_c S_{\mathrm{gen}}$.
+        misconception: MC-slow-means-reversible
+
+  # ---------------------------------------------------------------- OBJ-7.1-8: sources of irreversibility
+  - id: Q-7.1-slow-reversible
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-8]
+    prompt: >-
+      Each of these processes is carried out extremely slowly. Which one can be made reversible?
+    choices:
+      - text: >-
+          A gas compressed by a frictionless piston while in contact with a reservoir at the gas's own temperature.
+        correct: true
+        feedback: >-
+          Right. It is quasistatic, frictionless, and transfers heat across no temperature difference, so every condition for reversibility holds: run it backwards and both gas and reservoir return to their exact starting states.
+      - text: >-
+          A block pushed very slowly across a rough table, its friction heating the table.
+        feedback: >-
+          Slowness does not remove kinetic friction. However gently the block moves, the work spent against friction ends up as heat in the table, and recovering it as work with no other change would violate the Kelvin statement.
+        misconception: MC-slow-means-reversible
+      - text: >-
+          Heat leaking very slowly through a thick wall from a room at $300\,\mathrm{K}$ to outside air at $270\,\mathrm{K}$.
+        feedback: >-
+          The leak is slow, but the heat still crosses a $30\,\mathrm{K}$ gap, and slowness does not shrink the gap. Sending that heat back from $270\,\mathrm{K}$ to $300\,\mathrm{K}$ with nothing else changed is exactly what the Clausius statement forbids.
+        misconception: MC-slow-means-reversible
+      - text: >-
+          A gas leaking very slowly through a pinhole into an evacuated chamber.
+        feedback: >-
+          This is an unrestrained expansion done gradually: nothing pushes back on the gas, no work is extracted, and the gas's entropy rises by $N\kB\ln(V_f/V_i)$ with no heat received. Slowing the leak changes none of that.
+        misconception: MC-slow-means-reversible
+
+  - id: Q-7.1-irreversibility-sources
+    type: multi
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-8]
+    prompt: >-
+      Select **all** processes below that are **irreversible** — meaning undoing them while leaving no other change anywhere in the universe would violate the Kelvin or Clausius statement.
+    choices:
+      - text: >-
+          Heat flowing from a $400\,\mathrm{K}$ copper block into a $300\,\mathrm{K}$ water bath.
+        correct: true
+        feedback: >-
+          Heat transfer across a finite temperature difference is irreversible: sending that heat back from $300\,\mathrm{K}$ to $400\,\mathrm{K}$ as a sole result would violate the Clausius statement.
+      - text: >-
+          A sliding block brought to rest by kinetic friction, warming the floor.
+        correct: true
+        feedback: >-
+          Friction dissipates mechanical energy into heat: reversing it without trace would turn heat from a single reservoir completely into mechanical energy, violating the Kelvin statement.
+      - text: >-
+          An ideal gas expanding freely into an evacuated chamber after a partition bursts.
+        correct: true
+        feedback: >-
+          Unrestrained expansion is irreversible: recompressing the gas to its original volume requires work and dumps heat into a reservoir, so undoing it without trace would violate the Kelvin statement.
+      - text: >-
+          Helium and argon at the same temperature and pressure diffusing into each other after a divider is removed.
+        correct: true
+        feedback: >-
+          Spontaneous mixing of distinct gases increases entropy and is irreversible: separating them without work or heat rejection would allow a single-reservoir engine using semi-permeable membranes, violating the Kelvin statement.
+      - text: >-
+          An ideal gas compressed quasistatically and without friction inside a thermally insulated cylinder.
+        feedback: >-
+          A quasistatic, frictionless adiabatic compression involves no friction, no finite temperature drop, no free expansion, and no mixing; expanding back along the same adiabat restores both gas and surroundings completely.
+
+  - id: Q-7.1-no-colder-adiabat
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-8]
+    prompt: >-
+      An ideal gas starts at $(V_1, T_1)$ in a thermally insulated cylinder ($Q = 0$) and expands to volume $V_2 > V_1$. A quasistatic, frictionless adiabat reaches final temperature $T_{\mathrm{rev}} = T_1(V_1/V_2)^{\gamma - 1}$. Could any irreversible adiabatic process (such as a sudden drop in external load or expansion with piston friction) end at the same volume $V_2$ with a temperature **lower** than $T_{\mathrm{rev}}$?
+    choices:
+      - text: >-
+          No: if an adiabatic route ended at $T_2 < T_{\mathrm{rev}}$, reversible adiabatic compression back to $V_1$ would end below $T_1$, and heating from one reservoir back to $T_1$ would close a cycle turning heat from a single reservoir entirely into net work — violating the Kelvin statement.
+        correct: true
+        feedback: >-
+          Right. Because $Q = 0$, ending colder than $T_{\mathrm{rev}}$ would mean extracting more work than the reversible adiabat; closing the loop via reversible compression and single-reservoir heating would deliver net work equal to the single reservoir's heat, violating Kelvin (equivalently, $\Delta S = C_V\ln(T_2/T_{\mathrm{rev}}) < 0$ for an isolated system).
+      - text: >-
+          Yes: an abrupt expansion against a low external pressure does less work, which leaves the gas colder than $T_{\mathrm{rev}}$.
+        feedback: >-
+          With $Q = 0$, the first law gives $\Delta U = -W_{\mathrm{out}}$. Doing **less** work out leaves **more** internal energy in the gas, so an irreversible adiabatic expansion always ends **warmer** ($T_2 > T_{\mathrm{rev}}$) — in the extreme of free expansion, $W_{\mathrm{out}} = 0$ and $T_2 = T_1 > T_{\mathrm{rev}}$.
+      - text: >-
+          Yes, provided the piston moves very slowly while kinetic friction acts.
+        feedback: >-
+          Friction dissipates mechanical work into thermal energy inside the gas, raising the final temperature above $T_{\mathrm{rev}}$ regardless of how slowly the piston moves.
+        misconception: MC-slow-means-reversible
+      - text: >-
+          No, because every adiabatic process obeys $T V^{\gamma - 1} = \mathrm{const}$, whether reversible or irreversible.
+        feedback: >-
+          The relation $T V^{\gamma - 1} = \mathrm{const}$ holds only for **quasistatic, reversible** adiabats. Irreversible adiabatic expansions do not follow it — they end strictly warmer than $T_{\mathrm{rev}}$, never colder.
+
+  # ---------------------------------------------------------------- OBJ-7.1-9: Clausius inequality & entropy
+  - id: Q-7.1-ideal-gas-ds
+    type: numeric
+    level: basic
+    objectives: [OBJ-7.1-9]
+    prompt: >-
+      $1.0 \times 10^{23}$ particles of an ideal gas double their volume at a constant temperature of $300\,\mathrm{K}$. Take $\kB = 1.381 \times 10^{-23}\,\mathrm{J/K}$. What is the gas's entropy change $\Delta S$, in $\mathrm{J/K}$?
+    answer: 0.957
+    unit: J/K
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Delta S = N\kB\ln 2 = (1.0 \times 10^{23})(1.381 \times 10^{-23})(0.6931) = 0.957\,\mathrm{J/K}$. Temperature cancels because the reversible heat $N\kB T\ln 2$ is divided by $T$; the result is identical even if the gas doubles its volume by free expansion with $Q = 0$, because $S$ is a state function.
+    wrongFeedback: >-
+      For an isothermal volume change of an ideal gas, $\Delta S = Q_{\mathrm{rev}}/T = N\kB\ln(V_2/V_1)$.
+    commonWrong:
+      - value: 1.381
+        feedback: >-
+          You computed $N\kB = 1.381\,\mathrm{J/K}$ without multiplying by $\ln(V_2/V_1) = \ln 2 \approx 0.6931$.
+      - value: 287.2
+        feedback: >-
+          That is the reversible isothermal heat $Q = N\kB T\ln 2 \approx 287\,\mathrm{J}$. Divide by $T = 300\,\mathrm{K}$ to get $\Delta S = 0.957\,\mathrm{J/K}$.
+
+  - id: Q-7.1-coffee-entropy
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-9]
+    prompt: >-
+      A cup of hot coffee cools on a desk until it reaches room temperature, and its entropy decreases. Which statement is correct?
+    choices:
+      - text: >-
+          The room's entropy rises by more than the coffee's falls, so the total entropy increases.
+        correct: true
+        feedback: >-
+          Right. The room receives the coffee's heat at the lower temperature $T_{\mathrm{room}}$, so the same heat brings it more entropy than the coffee lost while cooling from $T_{\mathrm{start}}$ to $T_{\mathrm{room}}$. The second law constrains the total; any part may lose entropy as long as the rest gains more.
+      - text: >-
+          The second law is violated, but only briefly, until the coffee reaches room temperature.
+        feedback: >-
+          The second law admits no temporary violations. At every instant of cooling, the room gains more entropy than the coffee loses, so total entropy rises monotonically.
+      - text: >-
+          The coffee's entropy cannot really decrease; it only appears to, because heat is leaving it.
+        feedback: >-
+          It genuinely decreases: for a cup of heat capacity $C$ cooling from $T_1$ to $T_2 < T_1$, $\Delta S_{\mathrm{coffee}} = C\ln(T_2/T_1) < 0$. The second law never requires every subsystem to gain entropy.
+      - text: >-
+          The total entropy is unchanged, because the heat the coffee loses equals the heat the room gains.
+        feedback: >-
+          Equal heats do not mean equal entropies. Entropy change is heat divided by temperature, and the room receives the heat at a lower temperature than the coffee gave it up, so $\Delta S_{\mathrm{room}} > |\Delta S_{\mathrm{coffee}}|$.
+
+  - id: Q-7.1-clausius-res-vs-gas-t
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-9]
+    prompt: >-
+      In the Clausius inequality $\oint \dbar Q / T_{\mathrm{res}} \le 0$, why is it essential that the denominator be the **reservoir** temperature $T_{\mathrm{res}}$ rather than the working gas's own temperature $T_{\mathrm{gas}}$?
+    choices:
+      - text: >-
+          For an endoreversible cycle whose gas runs quasistatically across finite heat-exchanger gaps, $\oint \dbar Q / T_{\mathrm{gas}} = 0$ identically; only dividing by $T_{\mathrm{res}}$ captures the entropy generated across the temperature gaps and makes the loop integral strictly negative.
+        correct: true
+        feedback: >-
+          Right. Because every stroke of the gas is quasistatic, $\dbar Q/T_{\mathrm{gas}} = \mathrm{d}S_{\mathrm{gas}}$ is an exact differential whose closed-loop integral vanishes. The entire irreversibility — and the strict inequality $\oint \dbar Q/T_{\mathrm{res}} = -S_{\mathrm{gen}} < 0$ — lives in the difference between $T_{\mathrm{res}}$ and $T_{\mathrm{gas}}$.
+      - text: >-
+          Because $T_{\mathrm{gas}}$ is never well defined during any thermodynamic cycle, whereas $T_{\mathrm{res}}$ is always defined.
+        feedback: >-
+          In an endoreversible cycle every stroke of the gas is quasistatic, so $T_{\mathrm{gas}}$ is well defined at every instant — yet $\oint \dbar Q/T_{\mathrm{gas}}$ still gives $0$ and misses the irreversibility at the boundary.
+      - text: >-
+          Because using $T_{\mathrm{gas}}$ gives a strictly positive loop integral, whereas using $T_{\mathrm{res}}$ forces it to zero.
+        feedback: >-
+          Both signs are backwards: for an internally reversible gas $\oint \dbar Q/T_{\mathrm{gas}} = 0$, while $\oint \dbar Q/T_{\mathrm{res}} = -S_{\mathrm{gen}} \le 0$.
+      - text: >-
+          Either temperature gives the exact same loop integral as long as the cycle is performed slowly enough.
+        feedback: >-
+          Running the cycle slowly keeps the gas in internal equilibrium, but it does not eliminate a finite temperature difference between gas and reservoir, so the two integrals still differ by $S_{\mathrm{gen}} > 0$.
+        misconception: MC-slow-means-reversible
+
+  - id: Q-7.1-free-expansion-and-cooling-ds
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-7.1-9]
+    prompt: >-
+      Select **all** correct statements about the state function $S$ and computing entropy changes $\Delta S = \int_{\mathrm{rev}} \dbar Q / T$.
+    choices:
+      - text: >-
+          When $N$ particles of an ideal gas double their volume by adiabatic free expansion into a vacuum ($Q = 0$), the gas's entropy still increases by $\Delta S = N\kB\ln 2$, found by integrating $\dbar Q_{\mathrm{rev}}/T$ along a reversible isotherm between the same endpoints.
+        correct: true
+        feedback: >-
+          Right. Entropy is a state function, so $\Delta S$ depends only on the initial and final equilibrium states, never on whether the actual process absorbed heat.
+      - text: >-
+          When a solid of constant heat capacity $C$ cools from $T_1$ to $T_2 < T_1$, its entropy change is $\Delta S = C\ln(T_2/T_1) < 0$, whether it cooled reversibly or by direct contact with a cold room.
+        correct: true
+        feedback: >-
+          Right. Replacing the actual cooling by a sequence of reversible infinitesimal steps $\dbar Q_{\mathrm{rev}} = C\,\mathrm{d}T$ gives $\Delta S = \int_{T_1}^{T_2} (C/T)\,\mathrm{d}T = C\ln(T_2/T_1)$.
+      - text: >-
+          Because $\oint \dbar Q_{\mathrm{rev}}/T = 0$ on every reversible cycle, $\int_A^B \dbar Q_{\mathrm{rev}}/T$ is the same along all reversible paths from $A$ to $B$, proving that $S$ is a state function.
+        correct: true
+        feedback: >-
+          Right. Two reversible paths from $A$ to $B$ can be joined (running one forward and the other backward) into a closed reversible loop whose Clausius integral is zero, so the two path integrals are equal.
+      - text: >-
+          During an adiabatic free expansion ($Q = 0$), the ideal gas's entropy change is $\Delta S = 0$ because no heat enters or leaves the gas.
+        feedback: >-
+          $\Delta S = \int \dbar Q/T$ applies only to a **reversible** path between the endpoints. Free expansion is irreversible; $Q = 0$ does not imply $\Delta S = 0$ (in fact $\Delta S = N\kB\ln 2 > 0$).
+      - text: >-
+          When a body of constant heat capacity $C$ cools from $T_1$ to $T_2$, its entropy change is $C(T_2 - T_1)/T_1$ because all of its heat leaves at its starting temperature $T_1$.
+        feedback: >-
+          Unlike a reservoir, a finite body's temperature drops continuously as it loses heat, so you must integrate $C\,\mathrm{d}T/T$ rather than divide by $T_1$, giving $C\ln(T_2/T_1)$.
