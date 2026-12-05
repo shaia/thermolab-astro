@@ -380,7 +380,68 @@ export const chapters: Chapter[] = [
   planned(11, 'statistical', 'Statistical ensembles', 'צברים סטטיסטיים'),
   planned(12, 'statistical', 'Partition functions', 'פונקציות החלוקה'),
   planned(13, 'advanced', 'Chemical potential', 'פוטנציאל כימי'),
-  planned(14, 'advanced', 'Phase coexistence', 'דו-קיום פאזות'),
+  {
+    n: 14,
+    part: 'advanced',
+    title: { en: 'Phase coexistence', he: 'דו-קיום פאזות' },
+    lessons: [
+      {
+        id: '14.1',
+        title: { en: 'Who decides where the flat line goes? Phase coexistence', he: 'מי קובע היכן עובר הקו האופקי? דו-קיום פאזות' },
+        objectives: [
+          {
+            id: 'OBJ-14.1-1',
+            text: {
+              en: 'Identify the segment of a sub-critical van der Waals isotherm where (∂P/∂v)_T > 0, explain why mechanical stability forbids it, and locate the spinodal points where (∂P/∂v)_T changes sign.',
+              he: `לזהות את הקטע באיזותרמת ואן דר ואלס תת-קריטית שבו ${f('(∂P/∂v)_T > 0')}, להסביר מדוע יציבות מכנית פוסלת אותו, ולאתר את נקודות הספינודל שבהן ${f('(∂P/∂v)_T')} משנה סימן.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-2',
+            text: {
+              en: 'State the coexistence conditions — equal T, equal P, and equal μ between the two phases — and derive the Maxwell equal-area construction as a theorem by integrating dμ = v dP along the isotherm.',
+              he: `לנסח את תנאי הדו-קיום — שוויון ${f('T')}, שוויון ${f('P')} ושוויון ${f('μ')} בין שתי הפאזות — ולגזור את בניית שוויון השטחים של מקסוול כמשפט על ידי אינטגרציה של ${f('dμ = v dP')} לאורך האיזותרמה.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-3',
+            text: {
+              en: 'Compute (P_sat, v_liq, v_gas) at a given T for a van der Waals fluid and apply the lever rule x_gas = (v − v_liq)/(v_gas − v_liq) to find the phase fractions of a mixed state.',
+              he: `לחשב את ${f('(P_sat, v_liq, v_gas)')} בטמפרטורה נתונה עבור זורם ואן דר ואלס, וליישם את כלל המנוף ${f('x_gas = (v − v_liq)/(v_gas − v_liq)')} למציאת שברי הפאזות של מצב מעורב.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-4',
+            text: {
+              en: 'Derive the Clausius–Clapeyron equation dP_sat/dT = L/(T (v_gas − v_liq)) from μ equality along the coexistence curve, and predict how the boiling point shifts with ambient pressure.',
+              he: `לגזור את משוואת קלאוזיוס–קלפרון ${f('dP_sat/dT = L/(T (v_gas − v_liq))')} משוויון ${f('μ')} לאורך עקומת הדו-קיום, ולחזות כיצד נקודת הרתיחה מוסטת עם הלחץ הסביבתי.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-5',
+            text: {
+              en: 'Compute the latent heat L = T (s_gas − s_liq) from the van der Waals model, and extract the latent heat of water from published P_sat(T) data by a Clausius–Clapeyron fit with its assumptions and residuals audited.',
+              he: `לחשב את החום הכמוס ${f('L = T (s_gas − s_liq)')} מתוך מודל ואן דר ואלס, ולחלץ את החום הכמוס של מים מנתוני ${f('P_sat(T)')} שפורסמו בהתאמת קלאוזיוס–קלפרון תוך בחינת הנחותיה ושאריותיה.`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-6',
+            text: {
+              en: 'State the Gibbs phase rule F = C − P + 2, derive it by counting μ-equality constraints, and read F off each feature of a one-component phase diagram (area, curve, triple point, critical point).',
+              he: `לנסח את כלל הפאזות של גיבס ${f('F = C − P + 2')}, לגזור אותו מספירת אילוצי שוויון ${f('μ')}, ולקרוא את ${f('F')} מכל מאפיין בדיאגרמת פאזות חד-רכיבית (שטח, עקומה, נקודה משולשת, נקודה קריטית).`,
+            },
+          },
+          {
+            id: 'OBJ-14.1-7',
+            text: {
+              en: 'Distinguish the binodal from the spinodal, explain why superheated and supercooled states between them are metastable and nucleation-limited, and state what the mean-field van der Waals model can and cannot predict.',
+              he: 'להבחין בין הבינודל לספינודל, להסביר מדוע מצבים מחוממי-יתר ומקוררי-יתר שביניהם הם מטא-יציבים ומוגבלי גרעון, ולנסח מה מודל השדה הממוצע של ואן דר ואלס יכול ואינו יכול לחזות.',
+            },
+          },
+        ],
+      },
+    ],
+  },
   {
     n: 15,
     part: 'advanced',

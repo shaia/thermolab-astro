@@ -1,0 +1,147 @@
+# Misconceptions lesson 14.1 is built to catch. MC-boiling-fixed-temperature,
+# MC-boiling-heat-raises-t, and MC-critical-point-runs-out are ThermoLab's register entries for
+# module 14 (assessment/misconceptions.yml). MC-maxwell-drawing-rule, MC-lever-volume-fraction,
+# and MC-negative-pressure-impossible capture the three other core traps targeted in the module's
+# derivations and quiz.
+- id: MC-boiling-fixed-temperature
+  title:
+    en: Water boils at 100 °C regardless of pressure
+    he: מים רותחים ב-⁦100 °C⁩ ללא תלות בלחץ
+  belief:
+    en: Boiling at exactly 100 °C is an intrinsic property of water molecules, independent of the ambient pressure.
+    he: רתיחה בדיוק ב-⁦100 °C⁩ היא תכונה פנימית של מולקולת המים, ללא תלות בלחץ הסביבתי.
+  truth:
+    en: >-
+      A liquid boils at the temperature where its saturation pressure P_sat(T) matches the external
+      pressure pressing on it. Because dP_sat/dT = L/(T Δv) > 0, lower ambient pressure lowers the
+      boiling point (about 90 °C at 0.7 atm and 71 °C atop Everest), while higher pressure raises
+      it (about 121 °C at 2 atm in a pressure cooker).
+    he: >-
+      נוזל רותח בטמפרטורה שבה לחץ הרוויה שלו ⁦P_sat(T)⁩ משתווה ללחץ החיצוני המופעל עליו. מאחר שמתקיים
+      ⁦dP_sat/dT = L/(T Δv) > 0⁩, לחץ סביבתי נמוך יותר מוריד את נקודת הרתיחה (כ-⁦90 °C⁩ ב-⁦0.7 atm⁩
+      וכ-⁦71 °C⁩ בפסגת האוורסט), בעוד לחץ גבוה יותר מעלה אותה (כ-⁦121 °C⁩ ב-⁦2 atm⁩ בסיר לחץ).
+  remedy:
+    lesson: '14.1'
+    anchor: clausius-clapeyron
+    label:
+      en: Boiling follows the P_sat(T) curve
+      he: הרתיחה עוקבת אחר עקומת ⁦P_sat(T)⁩
+
+- id: MC-boiling-heat-raises-t
+  title:
+    en: Heating a boiling liquid keeps raising its temperature
+    he: חימום נוזל רותח ממשיך להעלות את הטמפרטורה שלו
+  belief:
+    en: Turning up the burner under a boiling kettle makes the water hotter than its boiling point.
+    he: הגברת הלהבה מתחת לקומקום רותח מחממת את המים מעבר לנקודת הרתיחה שלהם.
+  truth:
+    en: >-
+      At fixed ambient pressure, liquid and vapour can coexist only at one temperature (F = 1 − 2 + 2 = 1,
+      so fixing P pins T). Extra heat poured into a boiling kettle goes into the latent heat
+      L = T(s_gas − s_liq) needed to convert liquid into vapour at fixed T; only the rate of
+      boiling rises until the liquid is gone.
+    he: >-
+      בלחץ סביבתי קבוע, נוזל ואדים יכולים להתקיים יחד בטמפרטורה אחת בלבד (⁦F = 1 − 2 + 2 = 1⁩, כך
+      שקיבוע ⁦P⁩ מקבע את ⁦T⁩). חום נוסף המוזרם לקומקום רותח מושקע בחום הכמוס ⁦L = T(s_gas − s_liq)⁩
+      הדרוש להמרת נוזל לאדים ב-⁦T⁩ קבועה; רק קצב הרתיחה עולה עד שכל הנוזל מתאדה.
+  remedy:
+    lesson: '14.1'
+    anchor: latent-heat-section
+    label:
+      en: Where the heat goes during boiling
+      he: לאן הולך החום בזמן הרתיחה
+
+- id: MC-critical-point-runs-out
+  title:
+    en: The critical point is where the liquid runs out
+    he: הנקודה הקריטית היא המקום שבו הנוזל נגמר
+  belief:
+    en: Heating a sealed half-full container past T_c boils away the last drop of liquid (or condenses all the vapour).
+    he: חימום מכל אטום חצי-מלא מעבר ל-⁦T_c⁩ מאדה את טיפת הנוזל האחרונה (או מעבה את כל האדים).
+  truth:
+    en: >-
+      Nothing boils away and nothing runs out at the critical point. Along the coexistence curve,
+      liquid density drops and vapour density rises until v_liq = v_gas = v_c and L = 0 at T_c: the
+      meniscus fades away and the distinction between liquid and gas ends, allowing a continuous
+      detour around (T_c, P_c) from gas to liquid with no phase boundary crossed.
+    he: >-
+      שום דבר אינו רותח עד תום ושום דבר אינו נגמר בנקודה הקריטית. לאורך עקומת הדו-קיום צפיפות הנוזל
+      יורדת וצפיפות האדים עולה עד ש-⁦v_liq = v_gas = v_c⁩ ו-⁦L = 0⁩ ב-⁦T_c⁩: המניסקוס דוהה ונעלם
+      וההבחנה בין נוזל לגז נעלמת, מה שמאפשר מסלול רציף סביב ⁦(T_c, P_c)⁩ מגז לנוזל בלי לחצות גבול פאזה.
+  remedy:
+    lesson: '14.1'
+    anchor: around-critical
+    label:
+      en: Walk around the critical point without boiling
+      he: עקפו את הנקודה הקריטית בלי לרתוח
+
+- id: MC-maxwell-drawing-rule
+  title:
+    en: Maxwell equal areas is just a graphical drawing convention
+    he: שוויון השטחים של מקסוול הוא רק כלל שרטוט גרפי
+  belief:
+    en: The flat coexistence line is placed so the two shaded lobes look equal purely as an aesthetic convention.
+    he: הקו האופקי של הדו-קיום ממוקם כך ששתי האונות המוצללות שוות שטח רק כמוסכמה גרפית נוחה.
+  truth:
+    en: >-
+      Equal areas is a thermodynamic theorem, not a drawing rule. Two coexisting phases must share
+      chemical potential μ_liq = μ_gas; integrating Gibbs–Duhem dμ = v dP along the isotherm from
+      v_liq to v_gas and integrating by parts yields ∫ P dv = P_sat (v_gas − v_liq) identically.
+    he: >-
+      שוויון השטחים הוא משפט תרמודינמי, לא כלל שרטוט. שתי פאזות בדו-קיום חייבות לחלוק פוטנציאל כימי
+      שווה ⁦μ_liq = μ_gas⁩; אינטגרציה של יחס גיבס–דוהם ⁦dμ = v dP⁩ לאורך האיזותרמה מ-⁦v_liq⁩ אל
+      ⁦v_gas⁩ ואינטגרציה בחלקים מניבות זהותית ⁦∫ P dv = P_sat (v_gas − v_liq)⁩.
+  remedy:
+    lesson: '14.1'
+    anchor: maxwell-theorem
+    label:
+      en: Equal areas derived from equal μ
+      he: שוויון שטחים נגזר משוויון ⁦μ⁩
+
+- id: MC-lever-volume-fraction
+  title:
+    en: Halfway along the flat line means half the cylinder's volume is liquid
+    he: באמצע הקו האופקי חצי מנפח הגליל הוא נוזל
+  belief:
+    en: When x_liq = x_gas = 1/2 from the lever rule, liquid and vapour fill equal halves of the container's volume.
+    he: כאשר כלל המנוף נותן ⁦x_liq = x_gas = 1/2⁩, הנוזל והאדים ממלאים חצאים שווים מנפח המכל.
+  truth:
+    en: >-
+      The lever rule gives particle (or mole) fractions x_liq and x_gas, not volume fractions.
+      Because a liquid's volume per particle v_liq is much smaller than v_gas, half the molecules as
+      liquid occupy only the fraction x_liq v_liq / v — a thin liquid layer beneath a cylinder
+      mostly filled with vapour.
+    he: >-
+      כלל המנוף נותן שברי חלקיקים (או שברים מוליים) ⁦x_liq⁩ ו-⁦x_gas⁩, לא שברי נפח. משום שהנפח
+      לחלקיק של נוזל ⁦v_liq⁩ קטן בהרבה מ-⁦v_gas⁩, מחצית המולקולות בצורת נוזל תופסות רק חלק נפח
+      ⁦x_liq v_liq / v⁩ — שכבת נוזל דקה מתחת לגליל מלא ברובו אדים.
+  remedy:
+    lesson: '14.1'
+    anchor: lever-rule-step
+    label:
+      en: Particle fractions versus volume fractions
+      he: שברי חלקיקים מול שברי נפח
+
+- id: MC-negative-pressure-impossible
+  title:
+    en: Negative pressure is what makes the van der Waals loop forbidden
+    he: לחץ שלילי הוא מה שאוסר על הלולאה של ואן דר ואלס
+  belief:
+    en: Only the portion of a sub-critical isotherm dipping below P = 0 is unphysical because liquids cannot have negative pressure.
+    he: רק החלק של האיזותרמה התת-קריטית היורד מתחת ל-⁦P = 0⁩ אינו פיזיקלי משום שלחץ של נוזל אינו יכול להיות שלילי.
+  truth:
+    en: >-
+      A stretched liquid under tension (P < 0) is a real metastable state observed in tree sap and
+      capillaries. What mechanical stability forbids is a positive slope (∂P/∂v)_T > 0 (negative
+      compressibility) between the two spinodal points — regardless of whether P is positive or
+      negative there.
+    he: >-
+      נוזל הנתון תחת מתיחות (⁦P < 0⁩) הוא מצב מטא-יציב ממשי הנצפה במוהל עצים ובצינוריות נימיות. מה
+      שהיציבות המכנית אוסרת הוא שיפוע חיובי ⁦(∂P/∂v)_T > 0⁩ (דחיסות שלילית) בין שתי נקודות
+      הספינודל — ללא תלות בשאלה אם הלחץ ⁦P⁩ חיובי או שלילי שם.
+  remedy:
+    lesson: '14.1'
+    anchor: spinodal-stability
+    label:
+      en: Stability forbids positive slope, not negative pressure
+      he: היציבות אוסרת שיפוע חיובי, לא לחץ שלילי

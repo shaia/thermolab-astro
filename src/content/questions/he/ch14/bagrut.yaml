@@ -1,0 +1,464 @@
+# שאלות החזרה של מודול 14 (ברמת בחינה, 25 נקודות כל אחת, 3 סעיפים בבדיקה אוטומטית + סעיף פתוח
+# בן 13 נקודות עם בדיקת גבולות, בדיקת יחידות, שלב תוצאה ומחוון בן 4 פריטים):
+#   Q-14-bagrut-1: CO2 תת-קריטי של ואן דר ואלס ב-280 K: ספינודלים, משפט מקסוול וכלל המנוף
+#   Q-14-bagrut-2: עקומת הרתיחה של מים, הסטות קלאוזיוס–קלפרון וביקורת קירוב L קבוע / אדים אידיאליים
+#   Q-14-bagrut-3: עקומת ההתכה קרח–מים (-0.0074 K/bar), כלל הפאזות של גיבס והנקודה הקריטית
+#   Q-14-bagrut-4: חום כמוס של ואן דר ואלס בשתי דרכים, L_u - L_s = mu_g - mu_l, המעקף העל-קריטי ומטא-יציבות
+# כל מספר אומת מול src/physics/phases.ts ו-tests/physics/phases.test.ts.
+lang: he
+chapter: 14
+questions:
+  - id: Q-14-bagrut-1
+    type: bagrut
+    title: >-
+      $\mathrm{CO}_2$ תת-קריטי של ואן דר ואלס ב-$280\,\mathrm{K}$: ספינודלים, שוויון שטחים וכלל המנוף
+    prompt: >-
+      פחמן דו-חמצני ($T_c = 304.13\,\mathrm{K}$, $P_c = 7.3773\,\mathrm{MPa}$) ממודל באמצעות משוואת המצב של ואן דר ואלס עם $a_m = 0.3657\,\mathrm{Pa\cdot m^6/mol^2}$ ו-$b_m = 0.04285\,\mathrm{L/mol}$ ($v_{c,m} = 3b_m = 0.1285\,\mathrm{L/mol}$). ב-$T = 280\,\mathrm{K}$ ($0.921\,T_c$), האיזותרמה מתפתלת בין מינימום מקומי ב-$v_{\mathrm{min}} = 0.0955\,\mathrm{L/mol}$ ($4.121\,\mathrm{MPa}$) לבין מקסימום מקומי ב-$v_{\mathrm{max}} = 0.1862\,\mathrm{L/mol}$ ($5.693\,\mathrm{MPa}$). בניית שוויון השטחים של מקסוול מניבה $P_{\mathrm{sat}} = 5.255\,\mathrm{MPa}$, $v_\ell = 0.0811\,\mathrm{L/mol}$ ו-$v_g = 0.2672\,\mathrm{L/mol}$. גליל קשיח בנפח $1.00\,\mathrm{L}$ מכיל $5.00\,\mathrm{mol}$ של $\mathrm{CO}_2$ ב-$280\,\mathrm{K}$ (נפח מולרי ממוצע $v = 0.200\,\mathrm{L/mol}$).
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-3]
+        prompt: >-
+          באמצעות נפחי הדו-קיום של ואן דר ואלס ב-$280\,\mathrm{K}$, חשבו את שבר מולקולות ה-$\mathrm{CO}_2$ הנמצאות בפאזת האדים, $x_g$.
+        answer: 0.639
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          לפי כלל המנוף, $x_g = (v - v_\ell)/(v_g - v_\ell) = (0.200 - 0.0811)/(0.2672 - 0.0811) = 0.1189/0.1861 = 0.639$.
+        wrongFeedback: >-
+          חשבו את הנפח המולרי הממוצע $v = 1.00/5.00 = 0.200\,\mathrm{L/mol}$ והפעילו את $x_g = (v - v_\ell)/(v_g - v_\ell)$.
+        commonWrong:
+          - value: 0.361
+            feedback: >-
+              זהו שבר מולקולות הנוזל $x_\ell = (v_g - v)/(v_g - v_\ell) = 0.361$; שבר האדים הוא $x_g = 1 - 0.361 = 0.639$.
+          - value: 0.749
+            feedback: >-
+              חילקתם את $v$ ב-$v_g$ ($0.200/0.2672$) במקום לחלק את $(v - v_\ell)$ במלוא רוחב הרמה $(v_g - v_\ell)$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-3]
+        prompt: >-
+          באותו מצב ואן דר ואלס ב-$280\,\mathrm{K}$ ($v = 0.200\,\mathrm{L/mol}$), חשבו את שבר **נפח** הגליל התפוס על ידי פאזת הנוזל, $\phi_\ell$.
+        answer: 0.146
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          עם $x_\ell = 1 - 0.6389 = 0.3611$, נפח הנוזל למול זורם הוא $x_\ell v_\ell = 0.3611 \times 0.0811 = 0.02929\,\mathrm{L/mol}$, ולכן $\phi_\ell = 0.02929/0.200 = 0.146$ ($14.6\%$ מנפח הגליל, אף ש-$36.1\%$ מן המולקולות הן נוזל).
+        wrongFeedback: >-
+          הכפילו את שבר מולקולות הנוזל $x_\ell = 1 - x_g$ ב-$v_\ell/v$ כדי לקבל את שבר נפח הנוזל $\phi_\ell = x_\ell v_\ell / v$.
+        commonWrong:
+          - value: 0.361
+            feedback: >-
+              $0.361$ הוא שבר ה**מולקולות** $x_\ell$, לא שבר הנפח. מאחר ש-$v_\ell < v_g$, הנוזל תופס חלק קטן יותר מן הנפח: $\phi_\ell = x_\ell v_\ell/v = 0.146$.
+            misconception: MC-lever-volume-fraction
+          - value: 0.854
+            feedback: >-
+              $0.854$ הוא שבר נפח ה**אדים** $x_g v_g/v$; הנוזל תופס את היתרה $1 - 0.854 = 0.146$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-14.1-1, OBJ-14.1-2]
+        prompt: >-
+          מדוע נפחי הדו-קיום $v_\ell = 0.0811\,\mathrm{L/mol}$ ו-$v_g = 0.2672\,\mathrm{L/mol}$ חייבים לשכון מחוץ לקטע הספינודלי $[0.0955, 0.1862]\,\mathrm{L/mol}$ ממש, בעוד שהשורש השלישי של $P(v) = P_{\mathrm{sat}}$ בתוך הקטע הזה נפסל?
+        choices:
+          - text: >-
+              לכל מצב בתוך $(v_{\mathrm{min}}, v_{\mathrm{max}})$ מתקיים $(\partial P/\partial v)_T > 0$ (דחיסות שלילית) והוא בלתי יציב מכנית; פאזות בשיווי משקל חייבות לשבת על הענפים החיצוניים שבהם $(\partial P/\partial v)_T < 0$, ושוויון השטחים בוחר את הלחץ היחיד שבו $\mu_\ell = \mu_g$.
+            correct: true
+            feedback: >-
+              נכון. היציבות המכנית פוסלת על הסף את הענף האמצעי העולה, ומותירה רק את ענף הנוזל התלול ($v < v_{\mathrm{min}}$) ואת ענף הגז הדליל ($v > v_{\mathrm{max}}$) כפאזות מועמדות.
+          - text: >-
+              משום שלענף האמצעי יש לחץ שלילי ב-$280\,\mathrm{K}$, ונוזלים אינם יכולים להתקיים בלחץ שלילי.
+            feedback: >-
+              ב-$280\,\mathrm{K}$, אפילו המינימום של הלולאה יושב ב-$+4.121\,\mathrm{MPa} > 0$, כך שהלחץ חיובי בכל מקום על איזותרמה זו — מה שאוסר על הענף האמצעי הוא שיפוע חיובי $(\partial P/\partial v)_T > 0$, לא לחץ שלילי.
+            misconception: MC-negative-pressure-impossible
+          - text: >-
+              משום שכלל השרטוט הגרפי דורש חיתוך של שתי אונות נראות לעין, מה שעובד רק כאשר נקודות הקצה נמצאות מחוץ לנקודות הקיצון.
+            feedback: >-
+              שוויון שטחים הוא משפט הנגזר מ-$\mu_\ell = \mu_g$, לא מוסכמת שרטוט; השורש האמצעי נפסל מכוח היציבות המכנית ($(\partial P/\partial v)_T > 0$) ויש לו פוטנציאל כימי גבוה יותר משל שני השורשים החיצוניים.
+            misconception: MC-maxwell-drawing-rule
+          - text: >-
+              משום שהשורש האמצעי מייצג את הנפח הקריטי $v_c$, שאינו יכול להופיע מתחת ל-$T_c$.
+            feedback: >-
+              השורש האמצעי משתנה עם $T$ ועם $P$ ואינו $v_c$ באופן כללי; הוא נפסל משום ש-$(\partial P/\partial v)_T > 0$ מפר את היציבות המכנית.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-14.1-1, OBJ-14.1-2, OBJ-14.1-3]
+        prompt: >-
+          (1) גזרו את $P = \kB T/(v - b) - a/v^2$ ב-$T$ קבועה כדי לפתח את משוואת הספינודל $\kB T = 2a(v - b)^2/v^3$, והוכיחו שאין לה פתרון ממשי עבור $T > T_c = 8a/(27\kB b)$. (2) החל מיחס גיבס–דוהם ב-$T$ קבועה, $\mathrm{d}\mu = v\,\mathrm{d}P$, גזרו את משפט שוויון השטחים של מקסוול $\int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$. (3) בטאו את שבר נפח הנוזל $\phi_\ell$ באמצעות $v, v_\ell, v_g$ ובדקו את הגבולות $v \to v_\ell^+$, $v \to v_g^-$ ו-$T \to T_c^-$ ($v_\ell, v_g \to v_c$).
+        solution:
+          - kind: law
+            text: >-
+              יציבות מכנית דורשת $(\partial P/\partial v)_T \le 0$; דו-קיום דו-פאזי ב-$T$ קבועה דורש $P_\ell = P_g = P_{\mathrm{sat}}$ ו-$\mu_\ell = \mu_g$; יחס גיבס–דוהם ב-$T$ קבועה נותן $\mathrm{d}\mu = v\,\mathrm{d}P$; חיבוריות הנפח נותנת $v = x_\ell v_\ell + (1 - x_\ell)v_g$.
+          - kind: manipulation
+            text: >-
+              (1) $(\partial P/\partial v)_T = -\kB T/(v - b)^2 + 2a/v^3 = 0 \implies \kB T = 2a(v - b)^2/v^3 \equiv g(v)$ בתחום $v > b$. גזירת $g(v)$ נותנת $g'(v) = 2a[2(v - b)v^3 - 3v^2(v - b)^2]/v^6 = 2a(v - b)(3b - v)/v^4$, המתאפסת באופן יחיד ב-$v = 3b = v_c$, עם $g' > 0$ עבור $b < v < 3b$ ו-$g' < 0$ עבור $v > 3b$. המקסימום הגלובלי שלה הוא $g(3b) = 2a(2b)^2/(27b^3) = 8a/(27b) = \kB T_c$, כך שעבור $T > T_c$ אין ספינודל ומתקיים $(\partial P/\partial v)_T < 0$ בכל מקום. (2) אינטגרציה של $\mathrm{d}\mu = v\,\mathrm{d}P$ לאורך האיזותרמה האנליטית של המודל מ-$v_\ell$ אל $v_g$ (שניהם ב-$P_{\mathrm{sat}}$) ואינטגרציה בחלקים נותנות $\mu_g - \mu_\ell = [vP]_{v_\ell}^{v_g} - \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell) - \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v$. הדרישה $\mu_g = \mu_\ell$ מניבה ישירות את משפט שוויון השטחים. (3) מתוך $x_\ell = (v_g - v)/(v_g - v_\ell)$, שבר נפח הנוזל הוא $\phi_\ell = x_\ell v_\ell / v$.
+          - kind: formula
+            text: >-
+              $\kB T = \frac{2a(v - b)^2}{v^3} \le \frac{8a}{27b} = \kB T_c \qquad \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell) \qquad \phi_\ell = \frac{v_\ell(v_g - v)}{v(v_g - v_\ell)}$
+          - kind: substitution
+            text: >-
+              ב-$280\,\mathrm{K}$ עבור $\mathrm{CO}_2$ ($v_\ell = 0.0811$, $v_g = 0.2672$, $v = 0.200\,\mathrm{L/mol}$): $x_\ell = 0.361$, $x_g = 0.639$, ו-$\phi_\ell = (0.0811 \times 0.0672)/(0.200 \times 0.1861) = 0.146$, ואילו $\phi_g = 1 - 0.146 = 0.854$. שימו לב שהרמה המדודה הממשית ($v_\ell = 0.0498$, $v_g = 0.3615\,\mathrm{L/mol}$) נותנת $x_g = 0.482$, מה שמראה שמודל ואן דר ואלס משחזר את המבנה בניקיון אך מחטיא את מספרי ה-$\mathrm{CO}_2$ הממשיים בעשרות אחוזים.
+          - kind: limit
+            text: >-
+              כאשר $v \to v_\ell^+$: $x_\ell \to 1$ ו-$\phi_\ell \to v_\ell(v_g - v_\ell)/[v_\ell(v_g - v_\ell)] = 1$ (הגליל מלא כולו בנוזל). כאשר $v \to v_g^-$: $x_\ell \to 0$ ו-$\phi_\ell \to 0$ (אדים בלבד). כאשר $T \to T_c^-$: $v_\ell, v_g \to v_c$, שני הספינודלים מתלכדים ב-$3b$, שתי האונות מתכווצות לאפס, ו-$v_\ell/v \to 1$, כך ש-$\phi_\ell \to x_\ell$ — שברי חלקיקים ושברי נפח מתלכדים רק במקום שבו הצפיפויות משתוות.
+          - kind: units
+            text: >-
+              $[2a(v-b)^2/v^3] = (\mathrm{J\cdot m^3})\mathrm{m^6}/\mathrm{m^9} = \mathrm{J} = [\kB T]$; $[\int P\,\mathrm{d}v] = \mathrm{Pa\cdot m^3} = \mathrm{J} = [\mu]$; $\phi_\ell$ הוא יחס נפחים חסר ממד.
+          - kind: result
+            text: >-
+              מקום הספינודל $\kB T = 2a(v - b)^2/v^3$ מגיע לשיאו ב-$v_c = 3b$ ($\kB T_c = 8a/(27b)$), ונעלם עבור $T > T_c$; אינטגרציה בחלקים של $\mu_\ell = \mu_g$ מוכיחה $\int_{v_\ell}^{v_g} P\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$; ו-$\phi_\ell = x_\ell v_\ell/v = 0.146$ לעומת $x_\ell = 0.361$ ב-$280\,\mathrm{K}$.
+        rubric:
+          - text: >-
+              גזירת תנאי הספינודל $\kB T = 2a(v - b)^2/v^3$ והוכחה שהמקסימום הגלובלי שלו הוא $\kB T_c = 8a/(27b)$ ב-$v = 3b$.
+            weight: 4
+          - text: >-
+              גזירה נקייה של משפט שוויון השטחים של מקסוול מתוך $\mu_g - \mu_\ell = \int v\,\mathrm{d}P = 0$ באמצעות אינטגרציה בחלקים.
+            weight: 3
+          - text: >-
+              קישור שבר נפח הנוזל $\phi_\ell = x_\ell v_\ell/v$ לשבר החלקיקים $x_\ell$ וחישוב מצב ה-$\mathrm{CO}_2$ ב-$280\,\mathrm{K}$.
+            weight: 3
+          - text: >-
+              בדיקת כל שלושת הגבולות ($v \to v_\ell^+$, $v \to v_g^-$, $T \to T_c^-$) ואימות יחידות.
+            weight: 3
+
+  - id: Q-14-bagrut-2
+    type: bagrut
+    title: >-
+      עקומת הרתיחה של מים, הסטות קלאוזיוס–קלפרון וביקורת ההתאמה לקו ישר
+    prompt: >-
+      נתוני לחץ האדים התקניים ⁦IAPWS-95⁩ עבור מים נותנים $P_{\mathrm{sat}}(370.0\,\mathrm{K}) = 90.536\,\mathrm{kPa}$ ו-$P_{\mathrm{sat}}(375.0\,\mathrm{K}) = 108.299\,\mathrm{kPa}$. ב-$1.00\,\mathrm{atm}$ ($101.325\,\mathrm{kPa}$), מים רותחים ב-$T_1 = 373.15\,\mathrm{K}$ עם חום כמוס מולרי טבלאי $L_{\mathrm{tab}} = 40.66\,\mathrm{kJ/mol}$. התאמה ליניארית לא-משוקללת של $\ln P_{\mathrm{sat}}$ מול $1/T$ על פני $31$ נקודות טבלה מ-$275$ עד $425\,\mathrm{K}$ מניבה $L_{\mathrm{wide}} = 42.49 \pm 0.13\,\mathrm{kJ/mol}$, בעוד שצמצום ההתאמה ל-$345$–$405\,\mathrm{K}$ מניב $L_{\mathrm{narrow}} = 41.32 \pm 0.08\,\mathrm{kJ/mol}$. קחו $R = 8.3145\,\mathrm{J/(mol\cdot K)}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-4, OBJ-14.1-5]
+        prompt: >-
+          באמצעות שתי שורות הטבלה ב-$370.0\,\mathrm{K}$ וב-$375.0\,\mathrm{K}$ בלבד בצורה האינטגרלית של משוואת קלאוזיוס–קלפרון, העריכו את החום הכמוס המולרי $L$ של מים ביחידות $\mathrm{kJ/mol}$.
+        answer: 41.3
+        unit: kJ/mol
+        tolerance: 0.02
+        correctFeedback: >-
+          $L = R\ln(108.299/90.536)/(1/370.0 - 1/375.0) = 8.3145 \times 0.17915 / (3.6036 \times 10^{-5}) = 41.33\,\mathrm{kJ/mol} \approx 41.3\,\mathrm{kJ/mol}$, בהתאמה קרובה להתאמת החלון הצר ($41.32\,\mathrm{kJ/mol}$).
+        wrongFeedback: >-
+          השתמשו ב-$L = R\ln(P_2/P_1)/(1/T_1 - 1/T_2)$ עם $T_1 = 370.0\,\mathrm{K}$, $T_2 = 375.0\,\mathrm{K}$, וחלקו ב-$1000$ לקבלת $\mathrm{kJ/mol}$.
+        commonWrong:
+          - value: 4.97
+            feedback: >-
+              השמטתם את קבוע הגזים $R = 8.3145\,\mathrm{J/(mol\cdot K)}$; הכפלת $4971\,\mathrm{K}$ ב-$R$ נותנת $41.3\,\mathrm{kJ/mol}$.
+          - value: 0.0413
+            feedback: >-
+              שימו לב לגורם $10^3$: $41334\,\mathrm{J/mol} = 41.3\,\mathrm{kJ/mol}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-4]
+        prompt: >-
+          באמצעות $T_1 = 373.15\,\mathrm{K}$ ב-$P_1 = 1.00\,\mathrm{atm}$ ו-$L = 40.7\,\mathrm{kJ/mol}$, העריכו את טמפרטורת הרתיחה של מים בקלווין בתוך סיר לחץ המוחזק ב-$P_2 = 2.00\,\mathrm{atm}$.
+        answer: 394.0
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $1/T_2 = 1/373.15 - (8.3145/40700)\ln 2 = 2.6799 \times 10^{-3} - 1.4160 \times 10^{-4} = 2.5383 \times 10^{-3}\,\mathrm{K}^{-1}$, ומתקבל $T_2 = 394.0\,\mathrm{K}$ ($120.8\,{}^\circ\mathrm{C}$).
+        wrongFeedback: >-
+          פתרו את $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$ עבור $T_2$ עם $P_2/P_1 = 2.00$ ו-$L = 40700\,\mathrm{J/mol}$.
+        commonWrong:
+          - value: 354.4
+            feedback: >-
+              סימן הפוך: $354.4\,\mathrm{K}$ היא נקודת הרתיחה ב-$0.50\,\mathrm{atm}$. הכפלת הלחץ ל-$2.00\,\mathrm{atm}$ מעלה את נקודת הרתיחה ל-$394.0\,\mathrm{K}$.
+          - value: 373.15
+            feedback: >-
+              המים אינם נשארים ב-$373.15\,\mathrm{K}$ כשהלחץ מוכפל: $P_{\mathrm{sat}}(T)$ פוגש את $2.00\,\mathrm{atm}$ בקרבת $394.0\,\mathrm{K}$.
+            misconception: MC-boiling-fixed-temperature
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-14.1-5]
+        prompt: >-
+          מדוע גם אומדן שתי הנקודות ($41.3\,\mathrm{kJ/mol}$) וגם התאמת החלון הצר ($41.32 \pm 0.08\,\mathrm{kJ/mol}$) נוחתים קרוב בהרבה ל-$L_{\mathrm{tab}} = 40.66\,\mathrm{kJ/mol}$ מאשר התאמת החלון הרחב על $31$ נקודות ($42.49 \pm 0.13\,\mathrm{kJ/mol}$), ובכל זאת נשארים כ-$1.6\%$ מעל $L_{\mathrm{tab}}$?
+        choices:
+          - text: >-
+              החום הכמוס האמיתי $L(T)$ של מים יורד מ-$45.0$ ב-$0\,{}^\circ\mathrm{C}$ אל $40.7\,\mathrm{kJ/mol}$ ב-$100\,{}^\circ\mathrm{C}$, כך שההתאמה הרחבה ממצעת גם נתונים קרים יותר בעלי $L$ גבוה יותר; צמצום החלון מסלק הטיה זו ומותיר את הערכת היתר של $\sim 1.6\%$ הנגרמת מהתייחסות לקיטור לא-אידיאלי ($Z \approx 0.984$) כאידיאלי ומהזנחת $v_\ell$.
+            correct: true
+            feedback: >-
+              נכון. מאחר שלקיטור ממשי ב-$100\,{}^\circ\mathrm{C}$ מתקיים $\Delta v = v_g - v_\ell \approx 0.983\,RT/P$, החלפת $\Delta v$ ב-$RT/P$ במשוואת קלאוזיוס–קלפרון מנפחת את ה-$L$ המופק ב-$1/0.983 - 1 \approx 1.7\%$.
+          - text: >-
+              לשתי נקודות אין רעש סטטיסטי, בעוד שהתאמה ל-$31$ נקודות צוברת שגיאות עיגול אקראיות לאורך הטבלה.
+            feedback: >-
+              הוספת נקודות מדויקות יותר מקטינה שגיאה אקראית; הפער של $1.8\,\mathrm{kJ/mol}$ בין ההתאמה הרחבה ל-$L_{\mathrm{tab}}$ הוא הטיה שיטתית מ-$L(T)$ לא קבוע, הנראית כשאריות עקומות.
+          - text: >-
+              ההתאמה הרחבה מעריכה ביתר את $L$ משום ש-$L(T)$ גדל עם הטמפרטורה כשהמים מתקרבים לנקודה הקריטית שלהם.
+            feedback: >-
+              $L(T)$ **יורד** עם עליית הטמפרטורה ומתאפס לחלוטין ב-$T_c = 647.1\,\mathrm{K}$, וזו הסיבה שנקודות קרות יותר ($275$–$340\,\mathrm{K}$) מושכות את ממוצע ההתאמה הרחבה כלפי מעלה.
+          - text: >-
+              הפער הנותר של $1.6\%$ נובע מכך שמשוואת קלאוזיוס–קלפרון המדויקת משמיטה מתח פנים.
+            feedback: >-
+              דו-קיום נפחי עם משטח מגע שטוח מציית בדיוק ל-$\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$ בלי שום איבר מתח פנים; ההטיה של $1.6\%$ מגיעה כולה מקירוב האדים האידיאליים $v_g - v_\ell \approx RT/P$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-14.1-4, OBJ-14.1-5]
+        prompt: >-
+          (1) החל מ-$\mu_\ell(T, P_{\mathrm{sat}}(T)) = \mu_g(T, P_{\mathrm{sat}}(T))$ ומיחס גיבס–דוהם $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$, גזרו את משוואת קלאוזיוס–קלפרון המדויקת $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$. (2) ציינו את שלושת הקירובים המובילים ל-$\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$, והראו במפורש כיצד החלפת $\Delta v = Z RT/P - v_\ell$ (עם $Z < 1$) ב-$RT/P$ מטה את ה-$L$ המופק. (3) העריכו את טמפרטורת הרתיחה של מים בפסגת האוורסט ($P_2 = 0.33\,\mathrm{atm}$, עם $T_1 = 373.15\,\mathrm{K}$ ב-$1.00\,\mathrm{atm}$ ו-$L = 40.7\,\mathrm{kJ/mol}$), ובדקו את הגבולות $P_2 \to P_1$ ו-$T \to T_c^-$.
+        solution:
+          - kind: law
+            text: >-
+              לאורך עקומת הדו-קיום $\mu_\ell(T, P_{\mathrm{sat}}(T)) = \mu_g(T, P_{\mathrm{sat}}(T))$; יחס גיבס–דוהם נותן $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$ בכל פאזה; החום הכמוס הוא $L = T(s_g - s_\ell)$.
+          - kind: manipulation
+            text: >-
+              גזירת $\mu_\ell = \mu_g$ לאורך $P_{\mathrm{sat}}(T)$ נותנת $-s_\ell + v_\ell(\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T) = -s_g + v_g(\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T)$, ומכאן $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = (s_g - s_\ell)/(v_g - v_\ell) = L/(T\,\Delta v)$. ההנחות ⁦(i)⁩ $v_\ell \ll v_g$, ⁦(ii)⁩ אדים אידיאליים $v_g = RT/P_{\mathrm{sat}}$, ו-⁦(iii)⁩ $L$ קבוע נותנות $\mathrm{d}\ln P_{\mathrm{sat}}/\mathrm{d}T = L/(RT^2)$, שאינטגרציה שלה נותנת $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$. במציאות $\Delta v = (Z - P_{\mathrm{sat}}v_\ell/(RT))\,RT/P_{\mathrm{sat}} \equiv Z_{\mathrm{eff}}\,RT/P_{\mathrm{sat}}$, ולכן השיפוע המדויק מקיים $\mathrm{d}\ln P_{\mathrm{sat}}/\mathrm{d}(1/T) = -L/(R\,Z_{\mathrm{eff}})$. התייחסות ל-$Z_{\mathrm{eff}} = 1$ מפיקה אפוא $L_{\mathrm{fit}} = L/Z_{\mathrm{eff}}$: מאחר ש-$Z \approx 0.984 < 1$ ו-$P_{\mathrm{sat}}v_\ell/(RT) \approx 0.0006$ ב-$100\,{}^\circ\mathrm{C}$, מתקיים $Z_{\mathrm{eff}} \approx 0.983$ ו-$L_{\mathrm{fit}}$ מעריך את $L$ בהערכת יתר של $1/0.983 - 1 \approx +1.7\%$.
+          - kind: formula
+            text: >-
+              $\frac{\mathrm{d}P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{L}{T(v_g - v_\ell)} \qquad \ln\frac{P_2}{P_1} = \frac{L}{R}\!\left(\frac{1}{T_1} - \frac{1}{T_2}\right) \qquad L_{\mathrm{fit}} = \frac{L}{Z - P_{\mathrm{sat}}v_\ell/(RT)}$
+          - kind: substitution
+            text: >-
+              על האוורסט ($P_2 = 0.33\,\mathrm{atm}$, $\ln(0.33) = -1.1087$): $1/T_2 = 1/373.15 - (8.3145/40700)(-1.1087) = 2.6799 \times 10^{-3} + 2.2649 \times 10^{-4} = 2.9064 \times 10^{-3}\,\mathrm{K}^{-1}$, ומתקבל $T_2 = 344.1\,\mathrm{K} = 70.9\,{}^\circ\mathrm{C}$ (התאמת ⁦OLS⁩ הצרה לטבלת המים נותנת $344.6\,\mathrm{K}$).
+          - kind: limit
+            text: >-
+              כאשר $P_2 = P_1 + \Delta P$ עם $\Delta P \ll P_1$ ($\Delta T = T_2 - T_1 \ll T_1$): $\ln(1 + \Delta P/P_1) \approx \Delta P/P_1$ ו-$1/T_1 - 1/T_2 \approx \Delta T/T_1^2$, ומשוחזרת הצורה הדיפרנציאלית $\Delta P/\Delta T \to L P_1/(R T_1^2) = L/(T_1 v_g)$. כאשר $T \to T_c^-$: כל שלושת קירובי האינטגרציה קורסים יחד ($v_\ell \to v_g$, $Z \to Z_c \approx 0.23 \ll 1$, ו-$L(T) \to 0$), ולכן נוסחת הקו הישר האינטגרלית נכשלת לחלוטין אף על פי שהמשוואה המדויקת $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$ נותרת מדויקת לאורך כל הדרך עד $T_c$.
+          - kind: units
+            text: >-
+              $[L/(T\,\Delta v)] = (\mathrm{J/mol})/(\mathrm{K}\cdot\mathrm{m^3/mol}) = \mathrm{Pa/K} = [\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T]$; $[L/(RT)] = (\mathrm{J/mol})/(\mathrm{J/mol}) = 1$, בהתאמה ל-$\ln(P_2/P_1)$ חסר הממד.
+          - kind: result
+            text: >-
+              $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$ נובעת ישירות מ-$\mu_\ell = \mu_g$; החלפת $\Delta v$ ב-$RT/P$ מנפחת את ה-$L$ המותאם ב-$1/Z_{\mathrm{eff}} - 1 \approx +1.7\%$ בקרבת $100\,{}^\circ\mathrm{C}$; ומים רותחים בפסגת האוורסט ב-$T_2 \approx 344.1\,\mathrm{K}$ ($71\,{}^\circ\mathrm{C}$).
+        rubric:
+          - text: >-
+              גזירת משוואת קלאוזיוס–קלפרון המדויקת מתוך $\mu_\ell(T, P_{\mathrm{sat}}(T)) = \mu_g(T, P_{\mathrm{sat}}(T))$ ויחס גיבס–דוהם.
+            weight: 4
+          - text: >-
+              ציון כל שלוש הנחות האינטגרציה וגזירת $L_{\mathrm{fit}} = L/Z_{\mathrm{eff}}$, תוך הסבר כמותי של הערכת היתר של $+1.6\%$–$1.7\%$.
+            weight: 3
+          - text: >-
+              חישוב מדויק של נקודת הרתיחה באוורסט ($344.1\,\mathrm{K} \approx 71\,{}^\circ\mathrm{C}$).
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($P_2 \to P_1$ המשחזר את השיפוע המקומי, ו-$T \to T_c^-$ המראה את קריסת הצורה האינטגרלית) וכן יחידות.
+            weight: 3
+
+  - id: Q-14-bagrut-3
+    type: bagrut
+    title: >-
+      עקומת ההתכה האנומלית של קרח, כלל הפאזות של גיבס ומדוע הדו-קיום מסתיים ב-$T_c$
+    prompt: >-
+      בלחץ $1.00\,\mathrm{atm}$, קרח טהור ניתך ב-$T_m = 273.15\,\mathrm{K}$ עם חום כמוס מולרי של התכה $L_{\mathrm{fus}} = 6.01\,\mathrm{kJ/mol}$, וההתכה מכווצת את המים ב-$\Delta v = v_\ell - v_s = -1.63\,\mathrm{cm^3/mol}$. הנקודה המשולשת של מים שוכנת ב-$273.16\,\mathrm{K}$ וב-$611.657\,\mathrm{Pa}$, ועקומת האידוי שלהם מסתיימת בנקודה הקריטית $(647.10\,\mathrm{K}, 22.064\,\mathrm{MPa})$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-4]
+        prompt: >-
+          חשבו את שיפוע טמפרטורת ההתכה של מים ביחס ללחץ, $\mathrm{d}T/\mathrm{d}P$, ביחידות $\mathrm{K/bar}$ (כולל הסימן; $1\,\mathrm{bar} = 10^5\,\mathrm{Pa}$).
+        answer: -0.00741
+        unit: K/bar
+        tolerance: 0.03
+        correctFeedback: >-
+          $\mathrm{d}T/\mathrm{d}P = T_m\,\Delta v / L_{\mathrm{fus}} = 273.15 \times (-1.63 \times 10^{-6}\,\mathrm{m^3/mol}) / (6010\,\mathrm{J/mol}) = -7.408 \times 10^{-8}\,\mathrm{K/Pa} = -0.00741\,\mathrm{K/bar}$.
+        wrongFeedback: >-
+          הפכו את משוואת קלאוזיוס–קלפרון ל-$\mathrm{d}T/\mathrm{d}P = T_m\,\Delta v/L_{\mathrm{fus}}$ ביחידות ⁦SI⁩ ($\mathrm{m^3/mol}$, $\mathrm{J/mol}$), ואז הכפילו ב-$10^5\,\mathrm{Pa/bar}$.
+        commonWrong:
+          - value: 0.00741
+            feedback: >-
+              כללו את סימן המינוס: משום שמים נוזליים צפופים יותר מקרח, $\Delta v = v_\ell - v_s = -1.63\,\mathrm{cm^3/mol} < 0$, כך שהעלאת הלחץ מורידה את נקודת ההתכה ($-0.00741\,\mathrm{K/bar}$).
+          - value: -0.741
+            feedback: >-
+              בדקו את המרת היחידות: $1\,\mathrm{cm^3} = 10^{-6}\,\mathrm{m^3}$ ו-$1\,\mathrm{bar} = 10^5\,\mathrm{Pa}$, מה שנותן $-7.41 \times 10^{-8}\,\mathrm{K/Pa} = -0.00741\,\mathrm{K/bar}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-4]
+        prompt: >-
+          מחליק קרח שמסתו $70.0\,\mathrm{kg}$ ($g = 9.81\,\mathrm{m/s^2}$) נשען על להבי מחליקיים ששטח המגע הכולל שלהם $A = 2.00\,\mathrm{cm^2}$. באמצעות השיפוע הליניארי מסעיף (א), חשבו את גודל ירידת נקודת ההתכה $|\Delta T|$ שגורם הלחץ מתחת ללהבים, בקלווין.
+        answer: 0.254
+        unit: K
+        tolerance: 0.03
+        correctFeedback: >-
+          הלחץ מתחת ללהבים הוא $\Delta P = mg/A = (70.0 \times 9.81)/(2.00 \times 10^{-4}) = 3.434 \times 10^6\,\mathrm{Pa} = 34.34\,\mathrm{bar}$, ולכן $|\Delta T| = 0.007408 \times 34.34 = 0.254\,\mathrm{K}$ — קטן מדי בהרבה מכדי להתיך קרח ב-$-5\,{}^\circ\mathrm{C}$.
+        wrongFeedback: >-
+          חשבו $\Delta P = mg/A$ בבר ($1\,\mathrm{cm^2} = 10^{-4}\,\mathrm{m^2}$, $1\,\mathrm{bar} = 10^5\,\mathrm{Pa}$), ואז הכפילו ב-$|\mathrm{d}T/\mathrm{d}P| = 0.00741\,\mathrm{K/bar}$.
+        commonWrong:
+          - value: 25.4
+            feedback: >-
+              שימו לב להמרת השטח או הבר: $2.00\,\mathrm{cm^2} = 2.00 \times 10^{-4}\,\mathrm{m^2}$ נותן $\Delta P = 34.3\,\mathrm{bar}$, ולכן $|\Delta T| = 0.254\,\mathrm{K}$, לא $25.4\,\mathrm{K}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-14.1-6, OBJ-14.1-7]
+        prompt: >-
+          בדיאגרמת הפאזות $P$–$T$ של מים, הן הנקודה המשולשת והן הנקודה הקריטית מופיעות כנקודות מבודדות יחידות. מדוע הנקודה המשולשת נקבעת על ידי כלל הפאזות של גיבס ($F = 0$), בעוד שהנקודה הקריטית אינה נקבעת כך?
+        choices:
+          - text: >-
+              בנקודה המשולשת מתקיימות בדו-קיום שלוש פאזות נבדלות ($C = 1, P = 3$), הכופות שני שוויונות $\mu$ בלתי תלויים כך ש-$F = 1 - 3 + 2 = 0$; בנקודה הקריטית שתי הפאזות שעל עקומת הרתיחה ($P = 2$) נעשות זהות ($v_\ell = v_g$, $L = 0$) והגבול עצמו מסתיים.
+            correct: true
+            feedback: >-
+              נכון. כלל הפאזות סופר אילוצים בין פאזות נבדלות בדו-קיום. בנקודה הקריטית לא מצטרפת פאזה שלישית — במקום זאת שתי הפאזות בדו-קיום מתמזגות לאחת ומסיימות את העקומה.
+          - text: >-
+              בנקודה הקריטית מתקיימות בדו-קיום ארבע פאזות (מוצק, נוזל, אדים וזורם על-קריטי), מה שנותן $F = 0$.
+            feedback: >-
+              רק עקומת הנוזל–גז מגיעה ל-$(T_c, P_c)$; קרח מוצק כלל אינו קרוב ל-$647\,\mathrm{K}$, וזורם על-קריטי אינו פאזה נבדלת נוספת.
+          - text: >-
+              בנקודה הקריטית אוזלת טיפת הנוזל האחרונה, מה שמסיר פאזה אחת ומותיר $F = 0$.
+            feedback: >-
+              שום דבר אינו אוזל ב-$T_c$, והסרת פאזה הייתה מגדילה את $F$ (מ-$1$ ל-$2$), לא מקטינה אותו ל-$0$.
+            misconception: MC-critical-point-runs-out
+          - text: >-
+              כלל הפאזות של גיבס חל רק על שיווי משקל מוצק–נוזל–אדים מתחת ל-$1\,\mathrm{atm}$, לא ב-$22\,\mathrm{MPa}$.
+            feedback: >-
+              כלל הפאזות של גיבס מתקיים בכל לחץ שבו פאזות נפחיות מתקיימות בדו-קיום; הנקודה הקריטית היא פשוט נקודת קצה שבה $P = 2$ קורס אל $P = 1$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-14.1-4, OBJ-14.1-6, OBJ-14.1-7]
+        prompt: >-
+          (1) גזרו את כלל הפאזות של גיבס $F = C - P + 2$ באמצעות ספירת המשתנים האינטנסיביים והאילוצים הבלתי תלויים של שוויון $\mu$ עבור $C$ רכיבים ב-$P$ פאזות בדו-קיום. (2) קראו את $F$ עבור כל מאפיין בדיאגרמת הפאזות של מים (שטח חד-פאזי, עקומת דו-קיום, נקודה משולשת) ועבור תמיסת מלח מימית הרותחת בשיווי משקל עם אדים טהורים ($C = 2, P = 2$), והסבירו מדוע למי מלח אין טמפרטורת רתיחה יחידה קבועה ב-$1\,\mathrm{atm}$. (3) העריכו את הלחץ הדרוש כדי להוריד את נקודת ההתכה של קרח ב-$5.0\,\mathrm{K}$ (אל $-5\,{}^\circ\mathrm{C}$), הסבירו מה מלמד הדבר על החלקה על קרח, ובדקו את הגבולות $\Delta v \to 0$ (קלאוזיוס–קלפרון) ו-$P = 4$ עבור $C = 1$ (כלל הפאזות).
+        solution:
+          - kind: law
+            text: >-
+              כלל הפאזות של גיבס: $F$ שווה למספר המשתנים האינטנסיביים פחות מספר אילוצי הדו-קיום הבלתי תלויים; קלאוזיוס–קלפרון $\mathrm{d}T/\mathrm{d}P = T\,\Delta v/L_{\mathrm{fus}}$.
+          - kind: manipulation
+            text: >-
+              (1) כל $P$ הפאזות חולקות טמפרטורה אחת $T$ ולחץ אחד $P$ ($2$ משתנים אינטנסיביים). לכל פאזה יש גם $C$ שברים מוליים שסכומם $1$, התורמים $C - 1$ הרכבים בלתי תלויים לכל פאזה, או $P(C - 1)$ בסך הכול. לפיכך יש $2 + P(C - 1)$ משתנים אינטנסיביים. שיווי משקל דורש שלכל אחד מ-$C$ הרכיבים יהיה אותו פוטנציאל כימי בכל $P$ הפאזות — $P - 1$ שוויונות בלתי תלויים לרכיב, או $C(P - 1)$ אילוצים בסך הכול. החיסור נותן $F = 2 + P(C - 1) - C(P - 1) = C - P + 2$. (2) עבור מים טהורים ($C = 1$): שטח ($P = 1 \implies F = 2$, גם $T$ וגם $P$ חופשיים); עקומת רתיחה, התכה או המראה ($P = 2 \implies F = 1$, קיבוע $P$ מקבע את $T$); נקודה משולשת ($P = 3 \implies F = 0$, לא $T$ ולא $P$ יכולים להשתנות). עבור מי מלח עם אדים טהורים ($C = 2, P = 2$): $F = 2 - 2 + 2 = 2$, כך שקיבוע $P = 1\,\mathrm{atm}$ עדיין מותיר דרגת חופש אחת ($1$) — שינוי ריכוז המלח מסיט את טמפרטורת הרתיחה כלפי מעלה.
+          - kind: formula
+            text: >-
+              $F = [2 + P(C - 1)] - C(P - 1) = C - P + 2 \qquad \Delta P \approx \frac{L_{\mathrm{fus}}}{T_m\,\Delta v}\,\Delta T$
+          - kind: substitution
+            text: >-
+              כדי להוריד את נקודת ההתכה של קרח ב-$\Delta T = -5.0\,\mathrm{K}$ נדרש $\Delta P \approx (-5.0\,\mathrm{K})/(-0.00741\,\mathrm{K/bar}) \approx 675\,\mathrm{bar} = 67.5\,\mathrm{MPa}$ (קרוב לערך הממשי של ⁦IAPWS⁩, $61.6\,\mathrm{MPa}$ ב-$268\,\mathrm{K}$). מחליק בן $70\,\mathrm{kg}$ מייצר $34.3\,\mathrm{bar}$ בלבד ($|\Delta T| = 0.25\,\mathrm{K}$), קטן כמעט פי $20$ מן הנדרש — מה שמוכיח שהתכת לחץ לבדה אינה יכולה להסביר החלקה על קרח ב-$-5\,{}^\circ\mathrm{C}$ (חימום מחיכוך והתכה מוקדמת של פני השטח שולטים במקום זאת).
+          - kind: limit
+            text: >-
+              כאשר $\Delta v \to 0$: $\mathrm{d}T/\mathrm{d}P = T_m\,\Delta v/L_{\mathrm{fus}} \to 0$ (קו התכה אנכי במישור $P$–$T$, אדיש לחלוטין ללחץ, עם $\mathrm{d}P/\mathrm{d}T \to \infty$). עבור $C = 1$ ו-$P = 4$: $F = 1 - 4 + 2 = -1 < 0$ (שלושה שוויונות $\mu$ בשני משתנים $T, P$), מה שמוכיח שארבע פאזות של חומר טהור יחיד אינן יכולות להתקיים בדו-קיום בשיווי משקל.
+          - kind: units
+            text: >-
+              $F$, $C$ ו-$P$ הם מספרים שלמים חסרי ממד; $[T_m\,\Delta v/L_{\mathrm{fus}}] = \mathrm{K\cdot m^3/J} = \mathrm{K/Pa}$, כך שהכפלה ב-$10^5\,\mathrm{Pa/bar}$ מניבה $\mathrm{K/bar}$.
+          - kind: result
+            text: >-
+              $F = C - P + 2$ מניב $F = 2, 1, 0$ עבור השטחים, העקומות והנקודה המשולשת של מים, ו-$F = 2$ עבור מי מלח רותחים; התכת לחץ ב-$-5\,{}^\circ\mathrm{C}$ דורשת $\sim 675\,\mathrm{bar}$, מה שפוסל התכת לחץ כמנגנון העיקרי של החלקה על קרח.
+        rubric:
+          - text: >-
+              גזירה ברורה של $F = [2 + P(C - 1)] - C(P - 1) = C - P + 2$ מספירת משתנים ואילוצים.
+            weight: 4
+          - text: >-
+              חישוב $F$ עבור שטחים חד-פאזיים, עקומות, נקודה משולשת ומי מלח רותחים ($C = 2, P = 2 \implies F = 2$).
+            weight: 3
+          - text: >-
+              חישוב $\Delta P \approx 675\,\mathrm{bar}$ עבור $\Delta T = -5.0\,\mathrm{K}$ ופירוש מדויק של ההשוואה להחלקה על קרח.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($\Delta v \to 0$ קו התכה אנכי ו-$C = 1, P = 4 \implies F = -1$) ויחידות.
+            weight: 3
+
+  - id: Q-14-bagrut-4
+    type: bagrut
+    title: >-
+      חום כמוס של ואן דר ואלס בשתי דרכים, שקילות ל-$\mu_\ell = \mu_g$ והמעקף העל-קריטי
+    prompt: >-
+      בזורם ואן דר ואלס, האנרגיה הפנימית לחלקיק היא $u(v, T) = \tfrac{3}{2}\kB T - a/v$ והאנטרופיה לחלקיק היא $s(v, T) = \kB\!\left[\ln\!\big((v - b)n_Q(T)\big) + \tfrac{5}{2}\right]$. בכל לחץ ניסיון $P$ החותך איזותרמה תת-קריטית שלוש פעמים עם שורשים חיצוניים $v_\ell < v_g$, אפשר להגדיר שני מועמדים לחום הכמוס: דרך האנטרופיה $L_s = T(s_g - s_\ell) = \kB T\ln[(v_g - b)/(v_\ell - b)]$ ודרך החוק הראשון $L_u = (u_g - u_\ell) + P(v_g - v_\ell)$. עבור $\mathrm{CO}_2$ של ואן דר ואלס ($a_m = 0.3657\,\mathrm{Pa\cdot m^6/mol^2}$, $b_m = 0.04285\,\mathrm{L/mol}$) ב-$T = 280\,\mathrm{K}$, בניית מקסוול נותנת $P_{\mathrm{sat}} = 5.255\,\mathrm{MPa}$, $v_\ell = 0.0811\,\mathrm{L/mol}$ ו-$v_g = 0.2672\,\mathrm{L/mol}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-5]
+        prompt: >-
+          חשבו את החום הכמוס המולרי מדרך האנטרופיה $L_s = R T \ln[(v_g - b_m)/(v_\ell - b_m)]$ עבור $\mathrm{CO}_2$ של ואן דר ואלס ב-$280\,\mathrm{K}$, ביחידות $\mathrm{kJ/mol}$ ($R = 8.3145\,\mathrm{J/(mol\cdot K)}$).
+        answer: 4.12
+        unit: kJ/mol
+        tolerance: 0.02
+        correctFeedback: >-
+          $L_s = 8.3145 \times 280 \times \ln[(0.2672 - 0.04285)/(0.0811 - 0.04285)] = 2328.1 \times \ln(5.865) = 4.12\,\mathrm{kJ/mol}$ ($4.116\,\mathrm{kJ/mol}$ בדיוק מלא, או $1.77\,\kB T$ למולקולה).
+        wrongFeedback: >-
+          חסרו את $b_m = 0.04285\,\mathrm{L/mol}$ הן מ-$v_g$ והן מ-$v_\ell$, חשבו את הלוגריתם הטבעי של יחסם, והכפילו ב-$RT = 2.328\,\mathrm{kJ/mol}$.
+        commonWrong:
+          - value: 1.77
+            feedback: >-
+              $1.77$ הוא היחס חסר הממד $L_s/(RT)$; הכפילו ב-$RT = 2.328\,\mathrm{kJ/mol}$ כדי לקבל $4.12\,\mathrm{kJ/mol}$.
+          - value: 2.78
+            feedback: >-
+              חישבתם $RT\ln(v_g/v_\ell)$ בלי לחסר את הנפח המודר $b_m$: שימוש בנפחים החופשיים $(v_g - b_m)/(v_\ell - b_m)$ נותן $4.12\,\mathrm{kJ/mol}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-14.1-5]
+        prompt: >-
+          חשבו את תרומת עבודת ההתפשטות $P_{\mathrm{sat}}(v_g - v_\ell)$ אל החום הכמוס המולרי מדרך החוק הראשון $L_u$ ב-$280\,\mathrm{K}$, ביחידות $\mathrm{kJ/mol}$.
+        answer: 0.978
+        unit: kJ/mol
+        tolerance: 0.02
+        correctFeedback: >-
+          $P_{\mathrm{sat}}(v_g - v_\ell) = (5.255 \times 10^6\,\mathrm{Pa})(2.672 - 0.811)\times 10^{-4}\,\mathrm{m^3/mol} = 978\,\mathrm{J/mol} = 0.978\,\mathrm{kJ/mol}$ ($23.7\%$ מ-$L$, בעוד ש-$\Delta u = 3.14\,\mathrm{kJ/mol}$ נושאת את $76.3\%$ הנותרים).
+        wrongFeedback: >-
+          המירו $v_g - v_\ell = 0.1861\,\mathrm{L/mol}$ ל-$1.861 \times 10^{-4}\,\mathrm{m^3/mol}$, הכפילו ב-$P_{\mathrm{sat}} = 5.255 \times 10^6\,\mathrm{Pa}$, ובטאו ביחידות $\mathrm{kJ/mol}$.
+        commonWrong:
+          - value: 3.14
+            feedback: >-
+              $3.14\,\mathrm{kJ/mol}$ היא תרומת האנרגיה הפנימית $\Delta u = a_m(1/v_\ell - 1/v_g)$, לא עבודת ההתפשטות $P_{\mathrm{sat}}\Delta v = 0.978\,\mathrm{kJ/mol}$.
+          - value: 4.12
+            feedback: >-
+              $4.12\,\mathrm{kJ/mol}$ הוא מלוא החום הכמוס $L_u = \Delta u + P_{\mathrm{sat}}\Delta v$; חלק העבודה לבדו הוא $0.978\,\mathrm{kJ/mol}$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-14.1-7]
+        prompt: >-
+          דגימה 1 מוחזקת ב-$280\,\mathrm{K}$ על המשך ענף הנוזל מעט מתחת ל-$P_{\mathrm{sat}}$ (בין הבינודל לספינודל). דגימה 2 מתחילה כגז ב-$280\,\mathrm{K}$, מחוממת מעל $T_c$, נדחסת מעל $P_c$, ומקוררת בחזרה ל-$280\,\mathrm{K}$ בלחץ גבוה. איזו טענה מתארת בדיוק את שתי הדגימות?
+        choices:
+          - text: >-
+              דגימה 1 היא נוזל בחימום-יתר מטא-יציב (יציב מקומית משום ש-$(\partial P/\partial v)_T < 0$, אך $\mu_\ell > \mu_g$, ושורד רק עד שמתגרענת בועה); דגימה 2 הופכת ברציפות מגז לנוזל בלי מניסקוס ובלי חום כמוס.
+            correct: true
+            feedback: >-
+              נכון. בין הבינודל לספינודל הזורם יציב מקומית מול פלוקטואציות אינפיניטסימליות וממתין לגרעון; סביב הנקודה הקריטית אין עקומת דו-קיום לחצות, ולכן המעבר חלק לחלוטין.
+          - text: >-
+              דגימה 1 נמצאת בתוך הקטע הבלתי יציב האסור וקורסת מיידית; דגימה 2 חייבת לרתוח בעת חציית $T = T_c$.
+            feedback: >-
+              דגימה 1 שוכנת מחוץ לספינודל, ולכן היא מטא-יציבה ולא בלתי יציבה מכנית — ודגימה 2 אינה חוצה שום גבול פאזה ב-$T_c$ כלל.
+            misconception: MC-critical-point-runs-out
+          - text: >-
+              דגימה 1 יציבה גלובלית משום ש-$(\partial P/\partial v)_T < 0$; דגימה 2 פולטת $4.12\,\mathrm{kJ/mol}$ של חום כמוס ב-$P = P_c$.
+            feedback: >-
+              שיפוע שלילי מבטיח יציבות מקומית בלבד, לא שיווי משקל גלובלי ($\mu_\ell > \mu_g$ מתחת ל-$P_{\mathrm{sat}}$), ושום חום כמוס אינו נפלט בשום נקודה לאורך מעקף על-קריטי.
+          - text: >-
+              אף אחד מן המצבים אינו יכול להתקיים בזורם ממשי: אי אפשר לחמם נוזלים ממשיים בחימום-יתר ואי אפשר לעקוף עיבוי בגזים ממשיים סביב $(T_c, P_c)$.
+            feedback: >-
+              שניהם מודגמים בשגרה במעבדה: מים במיקרוגל מתחממים בקלות בחימום-יתר, ו-$\mathrm{CO}_2$ על-קריטי מועבר ברציפות סביב $(T_c, P_c)$ במיצוי תעשייתי ובייבוש אירוג'ל.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-14.1-2, OBJ-14.1-5, OBJ-14.1-7]
+        prompt: >-
+          (1) באמצעות $\mu = f + Pv = u - Ts + Pv$, הוכיחו שבכל לחץ ניסיון $P = P(v_\ell) = P(v_g)$ על איזותרמה תת-קריטית מתקיים זהותית $L_u - L_s = \mu_g - \mu_\ell$, והסבירו מדוע $L_u = L_s$ מתקיים ב-$P = P_{\mathrm{sat}}$ ובשום מקום אחר. (2) חשבו את $\Delta u = a_m(1/v_\ell - 1/v_g)$ עבור $\mathrm{CO}_2$ של ואן דר ואלס ב-$280\,\mathrm{K}$ כדי לאמת $L_u = L_s = 4.12\,\mathrm{kJ/mol}$, והסבירו מדוע החום הכמוס המדוד של $\mathrm{CO}_2$ ממשי ($9.18\,\mathrm{kJ/mol}$) גדול יותר מפי שניים. (3) בדקו את הגבולות $T \to T_c^-$ (תוך קישור $L \to 0$ למעקף העל-קריטי) ו-$T \ll T_c$ (גבול האדים הדלילים $v_g \gg v_\ell \approx b$).
+        solution:
+          - kind: law
+            text: >-
+              הפוטנציאל הכימי שווה לאנרגיה החופשית של גיבס לחלקיק $\mu = u - Ts + Pv$; החוק הראשון בלחץ קבוע $L_u = \Delta u + P\Delta v$; קפיצת האנטרופיה האיזותרמית ההפיכה $L_s = T\Delta s$.
+          - kind: manipulation
+            text: >-
+              עבור כל שני נפחים הומוגניים $v_\ell, v_g$ באותה טמפרטורה $T$ ובאותו לחץ $P = P(v_\ell) = P(v_g)$, חיסור $\mu_\ell = u_\ell - Ts_\ell + Pv_\ell$ מתוך $\mu_g = u_g - Ts_g + Pv_g$ מניב זהותית $\mu_g - \mu_\ell = (u_g - u_\ell) + P(v_g - v_\ell) - T(s_g - s_\ell) = L_u - L_s$. (במפורש במודל ואן דר ואלס, הצבת $u = \tfrac{3}{2}\kB T - a/v$, $s = \kB[\ln((v-b)n_Q) + \tfrac{5}{2}]$ ו-$P = \kB T/(v-b) - a/v^2$ נותנת את אותה זהות איבר-איבר.) מאחר ש-$\mu_g(P) - \mu_\ell(P)$ מחליף סימן באופן מונוטוני לאורך הלולאה ומתאפס באופן יחיד ב-$P = P_{\mathrm{sat}}$, שתי נוסחאות החום הכמוס מתלכדות ב-$P_{\mathrm{sat}}$ ושונות בכל לחץ אחר: הזזת $P$ מעל $P_{\mathrm{sat}}$ נותנת $\mu_g > \mu_\ell$ ומכאן $L_u > L_s$, ומתחת ל-$P_{\mathrm{sat}}$ נותנת $L_u < L_s$.
+          - kind: formula
+            text: >-
+              $L_u - L_s = \big[(u_g - u_\ell) + P(v_g - v_\ell)\big] - T(s_g - s_\ell) = \mu_g - \mu_\ell \qquad \Delta u = a_m\!\left(\frac{1}{v_\ell} - \frac{1}{v_g}\right)$
+          - kind: substitution
+            text: >-
+              ב-$280\,\mathrm{K}$ עבור $\mathrm{CO}_2$ של ואן דר ואלס: $\Delta u = 0.3657\,[1/(8.11 \times 10^{-5}) - 1/(2.672 \times 10^{-4})] = 0.3657\,(12330 - 3743) = 3.140\,\mathrm{kJ/mol}$. הוספת $P_{\mathrm{sat}}\Delta v = 0.978\,\mathrm{kJ/mol}$ נותנת $L_u = 4.118\,\mathrm{kJ/mol} \approx 4.12\,\mathrm{kJ/mol} = L_s$ (התאמה בדיוק של $10^{-16}$ בחישוב מדויק). ל-$\mathrm{CO}_2$ ממשי יש $L = 9.18\,\mathrm{kJ/mol}$ משום שאיבר שדה ממוצע $a/v^2$ המותאם ב-$T_c$ מעריך בחסר את אנרגיית הקשר הקוהזיבית של נוזל תת-קריטי צפוף.
+          - kind: limit
+            text: >-
+              כאשר $T \to T_c^-$: $v_{g,\ell} \approx v_c(1 \pm 2\sqrt{t})$ עם $t = 1 - T/T_c$, כך ש-$L_s = \kB T\ln[(v_g - b)/(v_\ell - b)] \approx 6\kB T_c\sqrt{t} \to 0$ וגם $\Delta u, P_{\mathrm{sat}}\Delta v \to 0$ — הפער האנרגטי והאנטרופי בין נוזל לגז נעלם ב-$(T_c, P_c)$, וזו הסיבה שמסלול העוקף מעל $T_c$ ו-$P_c$ מעביר גז לנוזל באפס חום כמוס. עבור $T \ll T_c$: $v_\ell \to b^+$ בעוד שהאדים דלילים וכמעט אידיאליים ($v_g \approx \kB T/P_{\mathrm{sat}} \gg b$), כך ש-$\Delta u \to a/b$, $P_{\mathrm{sat}}\Delta v \approx \kB T$, ו-$L_u \approx a/b + \kB T$ (כמעט כולו האנרגיה הקוהזיבית $a/b$ הדרושה כדי לשלוף מולקולה מן הנוזל הארוז בצפיפות).
+          - kind: units
+            text: >-
+              $[a_m/v] = (\mathrm{Pa\cdot m^6/mol^2})/(\mathrm{m^3/mol}) = \mathrm{Pa\cdot m^3/mol} = \mathrm{J/mol}$; $[L_u] = [L_s] = [\mu] = \mathrm{J/mol}$ (או $\mathrm{kJ/mol}$).
+          - kind: result
+            text: >-
+              $L_u - L_s = \mu_g - \mu_\ell$ זהותית, ולכן שתי הדרכים מתלכדות רק ב-$P_{\mathrm{sat}}$ ($4.12\,\mathrm{kJ/mol}$ ב-$280\,\mathrm{K}$ עבור $\mathrm{CO}_2$ של ואן דר ואלס, פחות ממחצית הערך של $\mathrm{CO}_2$ ממשי, $9.18\,\mathrm{kJ/mol}$), עם $L \to 0$ ב-$T_c$ ו-$L \to a/b + \kB T$ עבור $T \ll T_c$.
+        rubric:
+          - text: >-
+              הוכחה נקייה של $L_u - L_s = \mu_g - \mu_\ell$ מתוך $\mu = u - Ts + Pv$ והסבר מדוע השוויון בוחר באופן יחיד את $P_{\mathrm{sat}}$.
+            weight: 4
+          - text: >-
+              חישוב $\Delta u = 3.14\,\mathrm{kJ/mol}$, אימות $L_u = L_s = 4.12\,\mathrm{kJ/mol}$, והסבר הפער מול $\mathrm{CO}_2$ ממשי ($9.18\,\mathrm{kJ/mol}$).
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($T \to T_c^-$ עם $L \to 0$ בקישור למעקף העל-קריטי, ו-$T \ll T_c$ הנותן $L \approx a/b + \kB T$).
+            weight: 3
+          - text: >-
+              אימות עקביות ממדית וניסוח ההבחנה הפיזיקלית בין דו-קיום לבין מטא-יציבות ומסלולים על-קריטיים.
+            weight: 3

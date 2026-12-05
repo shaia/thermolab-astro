@@ -1,0 +1,518 @@
+---
+lang: en
+id: '14.1'
+chapter: 14
+order: 1
+title: 'Who decides where the flat line goes? Phase coexistence'
+subtitle: Mechanical stability forbids the van der Waals loop, equal chemical potential turns Maxwell equal areas into a theorem, and from that single tie-line follow the lever rule, Clausius–Clapeyron, latent heat, the phase rule, and why water boils at 71 °C on Everest
+minutes: 140
+objectives:
+  - id: OBJ-14.1-1
+    text: Identify the segment of a sub-critical van der Waals isotherm where (∂P/∂v)_T > 0, explain why mechanical stability forbids it, and locate the spinodal points where (∂P/∂v)_T changes sign.
+  - id: OBJ-14.1-2
+    text: State the coexistence conditions — equal T, equal P, and equal μ between the two phases — and derive the Maxwell equal-area construction as a theorem by integrating dμ = v dP along the isotherm.
+  - id: OBJ-14.1-3
+    text: Compute (P_sat, v_liq, v_gas) at a given T for a van der Waals fluid and apply the lever rule x_gas = (v − v_liq)/(v_gas − v_liq) to find the phase fractions of a mixed state.
+  - id: OBJ-14.1-4
+    text: Derive the Clausius–Clapeyron equation dP_sat/dT = L/(T (v_gas − v_liq)) from μ equality along the coexistence curve, and predict how the boiling point shifts with ambient pressure.
+  - id: OBJ-14.1-5
+    text: Compute the latent heat L = T (s_gas − s_liq) from the van der Waals model, and extract the latent heat of water from published P_sat(T) data by a Clausius–Clapeyron fit with its assumptions and residuals audited.
+  - id: OBJ-14.1-6
+    text: State the Gibbs phase rule F = C − P + 2, derive it by counting μ-equality constraints, and read F off each feature of a one-component phase diagram (area, curve, triple point, critical point).
+  - id: OBJ-14.1-7
+    text: Distinguish the binodal from the spinodal, explain why superheated and supercooled states between them are metastable and nucleation-limited, and state what the mean-field van der Waals model can and cannot predict.
+prerequisites: ['0.1', '2.1', '5.1']
+figures: [fig-14-1a, fig-14-1b]
+---
+
+import MaxwellLoop from '~/sims/MaxwellLoop.astro';
+import PhaseDiagram from '~/sims/PhaseDiagram.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-14-1a"
+  n="14.1a"
+  caption="The sub-critical van der Waals isotherm, Maxwell construction, and lever rule, computed live from the ported phase-equilibrium library in reduced units ($T_r = T/T_c$, $P_r = P/P_c$, $v_r = v/v_c$; carbon dioxide at $280\,\mathrm{K}$ sits at $T_r = 0.9207$). In Maxwell mode: left, the bare isotherm looping between its two spinodal points (orange dots), the outer binodal dome, and a horizontal tie-line at $P_{\mathrm{sat}}$ (or shifted by the pressure-offset control) cutting off lower and upper shaded lobes; right, the chemical potential $\mu$ along the same isotherm plotted against pressure, forming a swallowtail that crosses itself at exactly $P_{\mathrm{sat}}$. In lever mode: left, the equilibrium isotherm with its flat coexistence tie-line and a movable state point at vapour fraction $x_g$; right, a cylinder drawn to scale in volume showing the liquid layer beneath the vapour, alongside the particle fractions $x_\ell$ and $x_g$."
+  figure={MaxwellLoop}
+  figureProps={{ mode: 'maxwell', tR: 0.9207, pOffset: 0, vFrac: 0.5 }}
+>
+
+<Hook title="Who decides where the flat line goes?">
+
+<LessonLink id="2.1" anchor="wiggle">Lesson 2.1</LessonLink> ended on a cliff-hanger. Below its <Term id="critical-temperature">critical temperature</Term>, the van der Waals <Term id="isotherm">isotherm</Term> does something no real fluid has ever been seen to do: between two volumes it *rises* as the volume grows, so squeezing the fluid would *lower* its pressure. Module 09 named the crime. A state with $(\partial P/\partial v)_T > 0$ has negative isothermal compressibility, its entropy surface bends the wrong way, and the smallest density <Term id="fluctuation">fluctuation</Term> tears it apart. The rising segment between the loop's minimum and maximum cannot be an equilibrium state of anything.
+
+Real carbon dioxide does something else entirely. At $280\,\mathrm{K}$ — well below its critical temperature of $304.13\,\mathrm{K}$ — measured CO₂ follows the gas branch and then runs dead flat at $4.161\,\mathrm{MPa}$ across roughly $0.4\,v_c$ to $3\,v_c$ (<LessonLink id="2.1" anchor="co2">lesson 2.1</LessonLink>). Across that entire plateau the cylinder holds liquid and vapour side by side, and compressing the piston converts vapour into liquid without moving the pressure gauge at all. The van der Waals model puts a horizontal line through its loop at $5.255\,\mathrm{MPa}$ — $26\%$ too high, quantitatively poor for real CO₂, yet the *right kind* of answer.
+
+So nature replaces the loop with a flat horizontal line. Yet between the loop's minimum and maximum there are infinitely many horizontal chords, one for every pressure in between. Put the chord too high and liquid sits next to vapour at a pressure the liquid prefers; put it too low and the vapour prefers it. **What law of physics picks the single horizontal line that nature draws — and is it a law, or merely a drawing rule?**
+
+The answer is the payoff of modules 09, 10, and 13 together. Two phases sharing a cylinder exchange energy, volume, and *particles*, so equilibrium demands equal temperature $T$, equal pressure $P$, and equal chemical potential $\mu$. That third condition selects the line, and through module 13's Gibbs–Duhem relation $\mathrm{d}\mu = v\,\mathrm{d}P$, the famous "equal areas" drop out as a theorem. From that single line follow the fractions of liquid and vapour in a cylinder, the slope of every boiling curve, the latent heat, the number of variables you can tune when phases coexist — and why water boils at $71\,{}^\circ\mathrm{C}$ on top of Everest.
+
+</Hook>
+
+<Predict
+  id="pred-14-1"
+  prompt="A kettle of water at sea level is already at a rolling boil with a thermometer submerged in the liquid. You turn the burner up to double its heat output. What does the thermometer read over the next minute?"
+  choices={[
+    'It climbs well above 100 °C, because twice as much heat is entering the water every second.',
+    'It stays fixed at the boiling point (100 °C) while the water boils twice as fast, because the extra heat goes into latent heat L.',
+    'It climbs by a few degrees as faster bubbles raise the pressure inside the open kettle.',
+    'It drops slightly, because faster boiling carries energy away faster than the burner supplies it.',
+  ]}
+  answer={1}
+>
+
+Keep three companion puzzles in mind as you read on: (1) where the flat line cuts the van der Waals loop, (2) whether water at $3000\,\mathrm{m}$ altitude ($0.7\,\mathrm{atm}$) boils above, below, or at $100\,{}^\circ\mathrm{C}$, and (3) what happens when a strong sealed container half full of liquid CO₂ and vapour is heated past $T_c$. Every one of them is answered before the summary.
+
+</Predict>
+
+<Explore title="Slide the loop, test the tie-line">
+
+<Step fig="fig-14-1a" set={{ mode: 'maxwell', tR: 0.9207, pOffset: 0, vFrac: 0.5 }} id="explore-co2">
+
+Figure 14.1a opens on the van der Waals isotherm at $T_r = 0.9207$, corresponding to CO₂ at $280\,\mathrm{K}$. On the left, the black curve dips to its minimum and rises to its maximum — the two orange dots mark where $(\partial P/\partial v)_T$ changes sign. The red horizontal tie-line cuts the loop into two shaded lobes, lower and upper, whose areas match identically. Look at the right panel: the chemical potential $\mu$ along the exact same isotherm, plotted against $P$, traces a swallowtail loop that crosses itself at one red dot — at the exact height of the red line.
+
+</Step>
+
+<Step fig="fig-14-1a" set={{ mode: 'maxwell', tR: 0.9207, pOffset: 0.35, vFrac: 0.5 }} id="explore-offset">
+
+Now lift the horizontal chord above the saturation line (`pOffset = +0.35`). The lower lobe swells while the upper lobe shrinks, so the two areas no longer balance. Check the $\mu$–$P$ panel on the right: at this higher pressure the liquid branch sits *below* the gas branch in chemical potential. Liquid has the lower $\mu$, so vapour condenses until no vapour remains; no two-phase equilibrium can survive here. Drag the offset negative instead and the reverse happens — the gas has the lower $\mu$ and wins. Only at zero offset do both phases share $\mu$ and coexist.
+
+</Step>
+
+<Step fig="fig-14-1a" set={{ mode: 'maxwell', tR: 0.99, pOffset: 0, vFrac: 0.5 }} id="explore-near-tc">
+
+Raise the reduced temperature to $T_r = 0.99$, just below the <Term id="critical-point">critical point</Term>. Both the loop and its two equal lobes shrink dramatically, the two ends of the flat line pull together along the outer dome, and the swallowtail in the $\mu$–$P$ panel collapses toward a single cusp. Slide past $T_r = 1$: the loop vanishes altogether, the isotherm falls monotonically everywhere, and there is no flat line left to draw.
+
+</Step>
+
+<Step fig="fig-14-1a" set={{ mode: 'lever', tR: 0.85, pOffset: 0, vFrac: 0.5 }} id="explore-lever">
+
+Switch figure 14.1a to lever mode at $T_r = 0.85$ and place the state point halfway across the flat tie-line ($x_g = 0.50$). The pressure does not budge as the piston moves across the flat segment; only the proportions of the two phases change. Look carefully at the cylinder on the right: *half* the molecules are liquid and half are vapour, yet the liquid forms a thin layer at the bottom while vapour fills most of the room. Keep that picture in mind when we write the lever rule below.
+
+</Step>
+
+<Lab notebook="14-coexistence" />
+
+</Explore>
+
+<Explain title="Mechanical stability and the Maxwell theorem" id="maxwell-derivation">
+
+<Step fig="fig-14-1a" set={{ mode: 'maxwell', tR: 0.82, pOffset: 0, vFrac: 0.5 }} id="spinodal-stability">
+
+**System, boundary, and sign convention.** Consider a fixed number $N$ of molecules of one pure substance in a cylinder with a movable piston, held at temperature $T$ by a thermal bath and free to split into two homogeneous bulk parts — liquid ($\ell$) and gas ($g$) — that exchange energy, volume, and particles across a costless interface. Per-particle variables are $v = V/N$, entropy $s$, and internal energy $u$. The course <Term id="sign-convention">sign convention</Term> holds (<LessonLink id="5.1" anchor="sign-convention">lesson 5.1</LessonLink>): $\mathrm{d}U = \dbar Q + \dbar\Won$, with $\dbar\Won = -P\,\mathrm{d}V$ along a slow isobaric transition.
+
+**Step 1: mechanical stability and the spinodal.** Restate the <Term id="van-der-waals-equation">van der Waals equation</Term> (*model assumption* — <LessonLink id="2.1" anchor="vdw">lesson 2.1</LessonLink>):
+
+$$
+P = \frac{\kB T}{v - b} - \frac{a}{v^2}
+$$
+
+with critical point $v_c = 3b$, $\kB T_c = 8a/(27b)$, and $P_c = a/(27b^2)$. Module 09 proved from the concavity of entropy (and module 10 confirmed through thermodynamic potentials) a general *theorem* of mechanical stability: a homogeneous phase can resist small density fluctuations only where its isothermal compressibility is non-negative, $(\partial P/\partial v)_T \le 0$. Differentiating the van der Waals isotherm gives $(\partial P/\partial v)_T = -\kB T/(v - b)^2 + 2a/v^3$, which vanishes at the <Term id="spinodal">spinodal</Term> points:
+
+<Formula tex="\left(\frac{\partial P}{\partial v}\right)_T \le 0 \qquad \kB T = \frac{2a\,(v - b)^2}{v^3}" label="Mechanical stability criterion and the spinodal locus of a van der Waals fluid" />
+
+Below $T_c$, this spinodal equation has two solutions — the loop's minimum on the liquid side and its maximum on the gas side — and none above $T_c$ (verified in <LessonLink id="14.1" anchor="ex-14-1-6">example 6</LessonLink>). Between the two spinodal points, $(\partial P/\partial v)_T > 0$ amplifies any density fluctuation and is strictly forbidden.
+
+<Note kind="warn">
+
+**Positive slope, not negative pressure.** Look at figure 14.1a at $T_r = 0.82$: the liquid branch plunges below $P = 0$ *before* it reaches the liquid spinodal. A stretched liquid under tension ($P < 0$) still has $(\partial P/\partial v)_T < 0$, so it is locally stable and genuinely observable — in tall trees pulling sap upward and in clean capillary tubes. What mechanical stability forbids is the *positive slope* $(\partial P/\partial v)_T > 0$ between the spinodals, whether $P$ is positive or negative there.
+
+</Note>
+
+</Step>
+
+<Step fig="fig-14-1a" set={{ mode: 'maxwell', tR: 0.9207, pOffset: 0, vFrac: 0.5 }} id="maxwell-theorem">
+
+**Step 2: the three coexistence conditions.** Suppose the cylinder holds $N_\ell$ molecules of liquid and $N_g$ of gas ($N_\ell + N_g = N$) exchanging energy, volume, and particles at fixed $T$ and $P$. Module 09's energy-exchange and movable-wall arguments give $T_\ell = T_g$ and $P_\ell = P_g$; module 13's particle-exchange argument — maximizing total entropy over the split of $N$ — gives $\mu_\ell = \mu_g$. Equivalently, by module 10, the Gibbs free energy $G = N_\ell\mu_\ell(T, P) + N_g\mu_g(T, P)$ is minimized over $N_\ell$ only if both chemical potentials match (otherwise all particles collapse into the phase with lower $\mu$). That yields a *theorem* for <Term id="phase-coexistence">phase coexistence</Term>:
+
+<Formula tex="T_\ell = T_g \qquad P_\ell = P_g = P_{\mathrm{sat}}(T) \qquad \mu_\ell(T, P_{\mathrm{sat}}) = \mu_g(T, P_{\mathrm{sat}})" label="Coexistence conditions fixing the unique saturation pressure at temperature T" />
+
+At a given temperature $T < T_c$, $\mu_\ell(T, P) = \mu_g(T, P)$ is one equation in the one unknown $P$: it pins the <Term id="saturation-pressure">saturation pressure</Term> $P_{\mathrm{sat}}(T)$, the single pressure where liquid and vapour can share a container.
+
+**Step 3: the equal-area theorem.** Module 13's Gibbs–Duhem relation per particle reads $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$, so along an isotherm ($\mathrm{d}T = 0$), $\mathrm{d}\mu = v\,\mathrm{d}P$. Now take a <Term id="line-integral">line integral</Term> along the smooth model isotherm from the coexisting liquid $v_\ell$ through the loop to the coexisting gas $v_g$. Even though the path traverses the forbidden segment, $\mu(v, T)$ is a well-defined <Term id="state-function">state function</Term> of the model at every $v > b$, so its integral depends only on the endpoints. Integrating by parts and using $P(v_\ell) = P(v_g) = P_{\mathrm{sat}}$:
+
+$$
+0 = \mu_g - \mu_\ell = \int_{\ell}^{g} v\,\mathrm{d}P = \big[\,vP\,\big]_{\ell}^{g} - \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}\,(v_g - v_\ell) - \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v
+$$
+
+This is the <Term id="maxwell-construction">Maxwell construction</Term>, established as a *theorem*:
+
+<Formula tex="P(v_\ell) = P(v_g) = P_{\mathrm{sat}} \qquad \int_{v_\ell}^{v_g} P(v)\,\mathrm{d}v = P_{\mathrm{sat}}\,(v_g - v_\ell)" label="The Maxwell equal-area theorem, derived from equal chemical potential" />
+
+The second equation states that the horizontal line at $P_{\mathrm{sat}}$ cuts the loop into two lobes of equal area — the area below the line equals the area above it. It is a direct mathematical consequence of $\mu_\ell = \mu_g$, *not* a graphical drawing convention. Raising the line enlarges the lower lobe and shrinks the upper lobe monotonically, so the area difference vanishes at a unique $P_{\mathrm{sat}}$ for every $T < T_c$; the middle root inside the spinodals is never a physical state.
+
+Look back at figure 14.1a's $\mu$–$P$ panel. Because $\mathrm{d}\mu = v\,\mathrm{d}P$, both $\mathrm{d}P$ and $\mathrm{d}\mu$ vanish at the two spinodal points, so $\mu(P)$ doubles back at two sharp cusps and crosses itself exactly once — at $P_{\mathrm{sat}}$. For the van der Waals fluid, $\mu$ even has a closed form (up to a function $f(T)$ that cancels at fixed $T$):
+
+$$
+\mu(v, T) = -\kB T\ln\frac{v - b}{b} + \frac{\kB T\,b}{v - b} - \frac{2a}{v} + f(T)
+$$
+
+Bisecting the equal-area residual and bisecting $\mu_\ell(P) - \mu_g(P)$ directly are two independent routes to $P_{\mathrm{sat}}$; across $0.3\,T_c$ to $0.99999\,T_c$, their $P_{\mathrm{sat}}$ values agree to better than $10^{-12}$.
+
+</Step>
+
+<Step fig="fig-14-1a" set={{ mode: 'lever', tR: 0.85, pOffset: 0, vFrac: 0.37 }} id="lever-rule-step">
+
+**Step 4: the lever rule.** Any state on the flat tie-line has total volume per particle $v$ between $v_\ell$ and $v_g$. Let $x_\ell$ be the fraction of *particles* (or moles) in the liquid phase and $x_g = 1 - x_\ell$ the fraction in the gas phase. Since volumes add, $v = x_\ell v_\ell + x_g v_g = (1 - x_g)v_\ell + x_g v_g$, solving for the fractions gives the <Term id="lever-rule">lever rule</Term>:
+
+<Formula tex="x_g = \frac{v - v_\ell}{v_g - v_\ell} \qquad x_\ell = \frac{v_g - v}{v_g - v_\ell}" label="The lever rule for liquid and vapour particle fractions on a coexistence tie-line" />
+
+Think of the state point $v$ as a fulcrum on the horizontal tie-line: each phase's *particle* fraction is proportional to the opposite lever arm. Be careful not to confuse particle fraction with volume fraction. The liquid's share of the cylinder's *volume* is $x_\ell v_\ell / v$, not $x_\ell$. In figure 14.1a at $T_r = 0.85$ and $x_g = 0.37$ ($x_\ell = 0.63$), nearly two thirds of the molecules are condensed as liquid, yet because $v_\ell \ll v_g$, that liquid occupies only a modest layer at the bottom while vapour fills most of the container. Nothing in the cylinder is "half evaporated": every molecule sits either in the liquid at density $1/v_\ell$ or in the vapour at density $1/v_g$.
+
+</Step>
+
+<Step fig="fig-14-1a" set={{ mode: 'maxwell', tR: 0.85, pOffset: -0.25, vFrac: 0.5 }} id="metastability">
+
+**Binodal, spinodal, and metastability.** Step 1 condemned only the inner segment between the spinodals. Between the outer coexistence dome — the <Term id="binodal">binodal</Term> — and the inner <Term id="spinodal">spinodal</Term> dome, the isotherm still slopes downward ($(\partial P/\partial v)_T < 0$). Those two overhangs on the $\mu$–$P$ swallowtail past the crossing are <Term id="metastable-state">metastable states</Term>: locally stable against small density fluctuations, yet carrying a *higher* chemical potential than the competing equilibrium phase at the same $(T, P)$.
+
+- Carrying liquid to $P < P_{\mathrm{sat}}$ (or $T > T_{\mathrm{boil}}$) without boiling produces <Term id="superheating">superheating</Term>.
+- Carrying vapour to $P > P_{\mathrm{sat}}$ (or $T < T_{\mathrm{cond}}$) without condensing produces <Term id="supercooling">supercooling</Term>.
+
+Here epistemic honesty matters (*model assumption* versus *approximation*). The van der Waals model predicts that metastable states *exist* — for CO₂ at $280\,\mathrm{K}$, the metastable chemical potential exceeds the competing stable phase at the same pressure by only $0.124\,\kB T$ at the liquid spinodal ($4.121\,\mathrm{MPa}$) and $0.029\,\kB T$ at the gas spinodal ($5.693\,\mathrm{MPa}$), a modest driving force to switch phases. Yet the model says *nothing* about how long a metastable state lasts. Turning superheated liquid into vapour requires forming a bubble, and a tiny bubble pays a surface-tension penalty that our interface-free model set to zero. The rate at which a critical-size bubble forms — <Term id="nucleation">nucleation</Term> — is a kinetic problem sensitive to surface tension, dust, and container walls (module 18). Smooth microwaved water routinely superheats to $105$–$110\,{}^\circ\mathrm{C}$ before erupting when bumped, ultra-clean water has been superheated to $280$–$300\,{}^\circ\mathrm{C}$ at $1\,\mathrm{atm}$ near the spinodal, and a bubble chamber exploits a superheated liquid to turn a charged particle's path into a trail of nucleated bubbles.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-14-1b"
+  n="14.1b"
+  caption="Phase diagrams, critical detour, and the Clausius–Clapeyron fit of water, computed live from the ported library and published IAPWS and CO₂ data. In critical mode: left, the reduced van der Waals coexistence curve $P_{r,\mathrm{sat}}(T_r)$ ending at the critical point $(1, 1)$ (hollow circle) alongside real CO₂ saturation data points, with a red crossing path at $T_r = 0.85$ and a blue detour looping around the critical point; right, the reduced density $\rho/\rho_c$ along both paths — discontinuous jump across the boundary (red) versus smooth rise around its end (blue). In water mode: left, water's real $P$–$T$ diagram (sublimation, left-leaning melting, and vaporization curves meeting at the triple point $273.16\,\mathrm{K}$, $611.657\,\mathrm{Pa}$, with the van der Waals prediction dashed) and an adjustable ambient-pressure line reading off the boiling point; right, the $\ln P_{\mathrm{sat}}$ versus $1/T$ Clausius–Clapeyron fit and its curved residuals over the selected temperature window."
+  figure={PhaseDiagram}
+  figureProps={{ mode: 'critical', progress: 0.55, window: 'narrow', ambientAtm: 1.0 }}
+>
+
+<Explain title="Clausius–Clapeyron and latent heat" id="boiling-curve">
+
+<Step fig="fig-14-1b" set={{ mode: 'water', progress: 0.55, window: 'narrow', ambientAtm: 0.7 }} id="clausius-clapeyron">
+
+**Step 5: the slope of the boiling curve.** Along the saturation curve $P_{\mathrm{sat}}(T)$ the two phases obey $\mu_\ell(T, P_{\mathrm{sat}}(T)) = \mu_g(T, P_{\mathrm{sat}}(T))$ at every temperature, so their derivatives along the curve must agree too. Differentiating both sides with Gibbs–Duhem, $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$:
+
+$$
+-s_\ell + v_\ell\,\frac{\mathrm{d}P_{\mathrm{sat}}}{\mathrm{d}T} = -s_g + v_g\,\frac{\mathrm{d}P_{\mathrm{sat}}}{\mathrm{d}T}
+$$
+
+Define the <Term id="latent-heat">latent heat</Term> of vaporization per particle (*definition*) as the heat absorbed when one molecule crosses reversibly from liquid to gas at coexistence, $L = T\,(s_g - s_\ell) > 0$. Solving for $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T$ yields the <Term id="clausius-clapeyron">Clausius–Clapeyron equation</Term> (*theorem*):
+
+<Formula tex="\frac{\mathrm{d}P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{s_g - s_\ell}{v_g - v_\ell} = \frac{L}{T\,(v_g - v_\ell)}" label="The Clausius–Clapeyron equation along any two-phase coexistence boundary" />
+
+Notice how little went into that proof: only equal $\mu$ along the boundary and Gibbs–Duhem in each phase. It therefore holds *exactly* for every two-phase boundary — liquid–gas, solid–liquid, and solid–gas — with the appropriate latent heat and volume jump.
+
+For vaporization, $L > 0$ and $v_g > v_\ell$, so $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T > 0$ everywhere: hotter liquids exert higher vapour pressure. Turn the statement around and it defines the <Term id="boiling-point">boiling point</Term>: a liquid boils at the temperature where $P_{\mathrm{sat}}(T)$ reaches the ambient pressure pressing on it. "$100\,{}^\circ\mathrm{C}$" is *not* an intrinsic property stamped onto the water molecule; it is merely the temperature where water's $P_{\mathrm{sat}}(T)$ happens to cross $1\,\mathrm{atm}$. Drag the ambient-pressure control in figure 14.1b: at $0.70\,\mathrm{atm}$ (a $3000\,\mathrm{m}$ mountain) water boils at $363.5\,\mathrm{K} \approx 90\,{}^\circ\mathrm{C}$; in Denver ($1600\,\mathrm{m}$, $0.83\,\mathrm{atm}$) at $95\,{}^\circ\mathrm{C}$; atop Everest ($0.33\,\mathrm{atm}$) at $344.6\,\mathrm{K} \approx 71\,{}^\circ\mathrm{C}$ (too cool to set an egg); and in a $2\,\mathrm{atm}$ pressure cooker at $393.8\,\mathrm{K} \approx 121\,{}^\circ\mathrm{C}$.
+
+For melting ice, by contrast, liquid water is *denser* than ice ($v_\ell < v_s$), while melting still absorbs heat ($L_{\mathrm{fus}} > 0$). Clausius–Clapeyron immediately gives $\mathrm{d}P/\mathrm{d}T < 0$: water's blue melting curve in figure 14.1b leans slightly *left*, lowering the melting point by $0.0074\,\mathrm{K}/\mathrm{bar}$ under pressure. (A skater's blade shifts the melting point by only a few hundredths of a degree — far too little to melt cold ice; slipperiness comes mainly from friction and surface premelting.)
+
+When the vapour is dilute enough to obey the <Term id="ideal-gas-law">ideal gas law</Term> ($v_g = \kB T/P_{\mathrm{sat}}$), $v_\ell \ll v_g$, and $L$ is treated as constant over the window of interest, the equation separates (*approximation*):
+
+<Formula tex="\frac{\mathrm{d}\ln P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{L}{\kB T^2} \qquad\Longrightarrow\qquad \ln P_{\mathrm{sat}} = \mathrm{const} - \frac{L}{\kB T}" label="Integrated Clausius–Clapeyron relation (ideal vapour, negligible liquid volume, constant L)" />
+
+Under those three approximations, plotting $\ln P_{\mathrm{sat}}$ against $1/T$ produces a straight line of slope $-L/\kB$ (or $-L_{\mathrm{m}}/R$ per mole). The exponential climb of $P_{\mathrm{sat}}(T)$ explains why warm summer air holds far more moisture than cold air, and why a $10\,{}^\circ\mathrm{C}$ night drop reaches the dew point and wrings out fog.
+
+</Step>
+
+<Step fig="fig-14-1b" set={{ mode: 'water', progress: 0.55, window: 'narrow', ambientAtm: 1.0 }} id="latent-heat-section">
+
+**Your prediction gets its answer here.** Why does the thermometer in a boiling kettle stay nailed to $100\,{}^\circ\mathrm{C}$ when you double the burner? At fixed atmospheric pressure ($1\,\mathrm{atm}$), liquid water and steam can coexist at one temperature only — the single crossing of the $1\,\mathrm{atm}$ horizontal line with the red vaporization curve in figure 14.1b. Pouring in twice the heat cannot warm the boiling water; every extra joule pays the latent heat $L = T\,(s_g - s_\ell)$ needed to convert liquid molecules into higher-entropy vapour at constant $T$. Only the *rate* of boiling doubles, until the liquid is gone.
+
+**Step 6: the van der Waals latent heat, two ways.** Module 10's Sackur–Tetrode <Term id="entropy">entropy</Term> corrected for excluded volume $b$ is $s = \kB[\ln((v - b)\,n_Q) + \tfrac52]$. At fixed $T$, $n_Q(T)$ cancels between the two phases, leaving $L = T(s_g - s_\ell) = \kB T\ln[(v_g - b)/(v_\ell - b)]$. A completely independent route uses the <Term id="first-law">first law</Term> along the <Term id="isobaric">isobaric</Term> tie-line: the work done on the fluid per particle is $\dbar\Won = -P_{\mathrm{sat}}(v_g - v_\ell)$, and the van der Waals energy per particle is $u = \tfrac32\kB T - a/v$ (kinetic energy cancels at fixed $T$), giving $L = \Delta u - \dbar\Won = a(1/v_\ell - 1/v_g) + P_{\mathrm{sat}}(v_g - v_\ell)$:
+
+<Formula tex="L = \kB T\ln\frac{v_g - b}{v_\ell - b} = a\left(\frac{1}{v_\ell} - \frac{1}{v_g}\right) + P_{\mathrm{sat}}\,(v_g - v_\ell)" label="Van der Waals latent heat from entropy and from the first law — equal identically at P_sat" />
+
+Those two expressions look nothing alike, yet they agree to machine precision ($2 \times 10^{-16}$, both giving $4.116\,\mathrm{kJ/mol} = 1.77\,\kB T$ for CO₂ at $280\,\mathrm{K}$) *at the Maxwell pressure and at no other*: their difference is $\mu_g - \mu_\ell$ in disguise. Shift $P$ by $1\%$ away from $P_{\mathrm{sat}}$ and they immediately disagree. As $T \to T_c$, $v_\ell$ and $v_g$ merge into $v_c$, so $L \to 0$: above $T_c$ there is nothing left to boil.
+
+</Step>
+
+<Step fig="fig-14-1b" set={{ mode: 'water', progress: 0.55, window: 'full', ambientAtm: 1.0 }} id="water-fit">
+
+**Auditing a real Clausius–Clapeyron fit (*numerical observation*).** Switch figure 14.1b's fit window between full ($275$–$425\,\mathrm{K}$, $31$ published IAPWS steam-table points) and narrow ($345$–$405\,\mathrm{K}$), and inspect the residuals:
+
+- **Full window ($275$–$425\,\mathrm{K}$):** fitting $\ln P_{\mathrm{sat}}$ against $1/T$ returns $L = 42.49 \pm 0.13\,\mathrm{kJ/mol}$ ($2.36\,\mathrm{MJ/kg}$) and a $1\,\mathrm{atm}$ boiling point of $373.60\,\mathrm{K}$, against the tabulated $100\,{}^\circ\mathrm{C}$ values $40.66\,\mathrm{kJ/mol}$ ($2.257\,\mathrm{MJ/kg}$) and $373.12\,\mathrm{K}$. The residuals are not random noise — they arch systematically positive in the middle ($+0.036$) and drop negative to $-0.072$ at $275\,\mathrm{K}$ and $-0.058$ at $425\,\mathrm{K}$ in $\ln P$, exposing a broken assumption: water's real $L(T)$ falls from $45.0\,\mathrm{kJ/mol}$ at $0\,{}^\circ\mathrm{C}$ to $40.7\,\mathrm{kJ/mol}$ at $100\,{}^\circ\mathrm{C}$, so a straight line averages across the range.
+- **Narrow window ($345$–$405\,\mathrm{K}$):** the fit narrows to $L = 41.32 \pm 0.08\,\mathrm{kJ/mol}$ and $T_{\mathrm{boil}} = 373.26\,\mathrm{K}$. The remaining $1.6\%$ offset is the systematic cost of assuming an ideal vapour and neglecting $v_\ell$. Notice the statistical lesson: the $\pm 0.08\,\mathrm{kJ/mol}$ standard error reflects scatter around the straight line, *not* model bias — the curved residuals are what catch the bias.
+
+**Against reality.** Look at the red dashed curve in figure 14.1b: that is the van der Waals boiling curve for water with $a$ and $b$ fitted to water's critical point. At $100\,{}^\circ\mathrm{C}$ it predicts $1.52\,\mathrm{MPa}$ instead of $0.101\,\mathrm{MPa}$ (fifteen times too high!) and $L = 16.7\,\mathrm{kJ/mol}$ instead of $40.7\,\mathrm{kJ/mol}$, because water is bound by directional hydrogen bonds that a uniform $a/v^2$ misses. Even for non-polar CO₂, the model's $P_{\mathrm{sat}}/P_{\mathrm{real}}$ drifts from $1.04$ at $300\,\mathrm{K}$ to $1.26$ at $280\,\mathrm{K}$, $1.79$ at $250\,\mathrm{K}$, and $3.1$ at the triple point ($216.6\,\mathrm{K}$); applying exact Clausius–Clapeyron directly to measured CO₂ at $280\,\mathrm{K}$ ($\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = 105.2\,\mathrm{kPa/K}$, $\Delta v = 3.12 \times 10^{-4}\,\mathrm{m}^3/\mathrm{mol}$) yields $L = 9.18\,\mathrm{kJ/mol}$, more than twice the model's $4.12\,\mathrm{kJ/mol}$.
+
+</Step>
+
+</Explain>
+
+<Explain title="Phase diagrams, the phase rule, and around the critical point" id="phase-rule-critical">
+
+<Step fig="fig-14-1b" set={{ mode: 'water', progress: 0.55, window: 'narrow', ambientAtm: 2.0 }} id="gibbs-phase-rule">
+
+**Step 7: the Gibbs phase rule.** How many <Term id="intensive">intensive</Term> variables (independent of <Term id="extensive">extensive</Term> system size) can be chosen independently while $P$ phases of $C$ chemically independent components coexist? Every phase shares $T$ and $P$ and carries $C - 1$ independent composition fractions (the last is fixed because fractions sum to $1$), giving $2 + P(C - 1)$ knobs in total. Equilibrium demands that each of the $C$ components have the same chemical potential across all $P$ phases — that is $P - 1$ equations per component, or $C(P - 1)$ constraints in all. Subtracting constraints from knobs gives the Gibbs phase rule (*theorem*):
+
+<Formula tex="F = C - P + 2" label="The Gibbs phase rule: independent intensive degrees of freedom F for C components and P phases" />
+
+Read $F$ directly off water's one-component ($C = 1$) phase diagram in figure 14.1b:
+
+- **Single-phase regions (solid, liquid, gas):** $P = 1 \implies F = 2$. Both $T$ and $P$ vary freely across a two-dimensional *area*.
+- **Two-phase boundaries (vaporization, melting, <Term id="sublimation">sublimation</Term>):** $P = 2 \implies F = 1$. Coexistence lies on a one-dimensional *curve*; fix $P$ (say $2.0\,\mathrm{atm}$ in a pressure cooker) and $T$ is pinned ($121\,{}^\circ\mathrm{C}$). Below $611.657\,\mathrm{Pa}$ no liquid exists at any temperature, so ice passes directly to vapour along the sublimation curve — the principle behind freeze-drying instant coffee without heating it.
+- **<Term id="triple-point">Triple point</Term>:** $P = 3 \implies F = 0$. Solid, liquid, and vapour meet at one unique *point* fixed by nature alone ($273.16\,\mathrm{K}$ and $611.657\,\mathrm{Pa}$ for water, which defined the kelvin until 2019). Four phases of one component ($F = -1$) cannot coexist in equilibrium.
+- **Critical point:** *not* a phase-rule feature! It is where the liquid–gas boundary stops being a boundary because the two phases it separated have become indistinguishable.
+
+</Step>
+
+<Step fig="fig-14-1b" set={{ mode: 'critical', progress: 0.55, window: 'narrow', ambientAtm: 1.0 }} id="around-critical">
+
+**Walking around the critical point.** Switch figure 14.1b to critical mode and scrub `progress` from $0$ to $1$. Both paths start in the exact same gas state and finish in the exact same liquid state:
+
+- The **red path** travels straight upward at $T = 0.85\,T_c$ and crosses the coexistence curve: a <Term id="first-order-transition">first-order transition</Term> where the density $\rho/\rho_c$ jumps abruptly by a factor of six as vapour condenses with a finite latent heat.
+- The **blue path** detours past $T_c$, climbs above $P_c$ through the <Term id="supercritical-fluid">supercritical fluid</Term> region, and cools back down into the liquid. Look at the right-hand plot: its density rises steeply yet *continuously* from start to finish, with zero jump, no meniscus, and no boiling or condensing at any step.
+
+That answers the last companion prediction puzzle cleanly. Heat a strong sealed container half full of liquid CO₂ and vapour (at overall critical density $\rho_c$) past $T_c$: **nothing boils away and nothing runs out.** As $T$ climbs toward $T_c$, the liquid expands while the vapour compresses ($v_\ell$ rises and $v_g$ falls) until at $T_c$ their densities match ($v_\ell = v_g = v_c$) and $L = 0$. The meniscus simply fades out, leaving one uniform fluid; cool it back below $T_c$ and the meniscus reappears. Along the approach to $T_c$ for model CO₂ at $T_r = 0.75, 0.85, 0.95, 0.99, 0.999$, the latent heat drops through $6.69, 5.46, 3.31, 1.51, 0.48\,\mathrm{kJ/mol}$, while $(v_g - v_\ell)/v_c$ shrinks through $5.15, 2.57, 1.04, 0.41, 0.127$ — scaling as $(1 - T_r)^{1/2}$ right up to $(P_c, v_c, v_c)$ at $T_c$.
+
+</Step>
+
+<Step fig="fig-14-1b" set={{ mode: 'critical', progress: 1.0, window: 'narrow', ambientAtm: 1.0 }} id="model-verification">
+
+**The model, specified** in the course's <LessonLink id="0.1" anchor="model-spec">seven fields</LessonLink>:
+
+- **System:** one van der Waals fluid — fixed $N$, constants $a$ and $b$ fitted to the substance's critical point — described by $(P, v, T)$, splitting below $T_c$ into liquid and vapour sharing $T$, $P$, and $\mu$.
+- **Dynamics:** none; every computed state solves equilibrium conditions.
+- **Boundary:** closed to matter; $T$ (and total $v$ or external $P$) is set from outside, and $(P_{\mathrm{sat}}, v_\ell, v_g)$ are solved for.
+- **Ensemble:** not applicable — macroscopic thermodynamics on a <Term id="mean-field">mean-field</Term> equation of state.
+- **Ignored:** interfaces and surface tension (phases meet at zero cost), nucleation kinetics, any solid phase, and critical fluctuations.
+- **Valid when:** moderate densities and one component, for the qualitative structure of coexistence (tie-line, lever rule, Clausius–Clapeyron, $L \to 0$ at $T_c$); metastable branches state existence, not lifetime.
+- **Failure modes:** critical exponents near $T_c$ (<LessonLink id="15.1">lesson 15.1</LessonLink>), deep sub-critical liquids where real attraction beats $a/v^2$ (especially hydrogen-bonded water), and the absence of any solid phase or triple point.
+
+**Computational verification** (all asserted in the automated test suite for the ported library):
+
+1. **Anatomy of CO₂ at $280\,\mathrm{K}$ ($0.921\,T_c$):** spinodals sit at $(0.0955\,\mathrm{L/mol},\,4.121\,\mathrm{MPa})$ and $(0.1862\,\mathrm{L/mol},\,5.693\,\mathrm{MPa})$; the tie-line sits at $P_{\mathrm{sat}} = 5.255\,\mathrm{MPa}$ with $v_\ell = 0.0811$ and $v_g = 0.2672\,\mathrm{L/mol}$ outside both spinodals; the two lobes each have area $6.08 \times 10^{-23}\,\mathrm{J}$ per molecule ($0.016\,\kB T$), matching to $10^{-10}$.
+2. **Equal areas equals equal $\mu$:** bisecting the area residual and bisecting $\mu_\ell(P) - \mu_g(P)$ match in $P_{\mathrm{sat}}$ to better than $10^{-12}$ across $0.3\,T_c$ to $0.99999\,T_c$, with $|\mu_\ell - \mu_g| < 10^{-14}\,\kB T$.
+3. **Clausius–Clapeyron numerical check:** at $280\,\mathrm{K}$, a $1\,\mathrm{mK}$ central difference of $P_{\mathrm{sat}}(T)$ gives $79.0146\,\mathrm{kPa/K}$, matching $L/(T\,\Delta v) = 79.0146\,\mathrm{kPa/K}$ to better than $10^{-9}$ ($\approx 8 \times 10^{-11}$), and halving the temperature step quarters the stencil gap.
+
+**Where this idea travels.** Equal $\mu$ closes the wiggle of <LessonLink id="2.1" anchor="wiggle">lesson 2.1</LessonLink> and puts modules 09 and 13 to concrete work. Looking ahead: <LessonLink id="15.1">lesson 15.1</LessonLink> zooms into the *end* of the coexistence curve — a continuous transition with zero latent heat — using the Ising model; module 17 shows how a cooled Bose gas pins its chemical potential just as coexistence pins $P_{\mathrm{sat}}$; and module 18 takes up the nucleation kinetics this equilibrium model leaves open.
+
+<Note kind="note" id="corresponding-states-coexistence">
+
+**Advanced — corresponding states for the coexistence curve (safe to skip on a first pass).** In <Term id="reduced-variables">reduced variables</Term>, every van der Waals fluid obeys $P_r = 8T_r/(3v_r - 1) - 3/v_r^2$ (<LessonLink id="2.1" anchor="reduced">lesson 2.1</LessonLink>). Because every step here runs on that single equation, the entire coexistence curve $P_{r,\mathrm{sat}}(T_r)$, binodal dome, and $L/(\kB T_c)$ are identical across CO₂, nitrogen, and water to better than $10^{-10}$ inside the model. Against real measurements, however, at $T_r = 0.85$ the model gives $P_{r,\mathrm{sat}} = 0.504$ while real CO₂ gives $0.314$ and water $0.277$; at $T_r = 0.95$ the three are $0.812$, $0.703$, and $0.675$. Notice two lessons: the mean-field attraction fitted at $T_c$ is too weak everywhere below it, yet the two chemically unrelated real fluids sit far closer to each other (Guggenheim's empirical <Term id="corresponding-states">law of corresponding states</Term>) than either sits to the van der Waals curve. Even sharper is the open question at the critical point itself: the model forces $v_g - v_\ell \propto (1 - T_r)^{1/2}$ (mean-field <Term id="critical-exponent">critical exponent</Term> $\beta = 1/2$), whereas real CO₂, water, and xenon all collapse with exponent $0.32$ — a <Term id="universality">universality</Term> no choice of $a$ and $b$ can produce, and the opening puzzle of <LessonLink id="15.1">lesson 15.1</LessonLink>.
+
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-14-1-1" title="The lever rule: molecules versus volume">
+
+At some sub-critical temperature, the coexisting molar volumes of a fluid are $v_\ell = 0.080\,\mathrm{L/mol}$ and $v_g = 0.270\,\mathrm{L/mol}$. A cylinder holds the fluid at an overall average volume $v = 0.150\,\mathrm{L/mol}$.
+
+(a) What fraction of the molecules is vapour, and what fraction is liquid?
+
+(b) What fraction of the cylinder's *volume* does the liquid occupy?
+
+<Solution>
+
+**Given:** $v_\ell = 0.080\,\mathrm{L/mol}$, $v_g = 0.270\,\mathrm{L/mol}$, $v = 0.150\,\mathrm{L/mol}$.
+
+**General law:** volume additivity $v = x_\ell v_\ell + x_g v_g$ with $x_\ell + x_g = 1$ gives the lever rule; liquid volume fraction is $\phi_\ell = x_\ell v_\ell / v$.
+
+**Symbolic result:**
+
+$$
+x_g = \frac{v - v_\ell}{v_g - v_\ell} \qquad x_\ell = 1 - x_g = \frac{v_g - v}{v_g - v_\ell} \qquad \phi_\ell = \frac{x_\ell v_\ell}{v} = \frac{v_\ell\,(v_g - v)}{v\,(v_g - v_\ell)}
+$$
+
+**Limit check:** as $v \to v_\ell$, $x_g \to 0$, $x_\ell \to 1$, and $\phi_\ell \to 1$ (all liquid); as $v \to v_g$, $x_g \to 1$, $x_\ell \to 0$, and $\phi_\ell \to 0$ (all vapour). Whenever $v_\ell < v < v_g$, $v_\ell / v < 1$ forces $\phi_\ell < x_\ell$: the denser liquid always takes a smaller share of the volume than of the molecules.
+
+**Units:** $[v]/[v] = 1$; $x_g$, $x_\ell$, and $\phi_\ell$ are dimensionless fractions.
+
+**Substitution:** (a) $x_g = (0.150 - 0.080)/(0.270 - 0.080) = 0.070/0.190 = 0.368$, so $x_\ell = 1 - 0.368 = 0.632$. (b) Liquid volume per mole of total fluid is $x_\ell v_\ell = 0.632 \times 0.080 = 0.0506\,\mathrm{L/mol}$, giving $\phi_\ell = 0.0506/0.150 = 0.337 \approx 34\%$.
+
+**Result:** (a) $36.8\%$ of the molecules are vapour ($x_g = 0.368$) and $63.2\%$ are liquid ($x_\ell = 0.632$). (b) The liquid occupies $34\%$ of the cylinder's volume — nearly two thirds of the molecules sit in a third of the room.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-14-1-2" title="A pressure cooker">
+
+Water boils at $T_1 = 373.15\,\mathrm{K}$ ($100.0\,{}^\circ\mathrm{C}$) at $P_1 = 1\,\mathrm{atm}$, with molar latent heat $L = 40.7\,\mathrm{kJ/mol}$. Estimate its boiling temperature inside a pressure cooker held at $P_2 = 2\,\mathrm{atm}$.
+
+<Solution>
+
+**Given:** $T_1 = 373.15\,\mathrm{K}$, $P_1 = 1\,\mathrm{atm}$, $P_2 = 2\,\mathrm{atm}$, $L = 40.7 \times 10^3\,\mathrm{J/mol}$, $R = 8.3145\,\mathrm{J}/(\mathrm{mol}\cdot\mathrm{K})$.
+
+**General law:** integrated Clausius–Clapeyron relation (ideal vapour, $v_\ell \ll v_g$, constant $L$): $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$.
+
+**Symbolic result:**
+
+$$
+\frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{L}\ln\frac{P_2}{P_1} \qquad\Longrightarrow\qquad T_2 = \left(\frac{1}{T_1} - \frac{R}{L}\ln\frac{P_2}{P_1}\right)^{-1}
+$$
+
+**Limit check:** let $P_2 \to P_1$: $\ln(P_2/P_1) \to 0$ and $T_2 \to T_1$. For $P_2 > P_1$, $\ln(P_2/P_1) > 0$, so $1/T_2 < 1/T_1$ and $T_2 > T_1$ (higher pressure raises the boiling point); for $P_2 < P_1$, $T_2 < T_1$ (mountain boiling). As $L \to \infty$, $T_2 \to T_1$ because a huge latent heat makes $P_{\mathrm{sat}}(T)$ steep.
+
+**Units:** $[R/L] = (\mathrm{J}/(\mathrm{mol}\cdot\mathrm{K}))/(\mathrm{J/mol}) = \mathrm{K}^{-1}$, matching $[1/T_1]$; $P_2/P_1$ is dimensionless.
+
+**Substitution:**
+
+$$
+\frac{1}{T_2} = \frac{1}{373.15} - \frac{8.3145}{40\,700}\ln 2 = 2.680 \times 10^{-3} - 1.416 \times 10^{-4} = 2.538 \times 10^{-3}\,\mathrm{K}^{-1}
+$$
+
+Inverting gives $T_2 = 394.0\,\mathrm{K} = 120.8\,{}^\circ\mathrm{C} \approx 121\,{}^\circ\mathrm{C}$.
+
+**Result:** Water boils at $394.0\,\mathrm{K}$ ($121\,{}^\circ\mathrm{C}$) at $2\,\mathrm{atm}$, closely matching the narrow real-data fit's $393.8\,\mathrm{K}$ (the $0.2\,\mathrm{K}$ gap comes from $L$ decreasing slightly with temperature).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-14-1-3" title="Latent heat from two saturation pressures">
+
+Measured saturation vapour pressure of water is $P_1 = 70.18\,\mathrm{kPa}$ at $T_1 = 363.15\,\mathrm{K}$ ($90\,{}^\circ\mathrm{C}$) and $P_2 = 101.42\,\mathrm{kPa}$ at $T_2 = 373.15\,\mathrm{K}$ ($100\,{}^\circ\mathrm{C}$). Estimate the molar latent heat of vaporization $L$, and explain any discrepancy with the tabulated $100\,{}^\circ\mathrm{C}$ value ($40.7\,\mathrm{kJ/mol}$).
+
+<Solution>
+
+**Given:** $T_1 = 363.15\,\mathrm{K}$, $P_1 = 70.18\,\mathrm{kPa}$, $T_2 = 373.15\,\mathrm{K}$, $P_2 = 101.42\,\mathrm{kPa}$, $R = 8.3145\,\mathrm{J}/(\mathrm{mol}\cdot\mathrm{K})$.
+
+**General law:** integrated Clausius–Clapeyron equation $\ln(P_2/P_1) = (L/R)(1/T_1 - 1/T_2)$.
+
+**Symbolic result:**
+
+$$
+L = \frac{R\,\ln(P_2/P_1)}{1/T_1 - 1/T_2} = \frac{R\,T_1 T_2}{T_2 - T_1}\ln\frac{P_2}{P_1}
+$$
+
+**Limit check:** for a narrow step $\Delta T = T_2 - T_1 \ll T_1$ with $\Delta P = P_2 - P_1 \ll P_1$, $\ln(P_2/P_1) \approx \Delta P/P_1$, reducing the formula to $L \approx (R T_1^2/P_1)(\Delta P/\Delta T)$ — the differential Clausius–Clapeyron law with $v_g = R T_1/P_1$. If $P_2 \to P_1$ at fixed $T_2 \ne T_1$, $L \to 0$ (a flat curve has zero latent heat).
+
+**Units:** $[R\,T_1 T_2/\Delta T] = (\mathrm{J}/(\mathrm{mol}\cdot\mathrm{K}))\cdot\mathrm{K} = \mathrm{J/mol}$; $\ln(P_2/P_1)$ is dimensionless (pressures need only share the same unit).
+
+**Substitution:** $\ln(101.42/70.18) = \ln(1.4451) = 0.3682$; $1/363.15 - 1/373.15 = 7.380 \times 10^{-5}\,\mathrm{K}^{-1}$; thus
+
+$$
+L = \frac{8.3145 \times 0.3682}{7.380 \times 10^{-5}} = 4.148 \times 10^4\,\mathrm{J/mol} = 41.5\,\mathrm{kJ/mol}
+$$
+
+**Result:** $L = 41.5\,\mathrm{kJ/mol}$. The $+2\%$ excess over the tabulated $40.7\,\mathrm{kJ/mol}$ at $100\,{}^\circ\mathrm{C}$ comes from the ideal-vapour approximation (real steam at $1\,\mathrm{atm}$ has $Z \approx 0.985$) and from averaging $L(T)$ over the $90$–$100\,{}^\circ\mathrm{C}$ interval where $L$ is slightly higher.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-14-1-4" title="The van der Waals model's latent heat">
+
+For the van der Waals model of carbon dioxide at $T = 280\,\mathrm{K}$, the Maxwell construction yields $v_\ell = 0.0811\,\mathrm{L/mol}$ and $v_g = 0.2672\,\mathrm{L/mol}$, with excluded molar volume $b = 0.0428\,\mathrm{L/mol}$. Find the model's latent heat $L$ both in units of $\kB T$ per molecule and in $\mathrm{kJ/mol}$.
+
+<Solution>
+
+**Given:** $T = 280\,\mathrm{K}$, $v_\ell = 0.0811\,\mathrm{L/mol}$, $v_g = 0.2672\,\mathrm{L/mol}$, $b = 0.0428\,\mathrm{L/mol}$, $R = 8.3145\,\mathrm{J}/(\mathrm{mol}\cdot\mathrm{K})$.
+
+**General law:** from the van der Waals entropy per particle $s = \kB[\ln((v - b)\,n_Q) + \tfrac52]$, $L = T(s_g - s_\ell)$.
+
+**Symbolic result:**
+
+$$
+\frac{L}{\kB T} = \ln\frac{v_g - b}{v_\ell - b} \qquad L_{\mathrm{m}} = R T\ln\frac{v_g - b}{v_\ell - b}
+$$
+
+**Limit check:** as $T \to T_c$, both coexisting volumes approach $v_c = 3b$, so $(v_g - b)/(v_\ell - b) \to 1$ and $L \to 0$ (the latent heat vanishes at the critical point). Deep below $T_c$, $v_\ell \to b^+$ and $v_g \gg b$, so $L/(\kB T)$ grows large because freeing a tightly packed liquid molecule releases a large free-volume ratio.
+
+**Units:** $(v_g - b)/(v_\ell - b)$ is dimensionless; $[RT] = (\mathrm{J}/(\mathrm{mol}\cdot\mathrm{K}))\cdot\mathrm{K} = \mathrm{J/mol}$.
+
+**Substitution:** $v_g - b = 0.2672 - 0.0428 = 0.2244\,\mathrm{L/mol}$ and $v_\ell - b = 0.0811 - 0.0428 = 0.0383\,\mathrm{L/mol}$. Their ratio is $0.2244/0.0383 = 5.859$, so $L/(\kB T) = \ln 5.859 = 1.77$. Per mole, $L_{\mathrm{m}} = 1.77 \times 8.3145 \times 280 = 4.12 \times 10^3\,\mathrm{J/mol} = 4.12\,\mathrm{kJ/mol}$ (using unrounded $\ln 5.859 = 1.768$ gives $4.116\,\mathrm{kJ/mol}$).
+
+**Result:** $L = 1.77\,\kB T$ per molecule, or $4.12\,\mathrm{kJ/mol}$ ($4.116\,\mathrm{kJ/mol}$ unrounded). Real CO₂ at $280\,\mathrm{K}$ has $L = 9.18\,\mathrm{kJ/mol}$: the model's mean-field attraction fitted at $T_c$ is too weak to hold a real liquid together far below $T_c$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-14-1-5" title="Counting freedoms with the Gibbs phase rule">
+
+Find the number of intensive degrees of freedom $F$ and name what can be varied freely for:
+
+(a) pure liquid water alone;
+
+(b) pure water boiling in an open kettle at sea level;
+
+(c) ice, liquid water, and water vapour coexisting in a sealed triple-point cell;
+
+(d) an aqueous salt solution in equilibrium with pure water vapour.
+
+<Solution>
+
+**Given:** four equilibrium systems with $(C, P) = (1, 1)$, $(1, 2)$, $(1, 3)$, and $(2, 2)$ respectively.
+
+**General law:** Gibbs phase rule, $F = C - P + 2$, where $C$ is the number of chemically independent components and $P$ is the number of coexisting phases.
+
+**Symbolic result:**
+
+$$
+F = C - P + 2
+$$
+
+**Limit check:** adding a coexisting phase ($P \to P + 1$) at fixed $C$ imposes one net $\mu$-equality constraint and lowers $F$ by $1$, reaching $F = 0$ at the maximum possible $P_{\max} = C + 2$ ($3$ phases for one component; $4$ gives $F = -1$, impossible). Adding an independent component ($C \to C + 1$) at fixed $P$ adds one composition freedom and raises $F$ by $1$.
+
+**Units:** $C$, $P$, and $F$ are dimensionless integer counts.
+
+**Substitution:** (a) $C = 1, P = 1 \implies F = 1 - 1 + 2 = 2$. (b) $C = 1, P = 2 \implies F = 1 - 2 + 2 = 1$. (c) $C = 1, P = 3 \implies F = 1 - 3 + 2 = 0$. (d) $C = 2$ (water and salt), $P = 2$ (solution and vapour) $\implies F = 2 - 2 + 2 = 2$.
+
+**Result:** (a) $F = 2$: both $T$ and $P$ vary freely within the liquid region. (b) $F = 1$: only one of $T$ and $P$ is free; once the open atmosphere fixes $P = 1\,\mathrm{atm}$, the temperature is locked at $100\,{}^\circ\mathrm{C}$. (c) $F = 0$: nothing can be varied; the cell pins itself to water's triple point ($273.16\,\mathrm{K}$, $611.657\,\mathrm{Pa}$). (d) $F = 2$: even at fixed $P = 1\,\mathrm{atm}$, one knob remains — changing salt concentration shifts the boiling point upward (boiling-point elevation).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-14-1-6" title="Why the spinodal vanishes above the critical temperature">
+
+For a van der Waals fluid, the spinodal points where $(\partial P/\partial v)_T = 0$ satisfy $\kB T = 2a\,(v - b)^2/v^3$ with $v > b$. Show that this equation has no solution for $T > T_c$, and find the volume at which the two spinodal points meet as $T \to T_c^-$.
+
+<Solution>
+
+**Given:** spinodal condition $\kB T = g(v) \equiv 2a\,(v - b)^2/v^3$ on $v > b$, with $a > 0$, $b > 0$, and $\kB T_c = 8a/(27b)$.
+
+**General law:** a smooth function on $(b, \infty)$ that vanishes at both boundaries achieves its global maximum where its derivative $g'(v) = 0$.
+
+**Symbolic result:** differentiate $g(v) = 2a\,(v - b)^2 v^{-3}$:
+
+$$
+g'(v) = 2a\,\frac{2(v - b)\,v^3 - 3v^2(v - b)^2}{v^6} = \frac{2a\,(v - b)\,(3b - v)}{v^4}
+$$
+
+Setting $g'(v) = 0$ on $v > b$ gives a unique critical point at $v = 3b = v_c$, with maximum value
+
+$$
+g(3b) = \frac{2a\,(3b - b)^2}{(3b)^3} = \frac{8a}{27b} = \kB T_c
+$$
+
+**Limit check:** as $v \to b^+$, $g(v) \to 0$; as $v \to \infty$, $g(v) \sim 2a/v \to 0$. Since $g'(v) > 0$ on $(b, 3b)$ and $g'(v) < 0$ on $(3b, \infty)$, $g$ rises from $0$ to $\kB T_c$ and falls back to $0$. Therefore every $0 < T < T_c$ intersects $g(v) = \kB T$ exactly twice — one liquid spinodal in $(b, 3b)$ and one gas spinodal in $(3b, \infty)$ — and as $T \to T_c^-$ both roots coalesce at $v = 3b = v_c$.
+
+**Units:** $[2a\,(v - b)^2/v^3] = (\mathrm{Pa}\cdot\mathrm{m}^6)\cdot\mathrm{m}^2/\mathrm{m}^3 = \mathrm{Pa}\cdot\mathrm{m}^3 = \mathrm{J}$, matching $[\kB T]$.
+
+**Substitution:** for any $T > T_c$, $\kB T > \kB T_c = \max_{v > b} g(v)$, so $g(v) = \kB T$ has no real root $v > b$, meaning $(\partial P/\partial v)_T = (g(v) - \kB T)/(v - b)^2 < 0$ everywhere.
+
+**Result:** The right-hand side peaks at $v = 3b = v_c$ with value $8a/(27b) = \kB T_c$. Above $T_c$ the equation has no solution, the isotherm slopes downward everywhere without looping, and the two spinodal points meet at $v = v_c$ right as $T \to T_c^-$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Questions on the lesson"
+  ids={['Q-14.1-forbidden-segment', 'Q-14.1-what-fixes-line', 'Q-14.1-lever-rule-numeric', 'Q-14.1-mountain-boiling', 'Q-14.1-two-pressures-l-numeric', 'Q-14.1-kettle-burner', 'Q-14.1-triple-point-freedoms', 'Q-14.1-critical-container']}
+/>
+
+<Summary title="What we learned">
+
+- **Mechanical stability and the spinodal:** a homogeneous fluid requires $(\partial P/\partial v)_T \le 0$. Between the two van der Waals spinodal points ($\kB T = 2a(v - b)^2/v^3$), the slope is positive and no equilibrium state can survive. Stability forbids positive slope, not negative pressure.
+- **Coexistence and the Maxwell theorem:** two coexisting phases share $T$, $P$, and $\mu$. Integrating Gibbs–Duhem ($\mathrm{d}\mu = v\,\mathrm{d}P$) at fixed $T$ turns $\mu_\ell = \mu_g$ into the Maxwell equal-area theorem, $\int_{v_\ell}^{v_g} P\,\mathrm{d}v = P_{\mathrm{sat}}(v_g - v_\ell)$ — a thermodynamic theorem, visible as the self-crossing of the $\mu$–$P$ swallowtail.
+- **The lever rule:** across the flat tie-line, particle conservation fixes the *particle* (mole) fractions $x_g = (v - v_\ell)/(v_g - v_\ell)$ and $x_\ell = (v_g - v)/(v_g - v_\ell)$. Because $v_\ell \ll v_g$, the liquid's *volume* fraction $x_\ell v_\ell / v$ is far smaller than $x_\ell$.
+- **Clausius–Clapeyron and boiling:** differentiating $\mu_\ell = \mu_g$ along the coexistence curve gives $\mathrm{d}P_{\mathrm{sat}}/\mathrm{d}T = L/(T\,\Delta v)$. Boiling happens where $P_{\mathrm{sat}}(T)$ matches ambient pressure ($71\,{}^\circ\mathrm{C}$ on Everest, $100\,{}^\circ\mathrm{C}$ at $1\,\mathrm{atm}$, $121\,{}^\circ\mathrm{C}$ at $2\,\mathrm{atm}$).
+- **Latent heat and auditing fits:** $L = T(s_g - s_\ell)$ is the heat absorbed at fixed $T$ during boiling (extra burner power speeds boiling without raising $T$). In the van der Waals model, the entropy and first-law expressions for $L$ agree identically only at $P_{\mathrm{sat}}$. Fitting $\ln P_{\mathrm{sat}}$ vs $1/T$ for water exposes model bias through curved residuals even when statistical error bars look tiny.
+- **Gibbs phase rule and the critical point:** $F = C - P + 2$ gives $F = 2$ on single-phase areas, $F = 1$ on coexistence curves, and $F = 0$ at the triple point. The vaporization curve *ends* at the critical point, where $L \to 0$ and liquid and gas become one fluid — allowing a continuous supercritical detour with no phase transition at all.
+- **Binodal, spinodal, and mean-field limits:** between the binodal and spinodal live real metastable states (superheated liquids, supercooled vapours) whose lifetimes belong to nucleation kinetics. The van der Waals model reproduces the structure of coexistence, misses real $P_{\mathrm{sat}}$ and $L$ far below $T_c$, and gives mean-field exponent $1/2$ rather than the real universal $0.32$.
+
+<Revisit id="pred-14-1" />
+
+</Summary>
+
+</Page>
