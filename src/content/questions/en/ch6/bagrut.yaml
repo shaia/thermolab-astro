@@ -1,0 +1,479 @@
+# Module 06 review problems (exam-level, 25 points each, >= 13 open points, last part open with
+# limit check and rubric). Fresh problems extending ThermoLab's 06-processes-problems.md without
+# repeating Lesson 6.1's six worked examples:
+#   Q-6-bagrut-1: four quasistatic families & Mayer's relation for 1.50 mol diatomic gas (f = 5)
+#   Q-6-bagrut-2: three adiabatic expansions of 2.00 mol diatomic gas from 400 K, 12.0 L to 36.0 L
+#   Q-6-bagrut-3: two-stage vs single-stage sudden adiabatic compression of 1.50 mol helium (f = 3)
+#   Q-6-bagrut-4: dry atmospheric convection & polytropic processes (PV^n = const)
+# Every number verified against src/physics/processes.ts (R_GAS = 8.314462618 J/(mol*K)).
+lang: en
+chapter: 6
+questions:
+  - id: Q-6-bagrut-1
+    type: bagrut
+    title: >-
+      Four quasistatic families, Mayer's relation, and the slope of the adiabat
+    prompt: >-
+      A sample of $n = 1.50\,\text{mol}$ of a diatomic ideal gas at room temperature ($f = 5$, $\gamma = 7/5$) starts in equilibrium at $T_1 = 300.0\,\text{K}$ and $V_1 = 15.0\,\text{L}$ ($P_1 = 249.4\,\text{kPa}$, $P_1 V_1 = nRT_1 = 3742\,\text{J}$). From this common state it is taken separately along four quasistatic processes: (1) isochoric heating to $T_2 = 600.0\,\text{K}$; (2) isobaric expansion to $V_2 = 30.0\,\text{L}$; (3) isothermal expansion to $V_2 = 30.0\,\text{L}$; and (4) quasistatic adiabatic expansion to $V_2 = 30.0\,\text{L}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-3]
+        prompt: >-
+          Compute the heat $Q_P$ absorbed by the gas during the isobaric expansion (2) from $15.0\,\text{L}$ to $30.0\,\text{L}$, in joules.
+        answer: 13095
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          Doubling $V$ at fixed $P$ doubles $T$ to $600.0\,\text{K}$ ($\Delta T = 300.0\,\text{K}$). With $C_P = \tfrac72 nR = 43.65\,\text{J/K}$, $Q_P = C_P\Delta T = \tfrac72 nRT_1 = 3.5 \times 3741.5 = +13095\,\text{J}$.
+        wrongFeedback: >-
+          Along an isobar, doubling $V$ doubles $T$ ($\Delta T = 300.0\,\text{K}$), and $Q_P = C_P\Delta T = \tfrac{f+2}{2}nR\Delta T$ with $f = 5$.
+        commonWrong:
+          - value: 9354
+            feedback: >-
+              That is $Q_V = C_V\Delta T = \tfrac52 nR\Delta T = 9354\,\text{J}$ (constant volume). At constant pressure you must also supply the expansion work $-\Won = nR\Delta T = 3742\,\text{J}$, giving $Q_P = 13095\,\text{J}$.
+            misconception: MC-cp-equals-cv
+          - value: 3742
+            feedback: >-
+              That is only the expansion work $|\Won| = P_1\Delta V = nR\Delta T = 3742\,\text{J}$. You must add $\Delta U = C_V\Delta T = 9354\,\text{J}$ to get $Q_P = 13095\,\text{J}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          Compute the work $\Won^{\mathrm{ad}}$ done on the gas during the quasistatic adiabatic expansion (4) from $15.0\,\text{L}$ to $30.0\,\text{L}$, in joules.
+        answer: -2265
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          Along the quasistatic adiabat, $T_2 = T_1(V_1/V_2)^{\gamma - 1} = 300.0 \times 2^{-2/5} = 227.4\,\text{K}$, so $\Won^{\mathrm{ad}} = \Delta U = C_V(T_2 - T_1) = 31.18 \times (227.36 - 300.0) = -2265\,\text{J}$.
+        wrongFeedback: >-
+          Find $T_2 = T_1(V_1/V_2)^{\gamma - 1}$ with $\gamma = 7/5$, then use $Q = 0 \implies \Won^{\mathrm{ad}} = \Delta U = \tfrac52 nR(T_2 - T_1)$.
+        commonWrong:
+          - value: 2265
+            feedback: >-
+              Sign flipped: the gas expands from $15.0\,\text{L}$ to $30.0\,\text{L}$, pushing the boundary outward, so $\Won^{\mathrm{ad}} < 0$ ($-2265\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+          - value: -2593
+            feedback: >-
+              That is the isothermal work $-nRT_1\ln 2 = -2593\,\text{J}$. Along the adiabat the gas cools to $227.4\,\text{K}$, so its pressure drops faster and it does less work ($-2265\,\text{J}$).
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-3]
+        prompt: >-
+          Compare the four quasistatic processes starting from $(300.0\,\text{K}, 15.0\,\text{L})$. Which statement about their first-law ledgers is correct?
+        choices:
+          - text: >-
+              Processes (1) and (2) share the exact same $\Delta U = +9354\,\text{J}$, while $Q_P - Q_V = +3742\,\text{J} = -\Won^{\mathrm{bar}}$; between $15.0\,\text{L}$ and $30.0\,\text{L}$, $|\Won|$ decreases from isobaric ($3742\,\text{J}$) to isothermal ($2593\,\text{J}$) to adiabatic ($2265\,\text{J}$).
+            correct: true
+            feedback: >-
+              Right. Both (1) and (2) span $300 \to 600\,\text{K}$, so $\Delta U = C_V\Delta T$ is identical and the extra heat in (2) pays solely for the isobaric expansion work. For the three expansions to $30.0\,\text{L}$, the curves sit in pressure order $P_{\mathrm{bar}} > P_{\mathrm{iso}} > P_{\mathrm{ad}}$, giving the same ordering for $|\Won|$.
+          - text: >-
+              Processes (1) and (2) absorb the same heat $Q = +9354\,\text{J}$ because both raise the same $1.50\,\text{mol}$ of gas from $300\,\text{K}$ to $600\,\text{K}$.
+            feedback: >-
+              Raising $T$ by $300\,\text{K}$ fixes $\Delta U = +9354\,\text{J}$, not $Q$. At constant pressure the gas also does $3742\,\text{J}$ of expansion work, so $Q_P = Q_V + 3742\,\text{J} = +13095\,\text{J}$.
+            misconception: MC-cp-equals-cv
+          - text: >-
+              The adiabatic expansion (4) delivers more work than the isothermal expansion (3) because no heat is lost through the walls.
+            feedback: >-
+              During isothermal expansion heat *enters* ($+2593\,\text{J}$) to maintain the temperature and pressure. Shutting off heat forces the gas to cool, dropping $P$ below the isotherm and lowering $|\Won|$ from $2593\,\text{J}$ to $2265\,\text{J}$.
+          - text: >-
+              The isothermal expansion (3) has $Q = 0$ because its temperature does not change.
+            feedback: >-
+              Constant $T$ sets $\Delta U = 0$, not $Q = 0$. By the first law, $Q = -\Won = +2593\,\text{J}$ must enter from the reservoir to offset the work done during expansion.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-6.1-2, OBJ-6.1-3]
+        prompt: >-
+          For $n$ moles of an ideal gas with $f$ active quadratic degrees of freedom ($U = \tfrac{f}{2}nRT$, $PV = nRT$), start from the first law $\mathrm{d}U = \dbar Q + \dbar\Won$ to: (i) derive Mayer's relation $C_P - C_V = nR$ and $\gamma = C_P/C_V = (f + 2)/f$; (ii) derive the quasistatic adiabatic law $PV^\gamma = \mathrm{const}$, stating explicitly where the quasistatic condition enters; and (iii) prove that through any common state $(V, P)$ the slope of the adiabat obeys $(\partial P/\partial V)_{\mathrm{ad}} = \gamma\,(\partial P/\partial V)_T$. Evaluate the slope ratio for this diatomic gas ($f = 5$), contrast it with a monatomic gas ($f = 3$), and check the limit $f \to \infty$.
+        solution:
+          - kind: law
+            text: >-
+              First law $\mathrm{d}U = \dbar Q + \dbar\Won$ with boundary work $\dbar\Won = -P_{\mathrm{ext}}\,\mathrm{d}V$; ideal gas equation of state $PV = nRT$ and equipartition energy $U = \tfrac{f}{2}nRT$ (so $C_V = (\partial U/\partial T)_V = \tfrac{f}{2}nR$).
+          - kind: manipulation
+            text: >-
+              (i) For a quasistatic process ($P_{\mathrm{ext}} = P$), $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V = C_V\,\mathrm{d}T + P\,\mathrm{d}V$. At constant $P$, differentiating $PV = nRT$ gives $P\,\mathrm{d}V = nR\,\mathrm{d}T$, so $\dbar Q_P = (C_V + nR)\,\mathrm{d}T$, yielding $C_P = C_V + nR = \tfrac{f+2}{2}nR$ and $\gamma = C_P/C_V = (f+2)/f$. (ii) Setting $\dbar Q = 0$ and requiring quasistatic equilibrium ($P_{\mathrm{ext}} = P$ at every instant so $P = nRT/V$ replaces $P_{\mathrm{ext}}$) gives $C_V\,\mathrm{d}T + (nRT/V)\,\mathrm{d}V = 0$. Dividing by $C_V T$ and using $nR/C_V = (C_P - C_V)/C_V = \gamma - 1$ gives $\mathrm{d}T/T + (\gamma - 1)\,\mathrm{d}V/V = 0$, integrating to $TV^{\gamma - 1} = \mathrm{const}$; substituting $T = PV/(nR)$ yields $PV^\gamma = \mathrm{const}$. (iii) Differentiating $PV = \mathrm{const}$ along an isotherm gives $V\,\mathrm{d}P + P\,\mathrm{d}V = 0 \implies (\partial P/\partial V)_T = -P/V$. Differentiating $PV^\gamma = \mathrm{const}$ along an adiabat gives $V^\gamma\,\mathrm{d}P + \gamma P V^{\gamma - 1}\,\mathrm{d}V = 0 \implies (\partial P/\partial V)_{\mathrm{ad}} = -\gamma P/V$.
+          - kind: formula
+            text: >-
+              $C_P - C_V = nR \qquad \gamma = \frac{f + 2}{f} \qquad PV^\gamma = \mathrm{const} \qquad \left(\frac{\partial P}{\partial V}\right)_{\!\mathrm{ad}} = \gamma\left(\frac{\partial P}{\partial V}\right)_{\!T}$
+          - kind: substitution
+            text: >-
+              For our room-temperature diatomic gas ($f = 5$): $C_V = \tfrac52 nR = 31.18\,\text{J/K}$, $C_P = \tfrac72 nR = 43.65\,\text{J/K}$, $C_P - C_V = 12.47\,\text{J/K} = nR$, and $\gamma = 7/5 = 1.40$. At any common state $(V, P)$, the diatomic adiabat is $1.40$ times steeper than the isotherm — less steep than a monatomic gas ($f = 3$, $\gamma = 5/3 \approx 1.67$), because rotational modes act as an extra internal energy reserve that reduces cooling per unit work.
+          - kind: limit
+            text: >-
+              Let $f \to \infty$ (a complex polyatomic molecule with infinitely many active internal modes): $\gamma = 1 + 2/f \to 1^+$, the work share of isobaric heating $nR/C_P = 2/(f+2) \to 0$, and $(\partial P/\partial V)_{\mathrm{ad}} \to (\partial P/\partial V)_T$. Physically, an infinite internal-energy bank absorbs the cost of adiabatic expansion with negligible temperature drop, so the adiabat merges into the isotherm. At the opposite end, $f = 3$ gives the steepest classical ideal-gas adiabat ($\gamma = 5/3$).
+          - kind: units
+            text: >-
+              $[C_P] = [C_V] = [nR] = \text{J/K}$; $\gamma$ is dimensionless; $[(\partial P/\partial V)] = \text{Pa}/\text{m}^3$ on both sides of the slope identity.
+          - kind: result
+            text: >-
+              $C_P - C_V = nR$, $\gamma = (f + 2)/f$, $PV^\gamma = \mathrm{const}$ (requiring $\dbar Q = 0$, quasistatic $P_{\mathrm{ext}} = P$, and constant-$f$ ideal gas), and $(\partial P/\partial V)_{\mathrm{ad}} = \gamma(\partial P/\partial V)_T$, equal to $1.40$ times the isothermal slope for $f = 5$ and approaching $1$ as $f \to \infty$.
+        rubric:
+          - text: >-
+              Derives Mayer's relation $C_P - C_V = nR$ and $\gamma = (f + 2)/f$ from $\dbar Q = \mathrm{d}U + P\,\mathrm{d}V$ and $PV = nRT$.
+            weight: 3
+          - text: >-
+              Derives $PV^\gamma = \mathrm{const}$ and explicitly identifies where the quasistatic condition $P_{\mathrm{ext}} = P$ enters.
+            weight: 4
+          - text: >-
+              Proves $(\partial P/\partial V)_{\mathrm{ad}} = \gamma(\partial P/\partial V)_T$ and evaluates $\gamma = 7/5 = 1.40$ vs monatomic $5/3$.
+            weight: 3
+          - text: >-
+              Checks the $f \to \infty$ limit physically ($\gamma \to 1$, adiabat merges with isotherm) and checks units.
+            weight: 3
+
+  - id: Q-6-bagrut-2
+    type: bagrut
+    title: >-
+      Three adiabatic expansions of a diatomic gas to triple the volume
+    prompt: >-
+      An insulated cylinder holds $n = 2.00\,\text{mol}$ of a diatomic ideal gas ($f = 5$, $\gamma = 7/5$) in equilibrium at $T_1 = 400.0\,\text{K}$ and $V_1 = 12.0\,\text{L}$ ($P_1 V_1 = 6652\,\text{J}$, $P_1 = 554.3\,\text{kPa}$). With the walls kept thermally insulated ($Q = 0$), the gas expands to final volume $V_2 = 36.0\,\text{L}$ ($r = V_2/V_1 = 3$) along three different routes: (I) a slow quasistatic adiabatic expansion; (II) an irreversible expansion against a constant external pressure $P_{\mathrm{ext}}$ chosen so that mechanical equilibrium ($P_2 = P_{\mathrm{ext}}$) brings the piston to rest at exactly $36.0\,\text{L}$; and (III) a free expansion into an evacuated chamber ($P_{\mathrm{ext}} = 0$).
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-2]
+        prompt: >-
+          Compute the final temperature $T_2^{(\mathrm{I})}$ of the slow quasistatic adiabatic expansion (I) to $36.0\,\text{L}$, in kelvin.
+        answer: 257.8
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          Along the quasistatic adiabat, $T_2^{(\mathrm{I})} = T_1(V_1/V_2)^{\gamma - 1} = 400.0 \times 3^{-2/5} = 257.8\,\text{K}$.
+        wrongFeedback: >-
+          Use $T V^{\gamma - 1} = \mathrm{const}$ with $\gamma = 7/5$ (so $\gamma - 1 = 0.40$) and $V_2/V_1 = 3$.
+        commonWrong:
+          - value: 192.3
+            feedback: >-
+              That used $\gamma = 5/3$ (monatomic gas). For a diatomic gas at $400\,\text{K}$, $f = 5$ and $\gamma = 7/5$, giving $400 \times 3^{-0.4} = 257.8\,\text{K}$.
+          - value: 400
+            feedback: >-
+              $400\,\text{K}$ is the final temperature of the free expansion (III), where no work is done. In the slow expansion (I) the gas does work against the piston and cools to $257.8\,\text{K}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          Compute the constant external pressure $P_{\mathrm{ext}}$ (in $\text{kPa}$) required for the irreversible fixed-load expansion (II) to come to mechanical equilibrium at $V_2 = 36.0\,\text{L}$.
+        answer: 145.9
+        unit: kPa
+        tolerance: 0.02
+        correctFeedback: >-
+          Setting $\Delta U = \tfrac52(P_{\mathrm{ext}}V_2 - P_1 V_1) = -P_{\mathrm{ext}}(V_2 - V_1)$ gives $P_{\mathrm{ext}}/P_1 = f/[r(f+2) - 2] = 5/(3 \times 7 - 2) = 5/19$, so $P_{\mathrm{ext}} = (5/19)(554.3\,\text{kPa}) = 145.9\,\text{kPa}$.
+        wrongFeedback: >-
+          Use $Q = 0 \implies \tfrac{f}{2}(P_2 V_2 - P_1 V_1) = -P_{\mathrm{ext}}(V_2 - V_1)$ with $P_2 = P_{\mathrm{ext}}$, $f = 5$, and $V_2 = 3V_1$.
+        commonWrong:
+          - value: 119.1
+            feedback: >-
+              That is the quasistatic adiabatic final pressure $P_1 \cdot 3^{-7/5} = 119.1\,\text{kPa}$. The fixed-load expansion is irreversible and does not obey $PV^\gamma = \mathrm{const}$; it stops warmer at $145.9\,\text{kPa}$.
+            misconception: MC-adiabatic-is-pv-gamma
+          - value: 184.8
+            feedback: >-
+              That is the isothermal/free-expansion pressure $P_1/3 = 184.8\,\text{kPa}$. Because the gas does work against $P_{\mathrm{ext}}$, it cools to $315.8\,\text{K}$ and equilibrates at $145.9\,\text{kPa}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-4, OBJ-6.1-5]
+        prompt: >-
+          All three routes are adiabatic ($Q = 0$) and end at $36.0\,\text{L}$. How do they rank in work extracted $|\Won|$ and final temperature $T_2$, and which routes obey $PV^\gamma = \mathrm{const}$?
+        choices:
+          - text: >-
+              $|\Won^{(\mathrm{I})}| > |\Won^{(\mathrm{II})}| > |\Won^{(\mathrm{III})}| = 0$, with the opposite temperature order $T_2^{(\mathrm{I})} < T_2^{(\mathrm{II})} < T_2^{(\mathrm{III})} = 400\,\text{K}$; only route (I) obeys $PV^\gamma = \mathrm{const}$.
+            correct: true
+            feedback: >-
+              Right. Since $Q = 0$, $\Delta U = C_V(T_2 - T_1) = \Won = -|\Won|$: every extra joule of work extracted cools the gas further. Only route (I) is quasistatic ($P_{\mathrm{ext}} = P$ throughout), so routes (II) and (III) violate $PV^\gamma = \mathrm{const}$ even though $Q = 0$.
+          - text: >-
+              All three routes obey $PV^\gamma = \mathrm{const}$ and end at $T_2 = 257.8\,\text{K}$ because all three are thermally insulated ($Q = 0$) expansions to $36.0\,\text{L}$.
+            feedback: >-
+              $Q = 0$ alone never implies $PV^\gamma = \mathrm{const}$: the derivation also requires $P_{\mathrm{ext}} = P$ at every instant. Only route (I) is quasistatic.
+            misconception: MC-adiabatic-is-pv-gamma
+          - text: >-
+              In the free expansion (III), the gas cools below $400\,\text{K}$ because expanding gases always lose temperature when their volume triples.
+            feedback: >-
+              Into a vacuum, $P_{\mathrm{ext}} = 0 \implies \Won = 0$; with $Q = 0$, the first law forces $\Delta U = 0$ and hence $\Delta T = 0$ ($T_2^{(\mathrm{III})} = 400.0\,\text{K}$) for an ideal gas.
+            misconception: MC-free-expansion-cools
+          - text: >-
+              The fixed-load expansion (II) extracts more work than the slow expansion (I) because the gas pushes against a higher final pressure ($145.9\,\text{kPa} > 119.1\,\text{kPa}$).
+            feedback: >-
+              Along route (I) the pressure starts at $554.3\,\text{kPa}$ and stays well above $145.9\,\text{kPa}$ over most of the stroke, delivering $5913\,\text{J}$ of work versus only $3501\,\text{J}$ along route (II).
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-6.1-2, OBJ-6.1-4, OBJ-6.1-5]
+        prompt: >-
+          For an ideal gas with $f$ degrees of freedom expanding adiabatically ($Q = 0$) from $(P_1, V_1, T_1)$ to $V_2 = r V_1$ ($r > 1$), derive symbolic expressions for $T_2/T_1$ and $\Won/(P_1 V_1)$ along all three routes (I slow adiabat, II fixed-load equilibrium at $r V_1$, III free expansion). Evaluate $\Won^{(\mathrm{I})}$, $\Won^{(\mathrm{II})}$, $\Won^{(\mathrm{III})}$, and the percentage work advantage of route (I) over route (II) for this diatomic $r = 3$ expansion. Check both limits $r \to 1^+$ (showing that routes I and II agree to first order in $\epsilon = r - 1$ and diverge at second order) and $r \to \infty$ (contrasting the two final temperatures).
+        solution:
+          - kind: law
+            text: >-
+              First law with $Q = 0$: $\Delta U = \tfrac{f}{2}P_1 V_1(T_2/T_1 - 1) = \Won$. Route (I): quasistatic adiabat $TV^{2/f} = \mathrm{const}$. Route (II): $\Won = -P_{\mathrm{ext}}(V_2 - V_1)$ and mechanical equilibrium $P_{\mathrm{ext}} V_2 = nRT_2$. Route (III): $P_{\mathrm{ext}} = 0 \implies \Won = 0$.
+          - kind: manipulation
+            text: >-
+              Route (I): $T_2^{(\mathrm{I})}/T_1 = r^{-2/f}$ and $\Won^{(\mathrm{I})}/(P_1 V_1) = \tfrac{f}{2}(r^{-2/f} - 1)$. Route (II): writing $x = P_{\mathrm{ext}}/P_1$, mechanical equilibrium gives $T_2/T_1 = rx$, and $\Delta U = \Won$ becomes $\tfrac{f}{2}(rx - 1) = -x(r - 1)$, so $x[r(f+2) - 2] = f$. Hence $P_{\mathrm{ext}}/P_1 = f/[r(f+2) - 2]$, $T_2^{(\mathrm{II})}/T_1 = fr/[r(f+2) - 2]$, and $\Won^{(\mathrm{II})}/(P_1 V_1) = -x(r - 1) = -f(r - 1)/[r(f+2) - 2]$. Route (III): $\Won^{(\mathrm{III})} = 0 \implies \Delta U = 0 \implies T_2^{(\mathrm{III})}/T_1 = 1$.
+          - kind: formula
+            text: >-
+              $\frac{T_2^{(\mathrm{I})}}{T_1} = r^{-2/f}, \; \frac{\Won^{(\mathrm{I})}}{P_1 V_1} = \frac{f}{2}\!\left(r^{-2/f} - 1\right) \qquad \frac{T_2^{(\mathrm{II})}}{T_1} = \frac{fr}{r(f+2) - 2}, \; \frac{\Won^{(\mathrm{II})}}{P_1 V_1} = -\frac{f(r - 1)}{r(f+2) - 2} \qquad \frac{T_2^{(\mathrm{III})}}{T_1} = 1, \; \Won^{(\mathrm{III})} = 0$
+          - kind: substitution
+            text: >-
+              At $f = 5$, $r = 3$, $P_1 V_1 = 6651.6\,\text{J}$: Route (I) gives $T_2^{(\mathrm{I})} = 400 \times 3^{-0.4} = 257.8\,\text{K}$ and $\Won^{(\mathrm{I})} = \tfrac52(6651.6)(3^{-0.4} - 1) = -5913\,\text{J}$. Route (II) gives $P_{\mathrm{ext}}/P_1 = 5/19$, $T_2^{(\mathrm{II})} = (15/19)(400) = 315.8\,\text{K}$, and $\Won^{(\mathrm{II})} = -(10/19)(6651.6) = -3501\,\text{J}$. Route (III) gives $T_2^{(\mathrm{III})} = 400.0\,\text{K}$ and $\Won^{(\mathrm{III})} = 0$. The slow adiabat extracts $(5913.3/3500.8 - 1) \times 100\% = 68.9\%$ more work than the fixed load.
+          - kind: limit
+            text: >-
+              For $r = 1 + \epsilon$ ($\epsilon \to 0^+$): expanding $r^{-2/f} = 1 - \tfrac{2}{f}\epsilon + \tfrac{f+2}{f^2}\epsilon^2 + O(\epsilon^3)$ gives $\Won^{(\mathrm{I})}/(P_1 V_1) = -\epsilon + \tfrac{\gamma}{2}\epsilon^2 + O(\epsilon^3)$, whereas $\Won^{(\mathrm{II})}/(P_1 V_1) = -\epsilon/(1 + \gamma\epsilon) = -\epsilon + \gamma\epsilon^2 + O(\epsilon^3)$. Both agree to first order ($-P_1\Delta V$), while irreversibility costs a positive second-order triangle $|\Won^{(\mathrm{I})}| - |\Won^{(\mathrm{II})}| \approx \tfrac12\gamma P_1 V_1\epsilon^2$. For $r \to \infty$: route (I) cools all the way to $T_2^{(\mathrm{I})} \to 0$ and extracts the entire initial internal energy ($\Won^{(\mathrm{I})} \to -\tfrac{f}{2}P_1 V_1$), whereas route (II) approaches a nonzero temperature floor $T_2^{(\mathrm{II})} \to \tfrac{f}{f+2}T_1 = \tfrac57(400) = 285.7\,\text{K}$ with $\Won^{(\mathrm{II})} \to -\tfrac{f}{f+2}P_1 V_1$ (at most $2/(f+2) = 28.6\%$ of the initial internal energy).
+          - kind: units
+            text: >-
+              $r$, $f$, and $\gamma$ are dimensionless; $[P_1 V_1] = \text{Pa}\cdot\text{m}^3 = \text{J}$, so all three $\Won$ values are in joules and $T_2$ in kelvin.
+          - kind: result
+            text: >-
+              $\Won^{(\mathrm{I})} = -5913\,\text{J}$ ($257.8\,\text{K}$), $\Won^{(\mathrm{II})} = -3501\,\text{J}$ ($315.8\,\text{K}$), $\Won^{(\mathrm{III})} = 0$ ($400.0\,\text{K}$); route (I) delivers $68.9\%$ more work than route (II), agreeing with route (II) to $O(\epsilon)$ as $r \to 1^+$ and beating its nonzero temperature floor $\tfrac{f}{f+2}T_1$ as $r \to \infty$.
+        rubric:
+          - text: >-
+              Derives symbolic expressions for $T_2/T_1$ and $\Won/(P_1 V_1)$ for all three routes in terms of $f$ and $r$.
+            weight: 4
+          - text: >-
+              Evaluates $\Won^{(\mathrm{I})} = -5913\,\text{J}$, $\Won^{(\mathrm{II})} = -3501\,\text{J}$, $\Won^{(\mathrm{III})} = 0$, and the $68.9\%$ advantage correctly.
+            weight: 3
+          - text: >-
+              Expands both routes as $r = 1 + \epsilon \to 1^+$ to show first-order agreement and $O(\epsilon^2)$ irreversibility loss.
+            weight: 3
+          - text: >-
+              Takes the $r \to \infty$ limit contrasting $T_2^{(\mathrm{I})} \to 0$ with the floor $\tfrac{f}{f+2}T_1$ and verifies units.
+            weight: 3
+
+  - id: Q-6-bagrut-3
+    type: bagrut
+    title: >-
+      Single-stage versus two-stage sudden adiabatic compression
+    prompt: >-
+      A thermally insulated cylinder ($Q = 0$) contains $n_{\mathrm{mol}} = 1.50\,\text{mol}$ of helium ($f = 3$, $\gamma = 5/3$) in equilibrium at $P_1 = 100\,\text{kPa}$ and $T_1 = 300.0\,\text{K}$ ($P_1 V_1 = 3742\,\text{J}$, $V_1 = 37.42\,\text{L}$). We compress the gas to final equilibrium pressure $P_2 = 400\,\text{kPa}$ ($\alpha = P_2/P_1 = 4$) along three adiabatic routes: (I) a direct jump to a constant external load $P_{\mathrm{ext}} = 400\,\text{kPa}$ until mechanical equilibrium; (II) two successive sudden jumps — first $P_{\mathrm{ext},1} = 200\,\text{kPa}$ until equilibrium, then $P_{\mathrm{ext},2} = 400\,\text{kPa}$ until equilibrium; and (III) a slow quasistatic adiabatic compression to $400\,\text{kPa}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          Find the final temperature $T_f^{(\mathrm{I})}$ of the helium after the direct single-stage jump (I) to $400\,\text{kPa}$, in kelvin.
+        answer: 660
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          With $Q = 0$ and $P_2 = P_{\mathrm{ext}} = 4P_1$, $T_f^{(\mathrm{I})}/T_1 = (f + 2\alpha)/(f + 2) = (3 + 8)/5 = 2.20$, so $T_f^{(\mathrm{I})} = 2.20 \times 300.0 = 660.0\,\text{K}$.
+        wrongFeedback: >-
+          Solve $\Delta U = \tfrac32 n_{\mathrm{mol}}R(T_f - T_1) = -P_{\mathrm{ext}}(V_f - V_1)$ using $V_f = n_{\mathrm{mol}}RT_f/P_{\mathrm{ext}}$ and $P_{\mathrm{ext}} = 4P_1$.
+        commonWrong:
+          - value: 522.3
+            feedback: >-
+              That is the quasistatic adiabatic temperature $300 \times 4^{2/5} = 522.3\,\text{K}$. A sudden slam is not quasistatic, so $PV^\gamma = \mathrm{const}$ fails and the dissipated work heats the gas to $660.0\,\text{K}$.
+            misconception: MC-adiabatic-is-pv-gamma
+          - value: 1200
+            feedback: >-
+              $4T_1 = 1200\,\text{K}$ assumes constant volume. Here the piston moves inward to $V_f = 20.58\,\text{L}$, giving $T_f^{(\mathrm{I})} = 660.0\,\text{K}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-4]
+        prompt: >-
+          Find the total work $\Won^{(\mathrm{II})} = \Won^{(1)} + \Won^{(2)}$ done on the helium during the two-stage sudden compression (II) via $200\,\text{kPa}$, in joules.
+        answer: 5388
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          Each doubling of $P_{\mathrm{ext}}$ multiplies $T$ by $(3 + 4)/5 = 1.40$: $300.0 \to 420.0 \to 588.0\,\text{K}$. Thus $\Won^{(\mathrm{II})} = \Delta U = \tfrac32(3741.5)(1.96 - 1) = +5388\,\text{J}$ ($2245\,\text{J}$ in stage 1 plus $3143\,\text{J}$ in stage 2).
+        wrongFeedback: >-
+          Apply the constant-load formula twice (from $100$ to $200\,\text{kPa}$, then $200$ to $400\,\text{kPa}$), and use $\Won^{(\mathrm{II})} = C_V(T_f^{(\mathrm{II})} - T_1)$.
+        commonWrong:
+          - value: 6735
+            feedback: >-
+              That is the single-stage work $\Won^{(\mathrm{I})} = +6735\,\text{J}$. Splitting the compression at $200\,\text{kPa}$ cuts the work required to $+5388\,\text{J}$.
+          - value: 4159
+            feedback: >-
+              That is the quasistatic adiabatic work $\Won^{(\mathrm{III})} = +4159\,\text{J}$. Two finite sudden jumps still dissipate extra work, costing $+5388\,\text{J}$.
+            misconception: MC-adiabatic-is-pv-gamma
+          - value: -5388
+            feedback: >-
+              Sign flipped: the helium is compressed, so work is done *on* the gas and $\Won^{(\mathrm{II})} > 0$ ($+5388\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-2, OBJ-6.1-4]
+        prompt: >-
+          Compare the three adiabatic compressions to $P_2 = 400\,\text{kPa}$: (I) single jump, (II) two jumps, and (III) quasistatic adiabat. Which statement is true?
+        choices:
+          - text: >-
+              As the number of stages increases (I $\to$ II $\to$ III), the work done on the gas decreases ($6735 \to 5388 \to 4159\,\text{J}$), the final temperature decreases ($660 \to 588 \to 522\,\text{K}$), and the final volume gets *smaller* ($20.58 \to 18.33 \to 16.29\,\text{L}$).
+            correct: true
+            feedback: >-
+              Right. Smaller pressure steps mean less mechanical dissipation, so less work is converted into extra internal energy; ending cooler at the same $400\,\text{kPa}$ makes the gas occupy a smaller volume $V_f = n_{\mathrm{mol}}RT_f/P_2$.
+          - text: >-
+              Slamming the piston directly to $400\,\text{kPa}$ (I) takes less work than compressing slowly (III) because the piston stops at a larger volume ($20.58\,\text{L}$ instead of $16.29\,\text{L}$).
+            feedback: >-
+              Even though $|\Delta V|$ is smaller in (I), the piston pushes at the full $400\,\text{kPa}$ from the start instead of ramping up gradually, costing $+6735\,\text{J}$ — $62\%$ more work than the slow adiabat ($+4159\,\text{J}$).
+            misconception: MC-slam-cheaper
+          - text: >-
+              All three routes end at the same final volume and temperature because all three start at $(100\,\text{kPa}, 300\,\text{K})$, have $Q = 0$, and end at $400\,\text{kPa}$.
+            feedback: >-
+              $Q = 0$ fixes $\Delta U = \Won$, not a unique final state. Because $\Won$ depends on how the boundary pressure is applied, the three routes land at three distinct temperatures and volumes.
+            misconception: MC-adiabatic-is-pv-gamma
+          - text: >-
+              Adding an intermediate stage at $200\,\text{kPa}$ increases the total work because the piston accelerates and comes to rest twice.
+            feedback: >-
+              Pushing at $200\,\text{kPa}$ during the first half of the stroke avoids over-driving the gas at $400\,\text{kPa}$, lowering total work from $6735\,\text{J}$ to $5388\,\text{J}$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-6.1-2, OBJ-6.1-4]
+        prompt: >-
+          Generalise to $n$ equal-ratio sudden adiabatic compression steps of an ideal gas with $f$ degrees of freedom from $(P_1, V_1, T_1)$ to final pressure $P_f = \alpha P_1$ ($\alpha > 1$), where each step multiplies the external pressure by $r = \alpha^{1/n}$ and waits for mechanical equilibrium. Derive exact expressions for $T_f^{(n)}/T_1$, $V_f^{(n)}/V_1$, and $\Won^{(n)}$ in terms of $f$, $\alpha$, $n$, and $P_1 V_1$. Evaluate $(T_f, V_f, \Won)$ for $n = 1$, $n = 2$, and the quasistatic adiabat in this helium problem. Prove rigorously that in the limit $n \to \infty$ the $n$-step irreversible compression converges to the quasistatic adiabatic law $T_f/T_1 = \alpha^{(\gamma - 1)/\gamma}$ and $P_f V_f^\gamma = P_1 V_1^\gamma$, and check the limit $\alpha \to 1^+$.
+        solution:
+          - kind: law
+            text: >-
+              For one thermally insulated step ($Q = 0$) from equilibrium $(P, V, T)$ against constant external pressure $P' = rP$ until equilibrium ($P_{\mathrm{final}} = rP$): $\Delta U = \tfrac{f}{2}(rP V' - PV) = -rP(V' - V)$ and $PV = n_{\mathrm{mol}}RT$.
+          - kind: manipulation
+            text: >-
+              Collecting $V'$ gives $(\tfrac{f}{2} + 1)rP V' = (\tfrac{f}{2} + r)PV$, so each stage multiplies $PV$ — and hence $T$ — by the exact factor $(f + 2r)/(f + 2)$ and multiplies $V$ by $(f + 2r)/[r(f + 2)]$. Chaining $n$ equal-ratio stages with $r = \alpha^{1/n}$ raises the temperature factor to the $n$-th power, while $V_f^{(n)}/V_1 = (T_f^{(n)}/T_1)/\alpha$. Because $Q = 0$ on every stage, $\Won^{(n)} = \Delta U = \tfrac{f}{2}P_1 V_1(T_f^{(n)}/T_1 - 1)$.
+          - kind: formula
+            text: >-
+              $\frac{T_f^{(n)}}{T_1} = \left(\frac{f + 2\alpha^{1/n}}{f + 2}\right)^{\!n} \qquad \frac{V_f^{(n)}}{V_1} = \frac{1}{\alpha}\left(\frac{f + 2\alpha^{1/n}}{f + 2}\right)^{\!n} \qquad \Won^{(n)} = \frac{f}{2}P_1 V_1\!\left[\left(\frac{f + 2\alpha^{1/n}}{f + 2}\right)^{\!n} - 1\right]$
+          - kind: substitution
+            text: >-
+              For helium ($f = 3$, $\alpha = 4$, $P_1 V_1 = 3741.5\,\text{J}$, $V_1 = 37.42\,\text{L}$): $n = 1$ gives $T_f = 300(11/5) = 660.0\,\text{K}$, $V_f = 0.55 V_1 = 20.58\,\text{L}$, $\Won^{(1)} = +6735\,\text{J}$. $n = 2$ ($r = 2$) gives $T_f = 300(7/5)^2 = 588.0\,\text{K}$, $V_f = 0.49 V_1 = 18.33\,\text{L}$, $\Won^{(2)} = +5388\,\text{J}$. Quasistatic adiabat ($n \to \infty$): $T_f = 300 \times 4^{2/5} = 522.3\,\text{K}$, $V_f = 37.42 \times 4^{-3/5} = 16.29\,\text{L}$, $\Won^{(\infty)} = +4159\,\text{J}$.
+          - kind: limit
+            text: >-
+              As $n \to \infty$, $\alpha^{1/n} = e^{(\ln\alpha)/n} = 1 + \dfrac{\ln\alpha}{n} + O(n^{-2})$, so $\dfrac{f + 2\alpha^{1/n}}{f + 2} = 1 + \dfrac{2\ln\alpha}{(f + 2)n} + O(n^{-2})$. Raising to the $n$-th power gives $\lim_{n \to \infty} T_f^{(n)}/T_1 = \exp\!\left(\dfrac{2\ln\alpha}{f + 2}\right) = \alpha^{2/(f + 2)} = \alpha^{(\gamma - 1)/\gamma}$ (using $\gamma = (f+2)/f$). Correspondingly $V_f/V_1 \to \alpha^{-1 + (\gamma - 1)/\gamma} = \alpha^{-1/\gamma}$, which is $P_f V_f^\gamma = P_1 V_1^\gamma$: the quasistatic adiabat emerges without circularity as the infinite-step limit of irreversible constant-load compressions. For $\alpha \to 1^+$, $T_f^{(n)} \to T_1$, $V_f^{(n)} \to V_1$, and $\Won^{(n)} \to 0$ for every $n$.
+          - kind: units
+            text: >-
+              $f$, $\alpha$, $n$, $T_f/T_1$, and $V_f/V_1$ are dimensionless; $[P_1 V_1] = \text{J}$, so $\Won^{(n)}$ is in joules.
+          - kind: result
+            text: >-
+              $T_f^{(n)}/T_1 = [(f + 2\alpha^{1/n})/(f + 2)]^n$ and $\Won^{(n)} = \tfrac{f}{2}P_1 V_1(T_f^{(n)}/T_1 - 1)$, giving $(660\,\text{K}, 20.58\,\text{L}, +6735\,\text{J})$ at $n = 1$, $(588\,\text{K}, 18.33\,\text{L}, +5388\,\text{J})$ at $n = 2$, and converging to the quasistatic adiabat $(522.3\,\text{K}, 16.29\,\text{L}, +4159\,\text{J})$ with $PV^\gamma = \mathrm{const}$ as $n \to \infty$.
+        rubric:
+          - text: >-
+              Derives the single-stage temperature factor $(f + 2r)/(f + 2)$ from $\Delta U = -rP(V' - V)$ and chains $n$ stages.
+            weight: 4
+          - text: >-
+              Evaluates $(T_f, V_f, \Won)$ for $n = 1$, $n = 2$, and the quasistatic adiabat accurately.
+            weight: 3
+          - text: >-
+              Takes the $n \to \infty$ limit rigorously via $\alpha^{1/n} = 1 + (\ln\alpha)/n + O(n^{-2})$ to recover $\alpha^{(\gamma - 1)/\gamma}$ and $PV^\gamma = \mathrm{const}$.
+            weight: 4
+          - text: >-
+              Checks the $\alpha \to 1^+$ limit and dimensional consistency.
+            weight: 2
+
+  - id: Q-6-bagrut-4
+    type: bagrut
+    title: >-
+      Dry atmospheric convection and polytropic processes
+    prompt: >-
+      Treat Earth's dry air as a diatomic ideal gas ($f = 5$, $\gamma = 7/5$, molar mass $M = 28.97\,\text{g/mol}$, $g = 9.81\,\text{m/s}^2$). A parcel of air rising slowly enough to remain in mechanical equilibrium with the surrounding hydrostatic atmosphere ($\mathrm{d}P/\mathrm{d}z = -\rho g$) follows a quasistatic adiabat ($PV^\gamma = \mathrm{const}$) when dry and insulated, or a polytropic curve $PV^n = \mathrm{const}$ ($1 < n < \gamma$) when partial radiative or latent heating enters during ascent. To model the polytropic branch quantitatively, consider $n_{\mathrm{mol}} = 2.00\,\text{mol}$ of dry air starting at $T_1 = 300.0\,\text{K}$ and $V_1 = 50.0\,\text{L}$ ($P_1 = 99.8\,\text{kPa}$, $P_1 V_1 = 4989\,\text{J}$) expanding quasistatically along $PV^{1.20} = \mathrm{const}$ to $V_2 = 100.0\,\text{L}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-2, OBJ-6.1-3]
+        prompt: >-
+          Compute the dry adiabatic lapse rate $\Gamma_d = -\mathrm{d}T/\mathrm{d}z = g/c_p$ of Earth's dry air ($f = 5$, $M = 28.97\,\text{g/mol}$, $g = 9.81\,\text{m/s}^2$), in $\text{K/km}$.
+        answer: 9.77
+        unit: K/km
+        tolerance: 0.02
+        correctFeedback: >-
+          $C_{P,m} = \tfrac72 R = 29.10\,\text{J}/(\text{mol}\cdot\text{K})$, so $c_p = C_{P,m}/M = 1004.5\,\text{J}/(\text{kg}\cdot\text{K})$ and $\Gamma_d = g/c_p = 9.81 / 1004.5 = 9.77 \times 10^{-3}\,\text{K/m} = 9.77\,\text{K/km}$.
+        wrongFeedback: >-
+          Compute $c_p = C_{P,m}/M = \tfrac{f+2}{2}R/M$ with $M = 0.02897\,\text{kg/mol}$, then evaluate $(g/c_p) \times 1000\,\text{m/km}$.
+        commonWrong:
+          - value: 13.67
+            feedback: >-
+              That used $c_v = \tfrac52 R/M$ instead of $c_p = \tfrac72 R/M$. The rising parcel expands against falling ambient pressure, so its energy balance brings in $c_p = c_v + R/M$ and lowers the lapse rate to $9.77\,\text{K/km}$.
+            misconception: MC-cp-equals-cv
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-2]
+        prompt: >-
+          Compute the work $\Won$ done on the $2.00\,\text{mol}$ air sample during the quasistatic polytropic expansion ($n = 1.20$) from $50.0\,\text{L}$ to $100.0\,\text{L}$, in joules.
+        answer: -3229
+        unit: J
+        tolerance: 0.02
+        correctFeedback: >-
+          Along $PV^n = \mathrm{const}$ ($n \ne 1$), $\Won = \dfrac{P_2 V_2 - P_1 V_1}{n - 1} = \dfrac{P_1 V_1}{n - 1}\big[(V_1/V_2)^{n - 1} - 1\big] = \dfrac{4988.7}{0.20}(2^{-0.20} - 1) = -3229\,\text{J}$.
+        wrongFeedback: >-
+          Integrate $\Won = -\int_{V_1}^{V_2} P_1(V_1/V)^n\,\mathrm{d}V = \dfrac{P_1 V_1}{n - 1}\big[(V_1/V_2)^{n - 1} - 1\big]$ with $n = 1.20$ and $V_2/V_1 = 2$.
+        commonWrong:
+          - value: 3229
+            feedback: >-
+              Sign flipped: the parcel expands from $50.0\,\text{L}$ to $100.0\,\text{L}$, doing work on the surrounding air, so $\Won < 0$ ($-3229\,\text{J}$).
+            misconception: MC-work-sign-by-volume
+          - value: -3458
+            feedback: >-
+              That is the isothermal work $-P_1 V_1\ln 2 = -3458\,\text{J}$ ($n = 1$). Because $n = 1.20 > 1$, pressure falls faster than on an isotherm, giving $\Won = -3229\,\text{J}$.
+          - value: -3020
+            feedback: >-
+              That is the dry adiabatic work ($n = \gamma = 1.40$, $-3020\,\text{J}$). At $n = 1.20$ the curve lies between the isotherm and the adiabat, giving $-3229\,\text{J}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-6.1-1, OBJ-6.1-4]
+        prompt: >-
+          During the slow $n = 1.20$ polytropic ascent above, the parcel cools from $300.0\,\text{K}$ to $261.2\,\text{K}$ while absorbing $Q = +1614\,\text{J}$ of heat from warmer surroundings (or condensing vapor) across a finite temperature difference. Which statement is physically accurate?
+        choices:
+          - text: >-
+              Its polytropic heat capacity $C_n = Q/\Delta T$ is *negative* ($-41.6\,\text{J/K}$) because expansion work ($3229\,\text{J}$) exceeds the heat absorbed ($1614\,\text{J}$); moreover, heat flow across a finite temperature difference makes the ascent irreversible even though it is slow and quasistatic.
+            correct: true
+            feedback: >-
+              Right. For $1 < n < \gamma$, the parcel cools even as heat enters because $|\Won| > Q > 0$, making $C_n < 0$. And "slow" gives quasistatic mechanical equilibrium, not reversibility: heat transfer across a finite $\Delta T$ cannot be undone without leaving a trace.
+          - text: >-
+              Because the parcel rises slowly enough to stay in mechanical equilibrium at every altitude, the process is automatically reversible as well as quasistatic.
+            feedback: >-
+              Quasistatic is necessary but not sufficient for reversibility: slow heat flow across a finite temperature difference (or slow motion with friction) is still irreversible.
+            misconception: MC-slow-is-reversible
+          - text: >-
+              A negative heat capacity $C_n < 0$ violates the first law of thermodynamics, so no ideal gas can follow a polytrope with $1 < n < \gamma$.
+            feedback: >-
+              $C_n$ is a *path-dependent* ratio $\dbar Q/\mathrm{d}T$, not a state property like $C_V > 0$. Whenever an expanding gas does more work than the heat it absorbs, $\dbar Q > 0$ accompanies $\mathrm{d}T < 0$ in complete agreement with the first law.
+          - text: >-
+              Because the air parcel has no solid cylinder or piston, it cannot do boundary work and therefore obeys $PV^\gamma = \mathrm{const}$ regardless of heat exchange.
+            feedback: >-
+              The surrounding ambient air plays the exact role of the external pressure $P_{\mathrm{ext}} = P(z)$ at the parcel's moving boundary, and heat exchange immediately moves the parcel off $PV^\gamma = \mathrm{const}$ onto $PV^n = \mathrm{const}$ with $n < \gamma$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-6.1-1, OBJ-6.1-2, OBJ-6.1-3]
+        prompt: >-
+          (i) Starting from $T^\gamma P^{1 - \gamma} = \mathrm{const}$, the ideal gas law $P = \rho R T / M$, and hydrostatic balance $\mathrm{d}P/\mathrm{d}z = -\rho g$, derive the dry adiabatic lapse rate $-\mathrm{d}T/\mathrm{d}z = g/c_p$ (where $c_p = C_{P,m}/M$), and write the corresponding lapse rate for a general polytrope $PV^n = \mathrm{const}$. (ii) For $n_{\mathrm{mol}}$ moles of an ideal gas along a quasistatic polytrope $PV^n = \mathrm{const}$ ($n \ne 1$), derive the polytropic heat capacity $C_n = (\dbar Q/\mathrm{d}T)_{\mathrm{poly}} = C_V + \dfrac{n_{\mathrm{mol}}R}{1 - n}$, and evaluate $C_n$, $\Delta U$, and $Q$ for the $n = 1.20$ expansion above. (iii) Check all four named limits $n \to 0$, $n \to 1$, $n \to \gamma$, and $n \to \infty$ (plus $g \to 0$ for the lapse rate).
+        solution:
+          - kind: law
+            text: >-
+              Hydrostatic balance $\mathrm{d}P/\mathrm{d}z = -\rho g$ with $\rho = PM/(RT)$; quasistatic first law $\dbar Q = C_V\,\mathrm{d}T + P\,\mathrm{d}V$; ideal gas law $PV = n_{\mathrm{mol}}RT$; polytrope $PV^n = \mathrm{const}$ (giving $T^n P^{1 - n} = \mathrm{const}$).
+          - kind: manipulation
+            text: >-
+              (i) Taking the logarithm of $T^\gamma P^{1 - \gamma} = \mathrm{const}$ and differentiating with respect to $z$ gives $\dfrac{\gamma}{T}\dfrac{\mathrm{d}T}{\mathrm{d}z} + \dfrac{1 - \gamma}{P}\dfrac{\mathrm{d}P}{\mathrm{d}z} = 0$, so $\dfrac{\mathrm{d}T}{\mathrm{d}z} = \dfrac{\gamma - 1}{\gamma}\dfrac{T}{P}\left(-\dfrac{PMg}{RT}\right) = -\dfrac{\gamma - 1}{\gamma}\dfrac{Mg}{R}$. Since $C_{P,m} = \dfrac{\gamma R}{\gamma - 1}$ and $c_p = C_{P,m}/M$, this simplifies cleanly to $-\mathrm{d}T/\mathrm{d}z = g/c_p$. Replacing $\gamma$ by $n$ along $T^n P^{1 - n} = \mathrm{const}$ gives $-\mathrm{d}T/\mathrm{d}z = \dfrac{n - 1}{n}\dfrac{Mg}{R}$. (ii) Differentiating $PV^n = \mathrm{const}$ gives $V\,\mathrm{d}P + nP\,\mathrm{d}V = 0$, while differentiating $PV = n_{\mathrm{mol}}RT$ gives $V\,\mathrm{d}P + P\,\mathrm{d}V = n_{\mathrm{mol}}R\,\mathrm{d}T$. Subtracting eliminates $V\,\mathrm{d}P$: $(1 - n)P\,\mathrm{d}V = n_{\mathrm{mol}}R\,\mathrm{d}T$, so for $n \ne 1$, $P\,\mathrm{d}V = \dfrac{n_{\mathrm{mol}}R}{1 - n}\,\mathrm{d}T$. Substituting into $\dbar Q = C_V\,\mathrm{d}T + P\,\mathrm{d}V$ yields $C_n = C_V + \dfrac{n_{\mathrm{mol}}R}{1 - n}$.
+          - kind: formula
+            text: >-
+              $-\frac{\mathrm{d}T}{\mathrm{d}z}\bigg|_{\mathrm{ad}} = \frac{g}{c_p} \qquad -\frac{\mathrm{d}T}{\mathrm{d}z}\bigg|_{\mathrm{poly}} = \frac{n - 1}{n}\frac{Mg}{R} \qquad C_n = C_V + \frac{n_{\mathrm{mol}}R}{1 - n} = C_V\frac{n - \gamma}{n - 1}$
+          - kind: substitution
+            text: >-
+              For dry air ($f = 5$, $M = 0.02897\,\text{kg/mol}$, $g = 9.81\,\text{m/s}^2$): $g/c_p = 9.77\,\text{K/km}$, whereas at $n = 1.20$ the polytropic lapse rate drops to $\tfrac{0.20}{1.20}(Mg/R) = 5.70\,\text{K/km}$ (close to the real moist troposphere). For $n_{\mathrm{mol}} = 2.00\,\text{mol}$, $C_V = 5R = 41.57\,\text{J/K}$, and $n = 1.20$: $C_{1.20} = 5R + 2R/(-0.20) = -5R = -41.57\,\text{J/K}$. With $T_2 = 300.0 \times 2^{-0.20} = 261.2\,\text{K}$ ($\Delta T = -38.83\,\text{K}$): $\Delta U = C_V\Delta T = -1614\,\text{J}$ and $Q = C_{1.20}\Delta T = +1614\,\text{J}$, checking $Q + \Won = 1614.5 - 3228.9 = -1614.4\,\text{J} = \Delta U$.
+          - kind: limit
+            text: >-
+              Check all four polytropic limits of $C_n = C_V + n_{\mathrm{mol}}R/(1 - n)$: (1) $n \to 0$ (isobar): $C_0 = C_V + n_{\mathrm{mol}}R = C_P$ (Mayer's relation). (2) $n \to 1$ (isotherm): $|C_n| \to \infty$ (heat flows at $\mathrm{d}T = 0$, and the lapse rate $\to 0$). (3) $n \to \gamma = 1 + n_{\mathrm{mol}}R/C_V$ (quasistatic adiabat): $1 - \gamma = -n_{\mathrm{mol}}R/C_V$, so $C_\gamma = C_V - C_V = 0$ identically ($Q = 0$). (4) $n \to \pm\infty$ (isochore): $n_{\mathrm{mol}}R/(1 - n) \to 0$, so $C_\infty = C_V$. Also for the lapse rate, $g \to 0$ removes hydrostatic pressure stratification so $-\mathrm{d}T/\mathrm{d}z \to 0$.
+          - kind: units
+            text: >-
+              $[g/c_p] = (\text{m/s}^2)/(\text{m}^2/(\text{s}^2\cdot\text{K})) = \text{K/m}$ (times $1000$ gives $\text{K/km}$); $[C_V] = [n_{\mathrm{mol}}R/(1 - n)] = \text{J/K}$ since $n$ is dimensionless.
+          - kind: result
+            text: >-
+              Dry adiabatic lapse rate $-\mathrm{d}T/\mathrm{d}z = g/c_p = 9.77\,\text{K/km}$; polytropic heat capacity $C_n = C_V + n_{\mathrm{mol}}R/(1 - n)$, which equals $-41.6\,\text{J/K}$ at $n = 1.20$ (giving $\Delta U = -1614\,\text{J}$, $Q = +1614\,\text{J}$) and recovers $C_P$, $\pm\infty$, $0$, and $C_V$ at $n \to 0, 1, \gamma, \infty$.
+        rubric:
+          - text: >-
+              Derives $-\mathrm{d}T/\mathrm{d}z = g/c_p$ cleanly from $T^\gamma P^{1 - \gamma} = \mathrm{const}$, hydrostatic balance, and $P = \rho RT/M$, and extends to general $n$.
+            weight: 4
+          - text: >-
+              Derives $C_n = C_V + n_{\mathrm{mol}}R/(1 - n)$ by eliminating $V\,\mathrm{d}P$ between $PV^n = \mathrm{const}$ and $PV = n_{\mathrm{mol}}RT$.
+            weight: 4
+          - text: >-
+              Evaluates $C_{1.20} = -41.6\,\text{J/K}$, $\Delta U = -1614\,\text{J}$, and $Q = +1614\,\text{J}$ and verifies first-law closure with $\Won = -3229\,\text{J}$.
+            weight: 2
+          - text: >-
+              Checks all four named limits $n \to 0, 1, \gamma, \infty$ (plus $g \to 0$) and confirms dimensional consistency.
+            weight: 3
