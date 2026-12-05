@@ -1,0 +1,126 @@
+# Terms lesson 10.1 introduces. Every id is disjoint from lessons 0.1–9.1 and 15.1.
+- id: thermodynamic-potential
+  term: { en: thermodynamic potential, he: פוטנציאל תרמודינמי }
+  definition:
+    en: "A state function obtained from $U(S, V, N)$ by Legendre transforms ($H$, $F$, $G$) that encodes all equilibrium properties in its natural variables and reaches a minimum at equilibrium under the matching laboratory constraints."
+    he: "פונקציית מצב המתקבלת מ-$U(S, V, N)$ באמצעות התמרות לז'נדר ($H$, $F$, $G$), המכילה את כל תכונות שיווי המשקל במשתנים הטבעיים שלה ומגיעה למינימום בשיווי משקל תחת אילוצי המעבדה התואמים."
+  lesson: '10.1'
+
+- id: legendre-transform
+  term: { en: Legendre transform, he: התמרת לז'נדר }
+  definition:
+    en: "The invertible transformation $g(p) = f(x) - p x$ (with $p = f'(x)$) trading an independent variable $x$ for its conjugate slope $p$ without losing information, provided $f$ is strictly convex or strictly concave."
+    he: "הטרנספורמציה ההפיכה $g(p) = f(x) - p x$ (עם $p = f'(x)$) המחליפה משתנה בלתי תלוי $x$ בשיפוע הצמוד לו $p$ בלי לאבד מידע, בתנאי ש-$f$ קמורה ממש או קעורה ממש."
+  lesson: '10.1'
+
+- id: tangent-envelope
+  term: { en: tangent envelope, he: מעטפת המשיקים }
+  definition:
+    en: "The family of tangent lines $y = p x + g(p)$ whose upper (for convex $f$) or lower (for concave $f$) boundary reconstructs $f(x)$ uniquely from its Legendre transform $g(p)$."
+    he: "משפחת הישרים המשיקים $y = p x + g(p)$ שגבולה העליון (ל-$f$ קמורה) או התחתון (ל-$f$ קעורה) משחזר באופן יחיד את $f(x)$ מתוך התמרת לז'נדר שלה $g(p)$."
+  lesson: '10.1'
+
+- id: natural-variables
+  term: { en: natural variables, he: משתנים טבעיים }
+  definition:
+    en: "The specific set of independent variables in which a thermodynamic potential is a complete fundamental relation: $(S, V, N)$ for $U$, $(S, P, N)$ for $H$, $(T, V, N)$ for $F$, and $(T, P, N)$ for $G$."
+    he: "קבוצת המשתנים הבלתי תלויים המסוימת שבה פוטנציאל תרמודינמי מהווה יחס יסודי שלם: $(S, V, N)$ עבור $U$, $(S, P, N)$ עבור $H$, $(T, V, N)$ עבור $F$, ו-$(T, P, N)$ עבור $G$."
+  lesson: '10.1'
+
+- id: helmholtz-free-energy
+  term: { en: Helmholtz free energy, he: אנרגיה חופשית של הלמהולץ }
+  definition:
+    en: "The Legendre transform $F = U - TS$ with natural variables $(T, V, N)$ and differential $\\mathrm{d}F = -S\\,\\mathrm{d}T - P\\,\\mathrm{d}V + \\mu\\,\\mathrm{d}N$; minimised at equilibrium when $T, V, N$ are fixed."
+    he: "התמרת לז'נדר $F = U - TS$ שמשתניה הטבעיים הם $(T, V, N)$ והדיפרנציאל שלה הוא $\\mathrm{d}F = -S\\,\\mathrm{d}T - P\\,\\mathrm{d}V + \\mu\\,\\mathrm{d}N$; מגיעה למינימום בשיווי משקל כש-$T, V, N$ קבועים."
+  lesson: '10.1'
+
+- id: gibbs-free-energy
+  term: { en: Gibbs free energy, he: אנרגיה חופשית של גיבס }
+  definition:
+    en: "The double Legendre transform $G = U - TS + PV$ with natural variables $(T, P, N)$ and differential $\\mathrm{d}G = -S\\,\\mathrm{d}T + V\\,\\mathrm{d}P + \\mu\\,\\mathrm{d}N$; minimised at fixed $T, P, N$, and equal to $\\mu N$ for a single-component system."
+    he: "התמרת לז'נדר הכפולה $G = U - TS + PV$ שמשתניה הטבעיים הם $(T, P, N)$ והדיפרנציאל שלה הוא $\\mathrm{d}G = -S\\,\\mathrm{d}T + V\\,\\mathrm{d}P + \\mu\\,\\mathrm{d}N$; מגיעה למינימום ב-$T, P, N$ קבועים, ושווה ל-$\\mu N$ במערכת חד-רכיבית."
+  lesson: '10.1'
+
+- id: enthalpy-potential
+  term: { en: enthalpy potential, he: פוטנציאל האנתלפיה }
+  definition:
+    en: "The Legendre transform $H = U + PV$ with natural variables $(S, P, N)$ and differential $\\mathrm{d}H = T\\,\\mathrm{d}S + V\\,\\mathrm{d}P + \\mu\\,\\mathrm{d}N$; equals heat absorbed at constant $P$ with only $P\\,\\mathrm{d}V$ work, and is conserved across a steady throttle."
+    he: "התמרת לז'נדר $H = U + PV$ שמשתניה הטבעיים הם $(S, P, N)$ והדיפרנציאל שלה הוא $\\mathrm{d}H = T\\,\\mathrm{d}S + V\\,\\mathrm{d}P + \\mu\\,\\mathrm{d}N$; שווה לחום הנקלט ב-$P$ קבוע כשיש רק עבודת $P\\,\\mathrm{d}V$, ונשמרת בחניקה מתמדת."
+  lesson: '10.1'
+
+- id: maxwell-relations
+  term: { en: Maxwell relations, he: יחסי מקסוול }
+  definition:
+    en: "The four exact cross-derivative identities obtained from the symmetry of mixed second partial derivatives of $U$, $H$, $F$, and $G$ — notably $(\\partial S/\\partial V)_T = (\\partial P/\\partial T)_V$ and $(\\partial S/\\partial P)_T = -(\\partial V/\\partial T)_P$."
+    he: "ארבע זהויות הנגזרות הצולבות המדויקות הנובעות מסימטריית הנגזרות החלקיות השניות המעורבות של $U$, $H$, $F$ ו-$G$ — ובפרט $(\\partial S/\\partial V)_T = (\\partial P/\\partial T)_V$ ו-$(\\partial S/\\partial P)_T = -(\\partial V/\\partial T)_P$."
+  lesson: '10.1'
+
+- id: ideal-reservoir
+  term: { en: ideal reservoir, he: מאגר אידיאלי }
+  definition:
+    en: "A body so large that exchanging heat (or volume) with the system leaves its temperature $T$ (or pressure $P$) unchanged, so its entropy change is exactly $-\\dbar Q / T$."
+    he: "גוף גדול דיו כך שהחלפת חום (או נפח) עם המערכת משאירה את הטמפרטורה $T$ (או הלחץ $P$) שלו ללא שינוי, ולכן שינוי האנטרופיה שלו הוא בדיוק $-\\dbar Q / T$."
+  lesson: '10.1'
+
+- id: free-energy-minimum
+  term: { en: free-energy minimum principle, he: עקרון מינימום האנרגיה החופשית }
+  definition:
+    en: "The restatement of $\\Delta S_{\\mathrm{tot}} \\ge 0$ for a system coupled to a bath: $\\mathrm{d}F \\le 0$ at fixed $(T, V, N)$ with $\\Delta S_{\\mathrm{tot}} = -\\Delta F / T$, and $\\mathrm{d}G \\le 0$ at fixed $(T, P, N)$."
+    he: "הניסוח מחדש של $\\Delta S_{\\mathrm{tot}} \\ge 0$ עבור מערכת המצומדת למאגר: $\\mathrm{d}F \\le 0$ ב-$(T, V, N)$ קבועים עם $\\Delta S_{\\mathrm{tot}} = -\\Delta F / T$, ו-$\\mathrm{d}G \\le 0$ ב-$(T, P, N)$ קבועים."
+  lesson: '10.1'
+
+- id: maximum-work-principle
+  term: { en: maximum work principle, he: עקרון העבודה המרבית }
+  definition:
+    en: "At fixed temperature $T$, the work done on a system satisfies $\\Won \\ge \\Delta F$, so the work it can deliver is at most $-\\Delta F$ (and at fixed $T, P$, the non-$P\\,\\mathrm{d}V$ work it can deliver is at most $-\\Delta G$)."
+    he: "בטמפרטורה קבועה $T$, העבודה הנעשית על מערכת מקיימת $\\Won \\ge \\Delta F$, ולכן העבודה שהיא יכולה לספק היא לכל היותר $-\\Delta F$ (וב-$T, P$ קבועים, העבודה שאינה $P\\,\\mathrm{d}V$ היא לכל היותר $-\\Delta G$)."
+  lesson: '10.1'
+
+- id: non-pv-work
+  term: { en: non-PV work, he: עבודה שאינה עבודת נפח }
+  definition:
+    en: "Any macroscopic work crossing a system's boundary other than compression–expansion work $-P\\,\\mathrm{d}V$, such as electrical shaft/cell work $W_{\\mathrm{el}}$ or stretching a rubber band $f\\,\\mathrm{d}L$; at constant $P$, $\\Delta H = Q_P + W_{\\mathrm{other}}$."
+    he: "כל עבודה מאקרוסקופית החוצה את גבול המערכת מלבד עבודת דחיסה–התפשטות $-P\\,\\mathrm{d}V$, כגון עבודה חשמלית $W_{\\mathrm{el}}$ או מתיחת גומייה $f\\,\\mathrm{d}L$; בלחץ קבוע, $\\Delta H = Q_P + W_{\\mathrm{other}}$."
+  lesson: '10.1'
+
+- id: joule-thomson-throttling
+  term: { en: Joule–Thomson throttling, he: חניקת ג'אול–תומסון }
+  definition:
+    en: "Steady, insulated flow of a gas from high pressure to low pressure through a porous plug or valve; it conserves enthalpy ($H_{\\mathrm{out}} = H_{\\mathrm{in}}$) while producing entropy and cooling real gases below their inversion temperature."
+    he: "זרימה מתמדת ומבודדת של גז מלחץ גבוה ללחץ נמוך דרך פקק נקבובי או שסתום; היא משמרת אנתלפיה ($H_{\\mathrm{out}} = H_{\\mathrm{in}}$) תוך ייצור אנטרופיה וקירור גזים ממשיים מתחת לטמפרטורת ההיפוך שלהם."
+  lesson: '10.1'
+
+- id: hess-law
+  term: { en: Hess's law, he: חוק הס }
+  definition:
+    en: "Because enthalpy $H$ is a state function, the constant-pressure reaction heat $\\Delta H$ (with only $P\\,\\mathrm{d}V$ work) depends solely on reactants and products and is additive across intermediate steps."
+    he: "מכיוון שאנתלפיה $H$ היא פונקציית מצב, חום התגובה בלחץ קבוע $\\Delta H$ (כשיש רק עבודת $P\\,\\mathrm{d}V$) תלוי אך ורק במגיבים ובתוצרים והוא אדיטיבי על פני שלבי ביניים."
+  lesson: '10.1'
+
+- id: rubber-elasticity
+  term: { en: rubber elasticity, he: אלסטיות של גומי }
+  definition:
+    en: "Polymer tension $f = (\\partial F/\\partial L)_T$ dominated by entropy rather than bond energy: $(\\partial S/\\partial L)_T = -(\\partial f/\\partial T)_L < 0$, so stretched rubber warms adiabatically and contracts when heated."
+    he: "מתיחות פולימר $f = (\\partial F/\\partial L)_T$ הנשלטת על ידי אנטרופיה ולא על ידי אנרגיית קשרים: $(\\partial S/\\partial L)_T = -(\\partial f/\\partial T)_L < 0$, ולכן גומי מתוח מתחמם אדיאבטית ומתכווץ בחימום."
+  lesson: '10.1'
+
+- id: faraday-constant
+  term: { en: Faraday constant, he: קבוע פאראדיי }
+  definition:
+    en: "The electric charge carried by one mole of elementary charges, $F_{\\mathrm{Far}} = N_A e \\approx 96\\,485\\,\\mathrm{C\\,mol^{-1}}$, linking molar Gibbs energy to electrochemical cell voltage via $V_{\\min} = \\Delta G / (z F_{\\mathrm{Far}})$."
+    he: "המטען החשמלי הנישא על ידי מול אחד של מטענים יסודיים, $F_{\\mathrm{Far}} = N_A e \\approx 96\\,485\\,\\mathrm{C\\,mol^{-1}}$, המקשר בין אנרגיית גיבס מולרית למתח תא אלקטרוכימי דרך $V_{\\min} = \\Delta G / (z F_{\\mathrm{Far}})$."
+  lesson: '10.1'
+
+- id: massieu-function
+  term: { en: Massieu function, he: פונקציית מסייה }
+  definition:
+    en: "A Legendre transform of the entropy $S(U, V, N)$ rather than the energy $U(S, V, N)$, such as $S - U/T = -F/T$ with natural variable $1/T$ — the thermodynamic form that matches $\\kB\\ln Z$ in statistical mechanics."
+    he: "התמרת לז'נדר של האנטרופיה $S(U, V, N)$ במקום האנרגיה $U(S, V, N)$, כגון $S - U/T = -F/T$ שהמשתנה הטבעי שלה הוא $1/T$ — הצורה התרמודינמית התואמת את $\\kB\\ln Z$ במכניקה סטטיסטית."
+  lesson: '10.1'
+
+- id: swallowtail-fold
+  term: { en: multivalued Legendre fold, he: קיפול רב-ערכי בהתמרת לז'נדר }
+  definition:
+    en: "The three-branch swallowtail curve traced by $G(P) = F + PV$ when $F(V)$ has a non-convex dent below $T_c$: one pressure names three volumes, signalling phase coexistence."
+    he: "עקומת שלושת הענפים בצורת זנב סנונית שמתווה $G(P) = F + PV$ כשל-$F(V)$ יש שקע לא-קמור מתחת ל-$T_c$: לחץ אחד מתאים לשלושה נפחים ומבשר דו-קיום פאזות."
+  lesson: '10.1'
