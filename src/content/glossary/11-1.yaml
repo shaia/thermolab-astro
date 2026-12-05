@@ -1,0 +1,143 @@
+- id: microcanonical-ensemble
+  lesson: '11.1'
+  term:
+    en: microcanonical ensemble
+    he: צבר מיקרו-קנוני
+  definition:
+    en: The probability rule for an isolated system at fixed energy U, volume V, and particle number N — every accessible microstate has the exact same probability 1/Ω.
+    he: כלל ההסתברות של מערכת מבודדת שבה האנרגיה ⁦U⁩, הנפח ⁦V⁩ ומספר החלקיקים ⁦N⁩ קבועים — לכל מיקרו-מצב נגיש יש בדיוק אותה הסתברות ⁦1/Ω⁩.
+
+- id: canonical-ensemble
+  lesson: '11.1'
+  term:
+    en: canonical ensemble
+    he: צבר קנוני
+  definition:
+    en: The probability rule for a system exchanging energy (but not particles or volume) with a large heat bath at temperature T — microstate s has probability P_s = exp(−E_s/(k_B T))/Z rather than equal weight.
+    he: כלל ההסתברות של מערכת המחליפה אנרגיה (אך לא חלקיקים או נפח) עם אמבט חום גדול בטמפרטורה ⁦T⁩ — למיקרו-מצב ⁦s⁩ יש הסתברות ⁦P_s = exp(−E_s/(k_B T))/Z⁩ ולא משקל שווה.
+
+- id: joint-microstate
+  lesson: '11.1'
+  term:
+    en: joint microstate
+    he: מיקרו-מצב משותף
+  definition:
+    en: A complete specification of both the small system's microstate and every oscillator's state in the bath, summing to the fixed total energy U_tot; equal probabilities hold at this composite level.
+    he: פירוט מלא הן של המיקרו-מצב של המערכת הקטנה והן של מצב כל מתנד באמבט, שסכום אנרגיותיהם הוא האנרגיה הכוללת הקבועה ⁦U_tot⁩; ההסתברויות השוות חלות ברמה המשותפת הזו.
+
+- id: joint-distribution
+  lesson: '11.1'
+  term:
+    en: joint distribution
+    he: התפלגות משותפת
+  definition:
+    en: The probability assignment over every joint microstate of system plus bath; for an isolated composite it is completely flat (1/Ω_tot for every accessible joint microstate).
+    he: הקצאת ההסתברות לכל מיקרו-מצב משותף של המערכת והאמבט יחד; עבור מערכת מורכבת מבודדת היא שטוחה לחלוטין (⁦1/Ω_tot⁩ לכל מיקרו-מצב משותף נגיש).
+
+- id: marginal-distribution
+  lesson: '11.1'
+  term:
+    en: marginal distribution
+    he: התפלגות שולית
+  definition:
+    en: The probability distribution of the small system alone, obtained by summing the flat joint distribution over all bath microstates compatible with each system state — yielding P(s) ∝ Ω_bath(U_tot − E_s).
+    he: התפלגות ההסתברות של המערכת הקטנה לבדה, המתקבלת מסכימת ההתפלגות המשותפת השטוחה על פני כל המיקרו-מצבים של האמבט המתיישבים עם כל מצב של המערכת — מה שמניב ⁦P(s) ∝ Ω_bath(U_tot − E_s)⁩.
+
+- id: boltzmann-factor
+  lesson: '11.1'
+  term:
+    en: Boltzmann factor
+    he: גורם בולצמן
+  definition:
+    en: The exponential weight exp(−E_s/(k_B T)) = exp(−β E_s) attached to a single microstate of energy E_s in contact with a large bath at temperature T, arising from counting the bath's remaining microstates.
+    he: המשקל המעריכי ⁦exp(−E_s/(k_B T)) = exp(−β E_s)⁩ המוצמד למיקרו-מצב יחיד בעל אנרגיה ⁦E_s⁩ במגע עם אמבט גדול בטמפרטורה ⁦T⁩, הנובע מספירת המיקרו-מצבים שנותרו לאמבט.
+
+- id: boltzmann-distribution
+  lesson: '11.1'
+  term:
+    en: Boltzmann distribution
+    he: התפלגות בולצמן
+  definition:
+    en: The normalized canonical probability law P_s = exp(−β E_s)/Z over microstates (or P_k = g_k exp(−β E_k)/Z over energy levels with degeneracy g_k), valid when E_s ≪ U_bath and bath curvature is negligible.
+    he: חוק ההסתברות הקנוני המנורמל ⁦P_s = exp(−β E_s)/Z⁩ על פני מיקרו-מצבים (או ⁦P_k = g_k exp(−β E_k)/Z⁩ על פני רמות אנרגיה בניוון ⁦g_k⁩), התקף כאשר ⁦E_s ≪ U_bath⁩ ועקמומיות האמבט זניחה.
+
+- id: inverse-temperature
+  lesson: '11.1'
+  term:
+    en: inverse temperature
+    he: טמפרטורה הפוכה
+  definition:
+    en: The quantity β = ∂(ln Ω_bath)/∂U = 1/(k_B T) [J^(−1)], measuring how steeply the bath's log-multiplicity drops per joule lent to the system; it belongs to the bath and is inherited by any system touching it.
+    he: הגודל ⁦β = ∂(ln Ω_bath)/∂U = 1/(k_B T)⁩ ביחידות ⁦J^(−1)⁩, המודד באיזו חדות יורד לוגריתם ריבוי המצבים של האמבט לכל ג'אול המושאל למערכת; הוא שייך לאמבט וכל מערכת הנוגעת בו יורשת אותו.
+
+- id: partition-function
+  lesson: '11.1'
+  term:
+    en: partition function
+    he: פונקציית חלוקה
+  definition:
+    en: The sum over states Z = Σ_s exp(−β E_s) = Σ_k g_k exp(−β E_k) that normalizes the Boltzmann distribution so all probabilities sum to one (from German Zustandssumme, "sum over states").
+    he: הסכום על פני המצבים ⁦Z = Σ_s exp(−β E_s) = Σ_k g_k exp(−β E_k)⁩ המנרמל את התפלגות בולצמן כך שסכום ההסתברויות הוא אחד (מהמילה הגרמנית ⁦Zustandssumme⁩, "סכום על פני מצבים").
+
+- id: degeneracy
+  lesson: '11.1'
+  term:
+    en: degeneracy
+    he: ניוון
+  definition:
+    en: The number g_k of distinct system microstates sharing the exact same energy E_k; in the canonical ensemble, the level's total probability is multiplied by g_k because each microstate pairs with the same bath multiplicity.
+    he: מספר המיקרו-מצבים השונים ⁦g_k⁩ של המערכת החולקים בדיוק אותה אנרגיה ⁦E_k⁩; בצבר הקנוני ההסתברות הכוללת של הרמה מוכפלת ב-⁦g_k⁩ משום שכל מיקרו-מצב מוצמד לאותו ריבוי מצבים של האמבט.
+
+- id: bath-curvature
+  lesson: '11.1'
+  term:
+    en: bath curvature correction
+    he: תיקון עקמומיות האמבט
+  definition:
+    en: The second-order term δ(ln P_s) = (1/2) E_s² ∂²(ln Ω_bath)/∂U² = −E_s²/(2 k_B T² C_bath) dropped in deriving the Boltzmann factor (for ln(P_s/P_0), up to the state-independent normalization shift in ln Z); it is always negative (cooling the finite bath) and shrinks as 1/N_bath.
+    he: האיבר מסדר שני ⁦δ(ln P_s) = (1/2) E_s² ∂²(ln Ω_bath)/∂U² = −E_s²/(2 k_B T² C_bath)⁩ המושמט בגזירת גורם בולצמן (עבור ⁦ln(P_s/P_0)⁩, עד כדי הזזת הנרמול האחידה ב-⁦ln Z⁩); הוא תמיד שלילי (קירור האמבט הסופי) ודועך כמו ⁦1/N_bath⁩.
+
+- id: two-level-system
+  lesson: '11.1'
+  term:
+    en: two-level system
+    he: מערכת דו-רמתית
+  definition:
+    en: A minimal canonical benchmark with a ground state at 0 and one excited state at energy Δ, giving p_1 = 1/(exp(Δ/(k_B T)) + 1) and ⟨E⟩ = Δ p_1, which approaches Δ/2 from below as T → ∞ without ever inverting.
+    he: מודל בוחן קנוני בעל מצב יסוד באנרגיה 0 ומצב מעורר יחיד באנרגיה ⁦Δ⁩, הנותן ⁦p_1 = 1/(exp(Δ/(k_B T)) + 1)⁩ ואנרגיה ממוצעת ⁦⟨E⟩ = Δ p_1⁩ השואפת אל ⁦Δ/2⁩ מלמטה כש-⁦T → ∞⁩ בלי להפוך אוכלוסיות לעולם.
+
+- id: barometric-formula
+  lesson: '11.1'
+  term:
+    en: barometric formula
+    he: הנוסחה הברומטרית
+  definition:
+    en: The exponential fall of pressure and density with altitude in an isothermal atmosphere, P(h) = P(0) exp(−m g h/(k_B T)) = P(0) exp(−h/H), obtained directly from the Boltzmann factor for gravitational potential energy m g h.
+    he: הירידה המעריכית של הלחץ והצפיפות עם הגובה באטמוספרה איזותרמית, ⁦P(h) = P(0) exp(−m g h/(k_B T)) = P(0) exp(−h/H)⁩, המתקבלת ישירות מגורם בולצמן עבור אנרגיית הכובד הפוטנציאלית ⁦m g h⁩.
+
+- id: scale-height
+  lesson: '11.1'
+  term:
+    en: scale height
+    he: גובה סקאלה
+  definition:
+    en: The vertical distance H = k_B T/(m g) over which an isothermal atmosphere's pressure falls by a factor of e (about 8.7 km for N_2 at 288 K, or 6.34 km in the 216.65 K stratosphere).
+    he: המרחק האנכי ⁦H = k_B T/(m g)⁩ שלאורכו לחץ אטמוספרה איזותרמית יורד בגורם ⁦e⁩ (כ-8.7 ק"מ עבור חנקן ב-⁦288 K⁩, או 6.34 ק"מ בסטרטוספרה ב-⁦216.65 K⁩).
+
+- id: arrhenius-factor
+  lesson: '11.1'
+  term:
+    en: Arrhenius factor
+    he: גורם ארניוס
+  definition:
+    en: The Boltzmann weight exp(−E_a/(k_B T)) governing thermally activated processes such as chemical reaction rates over an energy barrier E_a or equilibrium vacancy concentrations exp(−E_v/(k_B T)) in crystals.
+    he: משקל בולצמן ⁦exp(−E_a/(k_B T))⁩ השולט בתהליכים משופעלים תרמית כגון קצבי תגובות כימיות מעל מחסום אנרגיה ⁦E_a⁩ או ריכוזי היעדרויות בשיווי משקל ⁦exp(−E_v/(k_B T))⁩ בגבישים.
+
+- id: equivalence-of-ensembles
+  lesson: '11.1'
+  term:
+    en: equivalence of ensembles
+    he: שקילות הצברים
+  definition:
+    en: The thermodynamic-limit result that a large canonical system's relative energy spread σ_E/⟨E⟩ shrinks as N^(−1/2), so fixing energy (microcanonical) and fixing temperature (canonical) yield identical macroscopic predictions.
+    he: תוצאת הגבול התרמודינמי שלפיה הפיזור היחסי של האנרגיה במערכת קנונית גדולה ⁦σ_E/⟨E⟩⁩ דועך כמו ⁦N^(−1/2)⁩, כך שקיבוע אנרגיה (מיקרו-קנוני) וקיבוע טמפרטורה (קנוני) מניבים תחזיות מאקרוסקופיות זהות.

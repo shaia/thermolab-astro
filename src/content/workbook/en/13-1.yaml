@@ -1,0 +1,561 @@
+# Lesson 13.1 workbook: chemical potential, particle equilibrium, ideal gas & barometric column,
+# grand-canonical adsorption (Langmuir isotherm), law of mass action, and osmotic equilibrium.
+# Incorporates and extends ThermoLab module 13's problems without repeating the lesson's worked examples.
+# Constants (SI 2019, matching src/physics/chemical.ts): k_B = 1.380649e-23 J/K, h = 6.62607015e-34 J*s,
+# N_A = 6.02214076e23 mol^-1, R = 8.31446 J/(mol*K), 1 u = 1.66054e-27 kg, 1 eV = 1.60218e-19 J, g = 9.81 m/s^2.
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Problem Set 10, Problems 4 and 5,
+# downloaded and read on 2026-12-04.
+lang: en
+lesson: '13.1'
+practice:
+  - id: W-13.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-13.1-3, OBJ-13.1-4]
+    prompt: >-
+      What particles flow down — four diagnostic tests. Two subsystems at the same temperature $T$ are joined by a rigid wall that lets a single species of particles cross. In each scenario, predict the initial direction of net particle flow (from A to B, from B to A, or none), explain why using the chemical potential $\mu$ rather than density or energy per particle alone, and state what equals what at equilibrium:
+      (a) Identical lattice-gas boxes A and B start with equal particle densities, but box B's floor sits higher in energy by $\Delta u > 0$.
+      (b) Box A has ten times fewer lattice sites than box B, both floors are at energy $0$, and both boxes start with the same number of particles $N_0$.
+      (c) Box A holds a dilute classical gas and box B is completely empty, even though box B's floor sits higher than box A's by a large finite step $\Delta u = 10\,\kB T$.
+      (d) Compartment A holds pure water and compartment B holds an aqueous sugar solution at the same temperature and hydrostatic pressure, separated by a membrane permeable only to water.
+    answer: >-
+      (a) B to A: equal densities give the same entropic term, so $\mu_B = \mu_A + \Delta u > \mu_A$; equilibrium has $\mu_A = \mu_B$ with A denser than B. (b) A to B: equal energies give $\mu$ controlled solely by crowding, so the smaller, denser box A has $\mu_A > \mu_B$; equilibrium equalizes both $\mu$ and density. (c) A to B: an empty box has $\mu_B \to -\infty < \mu_A$ regardless of any finite floor offset, so some particles always enter B until $\mu_A = \mu_B$. (d) A to B (water flows into the sugar solution): adding solute lowers water's chemical potential $\mu_w$ in B below $\mu_w$ in A; equilibrium requires a higher pressure on B ($\Delta P = \Pi$) to equalize $\mu_w$.
+    solution:
+      - kind: law
+        text: >-
+          At a common temperature $T$, maximizing $S_{\mathrm{tot}} = S_A + S_B$ under fixed total particle number gives $\mathrm{d}S_{\mathrm{tot}} = [(\mu_B - \mu_A)/T]\,\mathrm{d}N_A$, so particles always flow spontaneously from higher $\mu$ to lower $\mu$ and stop when $\mu_A = \mu_B$. For a dilute lattice or ideal gas, $\mu = \kB T \ln(n/n_{\mathrm{ref}}) + u_{\mathrm{ext}}$, the sum of an entropic (crowding) part and an energy offset.
+      - kind: reasoning
+        text: >-
+          (a) Because the initial densities are equal ($n_A = n_B$), the entropic parts match, leaving $\mu_B - \mu_A = \Delta u > 0$. Particles flow from B to A, creating a density gradient from scratch until the higher crowding in A offsets the lower floor: $\kB T\ln(n_A/n_B) = \Delta u$. This refutes the belief that particles only flow down a concentration gradient.
+      - kind: reasoning
+        text: >-
+          (b) Every particle carries zero energy in either box, so the energy per particle is identical in A and B. Yet box A is ten times more crowded ($n_A = 10\,n_B$), giving $\mu_A - \mu_B = \kB T \ln 10 > 0$. Particles flow from A to B until $n_A = n_B$ (leaving ten times more particles in B than in A). This refutes the belief that $\mu$ is simply the energy per particle.
+      - kind: reasoning
+        text: >-
+          (c) As $n_B \to 0$, $\kB T\ln(n_B/n_{\mathrm{ref}}) \to -\infty$, which overwhelms any finite floor height $\Delta u = 10\,\kB T$. Thus $\mu_B = -\infty < \mu_A$, and particles must flow from A into B until $n_B/n_A = e^{-10} > 0$: the first particle placed into an empty box brings a huge gain in multiplicity.
+      - kind: reasoning
+        text: >-
+          (d) Only water can cross the semipermeable membrane, so only water's chemical potential $\mu_w$ governs the flow. Dissolving sugar dilutes the solvent and lowers $\mu_w$ in B by $\kB T\ln(1 - x) < 0$. With equal pressures, $\mu_{w,A} > \mu_{w,B}$, so water flows from A into B until hydrostatic pressure on B rises by the osmotic pressure $\Pi$ and restores $\mu_{w,A} = \mu_{w,B}$.
+      - kind: limit
+        text: >-
+          Take $T \to 0$ in (a) and (c): the entropic term $\kB T\ln(n/n_{\mathrm{ref}})$ shrinks and energy dominates, pushing the equilibrium fraction in the raised box toward $0$ (though strictly positive for every $T > 0$). Take $\Delta u \to 0$ in (a) or $x \to 0$ in (d): $\mu_A = \mu_B$ immediately and no net flow occurs.
+      - kind: result
+        text: >-
+          Net flow runs (a) B to A, (b) A to B, (c) A to B, and (d) water from A to B; in every case particles move from higher $\mu$ to lower $\mu$, settling at $\mu_A = \mu_B$ rather than equal density or equal energy per particle.
+
+  - id: W-13.1-02
+    level: basic
+    objectives: [OBJ-13.1-1]
+    prompt: >-
+      Sackur–Tetrode chemical potential, quantum concentration, and the classical criterion.
+      (a) Starting from the Sackur–Tetrode entropy of a monatomic ideal gas, $S(U, V, N) = N\kB\left[\ln\!\left(\dfrac{V}{N}\left(\dfrac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \dfrac{5}{2}\right]$, compute $\mu = -T(\partial S/\partial N)_{U, V}$ directly and substitute $U = \tfrac{3}{2}N\kB T$ to obtain $\mu = \kB T \ln(n/n_Q)$ with $n_Q = (2\pi m \kB T / h^2)^{3/2} = \lambda^{-3}$. Show explicitly how the constant $\tfrac{5}{2}$ cancels.
+      (b) For helium-4 ($m = 4.00\,\mathrm{u} = 6.642 \times 10^{-27}\,\mathrm{kg}$) at pressure $P = 1.00\,\mathrm{bar} = 1.00 \times 10^5\,\mathrm{Pa}$, evaluate $\lambda$, $n_Q$, $n/n_Q$, and $\mu$ (in units of $\kB T$ and in $\mathrm{eV}$) at room temperature $T_1 = 300\,\mathrm{K}$ and at helium's boiling point $T_2 = 4.20\,\mathrm{K}$ (treating it as an ideal gas to test the classical criterion).
+      (c) At a fixed helium number density $n = 1.00 \times 10^{27}\,\mathrm{m}^{-3}$, find the degeneracy temperature $T_Q$ at which $n = n_Q(T_Q)$. Compare with conduction electrons in copper at $300\,\mathrm{K}$ ($n = 8.47 \times 10^{28}\,\mathrm{m}^{-3}$, $m_e = 9.109 \times 10^{-31}\,\mathrm{kg}$) by computing their $n_Q$ and $n/n_Q$, and state what the sign of $\mu$ tells you in the classical regime.
+    answer: >-
+      (a) Differentiating $-N\ln N - \tfrac{3}{2}N\ln N$ produces $-\tfrac{5}{2}$, cancelling $+\tfrac{5}{2}$ and leaving $\mu = \kB T\ln(n/n_Q)$. (b) At $300\,\mathrm{K}$: $\lambda = 5.04 \times 10^{-11}\,\mathrm{m}$, $n_Q = 7.81 \times 10^{30}\,\mathrm{m}^{-3}$, $n/n_Q = 3.09 \times 10^{-6}$, $\mu = -12.7\,\kB T = -0.328\,\mathrm{eV}$. At $4.20\,\mathrm{K}$: $\lambda = 4.26 \times 10^{-10}\,\mathrm{m}$, $n_Q = 1.29 \times 10^{28}\,\mathrm{m}^{-3}$, $n/n_Q = 0.133$, $\mu = -2.02\,\kB T = -0.729\,\mathrm{meV}$. (c) For He-4 at $n = 10^{27}\,\mathrm{m}^{-3}$, $T_Q = 0.762\,\mathrm{K}$. For electrons in copper at $300\,\mathrm{K}$, $n_{Q,e} = 1.25 \times 10^{25}\,\mathrm{m}^{-3}$ and $n/n_{Q,e} = 6.75 \times 10^3 \gg 1$ (deeply quantum); classical gases have $n \ll n_Q$ and therefore $\mu < 0$.
+    solution:
+      - kind: given
+        text: >-
+          $m = 4.00\,\mathrm{u} = 6.642 \times 10^{-27}\,\mathrm{kg}$, $P = 1.00 \times 10^5\,\mathrm{Pa}$, $T_1 = 300\,\mathrm{K}$, $T_2 = 4.20\,\mathrm{K}$; $m_e = 9.1094 \times 10^{-31}\,\mathrm{kg}$, $n_{\mathrm{Cu}} = 8.47 \times 10^{28}\,\mathrm{m}^{-3}$; $\kB = 1.3806 \times 10^{-23}\,\mathrm{J/K}$, $h = 6.6261 \times 10^{-34}\,\mathrm{J\cdot s}$, $1\,\mathrm{eV} = 1.6022 \times 10^{-19}\,\mathrm{J}$.
+      - kind: law
+        text: >-
+          Entropic definition $\mu = -T(\partial S/\partial N)_{U, V}$; ideal gas $U = \tfrac{3}{2}N\kB T$ and $n = P/(\kB T)$; thermal wavelength $\lambda = h/\sqrt{2\pi m\kB T}$ and quantum concentration $n_Q = \lambda^{-3} = (2\pi m\kB T/h^2)^{3/2}$.
+      - kind: manipulation
+        text: >-
+          (a) Separate the $N$-dependence inside the logarithm of $S(U, V, N)$ at fixed $U$ and $V$: $S = N\kB\left[\ln\!\left(V\left(\dfrac{4\pi m U}{3 h^2}\right)^{3/2}\right) - \dfrac{5}{2}\ln N + \dfrac{5}{2}\right]$. Differentiating with respect to $N$ gives $(\partial S/\partial N)_{U, V} = \kB\left[\ln\!\left(V\left(\dfrac{4\pi m U}{3 h^2}\right)^{3/2}\right) - \dfrac{5}{2}\ln N + \dfrac{5}{2} - N\cdot\dfrac{5}{2N}\right]$. The $+\tfrac{5}{2}$ and $-\tfrac{5}{2}$ cancel identically, leaving $(\partial S/\partial N)_{U, V} = \kB\ln\!\left(\dfrac{V}{N}\left(\dfrac{4\pi m U}{3 N h^2}\right)^{3/2}\right)$. Setting $U = \tfrac{3}{2}N\kB T$ turns $\dfrac{4\pi m U}{3 N h^2}$ into $\dfrac{2\pi m\kB T}{h^2} = n_Q^{2/3}$, so $(\partial S/\partial N)_{U, V} = \kB\ln(n_Q / n)$ and $\mu = -T(\partial S/\partial N)_{U, V} = \kB T\ln(n/n_Q)$.
+      - kind: formula
+        text: >-
+          $\mu = \kB T\ln\!\left(\dfrac{n}{n_Q}\right) \qquad n_Q = \left(\dfrac{2\pi m\kB T}{h^2}\right)^{3/2} = \dfrac{1}{\lambda^3} \qquad T_Q = \dfrac{h^2}{2\pi m\kB}\,n^{2/3}$
+      - kind: units
+        text: >-
+          $[2\pi m\kB T/h^2] = \mathrm{kg\cdot J}/(\mathrm{J}^2\cdot\mathrm{s}^2) = \mathrm{kg}/(\mathrm{kg\cdot m}^2\cdot\mathrm{s}^{-2}\cdot\mathrm{s}^2) = \mathrm{m}^{-2}$, so $[\lambda] = \mathrm{m}$, $[n_Q] = \mathrm{m}^{-3}$, $n/n_Q$ is dimensionless, and $[T_Q] = \mathrm{K}$.
+      - kind: substitution
+        text: >-
+          (b) For helium-4, $\dfrac{2\pi m\kB}{h^2} = \dfrac{2\pi(6.6422 \times 10^{-27})(1.38065 \times 10^{-23})}{(6.62607 \times 10^{-34})^2} = 1.3124 \times 10^{18}\,\mathrm{m}^{-2}\mathrm{K}^{-1}$.
+          At $T_1 = 300\,\mathrm{K}$: $\lambda^{-2} = 3.9371 \times 10^{20}\,\mathrm{m}^{-2}$, so $\lambda = 5.040 \times 10^{-11}\,\mathrm{m}$ and $n_Q = \lambda^{-3} = 7.812 \times 10^{30}\,\mathrm{m}^{-3}$. With $\kB T_1 = 4.1419 \times 10^{-21}\,\mathrm{J} = 0.02585\,\mathrm{eV}$, $n_1 = P/(\kB T_1) = 2.414 \times 10^{25}\,\mathrm{m}^{-3}$, giving $n_1/n_Q = 3.090 \times 10^{-6}$ and $\mu_1 = \kB T_1\ln(3.090 \times 10^{-6}) = -12.69\,\kB T_1 = -0.328\,\mathrm{eV}$.
+          At $T_2 = 4.20\,\mathrm{K}$: $\lambda^{-2} = 5.5120 \times 10^{18}\,\mathrm{m}^{-2}$, so $\lambda = 4.259 \times 10^{-10}\,\mathrm{m}$ and $n_Q = 1.294 \times 10^{28}\,\mathrm{m}^{-3}$. Here $\kB T_2 = 5.799 \times 10^{-23}\,\mathrm{J} = 0.3619\,\mathrm{meV}$ and $n_2 = P/(\kB T_2) = 1.725 \times 10^{27}\,\mathrm{m}^{-3}$, so $n_2/n_Q = 0.1333$ and $\mu_2 = -2.015\,\kB T_2 = -0.729\,\mathrm{meV}$.
+          (c) For helium-4 at $n = 1.00 \times 10^{27}\,\mathrm{m}^{-3}$, $n^{2/3} = 1.00 \times 10^{18}\,\mathrm{m}^{-2}$, giving $T_Q = (1.00 \times 10^{18})/(1.3124 \times 10^{18}) = 0.762\,\mathrm{K}$. For electrons in copper at $300\,\mathrm{K}$, $(m_e/m_{\mathrm{He}})^{3/2} = (1.3715 \times 10^{-4})^{3/2} = 1.606 \times 10^{-6}$, so $n_{Q,e} = (7.812 \times 10^{30})(1.606 \times 10^{-6}) = 1.255 \times 10^{25}\,\mathrm{m}^{-3}$ and $n_{\mathrm{Cu}}/n_{Q,e} = 8.47 \times 10^{28} / (1.255 \times 10^{25}) = 6.75 \times 10^3$.
+      - kind: limit
+        text: >-
+          As $n/n_Q \to 0$ (high $T$, low $P$, or heavy $m$), $\mu \to -\infty$: every classical ideal gas has $n \ll n_Q$ and therefore $\mu < 0$. At $4.20\,\mathrm{K}$, $n/n_Q = 0.133$ shows helium vapour is already approaching the quantum regime (and liquid helium below $2.17\,\mathrm{K}$ crosses $n/n_Q \gtrsim 1$). For electrons in copper, $n/n_{Q,e} \approx 6750 \gg 1$ makes the classical formula invalid: Fermi–Dirac statistics take over and $\mu$ becomes positive.
+      - kind: result
+        text: >-
+          (a) The $-\tfrac{5}{2}$ from $\partial(-N\ln N^{5/2})/\partial N$ cancels $+\tfrac{5}{2}$, giving $\mu = \kB T\ln(n/n_Q)$. (b) He-4 at $300\,\mathrm{K}$: $\lambda = 5.04 \times 10^{-11}\,\mathrm{m}$, $n_Q = 7.81 \times 10^{30}\,\mathrm{m}^{-3}$, $n/n_Q = 3.09 \times 10^{-6}$, $\mu = -12.7\,\kB T = -0.328\,\mathrm{eV}$; at $4.20\,\mathrm{K}$: $\lambda = 4.26 \times 10^{-10}\,\mathrm{m}$, $n_Q = 1.29 \times 10^{28}\,\mathrm{m}^{-3}$, $n/n_Q = 0.133$, $\mu = -2.02\,\kB T = -0.729\,\mathrm{meV}$. (c) $T_Q = 0.762\,\mathrm{K}$ for He-4 at $10^{27}\,\mathrm{m}^{-3}$; $n_{Q,e} = 1.25 \times 10^{25}\,\mathrm{m}^{-3}$ and $n/n_{Q,e} = 6.75 \times 10^3$ for copper electrons, far outside the classical $\mu < 0$ regime.
+
+  - id: W-13.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-13.1-4]
+    prompt: >-
+      Two exchanges at once, and why $\mu/T$ is the fundamental slope. Two subsystems with fundamental relations $S_1(U_1, V_1, N_1)$ and $S_2(U_2, V_2, N_2)$ are separated by a fixed wall that conducts heat and lets particles cross. The composite system is isolated, with $U_1 + U_2 = U$ and $N_1 + N_2 = N$ constant.
+      (a) Write $S_{\mathrm{tot}}$ as a function of $U_1$ and $N_1$, and prove that maximizing $S_{\mathrm{tot}}$ requires both $T_1 = T_2$ and $\mu_1 = \mu_2$.
+      (b) Near equilibrium, with temperatures already equal ($T_1 = T_2 = T$), derive $\mathrm{d}S_{\mathrm{tot}} = \dfrac{\mu_2 - \mu_1}{T}\,\mathrm{d}N_1$ and deduce which way particles flow spontaneously.
+      (c) Now suppose $T_1 \ne T_2$ and imagine a hypothetical wall that passes particles while keeping $\mathrm{d}U_1 = 0$ (no net energy transfer). Show that the quantity that equalizes is $\mu/T$, not $\mu$, and explain physically why no real wall can transmit particles of a gas with $\mathrm{d}U_1 = 0$.
+      (d) Explain why this entire derivation is the exact mirror of thermal and mechanical equilibrium with $N$ in place of $U$ or $V$, and state the corresponding quantity that equalizes across a movable wall before temperatures match.
+    answer: >-
+      (a) Setting $\partial S_{\mathrm{tot}}/\partial U_1 = 1/T_1 - 1/T_2 = 0$ and $\partial S_{\mathrm{tot}}/\partial N_1 = -\mu_1/T_1 + \mu_2/T_2 = 0$ yields $T_1 = T_2$ and $\mu_1 = \mu_2$. (b) $\mathrm{d}S_{\mathrm{tot}} = [(\mu_2 - \mu_1)/T]\,\mathrm{d}N_1 > 0$ requires $\mathrm{d}N_1 > 0$ when $\mu_2 > \mu_1$ (high $\mu$ to low $\mu$). (c) With $\mathrm{d}U_1 = 0$, $\mathrm{d}S_{\mathrm{tot}} = (\mu_2/T_2 - \mu_1/T_1)\,\mathrm{d}N_1 = 0$ equalizes $\mu_1/T_1 = \mu_2/T_2$; real particles carry kinetic and internal energy, so a particle flux always transports energy as well. (d) For a movable wall ($\mathrm{d}V_1 = -\mathrm{d}V_2$), $\partial S_{\mathrm{tot}}/\partial V_1 = P_1/T_1 - P_2/T_2 = 0$ equalizes $P/T$, reducing to $P_1 = P_2$ once $T_1 = T_2$.
+    solution:
+      - kind: law
+        text: >-
+          Fundamental relation in entropic form: $\mathrm{d}S = \dfrac{1}{T}\,\mathrm{d}U + \dfrac{P}{T}\,\mathrm{d}V - \dfrac{\mu}{T}\,\mathrm{d}N$, so $(\partial S/\partial U)_{V, N} = 1/T$, $(\partial S/\partial V)_{U, N} = P/T$, and $(\partial S/\partial N)_{U, V} = -\mu/T$. An isolated pair reaches equilibrium at the maximum of $S_{\mathrm{tot}} = S_1 + S_2$.
+      - kind: manipulation
+        text: >-
+          (a) With $U_2 = U - U_1$, $N_2 = N - N_1$, and $V_1, V_2$ fixed, $S_{\mathrm{tot}}(U_1, N_1) = S_1(U_1, V_1, N_1) + S_2(U - U_1, V_2, N - N_1)$. At an interior maximum both first partial derivatives vanish:
+          $\dfrac{\partial S_{\mathrm{tot}}}{\partial U_1} = \left(\dfrac{\partial S_1}{\partial U_1}\right)_{V_1, N_1} - \left(\dfrac{\partial S_2}{\partial U_2}\right)_{V_2, N_2} = \dfrac{1}{T_1} - \dfrac{1}{T_2} = 0$,
+          $\dfrac{\partial S_{\mathrm{tot}}}{\partial N_1} = \left(\dfrac{\partial S_1}{\partial N_1}\right)_{U_1, V_1} - \left(\dfrac{\partial S_2}{\partial N_2}\right)_{U_2, V_2} = -\dfrac{\mu_1}{T_1} + \dfrac{\mu_2}{T_2} = 0$.
+          The first equation gives $T_1 = T_2$; substituting that into the second cancels the common denominator $T$ and gives $\mu_1 = \mu_2$.
+      - kind: manipulation
+        text: >-
+          (b) For a small particle transfer $\mathrm{d}N_1 = -\mathrm{d}N_2$ at common temperature $T_1 = T_2 = T$ (and any accompanying $\mathrm{d}U_1 = -\mathrm{d}U_2$, whose contribution $(1/T - 1/T)\,\mathrm{d}U_1$ vanishes identically): $\mathrm{d}S_{\mathrm{tot}} = \left(-\dfrac{\mu_1}{T} + \dfrac{\mu_2}{T}\right)\mathrm{d}N_1 = \dfrac{\mu_2 - \mu_1}{T}\,\mathrm{d}N_1$. Since $T > 0$ and the second law requires $\mathrm{d}S_{\mathrm{tot}} > 0$ for a spontaneous change, $\mathrm{d}N_1 > 0$ whenever $\mu_2 > \mu_1$ and $\mathrm{d}N_1 < 0$ whenever $\mu_1 > \mu_2$: particles flow from high $\mu$ to low $\mu$.
+      - kind: reasoning
+        text: >-
+          (c) If $\mathrm{d}U_1 = 0$ were enforced while $T_1 \ne T_2$, then $\mathrm{d}S_{\mathrm{tot}} = (\mu_2/T_2 - \mu_1/T_1)\,\mathrm{d}N_1$, so equilibrium would sit at $\mu_1/T_1 = \mu_2/T_2$ (with particles flowing toward the more negative $\mu/T$, i.e. toward the larger positive $(\partial S/\partial N)_{U, V}$). No real wall can enforce $\mathrm{d}U_1 = 0$ while letting molecules through, because every molecule crossing the wall carries its kinetic and potential energy with it, coupling particle transport to energy transport.
+      - kind: reasoning
+        text: >-
+          (d) Maximizing $S_{\mathrm{tot}}$ with respect to any conserved extensive variable $X_1 = X - X_2$ sets the conjugate entropic slopes $(\partial S_1/\partial X_1) = (\partial S_2/\partial X_2)$ equal: $1/T$ for $X = U$, $P/T$ for $X = V$ (a movable wall), and $-\mu/T$ for $X = N$ (a permeable wall). Only when thermal equilibrium also holds ($T_1 = T_2$) do $P/T$ and $-\mu/T$ simplify to $P_1 = P_2$ and $\mu_1 = \mu_2$.
+      - kind: limit
+        text: >-
+          Notice what happens in (b) if $\mu_1 = \mu_2$: $\mathrm{d}S_{\mathrm{tot}} = 0$ to first order, so small particle exchanges in either direction are reversible and net flow ceases. (For the maximum to be stable rather than a minimum, $\partial^2 S/\partial N^2 < 0$, which corresponds to $(\partial\mu/\partial N)_{T, V} > 0$: crowding raises $\mu$ and creates negative feedback.)
+      - kind: result
+        text: >-
+          (a) Maximizing $S_{\mathrm{tot}}(U_1, N_1)$ gives $1/T_1 = 1/T_2$ and $\mu_1/T_1 = \mu_2/T_2$, hence $T_1 = T_2$ and $\mu_1 = \mu_2$. (b) At common $T$, $\mathrm{d}S_{\mathrm{tot}} = [(\mu_2 - \mu_1)/T]\,\mathrm{d}N_1$, driving particles from high $\mu$ to low $\mu$. (c) Fixing $\mathrm{d}U_1 = 0$ would equalize $\mu/T$, which is unphysical because crossing particles carry energy. (d) The same template with $V$ gives $P/T$ equalizing across a movable wall, reducing to $P_1 = P_2$ at common $T$.
+
+  - id: W-13.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-13.1-2]
+    prompt: >-
+      Why $G = \mu N$ while $F \ne \mu N$.
+      (a) Starting from the fundamental identity $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ and the definition of the Gibbs free energy $G = U - TS + PV$, derive $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ and read off $\mu = (\partial G/\partial N)_{T, P}$.
+      (b) Prove that this Gibbs derivative equals both the entropic definition $-T(\partial S/\partial N)_{U, V}$ and the Helmholtz derivative $(\partial F/\partial N)_{T, V}$.
+      (c) Using the Euler relation $U = TS - PV + \mu N$ for a one-component extensive system, prove that $G = \mu N$, and explain why it follows that $\mu$ of a pure substance depends on $T$ and $P$ only (never on $N$).
+      (d) Derive $F = \mu N - PV$ and explain in one crisp sentence why $F$ is not equal to $\mu N$ even though $(\partial F/\partial N)_{T, V} = \mu$.
+      (e) Use $\mathrm{d}G$ (and $G = \mu N$) to prove $(\partial \mu/\partial P)_T = v$, where $v = V/N$ is the volume per particle, and verify this identity explicitly on the classical ideal gas $\mu(T, P) = \kB T\ln\!\big(P/(n_Q(T)\kB T)\big)$.
+    answer: >-
+      (a) $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$, so $\mu = (\partial G/\partial N)_{T, P}$. (b) Rearranging $\mathrm{d}U$ gives $\mathrm{d}S = \mathrm{d}U/T + (P/T)\,\mathrm{d}V - (\mu/T)\,\mathrm{d}N$ and $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$; all three share the same coefficient $\mu$ of $\mathrm{d}N$. (c) $G = (TS - PV + \mu N) - TS + PV = \mu N$; since $G$ is extensive and $T, P$ are intensive, $G(T, P, N) = N g(T, P)$ forces $\mu = g(T, P)$ to be independent of $N$. (d) $F = U - TS = \mu N - PV$; $F$'s natural variables include extensive $V$ as well as $N$, so holding $V$ fixed while varying $N$ changes the density $N/V$ and $\mu$ varies with $N$ along the integration. (e) $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$ gives $(\partial\mu/\partial P)_T = v$; for an ideal gas $\partial[\kB T\ln(P/(n_Q\kB T))]/\partial P = \kB T/P = V/N = v$.
+    solution:
+      - kind: law
+        text: >-
+          Fundamental thermodynamic identity $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$; potentials $F = U - TS$ and $G = U - TS + PV$; Euler relation for a single-component extensive system $U = TS - PV + \mu N$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating $G = U - TS + PV$ gives $\mathrm{d}G = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T + P\,\mathrm{d}V + V\,\mathrm{d}P$. Substituting $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ cancels $T\,\mathrm{d}S$ and $P\,\mathrm{d}V$, leaving $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$. Comparing with the total differential of $G(T, P, N)$ yields $\mu = (\partial G/\partial N)_{T, P}$.
+      - kind: manipulation
+        text: >-
+          (b) Solving $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ for $\mathrm{d}S$ gives $\mathrm{d}S = \dfrac{1}{T}\,\mathrm{d}U + \dfrac{P}{T}\,\mathrm{d}V - \dfrac{\mu}{T}\,\mathrm{d}N$, so $-T(\partial S/\partial N)_{U, V} = \mu$. Likewise, $\mathrm{d}F = \mathrm{d}U - T\,\mathrm{d}S - S\,\mathrm{d}T = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, so $(\partial F/\partial N)_{T, V} = \mu$. Legendre transforms swap $(S, V)$ for $(T, P)$ without touching the untransformed variable $N$, so the coefficient $\mu$ of $\mathrm{d}N$ is identical in all three relations.
+      - kind: manipulation
+        text: >-
+          (c) Substituting Euler's relation $U = TS - PV + \mu N$ into $G = U - TS + PV$ cancels $TS$ and $PV$ identically, giving $G = \mu N$. Because $G(T, P, \alpha N) = \alpha G(T, P, N)$ for any scale factor $\alpha > 0$ (both $T$ and $P$ are intensive), $G$ must be strictly linear in $N$, so $\mu = G/N$ cannot depend on $N$ and is a function of $(T, P)$ alone.
+      - kind: reasoning
+        text: >-
+          (d) Substituting Euler's relation into $F = U - TS$ gives $F = \mu N - PV$. Unlike $G(T, P, N)$, the Helmholtz free energy $F(T, V, N)$ has a second extensive natural variable, $V$, so adding particles at fixed $T$ and $V$ crowds the container, raises $\mu$, and makes $F$ nonlinear in $N$ (integrating $\mu$ at fixed $V$ does not give $\mu N$).
+      - kind: manipulation
+        text: >-
+          (e) Taking the differential of $G = \mu N$ gives $\mathrm{d}G = \mu\,\mathrm{d}N + N\,\mathrm{d}\mu$. Equating with $\mathrm{d}G = -S\,\mathrm{d}T + V\,\mathrm{d}P + \mu\,\mathrm{d}N$ cancels $\mu\,\mathrm{d}N$ and yields the Gibbs–Duhem relation $N\,\mathrm{d}\mu = -S\,\mathrm{d}T + V\,\mathrm{d}P$, or $\mathrm{d}\mu = -s\,\mathrm{d}T + v\,\mathrm{d}P$ where $s = S/N$ and $v = V/N$. Reading off the $\mathrm{d}P$ coefficient gives $(\partial\mu/\partial P)_T = v$ (equivalently, from the Maxwell relation $\partial^2 G/\partial P\partial N = (\partial V/\partial N)_{T, P} = v$). For a classical ideal gas, $n = P/(\kB T)$ gives $\mu(T, P) = \kB T\ln\!\big(P/(n_Q(T)\kB T)\big)$; differentiating at fixed $T$ (so $n_Q(T)$ is constant) gives $(\partial\mu/\partial P)_T = \kB T/P = V/N = v$.
+      - kind: limit
+        text: >-
+          For an incompressible liquid (such as water in osmosis), $v$ is nearly independent of $P$, so integrating $(\partial\mu/\partial P)_T = v$ from $P$ to $P + \Pi$ immediately gives the linear shift $\Delta\mu = v\,\Pi$. For an ideal gas, $v = \kB T/P$ shrinks as $1/P$, so integrating $v\,\mathrm{d}P$ gives the logarithmic shift $\Delta\mu = \kB T\ln(P_2/P_1)$.
+      - kind: result
+        text: >-
+          (a)–(b) $\mu = (\partial G/\partial N)_{T, P} = (\partial F/\partial N)_{T, V} = -T(\partial S/\partial N)_{U, V}$. (c) $G = \mu N$, so $\mu = \mu(T, P)$ is independent of $N$. (d) $F = \mu N - PV \ne \mu N$ because $V$ is also extensive, so holding $V$ fixed varies the density as $N$ grows. (e) $(\partial\mu/\partial P)_T = v$, verified directly for the ideal gas where $\kB T/P = v$.
+
+  - id: W-13.1-05
+    level: mid
+    objectives: [OBJ-13.1-5, OBJ-13.1-6]
+    prompt: >-
+      A tall isothermal column with a sticky floor. An isothermal column of nitrogen gas ($m = 28.0\,\mathrm{u} = 4.650 \times 10^{-26}\,\mathrm{kg}$, treated as a structureless ideal-gas particle so only the translational chemical potential enters) at $T = 300\,\mathrm{K}$ stands in uniform gravity ($g = 9.81\,\mathrm{m/s}^2$) above a flat floor of area $A = 1.00\,\mathrm{cm}^2$. The floor carries $N_s = 1.00 \times 10^{15}$ independent adsorption sites, each holding at most one molecule with binding energy $\varepsilon = -0.250\,\mathrm{eV}$.
+      (a) Using $\mu(z) = \kB T\ln(n(z)/n_Q) + m g z = \mu(0)$, show that $n(z) = n(0)\,e^{-z/H}$ and evaluate the scale height $H$.
+      (b) Evaluate the quantum concentration $n_Q$ of nitrogen at $300\,\mathrm{K}$ and the chemical potential $\mu$ at the floor when $n(0) = 2.40 \times 10^{25}\,\mathrm{m}^{-3}$.
+      (c) The floor's adsorption sites are in equilibrium with the gas at $z = 0$. Find the fraction $\theta$ of sites occupied.
+      (d) Show that the total number of gas molecules in the column above area $A$ is $N_{\mathrm{gas}} = n(0) A H$, and compare $N_{\mathrm{gas}}$ with the number of adsorbed molecules $N_{\mathrm{ads}} = \theta N_s$.
+      (e) At what floor density $n_{1/2}$ is half the surface covered ($\theta = 1/2$)? Express your answer also as an ideal-gas pressure $P_0$, and comment on whether the ideal-gas model still holds at that pressure.
+    answer: >-
+      (a) $H = \kB T/(m g) = 9.08\,\mathrm{km}$. (b) $n_Q = 1.45 \times 10^{32}\,\mathrm{m}^{-3}$, $\mu = -15.6\,\kB T = -0.404\,\mathrm{eV}$. (c) $\theta = 1/(e^{5.94} + 1) = 2.62 \times 10^{-3}$ ($0.262\%$). (d) $N_{\mathrm{gas}} = n(0) A H = 2.18 \times 10^{25}$ molecules vs $N_{\mathrm{ads}} = 2.62 \times 10^{12}$ ($N_{\mathrm{ads}}/N_{\mathrm{gas}} = 1.20 \times 10^{-13}$). (e) $n_{1/2} = 9.13 \times 10^{27}\,\mathrm{m}^{-3}$, corresponding to $P_0 = 37.8\,\mathrm{MPa} = 378\,\mathrm{bar}$ (well above $\mathrm{N}_2$'s critical pressure of $34\,\mathrm{bar}$, so real-gas corrections become significant).
+    solution:
+      - kind: given
+        text: >-
+          $m = 4.6495 \times 10^{-26}\,\mathrm{kg}$, $T = 300\,\mathrm{K}$ ($\kB T = 4.1419 \times 10^{-21}\,\mathrm{J} = 0.025852\,\mathrm{eV}$), $g = 9.81\,\mathrm{m/s}^2$, $A = 1.00 \times 10^{-4}\,\mathrm{m}^2$, $N_s = 1.00 \times 10^{15}$, $\varepsilon = -0.250\,\mathrm{eV}$, $n(0) = 2.40 \times 10^{25}\,\mathrm{m}^{-3}$.
+      - kind: law
+        text: >-
+          Constant chemical potential up an isothermal column: $\kB T\ln(n(z)/n_Q) + m g z = \kB T\ln(n(0)/n_Q)$; grand-canonical single-site occupation $\theta = \big[e^{(\varepsilon - \mu)/(\kB T)} + 1\big]^{-1}$; ideal gas $P = n\kB T$.
+      - kind: manipulation
+        text: >-
+          (a) Subtracting $\kB T\ln(n(0)/n_Q)$ from $\kB T\ln(n(z)/n_Q) + m g z = \kB T\ln(n(0)/n_Q)$ gives $\ln(n(z)/n(0)) = -m g z/(\kB T)$, so $n(z) = n(0)\,e^{-z/H}$ with $H = \kB T/(m g)$.
+          (d) Integrating the density over the semi-infinite column of cross-section $A$: $N_{\mathrm{gas}} = \int_0^\infty A\,n(0)\,e^{-z/H}\,\mathrm{d}z = A\,n(0) H$.
+          (e) Half coverage ($\theta = 1/2$) occurs when $\mu = \varepsilon$, giving $\kB T\ln(n_{1/2}/n_Q) = \varepsilon$, hence $n_{1/2} = n_Q e^{\varepsilon/(\kB T)} = n(0)\,e^{(\varepsilon - \mu(0))/(\kB T)}$ and $P_0 = n_{1/2}\kB T = n_Q \kB T e^{\varepsilon/(\kB T)}$.
+      - kind: formula
+        text: >-
+          $H = \dfrac{\kB T}{m g} \qquad \theta = \dfrac{1}{e^{(\varepsilon - \mu)/(\kB T)} + 1} \qquad N_{\mathrm{gas}} = n(0) A H \qquad P_0 = n_Q \kB T\,e^{\varepsilon/(\kB T)}$
+      - kind: units
+        text: >-
+          $[H] = \mathrm{J}/(\mathrm{kg\cdot m\cdot s}^{-2}) = \mathrm{m}$; $[n(0) A H] = \mathrm{m}^{-3}\cdot\mathrm{m}^2\cdot\mathrm{m} = 1$ (dimensionless count); $[n_{1/2}\kB T] = \mathrm{J/m}^3 = \mathrm{Pa}$.
+      - kind: substitution
+        text: >-
+          (a) $m g = (4.6495 \times 10^{-26})(9.81) = 4.5612 \times 10^{-25}\,\mathrm{N}$, so $H = (4.1419 \times 10^{-21})/(4.5612 \times 10^{-25}) = 9081\,\mathrm{m} = 9.08\,\mathrm{km}$.
+          (b) $n_Q = \left(\dfrac{2\pi(4.6495 \times 10^{-26})(4.1419 \times 10^{-21})}{(6.6261 \times 10^{-34})^2}\right)^{3/2} = 1.447 \times 10^{32}\,\mathrm{m}^{-3}$. Thus $n(0)/n_Q = 2.40 \times 10^{25}/(1.447 \times 10^{32}) = 1.659 \times 10^{-7}$ and $\mu = \kB T\ln(1.659 \times 10^{-7}) = -15.61\,\kB T = -0.4036\,\mathrm{eV}$.
+          (c) $(\varepsilon - \mu)/(\kB T) = (-0.250 + 0.4036)/0.025852 = +5.942$, so $e^{5.942} = 380.5$ and $\theta = 1/(380.5 + 1) = 2.621 \times 10^{-3}$ ($0.262\%$).
+          (d) $N_{\mathrm{gas}} = (2.40 \times 10^{25})(1.00 \times 10^{-4})(9081) = 2.179 \times 10^{25}$ molecules, whereas $N_{\mathrm{ads}} = (2.621 \times 10^{-3})(1.00 \times 10^{15}) = 2.62 \times 10^{12}$ molecules ($N_{\mathrm{ads}}/N_{\mathrm{gas}} = 1.20 \times 10^{-13}$).
+          (e) $n_{1/2} = n(0)\,e^{5.942} = (2.40 \times 10^{25})(380.5) = 9.13 \times 10^{27}\,\mathrm{m}^{-3}$; $P_0 = (9.133 \times 10^{27})(4.1419 \times 10^{-21}) = 3.78 \times 10^7\,\mathrm{Pa} = 37.8\,\mathrm{MPa} = 378\,\mathrm{bar}$.
+      - kind: limit
+        text: >-
+          Because $N_{\mathrm{ads}} \ll N_{\mathrm{gas}}$ by thirteen orders of magnitude (even a saturated monolayer has $N_s / N_{\mathrm{gas}} \approx 5 \times 10^{-11}$), the column acts as an almost exact grand-canonical reservoir for the floor. At $P_0 = 378\,\mathrm{bar}$ and $300\,\mathrm{K}$, real $\mathrm{N}_2$ is far above its critical pressure ($34\,\mathrm{bar}$), so intermolecular interactions shift the true half-coverage pressure away from the ideal-gas estimate; cooling the surface makes $e^{\varepsilon/(\kB T)}$ plummet exponentially and brings $P_0$ back into the dilute ideal-gas regime.
+      - kind: result
+        text: >-
+          (a) $H = 9.08\,\mathrm{km}$. (b) $n_Q = 1.45 \times 10^{32}\,\mathrm{m}^{-3}$, $\mu = -15.6\,\kB T = -0.404\,\mathrm{eV}$. (c) $\theta = 2.62 \times 10^{-3}$. (d) $N_{\mathrm{gas}} = 2.18 \times 10^{25} \gg N_{\mathrm{ads}} = 2.62 \times 10^{12}$. (e) $n_{1/2} = 9.13 \times 10^{27}\,\mathrm{m}^{-3}$ ($P_0 = 378\,\mathrm{bar}$, beyond the ideal-gas regime at $300\,\mathrm{K}$).
+
+  - id: W-13.1-06
+    level: mid
+    objectives: [OBJ-13.1-3, OBJ-13.1-4]
+    prompt: >-
+      How steady is equal $\mu$? Two identical lattice-gas boxes of $M$ sites each exchange $N$ particles in the dilute regime ($N \ll M$) at temperature $T$, with box B's floor raised by $\Delta u > 0$ above box A's.
+      (a) Equating the dilute chemical potentials $\mu_A = \kB T\ln(N_A/M)$ and $\mu_B = \kB T\ln(N_B/M) + \Delta u$, find the equilibrium mean $\bar{N}_A$ and single-particle probability $p = \bar{N}_A/N$ in terms of $\Delta u/(\kB T)$.
+      (b) Treating each of the $N$ particles as independently in box A with probability $p$, show that $\sigma_{N_A} = \sqrt{N p(1 - p)}$, and by linearizing $\mu_A - \mu_B$ around $\bar{N}_A$ prove that the chemical-potential difference fluctuates with standard deviation
+      $$\sigma_{\mu_A - \mu_B} \approx \frac{\kB T}{\sqrt{N p(1 - p)}} = \frac{2\kB T}{\sqrt{N}}\cosh\!\left(\frac{\Delta u}{2\kB T}\right).$$
+      (c) Evaluate $p$ and $\sigma_{\mu_A - \mu_B}/(\kB T)$ for $\Delta u = 2\,\kB T$ at $N = 100$, $N = 10^4$, and $N = 10^{22}$.
+      (d) In a Metropolis particle-exchange simulation with relaxation time $\tau$, explain why sampling records over a window much shorter than $\tau$ makes the measured standard deviation of $\mu_A - \mu_B$ come out smaller than (b), and what closely-spaced correlated records imply for the error bar on a time average of $\mu_A - \mu_B$.
+    answer: >-
+      (a) $p = \bar{N}_A/N = 1/(1 + e^{-\Delta u/(\kB T)})$. (b) Linearizing $\mu_A - \mu_B = \kB T\ln[N_A/(N - N_A)] - \Delta u$ gives slope $\kB T/[N p(1 - p)]$; multiplying by $\sigma_{N_A} = \sqrt{N p(1 - p)}$ yields $\sigma_{\mu_A - \mu_B} \approx \kB T/\sqrt{N p(1 - p)} = (2\kB T/\sqrt{N})\cosh(\Delta u/(2\kB T))$. (c) For $\Delta u = 2\,\kB T$: $p = 0.8808$, $2\cosh 1 = 3.086$; $\sigma_{\mu_A - \mu_B}/(\kB T) = 0.309$ ($N = 100$), $0.0309$ ($N = 10^4$), and $3.09 \times 10^{-11}$ ($N = 10^{22}$). (d) Over a window shorter than $\tau$, the count $N_A$ barely wanders from its starting value, under-sampling the stationary variance; closely-spaced records are strongly autocorrelated, so the effective number of independent samples is $N_{\mathrm{eff}} \sim t_{\mathrm{run}}/(2\tau)$ rather than the raw record count, and the naive error bar $\sigma/\sqrt{n_{\mathrm{rec}}}$ is far too small.
+    solution:
+      - kind: given
+        text: >-
+          Two equal lattice-gas boxes ($M$ sites each, $N \ll M$), floor offset $\Delta u = u_B - u_A > 0$; numerical case $\Delta u = 2\,\kB T$ for $N = 100$, $10^4$, and $10^{22}$.
+      - kind: law
+        text: >-
+          Dilute chemical potentials $\mu_A = \kB T\ln(N_A/M)$ and $\mu_B = \kB T\ln(N_B/M) + \Delta u$; binomial variance $\mathrm{Var}(N_A) = N p(1 - p)$; first-order error propagation $\sigma_f \approx |f'(\bar{N}_A)|\,\sigma_{N_A}$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $\mu_A = \mu_B$ gives $\bar{N}_A / \bar{N}_B = e^{\Delta u/(\kB T)}$. With $\bar{N}_B = N - \bar{N}_A$, we obtain $p = \dfrac{\bar{N}_A}{N} = \dfrac{e^{\Delta u/(\kB T)}}{1 + e^{\Delta u/(\kB T)}} = \dfrac{1}{1 + e^{-\Delta u/(\kB T)}}$ and $1 - p = \dfrac{1}{1 + e^{\Delta u/(\kB T)}}$.
+          (b) For $N$ independent Bernoulli trials with success probability $p$, $\sigma_{N_A} = \sqrt{N p(1 - p)}$. Write the difference as $f(N_A) = \mu_A - \mu_B = \kB T\ln\!\left(\dfrac{N_A}{N - N_A}\right) - \Delta u$. Differentiating at $\bar{N}_A = Np$ and $N - \bar{N}_A = N(1 - p)$ gives
+          $f'(\bar{N}_A) = \kB T\left(\dfrac{1}{Np} + \dfrac{1}{N(1 - p)}\right) = \dfrac{\kB T}{N p(1 - p)}$.
+          Multiplying by $\sigma_{N_A}$ yields $\sigma_{\mu_A - \mu_B} \approx \dfrac{\kB T}{\sqrt{N p(1 - p)}}$. Since $p(1 - p) = \dfrac{e^{\Delta u/(\kB T)}}{(1 + e^{\Delta u/(\kB T)})^2} = \dfrac{1}{\big(e^{\Delta u/(2\kB T)} + e^{-\Delta u/(2\kB T)}\big)^2} = \dfrac{1}{4\cosh^2(\Delta u/(2\kB T))}$, taking the square root gives $\sigma_{\mu_A - \mu_B} \approx \dfrac{2\kB T}{\sqrt{N}}\cosh\!\left(\dfrac{\Delta u}{2\kB T}\right)$.
+      - kind: formula
+        text: >-
+          $p = \dfrac{1}{1 + e^{-\Delta u/(\kB T)}} \qquad \sigma_{\mu_A - \mu_B} \approx \dfrac{\kB T}{\sqrt{N p(1 - p)}} = \dfrac{2\kB T}{\sqrt{N}}\cosh\!\left(\dfrac{\Delta u}{2\kB T}\right)$
+      - kind: substitution
+        text: >-
+          (c) For $\Delta u = 2\,\kB T$: $e^{-2} = 0.13534$, so $p = 1/1.13534 = 0.8808$, $1 - p = 0.1192$, and $p(1 - p) = 0.10499$. Equivalently, $2\cosh 1 = e + e^{-1} = 2.7183 + 0.3679 = 3.0862$. Dividing by $\sqrt{N}$ gives:
+          $N = 100$ ($\sqrt{N} = 10$): $\sigma_{\mu_A - \mu_B} = 0.309\,\kB T$;
+          $N = 10^4$ ($\sqrt{N} = 100$): $\sigma_{\mu_A - \mu_B} = 0.0309\,\kB T$;
+          $N = 10^{22}$ ($\sqrt{N} = 10^{11}$): $\sigma_{\mu_A - \mu_B} = 3.09 \times 10^{-11}\,\kB T$.
+      - kind: reasoning
+        text: >-
+          (d) In a Markov chain, successive counts $N_A(t)$ are correlated over the relaxation time $\tau$. If a trace spans only a fraction of $\tau$, $N_A(t)$ explores only a tiny piece of its equilibrium distribution around wherever it happened to sit, so the sample standard deviation is systematically smaller than the true equilibrium $\sigma_{\mu_A - \mu_B}$. Even in a long run, recording every few steps produces nearly identical correlated points: dividing $\sigma$ by $\sqrt{n_{\mathrm{rec}}}$ falsely shrinks the error bar on the time average by pretending correlated copies are independent data. The true standard error scales as $\sigma/\sqrt{N_{\mathrm{eff}}}$ with $N_{\mathrm{eff}} \sim t_{\mathrm{run}}/(2\tau)$ (or across independent seeds).
+      - kind: limit
+        text: >-
+          At $\Delta u = 0$, $p = 1/2$ maximizes $p(1 - p) = 1/4$ and minimizes the jitter at $2\kB T/\sqrt{N}$. As $\Delta u/(\kB T)$ grows large, box B holds fewer particles ($\bar{N}_B = N(1 - p)$), so a single hop shifts $\ln N_B$ more sharply and $\sigma_{\mu_A - \mu_B}$ grows exponentially as $\kB T/\sqrt{\bar{N}_B}$ (the linearization itself breaks down once $\bar{N}_B \lesssim 1$). As $N \to \infty$, $\sigma_{\mu_A - \mu_B} \propto N^{-1/2} \to 0$: sharp equality $\mu_A = \mu_B$ is an emergent large-$N$ law.
+      - kind: units
+        text: >-
+          $N$, $p$, and $\cosh(\Delta u/(2\kB T))$ are dimensionless, so $[\sigma_{\mu_A - \mu_B}] = [\kB T] = \mathrm{J}$.
+      - kind: result
+        text: >-
+          (a) $p = 1/(1 + e^{-\Delta u/(\kB T)})$. (b) $\sigma_{\mu_A - \mu_B} \approx \kB T/\sqrt{N p(1 - p)} = (2\kB T/\sqrt{N})\cosh(\Delta u/(2\kB T))$. (c) For $\Delta u = 2\,\kB T$: $0.309\,\kB T$ ($N = 100$), $0.0309\,\kB T$ ($N = 10^4$), and $3.09 \times 10^{-11}\,\kB T$ ($N = 10^{22}$). (d) Autocorrelation over $\tau$ shrinks the apparent spread in short windows and makes the naive $\sigma/\sqrt{n_{\mathrm{rec}}}$ error bar artificially optimistic.
+
+  - id: W-13.1-07
+    level: mid
+    objectives: [OBJ-13.1-7]
+    prompt: >-
+      Law of mass action for reactions and semiconductors.
+      (a) Three dilute classical ideal gases undergo the reversible reaction $A + B \rightleftharpoons C$ at fixed temperature $T$ and pressure $P$, with ground-state molecular energies $\varepsilon_A, \varepsilon_B, \varepsilon_C$. Using $\mathrm{d}G = \sum_i \mu_i\,\mathrm{d}N_i = 0$ and the stoichiometry $\mathrm{d}N_A = \mathrm{d}N_B = -\mathrm{d}N_C$, prove that equilibrium requires $\mu_A + \mu_B = \mu_C$, and substitute $\mu_i = \kB T\ln(n_i/n_{Q,i}) + \varepsilon_i$ to derive the law of mass action:
+      $$\frac{n_C}{n_A n_B} = \frac{n_{Q,C}}{n_{Q,A} n_{Q,B}}\,\exp\!\left(-\frac{\varepsilon_C - \varepsilon_A - \varepsilon_B}{\kB T}\right) \equiv K(T).$$
+      (b) In a non-degenerate semiconductor, conduction electrons ($e^-$) and valence holes ($h^+$) are created and annihilated in pairs via $e^- + h^+ \rightleftharpoons 0$ (photons and phonons have $\mu = 0$), so equilibrium requires $\mu_e + \mu_h = 0$. Given $\mu_e = \varepsilon_c + \kB T\ln(n_e/N_c)$ and $\mu_h = -\varepsilon_v + \kB T\ln(n_h/N_v)$ with band gap $E_g = \varepsilon_c - \varepsilon_v$, prove that $n_e n_h = N_c N_v e^{-E_g/(\kB T)} \equiv n_i^2(T)$, independent of doping.
+      (c) Intrinsic silicon at $300\,\mathrm{K}$ has $n_i = 1.00 \times 10^{16}\,\mathrm{m}^{-3}$. A silicon wafer is doped n-type so that $n_e = 5.00 \times 10^{21}\,\mathrm{m}^{-3}$. Compute the equilibrium hole density $n_h$ and the upward shift $\Delta\mu_e = \mu_e - \mu_i$ of the electron chemical potential (in $\kB T$ and in $\mathrm{eV}$).
+      (d) State the dilute (non-degenerate) assumption used in both (a) and (b), and explain what happens to $n_e n_h = n_i^2(T)$ if heavy doping drives $n_e \gtrsim N_c$.
+    answer: >-
+      (a) $\mathrm{d}G = (\mu_C - \mu_A - \mu_B)\,\mathrm{d}N_C = 0 \implies \mu_A + \mu_B = \mu_C$, giving $n_C/(n_A n_B) = (n_{Q,C}/(n_{Q,A}n_{Q,B}))e^{-(\varepsilon_C - \varepsilon_A - \varepsilon_B)/(\kB T)}$. (b) $\mu_e + \mu_h = E_g + \kB T\ln[n_e n_h/(N_c N_v)] = 0 \implies n_e n_h = N_c N_v e^{-E_g/(\kB T)} = n_i^2(T)$. (c) $n_h = 2.00 \times 10^{10}\,\mathrm{m}^{-3}$; $\Delta\mu_e = +13.1\,\kB T = +0.339\,\mathrm{eV}$. (d) Both assume $n_i \ll n_{Q,i}$ (or $n_e \ll N_c, n_h \ll N_v$) and negligible interactions; once $n_e \gtrsim N_c$, Fermi–Dirac exclusion replaces the Boltzmann logarithm and $n_e n_h$ departs from the simple constant $n_i^2(T)$.
+    solution:
+      - kind: given
+        text: >-
+          $T = 300\,\mathrm{K}$ ($\kB T = 0.025852\,\mathrm{eV}$), $n_i = 1.00 \times 10^{16}\,\mathrm{m}^{-3}$, $n_e = 5.00 \times 10^{21}\,\mathrm{m}^{-3}$; $\mu_e = \varepsilon_c + \kB T\ln(n_e/N_c)$, $\mu_h = -\varepsilon_v + \kB T\ln(n_h/N_v)$, $E_g = \varepsilon_c - \varepsilon_v$.
+      - kind: law
+        text: >-
+          At constant $T$ and $P$, chemical equilibrium minimizes $G$: $\mathrm{d}G = \sum_i \mu_i\,\mathrm{d}N_i = 0$. Dilute ideal-gas chemical potential $\mu_i = \kB T\ln(n_i/n_{Q,i}) + \varepsilon_i$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $\mathrm{d}N_A = \mathrm{d}N_B = -\mathrm{d}N_C$ in $\mathrm{d}G = 0$ gives $(\mu_C - \mu_A - \mu_B)\,\mathrm{d}N_C = 0$, so $\mu_A + \mu_B = \mu_C$. Substituting $\mu_i = \kB T\ln(n_i/n_{Q,i}) + \varepsilon_i$ yields
+          $\kB T\ln\!\left(\dfrac{n_A n_B}{n_{Q,A} n_{Q,B}}\right) + \varepsilon_A + \varepsilon_B = \kB T\ln\!\left(\dfrac{n_C}{n_{Q,C}}\right) + \varepsilon_C$.
+          Moving the logarithms to one side and exponentiating gives $\dfrac{n_C}{n_A n_B} = \dfrac{n_{Q,C}}{n_{Q,A} n_{Q,B}}\exp\!\left(-\dfrac{\varepsilon_C - \varepsilon_A - \varepsilon_B}{\kB T}\right)$.
+          (b) Adding $\mu_e$ and $\mu_h$ and setting the sum to zero gives $(\varepsilon_c - \varepsilon_v) + \kB T\ln\!\left(\dfrac{n_e n_h}{N_c N_v}\right) = 0$. Since $E_g = \varepsilon_c - \varepsilon_v$, $\ln\!\left(\dfrac{n_e n_h}{N_c N_v}\right) = -\dfrac{E_g}{\kB T}$ and $n_e n_h = N_c N_v e^{-E_g/(\kB T)} = n_i^2(T)$. Because $N_c, N_v, E_g$ are properties of the host crystal at temperature $T$, the product $n_e n_h$ is unchanged by adding donors or acceptors.
+      - kind: formula
+        text: >-
+          $\dfrac{n_C}{n_A n_B} = \dfrac{n_{Q,C}}{n_{Q,A} n_{Q,B}}\,e^{-\Delta\varepsilon/(\kB T)} \qquad n_e n_h = N_c N_v\,e^{-E_g/(\kB T)} = n_i^2(T) \qquad \Delta\mu_e = \kB T\ln\!\left(\dfrac{n_e}{n_i}\right)$
+      - kind: units
+        text: >-
+          $[K(T)] = [n_C/(n_A n_B)] = \mathrm{m}^3 = [n_{Q,C}/(n_{Q,A} n_{Q,B})]$; $[n_e n_h] = \mathrm{m}^{-6} = [N_c N_v]$; $[\Delta\mu_e] = \mathrm{eV}$.
+      - kind: substitution
+        text: >-
+          (c) $n_h = n_i^2 / n_e = (1.00 \times 10^{16}\,\mathrm{m}^{-3})^2 / (5.00 \times 10^{21}\,\mathrm{m}^{-3}) = (1.00 \times 10^{32})/(5.00 \times 10^{21}) = 2.00 \times 10^{10}\,\mathrm{m}^{-3}$.
+          In intrinsic silicon, $n_e = n_i$, so $\mu_e - \mu_i = \kB T\ln(n_e/n_i) = \kB T\ln(5.00 \times 10^5)$. Since $\ln(5.00 \times 10^5) = \ln 5 + 5\ln 10 = 1.6094 + 11.5129 = 13.122$, we get $\Delta\mu_e = +13.12\,\kB T = 13.122 \times 0.025852\,\mathrm{eV} = +0.339\,\mathrm{eV}$.
+      - kind: reasoning
+        text: >-
+          (d) Both derivations rely on the dilute, non-interacting, non-degenerate limit: $n_i \ll n_{Q,i}$ for gases (so $\mu_i$ has the classical logarithmic form with no inter-particle interaction energy) and $n_e \ll N_c$, $n_h \ll N_v$ for semiconductors (so $\varepsilon_c - \mu_e \gg \kB T$ and the Fermi–Dirac distribution reduces to a Boltzmann exponential). If heavy doping pushes $n_e \gtrsim N_c$, $\mu_e$ approaches or enters the conduction band, Pauli exclusion suppresses further occupation relative to the Boltzmann formula, and $n_e n_h$ no longer equals the non-degenerate $n_i^2(T)$.
+      - kind: limit
+        text: >-
+          In (a), if $\Delta\varepsilon = \varepsilon_C - \varepsilon_A - \varepsilon_B < 0$ (exothermic binding), lowering $T$ drives $K(T) \to \infty$ (complete association into $C$), while raising $T$ dissociates $C$ back into $A + B$ because two free molecules carry more translational entropy than one bound molecule. In (c), setting $n_e = n_i$ gives $n_h = n_i$ and $\Delta\mu_e = 0$ identically; raising $n_e$ by $5 \times 10^5$ suppresses minority holes by the exact same factor $5 \times 10^5$.
+      - kind: result
+        text: >-
+          (a) $\mu_A + \mu_B = \mu_C$ yields $n_C/(n_A n_B) = (n_{Q,C}/(n_{Q,A}n_{Q,B}))e^{-(\varepsilon_C - \varepsilon_A - \varepsilon_B)/(\kB T)}$. (b) $\mu_e + \mu_h = 0$ yields $n_e n_h = N_c N_v e^{-E_g/(\kB T)} = n_i^2(T)$. (c) $n_h = 2.00 \times 10^{10}\,\mathrm{m}^{-3}$ and $\Delta\mu_e = +13.1\,\kB T = +0.339\,\mathrm{eV}$. (d) Both require the dilute classical limit; heavy doping ($n_e \gtrsim N_c$) enters the degenerate Fermi–Dirac regime where $n_e n_h = n_i^2$ breaks down.
+
+  - id: W-13.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-13.1-6]
+    prompt: >-
+      Langmuir isotherm and fugacity versus density in a crowded reservoir.
+      (a) A single adsorption site on a surface can be empty (energy $0$, $N_s = 0$) or hold one molecule (energy $\varepsilon$, $N_s = 1$). It exchanges energy and particles with a reservoir at temperature $T$ and chemical potential $\mu$. Using the grand-canonical weight $P(s) \propto e^{-(E_s - \mu N_s)/(\kB T)}$, derive $\langle n \rangle = \dfrac{1}{e^{(\varepsilon - \mu)/(\kB T)} + 1}$, and list the physical hypotheses behind this result.
+      (b) Define the fugacity (activity) $z \equiv e^{\mu/(\kB T)}$ and reference value $z_0 \equiv e^{\varepsilon/(\kB T)}$. Show that the coverage $\theta = \langle n \rangle$ takes the universal form $\theta = \dfrac{z}{z + z_0}$, and show how substituting the dilute ideal-gas relation $z = P/(n_Q\kB T)$ recovers the Langmuir isotherm $\theta = P/(P + P_0)$ with $P_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)}$.
+      (c) Now replace the ideal gas by a lattice-gas reservoir of $M_R$ sites at energy $0$ with occupied fraction $c = N_R/M_R$ that is not negligible (for example, $c$ up to $0.20$). Using the Stirling lattice-gas chemical potential $\mu_R = \kB T\ln\!\big(c/(1 - c)\big)$, prove that $z = c/(1 - c) > c$ and express $\theta$ explicitly as a function of $c$ and $z_0$.
+      (d) Suppose an experimenter plots $\theta$ against the reservoir density $c$ instead of the fugacity $z$, and fits a Langmuir curve $\theta_{\mathrm{fit}}(c) = c/(c + c_0)$. Prove that the half-coverage density is $c_{1/2} = z_0/(1 + z_0) < z_0$, explain why $c_0$ comes out strictly smaller than $z_0$, and state what this teaches about substituting gas density for fugacity in a non-dilute reservoir.
+    answer: >-
+      (a) Grand partition sum $\mathcal{Z}_1 = 1 + e^{-(\varepsilon - \mu)/(\kB T)}$ gives $\langle n \rangle = e^{-(\varepsilon - \mu)/(\kB T)}/\mathcal{Z}_1 = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$; assumes independent single-occupancy sites, weak coupling, and a large reservoir. (b) Dividing numerator and denominator by $e^{(\varepsilon - \mu)/(\kB T)}$ gives $\theta = z/(z + z_0)$, which with $z = P/(n_Q\kB T)$ yields $\theta = P/(P + P_0)$, $P_0 = n_Q\kB T e^{\varepsilon/(\kB T)}$. (c) $z = e^{\mu_R/(\kB T)} = c/(1 - c) > c$, so $\theta(c) = c/\big(c + z_0(1 - c)\big)$. (d) Setting $\theta = 1/2$ gives $c_{1/2} = z_0/(1 + z_0) < z_0$; because excluded-site crowding in the reservoir raises $\mu_R$ above $\kB T\ln c$, the surface fills more readily at a given $c$ than a dilute gas of density $c$ would predict, pulling the apparent $c_0$ downward.
+    solution:
+      - kind: law
+        text: >-
+          Grand-canonical probability $P(s) = e^{-(E_s - \mu N_s)/(\kB T)}/\mathcal{Z}$; lattice-gas chemical potential (Stirling limit, $u_R = 0$) $\mu_R = \kB T\ln\!\big(c/(1 - c)\big)$ with $c = N_R/M_R$.
+      - kind: manipulation
+        text: >-
+          (a) The site has only two microstates: empty ($N_s = 0, E_s = 0$, weight $1$) and occupied ($N_s = 1, E_s = \varepsilon$, weight $e^{-(\varepsilon - \mu)/(\kB T)}$). Thus $\mathcal{Z}_1 = 1 + e^{-(\varepsilon - \mu)/(\kB T)}$ and the mean occupation is
+          $\langle n \rangle = 0\cdot P(0) + 1\cdot P(1) = \dfrac{e^{-(\varepsilon - \mu)/(\kB T)}}{1 + e^{-(\varepsilon - \mu)/(\kB T)}} = \dfrac{1}{e^{(\varepsilon - \mu)/(\kB T)} + 1}$.
+          Hypotheses: (1) each site holds at most one molecule; (2) adsorbed molecules do not interact with neighbours on other sites (independent sites); (3) the reservoir is large enough that absorbing or releasing one molecule does not shift $T$ or $\mu$; (4) site–reservoir coupling is weak so energies and particle numbers add.
+      - kind: manipulation
+        text: >-
+          (b) Rewrite $e^{(\varepsilon - \mu)/(\kB T)} = e^{\varepsilon/(\kB T)}/e^{\mu/(\kB T)} = z_0/z$. Then $\theta = \langle n \rangle = \dfrac{1}{z_0/z + 1} = \dfrac{z}{z + z_0}$. For a classical ideal gas, $\mu = \kB T\ln(n/n_Q) = \kB T\ln\!\big(P/(n_Q\kB T)\big)$, so $z = P/(n_Q\kB T)$. Multiplying numerator and denominator of $z/(z + z_0)$ by $n_Q\kB T$ yields $\theta = \dfrac{P}{P + P_0}$ with $P_0 = n_Q\kB T\,z_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)}$.
+      - kind: manipulation
+        text: >-
+          (c) For the lattice-gas reservoir with $u_R = 0$, $z = e^{\mu_R/(\kB T)} = \dfrac{c}{1 - c}$, which exceeds $c$ for every $0 < c < 1$ because $1 - c < 1$. Substituting $z = c/(1 - c)$ into $\theta = z/(z + z_0)$ and multiplying numerator and denominator by $(1 - c)$ gives
+          $\theta(c) = \dfrac{c}{c + z_0(1 - c)} = \dfrac{c}{(1 - z_0)c + z_0}$.
+      - kind: reasoning
+        text: >-
+          (d) Setting $\theta(c_{1/2}) = 1/2$ requires $z = z_0$, i.e. $\dfrac{c_{1/2}}{1 - c_{1/2}} = z_0 \implies c_{1/2} = \dfrac{z_0}{1 + z_0} < z_0$. More generally, at every $c \in (0, 1)$, $z_0(1 - c) < z_0$, so the true coverage $\theta(c) = c/(c + z_0(1 - c))$ lies strictly above the naive dilute prediction $c/(c + z_0)$. Fitting the Langmuir form $c/(c + c_0)$ to this steeper curve therefore forces $c_0 < z_0$. Physically, site exclusion in a crowded reservoir leaves fewer empty slots for particles, raising $\mu_R$ above $\kB T\ln c$ and pushing molecules harder onto the surface; the surface responds directly to $\mu$ (i.e. $z = e^{\mu/(\kB T)}$), not to bare density $c$, and $c$ is a valid proxy for $z$ only in the dilute limit $c \ll 1$.
+      - kind: formula
+        text: >-
+          $\theta = \dfrac{z}{z + z_0} \qquad z = \dfrac{c}{1 - c} \qquad \theta(c) = \dfrac{c}{c + z_0(1 - c)} \qquad c_{1/2} = \dfrac{z_0}{1 + z_0} < z_0$
+      - kind: limit
+        text: >-
+          As $c \to 0$ (dilute reservoir), $1 - c \to 1$, so $z \to c$ and $\theta(c) \to c/(c + z_0)$, recovering the exact Langmuir form with $c_0 = z_0$. As $c \to 1$ (nearly full reservoir), $z = c/(1 - c) \to \infty$ and $\theta(1) = 1$ exactly at finite density $c = 1$, whereas $c/(c + z_0)$ would wrongly predict $1/(1 + z_0) < 1$ even when the reservoir is completely full.
+      - kind: result
+        text: >-
+          (a) $\langle n \rangle = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$ for independent single-occupancy sites coupled weakly to a large reservoir. (b) $\theta = z/(z + z_0) = P/(P + P_0)$ with $P_0 = n_Q\kB T e^{\varepsilon/(\kB T)}$. (c) $z = c/(1 - c) > c$ and $\theta(c) = c/(c + z_0(1 - c))$. (d) $c_{1/2} = z_0/(1 + z_0) < z_0$: reservoir crowding raises $z$ above $c$, so fitting against density underestimates $z_0$ whenever $c$ is not tiny.
+
+  - id: W-13.1-09
+    level: bagrut
+    objectives: [OBJ-13.1-7]
+    prompt: >-
+      A membrane ladder with dilution. Three compartments (1, 2, and 3) sit side by side, separated by two semipermeable membranes that pass water ($\rho = 1000\,\mathrm{kg/m}^3$, $g = 9.81\,\mathrm{m/s}^2$) but not sucrose. Initially each compartment holds $V_0 = 1.00\,\mathrm{L}$ at $T = 298\,\mathrm{K}$: compartment 1 holds pure water ($c_1 = 0$), compartment 2 holds $c_2 = 0.100\,\mathrm{mol/L}$ sucrose, and compartment 3 holds $c_3 = 0.300\,\mathrm{mol/L}$ sucrose. Each compartment opens into a tall vertical tube of uniform cross-section $A = 0.100\,\mathrm{cm}^2 = 1.00 \times 10^{-5}\,\mathrm{m}^2$, with all three water levels starting at the same height $h_0$ (far enough up the tubes that no tube empties).
+      (a) Using the ideal-solution model, show that the solvent chemical potential in a solution of solute fraction $x$ at pressure $P$ is $\mu_w(T, P, x) = \mu_w^{\circ}(T, P) + \kB T\ln(1 - x)$, derive $\Pi = -(\kB T/v)\ln(1 - x) \approx n_s \kB T$, determine the initial direction of water flow across each membrane, and rank the three final heights $h_1, h_2, h_3$.
+      (b) Neglecting dilution of the solutions (using van 't Hoff's law $\Pi = cRT$), compute the equilibrium height differences $h_2 - h_1$ and $h_3 - h_2$.
+      (c) Now include dilution: let $v_k = \Delta V_k / V_0 = A(h_k - h_0)/V_0$ be the fractional volume change in compartment $k$, so conservation of water gives $v_1 + v_2 + v_3 = 0$ and the final concentrations are $c_k' = c_k/(1 + v_k)$. Set up the coupled equilibrium equations for $v_2$ and $v_3$, solve them numerically, compare the resulting height differences $h_2 - h_1$ and $h_3 - h_2$ with (b), and find how much water leaves compartment 1 (and whether compartment 2 gains or loses net water!).
+      (d) Explain why the result in (b) does not depend on the mass or size of the sucrose molecules, and why replacing $0.100\,\mathrm{mol/L}$ sucrose with $0.100\,\mathrm{mol/L}$ sodium chloride ($\mathrm{NaCl}$) nearly doubles the osmotic pressure.
+    answer: >-
+      (a) Water flows initially from $1 \to 2$ and from $2 \to 3$; at equilibrium $h_3 > h_2 > h_1$. (b) Without dilution: $h_2 - h_1 = 25.3\,\mathrm{m}$ and $h_3 - h_2 = 50.5\,\mathrm{m}$. (c) With dilution: $v_1 = -0.280$, $v_2 = -0.0219$, $v_3 = +0.302$; so $h_2 - h_1 = 25.8\,\mathrm{m}$ (slightly larger than $25.3\,\mathrm{m}$ because compartment 2 loses $21.9\,\mathrm{mL}$ net water to compartment 3 and concentrates!) and $h_3 - h_2 = 32.4\,\mathrm{m}$ (down $36\%$ from $50.5\,\mathrm{m}$ due to heavy dilution of compartment 3); $280\,\mathrm{mL}$ of water leaves compartment 1. (d) Osmotic pressure is purely entropic (counting how many solute particles dilute the solvent sites, regardless of their mass or size); $\mathrm{NaCl}$ dissociates into two independent ions ($\mathrm{Na}^+$ and $\mathrm{Cl}^-$) per formula unit, nearly doubling $n_s$.
+    solution:
+      - kind: given
+        text: >-
+          $T = 298\,\mathrm{K}$, $R = 8.3145\,\mathrm{J/(mol\cdot K)}$ ($RT = 2477.7\,\mathrm{J/mol}$), $\rho = 1000\,\mathrm{kg/m}^3$, $g = 9.81\,\mathrm{m/s}^2$ ($\rho g = 9810\,\mathrm{N/m}^3$), $V_0 = 1.00 \times 10^{-3}\,\mathrm{m}^3$, $A = 1.00 \times 10^{-5}\,\mathrm{m}^2$ ($L_A = V_0/A = 100\,\mathrm{m}$), $c_1 = 0$, $c_2 = 100\,\mathrm{mol/m}^3$, $c_3 = 300\,\mathrm{mol/m}^3$.
+      - kind: law
+        text: >-
+          Ideal-solution solvent chemical potential $\mu_w(T, P, x) = \mu_w^{\circ}(T, P) + \kB T\ln(1 - x)$ with $(\partial\mu_w^{\circ}/\partial P)_T = v$; hydrostatic pressure $P_k = P_{\mathrm{atm}} + \rho g h_k$; equal $\mu_w$ across each membrane at equilibrium.
+      - kind: manipulation
+        text: >-
+          (a) Placing $N_w$ water and $N_s$ solute molecules randomly on $M = N_w + N_s$ lattice sites adds mixing entropy $S_{\mathrm{mix}} = \kB\ln\binom{N_w + N_s}{N_w} \approx -\kB\big[N_w\ln(1 - x) + N_s\ln x\big]$ (where $x = N_s/(N_w + N_s)$) with no energy change. Differentiating $-T S_{\mathrm{mix}}$ with respect to $N_w$ shifts the solvent chemical potential by $\Delta\mu_w = \kB T\ln(1 - x) < 0$. Raising the solution pressure by $\Pi$ adds $+v\Pi$, so equal $\mu_w$ with pure water requires $v\Pi + \kB T\ln(1 - x) = 0 \implies \Pi = -(\kB T/v)\ln(1 - x)$. For $x \ll 1$, $-\ln(1 - x) \approx x$ and $x/v = n_s$, yielding van 't Hoff's law $\Pi \approx n_s \kB T = cRT$. Initially all pressures are equal while $c_1 < c_2 < c_3$, so $\mu_{w,1} > \mu_{w,2} > \mu_{w,3}$: water flows from 1 into 2 and from 2 into 3. At equilibrium, higher solute concentration demands higher hydrostatic pressure to equalize $\mu_w$, so $h_3 > h_2 > h_1$.
+      - kind: substitution
+        text: >-
+          (b) Define the reference osmotic height for $c_2 = 100\,\mathrm{mol/m}^3$:
+          $H_0 = \dfrac{c_2 RT}{\rho g} = \dfrac{(100)(2477.7)}{9810} = 25.257\,\mathrm{m}$.
+          Neglecting dilution, $\rho g(h_2 - h_1) = c_2 RT$ and $\rho g(h_3 - h_1) = c_3 RT = 3 c_2 RT$, giving $h_2 - h_1 = H_0 = 25.3\,\mathrm{m}$, $h_3 - h_1 = 3 H_0 = 75.8\,\mathrm{m}$, and $h_3 - h_2 = 2 H_0 = 50.5\,\mathrm{m}$.
+      - kind: manipulation
+        text: >-
+          (c) With $v_k = \Delta V_k/V_0$, each height shift is $\Delta h_k = (V_0/A) v_k = L_A v_k$ with $L_A = 100\,\mathrm{m}$. Conservation of total water gives $v_1 = -(v_2 + v_3)$, so $h_2 - h_1 = L_A(v_2 - v_1) = L_A(2v_2 + v_3)$ and $h_3 - h_1 = L_A(v_3 - v_1) = L_A(v_2 + 2v_3)$. Setting $\alpha = H_0/L_A = 0.25257$ and substituting the diluted concentrations $c_2' = c_2/(1 + v_2)$ and $c_3' = c_3/(1 + v_3)$ gives the coupled nonlinear system:
+          $2v_2 + v_3 = \dfrac{\alpha}{1 + v_2}$ and $v_2 + 2v_3 = \dfrac{3\alpha}{1 + v_3}$.
+          Eliminating $v_3 = \alpha/(1 + v_2) - 2v_2$ turns the second equation into $(v_2 + 2v_3)(1 + v_3) = 3\alpha = 0.75771$.
+      - kind: substitution
+        text: >-
+          (c) Solving $(v_2 + 2v_3)(1 + v_3) = 0.75771$ numerically (by bracketing and Newton's method): at $v_2 = -0.0220$, $v_3 = 0.30225$ gives $(v_2 + 2v_3)(1 + v_3) = 0.75856$; refining to $v_2 = -0.02186$ gives $v_3 = 0.30192$ and $(0.58199)(1.30192) = 0.75771$ to five digits, with $v_1 = -(v_2 + v_3) = -0.28007$.
+          Thus:
+          $\Delta V_1 = -280\,\mathrm{mL}$ ($280\,\mathrm{mL}$ leaves compartment 1), $\Delta h_1 = -28.01\,\mathrm{m}$;
+          $\Delta V_2 = -21.9\,\mathrm{mL}$ ($21.9\,\mathrm{mL}$ net leaves compartment 2!), $\Delta h_2 = -2.19\,\mathrm{m}$;
+          $\Delta V_3 = +302\,\mathrm{mL}$ ($302\,\mathrm{mL}$ enters compartment 3), $\Delta h_3 = +30.19\,\mathrm{m}$.
+          The diluted concentrations are $c_2' = 0.100/0.9781 = 0.1022\,\mathrm{mol/L}$ and $c_3' = 0.300/1.3019 = 0.2304\,\mathrm{mol/L}$. The final height differences are $h_2 - h_1 = 25.82\,\mathrm{m}$ (slightly larger than $25.26\,\mathrm{m}$, because compartment 3 pulls more water out of compartment 2 than compartment 1 supplies to it) and $h_3 - h_2 = 32.38\,\mathrm{m}$ ($36\%$ smaller than $50.51\,\mathrm{m}$).
+      - kind: reasoning
+        text: >-
+          (d) In the dilute ideal-solution model, $\Pi = n_s\kB T$ depends solely on the number density $n_s$ of independent solute particles: each solute particle occupies one mixing degree of freedom and lowers the solvent's entropy of mixing by the same amount, regardless of the solute's mass or molecular size. Sodium chloride dissociates completely in water ($\mathrm{NaCl} \to \mathrm{Na}^+ + \mathrm{Cl}^-$), producing two independent dissolved particles per formula unit; therefore $0.100\,\mathrm{mol/L}$ $\mathrm{NaCl}$ has $n_s \approx 0.200\,\mathrm{mol/L}$ and nearly doubles $\Pi$ (slightly under $2\times$ in real water due to electrostatic screening between ions).
+      - kind: limit
+        text: >-
+          As $A \to 0$ (hair-thin capillary tubes), $L_A = V_0/A \to \infty$ and $\alpha \to 0$, so $v_k \to 0$: dilution vanishes and (c) converges smoothly to (b). Even in (b), the neglected ideal-solution correction $x/2$ for $0.300\,\mathrm{mol/L}$ sucrose is only $0.27\%$, far smaller than the $36\%$ dilution effect from the riser tube.
+      - kind: units
+        text: >-
+          $[c RT/(\rho g)] = (\mathrm{mol/m}^3\cdot\mathrm{J/mol})/(\mathrm{N/m}^3) = \mathrm{m}$; $v_k$ and $\alpha = H_0/L_A$ are dimensionless.
+      - kind: result
+        text: >-
+          (a) Water flows $1 \to 2 \to 3$, ending with $h_3 > h_2 > h_1$. (b) Without dilution: $h_2 - h_1 = 25.3\,\mathrm{m}$ and $h_3 - h_2 = 50.5\,\mathrm{m}$. (c) With dilution: $280\,\mathrm{mL}$ leaves compartment 1 and $21.9\,\mathrm{mL}$ net leaves compartment 2 into compartment 3 ($+302\,\mathrm{mL}$), giving $h_2 - h_1 = 25.8\,\mathrm{m}$ and $h_3 - h_2 = 32.4\,\mathrm{m}$. (d) $\Pi$ counts independent solute particles only; $\mathrm{NaCl}$ splits into two ions, nearly doubling $\Pi$.
+
+  - id: W-13.1-10
+    level: bagrut
+    objectives: [OBJ-13.1-2, OBJ-13.1-7]
+    prompt: >-
+      Reverse osmosis desalination and the minimum thermodynamic work. Model seawater at $T = 298\,\mathrm{K}$ as an aqueous $\mathrm{NaCl}$ solution of molarity $c_{\mathrm{NaCl}} = 0.550\,\mathrm{mol/L}$, fully dissociated into $\mathrm{Na}^+$ and $\mathrm{Cl}^-$ (total ion concentration $c_0 = 1.10\,\mathrm{mol/L}$). Take liquid water's molecular volume $v = 3.0005 \times 10^{-29}\,\mathrm{m}^3$ (corresponding to molar density $c_w = 55.34\,\mathrm{mol/L}$).
+      (a) Compute the solute site fraction $x = n_s v = c_0/c_w$, the chemical-potential drop $\Delta\mu_w = \kB T\ln(1 - x)$ of water in seawater (in $\mathrm{J}$ per molecule and in $\mathrm{J/mol}$), and the osmotic pressure $\Pi_0$ of seawater both from van 't Hoff's law and from the ideal-solution formula $-(\kB T/v)\ln(1 - x)$.
+      (b) Explain from $\mu_w$ why pressurizing the seawater side to gauge pressure $\Delta P > \Pi_0$ reverses the water flow so fresh water exits at atmospheric pressure. Compute the minimum reversible work needed to extract $1.00\,\mathrm{m}^3$ of fresh water from a virtually infinite ocean (constant $c_0$), in $\mathrm{MJ}$ and in $\mathrm{kW\cdot h}$.
+      (c) In a real desalination plant, a finite feed volume $V_{\mathrm{feed}}$ of seawater is pressurized and a recovery fraction $r = V_{\mathrm{fresh}}/V_{\mathrm{feed}}$ ($0 < r < 1$) is extracted as fresh water, concentrating the remaining brine to $c(V_{\mathrm{f}}) = c_0 V_{\mathrm{feed}}/(V_{\mathrm{feed}} - V_{\mathrm{f}})$. Assuming van 't Hoff's law throughout, integrate the reversible work $\Won = \int_0^{r V_{\mathrm{feed}}} \Pi(V_{\mathrm{f}})\,\mathrm{d}V_{\mathrm{f}}$ to prove that the minimum work per unit volume of fresh water produced is
+      $$w_{\min}(r) = \Pi_0\,\frac{-\ln(1 - r)}{r}.$$
+      (d) Evaluate $w_{\min}(r)$ at a typical seawater plant recovery of $r = 0.50$, check the limits $r \to 0$ and $r \to 1$, and explain why real seawater reverse-osmosis plants run at $55$–$70\,\mathrm{bar}$ even though $\Pi_0 \approx 27\,\mathrm{bar}$.
+    answer: >-
+      (a) $x = 0.0199$; $\Delta\mu_w = -8.26 \times 10^{-23}\,\mathrm{J}$ ($-49.7\,\mathrm{J/mol}$); $\Pi_{\mathrm{vH}} = 2.73\,\mathrm{MPa} = 27.3\,\mathrm{bar}$ and $\Pi_{\mathrm{lat}} = 2.75\,\mathrm{MPa} = 27.5\,\mathrm{bar}$. (b) Adding $\Delta P > \Pi_0$ raises $\mu_w^{\mathrm{sea}}$ by $v\,\Delta P > |\Delta\mu_w|$ above $\mu_w^{\mathrm{pure}}$, reversing flow; minimum work for $1.00\,\mathrm{m}^3$ from an infinite ocean is $\Pi_0 V_{\mathrm{fresh}} = 2.73\,\mathrm{MJ} = 0.757\,\mathrm{kW\cdot h}$ ($2.75\,\mathrm{MJ} = 0.765\,\mathrm{kW\cdot h}$ with $\Pi_{\mathrm{lat}}$). (c) $w_{\min}(r) = \Pi_0[-\ln(1 - r)]/r$. (d) At $r = 0.50$: $w_{\min} = (2\ln 2)\Pi_0 = 3.78\,\mathrm{MJ/m}^3 = 1.05\,\mathrm{kW\cdot h/m}^3$; real plants run at $55$–$70\,\mathrm{bar}$ because $50\%$ recovery doubles the exiting brine's osmotic pressure to $2\Pi_0 \approx 55\,\mathrm{bar}$, plus extra driving overpressure is needed for practical flux.
+    solution:
+      - kind: given
+        text: >-
+          $T = 298\,\mathrm{K}$, $RT = 2477.7\,\mathrm{J/mol}$, $c_0 = 2(0.550\,\mathrm{mol/L}) = 1100\,\mathrm{mol/m}^3$, $c_w = 55.343\,\mathrm{mol/L}$, $v = 3.0005 \times 10^{-29}\,\mathrm{m}^3$, $1\,\mathrm{kW\cdot h} = 3.60\,\mathrm{MJ}$.
+      - kind: law
+        text: >-
+          Solvent chemical potential $\mu_w(T, P + \Delta P, x) = \mu_w^{\circ}(T, P) + v\,\Delta P + \kB T\ln(1 - x)$; van 't Hoff $\Pi = cRT$; reversible boundary work $\dbar\Won = \Pi\,\mathrm{d}V_{\mathrm{f}}$ to squeeze volume $\mathrm{d}V_{\mathrm{f}}$ of pure water out of brine against osmotic pressure $\Pi$.
+      - kind: substitution
+        text: >-
+          (a) $x = c_0 / c_w = 1.10 / 55.343 = 0.01988$. Then $-\ln(1 - x) = x + \tfrac{1}{2}x^2 + \tfrac{1}{3}x^3 + \dots = 0.019876 + 0.000198 + 0.000003 = 0.020076$.
+          Chemical-potential drop: per mole, $\Delta\mu_{w,\mathrm{mol}} = RT\ln(1 - x) = (2477.7)(-0.020076) = -49.74\,\mathrm{J/mol}$; per molecule, $\Delta\mu_w = -49.74 / (6.0221 \times 10^{23}) = -8.260 \times 10^{-23}\,\mathrm{J}$.
+          Osmotic pressure: van 't Hoff gives $\Pi_{\mathrm{vH}} = c_0 RT = (1100)(2477.7) = 2.7255 \times 10^6\,\mathrm{Pa} = 2.73\,\mathrm{MPa} = 27.3\,\mathrm{bar}$; the ideal-solution lattice formula gives $\Pi_{\mathrm{lat}} = -(\kB T/v)\ln(1 - x) = 2.7255 \times 10^6 \times (0.020076/0.019876) = 2.753 \times 10^6\,\mathrm{Pa} = 2.75\,\mathrm{MPa} = 27.5\,\mathrm{bar}$ ($1.0\%$ higher).
+      - kind: reasoning
+        text: >-
+          (b) At gauge pressure $\Delta P$ on the seawater side, $\mu_w^{\mathrm{sea}} - \mu_w^{\mathrm{pure}} = v\,\Delta P + \kB T\ln(1 - x) = v(\Delta P - \Pi_0)$. Whenever $\Delta P > \Pi_0$, $\mu_w^{\mathrm{sea}} > \mu_w^{\mathrm{pure}}$ and water flows spontaneously out of the brine through the membrane into the fresh-water reservoir. In an infinite ocean $c_0$ and $\Pi_0$ remain constant, so reversibly extracting $V_{\mathrm{fresh}} = 1.00\,\mathrm{m}^3$ at $\Delta P = \Pi_0$ costs $\Won^{\min} = \Pi_0 V_{\mathrm{fresh}} = 2.725\,\mathrm{MJ} = 2.725/3.60 = 0.757\,\mathrm{kW\cdot h}$ (or $2.753\,\mathrm{MJ} = 0.765\,\mathrm{kW\cdot h}$ with $\Pi_{\mathrm{lat}}$).
+      - kind: manipulation
+        text: >-
+          (c) After extracting volume $V_{\mathrm{f}}$ of pure water from feed volume $V_{\mathrm{feed}}$, the retained salt occupies brine volume $V_{\mathrm{feed}} - V_{\mathrm{f}}$, so $c(V_{\mathrm{f}}) = c_0 V_{\mathrm{feed}}/(V_{\mathrm{feed}} - V_{\mathrm{f}})$ and $\Pi(V_{\mathrm{f}}) = \Pi_0 V_{\mathrm{feed}}/(V_{\mathrm{feed}} - V_{\mathrm{f}})$. Integrating reversibly from $V_{\mathrm{f}} = 0$ to $V_{\mathrm{fresh}} = r V_{\mathrm{feed}}$ gives
+          $\Won = \Pi_0 V_{\mathrm{feed}} \int_0^{r V_{\mathrm{feed}}} \dfrac{\mathrm{d}V_{\mathrm{f}}}{V_{\mathrm{feed}} - V_{\mathrm{f}}} = -\Pi_0 V_{\mathrm{feed}}\ln(1 - r)$.
+          Dividing by the produced fresh-water volume $V_{\mathrm{fresh}} = r V_{\mathrm{feed}}$ yields $w_{\min}(r) = \Pi_0\,\dfrac{-\ln(1 - r)}{r}$.
+      - kind: formula
+        text: >-
+          $\mu_w^{\mathrm{sea}} - \mu_w^{\mathrm{pure}} = v(\Delta P - \Pi_0) \qquad w_{\min}(r) = \Pi_0\,\dfrac{-\ln(1 - r)}{r}$
+      - kind: substitution
+        text: >-
+          (d) At $r = 0.50$, $-\ln(1 - 0.50)/0.50 = 2\ln 2 = 1.3863$. Using $\Pi_{\mathrm{vH}} = 2.7255\,\mathrm{MPa}$: $w_{\min}(0.50) = (1.3863)(2.7255\,\mathrm{MJ/m}^3) = 3.78\,\mathrm{MJ/m}^3 = 3.78/3.60 = 1.05\,\mathrm{kW\cdot h/m}^3$.
+      - kind: limit
+        text: >-
+          As $r \to 0$, $-\ln(1 - r) = r + \tfrac{1}{2}r^2 + \dots$, so $w_{\min}(r) \to \Pi_0(1 + \tfrac{1}{2}r) \to \Pi_0$, recovering the infinite-ocean work of (b). As $r \to 1$, $-\ln(1 - r) \to \infty$, so $w_{\min}(r)$ diverges logarithmically (extracting the last drop drives brine concentration and osmotic pressure to infinity; in practice salt crystallizes out first). In a real continuous plant at $r = 0.50$, the exiting reject brine has concentration $c_0/(1 - 0.50) = 2 c_0$, so its osmotic pressure is already $2\Pi_0 \approx 54.5\,\mathrm{bar}$; to maintain a useful permeate flow rate across membrane resistance and boundary-layer concentration polarization at the exit end, plants must apply an additional $5$–$15\,\mathrm{bar}$ of overpressure, operating at $55$–$70\,\mathrm{bar}$.
+      - kind: units
+        text: >-
+          $[\Pi_0] = \mathrm{Pa} = \mathrm{J/m}^3$, so $[w_{\min}] = \mathrm{J/m}^3$; $[-\ln(1 - r)/r]$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) $x = 0.0199$, $\Delta\mu_w = -8.26 \times 10^{-23}\,\mathrm{J}$ ($-49.7\,\mathrm{J/mol}$), $\Pi_{\mathrm{vH}} = 27.3\,\mathrm{bar}$ ($\Pi_{\mathrm{lat}} = 27.5\,\mathrm{bar}$). (b) $\Delta P > \Pi_0$ raises $\mu_w^{\mathrm{sea}} > \mu_w^{\mathrm{pure}}$ and reverses flow; infinite-ocean minimum work is $2.73\,\mathrm{MJ/m}^3$ ($0.757\,\mathrm{kW\cdot h/m}^3$). (c) $w_{\min}(r) = \Pi_0[-\ln(1 - r)]/r$. (d) At $r = 0.50$, $w_{\min} = 3.78\,\mathrm{MJ/m}^3$ ($1.05\,\mathrm{kW\cdot h/m}^3$); plants run at $55$–$70\,\mathrm{bar}$ to exceed the exit brine's $2\Pi_0 \approx 55\,\mathrm{bar}$ and drive finite flux.
+
+challenge:
+  - id: W-13.1-c1
+    stars: 1
+    objectives: [OBJ-13.1-2, OBJ-13.1-4, OBJ-13.1-6]
+    prompt: >-
+      Langmuir isotherm from the canonical ensemble and Helmholtz free energy. Rather than treating one adsorption site grand-canonically, derive the Langmuir isotherm from the full $N$-atom surface in the canonical ensemble and compare the two routes.
+      (a) How many ways $\Omega(M, N)$ can one place $N$ identical atoms on $M \ge N$ distinct surface sites, given that each site can hold at most one atom?
+      (b) Find the canonical partition function $Z(T, N)$ of the adsorbed layer if every atom has binding energy $-\varepsilon_0$ ($\varepsilon_0 > 0$) when on a site and adsorbed atoms have no lateral kinetic energy (only one system energy $E = -N\varepsilon_0$, with massive degeneracy).
+      (c) Using Stirling's approximation ($M, N, M - N \gg 1$), compute the Helmholtz free energy $F(T, N) = -\kB T\ln Z(T, N)$ and differentiate $\mu_{\mathrm{surf}} = (\partial F/\partial N)_{T, M}$ to prove
+      $$\mu_{\mathrm{surf}} = -\varepsilon_0 - \kB T\ln\!\left(\frac{M - N}{N}\right).$$
+      (d) Let $f \equiv N/M$ be the occupied fraction of sites. Suppose the surface is in thermal and diffusive equilibrium with a 3D classical ideal gas of $N_{\mathrm{gas}}$ atoms of the same species in volume $V$, whose chemical potential is $\mu_{\mathrm{gas}} = \kB T\ln\!\big(n\,\lambda(T)^3\big)$ with $n \equiv N_{\mathrm{gas}}/V$ and thermal de Broglie wavelength $\lambda(T) = h/\sqrt{2\pi m\kB T}$. Equating $\mu_{\mathrm{surf}} = \mu_{\mathrm{gas}}$, express $f$ in terms of $n$, $\lambda(T)$, and $\varepsilon_0$. Prove that $f \to 0$ at all finite temperatures if Planck's constant $h$ were sent to zero, and explain physically why quantum phase-space counting is needed for finite adsorption.
+      (e) Express $f$ in terms of the gas pressure $P = n\kB T$ to obtain the Langmuir isotherm $f = P/(P + P_0(T))$, give $P_0(T)$ explicitly, verify that it matches the lesson's grand-canonical derivation (with $\varepsilon = -\varepsilon_0$), and describe the shape and asymptotes of $f(P)$ at constant $T$.
+    answer: >-
+      (a) $\Omega(M, N) = \binom{M}{N} = \dfrac{M!}{N!(M - N)!}$. (b) $Z(T, N) = \binom{M}{N} e^{N\varepsilon_0/(\kB T)}$. (c) $F(T, N) = -N\varepsilon_0 - \kB T\big[M\ln M - N\ln N - (M - N)\ln(M - N)\big]$, giving $\mu_{\mathrm{surf}} = (\partial F/\partial N)_{T, M} = -\varepsilon_0 - \kB T\ln[(M - N)/N]$. (d) $f = \dfrac{n\lambda(T)^3 e^{\varepsilon_0/(\kB T)}}{1 + n\lambda(T)^3 e^{\varepsilon_0/(\kB T)}}$; as $h \to 0$, $\lambda(T) \to 0$ so $f \to 0$ at every $T > 0$ because a classical continuum gas has infinitely many phase-space cells per unit volume ($\mu_{\mathrm{gas}} \to -\infty$), overwhelming any finite binding energy $\varepsilon_0$. (e) $f = P/(P + P_0)$ with $P_0(T) = (\kB T/\lambda(T)^3)e^{-\varepsilon_0/(\kB T)} = n_Q\kB T e^{-\varepsilon_0/(\kB T)}$; linear ($f \approx P/P_0$) for $P \ll P_0$, half-covered ($f = 1/2$) at $P = P_0$, and saturating concavely as $1 - P_0/P \to 1$ for $P \gg P_0$.
+    solution:
+      - kind: law
+        text: >-
+          Canonical partition function $Z(T, N) = \sum_s e^{-E_s/(\kB T)}$; Helmholtz free energy $F(T, N) = -\kB T\ln Z(T, N)$; chemical potential $\mu = (\partial F/\partial N)_{T, M}$; diffusive equilibrium $\mu_{\mathrm{surf}} = \mu_{\mathrm{gas}}$ with $\mu_{\mathrm{gas}} = \kB T\ln[n\,\lambda(T)^3]$ and $P = n\kB T$.
+      - kind: manipulation
+        text: >-
+          (a) Because the $M$ sites are distinct and each holds either $0$ or $1$ of the $N$ identical atoms, specifying a microstate is equivalent to choosing which $N$ of the $M$ sites are occupied: $\Omega(M, N) = \dbinom{M}{N} = \dfrac{M!}{N!(M - N)!}$.
+          (b) Every microstate has the exact same total energy $E = -N\varepsilon_0$ (no lateral kinetic energy and no site–site interactions), so the canonical sum collapses to the degeneracy times a single Boltzmann factor: $Z(T, N) = \dbinom{M}{N} e^{N\varepsilon_0/(\kB T)}$.
+      - kind: manipulation
+        text: >-
+          (c) Taking $-\kB T\ln Z(T, N)$ and applying Stirling's approximation $\ln K! \approx K\ln K - K$ to $M!$, $N!$, and $(M - N)!$ cancels $-M + N + (M - N) = 0$ identically, leaving
+          $F(T, N) = -N\varepsilon_0 - \kB T\big[M\ln M - N\ln N - (M - N)\ln(M - N)\big]$.
+          Differentiating with respect to $N$ at fixed $T$ and $M$:
+          $\mu_{\mathrm{surf}} = \left(\dfrac{\partial F}{\partial N}\right)_{T, M} = -\varepsilon_0 - \kB T\big[-(\ln N + 1) + (\ln(M - N) + 1)\big] = -\varepsilon_0 - \kB T\ln\!\left(\dfrac{M - N}{N}\right)$.
+      - kind: manipulation
+        text: >-
+          (d) Writing $(M - N)/N = (1 - f)/f$ with $f = N/M$ and setting $\mu_{\mathrm{surf}} = \mu_{\mathrm{gas}}$ gives
+          $-\varepsilon_0 + \kB T\ln\!\left(\dfrac{f}{1 - f}\right) = \kB T\ln\!\big(n\,\lambda(T)^3\big)$.
+          Dividing by $\kB T$ and exponentiating gives $\dfrac{f}{1 - f} = n\,\lambda(T)^3 e^{\varepsilon_0/(\kB T)}$, and solving for $f$ yields
+          $f = \dfrac{n\,\lambda(T)^3 e^{\varepsilon_0/(\kB T)}}{1 + n\,\lambda(T)^3 e^{\varepsilon_0/(\kB T)}} = \dfrac{1}{1 + \big(n\,\lambda(T)^3\big)^{-1} e^{-\varepsilon_0/(\kB T)}}$.
+          (e) Substituting $n = P/(\kB T)$ and defining $P_0(T) \equiv \dfrac{\kB T}{\lambda(T)^3}\,e^{-\varepsilon_0/(\kB T)} = n_Q(T)\kB T\,e^{-\varepsilon_0/(\kB T)}$ yields $f = \dfrac{P/P_0}{1 + P/P_0} = \dfrac{P}{P + P_0(T)}$. With $\varepsilon = -\varepsilon_0$, this agrees identically with the lesson's one-site grand-canonical isotherm, confirming ensemble equivalence in the large-$M$ limit.
+      - kind: formula
+        text: >-
+          $\mu_{\mathrm{surf}} = -\varepsilon_0 - \kB T\ln\!\left(\dfrac{M - N}{N}\right) \qquad f = \dfrac{n\lambda(T)^3 e^{\varepsilon_0/(\kB T)}}{1 + n\lambda(T)^3 e^{\varepsilon_0/(\kB T)}} = \dfrac{P}{P + P_0(T)} \qquad P_0(T) = \dfrac{\kB T}{\lambda(T)^3}\,e^{-\varepsilon_0/(\kB T)}$
+      - kind: reasoning
+        text: >-
+          (d) Because $\lambda(T) = h/\sqrt{2\pi m\kB T} \propto h$, sending $h \to 0$ at any fixed $T > 0$ and $n > 0$ drives $\lambda(T)^3 \to 0$ and therefore $f \to 0$. Physically, Planck's constant sets the phase-space volume $h^3$ of a single translational microstate in the 3D gas; without a finite cell size $h^3$, a free atom in continuous space would have infinitely many microstates ($n_Q = \lambda^{-3} \to \infty$) compared with one discrete localized surface site, sending $\mu_{\mathrm{gas}} \to -\infty$ so that entropy completely empties the surface at every $T > 0$.
+      - kind: limit
+        text: >-
+          (e) At constant $T$: for $P \ll P_0$, $f \approx P/P_0$ rises linearly from the origin (Henry's law); at $P = P_0$, $f = 1/2$; for $P \gg P_0$, $f = 1 - P_0/P + O((P_0/P)^2) \to 1$ monotonically with $f''(P) = -2P_0/(P + P_0)^3 < 0$ (concave saturation at one monolayer). As $T \to 0$ at fixed $P > 0$, $P_0(T) \propto T^{5/2} e^{-\varepsilon_0/(\kB T)} \to 0$, so $f \to 1$ (every atom freezes onto the surface); as $T \to \infty$, $P_0(T) \to \infty$, so $f \to 0$ (thermal desorption).
+      - kind: units
+        text: >-
+          $[n\lambda^3] = \mathrm{m}^{-3}\cdot\mathrm{m}^3 = 1$; $[\kB T/\lambda^3] = \mathrm{J/m}^3 = \mathrm{Pa} = [P_0]$; $f$ is dimensionless.
+      - kind: result
+        text: >-
+          (a) $\binom{M}{N}$. (b) $Z(T, N) = \binom{M}{N} e^{N\varepsilon_0/(\kB T)}$. (c) $\mu_{\mathrm{surf}} = -\varepsilon_0 - \kB T\ln[(M - N)/N]$. (d) $f = n\lambda^3 e^{\varepsilon_0/(\kB T)}/(1 + n\lambda^3 e^{\varepsilon_0/(\kB T)}) \to 0$ as $h \to 0$ because continuum gas entropy diverges without $h^3$. (e) $f = P/(P + P_0)$ with $P_0 = (\kB T/\lambda^3)e^{-\varepsilon_0/(\kB T)}$, matching the grand-canonical Langmuir isotherm.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 10, Problem 4 (Langmuir Isotherm)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/5b744164b25845ba34331db2c80d6e18_MIT8_044S13_ps10.pdf'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-13.1-c2
+    stars: 2
+    objectives: [OBJ-13.1-4, OBJ-13.1-6]
+    prompt: >-
+      Information theory approach to the grand canonical ensemble. Rather than expanding a reservoir's entropy in Taylor series, the maximum-entropy (Jaynes / Shannon) formulation derives equilibrium ensembles from two assumptions:
+      **Assumption 1:** The thermodynamic entropy has the Shannon form $S_I = -\kB \sum_s p_s \ln p_s$, summed over all microstates $s$ of the system.
+      **Assumption 2:** The equilibrium probabilities $\{p_s\}$ maximize $S_I$ subject to the macroscopic constraints imposed on the system.
+      (a) Verify that Assumption 1 reproduces the microcanonical entropy $S = \kB\ln\Omega$ when $p_s = 1/\Omega$ on the $\Omega = \sum_s 1$ accessible microstates.
+      (b) Verify that Assumption 1 reproduces the canonical relation $S = (U - F)/T$ when $p_s = e^{-\beta E_s}/Z$, with $Z = \sum_s e^{-\beta E_s}$, $\beta = 1/(\kB T)$, $U = \sum_s E_s p_s$, and $F(T, V) = -\kB T\ln Z$.
+      (c) For the grand canonical ensemble, label each microstate by particle number $N$ and remaining quantum numbers $\nu$, with probability $p_{N, \nu}$ and energy $E_{N, \nu}$. Impose three constraints: normalization $\sum_{N, \nu} p_{N, \nu} = 1$, mean energy $\sum_{N, \nu} E_{N, \nu} p_{N, \nu} = U$, and mean particle number $\sum_{N, \nu} N p_{N, \nu} = \bar{N}$. Introduce Lagrange multipliers $\lambda_1, \lambda_U, \lambda_{\bar{N}}$ in $\mathcal{L} = S_I + \lambda_1\sum p_{N, \nu} + \lambda_U\sum E_{N, \nu} p_{N, \nu} + \lambda_{\bar{N}}\sum N p_{N, \nu}$, set $\partial\mathcal{L}/\partial p_{N, \nu} = 0$, and show that
+      $$\ln p_{N, \nu} = \frac{\lambda_1}{\kB} - 1 + \frac{\lambda_U}{\kB}\,E_{N, \nu} + \frac{\lambda_{\bar{N}}}{\kB}\,N.$$
+      Verify from the second derivative that this stationary point is a strict maximum.
+      (d) Multiply the equation from (c) by $\kB p_{N, \nu}$ and sum over all $N$ and $\nu$, and also form $\mathrm{d}S_I$ at fixed energy levels $E_{N, \nu}$ to compare with $\mathrm{d}S = \mathrm{d}U/T - (\mu/T)\,\mathrm{d}\bar{N}$ and the grand potential $\Phi = U - TS - \mu\bar{N}$. Identify $\lambda_U$, $\lambda_{\bar{N}}$, and $\lambda_1$ in terms of $T$, $\mu$, and the grand partition function $\mathcal{Z}$, and recover
+      $$p_{N, \nu} = \frac{e^{-(E_{N, \nu} - \mu N)/(\kB T)}}{\mathcal{Z}}, \qquad \Phi = -\kB T\ln\mathcal{Z}.$$
+    answer: >-
+      (a) $S_I = -\kB \sum_{s=1}^\Omega (1/\Omega)\ln(1/\Omega) = \kB\ln\Omega$. (b) $S_I = -\kB\sum_s p_s(-\beta E_s - \ln Z) = U/T + \kB\ln Z = (U - F)/T$. (c) Setting $\partial\mathcal{L}/\partial p_{N, \nu} = -\kB(\ln p_{N, \nu} + 1) + \lambda_1 + \lambda_U E_{N, \nu} + \lambda_{\bar{N}} N = 0$ gives $\ln p_{N, \nu} = \lambda_1/\kB - 1 + (\lambda_U/\kB)E_{N, \nu} + (\lambda_{\bar{N}}/\kB)N$, with $\partial^2\mathcal{L}/\partial p_{N, \nu}^2 = -\kB/p_{N, \nu} < 0$ confirming a unique global maximum. (d) Summing gives $-S = (\lambda_1 - \kB) + \lambda_U U + \lambda_{\bar{N}}\bar{N}$, and comparing with $\mathrm{d}S = \mathrm{d}U/T - (\mu/T)\,\mathrm{d}\bar{N}$ and $\Phi = U - TS - \mu\bar{N}$ identifies $\lambda_U = -1/T$, $\lambda_{\bar{N}} = +\mu/T$, and $\lambda_1/\kB - 1 = \Phi/(\kB T) = -\ln\mathcal{Z}$, yielding $p_{N, \nu} = e^{-(E_{N, \nu} - \mu N)/(\kB T)}/\mathcal{Z}$ and $\Phi = -\kB T\ln\mathcal{Z}$.
+    solution:
+      - kind: law
+        text: >-
+          Shannon entropy $S_I = -\kB\sum_s p_s\ln p_s$; method of Lagrange multipliers for constrained optimization; thermodynamic identity at fixed $V$, $\mathrm{d}S = \dfrac{1}{T}\,\mathrm{d}U - \dfrac{\mu}{T}\,\mathrm{d}\bar{N}$; grand potential $\Phi = U - TS - \mu\bar{N}$.
+      - kind: manipulation
+        text: >-
+          (a) Microcanonical ensemble: substituting $p_s = 1/\Omega$ for each of the $\Omega$ accessible microstates gives
+          $S_I = -\kB \sum_{s=1}^\Omega \dfrac{1}{\Omega}\ln\!\left(\dfrac{1}{\Omega}\right) = -\kB\,\Omega\cdot\dfrac{1}{\Omega}(-\ln\Omega) = \kB\ln\Omega$.
+          (b) Canonical ensemble: $\ln p_s = -\beta E_s - \ln Z$, so
+          $S_I = -\kB \sum_s p_s(-\beta E_s - \ln Z) = \kB\beta\sum_s E_s p_s + \kB\ln Z\sum_s p_s = \dfrac{U}{T} + \kB\ln Z$.
+          Using $F = -\kB T\ln Z \implies \kB\ln Z = -F/T$ gives $S_I = (U - F)/T$, equivalent to $F = U - TS$.
+      - kind: manipulation
+        text: >-
+          (c) Write out the Lagrangian explicitly in terms of the variables $\{p_{N, \nu}\}$:
+          $\mathcal{L} = -\kB\sum_{N, \nu} p_{N, \nu}\ln p_{N, \nu} + \lambda_1\sum_{N, \nu} p_{N, \nu} + \lambda_U\sum_{N, \nu} E_{N, \nu} p_{N, \nu} + \lambda_{\bar{N}}\sum_{N, \nu} N p_{N, \nu}$.
+          Differentiating with respect to a single probability $p_{N, \nu}$ gives
+          $\dfrac{\partial\mathcal{L}}{\partial p_{N, \nu}} = -\kB(\ln p_{N, \nu} + 1) + \lambda_1 + \lambda_U E_{N, \nu} + \lambda_{\bar{N}} N = 0$.
+          Dividing by $\kB$ and rearranging isolates $\ln p_{N, \nu} = \dfrac{\lambda_1}{\kB} - 1 + \dfrac{\lambda_U}{\kB}\,E_{N, \nu} + \dfrac{\lambda_{\bar{N}}}{\kB}\,N$.
+          The second-derivative matrix is diagonal with entries $\dfrac{\partial^2\mathcal{L}}{\partial p_{N, \nu}^2} = -\dfrac{\kB}{p_{N, \nu}} < 0$ for every $p_{N, \nu} > 0$, so $\mathcal{L}$ is strictly concave and the stationary point is the unique global maximum.
+      - kind: manipulation
+        text: >-
+          (d) Multiplying the result of (c) by $\kB p_{N, \nu}$ and summing over all $(N, \nu)$ gives
+          $\kB\sum_{N, \nu} p_{N, \nu}\ln p_{N, \nu} = (\lambda_1 - \kB)\sum_{N, \nu} p_{N, \nu} + \lambda_U\sum_{N, \nu} E_{N, \nu} p_{N, \nu} + \lambda_{\bar{N}}\sum_{N, \nu} N p_{N, \nu}$.
+          Recognizing the left-hand side as $-S_I = -S$ and inserting the three constraints ($1$, $U$, $\bar{N}$) yields $-S = (\lambda_1 - \kB) + \lambda_U U + \lambda_{\bar{N}}\bar{N}$.
+          To fix $\lambda_U$ and $\lambda_{\bar{N}}$, vary the probabilities at fixed spectrum $\{E_{N, \nu}\}$ (fixed $V$): $\mathrm{d}S = -\kB\sum (\ln p_{N, \nu} + 1)\,\mathrm{d}p_{N, \nu} = -\sum (\lambda_1 + \lambda_U E_{N, \nu} + \lambda_{\bar{N}} N)\,\mathrm{d}p_{N, \nu} = -\lambda_U\,\mathrm{d}U - \lambda_{\bar{N}}\,\mathrm{d}\bar{N}$, since $\sum \mathrm{d}p_{N, \nu} = 0$. Comparing with $\mathrm{d}S = \dfrac{1}{T}\,\mathrm{d}U - \dfrac{\mu}{T}\,\mathrm{d}\bar{N}$ identifies $\lambda_U = -\dfrac{1}{T}$ and $\lambda_{\bar{N}} = +\dfrac{\mu}{T}$.
+          Substituting these into $-S = (\lambda_1 - \kB) - U/T + (\mu/T)\bar{N}$ and multiplying by $T$ gives $\Phi \equiv U - TS - \mu\bar{N} = T(\lambda_1 - \kB) = \kB T(\lambda_1/\kB - 1)$.
+          Finally, exponentiating (c) yields $p_{N, \nu} = e^{\lambda_1/\kB - 1}\,e^{-(E_{N, \nu} - \mu N)/(\kB T)}$. Normalization $\sum_{N, \nu} p_{N, \nu} = 1$ requires $e^{\lambda_1/\kB - 1} = 1/\mathcal{Z}$ with $\mathcal{Z} \equiv \sum_{N, \nu} e^{-(E_{N, \nu} - \mu N)/(\kB T)}$, so $\lambda_1/\kB - 1 = -\ln\mathcal{Z}$ and simultaneously $\Phi = -\kB T\ln\mathcal{Z}$ and $p_{N, \nu} = e^{-(E_{N, \nu} - \mu N)/(\kB T)}/\mathcal{Z}$.
+      - kind: formula
+        text: >-
+          $\lambda_U = -\dfrac{1}{T} \qquad \lambda_{\bar{N}} = +\dfrac{\mu}{T} \qquad \dfrac{\lambda_1}{\kB} - 1 = -\ln\mathcal{Z} \qquad p_{N, \nu} = \dfrac{e^{-(E_{N, \nu} - \mu N)/(\kB T)}}{\mathcal{Z}} \qquad \Phi = -\kB T\ln\mathcal{Z}$
+      - kind: reasoning
+        text: >-
+          Notice the deep unity between the physical reservoir derivation (the lesson's grand-canonical reservoir derivation) and Jaynes's information-theoretic derivation: both produce the exact same exponential weight $e^{-(E_{N, \nu} - \mu N)/(\kB T)}/\mathcal{Z}$. In the reservoir route, $-1/T$ and $+\mu/T$ enter as the first derivatives of the bath's entropy; in the maximum-entropy route, they emerge as the Lagrange multipliers enforcing mean energy $U$ and mean particle number $\bar{N}$ with zero added bias beyond those constraints.
+      - kind: limit
+        text: >-
+          Dropping the $\bar{N}$ constraint (restricting the sum to a single fixed particle number $N_0$) sends $\mathcal{Z} = e^{\mu N_0/(\kB T)} Z(T, V, N_0)$, so the factor $e^{\mu N_0/(\kB T)}$ cancels from $p_{N_0, \nu} = e^{-E_\nu/(\kB T)}/Z$ and $\Phi + \mu N_0 = -\kB T\ln Z = F$, recovering the canonical ensemble of (b). Further restricting the sum to a single energy shell $E_0$ of degeneracy $\Omega$ collapses $p_s = 1/\Omega$ and $S = \kB\ln\Omega$, recovering (a).
+      - kind: units
+        text: >-
+          $[S_I] = [\kB] = \mathrm{J/K}$; $[\lambda_1] = \mathrm{J/K}$; $[\lambda_U] = [1/T] = \mathrm{K}^{-1}$ so $[\lambda_U E] = \mathrm{J/K}$; $[\lambda_{\bar{N}}] = [\mu/T] = \mathrm{J/K}$; $\ln p_{N, \nu}$ and $\mathcal{Z}$ are dimensionless; $[\Phi] = [\kB T] = \mathrm{J}$.
+      - kind: result
+        text: >-
+          (a) $S_I = \kB\ln\Omega$. (b) $S_I = (U - F)/T$. (c) Maximizing $S_I$ gives $\ln p_{N, \nu} = \lambda_1/\kB - 1 + (\lambda_U/\kB)E_{N, \nu} + (\lambda_{\bar{N}}/\kB)N$ (strict global maximum). (d) Identifying $\lambda_U = -1/T$, $\lambda_{\bar{N}} = \mu/T$, and $\lambda_1/\kB - 1 = -\ln\mathcal{Z}$ recovers $p_{N, \nu} = e^{-(E_{N, \nu} - \mu N)/(\kB T)}/\mathcal{Z}$ and $\Phi = -\kB T\ln\mathcal{Z}$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 10, Problem 5 (Information Theory Approach to Statistical Mechanics)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/5b744164b25845ba34331db2c80d6e18_MIT8_044S13_ps10.pdf'
+      verified: '2026-12-04'
+      adapted: true

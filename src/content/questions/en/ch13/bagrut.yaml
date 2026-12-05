@@ -1,0 +1,471 @@
+# Module 13 review problems (exam-level, 25 points each, >= 13 open points, last part open with
+# limit check and rubric). Fresh exam problems adapting and extending ThermoLab's
+# 13-chemical-potential-problems.md without repeating Lesson 13.1's six worked examples:
+#   Q-13-bagrut-1: Isothermal argon column standing on an adsorbing floor (barometric + Langmuir)
+#   Q-13-bagrut-2: Sackur-Tetrode slope, Euler relation G = mu N vs F, and entropy maximization
+#   Q-13-bagrut-3: Two-box lattice gas, N^(-1/2) fluctuations of mu_A - mu_B, and saturation
+#   Q-13-bagrut-4: Three-compartment membrane ladder, electrolyte dissociation, and ideal-solution limit
+# All numerical values verified against exact SI 2019 constants matching src/physics/chemical.ts.
+lang: en
+chapter: 13
+questions:
+  - id: Q-13-bagrut-1
+    type: bagrut
+    title: >-
+      An isothermal atmosphere over an adsorbing floor
+    prompt: >-
+      A tall isothermal column of argon gas ($m = 40.0\,\mathrm{u}$) at $T = 300\,\mathrm{K}$ stands in Earth's gravity ($g = 9.807\,\mathrm{m/s^2}$) above a flat floor of area $A = 1.00\,\mathrm{cm^2}$ ($1.00 \times 10^{-4}\,\mathrm{m^2}$). The floor carries $N_{\mathrm{site}} = 1.00 \times 10^{15}$ independent single-occupancy adsorption sites, each binding one argon atom with energy $\varepsilon = -15.0\,\kB T$. At the floor ($z = 0$), the gas pressure is $P(0) = 1.00\,\mathrm{bar} = 1.00 \times 10^5\,\mathrm{Pa}$. Take $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$, $h = 6.62607 \times 10^{-34}\,\mathrm{J\cdot s}$, and $1\,\mathrm{u} = 1.66054 \times 10^{-27}\,\mathrm{kg}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-5]
+        prompt: >-
+          Compute the barometric scale height $H = \kB T/(m g)$ of the isothermal argon column, in kilometres.
+        answer: 6.36
+        unit: km
+        tolerance: 0.02
+        correctFeedback: >-
+          $\kB T = 4.142 \times 10^{-21}\,\mathrm{J}$ and $m g = (40.0 \times 1.66054 \times 10^{-27}\,\mathrm{kg})(9.807\,\mathrm{m/s^2}) = 6.514 \times 10^{-25}\,\mathrm{N}$, giving $H = 6359\,\mathrm{m} = 6.36\,\mathrm{km}$.
+        wrongFeedback: >-
+          Evaluate $H = \kB T/(mg)$ in SI units with $m = 40.0\,\mathrm{u}$ in kilograms, then divide by $1000$ to get kilometres.
+        commonWrong:
+          - value: 6360
+            feedback: >-
+              That is the scale height in metres ($6359\,\mathrm{m}$). Express the answer in kilometres: $6.36\,\mathrm{km}$.
+          - value: 8.72
+            feedback: >-
+              $8.72\,\mathrm{km}$ is the scale height of nitrogen ($28\,\mathrm{u}$) at $288\,\mathrm{K}$. Heavier argon ($40\,\mathrm{u}$) at $300\,\mathrm{K}$ has a shorter scale height: $6.36\,\mathrm{km}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-1, OBJ-13.1-6]
+        prompt: >-
+          At $z = 0$ and $P(0) = 1.00\,\mathrm{bar}$, argon at $300\,\mathrm{K}$ has $n(0)/n_Q = 9.77 \times 10^{-8}$, giving $\mu(0) = -16.14\,\kB T$. With the floor sites in equilibrium with the gas at $z = 0$ and binding energy $\varepsilon = -15.0\,\kB T$, compute the mean occupied fraction $\theta$ of the floor sites.
+        answer: 0.242
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $(\varepsilon - \mu(0))/(\kB T) = -15.0 - (-16.14) = +1.14$, so $\theta = 1/(e^{1.14} + 1) = 1/(3.13 + 1) = 0.242$.
+        wrongFeedback: >-
+          Substitute $(\varepsilon - \mu(0))/(\kB T) = -15.0 - (-16.14) = +1.14$ into $\theta = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$.
+        commonWrong:
+          - value: 0.320
+            feedback: >-
+              That is $e^{-1.14} = 0.320$, omitting the $+1$ from the empty site in the denominator $e^{1.14} + 1$.
+          - value: 0.758
+            feedback: >-
+              Sign flipped: $\varepsilon = -15.0\,\kB T$ lies **above** $\mu = -16.14\,\kB T$, so the site is less than half full ($\theta = 0.242$, not $1 - 0.242 = 0.758$).
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-13.1-5, OBJ-13.1-6]
+        prompt: >-
+          Why is treating the gas column as a grand-canonical particle reservoir for the floor sites an excellent approximation here?
+        choices:
+          - text: >-
+              The column holds $N_{\mathrm{gas}} = n(0)AH \approx 1.54 \times 10^{25}$ atoms — over $10^{10}$ times more than the $10^{15}$ floor sites — so adsorption barely perturbs the gas's $T$ and $\mu$.
+            correct: true
+            feedback: >-
+              Right. Adsorbing $2.42 \times 10^{14}$ atoms removes only $1.6 \times 10^{-11}$ of the gas column, keeping the reservoir's chemical potential $\mu$ fixed to ten significant figures.
+          - text: >-
+              Because every microstate $(E_s, N_s)$ of the floor sites has the same probability in the grand-canonical ensemble.
+            feedback: >-
+              Microstates of the floor are weighted unequally by $e^{-(E_s - \mu N_s)/(\kB T)}$; what makes the reservoir approximation valid is that $N_{\mathrm{gas}} \gg N_{\mathrm{site}}$.
+            misconception: MC-grand-canonical-equal-prob
+          - text: >-
+              Because the floor sites hold more atoms than the gas column, pinning the gas density at $z = 0$.
+            feedback: >-
+              The opposite is true: $N_{\mathrm{gas}} \approx 1.54 \times 10^{25}$ dwarfs $N_{\mathrm{ads}} \approx 2.42 \times 10^{14}$ by more than ten orders of magnitude.
+          - text: >-
+              Because gravity prevents gas atoms from reaching heights above $z = H$, confining all atoms near the floor.
+            feedback: >-
+              Atoms extend smoothly to arbitrary heights with density $n(0)e^{-z/H}$; $H$ is merely the $1/e$ decay length whose integral gives $N_{\mathrm{gas}} = n(0)AH$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-13.1-5, OBJ-13.1-6]
+        prompt: >-
+          (1) From constant chemical potential $\mu(z) = \kB T\ln[n(z)/n_Q] + m g z = \mu(0)$, derive the barometric profile $n(z)$ and integrate over height to prove $N_{\mathrm{gas}} = n(0) A H$. (2) From the grand-canonical weight of one independent single-occupancy site, derive the Langmuir isotherm $\theta = P(0)/(P(0) + P_0)$, express $P_0$ in terms of $n_Q$, $T$, and $\varepsilon$, and evaluate $P_0$ in $\mathrm{bar}$ for $\varepsilon = -15.0\,\kB T$ (where $n_Q = 2.47 \times 10^{32}\,\mathrm{m^{-3}}$). (3) Check the limits $\varepsilon \to -\infty$, $P(0) \ll P_0$, $P(0) \gg P_0$, and $g \to 0$.
+        solution:
+          - kind: law
+            text: >-
+              Diffusive equilibrium in gravity requires $\mu(z) = \kB T\ln[n(z)/n_Q] + m g z = \mathrm{const}$; grand-canonical weight for a single site in contact with a reservoir at $(T, \mu)$ is $P(n) \propto e^{-(n\varepsilon - \mu n)/(\kB T)}$ for $n \in \{0, 1\}$.
+          - kind: manipulation
+            text: >-
+              Equating $\mu(z) = \mu(0)$ gives $\kB T\ln[n(z)/n(0)] = -m g z$, so $n(z) = n(0)\,e^{-z/H}$ with $H = \kB T/(m g)$. Integrating over the column gives $N_{\mathrm{gas}} = A\int_0^\infty n(0)\,e^{-z/H}\,\mathrm{d}z = n(0) A H$. For one site, the empty state ($n = 0$) has weight $1$ and the occupied state ($n = 1$) has weight $e^{-(\varepsilon - \mu)/(\kB T)}$, so $\theta = \langle n \rangle = \dfrac{e^{-(\varepsilon - \mu)/(\kB T)}}{1 + e^{-(\varepsilon - \mu)/(\kB T)}} = \dfrac{1}{e^{(\varepsilon - \mu)/(\kB T)} + 1}$. Using the ideal-gas relation $e^{\mu/(\kB T)} = n(0)/n_Q = P(0)/(n_Q\kB T)$ yields $\theta = \dfrac{P(0)/(n_Q\kB T)}{e^{\varepsilon/(\kB T)} + P(0)/(n_Q\kB T)} = \dfrac{P(0)}{P(0) + P_0}$.
+          - kind: formula
+            text: >-
+              $n(z) = n(0)\,e^{-z/H} \qquad N_{\mathrm{gas}} = n(0) A H \qquad \theta = \frac{P(0)}{P(0) + P_0} \qquad P_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)}$
+          - kind: substitution
+            text: >-
+              For argon at $300\,\mathrm{K}$: $n_Q\kB T = (2.470 \times 10^{32}\,\mathrm{m^{-3}})(4.142 \times 10^{-21}\,\mathrm{J}) = 1.023 \times 10^{12}\,\mathrm{Pa} = 1.023 \times 10^7\,\mathrm{bar}$. With $\varepsilon = -15.0\,\kB T$, $e^{-15.0} = 3.059 \times 10^{-7}$, so $P_0 = (1.023 \times 10^7\,\mathrm{bar})(3.059 \times 10^{-7}) = 3.13\,\mathrm{bar}$. Check: $\theta = 1.00/(1.00 + 3.13) = 0.242$, matching part (b), and $N_{\mathrm{gas}} = (2.414 \times 10^{25})(1.00 \times 10^{-4})(6359) = 1.54 \times 10^{25} \gg N_{\mathrm{ads}} = 2.42 \times 10^{14}$.
+          - kind: limit
+            text: >-
+              As $\varepsilon \to -\infty$ (infinitely strong binding), $P_0 \to 0$ and $\theta \to 1$ (full coverage at any positive pressure). For $P(0) \ll P_0$, $\theta \approx P(0)/P_0$ rises linearly with pressure (Henry's law); for $P(0) \gg P_0$, $\theta \to 1$ (monolayer saturation). As $g \to 0$, $H = \kB T/(m g) \to \infty$, so $n(z) \to n(0)$ becomes uniform everywhere (and an unbounded uniform column would require infinite $N_{\mathrm{gas}}$).
+          - kind: units
+            text: >-
+              $[H] = \mathrm{J}/(\mathrm{kg\cdot m/s^2}) = \mathrm{m}$; $[n(0)AH] = \mathrm{m^{-3}\cdot m^2\cdot m} = 1$; $[n_Q\kB T] = \mathrm{m^{-3}\cdot J} = \mathrm{Pa}$, so $P_0$ is a pressure and $\theta = P(0)/(P(0)+P_0)$ is dimensionless.
+          - kind: result
+            text: >-
+              $N_{\mathrm{gas}} = n(0) A H = 1.54 \times 10^{25}$ atoms; $\theta = P(0)/(P(0) + P_0)$ with $P_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)} = 3.13\,\mathrm{bar}$ (half coverage occurs at $P(0) = 3.13\,\mathrm{bar}$).
+        rubric:
+          - text: >-
+              Derives $n(z) = n(0)\,e^{-z/H}$ from constant $\mu(z)$ and integrates to obtain $N_{\mathrm{gas}} = n(0) A H$.
+            weight: 3
+          - text: >-
+              Derives $\theta = 1/(e^{(\varepsilon - \mu)/(\kB T)} + 1)$ and the Langmuir form $\theta = P(0)/(P(0) + P_0)$ with $P_0 = n_Q\kB T\,e^{\varepsilon/(\kB T)}$.
+            weight: 4
+          - text: >-
+              Evaluates $P_0 = 3.13\,\mathrm{bar}$ and verifies consistency with $\theta = 0.242$ and $N_{\mathrm{gas}} \gg N_{\mathrm{ads}}$.
+            weight: 3
+          - text: >-
+              Checks all four limits ($\varepsilon \to -\infty$, $P(0) \ll P_0$, $P(0) \gg P_0$, $g \to 0$) and dimensional consistency.
+            weight: 3
+
+  - id: Q-13-bagrut-2
+    type: bagrut
+    title: >-
+      From the Sackur–Tetrode slope to the Euler relation and diffusive equilibrium
+    prompt: >-
+      A monatomic classical ideal gas of $N$ particles of mass $m$ obeys the Sackur–Tetrode fundamental relation
+      $$S(U, V, N) = N\kB\left[\ln\left(\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \frac{5}{2}\right] .$$
+      Two subsystems 1 and 2 of this gas (same species $m$, zero external potential) are separated by a rigid wall that conducts heat and lets particles pass, while the combined pair is isolated ($U_1 + U_2 = U$, $N_1 + N_2 = N$). At a particular instant, both subsystems are at $T = 300\,\mathrm{K}$, with $\mu_1 = -16.8\,\kB T$ and $\mu_2 = -15.6\,\kB T$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-1, OBJ-13.1-3]
+        prompt: >-
+          Compute the instantaneous number-density ratio $n_2/n_1$ between subsystem 2 and subsystem 1.
+        answer: 3.32
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          At common temperature $T$, $\mu_2 - \mu_1 = \kB T\ln(n_2/n_1) = (-15.6 + 16.8)\,\kB T = 1.2\,\kB T$, so $n_2/n_1 = e^{1.2} = 3.32$.
+        wrongFeedback: >-
+          Subtract $\mu_1 = \kB T\ln(n_1/n_Q)$ from $\mu_2 = \kB T\ln(n_2/n_Q)$ and exponentiate $(\mu_2 - \mu_1)/(\kB T)$.
+        commonWrong:
+          - value: 0.301
+            feedback: >-
+              You inverted the ratio to $n_1/n_2 = e^{-1.2} = 0.301$. Because $\mu_2 > \mu_1$, subsystem 2 is denser ($n_2/n_1 = 3.32$).
+          - value: 1.2
+            feedback: >-
+              That is $\ln(n_2/n_1) = 1.2$. Take $e^{1.2} = 3.32$ to obtain the density ratio.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-4]
+        prompt: >-
+          When $\Delta N = 100$ particles cross spontaneously through the wall (too few to alter $\mu_1$ or $\mu_2$ noticeably), compute the total entropy increase $\Delta S_{\mathrm{tot}}/\kB$ of the isolated pair.
+        answer: 120
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          Particles flow from high $\mu$ (subsystem 2) into low $\mu$ (subsystem 1), so $\Delta N_1 = +100$ and $\Delta S_{\mathrm{tot}}/\kB = [(\mu_2 - \mu_1)/(\kB T)]\,\Delta N_1 = 1.2 \times 100 = 120$.
+        wrongFeedback: >-
+          Use $\Delta S_{\mathrm{tot}}/\kB = [(\mu_2 - \mu_1)/(\kB T)]\,\Delta N_1$ with $\Delta N_1 = +100$ for spontaneous flow from subsystem 2 to subsystem 1.
+        commonWrong:
+          - value: -120
+            feedback: >-
+              Sign flipped: spontaneous flow in an isolated system must **increase** total entropy ($\Delta S_{\mathrm{tot}}/\kB = +120$).
+          - value: 1.2
+            feedback: >-
+              That is the entropy gain per particle. Multiply by $\Delta N = 100$ particles to get $120$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-13.1-2]
+        prompt: >-
+          For one equilibrium sample of this monatomic ideal gas ($PV = N\kB T$), which pair of expressions for the Gibbs free energy $G = U - TS + PV$ and Helmholtz free energy $F = U - TS$ is exact?
+        choices:
+          - text: >-
+              $G = \mu N = N\kB T\ln(n/n_Q)$ and $F = \mu N - PV = N\kB T[\ln(n/n_Q) - 1]$.
+            correct: true
+            feedback: >-
+              Right. The Euler relation $U = TS - PV + \mu N$ gives $G = \mu N$ directly, and subtracting $PV = N\kB T$ yields $F = G - PV = N\kB T[\ln(n/n_Q) - 1]$.
+          - text: >-
+              $G = \mu N$ and $F = \mu N$, because $\mu = (\partial G/\partial N)_{T,P} = (\partial F/\partial N)_{T,V}$.
+            feedback: >-
+              Both derivatives equal $\mu$, yet $F = G - PV = \mu N - PV \ne \mu N$ because $F(T, V, N)$ has two extensive natural variables ($V$ and $N$).
+            misconception: MC-helmholtz-is-mu-n
+          - text: >-
+              $G = \mu N + PV$ and $F = \mu N$.
+            feedback: >-
+              The Legendre transform goes the other way: $G = F + PV$, and it is $G$ (not $F$) that equals $\mu N$, so $F = \mu N - PV$.
+            misconception: MC-helmholtz-is-mu-n
+          - text: >-
+              $G = \tfrac32 N\kB T$ and $F = \mu N - \tfrac32 N\kB T$.
+            feedback: >-
+              $\tfrac32 N\kB T$ is the internal energy $U$, not $G$. In $G = U - TS + PV$, the $-TS$ term dominates and makes $G = \mu N$ large and negative.
+            misconception: MC-mu-energy-per-particle
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-13.1-1, OBJ-13.1-2, OBJ-13.1-4]
+        prompt: >-
+          (1) Differentiate the Sackur–Tetrode entropy $S(U, V, N)$ with respect to $N$ at fixed $U$ and $V$, and substitute $U = \tfrac32 N\kB T$ to derive $\mu = \kB T\ln(n/n_Q)$ explicitly. (2) From the Euler relation $U = TS - PV + \mu N$, show that $G = \mu N$ and $F = \mu N - PV$; write $\mu(T, P)$ explicitly and verify $(\partial\mu/\partial P)_T = v = V/N$. (3) Maximize $S_{\mathrm{tot}} = S_1(U_1, V_1, N_1) + S_2(U - U_1, V_2, N - N_1)$ to prove that equilibrium requires $T_1 = T_2$ and $\mu_1 = \mu_2$. Check the limits $n \to 0$ and $n \to n_Q^-$ at fixed $T$.
+        solution:
+          - kind: law
+            text: >-
+              $\mu = -T(\partial S/\partial N)_{U,V}$; Euler relation $U = TS - PV + \mu N$; maximum-entropy postulate $\partial S_{\mathrm{tot}}/\partial U_1 = 0$ and $\partial S_{\mathrm{tot}}/\partial N_1 = 0$.
+          - kind: manipulation
+            text: >-
+              Rewrite $S/\kB = N\ln V + \tfrac32 N\ln\!\left(\dfrac{4\pi m U}{3 h^2}\right) - \tfrac52 N\ln N + \tfrac52 N$. Differentiating at fixed $U, V$ cancels the $\tfrac52$ exactly: $(\partial(S/\kB)/\partial N)_{U,V} = \ln V + \tfrac32\ln\!\left(\dfrac{4\pi m U}{3 h^2}\right) - \tfrac52\ln N - \tfrac52 + \tfrac52 = \ln\!\left(\dfrac{V}{N}\left(\dfrac{4\pi m U}{3 N h^2}\right)^{3/2}\right)$. Substituting $U = \tfrac32 N\kB T$ gives $\dfrac{4\pi m U}{3 N h^2} = \dfrac{2\pi m\kB T}{h^2} = n_Q^{2/3}$, so $(\partial(S/\kB)/\partial N)_{U,V} = \ln(n_Q/n) = -\ln(n/n_Q)$ and $\mu = \kB T\ln(n/n_Q)$. From $U = TS - PV + \mu N$, $G = U - TS + PV = \mu N$ and $F = U - TS = \mu N - PV$. Since $n = P/(\kB T)$, $\mu(T, P) = \kB T\ln[P/(n_Q(T)\kB T)]$, whose pressure derivative at fixed $T$ is $(\partial\mu/\partial P)_T = \kB T/P = V/N = v$. Finally, $\partial S_{\mathrm{tot}}/\partial U_1 = 1/T_1 - 1/T_2 = 0 \implies T_1 = T_2$, and $\partial S_{\mathrm{tot}}/\partial N_1 = -\mu_1/T_1 + \mu_2/T_2 = 0 \implies \mu_1 = \mu_2$ once $T_1 = T_2$.
+          - kind: formula
+            text: >-
+              $\mu(T, n) = \kB T\ln\frac{n}{n_Q} \qquad \mu(T, P) = \kB T\ln\frac{P}{n_Q(T)\kB T} \qquad \left(\frac{\partial\mu}{\partial P}\right)_T = \frac{\kB T}{P} = v$
+          - kind: substitution
+            text: >-
+              At $T = 300\,\mathrm{K}$ with $\mu_1 = -16.8\,\kB T$ and $\mu_2 = -15.6\,\kB T$, $\mu_2 > \mu_1$ drives particles from 2 to 1 until $n_1 = n_2$ (since $u_{\mathrm{ext}} = 0$ in both) and $\mu_1 = \mu_2$.
+          - kind: limit
+            text: >-
+              As $n \to 0$ at fixed $T$, $\mu = \kB T\ln(n/n_Q) \to -\infty$: an empty box gains unbounded entropy from its first particle, so particles always rush into a vacuum. As $n \to n_Q^-$, $\mu \to 0^-$: thermal de Broglie wavelengths begin to overlap ($\lambda \sim n^{-1/3}$), signalling the breakdown of classical Sackur–Tetrode counting and the onset of quantum statistics.
+          - kind: units
+            text: >-
+              $[n/n_Q] = \mathrm{m^{-3}}/\mathrm{m^{-3}} = 1$, so $[\mu] = [\kB T] = \mathrm{J}$ (energy per particle); $[(\partial\mu/\partial P)_T] = \mathrm{J/Pa} = \mathrm{m^3} = [v]$.
+          - kind: result
+            text: >-
+              $\mu = \kB T\ln(n/n_Q)$, $G = \mu N$, $F = \mu N - PV$, $(\partial\mu/\partial P)_T = v$, and maximizing $S_{\mathrm{tot}}$ yields $T_1 = T_2$ and $\mu_1 = \mu_2$.
+        rubric:
+          - text: >-
+              Differentiates $S(U, V, N)$ at fixed $U, V$ (explicitly showing cancellation of $\tfrac52$) and substitutes $U = \tfrac32 N\kB T$ to obtain $\mu = \kB T\ln(n/n_Q)$.
+            weight: 4
+          - text: >-
+              Derives $G = \mu N$ and $F = \mu N - PV$ from the Euler relation, writes $\mu(T, P)$, and verifies $(\partial\mu/\partial P)_T = v$.
+            weight: 3
+          - text: >-
+              Maximizes $S_{\mathrm{tot}}(U_1, N_1)$ to prove $T_1 = T_2$ and $\mu_1 = \mu_2$.
+            weight: 3
+          - text: >-
+              Checks both limits ($n \to 0$ and $n \to n_Q^-$) and dimensional consistency.
+            weight: 3
+
+  - id: Q-13-bagrut-3
+    type: bagrut
+    title: >-
+      How steady is equal chemical potential? Fluctuations and saturation in two boxes
+    prompt: >-
+      Two lattice-gas boxes, A and B, each contain $M$ single-occupancy sites and share a total of $N$ identical non-interacting particles at temperature $T$. Box A sits at site energy $u_A = 0$, while box B's floor is raised by $\Delta u = u_B - u_A = 2.0\,\kB T$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-3, OBJ-13.1-4]
+        prompt: >-
+          In the dilute limit ($M = 10^5 \gg N$) with $N = 2000$ total particles, compute the equilibrium mean number of particles $\bar{N}_A$ in box A.
+        answer: 1762
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          Equal $\mu$ gives $\bar{N}_A/\bar{N}_B = e^{\Delta u/(\kB T)} = e^{2.0} = 7.389$, so $p = \bar{N}_A/N = e^2/(e^2 + 1) = 0.8808$ and $\bar{N}_A = 2000 \times 0.8808 = 1762$.
+        wrongFeedback: >-
+          Use $\bar{N}_A/\bar{N}_B = e^{\Delta u/(\kB T)}$ with $\Delta u = 2.0\,\kB T$ and $\bar{N}_A + \bar{N}_B = 2000$.
+        commonWrong:
+          - value: 1000
+            feedback: >-
+              $1000$ particles per box assumes equal densities. With B's floor raised by $2.0\,\kB T$, particles pile into A until $\bar{N}_A/\bar{N}_B = e^2 = 7.39$.
+            misconception: MC-particles-flow-concentration
+          - value: 238
+            feedback: >-
+              That is $\bar{N}_B$, the count in raised box B. Lower-floor box A holds $\bar{N}_A = 2000 - 238 = 1762$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-4]
+        prompt: >-
+          In the dilute limit, the equilibrium chemical-potential difference fluctuates with standard deviation $\sigma_{\mu_A - \mu_B} \approx \dfrac{\kB T}{\sqrt{N p(1 - p)}}$, where $p = 1/(1 + e^{-\Delta u/(\kB T)}) = 0.8808$. Evaluate $\sigma_{\mu_A - \mu_B}/(\kB T)$ for $N = 1000$ particles.
+        answer: 0.0976
+        unit: '1'
+        tolerance: 0.03
+        correctFeedback: >-
+          $p(1 - p) = (0.8808)(0.1192) = 0.1050$, so $\sqrt{N p(1 - p)} = \sqrt{105.0} = 10.25$ and $\sigma_{\mu_A - \mu_B}/(\kB T) = 1/10.25 = 0.0976$.
+        wrongFeedback: >-
+          Compute $p(1 - p) = (0.8808)(0.1192) = 0.1050$, multiply by $N = 1000$, and take the reciprocal square root.
+        commonWrong:
+          - value: 0.0316
+            feedback: >-
+              That is $1/\sqrt{1000}$, omitting the factor $1/\sqrt{p(1 - p)} = 3.09$ caused by the unequal split (box B holds only $119$ particles, so its relative count swings are larger).
+          - value: 0.0632
+            feedback: >-
+              That used $p = 0.50$ ($\Delta u = 0$) instead of $p = 0.8808$ ($\Delta u = 2.0\,\kB T$).
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-13.1-3, OBJ-13.1-6]
+        prompt: >-
+          Now leave the dilute limit: set $M = 2000$ sites in each box with $N = 2000$ total particles (still $\Delta u = 2.0\,\kB T$). Compared with the dilute fraction $\bar{N}_A/N = 0.881$, how does the true equilibrium fraction $\bar{N}_A/N$ behave, and why?
+        choices:
+          - text: >-
+              It is **smaller** ($0.731$ instead of $0.881$), because single-occupancy exclusion makes $\mu_A = \kB T\ln[c_A/(1 - c_A)]$ climb steeply as box A fills, pushing particles back into box B.
+            correct: true
+            feedback: >-
+              Right. When $N = M$, symmetry gives $c_A + c_B = 1$, which sets $\mu = 1.0\,\kB T$ and $c_A = 1/(e^{-1} + 1) = 0.731$. Site exclusion raises $\mu_A$ faster than $\ln c_A$ and lowers A's share from $0.881$ to $0.731$.
+          - text: >-
+              It is **larger** than $0.881$, because crowding enhances the energy advantage of box A.
+            feedback: >-
+              Crowding reduces the number of empty sites left in box A, lowering the entropy gained by adding a particle to A and therefore **raising** $\mu_A$ so fewer particles stay in A.
+          - text: >-
+              It stays **equal** to $0.881$, because the Boltzmann ratio $n_A/n_B = e^{\Delta u/(\kB T)}$ holds at every filling fraction.
+            feedback: >-
+              The simple ratio $c_A/c_B = e^{\Delta u/(\kB T)}$ is a dilute approximation ($c \ll 1$). With single occupancy, the exact condition is $[c_A/(1-c_A)] / [c_B/(1-c_B)] = e^{\Delta u/(\kB T)}$.
+          - text: >-
+              It drops to $0.500$, because at $N = M$ single occupancy forces equal concentrations in both boxes.
+            feedback: >-
+              Single occupancy softens the split from $0.881$ to $0.731$, but it does not erase the $2.0\,\kB T$ energy preference for box A.
+            misconception: MC-particles-flow-concentration
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-13.1-3, OBJ-13.1-4]
+        prompt: >-
+          In the dilute limit ($N \ll M$), treat the $N$ particles as independent binomial trials, each in box A with probability $p = 1/(1 + e^{-\Delta u/(\kB T)})$, so $\bar{N}_A = N p$, $\bar{N}_B = N(1 - p)$, and $\sigma_{N_A} = \sqrt{N p(1 - p)}$. (1) Linearize $\mu_A - \mu_B = \kB T\ln(N_A/N_B) - \Delta u$ around $N_A = \bar{N}_A$ (with $N_B = N - N_A$) to derive $\sigma_{\mu_A - \mu_B} \approx \kB T/\sqrt{N p(1 - p)}$. (2) Evaluate $\sigma_{\mu_A - \mu_B}/(\kB T)$ for $\Delta u = 2.0\,\kB T$ at $N = 100$ and $N = 10^{22}$ and state the physical implication. (3) Check the limits $N \to \infty$, $\Delta u \to 0$, and $\Delta u \gg \kB T$ (including where the linearization breaks down).
+        solution:
+          - kind: law
+            text: >-
+              Dilute lattice-gas chemical potentials $\mu_A = \kB T\ln(N_A/M)$ and $\mu_B = \Delta u + \kB T\ln(N_B/M)$ with $N_A + N_B = N$; binomial standard deviation $\sigma_{N_A} = \sqrt{N p(1 - p)}$.
+          - kind: manipulation
+            text: >-
+              At the mean split, $\ln(\bar{N}_A/\bar{N}_B) = \ln[p/(1-p)] = \Delta u/(\kB T)$, so $\mu_A - \mu_B = 0$. Write $N_A = \bar{N}_A + \delta N$ and $N_B = \bar{N}_B - \delta N$ for small $|\delta N| \ll \bar{N}_A, \bar{N}_B$: $\mu_A - \mu_B = \kB T\left[\ln\!\left(1 + \dfrac{\delta N}{\bar{N}_A}\right) - \ln\!\left(1 - \dfrac{\delta N}{\bar{N}_B}\right)\right] \approx \kB T\,\delta N\left(\dfrac{1}{\bar{N}_A} + \dfrac{1}{\bar{N}_B}\right) = \kB T\,\delta N\left(\dfrac{1}{N p} + \dfrac{1}{N(1 - p)}\right) = \dfrac{\kB T\,\delta N}{N p(1 - p)}$. Taking the standard deviation with $\sigma_{\delta N} = \sqrt{N p(1 - p)}$ gives $\sigma_{\mu_A - \mu_B} = \dfrac{\kB T}{N p(1 - p)}\sqrt{N p(1 - p)} = \dfrac{\kB T}{\sqrt{N p(1 - p)}}$.
+          - kind: formula
+            text: >-
+              $\sigma_{\mu_A - \mu_B} \approx \frac{\kB T}{\sqrt{N p(1 - p)}} \qquad p = \frac{1}{1 + e^{-\Delta u/(\kB T)}}$
+          - kind: substitution
+            text: >-
+              For $\Delta u = 2.0\,\kB T$, $1/\sqrt{p(1-p)} = 3.086$. At $N = 100$: $\sigma_{\mu_A - \mu_B} = 0.309\,\kB T$ (jitter is roughly a third of $\kB T$, easily visible in a small simulation). At $N = 10^{22}$: $\sigma_{\mu_A - \mu_B} = 3.09 \times 10^{-11}\,\kB T$ (unmeasurably tiny, so $\mu_A = \mu_B$ is exact to eleven significant digits in macroscopic matter).
+          - kind: limit
+            text: >-
+              As $N \to \infty$, $\sigma_{\mu_A - \mu_B} \propto N^{-1/2} \to 0$: equal chemical potential becomes sharp in the thermodynamic limit. As $\Delta u \to 0$, $p \to 1/2$ maximizes $p(1 - p) = 1/4$, giving the minimum prefactor $\sigma_{\mu_A - \mu_B} = 2\kB T/\sqrt{N}$. As $\Delta u \gg \kB T$, $1 - p \approx e^{-\Delta u/(\kB T)} \to 0$, so $\sigma_{\mu_A - \mu_B} \approx \kB T\,e^{\Delta u/(2\kB T)}/\sqrt{N}$ grows large; once $\bar{N}_B = N(1 - p) \lesssim 1$, box B frequently hits zero particles and the small-$\delta N$ linearization fails completely.
+          - kind: units
+            text: >-
+              $N$ and $p$ are dimensionless, so $[\sigma_{\mu_A - \mu_B}] = [\kB T] = \mathrm{J}$ (energy per particle).
+          - kind: result
+            text: >-
+              $\sigma_{\mu_A - \mu_B} \approx \kB T/\sqrt{N p(1 - p)}$, yielding $0.309\,\kB T$ at $N = 100$ and $3.09 \times 10^{-11}\,\kB T$ at $N = 10^{22}$: equality of chemical potential sharpens as $N^{-1/2}$.
+        rubric:
+          - text: >-
+              Linearizes $\ln(\bar{N}_A + \delta N) - \ln(\bar{N}_B - \delta N)$ correctly around equilibrium to get $\delta(\mu_A - \mu_B) \approx \kB T\,\delta N/[N p(1 - p)]$.
+            weight: 4
+          - text: >-
+              Combines with $\sigma_{N_A} = \sqrt{N p(1 - p)}$ to obtain $\sigma_{\mu_A - \mu_B} \approx \kB T/\sqrt{N p(1 - p)}$.
+            weight: 3
+          - text: >-
+              Evaluates both $N = 100$ ($0.309\,\kB T$) and $N = 10^{22}$ ($3.09 \times 10^{-11}\,\kB T$) and interprets the macroscopic limit.
+            weight: 3
+          - text: >-
+              Checks all three limits ($N \to \infty$, $\Delta u \to 0$, and $\Delta u \gg \kB T$ including breakdown when $\bar{N}_B \lesssim 1$) and units.
+            weight: 3
+
+  - id: Q-13-bagrut-4
+    type: bagrut
+    title: >-
+      A three-compartment membrane ladder and the ideal-solution limit
+    prompt: >-
+      Three compartments — 1, 2, and 3 — sit side by side at $T = 298\,\mathrm{K}$, separated by two rigid semipermeable membranes that let water pass freely while completely blocking dissolved sucrose. Compartment 1 holds pure water; compartment 2 holds a $0.150\,\mathrm{mol/L}$ sucrose solution; compartment 3 holds a $0.450\,\mathrm{mol/L}$ sucrose solution. Each compartment is open at the top to a narrow vertical standpipe whose volume is negligible compared with the compartment (so water rising into the pipes causes negligible dilution). Take liquid water density $\rho = 997\,\mathrm{kg/m^3}$, $g = 9.807\,\mathrm{m/s^2}$, $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, $N_A = 6.02214 \times 10^{23}\,\mathrm{mol^{-1}}$, and the volume per liquid water molecule $v = 3.00 \times 10^{-29}\,\mathrm{m^3}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-7]
+        prompt: >-
+          Using the dilute van 't Hoff law $\Pi = c R T$, compute the equilibrium water-level difference $h_2 - h_1$ (in metres) between compartment 2 and compartment 1.
+        answer: 38.0
+        unit: m
+        tolerance: 0.02
+        correctFeedback: >-
+          $\Pi_2 = c_2 R T = (150\,\mathrm{mol/m^3})(8.3145)(298) = 3.717 \times 10^5\,\mathrm{Pa}$. Balancing $\rho g (h_2 - h_1) = \Pi_2$ gives $h_2 - h_1 = 3.717 \times 10^5 / (997 \times 9.807) = 38.0\,\mathrm{m}$.
+        wrongFeedback: >-
+          Convert $c_2 = 0.150\,\mathrm{mol/L}$ to $150\,\mathrm{mol/m^3}$, compute $\Pi_2 = c_2 R T$, and divide by $\rho g$.
+        commonWrong:
+          - value: 0.038
+            feedback: >-
+              You omitted the factor of $1000$ converting $\mathrm{mol/L}$ to $\mathrm{mol/m^3}$.
+          - value: 3.72
+            feedback: >-
+              That is the osmotic pressure $\Pi_2$ in $\mathrm{bar}$. Divide $\Pi_2$ (in pascals) by $\rho g = 9777\,\mathrm{Pa/m}$ to get $38.0\,\mathrm{m}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-13.1-7]
+        prompt: >-
+          Compute the equilibrium water-level difference $h_3 - h_2$ (in metres) between compartment 3 ($0.450\,\mathrm{mol/L}$) and compartment 2 ($0.150\,\mathrm{mol/L}$).
+        answer: 76.0
+        unit: m
+        tolerance: 0.02
+        correctFeedback: >-
+          The concentration difference across the second membrane is $\Delta c = 0.450 - 0.150 = 0.300\,\mathrm{mol/L} = 300\,\mathrm{mol/m^3}$, so $\Pi_3 - \Pi_2 = 7.433 \times 10^5\,\mathrm{Pa}$ and $h_3 - h_2 = 76.0\,\mathrm{m}$.
+        wrongFeedback: >-
+          Use $\rho g(h_3 - h_2) = (c_3 - c_2) R T$ with $c_3 - c_2 = 0.300\,\mathrm{mol/L} = 300\,\mathrm{mol/m^3}$.
+        commonWrong:
+          - value: 114
+            feedback: >-
+              $114\,\mathrm{m}$ is $h_3 - h_1$ (measured above pure water). Subtract $h_2 - h_1 = 38.0\,\mathrm{m}$ to get $h_3 - h_2 = 76.0\,\mathrm{m}$.
+          - value: 38.0
+            feedback: >-
+              The concentration jump from compartment 2 to 3 is $0.300\,\mathrm{mol/L}$, twice the jump from 1 to 2 ($0.150\,\mathrm{mol/L}$), so $h_3 - h_2 = 76.0\,\mathrm{m}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-13.1-7]
+        prompt: >-
+          Suppose the $0.150\,\mathrm{mol/L}$ sucrose in compartment 2 is replaced by $0.150\,\mathrm{mol/L}$ of sodium chloride ($\mathrm{NaCl}$), which dissociates completely into independent $\mathrm{Na}^+$ and $\mathrm{Cl}^-$ ions (both blocked by the membrane). How does the equilibrium height $h_2 - h_1$ change, and why?
+        choices:
+          - text: >-
+              It roughly **doubles** (to about $76\,\mathrm{m}$), because each $\mathrm{NaCl}$ formula unit produces two independent dissolved solute particles, doubling the solute fraction $x$ that lowers water's chemical potential.
+            correct: true
+            feedback: >-
+              Right. Ideal-solution mixing entropy counts independent dissolved particles regardless of mass or identity: $0.150\,\mathrm{mol/L}$ of dissociated $\mathrm{NaCl}$ supplies $0.300\,\mathrm{mol/L}$ of ions, doubling $\Pi_2$ and $h_2 - h_1$.
+          - text: >-
+              It stays **unchanged** at $38.0\,\mathrm{m}$, because the molar concentration of $\mathrm{NaCl}$ is still $0.150\,\mathrm{mol/L}$.
+            feedback: >-
+              Osmotic pressure depends on the total number density $n_s$ of independent dissolved particles, not of undissociated formula units; complete dissociation doubles $n_s$.
+          - text: >-
+              It **decreases** by a factor of about six, because $\mathrm{NaCl}$ particles are much lighter than sucrose molecules and push less hard on the membrane.
+            feedback: >-
+              Solute particles do not push through or mechanically drive osmosis, and molecular mass does not enter $\Pi = n_s\kB T$; only the particle count $n_s$ matters.
+            misconception: MC-osmosis-solute-flow
+          - text: >-
+              Water reverses direction and flows from compartment 2 into compartment 1, because ions raise the water's chemical potential.
+            feedback: >-
+              Any dissolved solute lowers the solvent's mole fraction to $1 - x < 1$ and shifts $\mu_w$ by $\kB T\ln(1 - x) < 0$, so water still flows into compartment 2.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-13.1-2, OBJ-13.1-7]
+        prompt: >-
+          (1) Starting from the ideal-solution solvent chemical potential $\mu_w(T, P, x) = \mu_w^\circ(T, P) + \kB T\ln(1 - x)$ and $(\partial\mu_w^\circ/\partial P)_T = v$ (for nearly incompressible water of molecular volume $v$), equate $\mu_w$ across a membrane between pure water at $P$ and a solution of solute fraction $x$ at $P + \Pi$ to derive $\Pi = -(\kB T/v)\ln(1 - x)$. (2) Expand $-\ln(1 - x)$ to second order in $x$ to recover van 't Hoff's law $\Pi \approx n_s\kB T$ (with $n_s = x/v$) and show that the fractional error of stopping at the first term is approximately $x/2$; evaluate this percentage error for compartment 3 ($c_3 = 0.450\,\mathrm{mol/L}$). (3) Explain the initial direction of water flow across both membranes if all three pipes start at equal level, and check the limits $x \to 0$ and $x \to 1^-$.
+        solution:
+          - kind: law
+            text: >-
+              Equal solvent chemical potential across a semipermeable membrane: $\mu_w(T, P + \Pi, x) = \mu_w^\circ(T, P)$, with $(\partial\mu_w^\circ/\partial P)_T = v$ from the Gibbs–Duhem relation of a pure liquid.
+          - kind: manipulation
+            text: >-
+              Integrating $(\partial\mu_w^\circ/\partial P)_T = v$ at constant $v$ gives $\mu_w^\circ(T, P + \Pi) = \mu_w^\circ(T, P) + v\Pi$. Substituting into $\mu_w(T, P + \Pi, x) = \mu_w^\circ(T, P)$ cancels $\mu_w^\circ(T, P)$ and leaves $v\Pi + \kB T\ln(1 - x) = 0$, so $\Pi = -(\kB T/v)\ln(1 - x)$. Expanding $-\ln(1 - x) = x + \tfrac12 x^2 + \tfrac13 x^3 + \cdots$ yields $\Pi = \dfrac{\kB T}{v}\left(x + \tfrac12 x^2 + \cdots\right) = n_s\kB T\left(1 + \tfrac12 x + \cdots\right)$ since $n_s = x/v$. Thus the fractional correction above van 't Hoff is $(\Pi - \Pi_{\mathrm{vH}})/\Pi_{\mathrm{vH}} \approx x/2$.
+          - kind: formula
+            text: >-
+              $\Pi = -\frac{\kB T}{v}\ln(1 - x) \approx n_s\kB T\left(1 + \frac{x}{2}\right) \qquad n_s = \frac{x}{v}$
+          - kind: substitution
+            text: >-
+              For compartment 3 ($c_3 = 0.450\,\mathrm{mol/L} = 450\,\mathrm{mol/m^3}$): $x_3 = c_3 N_A v = (450)(6.022 \times 10^{23})(3.00 \times 10^{-29}) = 8.13 \times 10^{-3}$. The ideal-solution correction above van 't Hoff is $x_3/2 \approx 4.07 \times 10^{-3} = 0.41\%$ (raising $\Pi_3$ from $1.115\,\mathrm{MPa}$ to $1.120\,\mathrm{MPa}$). Starting from equal levels, $\mu_{w,1} > \mu_{w,2} > \mu_{w,3}$, so water flows from 1 into 2 and from 2 into 3 until $h_3 > h_2 > h_1$.
+          - kind: limit
+            text: >-
+              As $x \to 0$, $\Pi \to 0$ and the relative error $x/2 \to 0$: pure water on both sides balances at zero pressure difference, and van 't Hoff becomes exact. As $x \to 1^-$, $-\ln(1 - x) \to +\infty$ and $\Pi \to +\infty$, because vanishing solvent concentration drives $\mu_w \to -\infty$ so no finite pressure can match pure water; real concentrated solutions depart from the ideal-solution lattice model well before $x \to 1$ due to solute–water binding energies.
+          - kind: units
+            text: >-
+              $x$ and $\ln(1 - x)$ are dimensionless; $[\kB T/v] = \mathrm{J/m^3} = \mathrm{Pa}$, and $[n_s\kB T] = \mathrm{m^{-3}\cdot J} = \mathrm{Pa}$.
+          - kind: result
+            text: >-
+              $\Pi = -(\kB T/v)\ln(1 - x) \approx n_s\kB T(1 + x/2)$; for compartment 3 the dilute van 't Hoff error within the ideal-solution model is $0.41\%$, and water initially flows $1 \to 2 \to 3$ until $h_1 < h_2 < h_3$.
+        rubric:
+          - text: >-
+              Derives $\Pi = -(\kB T/v)\ln(1 - x)$ cleanly by equating $\mu_w(T, P + \Pi, x) = \mu_w^\circ(T, P)$ using $(\partial\mu_w^\circ/\partial P)_T = v$.
+            weight: 4
+          - text: >-
+              Expands $-\ln(1 - x)$ to second order to obtain van 't Hoff's law $\Pi \approx n_s\kB T$ and the relative correction $x/2$.
+            weight: 3
+          - text: >-
+              Evaluates $x_3 = 8.13 \times 10^{-3}$ and the $0.41\%$ correction for compartment 3, and explains the water flow $1 \to 2 \to 3$.
+            weight: 3
+          - text: >-
+              Checks both limits ($x \to 0$ and $x \to 1^-$, noting breakdown of the ideal-solution model at high $x$) and units.
+            weight: 3

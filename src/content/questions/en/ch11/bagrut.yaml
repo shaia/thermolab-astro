@@ -1,0 +1,476 @@
+# Module 11 review problems (exam-level, 25 points each, >= 13 open points, last part open with
+# limit check and rubric). Adapted from ThermoLab's 11-ensembles-problems.md:
+#   Q-11-bagrut-1: A bath you can count (Problem 1: exact Einstein bath counts, slope vs exact ratio, q=0 & two-solid limits)
+#   Q-11-bagrut-2: The next term (Problem 2: second-order expansion, 1/N_bath scaling, equipartition bath size)
+#   Q-11-bagrut-3: A spin-1/2 paramagnet in a magnetic field (Problem 3: tanh magnetization, Curie law, 300 K vs 1 K)
+#   Q-11-bagrut-4: The atmosphere as a Boltzmann factor (Problem 5 + ISO 2533: barometric vs hydrostatics, N2 & He, stratosphere fit)
+# Every number verified against src/physics/ensembles.ts.
+lang: en
+chapter: 11
+questions:
+  - id: Q-11-bagrut-1
+    type: bagrut
+    title: >-
+      A bath you can count
+    prompt: >-
+      A non-degenerate two-level system with energy gap $\varepsilon$ (one quantum) shares $q$ total quanta with an Einstein-solid bath of $N$ oscillators. An Einstein solid of $N$ oscillators holds $m$ quanta in $\Omega(N, m) = \binom{m + N - 1}{m}$ ways. System and bath together are isolated, so every accessible joint microstate carries the same probability $1/\Omega_{\mathrm{tot}}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-2]
+        prompt: >-
+          For a bath of $N = 3$ oscillators sharing $q = 5$ total quanta with the two-level system, compute the exact probability $p_1$ that the system is excited.
+        answer: 0.417
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          Ground state: the bath holds $5$ quanta in $\binom{7}{5} = 21$ ways. Excited state: the bath holds $4$ quanta in $\binom{6}{4} = 15$ ways. All $36$ joint microstates are equally probable, so $p_1 = 15/36 = 5/12 = 0.417$.
+        wrongFeedback: >-
+          Count $\Omega(3, 5) = \binom{7}{5}$ for the ground state and $\Omega(3, 4) = \binom{6}{4}$ for the excited state, then divide the excited count by their sum.
+        commonWrong:
+          - value: 0.5
+            feedback: >-
+              Equal weights apply to the $36$ joint microstates, not to the system's two states ($21$ ground vs $15$ excited).
+            misconception: MC-canonical-equal-probability
+          - value: 0.583
+            feedback: >-
+              That is $21/36 = 0.583$, the ground-state probability $p_0$. The excited-state probability is $p_1 = 15/36 = 0.417$.
+          - value: 0.714
+            feedback: >-
+              That is the ratio $p_1/p_0 = 15/21 = 5/7$, rather than the probability $p_1 = 15/36 = 0.417$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-2, OBJ-11.1-5]
+        prompt: >-
+          The exact dimensionless slope of an Einstein bath of $N$ oscillators holding $q$ quanta is $\beta\varepsilon = \sum_{j=1}^{N-1} \dfrac{1}{q + j}$. For $N = 3$ and $q = 3$, $\beta\varepsilon = \dfrac{1}{4} + \dfrac{1}{5} = 0.45$, whereas the exact occupation ratio is $p_1/p_0 = 3/5 = 0.600$. Compute the Boltzmann prediction $e^{-\beta\varepsilon}$ for $p_1/p_0$ at $N = 3, q = 3$.
+        answer: 0.638
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          With $\beta\varepsilon = 0.45$, the first-order Boltzmann prediction is $e^{-0.45} = 0.6376$, which sits above the exact ratio $3/5 = 0.600$.
+        wrongFeedback: >-
+          Evaluate $e^{-\beta\varepsilon} = e^{-0.45}$ using $\beta\varepsilon = 1/4 + 1/5 = 0.45$.
+        commonWrong:
+          - value: 0.6
+            feedback: >-
+              $0.600 = 3/5$ is the exact ratio $p_1/p_0$. The question asks for the Boltzmann prediction $e^{-\beta\varepsilon} = e^{-0.45} = 0.638$.
+          - value: 0.5
+            feedback: >-
+              $0.500 = e^{-\ln 2}$ uses the **infinite-bath** slope $\beta_\infty\varepsilon = \ln(1 + N/q) = \ln 2$ at $q/N = 1$, rather than the exact finite-bath slope $\beta\varepsilon = 0.45$ at $N = 3, q = 3$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-3, OBJ-11.1-6]
+        prompt: >-
+          At $N = 3, q = 3$, the Boltzmann prediction $e^{-\beta\varepsilon} = 0.638$ (using the bath's exact slope $\beta$ at $q = 3$) is strictly **larger** than the exact ratio $p_1/p_0 = 0.600$. Why must it be larger?
+        choices:
+          - text: >-
+              Because $\ln\Omega_{\mathrm{bath}}(U)$ is concave ($\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 < 0$): taking one quantum from the bath cools it, so $\ln\Omega_{\mathrm{bath}}(q - 1)$ drops further below $\ln\Omega_{\mathrm{bath}}(q)$ than the tangent line of slope $\beta$ predicts.
+            correct: true
+            feedback: >-
+              Right. Since the curvature is strictly negative, every chord from $q$ down to $q - 1$ lies below the tangent line at $q$: $\ln(p_1/p_0) = \ln(0.600) = -0.511 < -0.450 = -\beta\varepsilon$, forcing $p_1/p_0 < e^{-\beta\varepsilon}$.
+          - text: >-
+              Because $\ln\Omega_{\mathrm{bath}}(U)$ is convex ($\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 > 0$), pushing the exact ratio below the exponential.
+            feedback: >-
+              A convex curve bends **upward** above its tangent line, which would make the exact ratio larger than $e^{-\beta\varepsilon}$. Here $\ln\Omega_{\mathrm{bath}}$ is concave ($\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 < 0$).
+          - text: >-
+              Because $N = 3$ is too small for the equal-probability postulate to hold on the composite.
+            feedback: >-
+              The equal-probability postulate holds at every size — it is what gave the exact ratio $3/5$. Only the linear truncation of $\ln\Omega_{\mathrm{bath}}$ introduces the discrepancy.
+          - text: >-
+              Because the excited state has higher energy, so collisions deplete it below the static counting value.
+            feedback: >-
+              Both $0.600$ and $0.638$ come from pure static counting with no dynamics; the gap between them is purely the negative curvature of $\ln\Omega_{\mathrm{bath}}$.
+            misconception: MC-boltzmann-factor-dynamical
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-11.1-2, OBJ-11.1-3, OBJ-11.1-4, OBJ-11.1-5]
+        prompt: >-
+          (1) Derive the exact occupation ratio $p_1 / p_0 = q/(q + N - 1)$ for the two-level system on an Einstein bath of $N$ oscillators sharing $q$ quanta. (2) Now replace the two-level system with a small Einstein solid A of $n_a$ oscillators coupled to an Einstein bath B of $n_b$ oscillators sharing $Q$ total quanta. Write the exact probability $P(q_a)$ that A holds $q_a$ quanta, show why it approaches $P(q_a) = g(q_a)\,e^{-\beta q_a \varepsilon}/Z$ when $n_b \gg n_a$ and $q_a \ll Q$, identify $g(q_a)$, and state which body sets $\beta$. (3) Check the limits $q = 0$ (what is $p_1$ and what does bath temperature mean then?), $N = 1$, and $N \to \infty$ at fixed $x = q/N$.
+        solution:
+          - kind: law
+            text: >-
+              Equal-probability postulate on the isolated composite: every joint microstate carries weight $1/\Omega_{\mathrm{tot}}$, so the probability of a single system microstate $s$ is $P(s) = \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)/\Omega_{\mathrm{tot}}$, and for a level of degeneracy $g_k$, $P(E_k) = g_k \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_k)/\Omega_{\mathrm{tot}}$.
+          - kind: manipulation
+            text: >-
+              For the two-level system ($g_0 = g_1 = 1$), $p_1/p_0 = \Omega(N, q - 1)/\Omega(N, q) = \dfrac{(q + N - 2)!}{(q - 1)!(N - 1)!} \cdot \dfrac{q!(N - 1)!}{(q + N - 1)!} = \dfrac{q}{q + N - 1}$. For two Einstein solids A ($n_a$ oscillators) and B ($n_b$ oscillators) sharing $Q$ quanta, solid A has degeneracy $g(q_a) = \Omega_A(n_a, q_a) = \binom{q_a + n_a - 1}{q_a}$, while B holds $Q - q_a$ quanta in $\Omega_B(n_b, Q - q_a)$ ways, so $P(q_a) = \Omega_A(n_a, q_a)\,\Omega_B(n_b, Q - q_a)/\Omega_{\mathrm{tot}}$. When $n_b \gg n_a$ and $q_a \ll Q$, expanding $\ln\Omega_B(Q - q_a) \approx \ln\Omega_B(Q) - \beta_B q_a \varepsilon$ yields $\Omega_B(Q - q_a) \approx \Omega_B(Q) e^{-\beta_B q_a \varepsilon}$, and $\Omega_B(Q)$ cancels in normalization.
+          - kind: formula
+            text: >-
+              $\dfrac{p_1}{p_0} = \dfrac{q}{q + N - 1} \qquad P(q_a) = \dfrac{\Omega_A(n_a, q_a)\,\Omega_B(n_b, Q - q_a)}{\sum_{q_a'=0}^{Q} \Omega_A(n_a, q_a')\,\Omega_B(n_b, Q - q_a')} \;\xrightarrow{n_b \gg n_a}\; \dfrac{g(q_a)\,e^{-\beta_B q_a \varepsilon}}{Z}$
+          - kind: substitution
+            text: >-
+              Here $g(q_a) = \binom{q_a + n_a - 1}{q_a}$ is the multiplicity (level degeneracy) of system A, and $\beta = \beta_B = \partial(\ln\Omega_B)/\partial U_B = 1/(\kB T_B)$ is set purely by bath B, not by system A. Check at $N = 3, q = 3$: $p_1/p_0 = 3/5 = 0.600$, while $e^{-\beta\varepsilon} = e^{-0.45} = 0.6376 > 0.600$ due to negative bath curvature.
+          - kind: limit
+            text: >-
+              Limit $q = 0$: $p_1/p_0 = 0/(N - 1) = 0$, so $p_1 = 0$ and $p_0 = 1$ (no quantum exists to excite the system); at $q = 0$, $\Omega(N, 0) = 1$ sits at the ground-state boundary where energy can only be added, not removed, so a smooth two-sided temperature cannot be defined ($T \to 0^+$ as $q/N \to 0^+$). Limit $N = 1$: $p_1/p_0 = q/q = 1$ for all $q \ge 1$ because a single oscillator has $\Omega(1, m) = 1$ identically ($\beta = 0$, no temperature). Limit $N \to \infty$ at fixed $x = q/N$: $p_1/p_0 = x/(x + 1 - 1/N) \to x/(x + 1) = (1 + 1/x)^{-1} = e^{-\ln(1 + 1/x)} = e^{-\beta_\infty\varepsilon}$, recovering the exact Boltzmann factor of an infinite Einstein bath.
+          - kind: units
+            text: >-
+              $q$, $N$, $n_a$, $n_b$, $Q$, $g(q_a)$, $p_1/p_0$, and $P(q_a)$ are all dimensionless; $[\beta] = \mathrm{J^{-1}}$ and $[q_a \varepsilon] = \mathrm{J}$, making the exponent $-\beta q_a \varepsilon$ dimensionless.
+          - kind: result
+            text: >-
+              $p_1/p_0 = q/(q + N - 1)$ exactly; for two coupled Einstein solids, $P(q_a) \to g(q_a) e^{-\beta_B q_a \varepsilon}/Z$ with $g(q_a) = \binom{q_a + n_a - 1}{q_a}$ and $\beta_B$ belonging solely to bath B, reproducing all three limiting cases ($q = 0$, $N = 1$, and $N \to \infty$).
+        rubric:
+          - text: >-
+              Derives $p_1/p_0 = q/(q + N - 1)$ cleanly from the binomial multiplicities $\Omega(N, q - 1)/\Omega(N, q)$.
+            weight: 3
+          - text: >-
+              Writes the exact two-solid probability $P(q_a)$ and derives $g(q_a) e^{-\beta_B q_a \varepsilon}/Z$ for $n_b \gg n_a$, identifying both $g(q_a)$ and that $\beta_B$ belongs to bath B.
+            weight: 4
+          - text: >-
+              Checks all three limits ($q = 0$ and the meaning of temperature there, $N = 1$, and $N \to \infty$ at fixed $x = q/N$ recovering $e^{-\beta_\infty \varepsilon}$).
+            weight: 4
+          - text: >-
+              States dimensional consistency and final physical conclusions clearly.
+            weight: 2
+
+  - id: Q-11-bagrut-2
+    type: bagrut
+    title: >-
+      The next term: quantifying the infinite-bath approximation
+    prompt: >-
+      The Boltzmann distribution $P_s = e^{-\beta E_s}/Z$ keeps only the first-order term of $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$. Keeping the second-order term turns the infinite-bath idealization into an approximation with a quantitative error bar: $\delta\ln P_s = -\dfrac{E_s^2}{2 \kB T^2 C_{\mathrm{bath}}}$, which simplifies in a bath's equipartition regime ($C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$) to $\delta\ln P_s = -\dfrac{E_s^2}{2 N_{\mathrm{bath}} (\kB T)^2}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-6]
+        prompt: >-
+          For a small system whose relevant energies reach $E_s = 5\,\kB T$, what is the minimum number of oscillators $N_{\mathrm{bath}}$ an equipartition Einstein bath must have so that the leading correction $|\delta\ln P_s|$ stays below $0.5\%$ ($0.005$)?
+        answer: 2500
+        unit: ''
+        tolerance: 0.02
+        correctFeedback: >-
+          At $E_s = 5\,\kB T$, $|\delta\ln P_s| = \dfrac{25}{2 N_{\mathrm{bath}}} \le 0.005$, so $N_{\mathrm{bath}} \ge \dfrac{25}{0.010} = 2500$ oscillators.
+        wrongFeedback: >-
+          Solve $\dfrac{(E_s/(\kB T))^2}{2 N_{\mathrm{bath}}} \le 0.005$ for $N_{\mathrm{bath}}$ with $E_s/(\kB T) = 5$.
+        commonWrong:
+          - value: 5000
+            feedback: >-
+              You dropped the factor of $1/2$ in the second-order Taylor term; including it gives $N_{\mathrm{bath}} = 2500$.
+          - value: 500
+            feedback: >-
+              You used $E_s/(\kB T) = 5$ linearly instead of squaring it to $25$.
+          - value: 40000
+            feedback: >-
+              You solved $1/\sqrt{N_{\mathrm{bath}}} = 0.005$ using fluctuation scaling rather than the $1/N_{\mathrm{bath}}$ curvature correction.
+            misconception: MC-finite-bath-sqrt-n
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-6]
+        prompt: >-
+          At fixed temperature (one quantum per bath oscillator), the largest discrepancy $\max_k |P_k - P_k^{\mathrm{B}}|$ between the exact marginal and the Boltzmann distribution for a three-oscillator solid is $9.41 \times 10^{-3}$ on a bath of $40$ oscillators. Using the finite-bath scaling law, predict the discrepancy on a bath of $640$ oscillators at the same temperature, in units of $10^{-3}$ (for example, enter `0.59` for $0.59 \times 10^{-3}$).
+        answer: 0.59
+        unit: '10^-3'
+        tolerance: 0.03
+        correctFeedback: >-
+          Growing the bath from $40$ to $640$ multiplies $N_{\mathrm{bath}}$ by $16$, dividing the $1/N_{\mathrm{bath}}$ discrepancy by $16$: $9.41 \times 10^{-3} / 16 = 0.588 \times 10^{-3}$ (matching the exact enumeration value $0.586 \times 10^{-3}$ to $0.3\%$).
+        wrongFeedback: >-
+          Because the leading error scales as $1/N_{\mathrm{bath}}$, divide $9.41 \times 10^{-3}$ by the bath-size ratio $640/40 = 16$.
+        commonWrong:
+          - value: 2.35
+            feedback: >-
+              You divided by $\sqrt{16} = 4$, applying the $N^{-1/2}$ law of statistical fluctuations rather than the $1/N_{\mathrm{bath}}$ curvature law.
+            misconception: MC-finite-bath-sqrt-n
+          - value: 0.037
+            feedback: >-
+              You divided by $16^2 = 256$ instead of $16$. The leading curvature error scales as $1/N_{\mathrm{bath}}$, not $1/N_{\mathrm{bath}}^2$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-3, OBJ-11.1-6]
+        prompt: >-
+          What is the sign of the leading finite-bath correction $\delta\ln P_s = -\dfrac{E_s^2}{2 \kB T^2 C_{\mathrm{bath}}}$ for any normal bath ($C_{\mathrm{bath}} > 0$), and what does it tell you physically?
+        choices:
+          - text: >-
+              Strictly negative: removing energy $E_s$ cools a finite bath slightly, so high-energy system states are **rarer** than the pure exponential $e^{-\beta E_s}$ predicts.
+            correct: true
+            feedback: >-
+              Right. Because $C_{\mathrm{bath}} > 0$, $\partial\beta/\partial U = -1/(\kB T^2 C_{\mathrm{bath}}) < 0$: the bath's slope steepens as energy is drawn out, making each additional quantum cost more bath entropy than the last.
+          - text: >-
+              Strictly positive: a finite bath enhances high-energy states above $e^{-\beta E_s}$ because fewer bath oscillators compete for the energy.
+            feedback: >-
+              The minus sign in $\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}})$ makes $\delta\ln P_s$ strictly **negative**, suppressing high-energy states below the pure exponential.
+          - text: >-
+              Either positive or negative depending on whether $E_s$ is an even or odd number of quanta.
+            feedback: >-
+              The correction contains $E_s^2 \ge 0$ and $-1/C_{\mathrm{bath}} < 0$, so it is negative for every nonzero energy $E_s$.
+          - text: >-
+              Zero at second order; the first nonzero correction appears only at third order in $E_s$.
+            feedback: >-
+              The second derivative $\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}})$ is nonzero for every finite heat capacity, so the second-order term is the leading correction.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-11.1-3, OBJ-11.1-6]
+        prompt: >-
+          (1) Expand $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ to second order in $E_s$ and derive $\dfrac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} = -\dfrac{1}{\kB T^2 C_{\mathrm{bath}}}$. (2) Write $P_s$ to second order and specialize to an equipartition Einstein bath ($C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$) to obtain $\delta\ln P_s = -E_s^2/(2 N_{\mathrm{bath}}(\kB T)^2)$. (3) State the two hypotheses behind the Boltzmann distribution and identify what breaks when each fails. (4) Check the limits $N_{\mathrm{bath}} \to \infty$ at fixed $E_s/(\kB T)$, and $E_s \sim \kB T\sqrt{2 N_{\mathrm{bath}}}$ (estimating the energy ceiling for a one-mole bath, $N_{\mathrm{bath}} \approx 6 \times 10^{23}$), plus units.
+        solution:
+          - kind: law
+            text: >-
+              Exact counting $P_s \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$, definition of inverse temperature $\beta = \partial(\ln\Omega_{\mathrm{bath}})/\partial U = 1/(\kB T)$, and constant-volume heat capacity $C_{\mathrm{bath}} = (\partial U/\partial T)_V$.
+          - kind: manipulation
+            text: >-
+              Taylor-expanding around $U_{\mathrm{tot}}$: $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s) = \ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}}) - E_s \dfrac{\partial\ln\Omega_{\mathrm{bath}}}{\partial U} + \dfrac{E_s^2}{2}\dfrac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} + \cdots$. Differentiating $\beta = (\kB T)^{-1}$ with respect to $U$ by the chain rule gives $\dfrac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} = \dfrac{\partial\beta}{\partial U} = \dfrac{\mathrm{d}\beta}{\mathrm{d}T}\dfrac{\partial T}{\partial U} = -\dfrac{1}{\kB T^2}\cdot\dfrac{1}{C_{\mathrm{bath}}}$. Substituting into the expansion and exponentiating yields $P_s \propto \exp\!\left[-\beta E_s - \dfrac{E_s^2}{2\kB T^2 C_{\mathrm{bath}}}\right]$. In the equipartition regime of an Einstein bath ($C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB$), $\kB T^2 C_{\mathrm{bath}} = N_{\mathrm{bath}}(\kB T)^2$.
+          - kind: formula
+            text: >-
+              $\dfrac{\partial^2\ln\Omega_{\mathrm{bath}}}{\partial U^2} = -\dfrac{1}{\kB T^2 C_{\mathrm{bath}}} \qquad \delta\ln P_s = -\dfrac{E_s^2}{2\kB T^2 C_{\mathrm{bath}}} \;\xrightarrow{C_{\mathrm{bath}} = N_{\mathrm{bath}}\kB}\; -\dfrac{E_s^2}{2 N_{\mathrm{bath}}(\kB T)^2}$
+          - kind: substitution
+            text: >-
+              The two Boltzmann hypotheses are (i) $E_s \ll U_{\mathrm{bath}}$, so expanding around $U_{\mathrm{tot}}$ is valid (if this fails, higher-order terms of relative size $E_s/U_{\mathrm{bath}}$ and the cutoff $E_s \le U_{\mathrm{tot}}$ distort the tail), and (ii) $E_s^2/(2\kB T^2 C_{\mathrm{bath}}) \ll 1$, so bath curvature is negligible (if this fails, $P_s \propto \Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ stays exact but bends downward below $e^{-\beta E_s}$). For a one-mole bath ($N_{\mathrm{bath}} \approx 6.02 \times 10^{23}$), the correction reaches order unity only when $E_s \sim \kB T\sqrt{2 N_{\mathrm{bath}}} \approx 1.1 \times 10^{12}\,\kB T$.
+          - kind: limit
+            text: >-
+              Limit $N_{\mathrm{bath}} \to \infty$ at fixed $T$ and $E_s$: $\delta\ln P_s \propto 1/N_{\mathrm{bath}} \to 0$, so the exact marginal converges cleanly to the pure Boltzmann distribution $e^{-\beta E_s}/Z$ with $1/N_{\mathrm{bath}}$ convergence rate. Limit $E_s \to 0$: the correction vanishes quadratically as $E_s^2$, leaving the low-energy slope $-\beta$ intact. Limit $E_s \sim \kB T\sqrt{2 N_{\mathrm{bath}}}$: $|\delta\ln P_s| \sim 1$, marking the sharp boundary where the infinite-bath approximation fails.
+          - kind: units
+            text: >-
+              $[E_s^2] = \mathrm{J^2}$, $[\kB T] = \mathrm{J}$, $[C_{\mathrm{bath}}] = \mathrm{J\,K^{-1}}$, so $[\kB T^2 C_{\mathrm{bath}}] = (\mathrm{J\,K^{-1}})(\mathrm{K^2})(\mathrm{J\,K^{-1}}) = \mathrm{J^2}$ and $\delta\ln P_s$ is dimensionless, as a logarithm must be.
+          - kind: result
+            text: >-
+              $\partial^2(\ln\Omega_{\mathrm{bath}})/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}})$ and $\delta\ln P_s = -E_s^2/(2 N_{\mathrm{bath}}(\kB T)^2)$, proving that the infinite-bath error shrinks as $1/N_{\mathrm{bath}}$ and stays negligible up to $E_s \sim 10^{12}\,\kB T$ for a macroscopic bath.
+        rubric:
+          - text: >-
+              Expands $\ln\Omega_{\mathrm{bath}}(U_{\mathrm{tot}} - E_s)$ to second order and derives $\partial^2\ln\Omega_{\mathrm{bath}}/\partial U^2 = -1/(\kB T^2 C_{\mathrm{bath}})$ via the chain rule.
+            weight: 4
+          - text: >-
+              Obtains $\delta\ln P_s = -E_s^2/(2 N_{\mathrm{bath}}(\kB T)^2)$ for an equipartition Einstein bath and connects it to $1/N_{\mathrm{bath}}$ convergence.
+            weight: 3
+          - text: >-
+              States both Boltzmann hypotheses cleanly and explains what breaks when each fails.
+            weight: 3
+          - text: >-
+              Checks limits ($N_{\mathrm{bath}} \to \infty$, $E_s \to 0$, and the one-mole ceiling $\sim 10^{12}\,\kB T$) and verifies dimensionless units.
+            weight: 3
+
+  - id: Q-11-bagrut-3
+    type: bagrut
+    title: >-
+      A spin-1/2 paramagnet in a magnetic field
+    prompt: >-
+      An electron's magnetic moment, $\mu = 9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}}$, in an external magnetic field $B$ points either along the field (energy $-\mu B$) or against it (energy $+\mu B$). A crystal contains $N$ such non-interacting moments in thermal equilibrium with a bath at temperature $T$ ($\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$).
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-7, OBJ-11.1-8]
+        prompt: >-
+          In a field $B = 1.00\,\mathrm{T}$ at room temperature $T = 300\,\mathrm{K}$, compute the dimensionless magnetic-to-thermal ratio $\dfrac{\mu B}{\kB T}$ in units of $10^{-3}$ (for example, enter `2.24` for $2.24 \times 10^{-3}$).
+        answer: 2.24
+        unit: '10^-3'
+        tolerance: 0.02
+        correctFeedback: >-
+          $\dfrac{\mu B}{\kB T} = \dfrac{(9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}})(1.00\,\mathrm{T})}{(1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}})(300\,\mathrm{K})} = 2.239 \times 10^{-3}$. Thermal agitation overwhelms the $1\,\mathrm{T}$ alignment energy by a factor of $450$, leaving only $50.11\%$ of moments aligned.
+        wrongFeedback: >-
+          Evaluate $\mu B / (\kB T)$ with $\mu = 9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}}$, $B = 1.00\,\mathrm{T}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, and $T = 300\,\mathrm{K}$, then express in units of $10^{-3}$.
+        commonWrong:
+          - value: 4.48
+            feedback: >-
+              That is the full energy gap $\Delta/(\kB T) = 2\mu B/(\kB T) = 4.48 \times 10^{-3}$; the question asked for $\mu B/(\kB T) = 2.24 \times 10^{-3}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-7, OBJ-11.1-8]
+        prompt: >-
+          The crystal is now cooled to $T = 1.00\,\mathrm{K}$ in the same field $B = 1.00\,\mathrm{T}$ (so $\mu B/(\kB T) = 0.6717$ and $\Delta/(\kB T) = 2\mu B/(\kB T) = 1.343$). Compute the fraction $p_\uparrow$ of moments aligned **with** the field.
+        answer: 0.793
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $p_\uparrow = \dfrac{e^{\mu B/(\kB T)}}{e^{\mu B/(\kB T)} + e^{-\mu B/(\kB T)}} = \dfrac{1}{1 + e^{-2\mu B/(\kB T)}} = \dfrac{1}{1 + e^{-1.3434}} = \dfrac{1}{1.2610} = 0.7931$. Cooling to $1\,\mathrm{K}$ aligns nearly $80\%$ of the spins.
+        wrongFeedback: >-
+          Use $p_\uparrow = \dfrac{1}{1 + e^{-\Delta/(\kB T)}}$ with the full level separation $\Delta = 2\mu B$.
+        commonWrong:
+          - value: 0.662
+            feedback: >-
+              You used $e^{-\mu B/(\kB T)}$ instead of $e^{-2\mu B/(\kB T)}$. The energy difference between $+\mu B$ and $-\mu B$ is $\Delta = 2\mu B$, not $\mu B$.
+          - value: 0.207
+            feedback: >-
+              That is $p_\downarrow = 0.207$, the fraction pointing **against** the field. The lower-energy aligned state has $p_\uparrow = 1 - 0.207 = 0.793$.
+          - value: 0.5
+            feedback: >-
+              Equal populations ($0.5$) hold only when $B = 0$ or $T \to \infty$; at $1\,\mathrm{K}$ and $1\,\mathrm{T}$, the lower-energy aligned state dominates ($0.793$).
+            misconception: MC-canonical-equal-probability
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-7]
+        prompt: >-
+          Can heating the crystal in a fixed field $B > 0$ to an arbitrarily high positive temperature $T$ ever make more moments point **against** the field than along it ($p_\downarrow > p_\uparrow$)?
+        choices:
+          - text: >-
+              No: at every $T > 0$, $p_\downarrow / p_\uparrow = e^{-2\mu B/(\kB T)} < 1$, so $p_\downarrow$ approaches $1/2$ from below and $M \to 0^+$ without ever reversing sign.
+            correct: true
+            feedback: >-
+              Right. Heating scrambles the spins toward a $50/50$ split, never an inversion. A crystal with $p_\downarrow > p_\uparrow$ cannot be prepared by heating in equilibrium with any positive-temperature bath — it would require non-equilibrium preparation (such as sudden field reversal), corresponding to a negative spin temperature.
+          - text: >-
+              Yes: once $\kB T \gg 2\mu B$, thermal energy pushes most moments into the upper ($+\mu B$) state so $p_\downarrow > p_\uparrow$.
+            feedback: >-
+              A larger $T$ only shrinks the exponent $2\mu B/(\kB T)$ toward $0$, bringing $e^{-2\mu B/(\kB T)}$ closer to $1$ from below. It never exceeds $1$ at any positive $T$.
+            misconception: MC-hot-inverts-two-level
+          - text: >-
+              Yes: above the Curie temperature the magnetization flips sign because thermal collisions favor anti-alignment.
+            feedback: >-
+              These moments are non-interacting (no ferromagnetic Curie transition), and even in interacting magnets heating destroys alignment toward $M = 0$, rather than inverting it against the field.
+          - text: >-
+              No, because $p_\uparrow$ stays stuck near $1$ at all temperatures once the field is switched on.
+            feedback: >-
+              At $300\,\mathrm{K}$ in $1\,\mathrm{T}$, $p_\uparrow = 0.5011$ is already almost $1/2$ — heating easily destroys alignment, it just cannot cross past $1/2$ to invert the populations.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-11.1-7, OBJ-11.1-8]
+        prompt: >-
+          (1) Treat one moment as a two-level system with energies $-\mu B$ and $+\mu B$ (gap $\Delta = 2\mu B$). Write its partition function $Z$ and occupations $p_\uparrow, p_\downarrow$, and derive the crystal's total magnetization $M = N\mu\tanh\!\left(\dfrac{\mu B}{\kB T}\right)$. (2) Expand for $\mu B \ll \kB T$ to derive Curie's law $M \propto B/T$ and identify the proportionality constant. (3) Compute the fractional alignment $M/(N\mu)$ and aligned fraction $p_\uparrow$ at $B = 1.00\,\mathrm{T}$ for both $T = 300\,\mathrm{K}$ and $T = 1.00\,\mathrm{K}$. (4) Check both limits $\mu B \ll \kB T$ and $\mu B \gg \kB T$, plus units.
+        solution:
+          - kind: law
+            text: >-
+              Canonical distribution $P_s = e^{-\beta E_s}/Z$ with $\beta = 1/(\kB T)$, energies $E_\uparrow = -\mu B$, $E_\downarrow = +\mu B$, and mean magnetic moment $\langle m \rangle = \mu p_\uparrow - \mu p_\downarrow$, giving $M = N\langle m \rangle$ for $N$ independent moments.
+          - kind: manipulation
+            text: >-
+              Let $x = \mu B/(\kB T)$. The partition function is $Z = e^{x} + e^{-x} = 2\cosh x$, giving $p_\uparrow = e^{x}/(e^{x} + e^{-x})$ and $p_\downarrow = e^{-x}/(e^{x} + e^{-x})$. Subtracting yields $\langle m \rangle = \mu(p_\uparrow - p_\downarrow) = \mu\dfrac{e^{x} - e^{-x}}{e^{x} + e^{-x}} = \mu\tanh x$, so $M = N\mu\tanh x$. Also $p_\uparrow = \tfrac{1}{2}(1 + \tanh x) = 1/(1 + e^{-2x})$. For $x \ll 1$, $\tanh x = x - \tfrac{1}{3}x^3 + \cdots \approx x$, giving Curie's law $M \approx \dfrac{N\mu^2 B}{\kB T}$.
+          - kind: formula
+            text: >-
+              $Z = 2\cosh\!\left(\dfrac{\mu B}{\kB T}\right) \qquad M = N\mu\tanh\!\left(\dfrac{\mu B}{\kB T}\right) \;\xrightarrow{\mu B \ll \kB T}\; \dfrac{N\mu^2}{\kB}\,\dfrac{B}{T}$
+          - kind: substitution
+            text: >-
+              At $B = 1.00\,\mathrm{T}$ and $T = 300\,\mathrm{K}$: $x = 2.239 \times 10^{-3} \ll 1$, so $M/(N\mu) = \tanh(2.239 \times 10^{-3}) = 2.239 \times 10^{-3}$ (Curie's law is accurate to better than $2 \times 10^{-6}$) and $p_\uparrow = \tfrac{1}{2}(1 + 2.239 \times 10^{-3}) = 0.5011$. At $B = 1.00\,\mathrm{T}$ and $T = 1.00\,\mathrm{K}$: $x = 0.6717$, so $M/(N\mu) = \tanh(0.6717) = 0.5861$ and $p_\uparrow = \tfrac{1}{2}(1 + 0.5861) = 0.7931$ (here Curie's linear approximation $0.672$ overshoots by $15\%$ because saturation has begun).
+          - kind: limit
+            text: >-
+              Hot / weak-field limit $\mu B \ll \kB T$ ($x \to 0$): $\tanh x \to x$, recovering Curie's law $M \approx (N\mu^2/\kB)(B/T) \to 0^+$ and $p_\uparrow, p_\downarrow \to 1/2$ (no inversion at any positive $T$). Cold / strong-field limit $\mu B \gg \kB T$ ($x \to \infty$): $\tanh x \to 1$, so $p_\uparrow \to 1$, $p_\downarrow \to 0$, and the crystal reaches full magnetic saturation $M \to N\mu$ (every moment aligned with $B$).
+          - kind: units
+            text: >-
+              $[\mu B] = (\mathrm{J\,T^{-1}})(\mathrm{T}) = \mathrm{J}$ and $[\kB T] = \mathrm{J}$, so $x = \mu B/(\kB T)$ and $\tanh x$ are dimensionless; $[M] = [N\mu] = \mathrm{J\,T^{-1}}$ (or $\mathrm{A\,m^2}$), and in Curie's law $[N\mu^2 B/(\kB T)] = (\mathrm{J^2\,T^{-2}})(\mathrm{T})/\mathrm{J} = \mathrm{J\,T^{-1}}$.
+          - kind: result
+            text: >-
+              $M = N\mu\tanh(\mu B/(\kB T))$, reducing to Curie's law $M \approx (N\mu^2/\kB)(B/T)$ for $\mu B \ll \kB T$; at $B = 1.00\,\mathrm{T}$, $p_\uparrow = 0.5011$ at $300\,\mathrm{K}$ and $0.7931$ at $1.00\,\mathrm{K}$, saturating at $M \to N\mu$ as $T \to 0$ and never inverting at any $T > 0$.
+        rubric:
+          - text: >-
+              Writes $Z = 2\cosh(\mu B/(\kB T))$, $p_\uparrow$, $p_\downarrow$, and derives $M = N\mu\tanh(\mu B/(\kB T))$ cleanly.
+            weight: 4
+          - text: >-
+              Derives Curie's law $M \approx (N\mu^2/\kB)(B/T)$ for $\mu B \ll \kB T$ and identifies the Curie constant $N\mu^2/\kB$.
+            weight: 3
+          - text: >-
+              Evaluates $M/(N\mu)$ and $p_\uparrow$ accurately at both $300\,\mathrm{K}$ ($0.5011$) and $1.00\,\mathrm{K}$ ($0.7931$).
+            weight: 3
+          - text: >-
+              Checks both limits ($\mu B \ll \kB T$ and saturation $\mu B \gg \kB T$) and dimensional consistency.
+            weight: 3
+
+  - id: Q-11-bagrut-4
+    type: bagrut
+    title: >-
+      The atmosphere as a Boltzmann factor
+    prompt: >-
+      In an isothermal atmosphere at uniform temperature $T$, each molecule of mass $m$ at altitude $h$ carries gravitational potential energy $m g h$ and shares energy with the rest of the atmosphere acting as a heat bath. Take $\kB = 1.3806 \times 10^{-23}\,\mathrm{J\,K^{-1}}$, $R = 8.3143\,\mathrm{J\,mol^{-1}\,K^{-1}}$, $1\,\mathrm{u} = 1.6605 \times 10^{-27}\,\mathrm{kg}$, and $g = 9.807\,\mathrm{m\,s^{-2}}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-8]
+        prompt: >-
+          An isothermal nitrogen ($\mathrm{N_2}$, $m = 28.014\,\mathrm{u}$) atmosphere at $T = 288\,\mathrm{K}$ has scale height $H_{\mathrm{N_2}} = 8.72\,\mathrm{km}$. Compute the scale height $H_{\mathrm{He}} = \dfrac{\kB T}{m_{\mathrm{He}} g}$ of monatomic helium ($m_{\mathrm{He}} = 4.0026\,\mathrm{u} = 6.646 \times 10^{-27}\,\mathrm{kg}$) at the same temperature $T = 288\,\mathrm{K}$, in kilometers.
+        answer: 61.0
+        unit: km
+        tolerance: 0.02
+        correctFeedback: >-
+          $H_{\mathrm{He}} = \dfrac{(1.3806 \times 10^{-23})(288)}{(6.6465 \times 10^{-27})(9.807)} = 61.0\,\mathrm{km}$ — seven times nitrogen's $8.72\,\mathrm{km}$, because $m_{\mathrm{N_2}}/m_{\mathrm{He}} = 28.014/4.0026 = 7.00$.
+        wrongFeedback: >-
+          Compute $H_{\mathrm{He}} = \kB T/(m_{\mathrm{He}} g)$ in meters and convert to kilometers (or scale $H_{\mathrm{N_2}} = 8.72\,\mathrm{km}$ by $m_{\mathrm{N_2}}/m_{\mathrm{He}} = 7.00$).
+        commonWrong:
+          - value: 8.72
+            feedback: >-
+              That is nitrogen's scale height. Helium is $7$ times lighter than $\mathrm{N_2}$, so its scale height is $7$ times larger ($61.0\,\mathrm{km}$).
+          - value: 30.5
+            feedback: >-
+              Helium is monatomic ($\mathrm{He}$, $4.00\,\mathrm{u}$), not diatomic ($\mathrm{He_2}$), so $H_{\mathrm{He}} = 61.0\,\mathrm{km}$.
+          - value: 61000
+            feedback: >-
+              You left the answer in meters ($61000\,\mathrm{m}$); divide by $1000$ to express it in kilometers ($61.0\,\mathrm{km}$).
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-11.1-8]
+        prompt: >-
+          In the International Standard Atmosphere (ISO 2533), the lower stratosphere between $h_1 = 11.0\,\mathrm{km}$ and $h_2 = 20.0\,\mathrm{km}$ is isothermal at $T = 216.65\,\mathrm{K}$, and the pressure drops from $P_1 = 22.632\,\mathrm{kPa}$ to $P_2 = 5.475\,\mathrm{kPa}$. From this data, find the stratosphere's scale height $H$, in kilometers.
+        answer: 6.34
+        unit: km
+        tolerance: 0.02
+        correctFeedback: >-
+          From $P_2/P_1 = e^{-(h_2 - h_1)/H}$, $H = \dfrac{h_2 - h_1}{\ln(P_1/P_2)} = \dfrac{9.00\,\mathrm{km}}{\ln(22.632/5.475)} = \dfrac{9.00\,\mathrm{km}}{1.4192} = 6.34\,\mathrm{km}$.
+        wrongFeedback: >-
+          Take the natural logarithm of $P_2/P_1 = e^{-(h_2 - h_1)/H}$ and solve for $H = (h_2 - h_1)/\ln(P_1/P_2)$.
+        commonWrong:
+          - value: 14.6
+            feedback: >-
+              You used base-$10$ logarithm ($\log_{10}$) instead of the natural logarithm ($\ln$). Because the barometric law is base $e$, use $\ln(22.632/5.475) = 1.419$, giving $H = 6.34\,\mathrm{km}$.
+          - value: 8.72
+            feedback: >-
+              $8.72\,\mathrm{km}$ is the scale height at sea-level temperature $288\,\mathrm{K}$. In the colder stratosphere ($216.65\,\mathrm{K}$), the air thins faster and $H = 6.34\,\mathrm{km}$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-11.1-8]
+        prompt: >-
+          When $\ln(P/P_0)$ is plotted against altitude $h$ for the ISO 2533 Standard Atmosphere, the points form a straight line from $11$ to $20\,\mathrm{km}$ but bend gently downward from $0$ to $11\,\mathrm{km}$. Why is the $0$–$11\,\mathrm{km}$ segment curved?
+        choices:
+          - text: >-
+              Because temperature falls steadily from $288.15\,\mathrm{K}$ at sea level to $216.65\,\mathrm{K}$ at $11\,\mathrm{km}$, shrinking the local scale height $H(h) = \kB T(h)/(m g)$ and steepening the slope $-1/H(h)$ with altitude.
+            correct: true
+            feedback: >-
+              Right. The Boltzmann factor has not failed — only the **isothermal** assumption fails in the troposphere. Lower $T$ aloft reduces $H$, curving $\ln P$ downward until $T$ flattens out at $216.65\,\mathrm{K}$ above $11\,\mathrm{km}$.
+          - text: >-
+              Because gravity $g$ increases rapidly between $0$ and $11\,\mathrm{km}$, making the exponent steeper.
+            feedback: >-
+              Gravity actually **decreases** slightly with altitude (by only $0.3\%$ over $11\,\mathrm{km}$); the $25\%$ drop in temperature is what bends the curve.
+          - text: >-
+              Because the atmosphere between $0$ and $11\,\mathrm{km}$ is too small to act as a canonical heat bath.
+            feedback: >-
+              Every cubic centimeter of troposphere contains $\sim 10^{19}$ molecules, vastly exceeding the bath size needed for canonical equilibrium; the curvature is purely due to the vertical temperature gradient.
+          - text: >-
+              Because nitrogen and oxygen separate completely below $11\,\mathrm{km}$, changing the mean molecular mass by $30\%$.
+            feedback: >-
+              Turbulent mixing keeps dry air's mean molar mass nearly constant ($28.96\,\mathrm{g\,mol^{-1}}$) throughout the lowest $80\,\mathrm{km}$; the curvature below $11\,\mathrm{km}$ comes from falling temperature.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-11.1-8]
+        prompt: >-
+          (1) Derive the barometric formula $P(h) = P(0)\,e^{-mgh/(\kB T)}$ from the Boltzmann factor for one molecule in an isothermal atmosphere at temperature $T$. (2) Derive the exact same formula from macroscopic hydrostatic equilibrium $\mathrm{d}P/\mathrm{d}h = -\rho g$ and the ideal-gas law, and state what their agreement demonstrates. (3) Using the stratosphere fit from part (b) ($H = 6.34\,\mathrm{km}$ at $T = 216.65\,\mathrm{K}$), calculate the mean molar mass $M$ of dry air in $\mathrm{g\,mol^{-1}}$, and explain physically why helium ($H_{\mathrm{He}} = 61.0\,\mathrm{km}$) is scarce near sea level yet enriched at very high altitudes. (4) Check the limits $h \ll H$, $T \to 0$, and $m \to 0$ (or $T \to \infty$), plus units.
+        solution:
+          - kind: law
+            text: >-
+              Microscopic route: canonical Boltzmann factor $n(h) \propto e^{-E(h)/(\kB T)}$ with $E(h) = m g h$ and ideal-gas pressure $P(h) = n(h)\kB T$. Macroscopic route: hydrostatic balance $\mathrm{d}P/\mathrm{d}h = -\rho g$ with $\rho = m n$ and $P = n\kB T = (\rho/m)\kB T$.
+          - kind: manipulation
+            text: >-
+              Microscopically, at fixed $T$, $P(h)/P(0) = n(h)/n(0) = e^{-m g h/(\kB T)} = e^{-h/H}$ with $H = \kB T/(m g) = RT/(Mg)$. Macroscopically, substituting $\rho = m P/(\kB T)$ into $\mathrm{d}P/\mathrm{d}h = -\rho g$ gives $\mathrm{d}P/P = -[m g/(\kB T)]\,\mathrm{d}h$. Integrating from $h = 0$ to $h$ yields $\ln[P(h)/P(0)] = -m g h/(\kB T)$, i.e. $P(h) = P(0)\,e^{-h/H}$ — identical to the counting result. Their agreement shows that statistical counting of microstates and macroscopic fluid mechanics are two consistent descriptions of the same equilibrium.
+          - kind: formula
+            text: >-
+              $P(h) = P(0)\,e^{-h/H} \qquad H = \dfrac{\kB T}{m g} = \dfrac{RT}{M g} \qquad M = \dfrac{RT}{g H}$
+          - kind: substitution
+            text: >-
+              From the ISO 2533 stratosphere ($T = 216.65\,\mathrm{K}$, $H = 6.342\,\mathrm{km}$): $M = \dfrac{(8.3143\,\mathrm{J\,mol^{-1}\,K^{-1}})(216.65\,\mathrm{K})}{(9.80665\,\mathrm{m\,s^{-2}})(6342\,\mathrm{m})} = 0.02896\,\mathrm{kg\,mol^{-1}} = 28.96\,\mathrm{g\,mol^{-1}}$, matching dry air ($\approx 78\%\,\mathrm{N_2}$ at $28.0$, $21\%\,\mathrm{O_2}$ at $32.0$, $1\%\,\mathrm{Ar}$ at $40.0$). Because helium's scale height ($61.0\,\mathrm{km}$) is $7$ times nitrogen's ($8.72\,\mathrm{km}$), its density falls much more slowly with altitude; above the turbulent mixing layer, light species become relatively enriched — and in the upper atmosphere, helium's high thermal speed ($\sqrt{3\kB T/m}$) lets it escape Earth's gravity altogether, which is why very little helium remains near sea level.
+          - kind: limit
+            text: >-
+              Small-altitude limit $h \ll H$: $e^{-h/H} \approx 1 - h/H$, so $P(h) \approx P(0) - [P(0)/H]h = P(0) - \rho_0 g h$, recovering the constant-density hydrostatic formula for a shallow layer. Cold limit $T \to 0$ (or heavy-molecule limit $m \to \infty$): $H \to 0$, and the gas collapses into an infinitely thin sheet on the ground. Hot / zero-mass limit $T \to \infty$ or $m \to 0$: $H \to \infty$, so gravity becomes negligible compared with thermal energy and density becomes uniform with height.
+          - kind: units
+            text: >-
+              $[H] = [\kB T/(m g)] = \mathrm{J}/(\mathrm{kg\cdot m\,s^{-2}}) = (\mathrm{kg\,m^2\,s^{-2}})/(\mathrm{kg\,m\,s^{-2}}) = \mathrm{m}$; $[M] = [RT/(gH)] = (\mathrm{J\,mol^{-1}})/(\mathrm{m^2\,s^{-2}}) = \mathrm{kg\,mol^{-1}}$.
+          - kind: result
+            text: >-
+              Both the Boltzmann factor and hydrostatic balance yield $P(h) = P(0)\,e^{-h/H}$ with $H = \kB T/(m g)$; the stratosphere fit recovers dry air's molar mass $M = 28.96\,\mathrm{g\,mol^{-1}}$, and all three physical limits ($h \ll H$, $T \to 0$, $m \to 0$) check out cleanly.
+        rubric:
+          - text: >-
+              Derives $P(h) = P(0)\,e^{-mgh/(\kB T)}$ cleanly from the Boltzmann factor and identifies $H = \kB T/(m g)$.
+            weight: 3
+          - text: >-
+              Derives the identical result from $\mathrm{d}P/\mathrm{d}h = -\rho g$ plus $P = (\rho/m)\kB T$, and interprets what the agreement means.
+            weight: 3
+          - text: >-
+              Computes dry air's molar mass $M = 28.96\,\mathrm{g\,mol^{-1}}$ from the stratosphere fit and explains helium's scarcity near sea level vs high-altitude enrichment.
+            weight: 4
+          - text: >-
+              Checks all three limits ($h \ll H$, $T \to 0$, $m \to 0$ or $T \to \infty$) and dimensional consistency.
+            weight: 3

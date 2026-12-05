@@ -1,0 +1,124 @@
+# Terms lesson 12.1 introduces (all IDs fresh across master and sibling modules).
+- id: generating-function
+  term: { en: generating function, he: פונקציה יוצרת }
+  definition:
+    en: A function whose derivatives produce the moments or cumulants of a probability distribution; $\ln Z(\beta)$ generates the mean, variance, and higher cumulants of canonical energy.
+    he: פונקציה שהנגזרות שלה מפיקות את המומנטים או הקומולנטים של התפלגות הסתברות; $\ln Z(\beta)$ יוצרת את הממוצע, את השונות ואת הקומולנטים הגבוהים יותר של האנרגיה הקנונית.
+  symbol: '\ln Z(\beta)'
+  lesson: '12.1'
+
+- id: cumulant
+  term: { en: cumulant, he: קומולנט }
+  definition:
+    en: 'The coefficients produced by differentiating the log-generating function: for $\ln Z(\beta)$, the first derivative gives $-U$, the second gives $\sigma_E^2 = \kB T^2 C_V$, and higher derivatives give higher central shape measures.'
+    he: 'המקדמים המתקבלים מגזירת הפונקציה היוצרת הלוגריתמית: עבור $\ln Z(\beta)$, הנגזרת הראשונה נותנת את $-U$, השנייה את $\sigma_E^2 = \kB T^2 C_V$, והנגזרות הגבוהות יותר נותנות מדדי צורה מרכזיים גבוהים יותר.'
+  lesson: '12.1'
+
+- id: gibbs-entropy
+  term: { en: Gibbs entropy, he: אנטרופיית גיבס }
+  definition:
+    en: The probability-weighted entropy $S = -\kB \sum_s P_s \ln P_s$; for canonical Boltzmann weights it agrees identically with $\kB(\ln Z + \beta U) = -(\partial F/\partial T)_{V,N}$, and for flat weights $P_s = 1/\Omega$ it reduces to $\kB\ln\Omega$.
+    he: האנטרופיה המשוקללת לפי הסתברויות $S = -\kB \sum_s P_s \ln P_s$; עבור משקלי בולצמן קנוניים היא מתלכדת זהותית עם $\kB(\ln Z + \beta U) = -(\partial F/\partial T)_{V,N}$, ועבור משקלים אחידים $P_s = 1/\Omega$ היא מצטמצמת ל-$\kB\ln\Omega$.
+  symbol: 'S = -\kB\sum_s P_s\ln P_s'
+  lesson: '12.1'
+
+- id: factorization
+  term: { en: factorization of Z, he: פירוק פונקציית החלוקה למכפלה }
+  definition:
+    en: 'For $N$ independent, distinguishable subsystems with single-part partition function $z$, the total partition function splits as $Z_N = z^N$ and $\ln Z_N = N\ln z$, making $U, S, F, C$ and $\sigma_E^2$ extensive.'
+    he: 'עבור $N$ תת-מערכות בלתי תלויות הניתנות להבחנה שפונקציית החלוקה של כל אחת מהן היא $z$, פונקציית החלוקה הכוללת מתפרקת ל-$Z_N = z^N$ ול-$\ln Z_N = N\ln z$, כך ש-$U, S, F, C$ ו-$\sigma_E^2$ נעשים אקסטנסיביים.'
+  symbol: 'Z_N = z^N'
+  lesson: '12.1'
+
+- id: paramagnet
+  term: { en: paramagnet, he: פרמגנט }
+  definition:
+    en: A material carrying permanent, non-interacting atomic or nuclear magnetic moments $\mu$ that align partially with an external field $B$, giving $z = 2\cosh(\mu B/(\kB T))$ for spin-$1/2$ moments.
+    he: חומר הנושא מומנטים מגנטיים אטומיים או גרעיניים קבועים שאינם מקיימים אינטראקציה ביניהם, ומתיישרים חלקית עם שדה חיצוני $B$; עבור מומנטי ספין-$1/2$ מתקיים $z = 2\cosh(\mu B/(\kB T))$.
+  reject: ['פאראמגנט']
+  lesson: '12.1'
+
+- id: magnetization
+  term: { en: magnetization, he: מגנוט }
+  definition:
+    en: The net magnetic dipole moment along an applied field $B$; for an ideal spin-$1/2$ paramagnet of $N$ moments, $M = N\mu\tanh(\mu B/(\kB T))$.
+    he: המומנט הדיפולי המגנטי נטו בכיוון השדה החיצוני $B$; בפרמגנט ספין-$1/2$ אידיאלי בן $N$ מומנטים, $M = N\mu\tanh(\mu B/(\kB T))$.
+  symbol: 'M'
+  lesson: '12.1'
+
+- id: curie-law
+  term: { en: "Curie's law", he: חוק קירי }
+  definition:
+    en: The weak-field, high-temperature limit ($\mu B \ll \kB T$) of paramagnetic magnetization, $M \approx N\mu^2 B/(\kB T) \propto B/T$; breaks down as $\mu B/(\kB T)$ approaches unity.
+    he: גבול השדה החלש והטמפרטורה הגבוהה ($\mu B \ll \kB T$) של המגנוט הפרמגנטי, $M \approx N\mu^2 B/(\kB T) \propto B/T$; נשבר כאשר $\mu B/(\kB T)$ מתקרב ל-$1$.
+  symbol: 'M \approx N\mu^2 B/(\kB T)'
+  reject: ['חוק קורי']
+  lesson: '12.1'
+
+- id: magnetic-saturation
+  term: { en: magnetic saturation, he: רוויה מגנטית }
+  definition:
+    en: The strong-field, low-temperature limit ($\mu B \gg \kB T$) of a paramagnet in which $\tanh(\mu B/(\kB T)) \to 1$ and every moment aligns with the field ($M \to N\mu$).
+    he: גבול השדה החזק והטמפרטורה הנמוכה ($\mu B \gg \kB T$) של פרמגנט, שבו $\tanh(\mu B/(\kB T)) \to 1$ וכל המומנטים מיושרים עם השדה ($M \to N\mu$).
+  lesson: '12.1'
+
+- id: schottky-anomaly
+  term: { en: Schottky anomaly, he: אנומליית שוטקי }
+  definition:
+    en: The broad single peak in the heat capacity of a two-level system (or ideal paramagnet), peaking near $\kB T \approx 0.42\,\Delta$ at $C \approx 0.44\,\kB$ per subsystem and vanishing at both cold and hot limits.
+    he: השיא הרחב היחיד בקיבול החום של מערכת דו-רמתית (או פרמגנט אידיאלי), המופיע סביב $\kB T \approx 0.42\,\Delta$ בגובה $C \approx 0.44\,\kB$ לתת-מערכת, כאשר קיבול החום מתאפס הן בגבול הקר והן בגבול החם.
+  lesson: '12.1'
+
+- id: negative-temperature
+  term: { en: negative temperature, he: טמפרטורה שלילית }
+  definition:
+    en: A state of an energy-bounded system where adding energy reduces multiplicity ($\partial S/\partial U < 0$, $\beta < 0$); hotter than $T = \pm\infty$, spontaneously giving heat to every body at positive temperature.
+    he: מצב של מערכת החסומה באנרגיה מלמעלה שבו הוספת אנרגיה מקטינה את ריבוי המצבים ($\partial S/\partial U < 0$, $\beta < 0$); חם יותר מ-$T = \pm\infty$, ומוסר חום באופן ספונטני לכל גוף בטמפרטורה חיובית.
+  symbol: 'T < 0 \;(\beta < 0)'
+  lesson: '12.1'
+
+- id: population-inversion
+  term: { en: population inversion, he: היפוך אוכלוסיות }
+  definition:
+    en: A state with more subsystems in a higher-energy level than in a lower-energy level; impossible in canonical equilibrium with any positive-$T$ bath, corresponding to negative temperature in an isolated bounded-spectrum subsystem.
+    he: מצב שבו יותר תת-מערכות מאכלסות רמת אנרגיה גבוהה מאשר רמה נמוכה; בלתי אפשרי בשיווי משקל קנוני עם אמבט בטמפרטורה חיובית, ומתאים לטמפרטורה שלילית בתת-מערכת מבודדת בעלת ספקטרום חסום.
+  lesson: '12.1'
+
+- id: zero-point-energy
+  term: { en: zero-point energy, he: אנרגיית נקודת האפס }
+  definition:
+    en: The lowest quantum energy level of a harmonic oscillator, $\tfrac{1}{2}\hbar\omega$, retained even as $T \to 0$; it shifts $U$ and $F$ by a constant while leaving $S$ and $C$ untouched.
+    he: רמת האנרגיה הקוונטית הנמוכה ביותר של מתנד הרמוני, $\tfrac{1}{2}\hbar\omega$, הנשמרת גם כאשר $T \to 0$; היא מזיזה את $U$ ואת $F$ בקבוע ואינה משנה את $S$ ואת $C$.
+  symbol: '\tfrac{1}{2}\hbar\omega'
+  lesson: '12.1'
+
+- id: freeze-out
+  term: { en: freeze-out, he: קפיאה }
+  definition:
+    en: The exponential collapse of a discrete degree of freedom's heat capacity when $\kB T$ drops well below its level spacing $\hbar\omega$, locking the subsystem into its ground state because the bath rarely supplies a full quantum.
+    he: הקריסה המעריכית של קיבול החום של דרגת חופש בדידה כאשר $\kB T$ יורדת הרבה מתחת למרווח הרמות $\hbar\omega$, הנועלת את תת-המערכת במצב היסוד שלה משום שהאמבט כמעט אינו מספק קוונט שלם.
+  lesson: '12.1'
+
+- id: dulong-petit-law
+  term: { en: Dulong–Petit law, he: חוק דולונג–פטי }
+  definition:
+    en: The classical equipartition heat capacity $C_V = 3N\kB$ of a solid of $N$ atoms ($3N$ vibrational modes at $\kB$ each); accurate when $\kB T \gg \hbar\omega$ and failing when modes freeze out at low temperature.
+    he: קיבול החום הקלאסי לפי חלוקה שווה, $C_V = 3N\kB$, של מוצק בן $N$ אטומים ($3N$ אופני תנודה שכל אחד תורם $\kB$); מדויק כאשר $\kB T \gg \hbar\omega$ ונכשל כאשר אופני התנודה עוברים קפיאה בטמפרטורה נמוכה.
+  symbol: 'C_V = 3N\kB'
+  lesson: '12.1'
+
+- id: thermal-wavelength
+  term: { en: thermal wavelength, he: אורך גל תרמי }
+  definition:
+    en: The de Broglie wavelength $\lambda = h/\sqrt{2\pi m\kB T}$ of a particle of mass $m$ at temperature $T$; sets the single-particle translational partition function $z = V/\lambda^3$ and marks where classical statistics gives way to quantum statistics.
+    he: אורך גל דה-ברולי $\lambda = h/\sqrt{2\pi m\kB T}$ של חלקיק בעל מסה $m$ בטמפרטורה $T$; קובע את פונקציית החלוקה של תנועת ההעתקה של חלקיק יחיד $z = V/\lambda^3$ ומסמן היכן הסטטיסטיקה הקלאסית מפנה את מקומה לסטטיסטיקה הקוונטית.
+  symbol: '\lambda = h/\sqrt{2\pi m\kB T}'
+  lesson: '12.1'
+
+- id: gibbs-factor
+  term: { en: Gibbs factor, he: גורם גיבס }
+  definition:
+    en: The factor $1/N!$ in the ideal-gas partition function $Z_N = z^N/N!$ that removes the $N!$ overcounting of permutations of identical particles and restores extensive Sackur–Tetrode entropy.
+    he: הגורם $1/N!$ בפונקציית החלוקה של הגז האידיאלי $Z_N = z^N/N!$, המסלק את הספירה היתרה פי $N!$ של תמורות בין חלקיקים זהים ומשיב לאנטרופיית סאקור–טטרודה את האקסטנסיביות שלה.
+  symbol: '1/N!'
+  lesson: '12.1'

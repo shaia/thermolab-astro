@@ -1,0 +1,105 @@
+# Misconceptions confronted by lesson 12.1 (includes ThermoLab registry IDs
+# MC-negative-t-colder, MC-dulong-petit-always, MC-free-energy-formula-definition).
+- id: MC-negative-t-colder
+  title:
+    en: Negative temperature means colder than absolute zero
+    he: טמפרטורה שלילית פירושה קר יותר מן האפס המוחלט
+  belief:
+    en: Because $-1\,\mathrm{K}$ is a smaller number than $0\,\mathrm{K}$, a body at negative temperature must be colder than absolute zero and absorb heat from warmer bodies.
+    he: משום ש-$-1\,\mathrm{K}$ הוא מספר קטן מ-$0\,\mathrm{K}$, גוף בטמפרטורה שלילית חייב להיות קר יותר מן האפס המוחלט ולבלוע חום מגופים חמים יותר.
+  truth:
+    en: Hotness is ordered by $-\beta = -(1/\kB)\,\partial S/\partial U$, not $T$. Past the peak of a bounded-spectrum entropy dome $\partial S/\partial U < 0$, so $\beta_1 < 0 < \beta_2$ makes heat flow *out* of the negative-$T$ system into *every* positive-$T$ body — negative temperature is hotter than $T = \pm\infty$.
+    he: מידת החום מסודרת לפי $-\beta = -(1/\kB)\,\partial S/\partial U$, ולא לפי $T$. מעבר לפסגת כיפת האנטרופיה של מערכת בעלת ספקטרום חסום מתקיים $\partial S/\partial U < 0$, ולכן $\beta_1 < 0 < \beta_2$ גורם לחום לזרום *מתוך* המערכת בעלת $T < 0$ אל *כל* גוף בטמפרטורה חיובית — טמפרטורה שלילית חמה יותר מ-$T = \pm\infty$.
+  remedy:
+    lesson: '12.1'
+    anchor: negative-temperature
+    label:
+      en: Why negative temperature is hotter than infinity
+      he: מדוע טמפרטורה שלילית חמה יותר מאינסוף
+
+- id: MC-dulong-petit-always
+  title:
+    en: Every solid has heat capacity 3Nk_B at every temperature
+    he: לכל מוצק קיבול חום ⁦3Nk_B⁩ בכל טמפרטורה
+  belief:
+    en: Equipartition gives $\kB T$ to every vibrational mode at all temperatures, so a solid's heat capacity stays flat at $3N\kB$ all the way down to $0\,\mathrm{K}$.
+    he: משפט חלוקת האנרגיה השווה מקצה $\kB T$ לכל אופן תנודה בכל טמפרטורה, ולכן קיבול החום של מוצק נשאר קבוע על $3N\kB$ עד $0\,\mathrm{K}$.
+  truth:
+    en: Equipartition is only the high-temperature limit ($\kB T \gg \hbar\omega$) of the quantum harmonic oscillator's partition function. When $\kB T \ll \hbar\omega$, the bath can rarely supply a full quantum $\hbar\omega$, so the mode freezes into its ground state and $C_V \approx \kB(\hbar\omega/\kB T)^2 e^{-\hbar\omega/(\kB T)} \to 0$ exponentially.
+    he: חלוקת האנרגיה השווה היא רק גבול הטמפרטורה הגבוהה ($\kB T \gg \hbar\omega$) של פונקציית החלוקה של המתנד ההרמוני הקוונטי. כאשר $\kB T \ll \hbar\omega$, האמבט כמעט אינו מסוגל לספק קוונט שלם $\hbar\omega$, ולכן האופן קופא במצב היסוד ו-$C_V \approx \kB(\hbar\omega/\kB T)^2 e^{-\hbar\omega/(\kB T)} \to 0$ מעריכית.
+  remedy:
+    lesson: '12.1'
+    anchor: freeze-out
+    label:
+      en: Harmonic oscillator equipartition and freeze-out
+      he: חלוקה שווה וקפיאה במתנד ההרמוני
+
+- id: MC-free-energy-formula-definition
+  title:
+    en: F = −k_B T ln Z is the definition of the free energy
+    he: ⁦F = −k_B T ln Z⁩ היא ההגדרה של האנרגיה החופשית
+  belief:
+    en: Helmholtz free energy is simply defined by the formula $F \equiv -\kB T\ln Z$, with nothing left to check.
+    he: האנרגיה החופשית של הלמהולץ פשוט מוגדרת על ידי הנוסחה $F \equiv -\kB T\ln Z$, בלי שנותר דבר לבדוק.
+  truth:
+    en: >-
+      Helmholtz free energy was already defined macroscopically as the Legendre transform $F = U - TS$. Showing that $F_Z = -\kB T\ln Z$ equals that thermodynamic $F$ is a **theorem** requiring two checks: its implied entropy $S_Z = -\partial F_Z/\partial T = \kB(\ln Z + \beta U)$ obeys Clausius ($\mathrm{d}S_Z = \dbar Q/T$) and equals the Gibbs counting entropy $-\kB\sum_s P_s\ln P_s$.
+    he: >-
+      האנרגיה החופשית של הלמהולץ כבר הוגדרה מאקרוסקופית כהתמרת לז'נדר $F = U - TS$. ההוכחה ש-$F_Z = -\kB T\ln Z$ שווה ל-$F$ התרמודינמית היא **משפט** הדורש שתי בדיקות: האנטרופיה הנובעת ממנה $S_Z = -\partial F_Z/\partial T = \kB(\ln Z + \beta U)$ מקיימת את יחס קלאוזיוס ($\mathrm{d}S_Z = \dbar Q/T$) ושווה לאנטרופיית הספירה של גיבס $-\kB\sum_s P_s\ln P_s$.
+  remedy:
+    lesson: '12.1'
+    anchor: free-energy-theorem
+    label:
+      en: Why F = −k_B T ln Z is a theorem, not a definition
+      he: מדוע ⁦F = −k_B T ln Z⁩ הוא משפט ולא הגדרה
+
+- id: MC-z-just-normalization
+  title:
+    en: Z is merely a normalization constant with no physics of its own
+    he: ⁦Z⁩ היא רק קבוע נרמול ללא פיזיקה משל עצמה
+  belief:
+    en: The partition function $Z$ just makes probabilities sum to $1$; to get energy, entropy, or heat capacity you still have to list every level probability $P_s$.
+    he: פונקציית החלוקה $Z$ רק גורמת להסתברויות להסתכם ל-$1$; כדי לקבל אנרגיה, אנטרופיה או קיבול חום חייבים להמשיך ולמנות כל הסתברות רמה $P_s$.
+  truth:
+    en: Because $Z(\beta) = \sum_s e^{-\beta E_s}$ is a **function** of $\beta$, differentiating $\ln Z$ brings down energies weighted by $e^{-\beta E_s}/Z = P_s$. Thus $\ln Z(\beta)$ is the generating function of every cumulant of energy ($U = -\partial\ln Z/\partial\beta$, $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2 = \kB T^2 C_V$) as well as $F = -\kB T\ln Z$ and $S = \kB(\ln Z + \beta U)$.
+    he: משום ש-$Z(\beta) = \sum_s e^{-\beta E_s}$ היא **פונקציה** של $\beta$, גזירת $\ln Z$ מורידה אנרגיות משוקללות לפי $e^{-\beta E_s}/Z = P_s$. לכן $\ln Z(\beta)$ היא הפונקציה היוצרת של כל קומולנט של האנרגיה ($U = -\partial\ln Z/\partial\beta$, $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2 = \kB T^2 C_V$) וכן של $F = -\kB T\ln Z$ ושל $S = \kB(\ln Z + \beta U)$.
+  remedy:
+    lesson: '12.1'
+    anchor: generating-function
+    label:
+      en: How derivatives of ln Z generate U, C_V, F, and S
+      he: כיצד נגזרות של ⁦ln Z⁩ יוצרות את ⁦U, C_V, F, S⁩
+
+- id: MC-smaller-step-always-better
+  title:
+    en: Shrinking the finite-difference step always improves accuracy
+    he: הקטנת צעד ההפרשים הסופיים משפרת תמיד את הדיוק
+  belief:
+    en: Because central differences have $O(h^2)$ truncation error, making the step $h$ ever smaller (like $10^{-8}\beta$) always produces more accurate derivatives $U$ and $C_V$.
+    he: משום שלהפרשים מרכזיים יש שגיאת קטיעה מסדר $O(h^2)$, הקטנה מתמדת של הצעד $h$ (למשל ל-$10^{-8}\beta$) נותנת תמיד נגזרות $U$ ו-$C_V$ מדויקות יותר.
+  truth:
+    en: Floating-point cancellation grows as $\epsilon/h$ for a first difference and $\epsilon/h^2$ for a second difference. Below the roundoff-optimal step ($h \sim \epsilon^{1/3}\beta$ for $U$, $h \sim \epsilon^{1/4}\beta$ for $C$), shrinking $h$ makes the error explode — reaching $400\%$ in $C$ at $h = 10^{-8}\beta$.
+    he: ביטול הדדי בנקודה צפה גדל כמו $\epsilon/h$ בהפרש ראשון וכמו $\epsilon/h^2$ בהפרש שני. מתחת לצעד המיטבי ($h \sim \epsilon^{1/3}\beta$ עבור $U$, $h \sim \epsilon^{1/4}\beta$ עבור $C$), הקטנת $h$ גורמת לשגיאה להתפוצץ — עד $400\%$ ב-$C$ ב-$h = 10^{-8}\beta$.
+  remedy:
+    lesson: '12.1'
+    anchor: step-tradeoff
+    label:
+      en: The truncation–roundoff trade-off in differentiating ln Z
+      he: האיזון בין שגיאת קטיעה לשגיאת עיגול בגזירת ⁦ln Z⁩
+
+- id: MC-curie-always-valid
+  title:
+    en: Paramagnetic magnetization always follows Curie's law M ∝ B/T
+    he: המגנוט הפרמגנטי מציית תמיד לחוק קירי ⁦M ∝ B/T⁩
+  belief:
+    en: Halving a paramagnet's temperature or doubling the magnetic field always doubles its magnetization, even at very low temperatures or strong fields.
+    he: חציית הטמפרטורה של פרמגנט או הכפלת השדה המגנטי מכפילות תמיד את המגנוט שלו, גם בטמפרטורות נמוכות מאוד או בשדות חזקים.
+  truth:
+    en: Curie's law $M \approx N\mu^2 B/(\kB T)$ is only the linear small-$x$ approximation to $M = N\mu\tanh(\mu B/(\kB T))$. Once $\mu B \gtrsim \kB T$ (for example, $1\,\mathrm{T}$ at $1\,\mathrm{K}$ where Curie overshoots by $15\%$), the magnetization bends over and saturates at $M \to N\mu$ when every moment is aligned.
+    he: חוק קירי $M \approx N\mu^2 B/(\kB T)$ הוא רק הקירוב הליניארי ל-$x$ קטן של $M = N\mu\tanh(\mu B/(\kB T))$. כאשר $\mu B \gtrsim \kB T$ (למשל $1\,\mathrm{T}$ ב-$1\,\mathrm{K}$, שם חוק קירי מעריך ביתר ב-$15\%$), עקומת המגנוט מתעגלת ומגיעה לרוויה ב-$M \to N\mu$ כשכל המומנטים מיושרים.
+  remedy:
+    lesson: '12.1'
+    anchor: paramagnet
+    label:
+      en: Curie's law versus saturation in a paramagnet
+      he: חוק קירי מול רוויה בפרמגנט
