@@ -1,0 +1,121 @@
+# Misconceptions lesson 6.1 is built to catch. MC-adiabatic-is-pv-gamma and MC-free-expansion-cools
+# are ThermoLab's register entries for module 06 (assessment/misconceptions.yml). MC-cp-equals-cv,
+# MC-slam-cheaper and MC-slow-is-reversible address the other three core errors targeted by module 06's
+# predictions, quiz and transfer definitions.
+- id: MC-adiabatic-is-pv-gamma
+  title:
+    en: Every adiabatic process obeys P V^γ = constant
+    he: כל תהליך אדיאבטי מקיים ש-⁦P V^γ⁩ קבוע
+  belief:
+    en: Because the adiabatic condition is Q = 0, any thermally insulated process of an ideal gas obeys P V^γ = constant and T V^(γ − 1) = constant.
+    he: מכיוון שהתנאי האדיאבטי הוא ⁦Q = 0⁩, כל תהליך מבודד תרמית של גז אידיאלי מקיים ש-⁦P V^γ⁩ קבוע וש-⁦T V^(γ − 1)⁩ קבוע.
+  truth:
+    en: >-
+      Deriving P V^γ = constant requires three independent assumptions: adiabatic (δQ = 0), quasistatic (P_ext = P at
+      every instant), and an ideal gas with constant f. Drop the quasistatic condition — as in a free expansion or an
+      expansion against a fixed load — and the gas has no single internal pressure P during the process, so the law
+      fails even though Q = 0 identically.
+    he: >-
+      גזירת הקשר ש-⁦P V^γ⁩ קבוע נשענת על שלוש הנחות בלתי תלויות: אדיאבטי (⁦δQ = 0⁩), כמו-סטטי (⁦P_ext = P⁩ בכל רגע),
+      וגז אידיאלי עם ⁦f⁩ קבוע. אם מוותרים על הכמו-סטטיות — כמו בהתפשטות חופשית או בהתפשטות מול עומס קבוע — לגז אין
+      לחץ פנימי יחיד ⁦P⁩ במהלך התהליך, והחוק נכשל אף ש-⁦Q = 0⁩ זהותית.
+  remedy:
+    lesson: '6.1'
+    anchor: adiabat-assumptions
+    label:
+      en: The three assumptions behind P V^γ = constant
+      he: שלוש ההנחות שמאחורי הקשר ⁦P V^γ⁩ קבוע
+
+- id: MC-free-expansion-cools
+  title:
+    en: Free expansion cools an ideal gas
+    he: התפשטות חופשית מקררת גז אידיאלי
+  belief:
+    en: Expanding gases always cool, so an ideal gas expanding into a vacuum inside an insulated box must drop in temperature.
+    he: גזים מתפשטים תמיד מתקררים, ולכן גז אידיאלי שמתפשט לריק בתוך קופסה מבודדת חייב לרדת בטמפרטורה.
+  truth:
+    en: >-
+      Adiabatic expansion cools a gas only when the gas pays for work against an external load. Into a vacuum,
+      P_ext = 0 so W_on = 0; with insulation, Q = 0; by the first law, ΔU = 0. Because an ideal gas's internal energy
+      depends on temperature alone, ΔT = 0 exactly — no velocity changes when a partition is pulled away.
+    he: >-
+      התפשטות אדיאבטית מקררת גז רק כשהוא משלם באנרגיה על עבודה מול עומס חיצוני. אל תוך ריק מתקיים ⁦P_ext = 0⁩ ולכן
+      ⁦W_on = 0⁩; עם בידוד ⁦Q = 0⁩; ומהחוק הראשון ⁦ΔU = 0⁩. מכיוון שהאנרגיה הפנימית של גז אידיאלי תלויה בטמפרטורה
+      בלבד, מתקיים ⁦ΔT = 0⁩ במדויק — שום מהירות של חלקיק אינה משתנה כשמושכים מחיצה.
+  remedy:
+    lesson: '6.1'
+    anchor: free-exp-route
+    label:
+      en: Why free expansion leaves T unchanged
+      he: מדוע התפשטות חופשית משאירה את ⁦T⁩ ללא שינוי
+
+- id: MC-cp-equals-cv
+  title:
+    en: Heating by 1 K takes the same heat at fixed V and fixed P
+    he: חימום ב-⁦1 K⁩ דורש אותו חום בנפח קבוע ובלחץ קבוע
+  belief:
+    en: The heat needed to raise a gas's temperature by 1 K depends only on the gas, not on whether its volume or its pressure is held fixed.
+    he: החום הדרוש להעלאת הטמפרטורה של גז ב-⁦1 K⁩ תלוי רק בגז, לא בשאלה אם הנפח או הלחץ מוחזקים קבועים.
+  truth:
+    en: >-
+      At constant volume no work is done, so every joule of heat raises the internal energy: C_V = (f/2)Nk_B. At
+      constant pressure the heated gas also expands and pushes its boundary outward, doing work N k_B per kelvin on the
+      surroundings. That extra work must be supplied as heat, giving Mayer's relation C_P = C_V + Nk_B > C_V.
+    he: >-
+      בנפח קבוע לא נעשית עבודה, ולכן כל ג'אול של חום מעלה את האנרגיה הפנימית: ⁦C_V = (f/2)Nk_B⁩. בלחץ קבוע הגז
+      המתחמם גם מתפשט ודוחף את הגבול החוצה, ובכך מבצע עבודה של ⁦Nk_B⁩ לכל קלווין על הסביבה. את העבודה הנוספת הזו
+      חייבים לספק כחום, ומכאן יחס מאייר ⁦C_P = C_V + Nk_B > C_V⁩.
+  remedy:
+    lesson: '6.1'
+    anchor: heat-capacities
+    label:
+      en: Why C_P exceeds C_V by Nk_B
+      he: מדוע ⁦C_P⁩ גדול מ-⁦C_V⁩ בדיוק ב-⁦Nk_B⁩
+
+- id: MC-slam-cheaper
+  title:
+    en: Slamming a piston takes less work than compressing slowly
+    he: טריקת בוכנה דורשת פחות עבודה מדחיסה איטית
+  belief:
+    en: Compressing an insulated gas suddenly by dropping a heavy weight onto the piston requires less work (or the same work) than compressing it slowly to the same volume.
+    he: דחיסה פתאומית של גז מבודד על ידי הטלת משקולת כבדה על הבוכנה דורשת פחות עבודה (או אותה עבודה) מדחיסה איטית לאותו נפח.
+  truth:
+    en: >-
+      To compress an insulated monatomic ideal gas (f = 3) starting at 300 K to half its volume in one step requires
+      P_ext = 6 P_1 and work W_on = +3.000 P_1 V_1, leaving the gas at 900 K — 3.40 times the work and 424 K hotter than
+      compressing slowly along the adiabat (+0.881 P_1 V_1, 476 K). Irreversibility always costs extra work on
+      compression and loses work on expansion.
+    he: >-
+      דחיסה מבודדת של גז אידיאלי חד-אטומי (⁦f = 3⁩) המתחיל ב-⁦300 K⁩ לחצי הנפח בצעד אחד דורשת ⁦P_ext = 6 P_1⁩ ועבודה
+      ⁦W_on = +3.000 P_1 V_1⁩, ומשאירה את הגז ב-⁦900 K⁩ — פי ⁦3.40⁩ יותר עבודה וחם יותר ב-⁦424 K⁩ מדחיסה איטית לאורך
+      האדיאבטה (⁦+0.881 P_1 V_1⁩, ⁦476 K⁩). אי-הפיכות תמיד עולה בעבודה נוספת בדחיסה ומבזבזת עבודה בהתפשטות.
+  remedy:
+    lesson: '6.1'
+    anchor: compress-compare
+    label:
+      en: Compare slow and sudden adiabatic compression
+      he: השוו דחיסה אדיאבטית איטית ופתאומית
+
+- id: MC-slow-is-reversible
+  title:
+    en: Slow automatically means reversible
+    he: איטי פירושו אוטומטית הפיך
+  belief:
+    en: Carrying out a thermodynamic process slowly enough guarantees that it is reversible.
+    he: ביצוע תהליך תרמודינמי לאט מספיק מבטיח שהוא הפיך.
+  truth:
+    en: >-
+      Slow (compared with the gas's relaxation time) makes a process quasistatic, meaning the system stays near
+      equilibrium. Reversibility is strictly stronger: undoing the process must restore both the system and its
+      surroundings without leaving any trace. A slow piston with friction or slow heat flow across a finite temperature
+      difference is quasistatic yet still irreversible.
+    he: >-
+      איטי (ביחס לזמן הרלקסציה של הגז) הופך תהליך לכמו-סטטי, כלומר המערכת נשארת קרוב לשיווי משקל. הפיכות חזקה יותר
+      ממש: היפוך התהליך חייב להחזיר גם את המערכת וגם את סביבתה בלי להשאיר שום עקבות. בוכנה איטית עם חיכוך או זרימת
+      חום איטית על פני הפרש טמפרטורות סופי הן כמו-סטטיות ובכל זאת בלתי הפיכות.
+  remedy:
+    lesson: '6.1'
+    anchor: quasistatic-vs-reversible
+    label:
+      en: Quasistatic, reversible, and slow
+      he: כמו-סטטי, הפיך ואיטי

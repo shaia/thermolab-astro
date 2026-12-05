@@ -1,0 +1,7 @@
+---
+/** The named process families & polytrope figure for lesson 6.1 MDX: <Spread figure={ProcessFamilies} figureProps={{ family: 'isothermal', tasks: ['compare-families'] }}>. */
+import ProcessFamilies, { type ProcessFamiliesProps } from './ProcessFamilies';
+type Props = ProcessFamiliesProps;
+---
+
+<ProcessFamilies client:visible {...Astro.props} />
