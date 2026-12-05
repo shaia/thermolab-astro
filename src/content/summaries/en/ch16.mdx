@@ -1,0 +1,64 @@
+---
+lang: en
+chapter: 16
+title: 'Module 16 on one page: Thermal radiation and solids'
+---
+
+## The big idea
+
+Two classical catastrophes — infinite electromagnetic energy inside a warm oven and a crystal heat capacity that refuses to vanish at low temperature — spring from the exact same assumption: that every harmonic mode takes $\kB T$ of thermal energy no matter how high its frequency. Restricting each mode of frequency $\nu$ to whole multiples of the Planck quantum $h\nu$ kills both at once. Cheap modes ($h\nu \ll \kB T$) recover classical equipartition $\kB T$; expensive modes ($h\nu \gg \kB T$) freeze out exponentially because a cold bath cannot pay $h\nu$ in one packet — never because motion stops. In a cavity, multiplying the mode density $g(\nu) \propto \nu^2$ by the quantized mode energy produces Planck's law, Wien's two *distinct* spectral peaks (shifted apart by the Jacobian $c/\lambda^2$), the Stefan–Boltzmann $T^4$ law, and a non-conserved photon gas ($P = u/3$, $s = \tfrac43 aT^3$, $n \propto T^3$, $\mu = 0$) whose Planck shape matches the $2.725\,\mathrm{K}$ cosmic microwave background to parts in $10^5$. In a crystal, the same freeze-out rule rescues Dulong–Petit: Einstein's single-frequency model works when hot but plunges exponentially too fast when cold, whereas Debye's acoustic phonon spectrum ($3N$ sound modes up to $\theta_D$) yields the measured low-temperature $T^3$ law.
+
+## What to remember
+
+<Formula tex="\langle E \rangle = \frac{h\nu}{e^{h\nu/(\kB T)} - 1} \qquad \langle n \rangle = \frac{1}{e^{h\nu/(\kB T)} - 1} \qquad g(\nu)\,\mathrm{d}\nu = \frac{8\pi V}{c^3}\,\nu^2\,\mathrm{d}\nu" label="Mean energy and occupation of one quantized harmonic mode, and electromagnetic standing-wave mode density in a cavity" />
+
+<Formula tex="u_\nu(\nu, T) = \frac{8\pi h}{c^3}\,\frac{\nu^3}{e^{h\nu/(\kB T)} - 1} \qquad u_\lambda(\lambda, T) = u_\nu\,\frac{c}{\lambda^2} = \frac{8\pi h c}{\lambda^5}\,\frac{1}{e^{hc/(\lambda\kB T)} - 1}" label="Planck's law in frequency and wavelength, linked by the Jacobian |dν/dλ| = c/λ²" />
+
+<Formula tex="\nu_{\max} = 2.821\,\frac{\kB T}{h} \qquad \lambda_{\max} T = 2.898 \times 10^{-3}\,\mathrm{m\cdot K} \qquad \frac{\nu_{\max}\lambda_{\max}}{c} = 0.568" label="Wien's displacement law twice: the two peaks never fall on the same photon" />
+
+<Formula tex="u = aT^4 \qquad j = \sigma T^4 \qquad P = \frac{u}{3} \qquad s = \frac{4}{3}aT^3 \qquad n \propto T^3 \qquad \mu = 0" label="Stefan–Boltzmann law (a = 7.566 × 10⁻¹⁶ J/(m³·K⁴), σ = 5.670 × 10⁻⁸ W/(m²·K⁴)) and photon-gas thermodynamics" />
+
+<Formula tex="C_V^{\mathrm{E}}(T) = 3N\kB\,\frac{x^2 e^x}{\left(e^x - 1\right)^2} \qquad \left(x = \frac{\theta_E}{T},\quad \theta_E = \frac{\hbar\omega_E}{\kB}\right)" label="Einstein heat capacity: approaches Dulong–Petit 3Nk_B as 1 − x²/12 when hot, vanishes as x²e^(−x) when cold" />
+
+<Formula tex="C_V^{\mathrm{D}}(T) = 9N\kB\left(\frac{T}{\theta_D}\right)^3 \int_0^{\theta_D/T} \frac{x^4 e^x}{\left(e^x - 1\right)^2}\,\mathrm{d}x \;\xrightarrow{\,T \ll \theta_D\,}\; \frac{12\pi^4}{5}N\kB\left(\frac{T}{\theta_D}\right)^3" label="Debye heat capacity and the low-temperature T³ law (molar prefactor (12π⁴/5)R = 1944 J/(mol·K))" />
+
+- **One mode, two limits.** When $h\nu \ll \kB T$, $\langle E\rangle \to \kB T$ (classical equipartition); when $h\nu \gg \kB T$, $\langle E\rangle \approx h\nu\,e^{-h\nu/(\kB T)}$ (exponential freeze-out). Zero-point energy $\tfrac12 h\nu$ stays present at $T = 0$ and drops out of $C$ and spectra. See <LessonLink id="16.1" anchor="one-mode-quantum">one quantized mode</LessonLink>.
+- **Why classical radiation diverges.** Cavity modes grow as $g(\nu) \propto \nu^2$ with no upper cutoff; handing each $\kB T$ gives Rayleigh–Jeans $u_\nu^{\mathrm{RJ}} = (8\pi\nu^2/c^3)\kB T$, accurate at low $\nu$ and diverging to $\infty$ when integrated. See <LessonLink id="16.1" anchor="cavity-modes">counting standing waves</LessonLink>.
+- **Spectral densities are densities.** Only band energies $u_\nu\,|\mathrm{d}\nu| = u_\lambda\,|\mathrm{d}\lambda|$ are invariant. For the $5772\,\mathrm{K}$ Sun, $u_\lambda$ peaks at $502\,\mathrm{nm}$ (green) while $u_\nu$ peaks at $339\,\mathrm{THz}$ ($\lambda = 883\,\mathrm{nm}$, near infrared). Plotting $\nu u_\nu = \lambda u_\lambda$ peaks between them at $x = 3.921$ ($636\,\mathrm{nm}$). See <LessonLink id="16.1" anchor="dual-peaks">dual peaks</LessonLink> and <LessonLink id="16.1" anchor="ex-16-1-1">the Sun's two peaks</LessonLink>.
+- **Temperature reshapes the spectrum.** Doubling $T$ shifts $\nu_{\max} \to 2\nu_{\max}$ ($\lambda_{\max} \to \lambda_{\max}/2$), unlocks high-frequency modes, multiplies photon count by $8$, and multiplies total power by $16$. Sunlight ($5772\,\mathrm{K}$) puts $43.8\%$ in the visible band; tungsten ($2800\,\mathrm{K}$) puts $8.2\%$. See <LessonLink id="16.1" anchor="stefan-boltzmann">Stefan–Boltzmann</LessonLink> and <LessonLink id="16.1" anchor="ex-16-1-2">an oven, doubled</LessonLink>.
+- **Photon gas and the CMB.** Because cavity walls create and absorb photons freely, $N$ adjusts to minimize $F(T, V, N)$, forcing $\mu = (\partial F/\partial N)_{T,V} = 0$ (confirmed by Euler's relation $u = Ts - P$). Mean photon energy is $2.701\,\kB T$, adiabatic expansion obeys $VT^3 = \mathrm{const}$, and COBE/FIRAS fits $T = 2.725\,\mathrm{K}$ ($411\,\mathrm{cm}^{-3}$) with $\chi^2/\mathrm{dof} = 1.074$. See <LessonLink id="16.1" anchor="photon-gas-section">photon gas and the CMB</LessonLink> and <LessonLink id="16.1" anchor="ex-16-1-3">photons in a room and space</LessonLink>.
+- **Einstein versus Debye on real solids.** Einstein quantifies lesson 1.1's constant-$C$ approximation ($0.921$ at $\theta_E$, $0.724$ at $\theta_E/2$) but collapses exponentially too fast below $\theta_E/5$. Debye's acoustic phonon spectrum matches NIST silver ($4$–$100\,\mathrm{K}$) to $6.4\%$ RMS ($\theta_D = 218.4\,\mathrm{K}$) against Einstein's $55.3\%$ ($\theta_E = 122.7\,\mathrm{K}$). See <LessonLink id="16.1" anchor="einstein-section">Einstein solid</LessonLink>, <LessonLink id="16.1" anchor="debye-section">Debye's repair</LessonLink>, and <LessonLink id="16.1" anchor="ex-16-1-4">quantifying lesson 1.1</LessonLink>.
+- **Beyond Debye in real metals and crystals.** Metals add linear conduction-electron heat capacity $\gamma T$ ($20\%$ of silver at $4\,\mathrm{K}$, dominant below $2\,\mathrm{K}$); real phonon dispersions cause a $\sim 7\%$ drift in $\theta_D(T)$; $C_P - C_V$ and anharmonicity lift soft metals above $3R$ near room temperature, while stiff diamond ($\theta_D \approx 2230\,\mathrm{K}$) stays at $25\%$ of $3R$. See <LessonLink id="16.1" anchor="silver-electrons">silver electrons</LessonLink>, <LessonLink id="16.1" anchor="diamond-vs-lead">diamond vs lead</LessonLink>, and <LessonLink id="16.1" anchor="ex-16-1-5">silver at 4 K</LessonLink>.
+
+## Common mistakes
+
+- **Computing $\nu_{\max}$ from $c/\lambda_{\max}$.** Dividing $c$ by $502\,\mathrm{nm}$ gives $597\,\mathrm{THz}$, *not* the peak of $u_\nu$ ($339\,\mathrm{THz}$). Always specify which spectral density ($u_\nu$ or $u_\lambda$) is maximized, and remember $\nu_{\max}\lambda_{\max}/c = 0.568$. See <LessonLink id="16.1" anchor="dual-peaks">dual peaks</LessonLink>.
+- **Treating a hotter blackbody as a taller copy of the cold spectrum.** Only the far low-frequency Rayleigh–Jeans tail doubles when $T$ doubles; total power jumps by $2^4 = 16$ because the peak moves and high-frequency modes unfreeze. See <LessonLink id="16.1" anchor="stefan-boltzmann">Stefan–Boltzmann</LessonLink>.
+- **Saying a cold solid has $C \to 0$ because its atoms stop moving.** Atoms retain zero-point motion $\tfrac12\hbar\omega$ even at $T = 0$. Freeze-out means quanta are too expensive for a cold bath to buy, not that atoms sit still. See <LessonLink id="16.1" anchor="one-mode-quantum">freeze-out is price, not stillness</LessonLink>.
+- **Explaining $\mu = 0$ by saying photons are massless.** Masslessness gives $E = pc$ (and hence $P = u/3$), *not* $\mu = 0$. Zero chemical potential comes strictly from non-conservation of photon number at the walls. See <LessonLink id="16.1" anchor="photon-gas-section">why $\mu = 0$</LessonLink>.
+- **Assuming photon count is fixed when heating a closed cavity.** Walls emit photons as temperature rises: $n \propto T^3$, so doubling $T$ multiplies photon number by $8$ (and mean photon energy by $2$, giving $u \propto T^4$). See <LessonLink id="16.1" anchor="photon-gas-section">photon number density</LessonLink>.
+- **Assuming lowering $\theta_E$ lets Einstein fit cold crystals.** A linear plot hides the failure; on a log–log plot, Einstein's exponential $x^2 e^{-x}$ plunges off the bottom while real lattices follow Debye's slope-$3$ power law. See <LessonLink id="16.1" anchor="debye-section">Debye versus Einstein</LessonLink>.
+- **Forgetting conduction electrons in metals below $10\,\mathrm{K}$.** In silver at $4\,\mathrm{K}$, $\gamma T$ is already $20\%$ of the total heat capacity, and below $2\,\mathrm{K}$ it dominates $T^3$. Always separate $C/T = \gamma + \beta T^2$ before extracting $\theta_D$. See <LessonLink id="16.1" anchor="silver-electrons">NIST silver</LessonLink>.
+- **Confusing $P = u/3$ (photons) with $P = 2u/3$ (nonrelativistic ideal gas).** Both come from $P = \tfrac13 n\langle pv\rangle$, differing by $2$ because $pv = E$ for photons whereas $pv = 2E_{\mathrm{kin}}$ for massive slow particles.
+
+## How to solve
+
+1. **Identify the system and the variable.** Is it blackbody radiation (unbounded modes, $T^4$ total energy, $2$ polarizations, speed $c$) or a crystal ($3N$ modes, finite cutoff $\theta_D$ or $\theta_E$, $3$ polarizations, speed $c_s$)? For radiation spectra, immediately note whether the question asks about $u_\nu$ or $u_\lambda$.
+2. **Form the dimensionless ratio $x$ first.** For a single mode: $x = h\nu/(\kB T)$. For Einstein: $x = \theta_E/T$. For Debye: $x_D = \theta_D/T$. Decide which regime you are in: hot ($x \ll 1$), intermediate ($x \sim 1$), or cold ($x \gg 1$).
+3. **Pick the exact formula or verified asymptote:**
+   - Radiation peaks: $\lambda_{\max} = 2.898 \times 10^{-3}\,\mathrm{m\cdot K}/T$ for $u_\lambda$; $\nu_{\max} = 2.821\,\kB T/h$ for $u_\nu$; cross-check $\nu_{\max}\lambda_{\max}/c = 0.568$.
+   - Total power / luminosity: $j = \sigma T^4$, $L = A\sigma T^4$ (with $A = 4\pi R^2$ for a sphere). Use ratios $j_2/j_1 = (T_2/T_1)^4$ whenever possible.
+   - Photon count & thermodynamics: $n = 2.029 \times 10^7\,T^3\,\mathrm{m}^{-3}$, $\langle E_{\mathrm{ph}}\rangle = 2.701\,\kB T$, $P = u/3$, $s = \tfrac43 aT^3$, adiabatic $VT^3 = \mathrm{const}$.
+   - Einstein solid: $C/(3N\kB) = x^2 e^x/(e^x - 1)^2$ (or $1 - x^2/12$ when $x \lesssim 0.3$).
+   - Debye solid: use $C = 1944\,(T/\theta_D)^3\,\mathrm{J/(mol\cdot K)}$ per mole whenever $T \lesssim \theta_D/50$; for metals below $\sim 10\,\mathrm{K}$, add $C_{\mathrm{el}} = \gamma T$ (or fit $C/T = \gamma + \beta T^2$).
+4. **Check limits and units before substituting numbers.** Verify $T \to \infty$ recovers equipartition ($u_\nu^{\mathrm{RJ}}$ or $3N\kB$), $T \to 0$ vanishes at the right rate ($T^4$, $T^3$, or $x^2 e^{-x}$), arguments of exponentials are dimensionless, and SI units reduce cleanly ($\mathrm{W}$, $\mathrm{J/(mol\cdot K)}$, $\mathrm{m}^{-3}$).
+
+## Checklist before an exam
+
+- I can derive $\langle E\rangle = h\nu/(e^{h\nu/(\kB T)} - 1)$ from the geometric-series partition function, recover $\kB T$ for $h\nu \ll \kB T$, and explain why freeze-out is quantum unaffordability rather than zero motion.
+- I can count standing waves in a cube to obtain $g(\nu)\,\mathrm{d}\nu = (8\pi V/c^3)\nu^2\,\mathrm{d}\nu$ and explain why classical equipartition causes the ultraviolet catastrophe.
+- I can write Planck's law in both $u_\nu$ and $u_\lambda$, convert between them using the Jacobian $c/\lambda^2$, and explain why the Sun's two peaks ($502\,\mathrm{nm}$ vs $339\,\mathrm{THz} \leftrightarrow 883\,\mathrm{nm}$) are different photons with $\nu_{\max}\lambda_{\max}/c = 0.568$.
+- I can apply the Stefan–Boltzmann law ($u = aT^4$, $j = \sigma T^4$, $L = 4\pi R^2\sigma T^4$) and explain why doubling $T$ multiplies power by $16$ and shifts the spectrum rather than rescaling it.
+- I can state $P = u/3$, $s = \tfrac43 aT^3$, $VT^3 = \mathrm{const}$, $n \propto T^3$, $\langle E_{\mathrm{ph}}\rangle = 2.701\,\kB T$, and $\mu = 0$ — and give the one-line non-conservation argument for $\mu = 0$.
+- I can derive the Einstein heat capacity, verify its Dulong–Petit and exponential cold limits, and state where lesson 1.1's constant-$C$ approximation breaks down.
+- I can explain Debye's acoustic phonon cutoff $\theta_D$, extract the low-$T$ $T^3$ law from the Debye integral, separate metallic $\gamma T$ from lattice $\beta T^3$ on a $C/T$ vs $T^2$ plot, and explain why diamond is frozen out at room temperature while lead sits above $3R$.

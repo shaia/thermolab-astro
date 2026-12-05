@@ -1,0 +1,638 @@
+# Lesson 8.1 check questions. Ported from ThermoLab's assessment/quizzes/08-multiplicity.en.yml
+# (Q-08-1 through Q-08-9) and extended to 24 questions (4 primary per objective, OBJ-8.1-1 through
+# OBJ-8.1-6) with >= 1 qualitative question per objective, all three levels (basic, mid, bagrut)
+# per objective, and every misconception in src/content/misconceptions/8-1.yaml tagged on >= 3
+# wrong choices. Every number verified with src/physics/multiplicity.ts (k_B = 1.380649e-23 J/K).
+lang: en
+chapter: 8
+questions:
+  # ---------------------------------------------------------------- OBJ-8.1-1: counting vs mechanical law
+  - id: Q-8.1-time-reversal
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-1]
+    prompt: >-
+      An isolated gas, released from a small corner of its container, spreads to fill the whole volume and is never observed to spontaneously regather in the corner. Newton's laws are exactly time-reversible. What resolves this apparent tension?
+    choices:
+      - text: >-
+          Nothing in the mechanics forbids regathering; there are simply so vastly many more microstates corresponding to "spread out" than to "in the corner" that regathering is never observed in practice.
+        correct: true
+        feedback: >-
+          Right. The asymmetry lives entirely in the counting, not in the laws of motion. A time-reversed trajectory that regathers the gas is just as valid mechanically as the one that spreads it out — it is simply overwhelmingly outnumbered.
+      - text: >-
+          Collisions between gas molecules are inelastic, so kinetic energy is lost and the gas cannot regather.
+        feedback: >-
+          The statistical model assumes elastic collisions with no dissipation, and real molecular collisions in an isolated gas conserve total energy. Energy loss is not what prevents regathering — counting microstates is.
+        misconception: MC-reverse-mechanically-forbidden
+      - text: >-
+          Time-reversal symmetry is only approximate at the molecular scale, so the reverse process is mechanically forbidden.
+        feedback: >-
+          Time-reversal symmetry of Newton's laws is exact: reversing every velocity in a valid trajectory produces another valid trajectory. Regathering is not mechanically forbidden; it occupies a vanishingly tiny fraction ($1/2^N$) of accessible microstates.
+        misconception: MC-reverse-mechanically-forbidden
+      - text: >-
+          Once the gas reaches equilibrium, the molecules stop moving, so there is nothing left to regather.
+        feedback: >-
+          Molecules never stop moving at equilibrium; equilibrium is a statement about macroscopic averages, not about individual particles halting (as shown in lesson 4.1).
+
+  - id: Q-8.1-ten-molecules
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-1]
+    prompt: >-
+      A sealed room holding $N \sim 10^{23}$ air molecules never spontaneously gathers all its molecules into the left half, yet a box holding $N = 10$ molecules does so routinely if watched long enough. Which explanation accounts for **both** facts consistently?
+    choices:
+      - text: >-
+          The same counting rule $P(N, N) = 1/2^N$ governs both systems: for $N = 10$ it is $1/1024 \approx 0.1\%$, which occurs readily, whereas for $N = 10^{23}$ it is $2^{-10^{23}}$, so small that it never happens in the age of the universe.
+        correct: true
+        feedback: >-
+          Right. The physics is identical at every $N$, and system size $N$ does all the work. Small systems visibly fluctuate into extreme macrostates; large systems do not only because $2^N$ grows unimaginably fast.
+      - text: >-
+          For $N = 10$ Newton's laws are time-reversible, whereas above a few thousand molecules collisions break time-reversal symmetry and forbid regathering.
+        feedback: >-
+          Newton's laws are time-reversible for any finite $N$, whether $10$ or $10^{23}$. Nothing suddenly forbids the reverse trajectory at large $N$ — only the fraction of microstates in one half collapses.
+        misconception: MC-reverse-mechanically-forbidden
+      - text: >-
+          At $N = 10$ the molecules do not collide, whereas at $N = 10^{23}$ collisions push molecules apart toward the walls.
+        feedback: >-
+          Even non-interacting particles in a two-half box obey $P(N, N) = 1/2^N$. The dominance of the even split is purely combinatorial and does not require repulsive forces.
+      - text: >-
+          The second law applies only to gases above $1\,\mathrm{mol}$ and fails below that threshold.
+        feedback: >-
+          The statistical second law is a probabilistic statement valid at every $N$; for small $N$ the probability of large fluctuations away from equilibrium is simply not negligible.
+
+  - id: Q-8.1-ehrenfest-urn
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-1, OBJ-8.1-3]
+    prompt: >-
+      In the Ehrenfest two-box model, all $N = 200$ distinguishable objects start in the left box ($n = 200$). At each step, one object is chosen uniformly at random and switches boxes. Why does $n$ rapidly drop toward $100$ even though the rule treats left and right symmetrically?
+    choices:
+      - text: >-
+          Whenever $n > N/2$, a randomly chosen object is more likely to come from the fuller box ($n/N$) than from the emptier one ($(N - n)/N$), so steps toward the even split outnumber steps away from it.
+        correct: true
+        feedback: >-
+          Right. No force pushes objects to the right. The net drift toward $n = 100$ arises purely because there are more objects available to leave the fuller box than the emptier one; once near $n = 100$, both directions become almost equally likely and $n$ fluctuates with spread $\sigma = \sqrt{200}/2 \approx 7.1$.
+      - text: >-
+          Once $n$ drops to $100$, the transition rule forbids any move back toward $n = 200$.
+        feedback: >-
+          Every step still picks any of the $200$ objects with equal probability $1/200$, so moves back toward $n = 200$ are never forbidden — they are simply outnumbered whenever $n > 100$.
+        misconception: MC-reverse-mechanically-forbidden
+      - text: >-
+          Each object feels a restoring bias proportional to $n - 100$ that pushes it toward the emptier box.
+        feedback: >-
+          No individual object knows $n$: every object has the exact same probability $1/N$ of being picked to switch on a given step. The drift is an aggregate counting effect, not a restoring force.
+      - text: >-
+          When $n$ reaches $100$, the system locks into equilibrium and objects stop switching boxes.
+        feedback: >-
+          One object switches on every single step forever. Equilibrium is a dynamic state in which fluctuations around $n = 100$ continue indefinitely.
+
+  - id: Q-8.1-ten-percent-off
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-1, OBJ-8.1-3]
+    prompt: >-
+      Consider the multiplicity ratio $\Omega(N, 0.6N)/\Omega(N, 0.5N)$ — sitting $10\%$ of $N$ above the even split compared to sitting right at the peak. How does this ratio change when we scale from $N = 100$ to $N = 10\,000$?
+    choices:
+      - text: >-
+          It collapses from a modest $0.136$ at $N = 100$ to $3.64 \times 10^{-88}$ at $N = 10\,000$, because the Gaussian suppression $\exp(-2N\delta^2)$ is exponential in $N$ at fixed fractional offset $\delta = 0.1$.
+        correct: true
+        feedback: >-
+          Right. At fixed fractional deviation $\delta = (n - N/2)/N = 0.1$, multiplying $N$ by $100$ multiplies the exponent $-2N\delta^2$ by $100$, raising the suppression factor roughly to its $100$-th power ($0.136^{100} \sim 10^{-87}$; exact value $3.643 \times 10^{-88}$). That exponential sharpening is why macroscopic systems never wander even a tiny fraction off equilibrium.
+      - text: >-
+          It drops by a factor of $100$, from $0.136$ to about $1.36 \times 10^{-3}$, because $N$ grew by $100$.
+        feedback: >-
+          The suppression at fixed fractional offset does not fall as $1/N$ — it falls **exponentially** in $N$, as $\exp(-2N\delta^2)$, which is vastly steeper than any power law.
+      - text: >-
+          It grows closer to $1$ at $N = 10\,000$, because the absolute standard deviation $\sigma = \sqrt{N}/2$ is $10$ times larger, making deviations easier to reach.
+        feedback: >-
+          Although $\sigma$ grows from $5$ to $50$, a $10\%$ offset grows from $10$ ($2\sigma$) to $1000$ ($20\sigma$). Measuring in units of $\sigma$, the same fractional offset moves ten times farther out into the Gaussian tail.
+        misconception: MC-larger-n-less-predictable
+      - text: >-
+          It stays fixed at $0.136$, because $0.6N$ is always $10\%$ away from $0.5N$ regardless of $N$.
+        feedback: >-
+          The same **fractional** offset $\delta = 0.1$ corresponds to $2\sigma$ at $N = 100$ but $20\sigma$ at $N = 10\,000$, so its relative multiplicity plummets by $87$ orders of magnitude.
+
+  # ---------------------------------------------------------------- OBJ-8.1-2: fundamental assumption
+  - id: Q-8.1-postulate
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-2]
+    prompt: >-
+      "Every accessible microstate of an isolated system is equally probable." Within the framework of statistical mechanics developed in this lesson, what kind of statement is this?
+    choices:
+      - text: >-
+          A postulate — the foundation the rest of the lesson is built on, justified by the agreement of its predictions with experiment rather than derived from anything more basic.
+        correct: true
+        feedback: >-
+          Right. Nothing in statistical mechanics proves equal a priori probability from Newton's laws or energy conservation; it is postulated, and everything that follows — multiplicity weighting, the dominance of the even split, Boltzmann entropy — rests on this single assumption.
+      - text: >-
+          A theorem proved mathematically from Newton's laws applied to the colliding particles.
+        feedback: >-
+          No general proof from Newton's laws exists or is used here. Calling equal a priori probability a theorem hides the central physical assumption of statistical mechanics.
+        misconception: MC-equal-prob-theorem
+      - text: >-
+          An approximation that holds only at very high temperature.
+        feedback: >-
+          In the isolated two-state model, temperature does not even appear: all microstates have the same energy by construction, and the postulate assigns equal weight to every accessible microstate at any energy.
+      - text: >-
+          A direct restatement of conservation of energy.
+        feedback: >-
+          Energy conservation selects which microstates are **accessible** (those with the given total energy), not how likely each accessible microstate is. Equal probability is an additional, independent postulate.
+        misconception: MC-equal-prob-theorem
+
+  - id: Q-8.1-micro-vs-macro
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-2]
+    prompt: >-
+      Four distinguishable fair coins are flipped. Compare the specific microstate `HTHT` with the specific microstate `HHHH`, and compare the macrostate "$2$ heads" with the macrostate "$4$ heads".
+    choices:
+      - text: >-
+          The microstates `HTHT` and `HHHH` are equally probable ($1/16$ each); the macrostate "$2$ heads" is $6$ times more probable than "$4$ heads" ($6/16$ vs $1/16$) only because $6$ microstates realize it.
+        correct: true
+        feedback: >-
+          Right. The fundamental assumption assigns equal probability $1/2^4 = 1/16$ to every individual microstate. Macrostates differ in probability purely because their multiplicities $\Omega(4, 2) = 6$ and $\Omega(4, 4) = 1$ differ.
+      - text: >-
+          The microstate `HTHT` is $6$ times more probable than `HHHH`, because mixed sequences are more natural than all heads.
+        feedback: >-
+          Each ordered sequence of four fair flips has probability $(1/2)^4 = 1/16$. It is the **macrostate** "$2$ heads" (the collection of all $6$ sequences with two heads) that is $6$ times more probable than "$4$ heads", not the single sequence `HTHT`.
+      - text: >-
+          All five macrostates ($n = 0, 1, 2, 3, 4$ heads) are equally probable, with probability $1/5$ each.
+        feedback: >-
+          Equal a priori probability applies to **microstates**, not macrostates. Assigning $1/5$ to each macrostate ignores that $n = 2$ has $\Omega(4, 2) = 6$ microstates while $n = 4$ has only $\Omega(4, 4) = 1$.
+      - text: >-
+          The macrostates "$2$ heads" and "$4$ heads" have equal probability because `HTHT` and `HHHH` have equal probability.
+        feedback: >-
+          A macrostate's probability is the **sum** over all microstates belonging to it: $P(n) = \Omega(N, n)/2^N$. Six microstates sum to $6/16$, whereas one microstate gives $1/16$.
+
+  - id: Q-8.1-ten-coins-even
+    type: numeric
+    level: mid
+    objectives: [OBJ-8.1-2, OBJ-8.1-3]
+    prompt: >-
+      Under the fundamental assumption of equal microstate probability, $N = 10$ distinguishable fair coins are flipped. Compute the probability $P(10, 5) = \Omega(10, 5)/2^{10}$ of obtaining the even-split macrostate ($n = 5$ heads), as a decimal fraction.
+    answer: 0.2461
+    unit: ''
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Omega(10, 5) = \binom{10}{5} = 252$ out of $2^{10} = 1024$ equally probable microstates, so $P(10, 5) = 252/1024 = 0.2461$ ($24.6\%$). By contrast, $P(10, 0) = 1/1024 = 0.000977$.
+    wrongFeedback: >-
+      Compute $\Omega(10, 5) = 10!/(5!\,5!) = 252$ and divide by the total number of microstates $2^{10} = 1024$.
+    commonWrong:
+      - value: 0.0909
+        feedback: >-
+          That is $1/11$, which treats all $11$ **macrostates** ($n = 0, \dots, 10$) as equally probable. The postulate makes **microstates** equally probable, giving $252/1024 = 0.2461$.
+      - value: 0.5
+        feedback: >-
+          $0.5$ is the expected **fraction** of heads $n/N$, not the probability of hitting $n = 5$ heads exactly. Even at the peak, $P(10, 5) = 252/1024 = 0.2461$.
+      - value: 0.000977
+        feedback: >-
+          $1/1024 = 0.000977$ is the probability of a single microstate (or of $n = 0$ heads). Multiply by $\Omega(10, 5) = 252$ to get the probability of the $n = 5$ macrostate.
+
+  - id: Q-8.1-when-postulate-fails
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-2]
+    prompt: >-
+      The simple two-state formula $P(n) = \binom{N}{n}/2^N$ assigns equal probability to all $2^N$ configurations. Under which physical condition does this formula **fail**?
+    choices:
+      - text: >-
+          When the two single-object states have different energies (such as spins in a magnetic field at finite temperature) or when objects interact directly (such as an Ising magnet below its critical temperature).
+        correct: true
+        feedback: >-
+          Right. The model specification requires independent objects and energetically equivalent states. If states differ in energy or interact, not all $2^N$ configurations are equally accessible at fixed total energy, and the simple uniform weight $1/2^N$ breaks down.
+      - text: >-
+          Never: because equal probability of all $2^N$ configurations is a mathematical theorem of Newton's laws, it holds for every system of two-state objects.
+        feedback: >-
+          Equal a priori probability is a postulate for **accessible** microstates of an **isolated** system, not a theorem guaranteeing that all $2^N$ configurations are always equally likely regardless of energy differences or interactions.
+        misconception: MC-equal-prob-theorem
+      - text: >-
+          Whenever $N$ exceeds $10^6$, because Stirling's approximation replaces the binomial distribution at large $N$.
+        feedback: >-
+          Stirling's approximation is a mathematical tool for evaluating $\binom{N}{n}$; the exact binomial weight $\binom{N}{n}/2^N$ remains valid at arbitrarily large $N$ whenever the model assumptions hold.
+      - text: >-
+          Whenever the objects are distinguishable rather than identical.
+        feedback: >-
+          The two-state lattice/coin model explicitly assumes $N$ **distinguishable** objects (such as coins labeled $1$ through $N$ or atoms fixed at distinct lattice sites).
+
+  # ---------------------------------------------------------------- OBJ-8.1-3: multiplicity and peak width
+  - id: Q-8.1-million-width
+    type: numeric
+    level: basic
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      For a two-state system of $N = 1\,000\,000$ objects, use the $N^{-1/2}$ law to compute the relative width of the multiplicity peak, $\sigma/(N/2)$, as a decimal fraction.
+    answer: 0.001
+    unit: ''
+    tolerance: 0.05
+    correctFeedback: >-
+      $\sigma/(N/2) = (\sqrt{N}/2)/(N/2) = N^{-1/2} = 1/\sqrt{10^6} = 0.001$ ($0.1\%$). The same $N^{-1/2}$ law that suppressed pressure fluctuations in lesson 4.1 gives a mole-scale peak a relative width of $1.29 \times 10^{-12}$.
+    wrongFeedback: >-
+      Use $\sigma = \sqrt{N}/2$, so the relative width about the peak $N/2$ is $\sigma/(N/2) = 1/\sqrt{N}$.
+    commonWrong:
+      - value: 0.0005
+        feedback: >-
+          That is $\sigma/N = 1/(2\sqrt{N})$. Here the question asks for $\sigma/(N/2) = 1/\sqrt{N} = 0.001$.
+      - value: 0.000001
+        feedback: >-
+          That is $1/N$, confusing $N^{-1/2}$ with $N^{-1}$. Take the square root of $N = 10^6$ first: $1/\sqrt{10^6} = 0.001$.
+      - value: 500
+        feedback: >-
+          $500 = \sqrt{N}/2$ is the **absolute** standard deviation $\sigma$ in counts. Divide by the peak location $N/2 = 500\,000$ to get the relative width $0.001$.
+
+  - id: Q-8.1-six-coins-ratio
+    type: numeric
+    level: basic
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      Six distinguishable fair coins are flipped. By what factor is the macrostate $n = 3$ heads more probable than the macrostate $n = 5$ heads? (Compute $\Omega(6, 3)/\Omega(6, 5)$.)
+    answer: 3.333
+    unit: ''
+    tolerance: 0.02
+    correctFeedback: >-
+      $\Omega(6, 3) = \binom{6}{3} = 20$ and $\Omega(6, 5) = \binom{6}{5} = 6$, so the ratio is $20/6 = 10/3 \approx 3.333$.
+    wrongFeedback: >-
+      Compute $\Omega(6, 3) = 6!/(3!\,3!)$ and $\Omega(6, 5) = 6!/(5!\,1!)$, then take their ratio.
+    commonWrong:
+      - value: 20
+        feedback: >-
+          $20$ is $\Omega(6, 3)$ alone. Divide by $\Omega(6, 5) = 6$ to get $20/6 = 3.333$.
+      - value: 0.3
+        feedback: >-
+          That is the inverted ratio $\Omega(6, 5)/\Omega(6, 3) = 6/20 = 0.3$. The even split $n = 3$ is more probable than $n = 5$ by $20/6 = 3.333$.
+      - value: 0.6
+        feedback: >-
+          The ratio of probabilities is the ratio of multiplicities $\binom{6}{3}/\binom{6}{5} = 20/6$, not the ratio of head counts $3/5$.
+
+  - id: Q-8.1-quadruple-n
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      The number of objects $N$ in a two-state system is quadrupled ($N \to 4N$), with everything else held fixed. What happens to the relative width of the multiplicity peak, $\sigma/(N/2)$?
+    choices:
+      - text: >-
+          It halves, because the relative width is $\sigma/(N/2) = N^{-1/2}$ and quadrupling $N$ divides $1/\sqrt{N}$ by $\sqrt{4} = 2$.
+        correct: true
+        feedback: >-
+          Right. Although the absolute width $\sigma = \sqrt{N}/2$ doubles when $N$ quadruples, the peak position $N/2$ quadruples, so the ratio $\sigma/(N/2) = 1/\sqrt{N}$ halves — the peak becomes twice as sharp relatively.
+      - text: >-
+          It quarters, because $N$ appears to the first power in the denominator $N/2$.
+        feedback: >-
+          The numerator $\sigma = \sqrt{N}/2$ also grows with $N$ as $N^{1/2}$, so the ratio scales as $N^{1/2}/N = N^{-1/2}$, not $N^{-1}$. Quadrupling $N$ halves the relative width rather than quartering it.
+      - text: >-
+          It doubles, because $\sigma = \sqrt{N}/2$ doubles and there are more objects available to deviate from the even split.
+        feedback: >-
+          Absolute scatter $\sigma$ does double, but the mean $N/2$ quadruples. Relative scatter $\sigma/(N/2) = 1/\sqrt{N}$ **shrinks** as $N$ grows, making larger systems more sharply peaked, not less.
+        misconception: MC-larger-n-less-predictable
+      - text: >-
+          It is unchanged, because the even split $n = N/2$ always dominates regardless of $N$.
+        feedback: >-
+          The even split is always the peak, yet how tightly the distribution hugs that peak depends strongly on $N$: the relative width shrinks as $N^{-1/2}$.
+
+  - id: Q-8.1-tenfold-scaling
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-3, OBJ-8.1-1]
+    prompt: >-
+      A two-state system's size $N$ is increased tenfold ($N \to 10N$). How do **(i)** the peak multiplicity $\Omega(N, N/2)$, **(ii)** the relative peak width $\sigma/(N/2)$, and **(iii)** the probability of the all-in-one-half extreme $P(0) = 2^{-N}$ respond?
+    choices:
+      - text: >-
+          $\Omega(N, N/2)$ grows exponentially (its logarithm $\ln\Omega \sim N\ln 2$ increases roughly tenfold), $\sigma/(N/2)$ shrinks by $\sqrt{10} \approx 3.16$, and $P(0)$ collapses to $(P(0))^{10}$.
+        correct: true
+        feedback: >-
+          Right. Notice how differently the three quantities respond to the exact same $10\times$ change in $N$: $\ln\Omega$ scales linearly (so $\Omega$ is raised roughly to the $10$-th power), relative width follows the slow power law $N^{-1/2}$, and $P(0) = 2^{-N}$ becomes $(2^{-N})^{10}$.
+      - text: >-
+          All three change by roughly a factor of $10$: $\Omega(N, N/2)$ grows by $10$, $\sigma/(N/2)$ widens by $\sqrt{10}$, and $P(0)$ drops by $10$.
+        feedback: >-
+          None of those three is right: $\Omega$ and $P(0)$ depend **exponentially** on $N$, and the relative width **shrinks** as $N^{-1/2}$ rather than widening with $\sigma$.
+        misconception: MC-larger-n-less-predictable
+      - text: >-
+          $\Omega(N, N/2)$ grows by $10$, $\sigma/(N/2)$ shrinks by $10$, and $P(0)$ shrinks by $10$.
+        feedback: >-
+          Only $\ln\Omega$ scales roughly linearly with $N$; $\Omega$ itself scales as $2^N/\sqrt{\pi N/2}$, relative width scales as $N^{-1/2}$, and $P(0) = 2^{-N}$ drops exponentially.
+      - text: >-
+          $\Omega(N, N/2)$ grows exponentially, $\sigma/(N/2)$ stays constant, and $P(0)$ drops by a factor of $2^{10} = 1024$.
+        feedback: >-
+          $P(0)$ drops by $2^{10}$ only when $N$ **increases by $10$** ($N \to N + 10$), not when $N$ is **multiplied by $10$** ($N \to 10N$, which gives $2^{-10N} = (2^{-N})^{10}$). And the relative width shrinks by $\sqrt{10}$, not $1$.
+
+  # ---------------------------------------------------------------- OBJ-8.1-4: Boltzmann entropy and additivity
+  - id: Q-8.1-why-logarithm
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-4]
+    prompt: >-
+      Two independent subsystems have multiplicities $\Omega_A$ and $\Omega_B$, so the combined system has multiplicity $\Omega_{AB} = \Omega_A \Omega_B$. Why does Boltzmann's entropy $S = \kB \ln\Omega$ take the **logarithm** of $\Omega$?
+    choices:
+      - text: >-
+          Because the logarithm is the smooth function (unique up to the constant $\kB$) that converts multiplication of independent multiplicities into addition of entropies: $S_{AB} = \kB \ln(\Omega_A \Omega_B) = S_A + S_B$.
+        correct: true
+        feedback: >-
+          Right. Independent multiplicities multiply ($\Omega_{AB} = \Omega_A \Omega_B$), whereas a macroscopic thermodynamic quantity like entropy must add across independent subsystems ($S_{AB} = S_A + S_B$). Only $f(\Omega) = c\ln\Omega$ satisfies $f(xy) = f(x) + f(y)$ smoothly, and $\kB$ sets its SI units ($\mathrm{J/K}$).
+      - text: >-
+          So that a macrostate with $\Omega = 0$ has entropy $S = 0$.
+        feedback: >-
+          $\ln 0$ diverges to $-\infty$; it is $\Omega = 1$ (a unique microstate) that gives $S = \kB \ln 1 = 0$.
+      - text: >-
+          Because $\Omega$ is a small number between $0$ and $1$, and taking the logarithm scales it up to measurable values.
+        feedback: >-
+          Multiplicity $\Omega$ is a positive integer — for macroscopic systems, an astronomically huge integer like $10^{10^{23}}$. The logarithm compresses it into a manageable extensive number while making independent subsystems additive.
+      - text: >-
+          Because $\kB \ln\Omega$ is strictly conserved during any spontaneous process in an isolated system.
+        feedback: >-
+          Entropy is **not** conserved in spontaneous relaxation: as an isolated system drifts toward higher-multiplicity macrostates, $S = \kB \ln\Omega$ increases.
+
+  - id: Q-8.1-combined-entropy
+    type: numeric
+    level: basic
+    objectives: [OBJ-8.1-4]
+    prompt: >-
+      Two independent, non-interacting subsystems have multiplicities $\Omega_1 = 10^{20}$ and $\Omega_2 = 10^{30}$. Using $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$, compute the entropy $S_{12} = \kB \ln\Omega_{12}$ of the combined system, in units of $10^{-21}\,\mathrm{J/K}$ (for example, enter `1.59` for $1.59 \times 10^{-21}\,\mathrm{J/K}$).
+    answer: 1.59
+    unit: 10^-21 J/K
+    tolerance: 0.02
+    correctFeedback: >-
+      For independent subsystems $\Omega_{12} = \Omega_1 \Omega_2 = 10^{20} \times 10^{30} = 10^{50}$, so $S_{12} = \kB \ln(10^{50}) = 50\,\kB \ln 10 = 1.590 \times 10^{-21}\,\mathrm{J/K}$. Equivalently, $S_1 + S_2 = (0.636 + 0.954) \times 10^{-21}\,\mathrm{J/K} = 1.590 \times 10^{-21}\,\mathrm{J/K}$.
+    wrongFeedback: >-
+      Multiply the independent multiplicities ($\Omega_{12} = \Omega_1 \Omega_2 = 10^{50}$), take the natural logarithm ($\ln 10^{50} = 50\ln 10 \approx 115.13$), multiply by $\kB$, and express in units of $10^{-21}\,\mathrm{J/K}$.
+    commonWrong:
+      - value: 0.69
+        feedback: >-
+          That used $\log_{10}(10^{50}) = 50$ instead of the **natural** logarithm $\ln(10^{50}) = 50\ln 10 \approx 115.13$. Multiply by $\ln 10 \approx 2.303$ to get $1.59 \times 10^{-21}\,\mathrm{J/K}$.
+      - value: 0.954
+        feedback: >-
+          That is $S_2 = \kB \ln(10^{30})$ alone. Add $S_1 = \kB \ln(10^{20}) = 0.636 \times 10^{-21}\,\mathrm{J/K}$ to obtain $S_{12} = 1.59 \times 10^{-21}\,\mathrm{J/K}$.
+      - value: 19.07
+        feedback: >-
+          You multiplied the exponents ($20 \times 30 = 600$) instead of adding them: $10^{20} \times 10^{30} = 10^{50}$, giving $50\,\kB \ln 10 = 1.59 \times 10^{-21}\,\mathrm{J/K}$.
+
+  - id: Q-8.1-subsystem-decrease
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-4, OBJ-8.1-6]
+    prompt: >-
+      Two independent subsystems, $A$ and $B$, are part of one larger isolated system. Over time, subsystem $A$'s entropy decreases while subsystem $B$'s increases by a larger amount, so the combined entropy $S_A + S_B$ rises. Is this consistent with the second law as developed in this lesson?
+    choices:
+      - text: >-
+          Yes — the statistical second law constrains only the total entropy $S_{AB} = S_A + S_B$ of the isolated combined system; it places no requirement that each subsystem's entropy increase separately.
+        correct: true
+        feedback: >-
+          Right. Because $\Omega_{AB} = \Omega_A \Omega_B$ for independent subsystems, $S_{AB} = S_A + S_B$ is exact. Nothing in the counting forbids one factor $\Omega_A$ from shrinking slightly while $\Omega_B$ grows by a much larger factor so that $\Omega_{AB}$ increases.
+      - text: >-
+          No — every subsystem's entropy must increase individually, so this scenario is physically impossible.
+        feedback: >-
+          That is a classic misreading of the second law. In a concrete two-subsystem example ($N = 300$ each), subsystem $L$ drops by $0.166\,\kB$ while $R$ rises by $133.773\,\kB$, so $\Delta S_{\mathrm{tot}} = +133.607\,\kB > 0$ — completely consistent with the second law.
+        misconception: MC-subsystem-entropy-increase
+      - text: >-
+          No — a subsystem's entropy can never decrease unless the combined system is not isolated.
+        feedback: >-
+          Even inside a strictly isolated combined system, one subsystem's entropy can decrease as long as another subsystem inside the same isolated whole increases by at least as much.
+        misconception: MC-subsystem-entropy-increase
+      - text: >-
+          Yes, but only because the total entropy of the isolated system stayed constant to compensate.
+        feedback: >-
+          The premise states explicitly that $S_A + S_B$ **rises**, not stays constant. Total entropy of an isolated system typically increases rather than staying constant.
+
+  - id: Q-8.1-interacting-additivity
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-4]
+    prompt: >-
+      Two subsystems $A$ and $B$ are brought into strong direct interaction so that the microstates accessible to $B$ depend on which microstate $A$ occupies. What happens to the exact identity $S_{AB} = S_A + S_B$?
+    choices:
+      - text: >-
+          It fails in general, because strong interactions break the factorization $\Omega_{AB} = \Omega_A \Omega_B$ on which $S_{AB} = \kB \ln(\Omega_A \Omega_B) = S_A + S_B$ rests.
+        correct: true
+        feedback: >-
+          Right. Additivity of Boltzmann entropy is not a mathematical tautology — it is a direct consequence of physical independence ($\Omega_{AB} = \Omega_A \Omega_B$). When $A$ and $B$ constrain each other's accessible microstates, $\Omega_{AB} \ne \Omega_A \Omega_B$ and $S_{AB} \ne S_A + S_B$.
+      - text: >-
+          It still holds identically, because the logarithm always satisfies $\ln(\Omega_A \Omega_B) = \ln\Omega_A + \ln\Omega_B$.
+        feedback: >-
+          The algebraic identity $\ln(xy) = \ln x + \ln y$ is always true, but the physical premise $\Omega_{AB} = \Omega_A \Omega_B$ is what fails when $A$ and $B$ are not independent.
+      - text: >-
+          It fails because Boltzmann's constant $\kB$ takes a different value for interacting systems.
+        feedback: >-
+          $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$ is an exact universal constant; what changes under strong interactions is the counting relation between $\Omega_{AB}$ and $\Omega_A \Omega_B$.
+      - text: >-
+          It still holds as long as $A$ and $B$ contain the same number of particles $N$.
+        feedback: >-
+          Equal particle numbers do not restore independence: if each microstate of $A$ restricts the allowed configurations of $B$, then $\Omega_{AB} < \Omega_A \Omega_B$ even when $N_A = N_B$.
+
+  # ---------------------------------------------------------------- OBJ-8.1-5: Stirling and extensivity
+  - id: Q-8.1-stirling-terms
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      When computing $\ln\Omega(N, N/2)$ for an even-split two-state system, what physical information does the **three-term** Stirling approximation $\ln N! \approx N\ln N - N + \tfrac{1}{2}\ln(2\pi N)$ capture that the **two-term** version $\ln N! \approx N\ln N - N$ misses?
+    choices:
+      - text: >-
+          The sub-leading logarithmic correction $-\tfrac{1}{2}\ln(\pi N/2)$, which supplies the peak probability $P(N/2) \approx \sqrt{2/(\pi N)}$ and the finite-$N$ departure from exact extensivity.
+        correct: true
+        feedback: >-
+          Right. Two-term Stirling yields only $\ln\Omega(N, N/2) \approx N\ln 2$ (which would falsely suggest $P(N/2) = 1$!). Including $\tfrac{1}{2}\ln(2\pi N)$ leaves $-\tfrac{1}{2}\ln(\pi N/2)$, giving the correct peak height $\sqrt{2/(\pi N)}$ and showing that extensivity is a large-$N$ limit.
+      - text: >-
+          Nothing at the peak: the $\tfrac{1}{2}\ln(2\pi N)$ terms cancel out identically in $\ln N! - 2\ln(N/2)!$, leaving $\ln\Omega(N, N/2) = N\ln 2$ exact.
+        feedback: >-
+          Check the algebra: $\tfrac{1}{2}\ln(2\pi N) - 2 \cdot \tfrac{1}{2}\ln(\pi N) = \tfrac{1}{2}\ln(2\pi N) - \ln(\pi N) = -\tfrac{1}{2}\ln(\pi N/2) \ne 0$. The logarithmic terms do **not** cancel, which is why Boltzmann entropy is not exactly extensive at finite $N$.
+        misconception: MC-entropy-exactly-extensive
+      - text: >-
+          The leading extensive term $N\ln 2$, which the two-term version gets wrong by a factor of $2$.
+        feedback: >-
+          Two-term Stirling already gives the exact leading term: $N\ln N - N - 2[(N/2)\ln(N/2) - N/2] = N\ln 2$. The third term supplies the $-\tfrac{1}{2}\ln(\pi N/2)$ correction.
+      - text: >-
+          The exact error term $1/(12N)$, which makes the three-term approximation exact for all $N$.
+        feedback: >-
+          The $1/(12N)$ term is the **fourth** term (the leading error of the three-term approximation), not part of the three-term formula itself.
+
+  - id: Q-8.1-extensivity-gap
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      As $N$ grows, how does the relative discrepancy $[S(2N, N) - 2S(N, N/2)] / S(2N, N)$ — the test of whether Boltzmann entropy is exactly extensive — behave?
+    choices:
+      - text: >-
+          It shrinks toward zero as $N$ grows, but is strictly nonzero at every finite $N$.
+        correct: true
+        feedback: >-
+          Right. The gap is set by the sub-leading logarithmic Stirling term: $\Delta S/\kB \approx \tfrac{1}{2}\ln(\pi N/4)$ divided by $2N\ln 2$. Measured directly, the relative discrepancy falls from $0.923\%$ at $N = 200$ to $0.00216\%$ at $N = 200\,000$ — vanishing only in the thermodynamic limit $N \to \infty$.
+      - text: >-
+          It is identically zero for every even $N$, because entropy is extensive by definition.
+        feedback: >-
+          Extensivity is not built into $S = \kB \ln\Omega$: combinatorics delivers it only as a large-$N$ limit. At $N = 200$, $S(400, 200)$ exceeds $2S(200, 100)$ by $2.53\,\kB$ ($0.923\%$).
+        misconception: MC-entropy-exactly-extensive
+      - text: >-
+          It grows without bound as $N$ grows, because larger systems have more microstates and therefore larger discrepancies.
+        feedback: >-
+          The **absolute** gap $\tfrac{1}{2}\kB\ln(\pi N/4)$ grows slowly (logarithmically), while the total entropy $S(2N, N) \sim 2N\kB\ln 2$ grows linearly in $N$, so the **relative** discrepancy shrinks toward zero as $(\ln N)/N$.
+      - text: >-
+          It depends only on whether $N$ is a multiple of $4$, not on the size of $N$.
+        feedback: >-
+          The discrepancy is controlled smoothly by the system size $N$ through $\ln(\pi N/4)/(4N\ln 2)$, shrinking monotonically as $N$ increases.
+
+  - id: Q-8.1-stirling-peak-1000
+    type: numeric
+    level: mid
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      Use the three-term Stirling asymptotic formula $\ln\Omega(N, N/2) \approx N\ln 2 - \tfrac{1}{2}\ln(\pi N/2)$ to evaluate $\ln\Omega(1000, 500)$.
+    answer: 689.47
+    unit: ''
+    tolerance: 0.003
+    correctFeedback: >-
+      $1000\ln 2 - \tfrac{1}{2}\ln(500\pi) = 693.147 - 3.680 = 689.47$ (exact $\ln\Omega(1000, 500) = 689.4673$, agreeing to $4$ parts in $10^7$).
+    wrongFeedback: >-
+      Compute $1000\ln 2 = 693.15$ and subtract the sub-leading logarithmic correction $\tfrac{1}{2}\ln(500\pi) = 3.68$.
+    commonWrong:
+      - value: 693.15
+        feedback: >-
+          That is the **two-term** approximation $1000\ln 2$, which drops the sub-leading term $-\tfrac{1}{2}\ln(500\pi) = -3.68$ and treats $\ln\Omega(N, N/2)$ as strictly linear in $N$.
+        misconception: MC-entropy-exactly-extensive
+      - value: 685.79
+        feedback: >-
+          You subtracted $\ln(500\pi) = 7.36$ instead of $\tfrac{1}{2}\ln(500\pi) = 3.68$. Don't drop the factor of $\tfrac{1}{2}$.
+
+  - id: Q-8.1-stirling-three-term
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-8.1-5]
+    prompt: >-
+      Robbins' theorem bounds the error of the three-term Stirling approximation: $0 < \ln N! - \big[N\ln N - N + \tfrac{1}{2}\ln(2\pi N)\big] < \dfrac{1}{12N}$. Compute this upper bound $\dfrac{1}{12N}$ at $N = 100$ (as a decimal).
+    answer: 0.000833
+    unit: ''
+    tolerance: 0.05
+    correctFeedback: >-
+      At $N = 100$, the bound is $1/(12 \times 100) = 1/1200 = 0.000833$ (the exact error $\ln(100!) - [100\ln 100 - 100 + \tfrac{1}{2}\ln(200\pi)]$ is $0.0008333$, against $\ln(100!) = 363.74$ — a relative error of only $2.3 \times 10^{-6}$).
+    wrongFeedback: >-
+      Evaluate $1/(12N)$ for $N = 100$ as a decimal number.
+    commonWrong:
+      - value: 0.01
+        feedback: >-
+          That is $1/N$, omitting the factor of $12$ in the denominator of $1/(12N) = 0.000833$.
+      - value: 0.00833
+        feedback: >-
+          Off by a factor of $10$: $1/(12 \times 10) = 0.00833$, whereas for $N = 100$ you need $1/1200 = 0.000833$.
+      - value: 3.22
+        feedback: >-
+          $3.22 = \tfrac{1}{2}\ln(200\pi)$ is the error of the **two-term** Stirling formula; the **three-term** formula already includes $\tfrac{1}{2}\ln(2\pi N)$, leaving an error below $1/(12N) = 0.000833$.
+
+  # ---------------------------------------------------------------- OBJ-8.1-6: entropy vs disorder & second law scope
+  - id: Q-8.1-isotope-crystal
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-6]
+    prompt: >-
+      Two crystals of the same element look identical under a microscope: same lattice structure, same density. One is made of a single pure isotope; the other is a $50/50$ random mixture of two isotopes of the same element on the same lattice. Compare their entropies.
+    choices:
+      - text: >-
+          The mixed crystal has vastly higher entropy, because entropy counts accessible microstates and there are astronomically many ways to arrange two isotopes across the lattice sites — even though nothing about the visual appearance changes.
+        correct: true
+        feedback: >-
+          Right. For $N = 1000$ sites, $\Omega(1000, 500) \approx 2.70 \times 10^{299}$ gives $S \approx 689.5\,\kB = 9.52 \times 10^{-21}\,\mathrm{J/K}$ for the mixed crystal against $\Omega = 1$, $S = 0$ for the pure one. Neither crystal looks "messy" — the difference is purely in the count of microstates sharing the macrostate.
+      - text: >-
+          They have equal entropy, because neither crystal looks disordered and entropy is a measure of visible disorder.
+        feedback: >-
+          This example exists specifically to break that intuition. Boltzmann entropy is $S = \kB \ln\Omega$, a count of microstates, not a judgment of visual messiness. Both crystals have the exact same tidy lattice yet wildly different entropies.
+        misconception: MC-entropy-is-disorder
+      - text: >-
+          The pure crystal has higher entropy, because maintaining isotopic purity produces a more uniform lattice.
+        feedback: >-
+          That reverses the comparison. The pure crystal has only one arrangement ($\Omega = 1$, $S = 0$), whereas the $50/50$ mixed crystal has $\binom{N}{N/2}$ distinct arrangements.
+      - text: >-
+          Their entropies cannot be compared unless one crystal is visibly messier than the other.
+        feedback: >-
+          Entropy is defined mathematically as $S = \kB \ln\Omega$ for every macrostate regardless of visual appearance — no visual inspection is needed or valid.
+        misconception: MC-entropy-is-disorder
+
+  - id: Q-8.1-zero-entropy-state
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-6, OBJ-8.1-4]
+    prompt: >-
+      A macrostate of a two-state system has Boltzmann entropy $S = 0$. What does this imply about its multiplicity $\Omega$, and which example realizes it?
+    choices:
+      - text: >-
+          $\Omega = 1$ (exactly one accessible microstate), realized by all $N$ coins showing heads ($n = N$) or a pure single-isotope crystal on a fixed lattice.
+        correct: true
+        feedback: >-
+          Right. Since $S = \kB \ln\Omega$, $S = 0$ holds if and only if $\ln\Omega = 0$, i.e. $\Omega = 1$: a single unique microstate realizes the macrostate.
+      - text: >-
+          $\Omega = 0$ (no accessible microstates exist), realized by an empty box.
+        feedback: >-
+          $\ln 0$ is undefined ($-\infty$), not $0$. Zero entropy corresponds to $\Omega = 1$, because $\ln 1 = 0$.
+      - text: >-
+          The system looks geometrically neat and tidy, regardless of how many microscopic arrangements share that appearance.
+        feedback: >-
+          A $50/50$ mixed two-isotope crystal looks completely tidy and geometric, yet has $\Omega(1000, 500) \approx 2.70 \times 10^{299}$ and $S = 689.5\,\kB \ne 0$. Visual tidiness does not imply $S = 0$.
+        misconception: MC-entropy-is-disorder
+      - text: >-
+          $\Omega = 2$, because each object has two available states.
+        feedback: >-
+          $\Omega = 2$ gives $S = \kB \ln 2 > 0$. Zero entropy requires $\Omega = 1$.
+
+  - id: Q-8.1-isotope-entropy-num
+    type: numeric
+    level: mid
+    objectives: [OBJ-8.1-6, OBJ-8.1-4]
+    prompt: >-
+      A crystal of $N = 1000$ lattice sites holds a $50/50$ random mixture of two isotopes ($n = 500$ of each), with $\ln\Omega(1000, 500) = 689.47$. Using $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$, compute its Boltzmann entropy $S$ in units of $10^{-21}\,\mathrm{J/K}$ (for example, enter `9.52` for $9.52 \times 10^{-21}\,\mathrm{J/K}$).
+    answer: 9.52
+    unit: 10^-21 J/K
+    tolerance: 0.02
+    correctFeedback: >-
+      $S = \kB \ln\Omega(1000, 500) = (1.380649 \times 10^{-23}\,\mathrm{J/K})(689.47) = 9.519 \times 10^{-21}\,\mathrm{J/K}$, compared to $S = 0$ for an identically shaped pure crystal.
+    wrongFeedback: >-
+      Multiply $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$ by $\ln\Omega(1000, 500) = 689.47$ and express the result in units of $10^{-21}\,\mathrm{J/K}$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          A geometrically perfect lattice does not have zero entropy when two isotopes are mixed across its sites: there are $\Omega(1000, 500) \approx 2.70 \times 10^{299}$ microstates, giving $S = 9.52 \times 10^{-21}\,\mathrm{J/K}$.
+        misconception: MC-entropy-is-disorder
+      - value: 4.13
+        feedback: >-
+          That used $\log_{10}\Omega = 299.4$ instead of the natural logarithm $\ln\Omega = 689.47$. Boltzmann's formula uses $\ln$, giving $9.52 \times 10^{-21}\,\mathrm{J/K}$.
+
+  - id: Q-8.1-refrigerator-second-law
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-8.1-6, OBJ-8.1-4]
+    prompt: >-
+      A student watches liquid water freeze into neat ice crystals inside a kitchen freezer and claims: "The water's entropy dropped, and ice looks more ordered than water, so the second law was violated." Which response corrects **both** errors precisely?
+    choices:
+      - text: >-
+          First, the water is not isolated: the freezer dumps heat into the kitchen so that $\Delta S_{\mathrm{water}} + \Delta S_{\mathrm{kitchen}} > 0$, which is all the second law requires. Second, entropy is a count of accessible microstates ($\kB \ln\Omega$), not visual neatness; freezing lowers the water's entropy because the solid has fewer accessible microstates at lower energy.
+        correct: true
+        feedback: >-
+          Right. Separating both points cleanly is essential: (1) the statistical second law constrains only the total entropy of the isolated whole (water + freezer + kitchen), never a single open subsystem; (2) entropy is defined by counting microstates, not by judging visual order.
+      - text: >-
+          The student is right that a subsystem's entropy can never fall, so the water's entropy must actually increase as it freezes.
+        feedback: >-
+          Liquid water's entropy genuinely decreases when it freezes; the second law allows a subsystem's entropy to fall whenever the rest of the isolated system gains more entropy.
+        misconception: MC-subsystem-entropy-increase
+      - text: >-
+          The student is right that entropy is visual disorder, and the freezer obeys the second law only because ice actually looks more disordered than liquid water under a microscope.
+        feedback: >-
+          Ice does not look more disordered than water, and visual disorder is not what entropy measures in the first place — entropy is $S = \kB \ln\Omega$, a count of accessible microstates.
+        misconception: MC-entropy-is-disorder
+      - text: >-
+          The second law applies only to isolated ideal gases and says nothing about phase changes in liquids or solids.
+        feedback: >-
+          The statistical second law ($S_{\mathrm{tot}} = \kB \ln\Omega_{\mathrm{tot}}$ increasing for an isolated whole) applies to gases, liquids, solids, and phase changes alike — it simply requires including the surroundings in the isolated total.

@@ -1,0 +1,145 @@
+# Misconceptions lesson 16.1 is built to catch. MC-blackbody-peak-absolute,
+# MC-hotter-rescaled-spectrum, and MC-cold-solid-motion-stops are ThermoLab's register entries for
+# module 16 (assessment/misconceptions.yml). MC-photon-mu-zero-massless, MC-photon-number-conserved,
+# and MC-einstein-fits-low-t capture the other core traps targeted in the module's derivations and quiz.
+- id: MC-blackbody-peak-absolute
+  title:
+    en: The peak of a blackbody spectrum is a single photon independent of axis
+    he: שיא ספקטרום גוף שחור הוא פוטון יחיד שאינו תלוי בציר
+  belief:
+    en: If the Sun's spectrum peaks at 502 nm per unit wavelength, then per unit frequency it must peak at c / 502 nm = 597 THz.
+    he: אם ספקטרום השמש מגיע לשיא ב-⁦502 nm⁩ ליחידת אורך גל, אז ליחידת תדירות הוא חייב להגיע לשיא ב-⁦c / 502 nm = 597 THz⁩.
+  truth:
+    en: >-
+      Spectral curves u_ν and u_λ are energy densities, not bare functions of a photon: converting
+      between them multiplies by the Jacobian |dν/dλ| = c/λ², which shifts the maximum. The Sun
+      peaks at 502 nm per unit wavelength and at 339 THz (the frequency of 883 nm near-infrared
+      light) per unit frequency, with ν_max λ_max / c = 0.568 at every temperature.
+    he: >-
+      העקומות הספקטרליות ⁦u_ν⁩ ו-⁦u_λ⁩ הן צפיפויות אנרגיה, לא פונקציות נקודתיות של פוטון יחיד:
+      המעבר ביניהן כופל ביעקוביאן ⁦|dν/dλ| = c/λ²⁩, שמזיז את המקסימום. השמש מגיעה לשיא ב-⁦502 nm⁩
+      ליחידת אורך גל וב-⁦339 THz⁩ (התדירות של אור תת-אדום קרוב באורך גל ⁦883 nm⁩) ליחידת תדירות,
+      ביחס ⁦ν_max λ_max / c = 0.568⁩ בכל טמפרטורה.
+  remedy:
+    lesson: '16.1'
+    anchor: dual-peaks
+    label:
+      en: Why the two peaks are different photons
+      he: מדוע שני השיאים הם פוטונים שונים
+
+- id: MC-hotter-rescaled-spectrum
+  title:
+    en: A hotter blackbody radiates the same spectrum simply made brighter
+    he: גוף שחור חם יותר מקרין את אותו ספקטרום, רק בהיר יותר
+  belief:
+    en: Doubling a cavity's temperature doubles the height of its spectrum everywhere without changing its shape or peak.
+    he: הכפלת הטמפרטורה של חלל מכפילה פי שניים את גובה הספקטרום שלו בכל מקום בלי לשנות את צורתו או את שיאו.
+  truth:
+    en: >-
+      Only the far low-frequency Rayleigh–Jeans tail scales linearly with T. Doubling T unlocks
+      high-frequency modes that were previously frozen out, shifts the peak to twice the frequency
+      (half the wavelength), and multiplies the total energy density and radiated power by 2⁴ = 16.
+    he: >-
+      רק הזנב הרחוק של התדירויות הנמוכות (ריילי–ג'ינס) גדל ליניארית עם ⁦T⁩. הכפלת ⁦T⁩ פותחת אופנים
+      בתדירויות גבוהות שקודם היו קפואים, מסיטה את השיא לפי שניים בתדירות (מחצית אורך הגל), וכופלת
+      את צפיפות האנרגיה הכוללת ואת ההספק המוקרן פי ⁦2⁴ = 16⁩.
+  remedy:
+    lesson: '16.1'
+    anchor: stefan-boltzmann
+    label:
+      en: Why doubling T multiplies power by 16
+      he: מדוע הכפלת ⁦T⁩ כופלת את ההספק פי 16
+
+- id: MC-cold-solid-motion-stops
+  title:
+    en: A cold solid has vanishing heat capacity because its atoms stop moving
+    he: קיבול החום של מוצק קר מתאפס משום שהאטומים שלו מפסיקים לנוע
+  belief:
+    en: As T approaches zero, crystal atoms freeze motionless, so they can no longer hold thermal energy and C drops to zero.
+    he: כאשר ⁦T⁩ שואפת לאפס, אטומי הגביש קופאים ללא תנועה, ולכן אינם יכולים עוד לאגור אנרגיה תרמית ו-⁦C⁩ צונח לאפס.
+  truth:
+    en: >-
+      Atoms never stop moving: every quantum oscillator keeps its zero-point energy ℏω/2 even at
+      T = 0. Heat capacity vanishes because quantization makes whole quanta ℏω unaffordable when
+      k_B T ≪ ℏω — freeze-out is an inability to accept small amounts of energy, not stillness.
+    he: >-
+      אטומים לעולם אינם מפסיקים לנוע: כל מתנד קוונטי שומר על אנרגיית נקודת האפס שלו ⁦ℏω/2⁩ אפילו
+      ב-⁦T = 0⁩. קיבול החום מתאפס משום שהקוונטיזציה הופכת קוונטים שלמים ⁦ℏω⁩ ליקרים מדי כאשר
+      ⁦k_B T ≪ ℏω⁩ — קפיאה היא חוסר יכולת לקבל כמויות קטנות של אנרגיה, לא דממה.
+  remedy:
+    lesson: '16.1'
+    anchor: one-mode-quantum
+    label:
+      en: Freeze-out is price, not stillness
+      he: קפיאה היא מחיר, לא דממה
+
+- id: MC-photon-mu-zero-massless
+  title:
+    en: Photons have μ = 0 because they are massless
+    he: לפוטונים יש ⁦μ = 0⁩ משום שהם חסרי מסה
+  belief:
+    en: The chemical potential of cavity radiation is zero simply because photons have zero rest mass or do not interact with each other.
+    he: הפוטנציאל הכימי של קרינת חלל הוא אפס פשוט משום שפוטונים הם חסרי מסת מנוחה או שאינם מקיימים אינטראקציה זה עם זה.
+  truth:
+    en: >-
+      Zero chemical potential follows from non-conservation of photon number, not masslessness or
+      lack of interactions. Because cavity walls freely emit and absorb photons, N adjusts to
+      minimize Helmholtz free energy F(T, V, N) at fixed T and V, setting μ = (∂F/∂N)_{T,V} = 0.
+    he: >-
+      פוטנציאל כימי אפס נובע מאי-שימור של מספר הפוטונים, לא מהיעדר מסה או מהיעדר אינטראקציות.
+      משום שדפנות החלל פולטות ובולעות פוטונים בחופשיות, ⁦N⁩ מתכוונן כדי למזער את האנרגיה החופשית
+      של הלמהולץ ⁦F(T, V, N)⁩ ב-⁦T⁩ וב-⁦V⁩ קבועים, וכך נקבע ⁦μ = (∂F/∂N)_{T,V} = 0⁩.
+  remedy:
+    lesson: '16.1'
+    anchor: photon-gas-section
+    label:
+      en: Why non-conservation sets μ = 0
+      he: מדוע אי-שימור קובע ⁦μ = 0⁩
+
+- id: MC-photon-number-conserved
+  title:
+    en: Heating a closed cavity keeps the number of photons constant
+    he: חימום חלל סגור שומר על מספר הפוטונים קבוע
+  belief:
+    en: Just like gas molecules in a sealed box, doubling the temperature of a closed oven cannot change how many photons are inside.
+    he: ממש כמו מולקולות גז בתיבה אטומה, הכפלת הטמפרטורה של תנור סגור אינה יכולה לשנות את מספר הפוטונים שבתוכו.
+  truth:
+    en: >-
+      Walls create photons on heating and destroy them on cooling. Equilibrium photon density scales
+      as n ∝ T³, so doubling T multiplies the photon count inside a closed cavity by 2³ = 8 while
+      the mean energy per photon (2.70 k_B T) doubles, together giving u ∝ T⁴.
+    he: >-
+      הדפנות יוצרות פוטונים בחימום ומשמידות אותם בקירור. צפיפות הפוטונים בשיווי משקל גדלה כמו
+      ⁦n ∝ T³⁩, כך שהכפלת ⁦T⁩ כופלת את מספר הפוטונים בתוך חלל סגור פי ⁦2³ = 8⁩ בעוד האנרגיה
+      הממוצעת לפוטון (⁦2.70 k_B T⁩) מוכפלת — ויחד הם נותנים ⁦u ∝ T⁴⁩.
+  remedy:
+    lesson: '16.1'
+    anchor: photon-gas-section
+    label:
+      en: Photon number grows as T³
+      he: מספר הפוטונים גדל כמו ⁦T³⁩
+
+- id: MC-einstein-fits-low-t
+  title:
+    en: Any vanishing heat capacity model fits cold crystals equally well
+    he: כל מודל שבו קיבול החום מתאפס מתאים במידה שווה לגבישים קרים
+  belief:
+    en: Because both Einstein and Debye predict C → 0 as T → 0, lowering θ_E lets the Einstein model match low-temperature calorimetric data.
+    he: משום שגם איינשטיין וגם דבאי מנבאים ⁦C → 0⁩ כאשר ⁦T → 0⁩, הקטנת ⁦θ_E⁩ מאפשרת למודל איינשטיין להתאים לנתונים קלורימטריים בטמפרטורות נמוכות.
+  truth:
+    en: >-
+      How C vanishes distinguishes the models cleanly. Einstein's single frequency collapses
+      exponentially (x² e⁻ˣ) below θ_E/5, whereas real insulating crystals (and silver's lattice)
+      follow Debye's T³ power law because long-wavelength acoustic phonons remain thermally
+      affordable down to arbitrarily low frequency.
+    he: >-
+      האופן שבו ⁦C⁩ מתאפס מבדיל בחדות בין המודלים. התדירות היחידה של איינשטיין קורסת באופן
+      מעריכי (⁦x² e⁻ˣ⁩) מתחת ל-⁦θ_E/5⁩, ואילו גבישים מבדדים ממשיים (והסריג של כסף) מצייתים לחוק
+      החזקה ⁦T³⁩ של דבאי משום שפונונים אקוסטיים ארוכי גל נשארים ברי-השגה תרמית עד תדירות נמוכה
+      כרצוננו.
+  remedy:
+    lesson: '16.1'
+    anchor: debye-section
+    label:
+      en: Why cold crystals choose Debye's T³ over Einstein's exponential
+      he: מדוע גבישים קרים בוחרים ב-⁦T³⁩ של דבאי על פני הדעיכה המעריכית של איינשטיין

@@ -1,0 +1,584 @@
+---
+lang: en
+id: '16.1'
+chapter: 16
+order: 1
+title: 'Two catastrophes, one assumption: thermal radiation and solids'
+subtitle: How one rule — energy comes in quanta hν — kills both the ultraviolet catastrophe and the low-temperature failure of Dulong–Petit, splits the Sun's spectrum into two peaks, and turns sound waves into Debye's T³ law
+minutes: 140
+objectives:
+  - id: OBJ-16.1-1
+    text: Derive the mean energy of a single quantized harmonic mode, ⟨E⟩ = hν/(exp(hν/(k_B T)) − 1), from the oscillator partition function, and recover classical equipartition k_B T when hν ≪ k_B T.
+  - id: OBJ-16.1-2
+    text: Count standing-wave modes in a cavity to obtain g(ν) dν = (8πV/c³) ν² dν, and explain why equipartition over those modes predicts infinite energy density (the ultraviolet catastrophe).
+  - id: OBJ-16.1-3
+    text: State Planck's law in both spectral variables, convert via the Jacobian u_λ = u_ν |dν/dλ| = u_ν c/λ², and explain why the frequency peak and wavelength peak fall at different photons.
+  - id: OBJ-16.1-4
+    text: Compute both Wien peaks (ν_max = 2.821 k_B T/h, λ_max T = 2.898 × 10⁻³ m·K) and the Stefan–Boltzmann total energy density u = aT⁴ and radiated flux σT⁴, predicting how total power and spectral shape change with T.
+  - id: OBJ-16.1-5
+    text: State the photon-gas thermodynamics P = u/3, S/V = (4/3)aT³, n ∝ T³, and μ = 0, and give the one-line thermodynamic reason why non-conserved photons have zero chemical potential.
+  - id: OBJ-16.1-6
+    text: Derive the Einstein heat capacity C(T) = 3Nk_B (θ_E/T)² exp(θ_E/T)/(exp(θ_E/T) − 1)² and its high-T Dulong–Petit limit 3Nk_B and low-T exponential freeze-out, distinguishing freeze-out from zero-point motion.
+  - id: OBJ-16.1-7
+    text: Explain Debye's phonon-spectrum correction, evaluate C(T) from the Debye integral, extract the low-temperature T³ law C = (12π⁴/5)Nk_B(T/θ_D)³, and fit θ_D to measured calorimetric data.
+prerequisites: ['0.1', '1.1', '4.1', '5.1']
+figures: [fig-16-1a, fig-16-1b]
+---
+
+import BlackbodyDualPeak from '~/sims/BlackbodyDualPeak.astro';
+import SolidsHeatCapacity from '~/sims/SolidsHeatCapacity.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-16-1a"
+  n="16.1a"
+  caption="Blackbody radiation computed live in two spectral variables and against the cosmic microwave background. In spectrum mode: left, spectral energy density per unit frequency $u_\nu$ against frequency $\nu$; right, spectral energy density per unit wavelength $u_\lambda$ against wavelength $\lambda$, with the visible band ($380$–$750\,\mathrm{nm}$) tinted on both. Each panel marks its own peak with a solid vertical line and carries the *other* panel's peak across via $\lambda = c/\nu$ as a dashed line — they never coincide, always keeping $\nu_{\max}\lambda_{\max}/c = 0.568$. Switching on the classical Rayleigh–Jeans curve overlays $u_\nu^{\mathrm{RJ}} \propto \nu^2$; turning off normalization reveals the $T^4$ explosion of total area. In CMB mode: the 43 COBE/FIRAS measurements ($68$–$640\,\mathrm{GHz}$) against a tunable Planck radiance curve $B_\nu(T)$ and its residuals."
+  figure={BlackbodyDualPeak}
+  figureProps={{ mode: 'spectrum', temp: 5772, showClassical: false, normalize: true, cmbTemp: 2.725 }}
+>
+
+<Hook title="Two catastrophes, one assumption">
+
+Set a kitchen oven to $500\,\mathrm{K}$ and look inside. It is dark. Its walls radiate, and you can feel the warmth on your face, yet nothing glows: the <Term id="blackbody-radiation">blackbody radiation</Term> inside is infrared, peaking near $6\,\mu\mathrm{m}$.
+
+Now apply classical statistical physics — the <Term id="equipartition">equipartition theorem</Term> of <LessonLink id="4.1" anchor="derive">lesson 4.1</LessonLink> and modules 06–12 — honestly. The oven's interior is a box filled with standing electromagnetic waves. Each standing wave that fits is a harmonic oscillator, and classical equipartition hands every oscillator $\kB T$ of mean energy. There is no shortest wavelength that fits inside a box, so there is no last oscillator: the number of modes per unit frequency grows as $\nu^2$, and the classical energy grows with it without bound. At $500\,\mathrm{K}$, classical theory puts $19\,000$ times more energy into the narrow visible band alone than the entire oven actually contains — and infinitely more into the ultraviolet. Every warm oven should be an ultraviolet lamp of infinite power: the <Term id="ultraviolet-catastrophe">ultraviolet catastrophe</Term>.
+
+The oven's steel walls carry a second failure from the exact same assumption. A crystal of $N$ atoms is $3N$ harmonic oscillators, one per vibration axis per atom. Handing each oscillator $\kB T$ predicts a constant molar <Term id="heat-capacity">heat capacity</Term> $3R = 24.94\,\mathrm{J/(mol\cdot K)}$ — the Dulong–Petit value — at every temperature. Measure it instead. Silver at room temperature sits near $3R$, yet silver at $4\,\mathrm{K}$ has a heat capacity $1860$ times smaller. Diamond is already down to a quarter of the Dulong–Petit value *at room temperature*.
+
+**Both predictions — infinite cavity radiation and a solid heat capacity that refuses to fall — follow from one shared assumption.** What single change to that assumption kills both catastrophes at once? Along the way we meet a quieter puzzle that catches almost everyone: the question "at what photon does the Sun shine brightest?" has two different right answers, depending on which axis you plot.
+
+</Hook>
+
+<Predict
+  id="pred-16-1"
+  prompt="An oven's walls are heated from 300 K to 600 K. By what factor does the total electromagnetic power radiated per unit area increase?"
+  choices={[
+    '2 — hotter bodies radiate the same spectrum made twice as bright',
+    '4 — power grows with the square of temperature',
+    '8 — doubling temperature creates eight times as many photons, each with the same energy',
+    '16 — total power scales as T⁴, unlocking frozen-out high-frequency modes and shifting the peak',
+  ]}
+  answer={3}
+>
+
+Before scrolling on, commit to three companion predictions on paper as well:
+
+1. **The Sun's two peaks:** plotted per unit wavelength, sunlight peaks near $502\,\mathrm{nm}$ (green). Plotted per unit frequency, does it peak at the frequency of $502\,\mathrm{nm}$ light ($c/502\,\mathrm{nm} \approx 597\,\mathrm{THz}$), or somewhere else entirely?
+2. **Cold diamond:** a diamond is cooled from $300\,\mathrm{K}$ to $30\,\mathrm{K}$. Does its heat capacity fall by roughly a factor of $10$, or by several orders of magnitude?
+3. **Photon count:** the temperature of a sealed, reflecting cavity is doubled from $300\,\mathrm{K}$ to $600\,\mathrm{K}$. Does the number of photons inside double, stay constant, or jump by more?
+
+Hold on to all four answers; every one is tested live in the two figures and resolved in the summary.
+
+</Predict>
+
+<Explore title="Two peaks, one catastrophe, and the sky">
+
+<Step fig="fig-16-1a" set={{ mode: 'spectrum', temp: 5772, showClassical: false, normalize: true }} id="explore-sun-dual">
+
+Figure 16.1a opens on the Sun's surface temperature, $T = 5772\,\mathrm{K}$, drawing the exact same equilibrium radiation twice: energy density per unit frequency $u_\nu$ on the left, and per unit wavelength $u_\lambda$ on the right, each scaled to its own peak height. Look at the vertical lines. On the wavelength plot, the solid peak lands at $502\,\mathrm{nm}$, right inside the green part of the tinted visible band ($380$–$750\,\mathrm{nm}$). Now look at the frequency plot: its solid peak sits at $339\,\mathrm{THz}$ — which corresponds to a wavelength of $c/\nu = 883\,\mathrm{nm}$, outside the visible band in the near infrared. The dashed line on each graph marks where the *other* graph's peak lands. Sweep the temperature slider from $2000\,\mathrm{K}$ to $8000\,\mathrm{K}$: the dashed line never meets the solid line. At every temperature, $\nu_{\max}\lambda_{\max}/c = 0.568$.
+
+</Step>
+
+<Step fig="fig-16-1a" set={{ mode: 'spectrum', temp: 3000, showClassical: true, normalize: true }} id="explore-catastrophe-scaling">
+
+Now drop to $3000\,\mathrm{K}$ and turn on the classical <Term id="rayleigh-jeans-law">Rayleigh–Jeans law</Term>. At the far low-frequency end (and long-wavelength end), the dashed classical parabola hugs the quantum curve: classical physics gets low frequencies right. Past the peak, the quantum curve turns over and dives exponentially to zero, while the classical curve keeps climbing off the top of the frame with infinite area underneath. Next, toggle **Normalize peak** off (fixing the horizontal axis to a comparison window) and drag the temperature up — say from $4000\,\mathrm{K}$ to $6000\,\mathrm{K}$, or from $1500\,\mathrm{K}$ to $3000\,\mathrm{K}$. The spectrum does not merely grow taller: its peak marches right in frequency (left in wavelength) and the area beneath it leaps as $T^4$ ($2^4 = 16$ whenever $T$ doubles). **Your main prediction gets its live preview here.**
+
+</Step>
+
+<Step fig="fig-16-1a" set={{ mode: 'cmb', cmbTemp: 2.725 }} id="explore-cmb">
+
+Switch figure 16.1a to the <Term id="cosmic-microwave-background">cosmic microwave background</Term> view. The 43 data points are the spectrum of the sky measured by NASA's COBE/FIRAS satellite between $68$ and $640\,\mathrm{GHz}$ — the relic glow of the hot early universe, cooled by cosmic expansion to $2.725\,\mathrm{K}$. Nudge the temperature slider by even $0.05\,\mathrm{K}$ and watch the residuals below explode; return to $2.725\,\mathrm{K}$ and the Planck curve threads all 43 measurements to parts in $10^4$, peaking at $160.2\,\mathrm{GHz}$ ($\lambda = 1.871\,\mathrm{mm}$) per unit frequency and at $1.063\,\mathrm{mm}$ per unit wavelength.
+
+</Step>
+
+<Lab notebook="16-radiation-solids" />
+
+</Explore>
+
+<Explain title="Quantized modes, Planck's law, and the photon gas" id="radiation-derive">
+
+<Step fig="fig-16-1a" set={{ mode: 'spectrum', temp: 3000, showClassical: false, normalize: true }} id="one-mode-quantum">
+
+**System, variables, and conventions.** We study two systems with one mathematical skeleton: the electromagnetic field in a reflecting cavity of volume $V$ at temperature $T$, and a crystal of $N$ atoms at temperature $T$. Both decompose into independent harmonic modes in <Term id="thermal-equilibrium">thermal equilibrium</Term> with a heat bath at $(T, V)$. We keep the course <Term id="sign-convention">sign convention</Term> of <LessonLink id="0.1" anchor="work-sign">lesson 0.1</LessonLink> and <LessonLink id="5.1" anchor="sign-convention">lesson 5.1</LessonLink>, $\mathrm{d}U = \dbar Q + \dbar\Won$, and SI units with $\kB$, $h$, $\hbar = h/(2\pi)$ and $c$ explicit.
+
+**Step 1: one quantized mode.** The single rule that cures both catastrophes is not a change to statistical mechanics, but a restriction on the energy a harmonic mode can hold (an input here, justified in quantum mechanics): a mode of frequency $\nu$ (angular frequency $\omega = 2\pi\nu$) can hold energy above its ground state only in integer multiples of the <Term id="planck-quantum">Planck quantum</Term> $h\nu = \hbar\omega$,
+
+$$
+E_n = n\,h\nu \qquad (n = 0, 1, 2, \ldots), \qquad h = 6.626 \times 10^{-34}\,\mathrm{J\cdot s}.
+$$
+
+In contact with a heat bath at $\beta = 1/(\kB T)$, the mode's partition function (first met in module 12) is a geometric series,
+
+$$
+Z = \sum_{n=0}^{\infty} e^{-n\beta h\nu} = \frac{1}{1 - e^{-\beta h\nu}},
+$$
+
+and its mean energy above the ground state is $-\partial(\ln Z)/\partial\beta$:
+
+<Formula tex="\langle E \rangle = \frac{h\nu}{e^{h\nu/(\kB T)} - 1} \qquad \langle n \rangle = \frac{1}{e^{h\nu/(\kB T)} - 1}" label="Mean thermal energy and mean quantum occupation of a single harmonic mode of frequency ν at temperature T" />
+
+Check both limits with $x = h\nu/(\kB T)$:
+
+- **Cheap quantum ($h\nu \ll \kB T$, $x \ll 1$):** $e^x - 1 \approx x$, so $\langle E\rangle \to \kB T$. Classical equipartition is recovered whenever one quantum is small compared with the thermal budget $\kB T$.
+- **Expensive quantum ($h\nu \gg \kB T$, $x \gg 1$):** $e^x - 1 \approx e^x$, so $\langle E\rangle \approx h\nu\,e^{-h\nu/(\kB T)}$. The thermal bath almost never supplies an entire quantum at once, so the mode freezes out exponentially into its $n = 0$ ground state.
+
+<Note kind="warn">
+
+**Freeze-out is price, not stillness.** A quantum harmonic oscillator actually has energy levels $(n + \tfrac12)h\nu$. The zero-point energy $\tfrac12 h\nu$ is independent of temperature, so it drops out of every derivative with respect to $T$ (every heat capacity and every measurable radiation spectrum). Even at $T = 0$, a crystal's atoms never stop vibrating — they keep their zero-point motion. A cold mode's heat capacity vanishes not because motion stops, but because quantization puts a minimum price tag $h\nu$ on accepting energy, and a cold bath cannot pay it.
+
+</Note>
+
+</Step>
+
+<Step fig="fig-16-1a" set={{ mode: 'spectrum', temp: 3000, showClassical: true, normalize: true }} id="cavity-modes">
+
+**Step 2: counting standing waves in a cavity.** Model the cavity as a cube of side $L$ ($V = L^3$) with perfectly reflecting walls. A standing electromagnetic wave must vanish on opposite faces, fitting an integer number of half-wavelengths along each axis:
+
+$$
+\mathbf{k} = \frac{\pi}{L}(n_x, n_y, n_z), \qquad n_x, n_y, n_z = 1, 2, 3, \ldots
+$$
+
+Its frequency is $\nu = c|\mathbf{k}|/(2\pi) = c|\mathbf{n}|/(2L)$, and every allowed wave vector $\mathbf{k}$ carries $2$ transverse polarizations. Counting all modes with frequency below $\nu$ means counting integer lattice points inside the positive octant ($n_x, n_y, n_z > 0$) of a sphere of radius $|\mathbf{n}| = 2L\nu/c$. When $|\mathbf{n}| \gg 1$ there is one lattice point per unit volume, so the cumulative count is the octant volume times $2$ polarizations:
+
+$$
+N(\nu) = 2 \times \frac{1}{8} \times \frac{4\pi}{3}\left(\frac{2L\nu}{c}\right)^3 = \frac{8\pi V}{3c^3}\,\nu^3.
+$$
+
+Differentiating gives the density of electromagnetic modes in the cavity (a theorem independent of cavity shape once $L \gg \lambda$):
+
+<Formula tex="g(\nu)\,\mathrm{d}\nu = \frac{8\pi V}{c^3}\,\nu^2\,\mathrm{d}\nu" label="Number of electromagnetic standing-wave modes between ν and ν + dν in a large cavity of volume V" />
+
+How good is replacing discrete lattice points by a smooth octant volume? Direct enumeration misses modes on the octant's three coordinate planes (where one integer is zero and only one polarization survives), leaving a surface-to-volume shortfall of relative size $(9/4)/|\mathbf{n}|$ — $11.2\%$ at $|\mathbf{n}| = 20$, $2.8\%$ at $80$, and $0.70\%$ at $320$. In a $1\,\mathrm{cm}$ cavity at $300\,\mathrm{K}$, thermal modes have $|\mathbf{n}| \sim 10^3$, so the continuum density is accurate to fractions of a percent.
+
+Now apply classical equipartition — assign $\kB T$ to every mode — to obtain the <Term id="rayleigh-jeans-law">Rayleigh–Jeans law</Term>:
+
+$$
+u_\nu^{\mathrm{RJ}}(\nu, T) = \frac{g(\nu)}{V}\,\kB T = \frac{8\pi \nu^2}{c^3}\,\kB T.
+$$
+
+Look at the red dashed parabola in figure 16.1a: it agrees with reality at low frequency, where $h\nu \ll \kB T$, and then climbs forever. Integrating over all frequencies gives
+
+$$
+u^{\mathrm{RJ}} = \int_0^\infty \frac{8\pi\nu^2}{c^3}\,\kB T\,\mathrm{d}\nu = \infty
+$$
+
+at every $T > 0$. This <Term id="ultraviolet-catastrophe">ultraviolet catastrophe</Term> is not a sloppy approximation; it is an exact theorem of combining infinitely many cavity modes with classical equipartition.
+
+</Step>
+
+<Step fig="fig-16-1a" set={{ mode: 'spectrum', temp: 5772, showClassical: false, normalize: true }} id="dual-peaks">
+
+**Step 3: Planck's law, in two spectral variables.** Replacing the classical $\kB T$ by Step 1's quantized mode energy gives <Term id="planck-law">Planck's law</Term> — discovered empirically by Max Planck in 1900 and derived from energy quantization weeks later:
+
+<Formula tex="u_\nu(\nu, T) = \frac{8\pi h}{c^3}\,\frac{\nu^3}{e^{h\nu/(\kB T)} - 1} \qquad u_\lambda(\lambda, T) = \frac{8\pi h c}{\lambda^5}\,\frac{1}{e^{hc/(\lambda\kB T)} - 1}" label="Planck's law: spectral energy density per unit frequency u_ν and per unit wavelength u_λ" />
+
+At $h\nu \ll \kB T$, $u_\nu$ reduces smoothly to Rayleigh–Jeans. At $h\nu \gg \kB T$, the exponential freeze-out factor $e^{-h\nu/(\kB T)}$ crushes the polynomial $\nu^3$ growth and makes the total energy finite.
+
+Why do the two formulas carry different powers ($\nu^3$ versus $\lambda^{-5}$), and why do their peaks fall on different photons? Because $u_\nu$ and $u_\lambda$ are not bare functions of a photon; each is a <Term id="spectral-energy-density">spectral energy density</Term> — energy per unit volume *per unit bin width*. Only the energy inside a narrow band is physical and invariant under relabelling $\lambda = c/\nu$:
+
+$$
+u_\lambda\,|\mathrm{d}\lambda| = u_\nu\,|\mathrm{d}\nu| \qquad \Longrightarrow \qquad u_\lambda = u_\nu \left|\frac{\mathrm{d}\nu}{\mathrm{d}\lambda}\right| = u_\nu\,\frac{c}{\lambda^2}.
+$$
+
+The Jacobian factor $c/\lambda^2$ is not a constant: a $1\,\mathrm{nm}$ bin in the blue spans far more terahertz than a $1\,\mathrm{nm}$ bin in the infrared, so $u_\lambda$ weights short wavelengths up and shifts the maximum blueward. Setting the derivative of $u_\nu \propto x^3/(e^x - 1)$ (with $x = h\nu/(\kB T)$) to zero gives $x = 3(1 - e^{-x})$, solved by $x_\nu = 2.8214$. Doing the same for $u_\lambda \propto y^5/(e^y - 1)$ (with $y = hc/(\lambda\kB T)$ — two extra powers from the Jacobian) gives $y = 5(1 - e^{-y})$, solved by $y_\lambda = 4.9651$. That yields <Term id="wien-displacement-law">Wien's displacement law</Term>, twice:
+
+<Formula tex="\nu_{\max} = 2.821\,\frac{\kB T}{h} \qquad \lambda_{\max} T = \frac{hc}{4.965\,\kB} = 2.898 \times 10^{-3}\,\mathrm{m\cdot K} \qquad \frac{\nu_{\max}\,\lambda_{\max}}{c} = \frac{2.821}{4.965} = 0.568" label="Wien's displacement law in frequency and wavelength: the two peaks never refer to the same photon" />
+
+For the Sun ($5772\,\mathrm{K}$), $u_\lambda$ peaks at $\lambda_{\max} = 502\,\mathrm{nm}$ (green), while $u_\nu$ peaks at $\nu_{\max} = 339\,\mathrm{THz}$, which is $\lambda = c/\nu_{\max} = 883\,\mathrm{nm}$ (invisible near-infrared — $1.76$ times longer than $502\,\mathrm{nm}$). Neither peak is "where sunlight really peaks", because a peak belongs to the coordinate axis, not to the light. If you plot energy per logarithmic decade instead — $\nu u_\nu = \lambda u_\lambda = \mathrm{d}u/\mathrm{d}(\ln\nu)$, which is identical on both axes — its maximum solves $x = 4(1 - e^{-x})$, giving $x_{\ln} = 3.921$ ($636\,\mathrm{nm}$, orange-red, sitting squarely between the other two).
+
+</Step>
+
+<Step fig="fig-16-1a" set={{ mode: 'spectrum', temp: 6000, showClassical: false, normalize: false }} id="stefan-boltzmann">
+
+**Step 4: the Stefan–Boltzmann law and spectral shape.** While the peak depends on the plotting variable, the *total* energy density $u$ does not. Substituting $x = h\nu/(\kB T)$ into Planck's law pulls every dimensional quantity outside a pure number:
+
+$$
+u = \int_0^\infty u_\nu\,\mathrm{d}\nu = \frac{8\pi(\kB T)^4}{h^3 c^3} \int_0^\infty \frac{x^3}{e^x - 1}\,\mathrm{d}x = \frac{8\pi^5 \kB^4}{15\,h^3 c^3}\,T^4,
+$$
+
+using the exact value $\int_0^\infty x^3/(e^x - 1)\,\mathrm{d}x = 6\zeta(4) = \pi^4/15 \approx 6.4939$ (checked numerically by quadrature below). To find the power per unit area $j$ escaping through a small hole in the cavity wall — or radiated by any perfectly black surface — use kinetic theory's geometric factor $c/4$ (half the photons move toward the hole, and averaging $\cos\theta$ over the hemisphere adds another factor of $\tfrac12$). That gives the <Term id="stefan-boltzmann-law">Stefan–Boltzmann law</Term>:
+
+<Formula tex="u = aT^4 \qquad j = \sigma T^4 \qquad \sigma = \frac{ac}{4} = \frac{2\pi^5\kB^4}{15\,h^3 c^2} = 5.670 \times 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}" label="The Stefan–Boltzmann law, with radiation constant a = 7.566 × 10⁻¹⁶ J/(m³·K⁴)" />
+
+Telescopes and pyrometers record the **spectral radiance** — power per unit area, frequency, and solid angle — $B_\nu = (c/4\pi)u_\nu$, which shares the exact shape of $u_\nu$.
+
+**Why doubling $T$ multiplies power by $16$, not $2$.** A hotter blackbody is *not* the same spectrum scaled taller. At fixed low frequency ($h\nu \ll \kB T$), Rayleigh–Jeans holds and doubling $T$ doubles $u_\nu$. At intermediate and high frequencies, doubling $T$ unlocks modes that were previously frozen out: raising an oven from $300\,\mathrm{K}$ to $600\,\mathrm{K}$ multiplies $u_\nu$ by $2$ in the far infrared, by $122$ at $60\,\mathrm{THz}$, and by arbitrarily huge factors in the Wien tail, shifting $\lambda_{\max}$ from $9.66\,\mu\mathrm{m}$ to $4.83\,\mu\mathrm{m}$ and multiplying total power by $2^4 = 16$. **That settles the main prediction (`pred-16-1`): choice 4 (factor of 16) is right.**
+
+The same shift explains everyday thermal optics:
+
+- **Incandescent lamps versus sunlight:** integrating Planck's law across the visible band ($380$–$750\,\mathrm{nm}$) shows that the $5772\,\mathrm{K}$ Sun puts **$43.8\%$** of its radiant power into visible light, whereas a $2800\,\mathrm{K}$ tungsten filament puts only **$8.2\%$** there and wastes $92\%$ in the infrared.
+- **Thermal imaging:** human skin at $310\,\mathrm{K}$ peaks per unit wavelength at $9.3\,\mu\mathrm{m}$, which is why infrared cameras are built for the $8$–$14\,\mu\mathrm{m}$ atmospheric band.
+
+</Step>
+
+<Step fig="fig-16-1a" set={{ mode: 'cmb', cmbTemp: 2.725 }} id="photon-gas-section">
+
+**Step 5: thermodynamics of the photon gas — and the sky.** Cavity radiation behaves as a thermodynamic fluid — a <Term id="photon-gas">photon gas</Term> — whose equation of state, photon count, entropy, and chemical potential each take one line.
+
+- **Photon number density.** Integrating mode density times mean occupation $\langle n\rangle$ removes one power of $x$:
+
+$$
+n = \int_0^\infty \frac{g(\nu)}{V}\langle n\rangle\,\mathrm{d}\nu = 8\pi\left(\frac{\kB T}{hc}\right)^3 \int_0^\infty \frac{x^2}{e^x - 1}\,\mathrm{d}x = 16\pi\zeta(3)\left(\frac{\kB T}{hc}\right)^3 \approx 2.029 \times 10^7\,T^3\,\mathrm{m}^{-3},
+$$
+
+with $\zeta(3) = 1.20206$. Doubling $T$ in a sealed cavity does not keep photon count fixed or double it: the walls create photons until $N = nV$ grows **$2^3 = 8$-fold**, while the mean energy per photon $u/n = (\pi^4/(30\zeta(3)))\kB T = 2.701\,\kB T$ doubles, together giving $u = n\langle E_{\mathrm{ph}}\rangle \propto T^3 \cdot T = T^4$.
+
+- **Radiation pressure.** In <LessonLink id="4.1" anchor="derive">lesson 4.1</LessonLink>, isotropic momentum flux gave $P = \tfrac13 n\langle pv\rangle$. For nonrelativistic molecules $pv = mv^2 = 2E_{\mathrm{kin}}$, giving $P = \tfrac23 u$. For photons, $v = c$ and $p = E/c$, so $pv = E$ and the <Term id="radiation-pressure">radiation pressure</Term> is half as large per unit energy:
+
+<Formula tex="P = \frac{u}{3} = \frac{aT^4}{3} \qquad s = \frac{S}{V} = \frac{4}{3}aT^3 \qquad \mu = \left(\frac{\partial F}{\partial N}\right)_{T,V} = 0" label="Thermodynamics of the photon gas: pressure, entropy density, and vanishing chemical potential" />
+
+At $300\,\mathrm{K}$, $P \approx 2.0\,\mu\mathrm{Pa}$ — negligible in a kitchen, dominant in the cores of massive stars. Compressing the cavity takes work $\dbar\Won = -P\,\mathrm{d}V > 0$, obeying the course <Term id="first-law">first law</Term>.
+
+- **Entropy and adiabatic expansion.** At fixed $V$, $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T = (\mathrm{d}U/T)_V = 4aVT^2\,\mathrm{d}T$ (see <Term id="entropy">entropy</Term> in <LessonLink id="5.1" anchor="exactness">lesson 5.1</LessonLink> and module 09). Integrating from $T = 0$ yields $S = \tfrac43 aVT^3$. Along a reversible <Term id="adiabatic">adiabatic</Term> expansion, $S$ stays fixed, so **$VT^3 = \mathrm{const}$** and $T \propto V^{-1/3} \propto L^{-1}$. As the universe expanded by a factor of $\sim 1100$ since recombination, the relic thermal glow cooled inversely with cosmic scale to $2.725\,\mathrm{K}$ while keeping an exact Planck shape.
+- **Why $\mu = 0$.** Photons have zero chemical potential *not* because they are massless or non-interacting, but because **their number is not conserved**. Cavity walls freely emit and absorb photons, so at fixed $(T, V)$ the equilibrium photon number $N$ is an unconstrained internal variable that adjusts to minimize the Helmholtz free energy $F(T, V, N)$, imposing $\mu = (\partial F/\partial N)_{T,V} = 0$. Check Euler's thermodynamic identity (module 09): $u = Ts - P + \mu n$ becomes $aT^4 = \tfrac43 aT^4 - \tfrac13 aT^4 + 0$, exact only when $\mu = 0$. (Module 17 generalizes $\langle n\rangle$ to conserved bosons, where $\mu \ne 0$ enters.)
+
+**Against reality: COBE/FIRAS.** Fitting Planck's radiance $B_\nu(T)$ to the 43 <Term id="cosmic-microwave-background">cosmic microwave background</Term> points in figure 16.1a yields $T = 2.725015 \pm 0.000008\,\mathrm{K}$ with $\chi^2 = 45.10$ for $42$ degrees of freedom ($\chi^2/\mathrm{dof} = 1.074$); all but the two noisiest points lie within $60\,\mathrm{kJy/sr}$ ($1.5 \times 10^{-4}$ of peak). Two cautions keep the inference honest: the tiny statistical error ignores calibration uncertainty, which sets the true absolute temperature to $2.72548 \pm 0.00057\,\mathrm{K}$; and the published archive constructs its spectrum column as a $2.725\,\mathrm{K}$ Planck curve plus measured residuals. What the fit genuinely tests is the **spectral shape**, and that shape is Planck's law to parts in $10^5$.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-16-1b"
+  n="16.1b"
+  caption="Quantum heat capacity of solids against NIST recommended data for silver ($1$–$300\,\mathrm{K}$). In models mode: left panel plots molar heat capacity $C$ in $\mathrm{J/(mol\cdot K)}$ against temperature on linear or log–log axes (with the $3R$ Dulong–Petit line, silver's measured points, and tunable Debye $\theta_D$ and Einstein $\theta_E$ curves); right panel plots the low-temperature diagnostic $C/T$ against $T^2$ ($1$–$8\,\mathrm{K}$), exposing silver's conduction-electron intercept $\gamma$ and Debye's straight $T^3$ slope. In modes mode: left panel plots the universal quantum mode energy $\langle E\rangle/(\kB T) = x/(e^x - 1)$ against $u = \omega/\omega_D$; right panel compares the heat-capacity spectral weights of Debye phonons ($3u^2 c_{\mathrm{osc}}/\kB$, cut off at $u = 1$), Einstein's single spike at $u = \sqrt{3/5}$, and cavity photons (same $u^2 c_{\mathrm{osc}}$ form, no upper cutoff)."
+  figure={SolidsHeatCapacity}
+  figureProps={{ mode: 'models', thetaD: 218, thetaE: 160, logScale: false, subtractElec: true, tRatio: 0.35 }}
+>
+
+<Explain title="Solids: Einstein, Debye, and real silver" id="solids-derive">
+
+<Step fig="fig-16-1b" set={{ mode: 'modes', tRatio: 0.35 }} id="one-rule-two-rescues">
+
+**One rule, two rescues.** Switch figure 16.1b to the mode-occupation view. The curve $f(x) = x/(e^x - 1)$, where $x = h\nu/(\kB T)$ is a mode's quantum price in units of $\kB T$, is the *exact same function* for light in an oven and vibrations in a crystal. Every mode with $x \ll 1$ sits on the classical plateau $f(x) \approx 1$ and takes its full equipartition share $\kB T$; every mode with $x \gg 1$ is exponentially suppressed.
+
+The only difference between cavity radiation and a solid is **which modes exist**:
+
+- An electromagnetic cavity has infinitely many modes, $g(\nu) \propto \nu^2$ with no upper cutoff, so at every $T$ some modes are affordable ($x \lesssim 1$) and infinitely many above $x \gg 1$ are frozen out, turning an infinite classical integral into $aT^4$.
+- A crystal of $N$ atoms has a *finite* count of $3N$ vibrational modes. At high temperature all $3N$ sit on the $f(x) \approx 1$ plateau ($C = 3N\kB$); as the crystal cools, modes slide past $x \sim 1$ into the frozen-out tail, pulling $C(T)$ smoothly down to zero.
+
+</Step>
+
+<Step fig="fig-16-1b" set={{ mode: 'models', thetaD: 218, thetaE: 160, logScale: false, subtractElec: true }} id="einstein-section">
+
+**Step 6: the Einstein solid, tested by a calorimeter.** In <LessonLink id="1.1" anchor="unequal">lesson 1.1</LessonLink>, two <Term id="einstein-solid">Einstein solids</Term> traded energy quanta under the assumption of a constant heat capacity, $C = \kB$ per oscillator. Now Step 1 computes the real heat capacity of Albert Einstein's 1907 model: $N$ atoms modelled as $3N$ independent harmonic oscillators sharing a single angular frequency $\omega_E$, characterized by the <Term id="einstein-temperature">Einstein temperature</Term> $\theta_E = \hbar\omega_E/\kB$.
+
+With $x = \theta_E/T$, the total thermal energy is $U = 3N\hbar\omega_E/(e^x - 1)$. Differentiating with respect to $T$ ($\mathrm{d}x/\mathrm{d}T = -x/T$) gives:
+
+<Formula tex="C_V^{\mathrm{E}}(T) = \left(\frac{\partial U}{\partial T}\right)_V = 3N\kB\,\frac{x^2 e^x}{\left(e^x - 1\right)^2}, \qquad x = \frac{\theta_E}{T}" label="The Einstein heat capacity of a crystal of N atoms (3N oscillators)" />
+
+Check both limits:
+
+- **Hot ($T \gg \theta_E$, $x \ll 1$):** expanding $e^x - 1 = x + \tfrac12 x^2 + \tfrac16 x^3 + \cdots$ gives $C_V^{\mathrm{E}} = 3N\kB\,(1 - x^2/12 + \cdots) \to 3N\kB = 3nR$, recovering the 1819 empirical **Dulong–Petit law** ($3R = 24.94\,\mathrm{J/(mol\cdot K)}$ per mole). This also quantifies <LessonLink id="1.1" anchor="unequal">lesson 1.1</LessonLink>'s constant-$C$ debt: the fraction $C/(3N\kB)$ is $0.9967$ at $T = 5\theta_E$, drops to $0.921$ ($8\%$ low) at $T = \theta_E$, and falls to $0.724$ ($28\%$ low) at $T = \theta_E/2$.
+- **Cold ($T \ll \theta_E$, $x \gg 1$):** $C_V^{\mathrm{E}} \approx 3N\kB\,x^2 e^{-x}$, vanishing exponentially as every oscillator freezes out.
+
+On the linear plot in figure 16.1b, Einstein's curve looks deceptively decent for silver down to $50\,\mathrm{K}$. Yet real insulating crystals — and silver's lattice — do not vanish exponentially in the cold: their heat capacities fall as $T^3$, orders of magnitude slower than $e^{-\theta_E/T}$. The culprit is Einstein's single frequency: real atoms are coupled to their neighbours, so the crystal supports long-wavelength sound waves whose frequencies run smoothly all the way down to zero. Modes with $\hbar\omega \lesssim \kB T$ are *never* frozen out.
+
+</Step>
+
+<Step fig="fig-16-1b" set={{ mode: 'models', thetaD: 218, thetaE: 123, logScale: true, subtractElec: true }} id="debye-section">
+
+**Step 7: Debye's phonon spectrum and the $T^3$ law.** In 1912, Peter Debye replaced Einstein's single frequency with the crystal's acoustic sound waves — collective lattice vibrations whose quanta are <Term id="phonon">phonons</Term>, non-conserved just like photons. Counting standing sound waves of speed $c_s$ in a box of volume $V$ mirrors Step 2 identically, except sound in a solid has **three** polarizations (two transverse, one longitudinal) instead of light's two:
+
+$$
+g(\omega)\,\mathrm{d}\omega = \frac{3V}{2\pi^2 c_s^3}\,\omega^2\,\mathrm{d}\omega.
+$$
+
+Unlike vacuum light, a crystal of $N$ atoms has only $3N$ vibrational degrees of freedom (no wave can be shorter than twice the atomic spacing). The <Term id="debye-model">Debye model</Term> cuts the continuum off at the cutoff frequency $\omega_D$ where the mode count hits $3N$, defining the <Term id="debye-temperature">Debye temperature</Term> $\theta_D = \hbar\omega_D/\kB$:
+
+$$
+\int_0^{\omega_D} g(\omega)\,\mathrm{d}\omega = 3N \qquad \Longrightarrow \qquad \omega_D = c_s\left(6\pi^2 \frac{N}{V}\right)^{1/3}, \qquad \theta_D = \frac{\hbar\omega_D}{\kB}.
+$$
+
+Summing Step 1's heat capacity per mode over $g(\omega)$ with $x = \hbar\omega/(\kB T)$ yields the Debye integral:
+
+<Formula tex="C_V^{\mathrm{D}}(T) = 9N\kB\left(\frac{T}{\theta_D}\right)^3 \int_0^{\theta_D/T} \frac{x^4 e^x}{\left(e^x - 1\right)^2}\,\mathrm{d}x" label="The Debye heat capacity of a crystal; no elementary closed form exists at intermediate T" />
+
+Check both limits:
+
+- **Hot ($T \gg \theta_D$):** the integrand is $x^2(1 - x^2/12 + \cdots)$ over the short interval $[0, \theta_D/T]$, giving $C_V^{\mathrm{D}} = 3N\kB\big(1 - (\theta_D/T)^2/20 + \cdots\big) \to 3N\kB$. Notice why Debye and Einstein match at high $T$ when $\theta_E = \sqrt{3/5}\,\theta_D$: both leading corrections are $1 - \langle(\hbar\omega/(\kB T))^2\rangle/12$, and the mean of $\omega^2$ under Debye's $\omega^2$ distribution is $\tfrac35\omega_D^2$.
+- **Cold ($T \ll \theta_D$, in practice $T \lesssim \theta_D/50$):** the upper limit $\theta_D/T$ goes to $\infty$, where $\int_0^\infty x^4 e^x/(e^x - 1)^2\,\mathrm{d}x = 4\pi^4/15$, yielding the <Term id="debye-t3-law">Debye $T^3$ law</Term>:
+
+<Formula tex="C_V \approx \frac{12\pi^4}{5}\,N\kB\left(\frac{T}{\theta_D}\right)^3 \qquad \left(\frac{12\pi^4}{5}R = 1944\,\mathrm{J/(mol\cdot K)}\right)" label="The Debye T³ law in the cold limit T ≪ θ_D: the Stefan–Boltzmann law of sound" />
+
+The physics behind $T^3$ is transparent: at temperature $T$, only sound modes with $\hbar\omega \lesssim \kB T$ are thermally active — roughly $V(\kB T/(\hbar c_s))^3$ of them, just like photons — and each active mode holds $\sim \kB T$, so $U \propto T^4$ and $C = \partial U/\partial T \propto T^3$. Even better, $\theta_D$ can be predicted *before* measuring any heat capacity, purely from measured sound speeds and atomic density: that elastic estimate gives $\theta_D = 216.4\,\mathrm{K}$ for silver and $2253\,\mathrm{K}$ for diamond, remarkably close to calorimetric measurements.
+
+Now look at the log–log plot in figure 16.1b against NIST silver data ($4$–$100\,\mathrm{K}$, conduction electrons subtracted). Fitting one parameter by least squares on fractional residuals gives Debye $\theta_D = 218.4\,\mathrm{K}$ with an RMS error of **$6.4\%$**, tracking the slope-$3$ line cleanly down to $1\,\mathrm{K}$. The best Einstein fit ($\theta_E = 122.7\,\mathrm{K}$) suffers an RMS error of **$55.3\%$**, falling $10\times$ too low by $10\,\mathrm{K}$ and collapsing completely off the bottom below $5\,\mathrm{K}$. **No lowering of $\theta_E$ can turn an exponential into a power law:** cold crystals decisively reject Einstein and choose Debye.
+
+</Step>
+
+<Step fig="fig-16-1b" set={{ mode: 'models', thetaD: 226, thetaE: 160, logScale: true, subtractElec: false }} id="silver-electrons">
+
+**Against reality: what NIST silver teaches us beyond Debye.** Turn off **Subtract electronic $\gamma T$** in figure 16.1b so the raw NIST silver data ($1$–$300\,\mathrm{K}$, Smith and Fickett, 1995) appear on the log–log graph. Three real-world effects show through the one-parameter caricature:
+
+1. **Conduction electrons below $4\,\mathrm{K}$.** In a metal, conduction electrons contribute a heat capacity linear in temperature, $C_{\mathrm{el}} = \gamma T$ (explained by the Fermi sea in module 17). For silver, $\gamma = 0.6409\,\mathrm{mJ/(mol\cdot K^2)}$. At $4\,\mathrm{K}$ electrons already supply $20\%$ of the total heat capacity; by $2\,\mathrm{K}$ they supply half; by $1\,\mathrm{K}$ they supply $80\%$, bending the raw log–log slope between $1$ and $3\,\mathrm{K}$ from $3.00$ down to $1.87$. Plotting $C/T = \gamma + \beta T^2$ below $6\,\mathrm{K}$ separates the two straight-line pieces cleanly, yielding $\gamma = 0.651\,\mathrm{mJ/(mol\cdot K^2)}$ and $\theta_D = 226.0\,\mathrm{K}$ (literature $226.6\,\mathrm{K}$).
+2. **Running $\theta_D(T)$ drift.** Real crystal phonon dispersions are neither isotropic nor strictly linear up to $\omega_D$. Solving the Debye formula point-by-point for the $\theta_D$ that matches each silver measurement gives $226\,\mathrm{K}$ below $6\,\mathrm{K}$, $210\,\mathrm{K}$ near $25\,\mathrm{K}$, and $215\,\mathrm{K}$ near $80\,\mathrm{K}$, compared with $218.4\,\mathrm{K}$ across $4$–$100\,\mathrm{K}$. That $7\%$ wander is the true phonon spectrum peeking through — which is why any quoted $\theta_D$ should always name the temperature range it came from.
+3. **$C_P - C_V$ and anharmonicity at room temperature.** Calorimeters measure $C_P$ at constant pressure, while Debye computes $C_V$ at constant volume. Module 10's thermodynamic identity $C_P - C_V = TV\alpha^2/\kappa_T$ vanishes as $T \to 0$, contributes $\sim 1\%$ at $100\,\mathrm{K}$ and $\sim 4\%$ at $300\,\mathrm{K}$, and together with mild anharmonicity pushes silver's $C_P$ above the Dulong–Petit line $3R = 24.94\,\mathrm{J/(mol\cdot K)}$ by $260\,\mathrm{K}$ (reaching $25.4\,\mathrm{J/(mol\cdot K)}$ at room temperature).
+
+</Step>
+
+<Step fig="fig-16-1b" set={{ mode: 'models', thetaD: 2230, thetaE: 1310, logScale: false, subtractElec: true }} id="diamond-vs-lead">
+
+**Diamond versus lead: why "room temperature" is cold for one and hot for the other.** Both solids obey the same quantum rule, yet at $298\,\mathrm{K}$ they sit on opposite ends of the Debye curve:
+
+- **Diamond** has tiny carbon atoms linked by extraordinarily stiff covalent bonds, so its sound speed is huge ($\sim 12\,\mathrm{km/s}$) and its low-temperature Debye temperature is $\theta_D \approx 2230\,\mathrm{K}$ (matching the sound-speed estimate $2253\,\mathrm{K}$). Room temperature is only $T/\theta_D \approx 0.13$ — deeply quantum! Measured diamond heat capacity at $298\,\mathrm{K}$ is $6.12\,\mathrm{J/(mol\cdot K)}$, just $25\%$ of $3R$. (Using $\theta_D = 2230\,\mathrm{K}$ predicts $16\%$ of $3R$; reproducing $6.12\,\mathrm{J/(mol\cdot K)}$ requires an effective $\theta_D(298\,\mathrm{K}) \approx 1860\,\mathrm{K}$, showing diamond's $\theta_D$ drifts too.) Cool diamond from $300\,\mathrm{K}$ to $30\,\mathrm{K}$ and Debye predicts a drop by roughly a factor of **$870$** — close to the $10^3$ of a pure $T^3$ law (whereas Einstein with $\theta_E = 1310\,\mathrm{K}$ would predict an absurd drop by $10^{15}$).
+- **Lead** has heavy atoms ($207\,\mathrm{u}$) and soft bonds, giving $\theta_D \approx 105\,\mathrm{K}$. At $298\,\mathrm{K}$, $T/\theta_D \approx 2.8$ — thoroughly classical. Its measured room-temperature heat capacity is $26.84\,\mathrm{J/(mol\cdot K)}$, $8\%$ *above* $3R$ because of $C_P - C_V$ and anharmonic vibrations.
+
+</Step>
+
+<Step fig="fig-16-1b" set={{ mode: 'modes', tRatio: 1.0 }} id="model-verification">
+
+**Model specification and computational verification.** Following <LessonLink id="0.1" anchor="epistemic-labels">lesson 0.1</LessonLink>, every claim above rests on an explicit <Term id="model-specification">model specification</Term>:
+
+- **System:** electromagnetic standing-wave modes in a cavity of volume $V$ at $T$ (or $3N$ crystal vibrational modes, at one frequency $\omega_E$ or on a Debye acoustic spectrum cut off at $\omega_D$), each quantized in integer multiples of $h\nu$.
+- **Dynamics:** none — every curve is an equilibrium thermal state; nothing evolves in time.
+- **Boundary:** rigid, perfectly reflecting cavity walls held at $T$, with a small hole emitting flux $(c/4)u$; rigid crystal volume $V$ in thermal contact with a bath at $T$.
+- **Ensemble:** canonical, mode by mode — each mode exchanges energy with the walls or the rest of the lattice as its bath.
+- **Ignored:** zero-point energy $\tfrac12 h\nu$ (temperature-independent shift); photon–photon interactions (absent in vacuum); wall emissivity variations ($\varepsilon(\lambda) \le 1$ on real surfaces); conduction electrons $\gamma T$, thermal expansion ($C_P - C_V$), anharmonicity, and multi-branch real phonon dispersions.
+- **Valid when:** cavity dimensions $\gg hc/(\kB T)$ ($48\,\mu\mathrm{m}$ at $300\,\mathrm{K}$) so modes form a continuum; radiation is thermal and in equilibrium with the walls; for Debye solids, insulating crystals or metals above a few kelvin and below significant anharmonicity.
+- **Failure modes:** microscopic or ultra-cold cavities showing discrete modes; non-thermal light (lasers, LEDs, discharge lamps); metals below $\sim 2\,\mathrm{K}$ where electronic $\gamma T$ dominates; real phonon spectra causing $5$–$20\%$ drift in $\theta_D(T)$; high-$T$ $C_P$ exceeding $3R$.
+
+**Computational verification** (deterministic checks reproduced in the laboratory notebook — an <Term id="epistemic-label">epistemic label</Term> of *numerical observation* confirming each derivation):
+
+1. **Mode sum:** summing Boltzmann weights over $4000$ levels matches $\langle n\rangle = 1/(e^x - 1)$ to $10^{-12}$ at $30$, $300$, and $3000\,\mathrm{K}$.
+2. **Discrete cavity lattice:** enumerating integer triples in a cube falls short of $8\pi V\nu^3/(3c^3)$ by $11.2\%$ at $|\mathbf{n}| = 20$, $2.8\%$ at $80$, and $0.70\%$ at $320$, halving whenever $|\mathbf{n}|$ doubles — matching the $(9/4)/|\mathbf{n}|$ face correction.
+3. **Stefan–Boltzmann quadrature:** Simpson's rule over $u_\nu$ on $4096$ intervals reproduces $aT^4$ to relative error $6 \times 10^{-11}$ (shrinking $16\times$ per grid halving) and gives a log–log slope of $4$ to $3 \times 10^{-15}$; an independent logarithmic integral over $u_\lambda$ reproduces $aT^4$ to $5 \times 10^{-15}$ while locating the two peaks at $2.8214\,\kB T/h$ and $hc/(4.9651\,\kB T)$ ($\nu_{\max}\lambda_{\max}/c = 0.5683$).
+4. **Solids asymptotics:** numerical Debye integration confirms high-$T$ $1 - x^2/20$ (versus Einstein $1 - x^2/12$) to fourth order, and low-$T$ log–log slope $3$ to $10^{-15}$ below $\theta_D/50$ (where Einstein's log–log slope across $\theta/40$ to $\theta/10$ is $\approx 19$).
+
+<Note kind="note" id="greenhouse-toy">
+
+**Advanced aside (safe to skip on a first pass): a planet's energy balance.** Apply Stefan–Boltzmann and Wien to Earth. Intercepting sunlight across its disc $\pi R^2$ at solar constant $S = 1361\,\mathrm{W/m^2}$ with reflected albedo $A \approx 0.3$ and radiating from its full sphere $4\pi R^2$, a bare blackbody Earth satisfies
+
+$$
+\sigma T_e^4 = \frac{(1 - A)S}{4} = 238\,\mathrm{W/m^2} \qquad \Longrightarrow \qquad T_e = 255\,\mathrm{K} \;\; (-19\,^\circ\mathrm{C}),
+$$
+
+$33\,\mathrm{K}$ colder than Earth's measured mean surface temperature of $288\,\mathrm{K}$ ($15\,^\circ\mathrm{C}$). Now add a single atmospheric layer that is transparent to incoming sunlight (peaking at $0.5\,\mu\mathrm{m}$) and completely black to outgoing terrestrial infrared (peaking near $11\,\mu\mathrm{m}$ — Wien's law separates the two bands by a factor of $20$). The layer at temperature $T_a$ radiates $\sigma T_a^4$ both upward to space and downward to the ground. Energy balance at the top of the atmosphere sets $\sigma T_a^4 = (1 - A)S/4 = \sigma T_e^4$ (so $T_a = T_e$), and balance at the surface gives $\sigma T_s^4 = (1 - A)S/4 + \sigma T_a^4 = 2\sigma T_e^4$, so $T_s = 2^{1/4} T_e = 303\,\mathrm{K}$. With $n$ such layers, $T_s = (n + 1)^{1/4} T_e$. The toy brackets reality ($255\,\mathrm{K}$ bare, $303\,\mathrm{K}$ one black layer, $288\,\mathrm{K}$ real Earth with an $8$–$13\,\mu\mathrm{m}$ atmospheric window and convection) and captures the true mechanism: greenhouse gases warm the surface by raising the altitude — and lowering the temperature — from which the planet radiates to space. **Open question:** while doubling $\mathrm{CO}_2$ adds a well-known $\sim 4\,\mathrm{W/m^2}$ of direct radiative forcing ($\sim 1.2\,\mathrm{K}$ alone), the full equilibrium climate sensitivity depends on water-vapour, ice-albedo, and especially cloud feedbacks; the IPCC (2021) assesses the likely range as $2.5$–$4\,\mathrm{K}$ with a best estimate of $3\,\mathrm{K}$.
+
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-16-1-1" title="The Sun's two peaks">
+
+The Sun's photosphere radiates closely as a blackbody at $T = 5772\,\mathrm{K}$.
+
+(a) Find the wavelength $\lambda_{\max}$ at which $u_\lambda$ peaks.
+
+(b) Find the frequency $\nu_{\max}$ at which $u_\nu$ peaks, and compute the wavelength $\lambda(\nu_{\max}) = c/\nu_{\max}$ of a photon at that frequency.
+
+(c) Verify the universal ratio $\nu_{\max}\lambda_{\max}/c$.
+
+<Solution>
+
+**Given:** $T = 5772\,\mathrm{K}$, $h = 6.6261 \times 10^{-34}\,\mathrm{J\cdot s}$, $\kB = 1.3806 \times 10^{-23}\,\mathrm{J/K}$, $c = 2.9979 \times 10^8\,\mathrm{m/s}$, $b = 2.8978 \times 10^{-3}\,\mathrm{m\cdot K}$.
+
+**General law:** Wien's displacement law in both spectral variables: $\lambda_{\max} T = b = hc/(4.9651\,\kB)$ and $\nu_{\max} = 2.8214\,\kB T/h$.
+
+**Symbolic result:**
+
+$$
+\lambda_{\max} = \frac{hc}{4.9651\,\kB T} \qquad \nu_{\max} = 2.8214\,\frac{\kB T}{h} \qquad \lambda(\nu_{\max}) = \frac{c}{\nu_{\max}} = \frac{hc}{2.8214\,\kB T}
+$$
+
+$$
+\frac{\nu_{\max}\lambda_{\max}}{c} = \frac{\lambda_{\max}}{\lambda(\nu_{\max})} = \frac{2.8214}{4.9651} = 0.5682.
+$$
+
+**Limit check:** as $T \to \infty$, $\nu_{\max} \to \infty$ and $\lambda_{\max} \to 0$ (hotter blackbodies shift blueward), while $T$ cancels identically from the ratio $\nu_{\max}\lambda_{\max}/c = 0.5682$ at every temperature from the $2.725\,\mathrm{K}$ CMB to a $10^7\,\mathrm{K}$ stellar core.
+
+**Units:** $[b/T] = (\mathrm{m\cdot K})/\mathrm{K} = \mathrm{m}$; $[\kB T/h] = \mathrm{J}/(\mathrm{J\cdot s}) = \mathrm{s}^{-1} = \mathrm{Hz}$; $[c/\nu_{\max}] = (\mathrm{m/s})/\mathrm{s}^{-1} = \mathrm{m}$; the ratio is dimensionless.
+
+**Substitution:** (a) $\lambda_{\max} = (2.8978 \times 10^{-3}\,\mathrm{m\cdot K}) / 5772\,\mathrm{K} = 5.020 \times 10^{-7}\,\mathrm{m} = 502\,\mathrm{nm}$. (b) $\nu_{\max} = 2.8214 \times (1.3806 \times 10^{-23} \times 5772)/(6.6261 \times 10^{-34}) = 3.393 \times 10^{14}\,\mathrm{Hz} = 339\,\mathrm{THz}$, giving $\lambda(\nu_{\max}) = (2.9979 \times 10^8)/(3.393 \times 10^{14}) = 8.835 \times 10^{-7}\,\mathrm{m} = 883\,\mathrm{nm}$. (c) $502/883.5 = 0.568$.
+
+**Result:** (a) $\lambda_{\max} = 502\,\mathrm{nm}$ (green visible light). (b) $\nu_{\max} = 339\,\mathrm{THz}$, corresponding to $883\,\mathrm{nm}$ (invisible near-infrared). (c) $\nu_{\max}\lambda_{\max}/c = 0.568$ — the two peaks are distinct photons separated by a factor of $1.76$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-16-1-2" title="An oven, doubled">
+
+The interior walls of a kitchen oven are raised from $T_1 = 300\,\mathrm{K}$ to $T_2 = 600\,\mathrm{K}$.
+
+(a) By what factor does the total electromagnetic power radiated per unit area increase?
+
+(b) Compute the wavelength peak $\lambda_{\max}$ before and after heating.
+
+(c) Explain briefly why the spectrum at $600\,\mathrm{K}$ is not simply the $300\,\mathrm{K}$ spectrum scaled upward by a single factor.
+
+<Solution>
+
+**Given:** $T_1 = 300\,\mathrm{K}$, $T_2 = 600\,\mathrm{K}$ ($T_2/T_1 = 2$), $b = 2.8978 \times 10^{-3}\,\mathrm{m\cdot K}$.
+
+**General law:** Stefan–Boltzmann flux $j = \sigma T^4$; Wien's displacement law $\lambda_{\max} = b/T$.
+
+**Symbolic result:**
+
+$$
+\frac{j_2}{j_1} = \left(\frac{T_2}{T_1}\right)^4 \qquad \lambda_{\max,1} = \frac{b}{T_1} \qquad \lambda_{\max,2} = \frac{b}{T_2} = \frac{T_1}{T_2}\,\lambda_{\max,1}.
+$$
+
+**Limit check:** if $T_2 \to T_1$, $j_2/j_1 \to 1$ and $\lambda_{\max,2} \to \lambda_{\max,1}$. For any $T_2 > T_1$, power grows as the fourth power while peak wavelength shrinks inversely, so the curve both rises and shifts left on a wavelength plot.
+
+**Units:** $j_2/j_1$ is a dimensionless ratio; $[b/T] = (\mathrm{m\cdot K})/\mathrm{K} = \mathrm{m}$.
+
+**Substitution:** (a) $j_2/j_1 = (600/300)^4 = 2^4 = 16$. (b) $\lambda_{\max,1} = (2.8978 \times 10^{-3})/300 = 9.66 \times 10^{-6}\,\mathrm{m} = 9.66\,\mu\mathrm{m}$; $\lambda_{\max,2} = 9.66\,\mu\mathrm{m}/2 = 4.83\,\mu\mathrm{m}$.
+
+**Result:** (a) Total radiated power increases by a factor of $16$. (b) The wavelength peak halves from $9.66\,\mu\mathrm{m}$ to $4.83\,\mu\mathrm{m}$ (both still in the infrared, which is why a $600\,\mathrm{K}$ oven remains dark). (c) At fixed frequency, $u_\nu(600\,\mathrm{K})/u_\nu(300\,\mathrm{K}) = (e^{x_1} - 1)/(e^{x_1/2} - 1) = e^{x_1/2} + 1$, which equals $2$ only in the far low-frequency tail ($x_1 \to 0$) and grows exponentially without bound at high frequency as previously frozen-out modes turn on.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-16-1-3" title="Photons in a room and in intergalactic space">
+
+(a) Calculate the equilibrium photon number density $n$ in a cubic centimetre of a room at $T_{\mathrm{room}} = 300\,\mathrm{K}$, and in a cubic centimetre of intergalactic space filled with the cosmic microwave background at $T_{\mathrm{CMB}} = 2.725\,\mathrm{K}$.
+
+(b) Compute the mean energy per photon $\langle E_{\mathrm{ph}}\rangle = u/n$ in terms of $\kB T$, and evaluate it in electronvolts for a CMB photon.
+
+<Solution>
+
+**Given:** $T_{\mathrm{room}} = 300\,\mathrm{K}$, $T_{\mathrm{CMB}} = 2.725\,\mathrm{K}$, $\zeta(3) = 1.20206$, $1\,\mathrm{eV} = 1.6022 \times 10^{-19}\,\mathrm{J}$, $1\,\mathrm{m}^3 = 10^6\,\mathrm{cm}^3$.
+
+**General law:** $n = 16\pi\zeta(3)(\kB T/(hc))^3$ and $u = (8\pi^5/15)\kB T(\kB T/(hc))^3$.
+
+**Symbolic result:**
+
+$$
+n(T) = 16\pi\zeta(3)\left(\frac{\kB T}{hc}\right)^3 \qquad \langle E_{\mathrm{ph}}\rangle = \frac{u}{n} = \frac{\pi^4}{30\,\zeta(3)}\,\kB T \approx 2.701\,\kB T.
+$$
+
+**Limit check:** as $T \to 0$, both $n \to 0$ (photons disappear into the walls) and $\langle E_{\mathrm{ph}}\rangle \to 0$. Notice that $\langle E_{\mathrm{ph}}\rangle = 2.701\,\kB T$ is strictly larger than the classical mode energy $\kB T$ because the $\nu^2$ mode density weights higher-frequency photons more heavily, while still remaining of order $\kB T$.
+
+**Units:** $[\kB T/(hc)] = \mathrm{J}/(\mathrm{J\cdot s\cdot m/s}) = \mathrm{m}^{-1}$, so $[n] = \mathrm{m}^{-3}$; $[\kB T] = \mathrm{J}$, converted to $\mathrm{eV}$ via $1\,\mathrm{eV} = 1.6022 \times 10^{-19}\,\mathrm{J}$.
+
+**Substitution:** first evaluate $\kB/(hc) = (1.38065 \times 10^{-23})/(6.62607 \times 10^{-34} \times 2.99792 \times 10^8) = 69.503\,\mathrm{m}^{-1}\cdot\mathrm{K}^{-1}$, so the prefactor is $16\pi(1.20206)(69.503)^3 = 2.0287 \times 10^7\,\mathrm{m}^{-3}\cdot\mathrm{K}^{-3}$. (a) At $300\,\mathrm{K}$: $n = 2.0287 \times 10^7 \times 300^3 = 5.48 \times 10^{14}\,\mathrm{m}^{-3} = 5.48 \times 10^8\,\mathrm{cm}^{-3}$. At $2.725\,\mathrm{K}$: $n = 2.0287 \times 10^7 \times 2.725^3 = 4.105 \times 10^8\,\mathrm{m}^{-3} = 411\,\mathrm{cm}^{-3}$. (b) At $2.725\,\mathrm{K}$: $\langle E_{\mathrm{ph}}\rangle = 2.701 \times 1.38065 \times 10^{-23} \times 2.725 = 1.016 \times 10^{-22}\,\mathrm{J} = 6.34 \times 10^{-4}\,\mathrm{eV}$.
+
+**Result:** (a) $5.48 \times 10^8$ thermal photons per $\mathrm{cm}^3$ in a $300\,\mathrm{K}$ room, and $411$ CMB photons per $\mathrm{cm}^3$ throughout intergalactic space (outnumbering cosmic baryons by more than a billion to one). (b) $\langle E_{\mathrm{ph}}\rangle = 2.701\,\kB T = 6.34 \times 10^{-4}\,\mathrm{eV}$ for a CMB photon.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-16-1-4" title="Module 01's constant heat capacity, quantified">
+
+In <LessonLink id="1.1" anchor="unequal">lesson 1.1</LessonLink>, an Einstein solid was treated as having a constant heat capacity $C = \kB$ per oscillator ($3N\kB$ for $N$ atoms).
+
+(a) Using Einstein's exact formula, compute the fraction $C/(3N\kB)$ at $T = \theta_E/2$, $T = \theta_E$, and $T = 5\theta_E$.
+
+(b) Compare the result at $T = 5\theta_E$ with the high-temperature series $1 - (\theta_E/T)^2/12$, and state where lesson 1.1's constant-$C$ approximation is safe.
+
+<Solution>
+
+**Given:** dimensionless ratios $T/\theta_E \in \{\tfrac12, 1, 5\}$, i.e. $x = \theta_E/T \in \{2, 1, 0.2\}$.
+
+**General law:** Einstein heat capacity $C/(3N\kB) = x^2 e^x/(e^x - 1)^2$; high-$T$ expansion $1 - x^2/12 + x^4/240 - \cdots$.
+
+**Symbolic result:**
+
+$$
+\frac{C}{3N\kB} = \frac{x^2 e^x}{\left(e^x - 1\right)^2} \approx 1 - \frac{x^2}{12} \qquad (x \ll 1).
+$$
+
+**Limit check:** as $x \to 0$ ($T \gg \theta_E$), $e^x - 1 \approx x$ and $e^x \to 1$, so $C/(3N\kB) \to 1$ (Dulong–Petit). As $x \to \infty$ ($T \ll \theta_E$), $C/(3N\kB) \approx x^2 e^{-x} \to 0$. At every finite $x > 0$, $C/(3N\kB)$ is strictly less than $1$.
+
+**Units:** $x = \theta_E/T$ and $C/(3N\kB)$ are both dimensionless.
+
+**Substitution:** (a) At $x = 2$ ($T = \theta_E/2$): $e^2 = 7.3891$, so $4 \times 7.3891 / (6.3891)^2 = 29.556/40.820 = 0.7241$. At $x = 1$ ($T = \theta_E$): $e = 2.7183$, so $1 \times 2.7183 / (1.7183)^2 = 2.7183/2.9525 = 0.9207$. At $x = 0.2$ ($T = 5\theta_E$): $e^{0.2} = 1.22140$, so $0.04 \times 1.22140 / (0.22140)^2 = 0.048856/0.049019 = 0.9967$. (b) Series at $x = 0.2$: $1 - 0.04/12 = 1 - 0.00333 = 0.9967$, matching to all four digits.
+
+**Result:** (a) $0.724$ at $\theta_E/2$, $0.921$ at $\theta_E$, and $0.9967$ at $5\theta_E$. (b) The high-$T$ series matches to four significant figures by $5\theta_E$; lesson 1.1's constant-$C$ picture holds within $8\%$ above $T = \theta_E$ and breaks down rapidly below it (already $28\%$ wrong at $\theta_E/2$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-16-1-5" title="Silver at 4 K">
+
+Silver's low-temperature Debye temperature is $\theta_D = 226\,\mathrm{K}$ and its electronic heat-capacity coefficient is $\gamma = 0.641\,\mathrm{mJ/(mol\cdot K^2)}$.
+
+(a) Predict silver's molar heat capacity at $T = 4.0\,\mathrm{K}$, separating the lattice (Debye) and conduction-electron contributions.
+
+(b) Compare the sum with the NIST recommended value $0.0134\,\mathrm{J/(mol\cdot K)}$, and find what fraction comes from the electrons.
+
+<Solution>
+
+**Given:** $T = 4.0\,\mathrm{K}$, $\theta_D = 226\,\mathrm{K}$ ($T/\theta_D = 0.0177 < 1/50$), $\gamma = 0.641 \times 10^{-3}\,\mathrm{J/(mol\cdot K^2)}$, $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, NIST value $0.0134\,\mathrm{J/(mol\cdot K)}$.
+
+**General law:** because $T/\theta_D = 1/56.5 < 1/50$, the cold-limit Debye $T^3$ law applies: $C_{\mathrm{lat}} = (12\pi^4/5)R(T/\theta_D)^3$; metallic conduction electrons add $C_{\mathrm{el}} = \gamma T$.
+
+**Symbolic result:**
+
+$$
+C(T) = C_{\mathrm{lat}}(T) + C_{\mathrm{el}}(T) = \frac{12\pi^4}{5}R\left(\frac{T}{\theta_D}\right)^3 + \gamma T.
+$$
+
+**Limit check:** as $T \to 0$, both terms vanish, with $T^3$ shrinking faster than $T$ so electrons dominate below the crossover $T_* = \sqrt{\gamma/\beta} \approx 2.0\,\mathrm{K}$. Checking $T/\theta_D = 4/226 = 0.0177 \ll 1$ confirms the upper limit $\theta_D/T = 56.5$ can be replaced by $\infty$ to better than $10^{-11}$.
+
+**Units:** $[R(T/\theta_D)^3] = \mathrm{J/(mol\cdot K)}$; $[\gamma T] = [\mathrm{J/(mol\cdot K^2)}]\cdot\mathrm{K} = \mathrm{J/(mol\cdot K)}$.
+
+**Substitution:** molar Debye prefactor $(12\pi^4/5)(8.3145) = 1943.7\,\mathrm{J/(mol\cdot K)}$. (a) Lattice: $C_{\mathrm{lat}} = 1943.7 \times (4.0/226)^3 = 1943.7 \times 5.544 \times 10^{-6} = 0.01078\,\mathrm{J/(mol\cdot K)}$. Electrons: $C_{\mathrm{el}} = 0.641 \times 10^{-3} \times 4.0 = 0.00256\,\mathrm{J/(mol\cdot K)}$. Total: $C = 0.01078 + 0.00256 = 0.01334\,\mathrm{J/(mol\cdot K)}$. (b) Electronic share: $0.00256/0.01334 = 0.192$ ($19.2\%$).
+
+**Result:** (a) $C_{\mathrm{lat}} = 0.0108\,\mathrm{J/(mol\cdot K)}$, $C_{\mathrm{el}} = 0.0026\,\mathrm{J/(mol\cdot K)}$, total $0.0133\,\mathrm{J/(mol\cdot K)}$. (b) The sum matches the NIST value $0.0134\,\mathrm{J/(mol\cdot K)}$ within $0.5\%$; omitting the conduction electrons would leave the prediction $20\%$ too low.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-16-1-6" title="The Sun's luminosity">
+
+The Sun's radius is $R_\odot = 6.957 \times 10^8\,\mathrm{m}$ and its effective surface temperature is $T = 5772\,\mathrm{K}$. Estimate its total radiated power (luminosity $L$), and explain why the result agrees so tightly with the IAU nominal solar luminosity $3.828 \times 10^{26}\,\mathrm{W}$.
+
+<Solution>
+
+**Given:** $R_\odot = 6.957 \times 10^8\,\mathrm{m}$, $T = 5772\,\mathrm{K}$, $\sigma = 5.67037 \times 10^{-8}\,\mathrm{W/(m^2\cdot K^4)}$.
+
+**General law:** Stefan–Boltzmann flux $j = \sigma T^4$ integrated over a spherical surface of area $4\pi R_\odot^2$.
+
+**Symbolic result:**
+
+$$
+L = 4\pi R_\odot^2\,\sigma T^4.
+$$
+
+**Limit check:** doubling a star's radius at fixed $T$ quadruples $L$; doubling $T$ at fixed radius multiplies $L$ by $16$; letting $R_\odot \to 0$ or $T \to 0$ sends $L \to 0$.
+
+**Units:** $[R_\odot^2 \sigma T^4] = \mathrm{m}^2 \cdot \mathrm{W/(m^2\cdot K^4)} \cdot \mathrm{K}^4 = \mathrm{W}$.
+
+**Substitution:** $4\pi R_\odot^2 = 4\pi(6.957 \times 10^8)^2 = 6.082 \times 10^{18}\,\mathrm{m}^2$; $T^4 = 5772^4 = 1.1100 \times 10^{15}\,\mathrm{K}^4$; $\sigma T^4 = 6.294 \times 10^7\,\mathrm{W/m^2}$; $L = (6.082 \times 10^{18})(6.294 \times 10^7) = 3.828 \times 10^{26}\,\mathrm{W}$.
+
+**Result:** $L = 3.83 \times 10^{26}\,\mathrm{W}$. The agreement to four digits with the IAU nominal luminosity ($3.828 \times 10^{26}\,\mathrm{W}$) is not accidental: a star's "effective temperature" $T_{\mathrm{eff}} = 5772\,\mathrm{K}$ is *defined* as the blackbody temperature that radiates the star's measured luminosity through $4\pi R_\odot^2 \sigma T_{\mathrm{eff}}^4$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Check yourself"
+  ids={['Q-16.1-mode-energy-3kbt', 'Q-16.1-uv-catastrophe-cause', 'Q-16.1-sun-dual-peaks', 'Q-16.1-oven-power-factor', 'Q-16.1-photon-mu-zero', 'Q-16.1-photon-number-doubled', 'Q-16.1-einstein-half-theta', 'Q-16.1-cold-crystal-slope']}
+/>
+
+<Summary title="What we learned">
+
+- **One rule kills both catastrophes:** restricting every harmonic mode of frequency $\nu$ to whole multiples of $h\nu$ replaces classical equipartition $\kB T$ with $\langle E\rangle = h\nu/(e^{h\nu/(\kB T)} - 1)$. Cheap modes ($h\nu \ll \kB T$) recover $\kB T$; expensive modes ($h\nu \gg \kB T$) freeze out exponentially — not because motion stops (zero-point energy $\tfrac12 h\nu$ remains at $T = 0$), but because a cold bath cannot afford a whole quantum.
+- **Planck's law and the dual-peak trap:** multiplying cavity mode density $g(\nu)\,\mathrm{d}\nu = (8\pi V/c^3)\nu^2\,\mathrm{d}\nu$ by $\langle E\rangle$ kills the Rayleigh–Jeans ultraviolet catastrophe. Converting between spectral densities requires the Jacobian $u_\lambda = u_\nu(c/\lambda^2)$, which shifts the maximum: $\nu_{\max} = 2.821\,\kB T/h$ and $\lambda_{\max} T = 2.898 \times 10^{-3}\,\mathrm{m\cdot K}$ always satisfy $\nu_{\max}\lambda_{\max}/c = 0.568$ ($502\,\mathrm{nm}$ vs $339\,\mathrm{THz} \leftrightarrow 883\,\mathrm{nm}$ for the Sun).
+- **Stefan–Boltzmann and spectral reshaping:** total energy density $u = aT^4$ and surface flux $j = \sigma T^4$ scale as $T^4$. Doubling $T$ shifts the peak to double the frequency, unlocks frozen-out modes, and multiplies total power by $16$ — never merely rescaling the old spectrum taller.
+- **Photon gas and the CMB:** cavity radiation obeys $P = u/3$, $s = \tfrac43 aT^3$ (adiabatic $VT^3 = \mathrm{const}$), $n \propto T^3$ (so doubling $T$ creates $8\times$ as many photons, each with mean energy $2.701\,\kB T$), and $\mu = 0$ because non-conserved photon number minimizes $F(T, V, N)$. COBE/FIRAS confirms the Planck shape of the $2.725\,\mathrm{K}$ cosmic microwave background to parts in $10^5$.
+- **Solids — Einstein versus Debye:** Einstein's single frequency recovers Dulong–Petit $3N\kB$ when hot (quantifying lesson 1.1's constant-$C$ error: $8\%$ at $\theta_E$, $28\%$ at $\theta_E/2$) but collapses exponentially too fast when cold. Debye's acoustic phonon spectrum ($3N$ sound modes up to $\theta_D = \hbar\omega_D/\kB$) yields the low-$T$ $T^3$ law $C = (12\pi^4/5)N\kB(T/\theta_D)^3$, fitting NIST silver ($4$–$100\,\mathrm{K}$) to $6.4\%$ RMS where Einstein misses by $55.3\%$.
+- **Real calorimetric data:** metals add a linear electronic term $\gamma T$ that dominates below $\sim 2\,\mathrm{K}$, real phonon spectra cause a $\sim 7\%$ drift in $\theta_D(T)$, and $C_P - C_V$ plus anharmonicity lift room-temperature $C_P$ above $3R$ for soft metals like silver and lead, while stiff diamond ($\theta_D \approx 2230\,\mathrm{K}$) remains at a quarter of $3R$.
+- **Companion predictions resolved:** (1) per unit frequency the Sun peaks at $339\,\mathrm{THz}$ ($\leftrightarrow 883\,\mathrm{nm}$, infrared), not $597\,\mathrm{THz}$; (2) cooling diamond from $300\,\mathrm{K}$ to $30\,\mathrm{K}$ drops $C$ by $\sim 870\times$ (Debye $T^3$); (3) doubling a cavity's temperature multiplies the photon count by $2^3 = 8$, not $2$.
+
+<Revisit id="pred-16-1" />
+
+</Summary>
+
+</Page>
