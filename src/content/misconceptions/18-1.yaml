@@ -1,0 +1,145 @@
+# Misconceptions lesson 18.1 is built to catch. MC-diffusion-steady-speed, MC-fluctuations-are-error,
+# and MC-viscosity-vanishes-dilute are ThermoLab's register entries for module 18 (assessment/misconceptions.yml).
+# MC-microcanonical-cv-zero, MC-persistent-d-independent, and MC-gas-viscosity-like-liquid capture the other core traps.
+- id: MC-fluctuations-are-error
+  title:
+    en: Energy fluctuations in a canonical simulation are numerical error that a longer run removes
+    he: פלוקטואציות אנרגיה בסימולציה קנונית הן שגיאה נומרית שהרצה ארוכה יותר מסלקת
+  belief:
+    en: If a system's energy scatters by 2% from sample to sample, running the simulation ten times longer averages out the noise and shrinks the scatter itself.
+    he: אם האנרגיה של מערכת מתפזרת ב-⁦2%⁩ מדגימה לדגימה, הרצת הסימולציה פי עשרה יותר זמן תמצע את הרעש ותקטין את הפיזור עצמו.
+  truth:
+    en: >-
+      A longer run shrinks the standard error of the mean energy (by 1/√n) and measures the variance
+      more precisely, but it never shrinks σ_E itself. On a heat bath, σ_E = √(k_B T² C_V) is a
+      physical material property: a thousandfold longer run leaves σ_E unchanged at its exact heat-capacity value.
+    he: >-
+      הרצה ארוכה יותר מקטינה את שגיאת התקן של האנרגיה הממוצעת (פי ⁦√n⁩) ומודדת את השונות בדיוק
+      גבוה יותר, אך לעולם אינה מקטינה את ⁦σ_E⁩ עצמה. במגע עם מאגר חום, ⁦σ_E = √(k_B T² C_V)⁩ היא תכונה
+      פיזיקלית של החומר: הרצה ארוכה פי אלף משאירה את ⁦σ_E⁩ ללא שינוי בערך שקובע קיבול החום.
+  remedy:
+    lesson: '18.1'
+    anchor: fluctuation-cv
+    label:
+      en: Why canonical energy noise measures C_V and never shrinks with run length
+      he: מדוע רעש האנרגיה הקנוני מודד את ⁦C_V⁩ ואינו קטן כשההרצה מתארכת
+
+- id: MC-diffusion-steady-speed
+  title:
+    en: Diffusion carries particles at a steady speed, so distance grows proportionally to time
+    he: דיפוזיה מובילה חלקיקים במהירות קבועה, ולכן המרחק גדל ביחס ישר לזמן
+  belief:
+    en: If a dye front advances 1 cm in one day by diffusion, it moves at 1 cm per day and will reach 4 cm after four days.
+    he: אם חזית צבע מתקדמת ⁦1 cm⁩ ביום אחד בדיפוזיה, היא נעה במהירות ⁦1 cm⁩ ליום ותגיע ל-⁦4 cm⁩ אחרי ארבעה ימים.
+  truth:
+    en: >-
+      Diffusion has no steady speed: the diffusion equation contains only D (m²/s), so every contour
+      of a spreading front sits at a fixed multiple of √(D t). Four times as long moves the dye only
+      twice as far (2 cm, not 4 cm), and time to cross a distance L scales as L²/(2D).
+    he: >-
+      לדיפוזיה אין מהירות קבועה: משוואת הדיפוזיה מכילה רק את ⁦D⁩ (ביחידות ⁦m²/s⁩), ולכן כל קו שווה-ריכוז
+      של חזית מתפשטת נמצא במכפלה קבועה של ⁦√(D t)⁩. זמן ארוך פי ארבעה מקדם את הצבע רק פי שניים
+      (⁦2 cm⁩, לא ⁦4 cm⁩), והזמן לחצות מרחק ⁦L⁩ גדל כמו ⁦L²/(2D)⁩.
+  remedy:
+    lesson: '18.1'
+    anchor: spreading-fronts
+    label:
+      en: Why diffusion advances as √t instead of at a steady speed
+      he: מדוע דיפוזיה מתקדמת כמו ⁦√t⁩ ולא במהירות קבועה
+
+- id: MC-viscosity-vanishes-dilute
+  title:
+    en: Halving the density of a dilute gas halves its viscosity
+    he: הקטנת צפיפות של גז דליל בחצי מקטינה את צמיגותו בחצי
+  belief:
+    en: A more rarefied gas has fewer molecules to rub against each other, so pumping half the gas out of a sealed container at fixed temperature halves its viscosity.
+    he: בגז דליל יותר יש פחות מולקולות שמתחככות זו בזו, ולכן שאיבת מחצית מהגז ממכל אטום בטמפרטורה קבועה מקטינה את צמיגותו בחצי.
+  truth:
+    en: >-
+      Gas viscosity is momentum transport across layers, not rubbing: η ≈ (1/3) n m v̄ λ with
+      λ = 1/(√2 n σ), so density n cancels completely. Halving the carriers doubles each molecule's
+      mean free path, leaving η independent of pressure across decades (verified from 1 kPa to 1 MPa)
+      until λ approaches the apparatus size in a vacuum.
+    he: >-
+      צמיגות של גז היא הובלת תנע בין שכבות, לא חיכוך: ⁦η ≈ (1/3) n m v̄ λ⁩ עם ⁦λ = 1/(√2 n σ)⁩, ולכן
+      הצפיפות ⁦n⁩ מצטמצמת לחלוטין. הקטנת מספר הנושאים בחצי מכפילה את המהלך החופשי הממוצע של כל
+      מולקולה, ומשאירה את ⁦η⁩ בלתי תלויה בלחץ על פני סדרי גודל (מאומת מ-⁦1 kPa⁩ עד ⁦1 MPa⁩) עד ש-⁦λ⁩
+      מתקרב לגודל המתקן בריק.
+  remedy:
+    lesson: '18.1'
+    anchor: transport-trio
+    label:
+      en: Why dilute-gas viscosity and thermal conductivity are independent of pressure
+      he: מדוע הצמיגות והמוליכות התרמית של גז דליל אינן תלויות בלחץ
+
+- id: MC-microcanonical-cv-zero
+  title:
+    en: An isolated system with fixed energy has C_V = 0 because its energy variance is zero
+    he: למערכת מבודדת בעלת אנרגיה קבועה יש ⁦C_V = 0⁩ מפני ששונות האנרגיה שלה היא אפס
+  belief:
+    en: Applying σ_E² = k_B T² C_V to an isolated (microcanonical) gas whose energy never fluctuates implies that its heat capacity is zero.
+    he: יישום ⁦σ_E² = k_B T² C_V⁩ על גז מבודד (מיקרו-קנוני) שאנרגייתו אינה מתנודדת כלל מרמז שקיבול החום שלו הוא אפס.
+  truth:
+    en: >-
+      The fluctuation identity σ_E² = k_B T² C_V belongs strictly to the canonical ensemble, where a
+      heat bath allows energy to fluctuate. An isolated gas still has C_V = (3/2) N k_B if you warm it;
+      you simply cannot measure C_V from energy variance without a bath. For large N, canonical and
+      microcanonical thermodynamics agree because σ_E/⟨E⟩ ~ N^(−1/2) → 0.
+    he: >-
+      זהות הפלוקטואציה ⁦σ_E² = k_B T² C_V⁩ שייכת אך ורק לצבר הקנוני, שבו מאגר חום מאפשר לאנרגיה
+      להתנודד. לגז מבודד עדיין יש ⁦C_V = (3/2) N k_B⁩ אם מחממים אותו; פשוט אי-אפשר למדוד את ⁦C_V⁩
+      מתוך שונות האנרגיה בלי מאגר. עבור ⁦N⁩ גדול, התרמודינמיקה הקנונית והמיקרו-קנונית מסכימות מפני
+      ש-⁦σ_E/⟨E⟩ ~ N^(−1/2) → 0⁩.
+  remedy:
+    lesson: '18.1'
+    anchor: ensembles-and-n
+    label:
+      en: Why the fluctuation identity requires a bath, yet ensembles agree at large N
+      he: מדוע זהות הפלוקטואציה דורשת מאגר, ובכל זאת הצברים מסכימים ב-⁦N⁩ גדול
+
+- id: MC-persistent-d-independent
+  title:
+    en: The random-walk formula D = ℓ²/(2τ) holds even when successive steps are correlated
+    he: נוסחת ההילוך האקראי ⁦D = ℓ²/(2τ)⁩ תקפה גם כשצעדים עוקבים בעלי מתאם
+  belief:
+    en: Because every step has length ℓ and takes time τ with zero average drift, the diffusion coefficient is always ℓ²/(2τ) regardless of whether steps repeat previous steps.
+    he: מפני שכל צעד הוא באורך ⁦ℓ⁩ ונמשך זמן ⁦τ⁩ ללא סחיפה ממוצעת, מקדם הדיפוזיה הוא תמיד ⁦ℓ²/(2τ)⁩ בלי תלות בשאלה אם צעדים חוזרים על הצעד הקודם.
+  truth:
+    en: >-
+      D = ℓ²/(2τ) requires independent steps. When each step repeats its predecessor with probability q,
+      velocity memory persists across lags as q^k, and the Green–Kubo integral inflates D to
+      (ℓ²/(2τ))(1 + q)/(1 − q) — nineteen times larger at q = 0.9.
+    he: >-
+      הנוסחה ⁦D = ℓ²/(2τ)⁩ דורשת צעדים בלתי תלויים. כאשר כל צעד חוזר על קודמו בהסתברות ⁦q⁩, זיכרון
+      המהירות נשמר בהשהיות כמו ⁦q^k⁩, ואינטגרל גרין–קובו מנפח את ⁦D⁩ אל ⁦(ℓ²/(2τ))(1 + q)/(1 − q)⁩ —
+      גדול פי תשעה-עשר ב-⁦q = 0.9⁩.
+  remedy:
+    lesson: '18.1'
+    anchor: memory-green-kubo
+    label:
+      en: How velocity memory modifies D through the Green–Kubo integral
+      he: כיצד זיכרון מהירות משנה את ⁦D⁩ באמצעות אינטגרל גרין–קובו
+
+- id: MC-gas-viscosity-like-liquid
+  title:
+    en: Heating a dilute gas lowers its viscosity, just as heating honey lowers honey's viscosity
+    he: חימום גז דליל מקטין את צמיגותו, בדיוק כפי שחימום דבש מקטין את צמיגות הדבש
+  belief:
+    en: Warmer fluids always flow more easily, so raising the temperature of air or argon reduces its viscosity.
+    he: זורמים חמים יותר זורמים תמיד בקלות רבה יותר, ולכן העלאת הטמפרטורה של אוויר או ארגון מקטינה את צמיגותם.
+  truth:
+    en: >-
+      Liquids and dilute gases have opposite transport mechanisms. In a liquid, heating helps molecules
+      escape intermolecular cages, lowering viscosity. In a dilute gas, viscosity comes from ballistic
+      momentum exchange between layers, η ∝ m v̄/σ ∝ √T, so heating makes molecules fly faster and
+      increases viscosity.
+    he: >-
+      לנוזלים ולגזים דלילים יש מנגנוני הובלה הפוכים. בנוזל, חימום עוזר למולקולות להיחלץ מכלובים
+      בין-מולקולריים ולכן מקטין את הצמיגות. בגז דליל, הצמיגות נובעת מחילוף תנע בליסטי בין שכבות,
+      ⁦η ∝ m v̄/σ ∝ √T⁩, ולכן חימום מאיץ את המולקולות ומגדיל את הצמיגות.
+  remedy:
+    lesson: '18.1'
+    anchor: transport-trio
+    label:
+      en: Why dilute-gas viscosity grows as √T while liquid viscosity falls
+      he: מדוע צמיגות של גז דליל גדלה כמו ⁦√T⁩ בעוד צמיגות של נוזל יורדת
