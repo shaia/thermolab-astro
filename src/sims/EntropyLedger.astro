@@ -1,0 +1,7 @@
+---
+/** Exact Einstein entropy ledger live figure for lesson 9.1 MDX: <Spread fig="fig-9-1b" ... figure={EntropyLedger} figureProps={{ nA: 300, nB: 100 }}>. */
+import EntropyLedger, { type EntropyLedgerProps } from './EntropyLedger';
+type Props = EntropyLedgerProps;
+---
+
+<EntropyLedger client:visible {...Astro.props} />

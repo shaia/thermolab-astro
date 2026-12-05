@@ -1,0 +1,602 @@
+# Lesson 9.1 workbook: the fundamental relation S(U, V, N), slopes, equal-slope equilibrium,
+# Euler and Gibbs-Duhem, concavity and stability, entropy production, and the Einstein ledger.
+# Every problem is fresh and does not repeat lesson 9.1's six worked examples.
+# Every numerical value was verified against src/physics/fundamental.ts (exact SI 2019 constants:
+# K_B = 1.380649e-23 J/K, R_GAS = 8.314462618 J/(mol K), PLANCK_H = 6.62607015e-34 J s,
+# M_ARGON = 39.948 g/mol / N_A, M_HELIUM = 4.002602 g/mol / N_A).
+# Practice items W-9.1-08 and W-9.1-10 incorporate ThermoLab Module 09 Problems 4 and 6.
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Exam 1 Problem 3 and Problem Set 4
+# Problem 6, downloaded and read on 2026-12-04.
+lang: en
+lesson: '9.1'
+practice:
+  - id: W-9.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      The entropy postulates and the extensivity scaling test.
+      (a) List the four entropy postulates for $S(U, V, N)$ and explain why they are classified as model assumptions rather than theorems proved inside equilibrium thermodynamics. Briefly state how both the Clausius construction ($\Delta S = \int \dbar Q_{\mathrm{rev}}/T$) and the Boltzmann count ($S = \kB \ln \Omega$) satisfy additivity, monotonicity in $U$, and maximisation at equilibrium.
+      (b) Test each of the following four candidate fundamental relations (where $a, b, c, d > 0$ are positive dimensional constants) against extensivity $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$, monotonicity $(\partial S/\partial U)_{V,N} > 0$, and concavity $(\partial^2 S/\partial U^2)_{V,N} \le 0$:
+      $S_1 = a(UVN)^{1/3}$, $S_2 = b N\kB \ln(UV/N)$, $S_3 = c\,U^2/N$, and $S_4 = d\,VN/U$.
+      Identify the single valid candidate, name the exact postulate each rejected candidate breaks, and show how to repair $S_2$ so it becomes extensive.
+      (c) Name two physical regimes where the extensivity postulate itself breaks down, and state why.
+    answer: >-
+      (a) Additive and extensive, increasing in $U$, concave, and maximised over unconstrained variables at equilibrium; they are axioms of the thermodynamic model, justified independently by Clausius heat flow (additive heat, $T > 0$, isolated $\Delta S \ge 0$) and Boltzmann counting ($\Omega_{\mathrm{tot}} = \Omega_1\Omega_2 \implies \ln\Omega$ additive, $\Omega$ grows with $U$, equilibrium is the overwhelming peak of $\Omega$). (b) Only $S_1 = a(UVN)^{1/3}$ passes all three tests (and is strictly concave in $(U, V)$). $S_2$ fails extensivity (repaired by dividing inside the logarithm by $N^2$, e.g. $b N\kB\ln(UV/N^2)$); $S_3 = c\,U^2/N$ is extensive and increasing in $U$ but fails concavity ($S_{UU} = +2c/N > 0$); $S_4 = d\,VN/U$ is extensive but fails monotonicity ($S_U = -dVN/U^2 < 0$, implying negative temperature) and concavity. (c) Small systems / nanoparticles (where $\ln N$ Stirling corrections and surface terms are non-negligible) and systems with long-range forces such as self-gravitating stars (where doubling the mass more than doubles the binding energy).
+    solution:
+      - kind: law
+        text: >-
+          The four entropy postulates state that $S(U, V, N)$ is: (1) additive and extensive, $S(\lambda U, \lambda V, \lambda N) = \lambda S(U, V, N)$ for all $\lambda > 0$; (2) strictly increasing in $U$, $(\partial S/\partial U)_{V,N} > 0$; (3) concave, with $(\partial^2 S/\partial U^2)_{V,N} \le 0$ and negative-semidefinite Hessian in $(U, V)$; and (4) maximised over unconstrained internal variables when an internal constraint in an isolated composite is removed.
+      - kind: reasoning
+        text: >-
+          (a) Inside thermodynamics these four statements are model assumptions — everything else (equations of state from slopes, equal-slope equilibrium, Euler, Gibbs–Duhem, stability) is deduced from them, while nothing inside thermodynamics proves them. Both microscopic and macroscopic constructions motivate them: in Clausius thermodynamics, heat is additive across independent parts, $T > 0$ makes $\dbar Q_{\mathrm{rev}}/T > 0$ on heating, and the second law forces $\Delta S_{\mathrm{tot}} \ge 0$ for an isolated system; in Boltzmann statistical mechanics, multiplicities multiply ($\Omega_{\mathrm{tot}} = \Omega_1\Omega_2$) so $\kB\ln\Omega$ is additive, adding energy opens more microstates, and the equilibrium macrostate is the overwhelmingly largest peak of $\Omega$.
+      - kind: manipulation
+        text: >-
+          (b) Scaling test $(U, V, N) \to (\lambda U, \lambda V, \lambda N)$ and $U$-derivatives for each candidate:
+          For $S_1 = a(UVN)^{1/3}$: $S_1(\lambda U, \lambda V, \lambda N) = a(\lambda^3 UVN)^{1/3} = \lambda S_1$ (extensive); $\partial S_1/\partial U = \tfrac{1}{3}a U^{-2/3}(VN)^{1/3} > 0$ (increasing); $\partial^2 S_1/\partial U^2 = -\tfrac{2}{9}a U^{-5/3}(VN)^{1/3} < 0$ (concave in $U$, and moreover $S_{UU}S_{VV} - S_{UV}^2 = \tfrac{3}{81}S_1^2/(U^2V^2) > 0$, so strictly concave in $(U, V)$).
+          For $S_2 = b N\kB\ln(UV/N)$: $S_2(\lambda U, \lambda V, \lambda N) = \lambda b N\kB\ln(\lambda UV/N) = \lambda S_2 + \lambda b N\kB\ln\lambda \ne \lambda S_2$ (fails extensivity). Replacing $UV/N$ by $UV/N^2$ makes the argument scale as $\lambda^2/\lambda^2 = 1$, restoring extensivity.
+          For $S_3 = c\,U^2/N$: $S_3(\lambda U, \lambda V, \lambda N) = c(\lambda U)^2/(\lambda N) = \lambda S_3$ (extensive) and $\partial S_3/\partial U = 2cU/N > 0$ (increasing), but $\partial^2 S_3/\partial U^2 = +2c/N > 0$ (strictly convex — fails concavity).
+          For $S_4 = d\,VN/U$: $S_4(\lambda U, \lambda V, \lambda N) = d(\lambda V)(\lambda N)/(\lambda U) = \lambda S_4$ (extensive), but $\partial S_4/\partial U = -dVN/U^2 < 0$ (fails monotonicity, giving $T < 0$, and also has $\partial^2 S_4/\partial U^2 = +2dVN/U^3 > 0$).
+      - kind: reasoning
+        text: >-
+          (c) Extensivity is a macroscopic, short-range idealisation. It fails for small systems (such as a cluster of $N \sim 100$ atoms or a nanoparticle) because Stirling's approximation omits $O(\ln N)$ terms and surface atoms scale as $N^{2/3}$ rather than $N$. It also fails for systems governed by unscreened long-range interactions such as self-gravitating stars, where every particle interacts with every other particle so potential energy scales super-linearly with $N$ rather than proportionally to $N$.
+      - kind: limit
+        text: >-
+          Notice that setting $\lambda = 1$ makes every function satisfy $S(U, V, N) = S(U, V, N)$ trivially; extensivity must hold for all $\lambda > 0$, so testing $\lambda = 2$ (the doubling test) immediately catches $S_2$ because $S_2(2U, 2V, 2N) - 2S_2(U, V, N) = 2b N\kB\ln 2 \ne 0$.
+      - kind: result
+        text: >-
+          (a) The four postulates are model assumptions motivated independently by Clausius and Boltzmann entropies. (b) Only $S_1 = a(UVN)^{1/3}$ satisfies all postulates; $S_2$ breaks extensivity (repaired by $UV/N^2$), $S_3$ breaks concavity ($S_{UU} > 0$), and $S_4$ breaks monotonicity ($S_U < 0$) and concavity. (c) Extensivity fails for small systems ($O(\ln N)$ and surface terms) and long-range self-gravitating systems.
+
+  - id: W-9.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      Equal slopes, unequal energies, and the direction of spontaneous flow. Two subsystems A and B sit inside a rigid, thermally insulated box separated by an internal wall.
+      (a) Initially the wall conducts heat but is rigid and impermeable, so $U_A + U_B = U_{\mathrm{tot}}$ is fixed. Maximize $S_{\mathrm{tot}}(U_A) = S_A(U_A) + S_B(U_{\mathrm{tot}} - U_A)$ to derive the thermal equilibrium condition $T_A = T_B$ and the flow criterion $(1/T_A - 1/T_B)\,\mathrm{d}U_A > 0$. Use this to explain why a hot $50\,\mathrm{g}$ copper block dropped into $50\,\mathrm{kg}$ of cold water reaches the same temperature as the water while holding a tiny fraction of the total energy, and describe what feature of the water's $S(U)$ curve makes it behave as a heat reservoir.
+      (b) Now allow the conducting wall to slide freely (still impermeable, so $V_A + V_B = V_{\mathrm{tot}}$ is fixed). Show that maximising $S_{\mathrm{tot}}$ adds the mechanical condition $P_A = P_B$. If $T_A = T_B$ initially while $P_A > P_B$, prove from $\mathrm{d}S_{\mathrm{tot}} > 0$ which side expands.
+      (c) Now hold the wall fixed in position, keep it heat-conducting, and perforate it so particles can cross ($N_A + N_B = N_{\mathrm{tot}}$). Show that if $T_A = T_B$ and $\mu_A > \mu_B$, particles flow spontaneously from A to B ($\mathrm{d}N_A < 0$). Why can a wall not be freed to slide or pass particles while remaining strictly adiabatic (blocking all energy exchange)?
+    answer: >-
+      (a) $\mathrm{d}S_{\mathrm{tot}}/\mathrm{d}U_A = 1/T_A - 1/T_B = 0 \implies T_A = T_B$; before equilibrium, $\mathrm{d}S_{\mathrm{tot}} = (1/T_A - 1/T_B)\,\mathrm{d}U_A > 0$ drives energy into the colder body (larger $1/T$). Equilibrium matches slopes, not energies; the $50\,\mathrm{kg}$ bath has a huge heat capacity so its curvature $|S_{UU}| = 1/(T^2 C)$ is tiny, meaning its slope $1/T$ barely changes when it absorbs the copper's heat. (b) $(\partial S_{\mathrm{tot}}/\partial V_A) = P_A/T_A - P_B/T_B = 0$ with $T_A = T_B$ gives $P_A = P_B$; when $T_A = T_B$ and $P_A > P_B$, $\mathrm{d}S_{\mathrm{tot}} = ((P_A - P_B)/T)\,\mathrm{d}V_A > 0$ forces $\mathrm{d}V_A > 0$ (the higher-pressure side expands). (c) When $T_A = T_B$, $\mathrm{d}S_{\mathrm{tot}} = (-(\mu_A - \mu_B)/T)\,\mathrm{d}N_A > 0$ forces $\mathrm{d}N_A < 0$ when $\mu_A > \mu_B$. A moving piston transfers work and a crossing particle carries kinetic and potential energy with it, so volume or particle exchange necessarily entails energy exchange.
+    solution:
+      - kind: law
+        text: >-
+          Additivity gives $S_{\mathrm{tot}} = S_A(U_A, V_A, N_A) + S_B(U_B, V_B, N_B)$ with slopes $\partial S/\partial U = 1/T$, $\partial S/\partial V = P/T$, and $\partial S/\partial N = -\mu/T$. By the maximum postulate, any spontaneous change in an isolated composite satisfies $\mathrm{d}S_{\mathrm{tot}} > 0$ and stops where the first variation vanishes.
+      - kind: manipulation
+        text: >-
+          (a) With $U_B = U_{\mathrm{tot}} - U_A$, $\mathrm{d}U_B = -\mathrm{d}U_A$, so $\mathrm{d}S_{\mathrm{tot}} = \big[(\partial S_A/\partial U_A) - (\partial S_B/\partial U_B)\big]\,\mathrm{d}U_A = (1/T_A - 1/T_B)\,\mathrm{d}U_A$. Stationarity requires $1/T_A = 1/T_B$, hence $T_A = T_B$. Away from equilibrium, $\mathrm{d}S_{\mathrm{tot}} > 0$ requires $\mathrm{d}U_A > 0$ whenever $1/T_A > 1/T_B$ (that is, $T_A < T_B$): giving energy to the steeper-$S(U)$ (colder) body buys more entropy than the hotter body loses.
+      - kind: reasoning
+        text: >-
+          (a) Nothing in $\partial S_A/\partial U_A = \partial S_B/\partial U_B$ compares $U_A$ with $U_B$: because $S$ is extensive, a body $1000\times$ larger has the same slope at $1000\times$ the energy. Moreover, the rate at which a body's slope changes with energy is $|S_{UU}| = 1/(T^2 C)$. For $50\,\mathrm{kg}$ of water, $C$ is enormous, so $S_{\mathrm{water}}(U)$ is nearly a straight line over the energy range exchanged with the $50\,\mathrm{g}$ copper cube: its slope $1/T$ barely budges, which is the exact geometric meaning of a thermal reservoir.
+      - kind: manipulation
+        text: >-
+          (b) Releasing both energy and volume gives $\mathrm{d}S_{\mathrm{tot}} = (1/T_A - 1/T_B)\,\mathrm{d}U_A + (P_A/T_A - P_B/T_B)\,\mathrm{d}V_A$. Setting both independent coefficients to zero yields $T_A = T_B$ and $P_A/T_A = P_B/T_B$, hence $P_A = P_B$. If $T_A = T_B = T$ already while $P_A > P_B$, then $\mathrm{d}S_{\mathrm{tot}} = \frac{P_A - P_B}{T}\,\mathrm{d}V_A > 0$ requires $\mathrm{d}V_A > 0$: side A expands and compresses side B until $P_A = P_B$.
+          (c) Releasing energy and particles at fixed $V_A, V_B$ gives $\mathrm{d}S_{\mathrm{tot}} = (1/T_A - 1/T_B)\,\mathrm{d}U_A + (-\mu_A/T_A + \mu_B/T_B)\,\mathrm{d}N_A$. At equilibrium $T_A = T_B$ and $\mu_A = \mu_B$. If $T_A = T_B = T$ and $\mu_A > \mu_B$, then $\mathrm{d}S_{\mathrm{tot}} = -\frac{\mu_A - \mu_B}{T}\,\mathrm{d}N_A > 0$ requires $\mathrm{d}N_A < 0$: particles leave the higher-$\mu$ side A and enter side B.
+      - kind: reasoning
+        text: >-
+          (c) Releasing volume or particle number without energy is physically impossible: a moving piston does mechanical work $-P\,\mathrm{d}V$ across the boundary, changing both $U_A$ and $U_B$, and every particle that hops through a hole carries its own energy with it. Mathematically, holding $U_A$ and $U_B$ separately fixed while sliding an adiabatic piston leaves the final temperatures undetermined by equilibrium thermodynamics alone (they depend on the friction and damping history of the piston).
+      - kind: limit
+        text: >-
+          In the limit where A and B are identical substances of equal size ($N_A = N_B$), equal slopes $T_A = T_B$ happen to coincide with equal energies $U_A = U_B$ — which is why equal energies is a seductive trap that fails as soon as $N_A \ne N_B$ or the materials differ.
+      - kind: result
+        text: >-
+          (a) Thermal equilibrium sets $T_A = T_B$ with flow toward larger $1/T$ (colder body); a reservoir has near-zero curvature $|S_{UU}| = 1/(T^2 C)$, so its slope stays fixed. (b) Movable conducting wall adds $P_A = P_B$, with the higher-$P$ side expanding ($\mathrm{d}V_A > 0$). (c) Permeable conducting wall adds $\mu_A = \mu_B$, with particles flowing from higher to lower $\mu$ ($\mathrm{d}N_A < 0$); volume and particle exchange always carry energy across the wall.
+
+  - id: W-9.1-03
+    level: basic
+    objectives: [OBJ-9.1-2, OBJ-9.1-4]
+    prompt: >-
+      Reading $T$, $P$, and $\mu$ numerically from a tabulated fundamental relation. A laboratory measures the entropy $S(U, V, n)$ of a single-component gas (using molar amount $n = N/N_A$) at a reference state $(U_0, V_0, n_0) = (5000\,\mathrm{J},\ 0.0300\,\mathrm{m}^3,\ 1.00\,\mathrm{mol})$ and at six neighbouring states shifted by $\Delta U = \pm 50\,\mathrm{J}$, $\Delta V = \pm 0.0003\,\mathrm{m}^3$, and $\Delta n = \pm 0.01\,\mathrm{mol}$:
+      center $(5000, 0.0300, 1.00)$: $S_0 = 160.1251\,\mathrm{J/K}$;
+      $(5050, 0.0300, 1.00)$: $S = 160.2492\,\mathrm{J/K}$ and $(4950, 0.0300, 1.00)$: $S = 159.9998\,\mathrm{J/K}$;
+      $(5000, 0.0303, 1.00)$: $S = 160.2079\,\mathrm{J/K}$ and $(5000, 0.0297, 1.00)$: $S = 160.0416\,\mathrm{J/K}$;
+      $(5000, 0.0300, 1.01)$: $S = 161.5175\,\mathrm{J/K}$ and $(5000, 0.0300, 0.99)$: $S = 158.7307\,\mathrm{J/K}$.
+      (a) Use symmetric central differences to compute the three slopes $(\partial S/\partial U)_{V,n}$, $(\partial S/\partial V)_{U,n}$, and $(\partial S/\partial n)_{U,V}$.
+      (b) From those three slopes alone, extract the temperature $T$, the pressure $P$, and the molar chemical potential $\mu_m = N_A \mu$ (in $\mathrm{kJ/mol}$). Why is $\mu_m$ negative?
+      (c) Test whether the Euler relation $U = TS - PV + \mu_m n$ holds at the reference state using your extracted values.
+      (d) Compute the dimensionless ratios $U_0/(n_0 R T)$ and $P V_0/(n_0 R T)$ (with $R = 8.3145\,\mathrm{J/(mol\cdot K)}$) to identify the gas model that generated this table.
+    answer: >-
+      (a) $(\partial S/\partial U)_{V,n} = 2.494 \times 10^{-3}\,\mathrm{K}^{-1}$, $(\partial S/\partial V)_{U,n} = 277.17\,\mathrm{J/(K\cdot m^3)}$, $(\partial S/\partial n)_{U,V} = 139.34\,\mathrm{J/(mol\cdot K)}$. (b) $T = 401.0\,\mathrm{K}$, $P = 111.1\,\mathrm{kPa}$, $\mu_m = -55.87\,\mathrm{kJ/mol}$; $\mu_m < 0$ because adding a mole of dilute gas at fixed $U$ and $V$ strongly increases $S$. (c) $TS_0 - PV_0 + \mu_m n_0 = 64\,204 - 3334 - 55\,870 = 5000\,\mathrm{J}$, matching $U_0 = 5000\,\mathrm{J}$ to $0.001\%$. (d) $U_0/(n_0 RT) = 1.500$ and $PV_0/(n_0 RT) = 1.000$: a monatomic ideal gas ($U = \tfrac{3}{2}nRT$, $PV = nRT$).
+    solution:
+      - kind: given
+        text: >-
+          Reference state $U_0 = 5000\,\mathrm{J}$, $V_0 = 0.0300\,\mathrm{m}^3$, $n_0 = 1.00\,\mathrm{mol}$, $S_0 = 160.1251\,\mathrm{J/K}$; step sizes $\Delta U = 50\,\mathrm{J}$, $\Delta V = 3.0 \times 10^{-4}\,\mathrm{m}^3$, $\Delta n = 0.010\,\mathrm{mol}$; $R = 8.3145\,\mathrm{J/(mol\cdot K)}$.
+      - kind: law
+        text: >-
+          Slope definitions (in molar particle units $n$, where $\mu_m = N_A \mu$): $\dfrac{1}{T} = \left(\dfrac{\partial S}{\partial U}\right)_{V,n}$, $\dfrac{P}{T} = \left(\dfrac{\partial S}{\partial V}\right)_{U,n}$, $-\dfrac{\mu_m}{T} = \left(\dfrac{\partial S}{\partial n}\right)_{U,V}$. Central difference: $\partial S/\partial X \approx \big[S(X + \Delta X) - S(X - \Delta X)\big]/(2\Delta X)$.
+      - kind: formula
+        text: >-
+          $T = \dfrac{1}{S_U} \qquad P = \dfrac{S_V}{S_U} \qquad \mu_m = -\dfrac{S_n}{S_U} \qquad U = TS - PV + \mu_m n$
+      - kind: substitution
+        text: >-
+          (a) Energy slope: $S_U = (160.2492 - 159.9998)/(2 \times 50) = 0.2494/100 = 2.4940 \times 10^{-3}\,\mathrm{K}^{-1}$.
+          Volume slope: $S_V = (160.2079 - 160.0416)/(2 \times 0.0003) = 0.1663 / 0.0006 = 277.17\,\mathrm{J/(K\cdot m^3)}$.
+          Amount slope: $S_n = (161.5175 - 158.7307)/(2 \times 0.01) = 2.7868 / 0.02 = 139.34\,\mathrm{J/(mol\cdot K)}$.
+          (b) $T = 1/(2.4940 \times 10^{-3}) = 400.96\,\mathrm{K} \approx 401.0\,\mathrm{K}$ (exact Sackur–Tetrode value: $400.91\,\mathrm{K}$).
+          $P = 277.17 \times 400.96 = 1.1113 \times 10^5\,\mathrm{Pa} = 111.1\,\mathrm{kPa}$ (exact: $111.11\,\mathrm{kPa}$).
+          $\mu_m = -139.34 \times 400.96 = -55\,870\,\mathrm{J/mol} = -55.87\,\mathrm{kJ/mol}$ (exact: $-55.86\,\mathrm{kJ/mol}$).
+      - kind: substitution
+        text: >-
+          (c) Evaluating each term of the Euler relation at the reference state: $TS_0 = (400.96)(160.1251) = 64\,204\,\mathrm{J}$, $PV_0 = (1.1113 \times 10^5)(0.0300) = 3334\,\mathrm{J}$, $\mu_m n_0 = -55\,870\,\mathrm{J}$. Combining them gives $TS_0 - PV_0 + \mu_m n_0 = 64\,204 - 3334 - 55\,870 = 5000.0\,\mathrm{J}$, agreeing with $U_0 = 5000\,\mathrm{J}$ (residual $< 0.05\,\mathrm{J}$, confirming extensivity).
+          (d) With $n_0 R T = (1.00)(8.3145)(400.96) = 3333.8\,\mathrm{J}$: $U_0/(n_0 RT) = 5000/3333.8 = 1.500$ and $PV_0/(n_0 RT) = 3334/3333.8 = 1.000$.
+      - kind: reasoning
+        text: >-
+          The molar chemical potential $\mu_m$ is large and negative because $(\partial S/\partial n)_{U,V} = +139.34\,\mathrm{J/(mol\cdot K)} > 0$: adding extra atoms to a dilute gas while holding $U$ and $V$ fixed vastly multiplies the number of ways to distribute energy and positions, raising $S$; by $-\mu_m/T = S_n$, positive $S_n$ forces negative $\mu_m$.
+      - kind: limit
+        text: >-
+          Why use symmetric central differences rather than a one-sided forward difference? A forward difference $[S(U_0 + \Delta U) - S(U_0)]/\Delta U = (160.2492 - 160.1251)/50 = 2.482 \times 10^{-3}\,\mathrm{K}^{-1}$ has first-order truncation error $O(\Delta U/U_0) \sim 0.5\%$ (giving $T = 402.9\,\mathrm{K}$, off by $2\,\mathrm{K}$), whereas the symmetric central difference cancels the quadratic $S_{UU}$ error and reaches $O((\Delta U/U_0)^2) \sim 10^{-4}$ (here limited only by the 4-decimal rounding of the table).
+      - kind: units
+        text: >-
+          $[1/S_U] = \mathrm{J/(J/K)} = \mathrm{K}$; $[S_V/S_U] = (\mathrm{J/(K\cdot m^3)})/\mathrm{K}^{-1} = \mathrm{J/m^3} = \mathrm{Pa}$; $[S_n/S_U] = (\mathrm{J/(mol\cdot K)})/\mathrm{K}^{-1} = \mathrm{J/mol}$.
+      - kind: result
+        text: >-
+          (a) $S_U = 2.494 \times 10^{-3}\,\mathrm{K}^{-1}$, $S_V = 277.17\,\mathrm{J/(K\cdot m^3)}$, $S_n = 139.34\,\mathrm{J/(mol\cdot K)}$. (b) $T = 401.0\,\mathrm{K}$, $P = 111.1\,\mathrm{kPa}$, $\mu_m = -55.87\,\mathrm{kJ/mol}$. (c) $TS_0 - PV_0 + \mu_m n_0 = 5000\,\mathrm{J} = U_0$. (d) $U_0/(n_0 RT) = 3/2$ and $PV_0/(n_0 RT) = 1$: a monatomic ideal gas.
+
+  - id: W-9.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-6]
+    prompt: >-
+      Entropy that flows versus entropy that is produced. Every entropy change of a system decomposes as $\Delta S = S_{\mathrm{flow}} + S_{\mathrm{gen}}$, where $S_{\mathrm{flow}} = \int \dbar Q/T_{\mathrm{b}}$ crosses the boundary at boundary temperature $T_{\mathrm{b}}$ and $S_{\mathrm{gen}} \ge 0$ is generated irreversibly inside.
+      (a) Compute $\Delta S_{\mathrm{sys}}$, $S_{\mathrm{flow}}$, and $S_{\mathrm{gen}}$ for three processes (with $R = 8.3145\,\mathrm{J/(mol\cdot K)}$):
+      (i) One mole of ideal gas expands quasistatically and isothermally from $V_1$ to $3V_1$ in contact with a thermal bath at $T = 300\,\mathrm{K}$.
+      (ii) Steady heat $Q = 1200\,\mathrm{J}$ flows through a conducting metal rod from a hot reservoir at $T_H = 600\,\mathrm{K}$ to a cold reservoir at $T_C = 300\,\mathrm{K}$ (give the ledger for the rod alone in steady state, and then for the combined isolated system of both reservoirs plus the rod).
+      (iii) One mole of ideal gas at $T = 300\,\mathrm{K}$ undergoes free expansion into vacuum from $V_1$ to $3V_1$ inside rigid, thermally insulated walls.
+      (b) A student looking at process (iii) says: "The gas passes through no equilibrium states during free expansion, so $\Delta S$ cannot even be defined; and because $Q = 0$, $\Delta S$ must be zero anyway." Refute both halves of this claim.
+      (c) A kitchen refrigerator cools food inside it, so $\Delta S_{\mathrm{food}} < 0$. Explain how this is completely consistent with the second law by identifying the signs of $\Delta S_{\mathrm{food}}$, $S_{\mathrm{flow}}$ across the food's boundary, and $S_{\mathrm{gen}}$ for the universe.
+    answer: >-
+      (a) (i) $\Delta S_{\mathrm{gas}} = S_{\mathrm{flow}} = +R\ln 3 = +9.134\,\mathrm{J/K}$, $S_{\mathrm{gen}} = 0$ (all flow, zero production). (ii) Rod in steady state: $\Delta S_{\mathrm{rod}} = 0$, $S_{\mathrm{flow}} = 1200/600 - 1200/300 = -2.00\,\mathrm{J/K}$, $S_{\mathrm{gen}} = +2.00\,\mathrm{J/K}$; isolated composite (reservoirs + rod): $S_{\mathrm{flow}} = 0$, $\Delta S_{\mathrm{tot}} = S_{\mathrm{gen}} = -2.00 + 4.00 = +2.00\,\mathrm{J/K}$. (iii) Free expansion: $S_{\mathrm{flow}} = 0$, $\Delta S_{\mathrm{gas}} = S_{\mathrm{gen}} = +R\ln 3 = +9.134\,\mathrm{J/K}$ (zero flow, all production). (b) Entropy is a state function that needs only equilibrium endpoints, not equilibrium intermediate states; and $Q = 0$ forces $S_{\mathrm{flow}} = 0$, not $S_{\mathrm{gen}} = 0$. (c) $\Delta S_{\mathrm{food}} < 0$ because negative entropy flows out of the food ($S_{\mathrm{flow}} < 0$ as heat is extracted) faster than any internal production; meanwhile the refrigerator dumps more heat (and more entropy) into the warmer room, keeping $S_{\mathrm{gen,univ}} \ge 0$.
+    solution:
+      - kind: law
+        text: >-
+          Entropy balance for any system: $\Delta S = \int \dfrac{\dbar Q}{T_{\mathrm{b}}} + S_{\mathrm{gen}} = S_{\mathrm{flow}} + S_{\mathrm{gen}}$, with $S_{\mathrm{gen}} = 0$ for reversible processes and $S_{\mathrm{gen}} > 0$ for irreversible processes. For an ideal gas at fixed $T$, $\Delta S = nR\ln(V_2/V_1)$ depends solely on the endpoints.
+      - kind: substitution
+        text: >-
+          (a)(i) Along a reversible isotherm at $T = 300\,\mathrm{K}$ from $V_1$ to $3V_1$, $\Delta U = 0$, so $Q = -\Won = nRT\ln 3 = (8.3145)(300)\ln 3 = 2740\,\mathrm{J}$ enters at $T_{\mathrm{b}} = 300\,\mathrm{K}$. Thus $S_{\mathrm{flow}} = Q/T = R\ln 3 = +9.134\,\mathrm{J/K}$, $\Delta S_{\mathrm{gas}} = +9.134\,\mathrm{J/K}$, and $S_{\mathrm{gen}} = \Delta S_{\mathrm{gas}} - S_{\mathrm{flow}} = 0$. The bath loses $9.134\,\mathrm{J/K}$, so the total entropy change is zero: pure entropy flow with zero production.
+          (a)(ii) For the rod in steady state, its temperature profile does not change, so $\Delta S_{\mathrm{rod}} = 0$. Entropy $+Q/T_H = +1200/600 = +2.00\,\mathrm{J/K}$ enters at the hot end and $+Q/T_C = +1200/300 = +4.00\,\mathrm{J/K}$ leaves at the cold end, so the net boundary flow into the rod is $S_{\mathrm{flow}} = 2.00 - 4.00 = -2.00\,\mathrm{J/K}$. Balance $\Delta S_{\mathrm{rod}} = S_{\mathrm{flow}} + S_{\mathrm{gen}}$ gives $S_{\mathrm{gen}} = +2.00\,\mathrm{J/K}$ produced inside the rod. For the isolated composite (hot bath + rod + cold bath), no heat crosses the outer wall ($S_{\mathrm{flow}} = 0$), and $\Delta S_{\mathrm{tot}} = -Q/T_H + 0 + Q/T_C = -2.00 + 4.00 = +2.00\,\mathrm{J/K} = S_{\mathrm{gen}}$.
+          (a)(iii) Free expansion has rigid insulated walls, so $Q = 0$, $\Won = 0$, $\Delta U = 0$, and $T_f = T_i = 300\,\mathrm{K}$. Because $Q = 0$, $S_{\mathrm{flow}} = 0$. Yet the final equilibrium state $(T, 3V_1)$ is identical to process (i), so $\Delta S_{\mathrm{gas}} = R\ln 3 = +9.134\,\mathrm{J/K}$, and therefore $S_{\mathrm{gen}} = +9.134\,\mathrm{J/K}$: zero flow, pure production.
+      - kind: reasoning
+        text: >-
+          (b) First error: $S(U, V, N)$ is a state function defined on equilibrium states; to compute $\Delta S = S_f - S_i$ only the initial state (confined in $V_1$) and final state (settled in $3V_1$) need to be in equilibrium. The non-equilibrium turbulence in between is irrelevant to $S_f - S_i$ (which can be evaluated by the Sackur–Tetrode difference, by counting microstates, or along the reversible isotherm of (i)). Second error: $\Delta S = \int \dbar Q/T$ holds only for *reversible* heat transfer. In an irreversible adiabatic process $Q = 0$ kills $S_{\mathrm{flow}}$, leaving $\Delta S = S_{\mathrm{gen}} > 0$.
+      - kind: reasoning
+        text: >-
+          (c) The second law forbids $S_{\mathrm{gen}} < 0$, not $\Delta S_{\mathrm{sys}} < 0$ for an open or non-isolated subsystem. Removing heat $Q_C$ from the food carries entropy $S_{\mathrm{flow}} = -Q_C/T_{\mathrm{food}} < 0$ out through its boundary, so $\Delta S_{\mathrm{food}} < 0$. The compressor adds electrical work $W$ and rejects heat $Q_H = Q_C + W$ into the kitchen at $T_{\mathrm{room}} > T_{\mathrm{food}}$, raising the room's entropy by $+Q_H/T_{\mathrm{room}} \ge Q_C/T_{\mathrm{food}}$ so that $\Delta S_{\mathrm{univ}} = S_{\mathrm{gen}} \ge 0$.
+      - kind: limit
+        text: >-
+          In process (ii), send $T_H \to T_C$: $S_{\mathrm{gen}} = Q(1/T_C - 1/T_H) \to 0$, recovering reversible heat transfer with pure entropy flow. Conversely, in process (iii), send $V_2 \to V_1$: $\Delta S = S_{\mathrm{gen}} \to 0$ as the empty chamber shrinks away.
+      - kind: result
+        text: >-
+          (a) (i) $\Delta S = S_{\mathrm{flow}} = +9.134\,\mathrm{J/K}$, $S_{\mathrm{gen}} = 0$; (ii) rod $\Delta S = 0, S_{\mathrm{flow}} = -2.00\,\mathrm{J/K}, S_{\mathrm{gen}} = +2.00\,\mathrm{J/K}$ (composite $S_{\mathrm{flow}} = 0, \Delta S_{\mathrm{tot}} = S_{\mathrm{gen}} = +2.00\,\mathrm{J/K}$); (iii) $S_{\mathrm{flow}} = 0$, $\Delta S = S_{\mathrm{gen}} = +9.134\,\mathrm{J/K}$. (b) Only endpoints need equilibrium, and $Q = 0$ eliminates flow, not production. (c) Food loses entropy via outward $S_{\mathrm{flow}} < 0$, while total $S_{\mathrm{gen,univ}} \ge 0$.
+
+  - id: W-9.1-05
+    level: mid
+    objectives: [OBJ-9.1-2, OBJ-9.1-4]
+    prompt: >-
+      Helium versus argon on the Sackur–Tetrode surface. Consider $n = 1.00\,\mathrm{mol}$ of helium ($m_{\mathrm{He}} = 6.6465 \times 10^{-27}\,\mathrm{kg}$, molar mass $4.0026\,\mathrm{g/mol}$) and $n = 1.00\,\mathrm{mol}$ of argon ($m_{\mathrm{Ar}} = 6.6335 \times 10^{-26}\,\mathrm{kg}$, molar mass $39.948\,\mathrm{g/mol}$), each in equilibrium at $T = 300\,\mathrm{K}$ and $P = 1.00\,\mathrm{bar} = 1.00 \times 10^5\,\mathrm{Pa}$. Take $R = 8.3145\,\mathrm{J/(mol\cdot K)}$, $\kB = 1.38065 \times 10^{-23}\,\mathrm{J/K}$, $N_A = 6.02214 \times 10^{23}\,\mathrm{mol}^{-1}$, and $h = 6.62607 \times 10^{-34}\,\mathrm{J\cdot s}$.
+      (a) Starting from the Sackur–Tetrode relation $S(U, V, N) = N\kB\left[\ln\!\left(\dfrac{V}{N}\left(\dfrac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \dfrac{5}{2}\right]$, compute all three slopes to derive $U = \tfrac{3}{2}N\kB T$, $PV = N\kB T$, and $\mu = -T(S/N - \tfrac{5}{2}\kB) = \kB T \ln(N\lambda^3/V)$, where $\lambda = h/\sqrt{2\pi m\kB T}$ is the thermal de Broglie wavelength.
+      (b) Show symbolically that at the same $(T, P, n)$, the differences in molar entropy and molar chemical potential between argon and helium depend only on their mass ratio:
+      $S_{m,\mathrm{Ar}} - S_{m,\mathrm{He}} = \tfrac{3}{2}R\ln(m_{\mathrm{Ar}}/m_{\mathrm{He}})$ and $\mu_{m,\mathrm{Ar}} - \mu_{m,\mathrm{He}} = -T(S_{m,\mathrm{Ar}} - S_{m,\mathrm{He}})$.
+      (c) Evaluate $U$, $PV$, $S_m$, and $\mu_m$ for both helium and argon at $300\,\mathrm{K}$ and $1.00\,\mathrm{bar}$, verify the mass-scaling differences numerically, and confirm the Euler relation $U = TS - PV + \mu N$ for each gas.
+      (d) Explain physically why the heavier noble gas (argon) has a higher molar entropy and a more negative chemical potential than helium at the same $T$ and $P$.
+    answer: >-
+      (a) $1/T = \tfrac{3}{2}N\kB/U$, $P/T = N\kB/V$, $-\mu/T = S/N - \tfrac{5}{2}\kB = \kB\ln(V/(N\lambda^3))$. (b) At common $T, P$, both gases share $V/N = \kB T/P$ and $U/N = \tfrac{3}{2}\kB T$, so $S_{m,\mathrm{Ar}} - S_{m,\mathrm{He}} = \tfrac{3}{2}R\ln(m_{\mathrm{Ar}}/m_{\mathrm{He}})$ and $\mu_{m,\mathrm{Ar}} - \mu_{m,\mathrm{He}} = -T\Delta S_m$. (c) Both have $U = 3742\,\mathrm{J}$ and $PV = 2494\,\mathrm{J}$. Helium: $S_m = 126.28\,\mathrm{J/(mol\cdot K)}$, $\mu_m = -31.65\,\mathrm{kJ/mol}$, $TS - PV + \mu N = 37\,884 - 2494 - 31\,649 = 3741\,\mathrm{J}$. Argon: $S_m = 154.97\,\mathrm{J/(mol\cdot K)}$, $\mu_m = -40.26\,\mathrm{kJ/mol}$, $TS - PV + \mu N = 46\,492 - 2494 - 40\,256 = 3742\,\mathrm{J}$. Differences: $\Delta S_m = +28.69\,\mathrm{J/(mol\cdot K)}$ and $\Delta\mu_m = -8.608\,\mathrm{kJ/mol}$. (d) At fixed $T$, heavier atoms carry larger typical momentum $p \sim \sqrt{m\kB T}$, giving a shorter thermal wavelength $\lambda \propto m^{-1/2}$ and more accessible momentum states per atom, hence higher $S_m$ and lower $\mu_m$.
+    solution:
+      - kind: given
+        text: >-
+          $n = 1.00\,\mathrm{mol}$, $T = 300\,\mathrm{K}$, $P = 1.00 \times 10^5\,\mathrm{Pa}$, $m_{\mathrm{He}} = 6.6465 \times 10^{-27}\,\mathrm{kg}$, $m_{\mathrm{Ar}} = 6.6335 \times 10^{-26}\,\mathrm{kg}$ ($m_{\mathrm{Ar}}/m_{\mathrm{He}} = 9.9805$), $R = 8.3145\,\mathrm{J/(mol\cdot K)}$.
+      - kind: law
+        text: >-
+          Sackur–Tetrode relation $S(U, V, N) = N\kB\left[\ln\dfrac{V}{N} + \dfrac{3}{2}\ln\dfrac{4\pi m U}{3 N h^2} + \dfrac{5}{2}\right]$; slopes $1/T = S_U$, $P/T = S_V$, $-\mu/T = S_N$; Euler relation $U = TS - PV + \mu N$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating with respect to $U$ and $V$ touches one logarithm each: $1/T = (\partial S/\partial U)_{V,N} = \tfrac{3}{2}N\kB/U \implies U = \tfrac{3}{2}N\kB T$, and $P/T = (\partial S/\partial V)_{U,N} = N\kB/V \implies PV = N\kB T$.
+          For $N$, write $S = N\kB[\ln V + \tfrac{3}{2}\ln U - \tfrac{5}{2}\ln N + \tfrac{3}{2}\ln(4\pi m/(3h^2)) + \tfrac{5}{2}]$. Applying the product rule gives $-\mu/T = (\partial S/\partial N)_{U,V} = S/N + N\kB(-\tfrac{5}{2N}) = S/N - \tfrac{5}{2}\kB$. Substituting $U = \tfrac{3}{2}N\kB T$ simplifies $4\pi m U/(3Nh^2) = 2\pi m\kB T/h^2 = 1/\lambda^2$, so $S/N - \tfrac{5}{2}\kB = \kB\ln(V/(N\lambda^3))$ and $\mu = \kB T\ln(N\lambda^3/V)$.
+      - kind: manipulation
+        text: >-
+          (b) At common $T$ and $P$, both gases have the same $V/N = \kB T/P$ and $U/N = \tfrac{3}{2}\kB T$. Only the mass term $\tfrac{3}{2}N\kB\ln m$ differs between them, so per mole $S_{m,\mathrm{Ar}} - S_{m,\mathrm{He}} = \tfrac{3}{2}R\ln(m_{\mathrm{Ar}}/m_{\mathrm{He}})$. Because $\mu_m = -T(S_m - \tfrac{5}{2}R)$, the constant $\tfrac{5}{2}RT$ cancels in the difference, leaving $\mu_{m,\mathrm{Ar}} - \mu_{m,\mathrm{He}} = -T(S_{m,\mathrm{Ar}} - S_{m,\mathrm{He}}) = -\tfrac{3}{2}RT\ln(m_{\mathrm{Ar}}/m_{\mathrm{He}})$.
+      - kind: formula
+        text: >-
+          $\mu = \kB T\ln\!\left(\dfrac{N\lambda^3}{V}\right) \qquad S_{m,\mathrm{Ar}} - S_{m,\mathrm{He}} = \dfrac{3}{2}R\ln\!\left(\dfrac{m_{\mathrm{Ar}}}{m_{\mathrm{He}}}\right) \qquad \mu_{m,\mathrm{Ar}} - \mu_{m,\mathrm{He}} = -T(S_{m,\mathrm{Ar}} - S_{m,\mathrm{He}})$
+      - kind: substitution
+        text: >-
+          (c) Common mechanical quantities at $300\,\mathrm{K}$, $1.00\,\mathrm{bar}$: $V = RT/P = (8.3145)(300)/10^5 = 0.024943\,\mathrm{m}^3$, $PV = RT = 2494.3\,\mathrm{J}$, $U = \tfrac{3}{2}RT = 3741.5\,\mathrm{J}$, and $\tfrac{5}{2}R = 20.786\,\mathrm{J/(mol\cdot K)}$.
+          Thermal wavelengths: $\lambda_{\mathrm{He}} = h/\sqrt{2\pi m_{\mathrm{He}}\kB T} = 5.038 \times 10^{-11}\,\mathrm{m}$, so $V/(N_A\lambda_{\mathrm{He}}^3) = 3.239 \times 10^5$ and $S_{m,\mathrm{He}} = R(\ln(3.239 \times 10^5) + 2.5) = 126.28\,\mathrm{J/(mol\cdot K)}$.
+          $\lambda_{\mathrm{Ar}} = \lambda_{\mathrm{He}}\sqrt{m_{\mathrm{He}}/m_{\mathrm{Ar}}} = 1.595 \times 10^{-11}\,\mathrm{m}$, so $V/(N_A\lambda_{\mathrm{Ar}}^3) = 1.021 \times 10^7$ and $S_{m,\mathrm{Ar}} = 154.97\,\mathrm{J/(mol\cdot K)}$.
+          Check difference: $154.974 - 126.281 = 28.693\,\mathrm{J/(mol\cdot K)}$, matching $\tfrac{3}{2}(8.3145)\ln(9.9805) = 28.693\,\mathrm{J/(mol\cdot K)}$.
+          Chemical potentials: $\mu_{m,\mathrm{He}} = -300(126.281 - 20.786) = -31\,649\,\mathrm{J/mol} = -31.65\,\mathrm{kJ/mol}$; $\mu_{m,\mathrm{Ar}} = -300(154.974 - 20.786) = -40\,256\,\mathrm{J/mol} = -40.26\,\mathrm{kJ/mol}$. Difference: $-40\,256 - (-31\,649) = -8608\,\mathrm{J/mol} = -(300)(28.693)\,\mathrm{J/mol}$.
+          Euler checks: for He, $TS - PV + \mu N = 37\,884.4 - 2494.3 - 31\,648.6 = 3741.5\,\mathrm{J} = U$; for Ar, $46\,492.3 - 2494.3 - 40\,256.4 = 3741.5\,\mathrm{J} = U$.
+      - kind: reasoning
+        text: >-
+          (d) At fixed temperature $T$, every atom has the same mean kinetic energy $\tfrac{3}{2}\kB T$, so a heavier atom carries a larger momentum scale $p \sim \sqrt{3m\kB T}$. The momentum-space volume available to $N$ atoms grows as $p^{3N} \propto m^{3N/2}$, shrinking the thermal de Broglie wavelength $\lambda \propto m^{-1/2}$ and packing $(m_{\mathrm{Ar}}/m_{\mathrm{He}})^{3/2} \approx 31.5$ times as many accessible single-particle quantum cells into the same volume $V$ — raising $S_m$ by $R\ln(31.5) = 28.69\,\mathrm{J/(mol\cdot K)}$ and making $\mu_m$ correspondingly more negative.
+      - kind: limit
+        text: >-
+          Send $m_{\mathrm{Ar}} \to m_{\mathrm{He}}$: $\ln(m_{\mathrm{Ar}}/m_{\mathrm{He}}) \to 0$, so both $\Delta S_m$ and $\Delta \mu_m$ vanish. Send $T \to 0$ at fixed $P$: $\lambda^3 \propto T^{-3/2}$ diverges while $V/N \propto T$ shrinks, so $V/(N\lambda^3) \propto T^{5/2} \to 0$ and Sackur–Tetrode eventually predicts $S < 0$ — signalling quantum degeneracy (module 17), which sets in at a higher temperature for lighter helium than for heavy argon.
+      - kind: units
+        text: >-
+          $[\lambda] = (\mathrm{J\cdot s})/\sqrt{\mathrm{kg}\cdot\mathrm{J}} = (\mathrm{kg\cdot m^2/s})/(\mathrm{kg\cdot m/s}) = \mathrm{m}$, so $N\lambda^3/V$ is dimensionless; $[R\ln(m_{\mathrm{Ar}}/m_{\mathrm{He}})] = \mathrm{J/(mol\cdot K)}$ and $[T\Delta S_m] = \mathrm{J/mol}$.
+      - kind: result
+        text: >-
+          (a) $U = \tfrac{3}{2}N\kB T$, $PV = N\kB T$, $\mu = \kB T\ln(N\lambda^3/V)$. (b) $\Delta S_m = \tfrac{3}{2}R\ln(m_{\mathrm{Ar}}/m_{\mathrm{He}})$ and $\Delta\mu_m = -T\Delta S_m$. (c) $U = 3742\,\mathrm{J}$, $PV = 2494\,\mathrm{J}$; He: $S_m = 126.28\,\mathrm{J/(mol\cdot K)}$, $\mu_m = -31.65\,\mathrm{kJ/mol}$; Ar: $S_m = 154.97\,\mathrm{J/(mol\cdot K)}$, $\mu_m = -40.26\,\mathrm{kJ/mol}$; $\Delta S_m = +28.69\,\mathrm{J/(mol\cdot K)}$, $\Delta\mu_m = -8.608\,\mathrm{kJ/mol}$; Euler closes identically for both. (d) Heavier argon has shorter $\lambda$ and $31.5\times$ more momentum cells per atom.
+
+  - id: W-9.1-06
+    level: mid
+    objectives: [OBJ-9.1-4, OBJ-9.1-3]
+    prompt: >-
+      Integrating the Gibbs–Duhem relation at constant $T$ and at constant $P$.
+      (a) Derive the Gibbs–Duhem relation $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$ from the Euler relation $U = TS - PV + \mu N$ and the differential fundamental relation $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$. Rewrite it in molar form $\mathrm{d}\mu_m = -s_m\,\mathrm{d}T + v_m\,\mathrm{d}P$, where $s_m = S/n$ and $v_m = V/n$.
+      (b) Compress isothermally at $T = 300\,\mathrm{K}$ from $P_1 = 1.00\,\mathrm{bar}$ to $P_2 = 5.00\,\mathrm{bar}$: compute $\Delta\mu_m$ for (i) an ideal gas ($v_m = RT/P$) and (ii) incompressible liquid water ($v_m = 18.015\,\mathrm{cm}^3/\mathrm{mol} = 1.8015 \times 10^{-5}\,\mathrm{m}^3/\mathrm{mol}$). Compute their ratio and explain physically why pressure shifts a gas's chemical potential far more strongly than a liquid's.
+      (c) Now heat $1.00\,\mathrm{mol}$ of monatomic argon isobarically at $P = 1.00\,\mathrm{bar}$ from $T_1 = 300\,\mathrm{K}$ to $T_2 = 400\,\mathrm{K}$. Given its molar entropy $s_m(T, P) = s_1 + \tfrac{5}{2}R\ln(T/T_1)$ with $s_1 = 154.97\,\mathrm{J/(mol\cdot K)}$ at $T_1 = 300\,\mathrm{K}$, integrate $\mathrm{d}\mu_m = -s_m\,\mathrm{d}T$ to derive $\Delta\mu_m$ symbolically and evaluate it in $\mathrm{kJ/mol}$.
+      (d) A rigid, insulated box holds the same single-component gas on both sides of a wall. The wall conducts heat and slides until $T_A = T_B$ and $P_A = P_B$; then holes are punched in the wall. Use the Gibbs–Duhem relation to explain why no net particles cross.
+    answer: >-
+      (a) Subtracting $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ from $\mathrm{d}(TS - PV + \mu N)$ leaves $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$, or $\mathrm{d}\mu_m = -s_m\,\mathrm{d}T + v_m\,\mathrm{d}P$. (b) Ideal gas: $\Delta\mu_m = RT\ln 5 = +4014\,\mathrm{J/mol}$; liquid water: $\Delta\mu_m = v_m(P_2 - P_1) = +7.21\,\mathrm{J/mol}$; ratio $557$ because a gas's molar volume is roughly $1000\times$ larger than a liquid's. (c) $\Delta\mu_m = -s_1(T_2 - T_1) - \tfrac{5}{2}R\big[T_2\ln(T_2/T_1) - (T_2 - T_1)\big] = -15.81\,\mathrm{kJ/mol}$. (d) Gibbs–Duhem makes $\mu = \mu(T, P)$ a unique function of $T$ and $P$ for a single-component phase, so $T_A = T_B$ and $P_A = P_B$ automatically guarantee $\mu_A = \mu_B$, leaving no chemical-potential gradient to drive particle flow.
+    solution:
+      - kind: given
+        text: >-
+          (b) $T = 300\,\mathrm{K}$, $P_1 = 1.00 \times 10^5\,\mathrm{Pa}$, $P_2 = 5.00 \times 10^5\,\mathrm{Pa}$, $v_{m,\mathrm{w}} = 1.8015 \times 10^{-5}\,\mathrm{m}^3/\mathrm{mol}$, $R = 8.3145\,\mathrm{J/(mol\cdot K)}$. (c) $T_1 = 300\,\mathrm{K}$, $T_2 = 400\,\mathrm{K}$, $s_1 = 154.97\,\mathrm{J/(mol\cdot K)}$.
+      - kind: law
+        text: >-
+          Euler relation $U = TS - PV + \mu N$; differential fundamental relation $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$; molar Gibbs–Duhem $\mathrm{d}\mu_m = -s_m\,\mathrm{d}T + v_m\,\mathrm{d}P$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating $U = TS - PV + \mu N$ by the product rule gives $\mathrm{d}U = T\,\mathrm{d}S + S\,\mathrm{d}T - P\,\mathrm{d}V - V\,\mathrm{d}P + \mu\,\mathrm{d}N + N\,\mathrm{d}\mu$. Subtracting $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ cancels $T\,\mathrm{d}S$, $-P\,\mathrm{d}V$, and $\mu\,\mathrm{d}N$, leaving $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$. Dividing by the molar amount $n = N/N_A$ (with $\mu_m = N_A\mu$) gives $\mathrm{d}\mu_m = -s_m\,\mathrm{d}T + v_m\,\mathrm{d}P$.
+          (b) At constant $T$ ($\mathrm{d}T = 0$), $\Delta\mu_m = \int_{P_1}^{P_2} v_m\,\mathrm{d}P$. For an ideal gas, $v_m = RT/P$, so $\Delta\mu_m^{\mathrm{gas}} = RT\ln(P_2/P_1)$. For an incompressible liquid ($v_m$ constant), $\Delta\mu_m^{\mathrm{liq}} = v_m(P_2 - P_1)$.
+          (c) At constant $P$ ($\mathrm{d}P = 0$), $\Delta\mu_m = -\int_{T_1}^{T_2} \big[s_1 + \tfrac{5}{2}R\ln(T/T_1)\big]\,\mathrm{d}T$. Using $\int \ln(T/T_1)\,\mathrm{d}T = T\ln(T/T_1) - T$, we obtain $\Delta\mu_m = -s_1(T_2 - T_1) - \tfrac{5}{2}R\big[T_2\ln(T_2/T_1) - (T_2 - T_1)\big]$.
+      - kind: formula
+        text: >-
+          $\Delta\mu_m^{\mathrm{gas}}\big|_T = RT\ln\dfrac{P_2}{P_1} \qquad \Delta\mu_m^{\mathrm{liq}}\big|_T = v_m(P_2 - P_1) \qquad \Delta\mu_m^{\mathrm{Ar}}\big|_P = -s_1(T_2 - T_1) - \dfrac{5}{2}R\left[T_2\ln\dfrac{T_2}{T_1} - (T_2 - T_1)\right]$
+      - kind: substitution
+        text: >-
+          (b) Ideal gas: $\Delta\mu_m^{\mathrm{gas}} = (8.3145)(300)\ln 5 = (2494.3)(1.60944) = +4014.5\,\mathrm{J/mol} = +4.014\,\mathrm{kJ/mol}$.
+          Liquid water: $\Delta\mu_m^{\mathrm{liq}} = (1.8015 \times 10^{-5}\,\mathrm{m}^3/\mathrm{mol})(4.00 \times 10^5\,\mathrm{Pa}) = +7.206\,\mathrm{J/mol}$.
+          Ratio: $4014.5 / 7.206 = 557$.
+          (c) With $T_2 - T_1 = 100\,\mathrm{K}$ and $\ln(400/300) = 0.287682$: $T_2\ln(T_2/T_1) - (T_2 - T_1) = 400(0.287682) - 100 = 15.073\,\mathrm{K}$.
+          Then $\Delta\mu_m = -(154.974)(100) - (20.786)(15.073) = -15\,497.4 - 313.3 = -15\,811\,\mathrm{J/mol} = -15.81\,\mathrm{kJ/mol}$.
+      - kind: reasoning
+        text: >-
+          (b) The derivative $(\partial\mu_m/\partial P)_T = v_m$ is the molar volume. At $1\,\mathrm{bar}$ and $300\,\mathrm{K}$, one mole of ideal gas occupies $24\,943\,\mathrm{cm}^3$ against $18.0\,\mathrm{cm}^3$ for liquid water ($1385\times$ larger at $1\,\mathrm{bar}$, shrinking as $1/P$ to $277\times$ at $5\,\mathrm{bar}$, so the integral is $557\times$ larger).
+          (d) Because $\mathrm{d}\mu_m = -s_m\,\mathrm{d}T + v_m\,\mathrm{d}P$, $\mu_m$ has no independent freedom beyond $T$ and $P$ for a single-component phase: any two samples of the same substance at the same $T$ and $P$ necessarily have the same $\mu_m$. Once thermal and mechanical equilibrium give $T_A = T_B$ and $P_A = P_B$, $\mu_A = \mu_B$ already holds, so perforating the wall produces zero particle flux.
+      - kind: limit
+        text: >-
+          As $P_2 \to P_1$, $RT\ln(P_2/P_1) \approx (RT/P_1)(P_2 - P_1) = v_{m,1}(P_2 - P_1)$, reducing to the same linear slope $v_m\,\Delta P$ as the liquid. As $T_2 \to T_1$ ($T_2 = T_1 + \delta T$), $T_2\ln(T_2/T_1) - \delta T = \tfrac{1}{2}(\delta T)^2/T_1 + O(\delta T^3)$, so the leading change in (c) is simply $-s_1\,\delta T$, matching $(\partial\mu_m/\partial T)_P = -s_m$.
+      - kind: units
+        text: >-
+          $[v_m P] = (\mathrm{m}^3/\mathrm{mol})\cdot(\mathrm{N/m}^2) = \mathrm{J/mol}$; $[s_m T] = (\mathrm{J/(mol\cdot K)})\cdot\mathrm{K} = \mathrm{J/mol}$.
+      - kind: result
+        text: >-
+          (a) $S\,\mathrm{d}T - V\,\mathrm{d}P + N\,\mathrm{d}\mu = 0$, or $\mathrm{d}\mu_m = -s_m\,\mathrm{d}T + v_m\,\mathrm{d}P$. (b) $\Delta\mu_m = +4014\,\mathrm{J/mol}$ (ideal gas) vs $+7.21\,\mathrm{J/mol}$ (liquid water), ratio $557$. (c) $\Delta\mu_m = -15.81\,\mathrm{kJ/mol}$ for argon heated isobarically from $300\,\mathrm{K}$ to $400\,\mathrm{K}$. (d) Gibbs–Duhem fixes $\mu = \mu(T, P)$, so matching $T$ and $P$ forces $\mu_A = \mu_B$ automatically.
+
+  - id: W-9.1-07
+    level: mid
+    objectives: [OBJ-9.1-5]
+    prompt: >-
+      Curvature of $S(U, V, N)$, thermodynamic stability, and the self-gravitating counterexample.
+      (a) Starting from $(\partial S/\partial U)_{V,N} = 1/T$, prove that $S_{UU} \equiv (\partial^2 S/\partial U^2)_{V,N} = -1/(T^2 C_V)$, where $C_V = (\partial U/\partial T)_{V,N}$. Take two identical pieces of a substance, each initially with energy $U$, in thermal contact, transfer an energy fluctuation $\delta$ from one to the other, and expand $S_{\mathrm{tot}}(\delta) = S(U + \delta) + S(U - \delta)$ to second order in $\delta$ to prove that the equal split is a maximum of $S_{\mathrm{tot}}$ if and only if $C_V > 0$.
+      (b) Using the 2D concavity conditions $S_{UU} \le 0$, $S_{VV} \le 0$, and $S_{UU}S_{VV} - S_{UV}^2 \ge 0$ at fixed $N$, prove that $(\partial P/\partial V)_T = T(S_{UU}S_{VV} - S_{UV}^2)/S_{UU} \le 0$ and hence $\kappa_T = -(1/V)(\partial V/\partial P)_T \ge 0$. Evaluate $S_{UU}$, $S_{VV}$, $S_{UV}$, $C_V$, and $\kappa_T$ explicitly on the Sackur–Tetrode surface of a monatomic ideal gas.
+      (c) A self-gravitating ball of gas has entropy $S(U, N) = -\tfrac{3}{2}N\kB\ln\!\big(-U/(N^3 E_0)\big)$ (with $U < 0$ and positive constant $E_0$). Compute $T(U, N)$, $C_V$, and $S_{UU}$. Explain what happens if two identical such balls are placed in thermal contact at slightly different temperatures, and verify that this system violates extensivity by showing its Euler residual $|U - TS + PV - \mu N|/|U|$ equals $2$.
+    answer: >-
+      (a) $S_{UU} = \partial(1/T)/\partial U = -(1/T^2)(\partial T/\partial U)_{V,N} = -1/(T^2 C_V)$; $S(U + \delta) + S(U - \delta) = 2S(U) + S_{UU}\delta^2 + O(\delta^4) = 2S(U) - \delta^2/(T^2 C_V) + O(\delta^4)$, which is maximised at $\delta = 0$ iff $C_V > 0$. (b) Holding $1/T$ fixed gives $\mathrm{d}U = -(S_{UV}/S_{UU})\,\mathrm{d}V$, so $\mathrm{d}P/T = (S_{VV} - S_{UV}^2/S_{UU})\,\mathrm{d}V \implies (\partial P/\partial V)_T = T(S_{UU}S_{VV} - S_{UV}^2)/S_{UU} \le 0$ and $\kappa_T \ge 0$. For Sackur–Tetrode: $S_{UU} = -\tfrac{3}{2}N\kB/U^2$, $S_{VV} = -N\kB/V^2$, $S_{UV} = 0$, giving $C_V = \tfrac{3}{2}N\kB$ and $\kappa_T = 1/P$. (c) $T = -2U/(3N\kB) > 0$, $C_V = -\tfrac{3}{2}N\kB < 0$, $S_{UU} = +\tfrac{3}{2}N\kB/U^2 > 0$ (convex). Heat leaves the hotter ball, making it even hotter while cooling the cooler ball — a thermal runaway. It breaks extensivity ($S(\lambda U, \lambda N) = \lambda S + 3\lambda N\kB\ln\lambda$), leaving $U - TS - \mu N = -2U$, so the relative Euler residual is $2$.
+    solution:
+      - kind: law
+        text: >-
+          Slopes $S_U = 1/T$, $S_V = P/T$, $S_N = -\mu/T$; response functions $C_V = (\partial U/\partial T)_{V,N}$ and $\kappa_T = -(1/V)(\partial V/\partial P)_T$; 2D concavity of $S(U, V)$ requires $S_{UU} \le 0$, $S_{VV} \le 0$, and $S_{UU}S_{VV} - S_{UV}^2 \ge 0$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating $S_U = 1/T$ with respect to $U$ at fixed $V, N$: $S_{UU} = \frac{\partial}{\partial U}(T^{-1})_{V,N} = -T^{-2}(\partial T/\partial U)_{V,N} = -1/(T^2 C_V)$.
+          Expanding $S(U \pm \delta) = S(U) \pm S_U\delta + \tfrac{1}{2}S_{UU}\delta^2 + O(\delta^3)$ and adding cancels the linear terms: $S_{\mathrm{tot}}(\delta) = 2S(U) + S_{UU}\delta^2 + O(\delta^4) = 2S(U) - \frac{\delta^2}{T^2 C_V} + O(\delta^4)$. Thus $S_{\mathrm{tot}}(\delta) < S_{\mathrm{tot}}(0)$ for small $\delta \ne 0$ if and only if $S_{UU} < 0$, i.e. $C_V > 0$.
+      - kind: manipulation
+        text: >-
+          (b) At fixed $N$, differentials of the two slopes are $\mathrm{d}(1/T) = S_{UU}\,\mathrm{d}U + S_{UV}\,\mathrm{d}V$ and $\mathrm{d}(P/T) = S_{UV}\,\mathrm{d}U + S_{VV}\,\mathrm{d}V$. Along an isotherm ($\mathrm{d}T = 0$), the first gives $\mathrm{d}U = -(S_{UV}/S_{UU})\,\mathrm{d}V$, and the second becomes $\mathrm{d}P/T = (S_{VV} - S_{UV}^2/S_{UU})\,\mathrm{d}V = \frac{S_{UU}S_{VV} - S_{UV}^2}{S_{UU}}\,\mathrm{d}V$. Multiplying by $T$ gives $(\partial P/\partial V)_T = T(S_{UU}S_{VV} - S_{UV}^2)/S_{UU}$. Since $T > 0$, $S_{UU} < 0$, and $S_{UU}S_{VV} - S_{UV}^2 \ge 0$, we have $(\partial P/\partial V)_T \le 0$ and $\kappa_T = -(1/V)(\partial V/\partial P)_T \ge 0$.
+          For Sackur–Tetrode: $S_U = \tfrac{3}{2}N\kB/U$ and $S_V = N\kB/V$, so $S_{UU} = -\tfrac{3}{2}N\kB/U^2 < 0$, $S_{VV} = -N\kB/V^2 < 0$, and $S_{UV} = 0$. Therefore $C_V = -1/(T^2 S_{UU}) = U^2/(\tfrac{3}{2}N\kB T^2) = \tfrac{3}{2}N\kB$, and $(\partial P/\partial V)_T = T S_{VV} = -N\kB T/V^2 = -P/V$, yielding $\kappa_T = 1/P > 0$.
+      - kind: manipulation
+        text: >-
+          (c) For the self-gravitating gas, $S(U, N) = -\tfrac{3}{2}N\kB[\ln(-U) - 3\ln N - \ln E_0]$ (independent of $V$, so $P = 0$). Differentiating:
+          $1/T = (\partial S/\partial U)_N = -\tfrac{3}{2}N\kB/U > 0$ (since $U < 0$), so $U = -\tfrac{3}{2}N\kB T$ and $C_V = (\partial U/\partial T)_N = -\tfrac{3}{2}N\kB < 0$.
+          Second derivative: $S_{UU} = +\tfrac{3}{2}N\kB/U^2 = -1/(T^2 C_V) > 0$ (convex, unstable).
+          For the Euler check, compute $-\mu/T = (\partial S/\partial N)_U = S/N + \tfrac{9}{2}\kB$, so $\mu N = -TS - \tfrac{9}{2}N\kB T = -TS + 3U$. Substituting into $U - TS + PV - \mu N$ (with $P = 0$) gives $U - TS - (-TS + 3U) = -2U$, so the relative Euler residual is $|-2U|/|U| = 2$ identically!
+      - kind: formula
+        text: >-
+          $S_{UU} = -\dfrac{1}{T^2 C_V} \qquad \left(\dfrac{\partial P}{\partial V}\right)_T = \dfrac{T(S_{UU}S_{VV} - S_{UV}^2)}{S_{UU}} \qquad \dfrac{|U - TS + PV - \mu N|}{|U|}\Big|_{\mathrm{star}} = 2$
+      - kind: reasoning
+        text: >-
+          When two identical self-gravitating balls sit in thermal contact with $T_1 = T + \epsilon$ slightly hotter than $T_2 = T - \epsilon$, heat flows from the hotter ball 1 to the cooler ball 2. Because $C_V < 0$, losing energy makes ball 1 *even hotter* while gaining energy makes ball 2 *even colder*, widening $T_1 - T_2$ and raising $S_{\mathrm{tot}}$ further in an unchecked runaway (the gravothermal catastrophe). This is allowed because long-range gravity breaks extensivity: $S(\lambda U, \lambda N) = \lambda S(U, N) + 3\lambda N\kB\ln\lambda$, and it is precisely the $N^3$ inside the logarithm that shifts $\mu N$ by $+3U$ and produces the Euler residual of $2$.
+      - kind: limit
+        text: >-
+          At a critical point or phase-coexistence boundary, $C_V \to \infty$ or $\kappa_T \to \infty$, which corresponds to $S_{UU} \to 0^-$ or $S_{UU}S_{VV} - S_{UV}^2 \to 0^+$: the entropy surface flattens just before turning convex, marking the onset of phase separation (module 14).
+      - kind: units
+        text: >-
+          $[S_{UU}] = (\mathrm{J/K})/\mathrm{J}^2 = \mathrm{J}^{-1}\mathrm{K}^{-1} = [1/(T^2 C_V)]$; $[T S_{VV}] = \mathrm{K}\cdot(\mathrm{J/K})/\mathrm{m}^6 = \mathrm{Pa}/\mathrm{m}^3 = [(\partial P/\partial V)_T]$; $[\kappa_T] = \mathrm{Pa}^{-1}$.
+      - kind: result
+        text: >-
+          (a) $S_{UU} = -1/(T^2 C_V)$; equal split maximises $S_{\mathrm{tot}}$ iff $C_V > 0$. (b) $(\partial P/\partial V)_T = T(S_{UU}S_{VV} - S_{UV}^2)/S_{UU} \le 0 \implies \kappa_T \ge 0$; Sackur–Tetrode yields $C_V = \tfrac{3}{2}N\kB$ and $\kappa_T = 1/P$. (c) Self-gravitating gas has $C_V = -\tfrac{3}{2}N\kB$, $S_{UU} = +\tfrac{3}{2}N\kB/U^2 > 0$, undergoes thermal runaway, and breaks extensivity with relative Euler residual $2$.
+
+  - id: W-9.1-08
+    level: bagrut
+    objectives: [OBJ-9.1-3, OBJ-9.1-6, OBJ-9.1-7]
+    prompt: >-
+      Unequal Einstein solids and the exact entropy ledger. Two Einstein solids with energy quantum $\varepsilon = (5.0\,\mathrm{K})\,\kB$ are placed in thermal contact inside an insulated enclosure: solid A has $n_A = 300$ oscillators starting at $T_{A,0} = 500\,\mathrm{K}$ ($q_{A,0} = 30\,000$ quanta under lesson 1.1's map $T = q\varepsilon/(n\kB)$), and solid B has $n_B = 100$ oscillators starting at $T_{B,0} = 250\,\mathrm{K}$ ($q_{B,0} = 5000$ quanta).
+      (a) Using the Stirling-form Einstein entropy $S(U, n) = \kB\big[(q + n)\ln(q + n) - q\ln q - n\ln n\big]$ with $q = U/\varepsilon$, derive the equal-slope condition and predict the equilibrium quanta $(q_A^*, q_B^*)$. Compute the exact Einstein equilibrium temperature $T_{\mathrm{eq}}^{\mathrm{Ein}} = \varepsilon/\big[\kB\ln(1 + n_A/q_A^*)\big]$ and compare it with lesson 1.1's weighted average $T_{\mathrm{eq}} = (n_A T_{A,0} + n_B T_{B,0})/(n_A + n_B)$.
+      (b) Price the entropy produced in this equilibration (in units of $\kB$) in two analytical ways: (i) the constant-heat-capacity contact formula with $C_A = n_A\kB$ and $C_B = n_B\kB$; (ii) the Stirling-form Einstein surface difference $\Delta S_{\mathrm{Stirling}}/\kB$. Compare both against the exact combinatorial maximum $\Delta S_{\mathrm{exact}}/\kB = 15.27$ from $\Omega(q, n) = \binom{q + n - 1}{q}$ (where lesson 1.1's random-hop simulation reaches a plateau just under $15.27\,\kB$ while dipping on roughly $14\%$–$18\%$ of individual steps by up to $\sim 0.01\,\kB$, with maximum drawdown $\sim 0.08$–$0.1\,\kB$).
+      (c) The three numbers are $15.27\,\kB$ (exact), $15.69\,\kB$ (Stirling surface), and $15.90\,\kB$ (constant-$C$ contact). Identify the two distinct approximations responsible for the gaps $15.90 - 15.69 = 0.21\,\kB$ and $15.69 - 15.27 = 0.42\,\kB$, and design a pair of computational tests (changing $\varepsilon$ at fixed $n_A, n_B$, and changing $n_A, n_B$ at fixed $\varepsilon$) that isolates and measures each error on its own.
+      (d) State carefully what the entropy ledger's rise — and its frequent small downward ticks — does and does not establish about the second law.
+    answer: >-
+      (a) Equal slopes give $q_A^*/n_A = q_B^*/n_B$, so $q_A^* = 26\,250$ and $q_B^* = 8750$ ($87.5$ quanta per oscillator); $T_{\mathrm{eq}}^{\mathrm{Ein}} = 440.00\,\mathrm{K}$ against $T_{\mathrm{eq}} = 437.50\,\mathrm{K}$ (differing by the half-quantum offset $\varepsilon/(2\kB) = +2.50\,\mathrm{K}$). (b) Constant-$C$ contact formula: $\Delta S_{\mathrm{contact}}/\kB = 15.902$; Stirling Einstein surface: $\Delta S_{\mathrm{Stirling}}/\kB = 15.691$; exact combinatorial maximum: $\Delta S_{\mathrm{exact}}/\kB = 15.269$. (c) The $0.211\,\kB$ gap (contact minus Stirling) is the high-temperature approximation ($C \approx n\kB$, ignoring the $\varepsilon/(2\kB)$ offset): halving $\varepsilon$ to $2.5\,\mathrm{K}\cdot\kB$ halves it to $0.106\,\kB$ while leaving the Stirling gap near $0.42\,\kB$. The $0.422\,\kB$ gap (Stirling minus exact) is the $O(1)$ offset left by Stirling's $q$-dependent $O(\ln N)$ prefactor and the $n - 1 \to n$ replacement: doubling $(n_A, n_B)$ to $(600, 200)$ doubles the total rise and the high-$T$ gap while keeping Stirling's gap fixed at $0.422\,\kB$. (d) One simulation run illustrates the overwhelming statistical drift toward maximum multiplicity and shows that exact entropy is monotone only within $O(N^{-1/2})$ fluctuations, not strictly step by step; it does not prove the second law (which rests on the combinatorial sharpness of the peak of $\Omega$).
+    solution:
+      - kind: given
+        text: >-
+          $n_A = 300$, $n_B = 100$, $\varepsilon/\kB = 5.0\,\mathrm{K}$, $T_{A,0} = 500\,\mathrm{K}$ ($q_{A,0} = 30\,000$), $T_{B,0} = 250\,\mathrm{K}$ ($q_{B,0} = 5000$), total quanta $Q = q_{A,0} + q_{B,0} = 35\,000$.
+      - kind: law
+        text: >-
+          Stirling Einstein entropy $S(U, n) = \kB\big[(q + n)\ln(q + n) - q\ln q - n\ln n\big]$ with slope $1/T = (\kB/\varepsilon)\ln(1 + n/q)$; constant-$C$ contact entropy $\Delta S_{\mathrm{contact}} = C_A\ln(T_{\mathrm{eq}}/T_{A,0}) + C_B\ln(T_{\mathrm{eq}}/T_{B,0})$; exact multiplicity $\Omega(q, n) = \binom{q + n - 1}{q}$.
+      - kind: manipulation
+        text: >-
+          (a) Setting $\partial S_A/\partial U_A = \partial S_B/\partial U_B$ equates $\ln(1 + n_A/q_A^*) = \ln(1 + n_B/q_B^*)$, hence $q_A^*/n_A = q_B^*/n_B = Q/(n_A + n_B)$. Thus $q_A^* = Q\,n_A/(n_A + n_B)$ and $q_B^* = Q\,n_B/(n_A + n_B)$.
+          For large $q/n$, $\ln(1 + n/q) = (n/q) - \tfrac{1}{2}(n/q)^2 + \cdots$, inverting to $T^{\mathrm{Ein}} \approx (q/n)(\varepsilon/\kB) + \varepsilon/(2\kB)$: lesson 1.1's map plus a half-quantum offset.
+      - kind: formula
+        text: >-
+          $q_A^* = \dfrac{n_A}{n_A + n_B}Q \qquad T_{\mathrm{eq}}^{\mathrm{Ein}} = \dfrac{\varepsilon}{\kB\ln(1 + n_A/q_A^*)} \qquad \dfrac{\Delta S_{\mathrm{contact}}}{\kB} = n_A\ln\dfrac{T_{\mathrm{eq}}}{T_{A,0}} + n_B\ln\dfrac{T_{\mathrm{eq}}}{T_{B,0}}$
+      - kind: substitution
+        text: >-
+          (a) $q_A^* = 35\,000 \times (300/400) = 26\,250$ and $q_B^* = 35\,000 \times (100/400) = 8750$, giving $q^*/n = 87.5$ quanta per oscillator. Lesson 1.1's temperature is $T_{\mathrm{eq}} = (300 \times 500 + 100 \times 250)/400 = 437.50\,\mathrm{K}$. The exact Einstein temperature is $T_{\mathrm{eq}}^{\mathrm{Ein}} = 5.0 / \ln(1 + 1/87.5) = 5.0 / 0.0113638 = 440.00\,\mathrm{K}$ — exceeding $437.50\,\mathrm{K}$ by $+2.495\,\mathrm{K} \approx \varepsilon/(2\kB) = 2.50\,\mathrm{K}$.
+      - kind: substitution
+        text: >-
+          (b)(i) Constant-$C$ contact formula: $\Delta S_{\mathrm{contact}}/\kB = 300\ln(437.5/500) + 100\ln(437.5/250) = 300(-0.133531) + 100(+0.559616) = -40.059 + 55.962 = 15.902$.
+          (b)(ii) Stirling Einstein entropy $s(q, n) \equiv (q + n)\ln(q + n) - q\ln q - n\ln n$:
+          $s(30\,000, 300) = 1680.053$, $s(5000, 100) = 490.207$ (initial sum $2170.260$);
+          $s(26\,250, 300) = 1639.963$, $s(8750, 100) = 545.987$ (final sum $2185.951$).
+          Difference: $\Delta S_{\mathrm{Stirling}}/\kB = 2185.951 - 2170.260 = 15.691$.
+          Comparing with the exact combinatorial peak $\ln\binom{26\,250 + 299}{26\,250} + \ln\binom{8750 + 99}{8750} - \ln\binom{30\,000 + 299}{30\,000} - \ln\binom{5000 + 99}{5000} = 15.269$: we have $15.27 < 15.69 < 15.90$ (in units of $\kB$).
+      - kind: reasoning
+        text: >-
+          (c) Two independent approximations separate the three figures:
+          First, $\Delta S_{\mathrm{contact}} - \Delta S_{\mathrm{Stirling}} = 0.211\,\kB$ comes from treating $C_V = n\kB$ as constant and $T = q\varepsilon/(n\kB)$ (high-$T$ limit, dropping the $O(\varepsilon/(\kB T))$ offset: the true Einstein temperatures start at $502.5\,\mathrm{K}$ and $252.5\,\mathrm{K}$, a slightly smaller ratio $502.5/252.5 = 1.990$ than $500/250 = 2.000$, which lowers $\Delta S$ by $0.211\,\kB$). Test 1: halve $\varepsilon$ to $2.5\,\mathrm{K}\cdot\kB$ while keeping $n_A = 300, n_B = 100$ and the same starting temperatures ($q_{A,0} = 60\,000, q_{B,0} = 10\,000$); the contact–Stirling gap drops cleanly in half from $0.211\,\kB$ to $0.106\,\kB$, while the Stirling–exact gap stays at $0.424\,\kB$.
+          Second, $\Delta S_{\mathrm{Stirling}} - \Delta S_{\mathrm{exact}} = 0.422\,\kB$ comes from Stirling's approximation replacing $n - 1$ by $n$ and dropping $-\tfrac{1}{2}\ln(2\pi q n/(q + n))$ in $\ln\binom{q + n - 1}{q}$ (note: changing $q_B$ from $5000$ to $8750$ and $q_A$ from $30\,000$ to $26\,250$ shifts $-\tfrac{1}{2}\ln(q_A q_B)$ by $-\tfrac{1}{2}\ln\frac{26\,250 \times 8750}{30\,000 \times 5000} = -0.213$ and the $(n-1)$ replacement adds another $\approx -0.21$, totalling $-0.422\,\kB$, independent of total system scale!). Test 2: double the system sizes to $(n_A, n_B) = (600, 200)$ at fixed $\varepsilon = (5.0\,\mathrm{K})\,\kB$ and fixed initial temperatures; $\Delta S_{\mathrm{contact}}/\kB = 31.804$, $\Delta S_{\mathrm{Stirling}}/\kB = 31.382$, and $\Delta S_{\mathrm{exact}}/\kB = 30.959$ — the total rise and the high-$T$ gap both double, whereas Stirling's gap stays fixed at $0.422\,\kB$ (shrinking in *relative* size from $2.8\%$ to $1.4\%$).
+      - kind: reasoning
+        text: >-
+          (d) The ledger's rise demonstrates in a concrete dynamics that random local hops overwhelmingly climb toward the equal-slope peak of $\Omega$, while its $\sim 14\%$–$18\%$ downward steps (up to $\sim 0.01\,\kB$ each, drawdowns up to $\sim 0.1\,\kB$) show that the second law is statistical rather than a prohibition on single-step decreases. Conversely, one simulation run never *proves* the second law (a different random seed could exhibit a larger fluctuation, and finite runs cannot prove an asymptotic theorem); the justification is the combinatorial sharpness of the peak of $\Omega(q_A, n_A)\Omega(Q - q_A, n_B)$ as $n_A, n_B \to \infty$.
+      - kind: limit
+        text: >-
+          Taking both limits simultaneously ($\varepsilon/(\kB T) \to 0$ and $n_A, n_B \to \infty$ at fixed $n_A/n_B$) drives both relative discrepancies to zero, so all three expressions converge to the same entropy per oscillator.
+      - kind: result
+        text: >-
+          (a) $q_A^* = 26\,250$, $q_B^* = 8750$; $T_{\mathrm{eq}}^{\mathrm{Ein}} = 440.00\,\mathrm{K}$ vs $T_{\mathrm{eq}} = 437.50\,\mathrm{K}$. (b) $\Delta S_{\mathrm{contact}} = 15.90\,\kB$, $\Delta S_{\mathrm{Stirling}} = 15.69\,\kB$, $\Delta S_{\mathrm{exact}} = 15.27\,\kB$. (c) Halving $\varepsilon$ isolates and halves the high-$T$ gap ($0.211 \to 0.106\,\kB$); doubling $(n_A, n_B)$ leaves Stirling's $O(1)$ gap fixed at $0.422\,\kB$ while doubling the total rise. (d) The ledger illustrates statistical relaxation and finite-$N$ downward ticks, without proving the second law.
+
+  - id: W-9.1-09
+    level: bagrut
+    objectives: [OBJ-9.1-1, OBJ-9.1-2, OBJ-9.1-3, OBJ-9.1-5]
+    prompt: >-
+      The energy-minimum dual principle $U(S, V, N)$ for a monatomic ideal gas. Because $S(U, V, N)$ is strictly increasing in $U$, it can be inverted to give the energy representation $U(S, V, N)$.
+      (a) Invert the Sackur–Tetrode equation to derive $U(S, V, N) = \dfrac{3 N h^2}{4\pi m}\left(\dfrac{N}{V}\right)^{2/3}\exp\!\left(\dfrac{2S}{3N\kB} - \dfrac{5}{3}\right)$, and verify directly that $U(\lambda S, \lambda V, \lambda N) = \lambda U(S, V, N)$ for every $\lambda > 0$.
+      (b) Differentiate $U(S, V, N)$ to compute $T = (\partial U/\partial S)_{V,N}$, $-P = (\partial U/\partial V)_{S,N}$, and $\mu = (\partial U/\partial N)_{S,V}$, and verify that they reproduce $U = \tfrac{3}{2}N\kB T$, $PV = N\kB T$, and the Euler relation $U = TS - PV + \mu N$.
+      (c) Compute $(\partial^2 U/\partial S^2)_{V,N}$ and prove that for any system it equals $+T/C_V > 0$, showing that concavity of $S(U, V, N)$ corresponds to *convexity* of $U(S, V, N)$.
+      (d) An insulated box is divided by a fixed, conducting, impermeable wall into side A ($n_A = 1.00\,\mathrm{mol}$ of argon in $V_A = 0.010\,\mathrm{m}^3$) and side B ($n_B = 2.00\,\mathrm{mol}$ of argon in $V_B = 0.020\,\mathrm{m}^3$), with fixed total entropy $S_{\mathrm{tot}} = 450\,\mathrm{J/K}$. Minimize $U_{\mathrm{tot}}(S_A) = U_A(S_A, V_A, N_A) + U_B(S_{\mathrm{tot}} - S_A, V_B, N_B)$ over $S_A$ to show it yields $T_A = T_B$, find the equilibrium partition $(S_A^*, S_B^*)$, common temperature $T_{\mathrm{eq}}$, and minimum total energy $U_{\mathrm{tot}}^{\min}$, and verify numerically that shifting $\Delta S = \pm 5.0\,\mathrm{J/K}$ away from $S_A^*$ strictly increases $U_{\mathrm{tot}}$ (comparing with the quadratic curvature estimate $\tfrac{1}{2}(T/C_{V,A} + T/C_{V,B})(\Delta S)^2$).
+    answer: >-
+      (a) Solving Sackur–Tetrode for $U$ gives $U(S, V, N) = \dfrac{3Nh^2}{4\pi m}\left(\dfrac{N}{V}\right)^{2/3}\exp\!\left(\dfrac{2S}{3N\kB} - \dfrac{5}{3}\right)$, which scales as $\lambda^1\cdot 1 \cdot 1 = \lambda U$. (b) $T = \tfrac{2}{3}U/(N\kB)$, $-P = -\tfrac{2}{3}U/V$, $\mu = \tfrac{5}{3}U/N - TS/N$; then $TS - PV + \mu N = TS - \tfrac{2}{3}U + \tfrac{5}{3}U - TS = U$. (c) $(\partial^2 U/\partial S^2)_{V,N} = (\partial T/\partial S)_{V,N} = +T/C_V > 0$ (for Sackur–Tetrode, $\tfrac{4}{9}U/(N\kB)^2 > 0$). (d) Minimising $U_{\mathrm{tot}}$ sets $T_A = T_B$; since $V_A/n_A = V_B/n_B = 0.010\,\mathrm{m}^3/\mathrm{mol}$, equal temperatures give equal molar entropies, so $S_A^* = 150.0\,\mathrm{J/K}$, $S_B^* = 300.0\,\mathrm{J/K}$, $T_{\mathrm{eq}} = 370.3\,\mathrm{K}$, and $U_{\mathrm{tot}}^{\min} = 13.854\,\mathrm{kJ}$ ($U_A = 4.618\,\mathrm{kJ}$, $U_B = 9.236\,\mathrm{kJ}$). Shifting $S_A$ by $+5.0$ or $-5.0\,\mathrm{J/K}$ raises $U_{\mathrm{tot}}$ to $14.454\,\mathrm{kJ}$ or $14.379\,\mathrm{kJ}$ (above $U_{\mathrm{tot}}^{\min}$ by $+600\,\mathrm{J}$ and $+525\,\mathrm{J}$, bracketing the quadratic estimate $+557\,\mathrm{J}$).
+    solution:
+      - kind: given
+        text: >-
+          Monatomic argon ($m_{\mathrm{Ar}} = 6.6335 \times 10^{-26}\,\mathrm{kg}$), $n_A = 1.00\,\mathrm{mol}$, $V_A = 0.010\,\mathrm{m}^3$, $n_B = 2.00\,\mathrm{mol}$, $V_B = 0.020\,\mathrm{m}^3$, $S_{\mathrm{tot}} = 450\,\mathrm{J/K}$, $\Delta S = \pm 5.0\,\mathrm{J/K}$.
+      - kind: law
+        text: >-
+          Energy representation of the fundamental relation: $\mathrm{d}U = T\,\mathrm{d}S - P\,\mathrm{d}V + \mu\,\mathrm{d}N$, so $T = (\partial U/\partial S)_{V,N}$, $-P = (\partial U/\partial V)_{S,N}$, and $\mu = (\partial U/\partial N)_{S,V}$. Energy-minimum principle: at fixed $S_{\mathrm{tot}}$, equilibrium minimises $U_{\mathrm{tot}}$.
+      - kind: manipulation
+        text: >-
+          (a) Rearranging Sackur–Tetrode: $\ln\!\left[\frac{V}{N}\left(\frac{4\pi m U}{3Nh^2}\right)^{3/2}\right] = \frac{S}{N\kB} - \frac{5}{2}$. Exponentiating and taking the $2/3$ power gives $\left(\frac{V}{N}\right)^{2/3}\frac{4\pi m U}{3Nh^2} = \exp\!\left(\frac{2S}{3N\kB} - \frac{5}{3}\right)$, solving immediately for $U(S, V, N)$.
+          Scaling $(S, V, N) \to (\lambda S, \lambda V, \lambda N)$ leaves $N/V$ and $S/N$ invariant while multiplying the leading $N$ by $\lambda$, so $U(\lambda S, \lambda V, \lambda N) = \lambda U(S, V, N)$.
+      - kind: manipulation
+        text: >-
+          (b) Differentiating $U(S, V, N)$ (using $\partial e^{f}/\partial x = e^{f}\partial f/\partial x$):
+          $T = (\partial U/\partial S)_{V,N} = \dfrac{2}{3N\kB}\,U \implies U = \tfrac{3}{2}N\kB T$.
+          $-P = (\partial U/\partial V)_{S,N} = -\dfrac{2}{3V}\,U \implies PV = \tfrac{2}{3}U = N\kB T$.
+          $\mu = (\partial U/\partial N)_{S,V} = U\left(\dfrac{5}{3N} - \dfrac{2S}{3N^2\kB}\right) = \dfrac{5U}{3N} - \dfrac{TS}{N}$.
+          Checking Euler: $TS - PV + \mu N = TS - \tfrac{2}{3}U + (\tfrac{5}{3}U - TS) = U$.
+          (c) For any system, $(\partial^2 U/\partial S^2)_{V,N} = (\partial T/\partial S)_{V,N} = 1/(\partial S/\partial T)_{V,N}$. Since $(\partial S/\partial T)_{V,N} = (\partial S/\partial U)_{V,N}(\partial U/\partial T)_{V,N} = C_V/T$, we get $(\partial^2 U/\partial S^2)_{V,N} = +T/C_V > 0$. Checking on Sackur–Tetrode: $\partial(\tfrac{2}{3}U/(N\kB))/\partial S = (\tfrac{2}{3N\kB})^2 U = \tfrac{2}{3}T/(N\kB) = T/(\tfrac{3}{2}N\kB) = T/C_V > 0$.
+      - kind: formula
+        text: >-
+          $U(S, V, N) = \dfrac{3Nh^2}{4\pi m}\left(\dfrac{N}{V}\right)^{2/3}\exp\!\left(\dfrac{2S}{3N\kB} - \dfrac{5}{3}\right) \qquad \left(\dfrac{\partial^2 U}{\partial S^2}\right)_{V,N} = +\dfrac{T}{C_V} > 0$
+      - kind: manipulation
+        text: >-
+          (d) Minimising $U_{\mathrm{tot}}(S_A) = U_A(S_A, V_A, N_A) + U_B(S_{\mathrm{tot}} - S_A, V_B, N_B)$ sets $\mathrm{d}U_{\mathrm{tot}}/\mathrm{d}S_A = (\partial U_A/\partial S_A) - (\partial U_B/\partial S_B) = T_A - T_B = 0$, giving $T_A = T_B$ (with second derivative $T/C_{V,A} + T/C_{V,B} > 0$, confirming a strict minimum). Since $T = \tfrac{2}{3}U/(N\kB)$, equating $T_A = T_B$ gives $(N_A/V_A)^{2/3}\exp(\tfrac{2}{3}S_A/(N_A\kB)) = (N_B/V_B)^{2/3}\exp(\tfrac{2}{3}S_B/(N_B\kB))$. Because $V_A/n_A = V_B/n_B = 0.010\,\mathrm{m}^3/\mathrm{mol}$, the density factors cancel identically, leaving $S_A^*/n_A = S_B^*/n_B = S_{\mathrm{tot}}/(n_A + n_B)$.
+      - kind: substitution
+        text: >-
+          (d) With $n_A = 1.00\,\mathrm{mol}$, $n_B = 2.00\,\mathrm{mol}$, $S_{\mathrm{tot}} = 450\,\mathrm{J/K}$: $S_A^* = 150.0\,\mathrm{J/K}$ and $S_B^* = 300.0\,\mathrm{J/K}$.
+          Evaluating $U_A(150, 0.010, N_A)$ for argon: $s_A/(N_A\kB) = 150/8.31446 = 18.04086$, so $\exp\big(\tfrac{2}{3}(18.04086 - 2.5)\big) = \exp(10.36057) = 3.1589 \times 10^4$; $\frac{3 N_A h^2}{4\pi m_{\mathrm{Ar}}}(N_A/0.010)^{2/3} = 0.146195\,\mathrm{J}$; multiplying gives $U_A^* = 4618.2\,\mathrm{J}$, $U_B^* = 2 U_A^* = 9236.3\,\mathrm{J}$, $U_{\mathrm{tot}}^{\min} = 13\,854.5\,\mathrm{J} = 13.854\,\mathrm{kJ}$, and $T_{\mathrm{eq}} = 4618.2 / (1.5 \times 8.3145) = 370.29\,\mathrm{K}$.
+          Shifting by $\Delta S = +5.0\,\mathrm{J/K}$ ($S_A = 155, S_B = 295$): $U_A = 4618.2\,e^{10/(3R)} = 6896.8\,\mathrm{J}$ and $U_B = 9236.3\,e^{-5/(3R)} = 7557.5\,\mathrm{J}$, sum $14\,454.4\,\mathrm{J}$ ($+599.9\,\mathrm{J}$ above minimum).
+          Shifting by $\Delta S = -5.0\,\mathrm{J/K}$ ($S_A = 145, S_B = 305$): $U_A = 3092.4\,\mathrm{J}$ and $U_B = 11\,286.8\,\mathrm{J}$, sum $14\,379.2\,\mathrm{J}$ ($+524.7\,\mathrm{J}$ above minimum).
+          Quadratic estimate: $\tfrac{1}{2}(T_{\mathrm{eq}}/C_{V,A} + T_{\mathrm{eq}}/C_{V,B})(\Delta S)^2 = \tfrac{1}{2}(370.29/12.472 + 370.29/24.943)(25) = +556.7\,\mathrm{J}$, sitting right between $+525\,\mathrm{J}$ and $+600\,\mathrm{J}$ (the small asymmetry is the cubic $O(\Delta S^3)$ term of the exponential).
+      - kind: limit
+        text: >-
+          Notice that holding $S$ and $N$ fixed in $U(S, V, N)$ immediately gives $U \propto V^{-2/3}$ and hence $T \propto V^{-2/3}$ and $PV^{5/3} = \mathrm{const}$ — the quasistatic adiabatic law of a monatomic ideal gas falls straight out of $U(S, V, N)$ without solving a single differential equation!
+      - kind: units
+        text: >-
+          $[h^2/(m V^{2/3})] = (\mathrm{J\cdot s})^2 / (\mathrm{kg\cdot m}^2) = \mathrm{J}^2\cdot\mathrm{s}^2 / (\mathrm{J\cdot s}^2) = \mathrm{J}$, and $N$ and $S/(N\kB)$ are dimensionless, so $[U] = \mathrm{J}$. $[T/C_V] = \mathrm{K}/(\mathrm{J/K}) = \mathrm{K}^2/\mathrm{J} = [\mathrm{J}/(\mathrm{J/K})^2] = [U_{SS}]$.
+      - kind: result
+        text: >-
+          (a) $U(S, V, N) = \frac{3Nh^2}{4\pi m}(N/V)^{2/3}\exp(\frac{2S}{3N\kB} - \frac{5}{3})$, extensive. (b) Its slopes return $T$, $-P$, $\mu$, and Euler identically. (c) $U_{SS} = +T/C_V > 0$ (convex dual of concave $S$). (d) Minimum energy at $S_A^* = 150.0\,\mathrm{J/K}$, $S_B^* = 300.0\,\mathrm{J/K}$, $T_{\mathrm{eq}} = 370.3\,\mathrm{K}$, $U_{\mathrm{tot}}^{\min} = 13.854\,\mathrm{kJ}$; shifting $\Delta S = \pm 5.0\,\mathrm{J/K}$ raises $U_{\mathrm{tot}}$ by $+600\,\mathrm{J}$ and $+525\,\mathrm{J}$ (quadratic estimate $+557\,\mathrm{J}$).
+
+  - id: W-9.1-10
+    level: bagrut
+    objectives: [OBJ-9.1-6]
+    prompt: >-
+      Calorimetry with a temperature-dependent heat capacity. A $m_{\mathrm{Al}} = 0.20\,\mathrm{kg}$ block of aluminium at $T_{\mathrm{Al},0} = 373\,\mathrm{K}$ is dropped into $m_{\mathrm{w}} = 0.50\,\mathrm{kg}$ of water at $T_{\mathrm{w},0} = 283\,\mathrm{K}$ inside an insulated cup. Take water's specific heat as constant, $c_{\mathrm{w}} = 4184\,\mathrm{J/(kg\cdot K)}$. Over this range aluminium's specific heat varies linearly with temperature:
+      $c_{\mathrm{Al}}(T) = a + bT$, with $a = 765\,\mathrm{J/(kg\cdot K)}$ and $b = 0.459\,\mathrm{J/(kg\cdot K^2)}$.
+      (a) Require that the heat lost by the aluminium equals the heat gained by the water, derive the resulting quadratic equation for the final equilibrium temperature $T_{\mathrm{eq}}$, and solve it numerically.
+      (b) Compute $\Delta S_{\mathrm{Al}}$, $\Delta S_{\mathrm{w}}$, and the total entropy produced $\Delta S_{\mathrm{tot}}$, integrating $\mathrm{d}S_{\mathrm{Al}} = m_{\mathrm{Al}} c_{\mathrm{Al}}(T)\,\mathrm{d}T/T$ for the aluminium.
+      (c) Repeat (a) and (b) using a constant aluminium specific heat evaluated at $300\,\mathrm{K}$, $c_{\mathrm{Al}}(300\,\mathrm{K})$, and report both the absolute and percentage errors this approximation introduces in $T_{\mathrm{eq}}$ and in $\Delta S_{\mathrm{tot}}$.
+      (d) A student measures the final temperature to $\delta T = \pm 0.05\,\mathrm{K}$ and plugs that measured $T_{\mathrm{eq}}$ directly into the entropy integrals of (b). Estimate the resulting uncertainty $\delta(\Delta S_{\mathrm{tot}})$, say whether it is larger or smaller than the constant-$c$ error in (c), and note briefly how the sensitivity changes if energy conservation is instead used to infer $C_{\mathrm{Al}}$ from the measured $T_{\mathrm{eq}}$.
+    answer: >-
+      (a) $0.0459\,T_{\mathrm{eq}}^2 + 2245\,T_{\mathrm{eq}} - 655\,491.02 = 0 \implies T_{\mathrm{eq}} = 290.256\,\mathrm{K}$ (heat exchanged $15.179\,\mathrm{kJ}$). (b) $\Delta S_{\mathrm{Al}} = -45.971\,\mathrm{J/K}$, $\Delta S_{\mathrm{w}} = +52.960\,\mathrm{J/K}$, $\Delta S_{\mathrm{tot}} = +6.989\,\mathrm{J/K}$. (c) With $c_{\mathrm{Al}}(300\,\mathrm{K}) = 902.7\,\mathrm{J/(kg\cdot K)}$ ($C_{\mathrm{Al}} = 180.54\,\mathrm{J/K}$): $T_{\mathrm{eq}}^{\mathrm{const}} = 290.150\,\mathrm{K}$ (error $-0.106\,\mathrm{K}$, or $-0.036\%$) and $\Delta S_{\mathrm{tot}}^{\mathrm{const}} = +6.849\,\mathrm{J/K}$ (error $-0.139\,\mathrm{J/K}$, or $-1.99\%$). (d) Direct propagation gives $\delta(\Delta S_{\mathrm{tot}}) = \frac{C_{\mathrm{Al}}(T_{\mathrm{eq}}) + C_{\mathrm{w}}}{T_{\mathrm{eq}}}\,\delta T = \pm 0.391\,\mathrm{J/K}$ ($5.6\%$), which is $2.8\times$ larger than the $0.139\,\mathrm{J/K}$ constant-$c$ bias (whereas if energy conservation is enforced to infer an effective $C_{\mathrm{Al}}$ from $T_{\mathrm{eq}}$, opposing shifts in $\Delta S_{\mathrm{w}}$ and $\Delta S_{\mathrm{Al}}$ cancel down to $\pm 0.047\,\mathrm{J/K}$, smaller than the bias).
+    solution:
+      - kind: given
+        text: >-
+          $m_{\mathrm{Al}} = 0.20\,\mathrm{kg}$, $T_{\mathrm{Al},0} = 373\,\mathrm{K}$, $a = 765\,\mathrm{J/(kg\cdot K)}$, $b = 0.459\,\mathrm{J/(kg\cdot K^2)}$; $m_{\mathrm{w}} = 0.50\,\mathrm{kg}$, $c_{\mathrm{w}} = 4184\,\mathrm{J/(kg\cdot K)}$ ($C_{\mathrm{w}} = m_{\mathrm{w}} c_{\mathrm{w}} = 2092\,\mathrm{J/K}$), $T_{\mathrm{w},0} = 283\,\mathrm{K}$; thermometer uncertainty $\delta T = \pm 0.05\,\mathrm{K}$.
+      - kind: law
+        text: >-
+          Insulated calorimeter conservation of energy: $\int_{T_{\mathrm{eq}}}^{T_{\mathrm{Al},0}} m_{\mathrm{Al}} c_{\mathrm{Al}}(T)\,\mathrm{d}T = C_{\mathrm{w}}(T_{\mathrm{eq}} - T_{\mathrm{w},0})$. Entropy changes: $\Delta S_{\mathrm{Al}} = \int_{T_{\mathrm{Al},0}}^{T_{\mathrm{eq}}} \dfrac{m_{\mathrm{Al}}(a + bT)}{T}\,\mathrm{d}T$ and $\Delta S_{\mathrm{w}} = C_{\mathrm{w}}\ln\dfrac{T_{\mathrm{eq}}}{T_{\mathrm{w},0}}$; $\Delta S_{\mathrm{tot}} = \Delta S_{\mathrm{Al}} + \Delta S_{\mathrm{w}}$.
+      - kind: manipulation
+        text: >-
+          (a) Integrating $m_{\mathrm{Al}}(a + bT)$ from $T_{\mathrm{eq}}$ to $T_{\mathrm{Al},0}$ gives $m_{\mathrm{Al}}\big[a(T_{\mathrm{Al},0} - T_{\mathrm{eq}}) + \tfrac{1}{2}b(T_{\mathrm{Al},0}^2 - T_{\mathrm{eq}}^2)\big] = C_{\mathrm{w}}(T_{\mathrm{eq}} - T_{\mathrm{w},0})$. Collecting powers of $T_{\mathrm{eq}}$ yields the quadratic $A T_{\mathrm{eq}}^2 + B T_{\mathrm{eq}} + C = 0$, where $A = \tfrac{1}{2}m_{\mathrm{Al}} b$, $B = m_{\mathrm{Al}} a + C_{\mathrm{w}}$, and $C = -\big(C_{\mathrm{w}} T_{\mathrm{w},0} + m_{\mathrm{Al}} a T_{\mathrm{Al},0} + \tfrac{1}{2}m_{\mathrm{Al}} b T_{\mathrm{Al},0}^2\big)$.
+          (b) Integrating $\mathrm{d}S_{\mathrm{Al}}$ term by term gives $\Delta S_{\mathrm{Al}} = m_{\mathrm{Al}}\big[a\ln(T_{\mathrm{eq}}/T_{\mathrm{Al},0}) + b(T_{\mathrm{eq}} - T_{\mathrm{Al},0})\big]$.
+      - kind: formula
+        text: >-
+          $\dfrac{1}{2}m_{\mathrm{Al}} b\,T_{\mathrm{eq}}^2 + (m_{\mathrm{Al}} a + C_{\mathrm{w}})T_{\mathrm{eq}} - \left(C_{\mathrm{w}} T_{\mathrm{w},0} + m_{\mathrm{Al}} a T_{\mathrm{Al},0} + \dfrac{1}{2}m_{\mathrm{Al}} b\,T_{\mathrm{Al},0}^2\right) = 0$
+      - kind: formula
+        text: >-
+          $\Delta S_{\mathrm{tot}}(T_{\mathrm{eq}}) = m_{\mathrm{Al}}\left[a\ln\dfrac{T_{\mathrm{eq}}}{T_{\mathrm{Al},0}} + b(T_{\mathrm{eq}} - T_{\mathrm{Al},0})\right] + C_{\mathrm{w}}\ln\dfrac{T_{\mathrm{eq}}}{T_{\mathrm{w},0}}$
+      - kind: substitution
+        text: >-
+          (a) Coefficients: $m_{\mathrm{Al}} a = 153.0\,\mathrm{J/K}$, $m_{\mathrm{Al}} b = 0.0918\,\mathrm{J/K^2}$, so $A = 0.0459\,\mathrm{J/K^2}$, $B = 153.0 + 2092 = 2245.0\,\mathrm{J/K}$, and $C = -\big[(2092)(283) + (153.0)(373) + (0.0459)(373)^2\big] = -(592\,036 + 57\,069 + 6386.0211) = -655\,491.0211\,\mathrm{J}$.
+          Discriminant: $B^2 - 4AC = 5\,040\,025 + 120\,348.1515 = 5\,160\,373.1515$, with square root $2271.64547\,\mathrm{J/K}$.
+          Positive root: $T_{\mathrm{eq}} = (-2245.0 + 2271.64547)/(2 \times 0.0459) = 26.64547 / 0.0918 = 290.2557\,\mathrm{K} \approx 290.256\,\mathrm{K}$.
+          Check heat balance: water gains $2092(290.2557 - 283) = 15\,178.9\,\mathrm{J}$; aluminium loses $0.20[765(82.7443) + 0.2295(373^2 - 290.2557^2)] = 15\,178.9\,\mathrm{J}$.
+      - kind: substitution
+        text: >-
+          (b) $\Delta S_{\mathrm{Al}} = 0.20\big[765\ln(290.2557/373) + 0.459(290.2557 - 373)\big] = 0.20(-191.874 - 37.980) = -45.9708\,\mathrm{J/K}$.
+          $\Delta S_{\mathrm{w}} = 2092\ln(290.2557/283) = +52.9597\,\mathrm{J/K}$.
+          Total entropy produced: $\Delta S_{\mathrm{tot}} = -45.9708 + 52.9597 = +6.9888\,\mathrm{J/K} \approx +6.989\,\mathrm{J/K}$.
+          (c) Constant $c_{\mathrm{Al}}(300\,\mathrm{K}) = 765 + 0.459(300) = 902.7\,\mathrm{J/(kg\cdot K)}$, so $C_{\mathrm{Al},300} = 180.54\,\mathrm{J/K}$.
+          Then $T_{\mathrm{eq}}^{\mathrm{const}} = (180.54 \times 373 + 2092 \times 283)/(180.54 + 2092) = 659\,377.42/2272.54 = 290.1500\,\mathrm{K}$ — error $-0.1057\,\mathrm{K}$ ($-0.0364\%$).
+          Entropy produced: $\Delta S_{\mathrm{Al}}^{\mathrm{const}} = 180.54\ln(290.1500/373) = -45.3481\,\mathrm{J/K}$, $\Delta S_{\mathrm{w}}^{\mathrm{const}} = 2092\ln(290.1500/283) = +52.1976\,\mathrm{J/K}$, sum $\Delta S_{\mathrm{tot}}^{\mathrm{const}} = +6.8495\,\mathrm{J/K}$ — error $-0.1394\,\mathrm{J/K}$ ($-1.99\%$).
+      - kind: substitution
+        text: >-
+          (d) Differentiating $\Delta S_{\mathrm{tot}}(T)$ directly at $T = T_{\mathrm{eq}} = 290.256\,\mathrm{K}$ (where $C_{\mathrm{Al}}(T_{\mathrm{eq}}) = 0.20(765 + 0.459 \times 290.256) = 179.645\,\mathrm{J/K}$):
+          $\left.\dfrac{\mathrm{d}\Delta S_{\mathrm{tot}}}{\mathrm{d}T}\right|_{T_{\mathrm{eq}}} = \dfrac{C_{\mathrm{Al}}(T_{\mathrm{eq}}) + C_{\mathrm{w}}}{T_{\mathrm{eq}}} = \dfrac{179.645 + 2092}{290.256} = 7.8264\,\mathrm{J/K^2}$.
+          For $\delta T = \pm 0.05\,\mathrm{K}$, $\delta(\Delta S_{\mathrm{tot}}) = (7.8264)(0.05) = \pm 0.391\,\mathrm{J/K}$ ($5.6\%$ of $6.989\,\mathrm{J/K}$), which is $2.8\times$ larger than the $0.139\,\mathrm{J/K}$ error from approximating $c_{\mathrm{Al}}$ at $300\,\mathrm{K}$!
+      - kind: reasoning
+        text: >-
+          Notice two striking lessons in parts (c) and (d). First, why does $c_{\mathrm{Al}}(300\,\mathrm{K})$ underestimate both $T_{\mathrm{eq}}$ and $\Delta S_{\mathrm{tot}}$? Because the aluminium actually cools across $[290.3, 373]\,\mathrm{K}$, whose midpoint is $331.6\,\mathrm{K}$ (where $c_{\mathrm{Al}} = 917.2\,\mathrm{J/(kg\cdot K)} > 902.7$); evaluating at $300\,\mathrm{K}$ understates aluminium's average heat capacity by $1.6\%$. And while that barely moves $T_{\mathrm{eq}}$ ($-0.036\%$), $\Delta S_{\mathrm{tot}}$ is the small difference of two large opposite terms ($+53.0 - 46.0 = 7.0\,\mathrm{J/K}$), magnifying the relative error $55$-fold to $-1.99\%$. Second, plugging a noisy measured $T_{\mathrm{eq}}$ directly into both integrals shifts $\Delta S_{\mathrm{w}}$ and $\Delta S_{\mathrm{Al}}$ in the *same* direction (dominated by $C_{\mathrm{w}}\delta T/T_{\mathrm{eq}} = 0.360\,\mathrm{J/K}$), giving $\pm 0.391\,\mathrm{J/K}$. If instead the student enforces energy conservation by inferring an effective $C_{\mathrm{Al,eff}} = C_{\mathrm{w}}(T_{\mathrm{eq}} - T_{\mathrm{w},0})/(T_{\mathrm{Al},0} - T_{\mathrm{eq}})$ from the measured $T_{\mathrm{eq}}$, the opposite changes in $\Delta S_{\mathrm{w}}$ and $\Delta S_{\mathrm{Al}}$ largely cancel, cutting the uncertainty to $\pm 0.047\,\mathrm{J/K}$ — smaller than the $0.139\,\mathrm{J/K}$ constant-$c$ bias.
+      - kind: limit
+        text: >-
+          Set $b \to 0$: $A \to 0$ and the quadratic reduces linearly to $T_{\mathrm{eq}} = (m_{\mathrm{Al}} a T_{\mathrm{Al},0} + C_{\mathrm{w}} T_{\mathrm{w},0})/(m_{\mathrm{Al}} a + C_{\mathrm{w}})$, while $\Delta S_{\mathrm{Al}} \to m_{\mathrm{Al}} a \ln(T_{\mathrm{eq}}/T_{\mathrm{Al},0})$, recovering the exact constant-$C$ contact formula.
+      - kind: units
+        text: >-
+          $[A T^2] = (\mathrm{J/K^2})\cdot\mathrm{K}^2 = \mathrm{J}$, $[B T] = (\mathrm{J/K})\cdot\mathrm{K} = \mathrm{J}$, $[C] = \mathrm{J}$; $[m_{\mathrm{Al}} b\Delta T] = \mathrm{kg}\cdot(\mathrm{J/(kg\cdot K^2)})\cdot\mathrm{K} = \mathrm{J/K} = [\Delta S]$.
+      - kind: result
+        text: >-
+          (a) $T_{\mathrm{eq}} = 290.256\,\mathrm{K}$. (b) $\Delta S_{\mathrm{Al}} = -45.971\,\mathrm{J/K}$, $\Delta S_{\mathrm{w}} = +52.960\,\mathrm{J/K}$, $\Delta S_{\mathrm{tot}} = +6.989\,\mathrm{J/K}$. (c) Constant $c_{\mathrm{Al}}(300\,\mathrm{K})$ gives $T_{\mathrm{eq}} = 290.150\,\mathrm{K}$ (error $-0.106\,\mathrm{K}$, $-0.036\%$) and $\Delta S_{\mathrm{tot}} = 6.849\,\mathrm{J/K}$ (error $-0.139\,\mathrm{J/K}$, $-1.99\%$). (d) Direct propagation of $\pm 0.05\,\mathrm{K}$ yields $\pm 0.391\,\mathrm{J/K}$ ($2.8\times$ larger than the constant-$c$ error; enforcing energy conservation reduces it to $\pm 0.047\,\mathrm{J/K}$).
+
+challenge:
+  - id: W-9.1-c1
+    stars: 1
+    objectives: [OBJ-9.1-1, OBJ-9.1-2, OBJ-9.1-4]
+    prompt: >-
+      Ultra-relativistic gas in one dimension. Each of $N$ identical atoms in a classical, weakly interacting, ultra-relativistic one-dimensional gas is specified by its position $x_i$ ($0 \le x_i \le L$), the magnitude of its momentum $p_i$ ($0 \le p_i < \infty$), and the sign of its momentum $s_i \in \{+1, -1\}$. The energy of atom $i$ is $\epsilon_i = c p_i$ (where $c$ is the speed of light), so the total energy is $E = c \sum_{i=1}^N p_i$. Use the microcanonical ensemble with total energy in the shell $[E, E + \Delta]$ ($\Delta \ll E$). (Mathematical fact: the volume of a right-angled simplex $y_1 + \cdots + y_d \le S$, $y_i \ge 0$ in $d$ dimensions is $S^d / d!$.)
+      (a) Find the dimensionless volume of the accessible region in phase space, $\Omega(E, L, N)$, using the constant $\hbar$ (which has dimensions of length times momentum) to render phase-space volume dimensionless and including the indistinguishability factor needed to avoid the Gibbs paradox.
+      (b) Using Stirling's approximation and neglecting $\ln(N\Delta/E)$ compared with $O(N)$ terms, derive the fundamental relation $S(E, L, N)$, verify that it is extensive ($S(\lambda E, \lambda L, \lambda N) = \lambda S(E, L, N)$), and obtain the energy equation of state $E(T, L, N)$.
+      (c) With work on the 1D system written $\dbar\Won = +\mathcal{F}\,\mathrm{d}L$ (so $-\mathcal{F}$ is the 1D pressure, and $\mathcal{F} < 0$ means the gas pushes outward on its walls), find the tension $\mathcal{F}(T, L, N)$ and the chemical potential $\mu(E, L, N)$ from the slopes of $S$, and verify the Euler relation $E = TS + \mathcal{F}L + \mu N$.
+      (d) Use your fundamental relation $S(E, L, N)$ to derive the equation of a quasistatic adiabatic path $L = L(T, T_0, L_0)$ passing through $(T_0, L_0)$ in the $T$–$L$ plane.
+    answer: >-
+      (a) $\Omega(E, L, N) = \dfrac{1}{(N!)^2}\left(\dfrac{2LE}{\hbar c}\right)^N \dfrac{N\Delta}{E} = \dfrac{1}{N!(N - 1)!}\left(\dfrac{2L}{\hbar c}\right)^N E^{N - 1}\Delta$. (b) $S(E, L, N) = N\kB\left[\ln\!\left(\dfrac{2LE}{N^2\hbar c}\right) + 2\right]$ (extensive only because of both $N!$ factors); $E(T, L, N) = N\kB T$. (c) $\mathcal{F}(T, L, N) = -N\kB T/L$ (outward 1D pressure $P_{1\mathrm{D}} = -\mathcal{F} = N\kB T/L$); $\mu = -T(S/N - 2\kB)$; $TS + \mathcal{F}L + \mu N = TS - N\kB T + (-TS + 2N\kB T) = N\kB T = E$. (d) Along an adiabat $S = \mathrm{const} \implies LT = L_0 T_0$, so $L(T, T_0, L_0) = L_0 T_0 / T$.
+    solution:
+      - kind: given
+        text: >-
+          $N$ identical 1D atoms in $[0, L]$; $p_i \ge 0$, $s_i = \pm 1$; $E = c\sum_{i=1}^N p_i$ in $[E, E + \Delta]$ ($\Delta \ll E$); $N$-simplex volume $S^N/N!$; phase-space unit $\hbar$; differential form $\mathrm{d}E = T\,\mathrm{d}S + \mathcal{F}\,\mathrm{d}L + \mu\,\mathrm{d}N$.
+      - kind: law
+        text: >-
+          Boltzmann entropy $S = \kB\ln\Omega$; slopes $1/T = (\partial S/\partial E)_{L,N}$, $-\mathcal{F}/T = (\partial S/\partial L)_{E,N}$, $-\mu/T = (\partial S/\partial N)_{E,L}$; Euler relation $E = TS + \mathcal{F}L + \mu N$; quasistatic adiabat has $\mathrm{d}S = 0$ at fixed $N$.
+      - kind: manipulation
+        text: >-
+          (a) Factor the accessible phase-space integral into positions, momentum signs, and momentum magnitudes:
+          (1) Positions: $\int_0^L \mathrm{d}x_1 \cdots \int_0^L \mathrm{d}x_N = L^N$.
+          (2) Signs: each $s_i$ takes $2$ values ($\pm 1$), contributing $2^N$.
+          (3) Momentum magnitudes: the region $\sum_{i=1}^N p_i \le E/c$ ($p_i \ge 0$) is a right-angled $N$-simplex of side $E/c$, with volume $V_p(E) = \frac{1}{N!}(E/c)^N$. The thin shell between $E$ and $E + \Delta$ ($\Delta \ll E$) has volume $\Delta V_p = \frac{\mathrm{d}V_p}{\mathrm{d}E}\,\Delta = \frac{1}{(N - 1)!}\frac{E^{N - 1}}{c^N}\,\Delta = \frac{1}{N!}\left(\frac{E}{c}\right)^N \frac{N\Delta}{E}$.
+          (4) Divide by $\hbar^N$ to make phase space dimensionless, and by $N!$ for indistinguishable identical atoms (Gibbs factor):
+          $\Omega(E, L, N) = \dfrac{1}{N!\,\hbar^N}\cdot L^N \cdot 2^N \cdot \dfrac{1}{N!}\left(\dfrac{E}{c}\right)^N\dfrac{N\Delta}{E} = \dfrac{1}{(N!)^2}\left(\dfrac{2LE}{\hbar c}\right)^N\dfrac{N\Delta}{E}$.
+      - kind: manipulation
+        text: >-
+          (b) Taking $\kB\ln\Omega$, applying Stirling's approximation $\ln(N!) \approx N\ln N - N$ (so $\ln[(N!)^2] \approx 2N\ln N - 2N$), and dropping $\ln(N\Delta/E) = O(\ln N)$ compared with $O(N)$:
+          $S(E, L, N) = \kB\left[N\ln\dfrac{2LE}{\hbar c} - 2N\ln N + 2N\right] = N\kB\left[\ln\!\left(\dfrac{L}{N}\cdot\dfrac{2E}{N\hbar c}\right) + 2\right]$.
+          Extensivity check: under $(E, L, N) \to (\lambda E, \lambda L, \lambda N)$, both $L/N$ and $E/N$ are invariant while the prefactor $N\kB$ scales by $\lambda$, so $S(\lambda E, \lambda L, \lambda N) = \lambda S(E, L, N)$ identically! (Without the Gibbs $1/N!$, the logarithm would contain $2LE/(N\hbar c)$ and fail extensivity.)
+          Differentiating with respect to $E$: $1/T = (\partial S/\partial E)_{L,N} = N\kB/E \implies E(T, L, N) = N\kB T$.
+      - kind: manipulation
+        text: >-
+          (c) From $\mathrm{d}S = \frac{1}{T}\,\mathrm{d}E - \frac{\mathcal{F}}{T}\,\mathrm{d}L - \frac{\mu}{T}\,\mathrm{d}N$:
+          $-\dfrac{\mathcal{F}}{T} = \left(\dfrac{\partial S}{\partial L}\right)_{E,N} = \dfrac{N\kB}{L} \implies \mathcal{F}(T, L, N) = -\dfrac{N\kB T}{L}$.
+          The negative sign confirms that the gas exerts an outward 1D pressure $P_{1\mathrm{D}} = -\mathcal{F} = +N\kB T/L$.
+          Chemical potential: $-\dfrac{\mu}{T} = \left(\dfrac{\partial S}{\partial N}\right)_{E,L} = \dfrac{S}{N} + N\kB\left(-\dfrac{2}{N}\right) = \dfrac{S}{N} - 2\kB$, so $\mu = -T(S/N - 2\kB)$.
+          Euler check: $TS + \mathcal{F}L + \mu N = TS + (-N\kB T) + (-TS + 2N\kB T) = N\kB T = E$.
+          (d) Substituting $E = N\kB T$ into $S(E, L, N)$ gives $S(T, L, N) = N\kB\left[\ln\!\left(\dfrac{2\kB\,LT}{N\hbar c}\right) + 2\right]$. Along a quasistatic adiabatic path at fixed $N$, $S$ is constant, forcing $LT = L_0 T_0$, i.e. $L(T, T_0, L_0) = L_0\,T_0/T$.
+      - kind: formula
+        text: >-
+          $\Omega = \dfrac{1}{(N!)^2}\left(\dfrac{2LE}{\hbar c}\right)^N\dfrac{N\Delta}{E} \qquad S = N\kB\left[\ln\!\left(\dfrac{2LE}{N^2\hbar c}\right) + 2\right] \qquad E = N\kB T \qquad \mathcal{F} = -\dfrac{N\kB T}{L} \qquad L = L_0\dfrac{T_0}{T}$
+      - kind: reasoning
+        text: >-
+          Cross-check part (d) directly from the first law with $\dbar Q = 0$: $\mathrm{d}E = \mathcal{F}\,\mathrm{d}L$ becomes $N\kB\,\mathrm{d}T = -(N\kB T/L)\,\mathrm{d}L$, so $\mathrm{d}T/T + \mathrm{d}L/L = 0 \implies LT = L_0 T_0$. Compare with a 1D *non-relativistic* ideal gas ($\epsilon = p^2/(2m)$), which has $E = \tfrac{1}{2}N\kB T$, $C_L = \tfrac{1}{2}N\kB$, and $LT^{1/2} = \mathrm{const}$: the linear ultra-relativistic dispersion doubles the energy per atom to $\kB T$ and gives adiabatic exponent $\gamma = C_{\mathcal{F}}/C_L = (2N\kB)/(N\kB) = 2$, so $TL^{\gamma - 1} = TL = \mathrm{const}$ and $(-\mathcal{F})L^2 = \mathrm{const}$.
+      - kind: limit
+        text: >-
+          Check $N = 1$ in $\Omega$: $L \cdot 2 \cdot (\Delta/c)/\hbar = 2L\Delta/(\hbar c)$ (position $L$, two signs $\pm 1$, momentum shell $\Delta/c$, divided by $\hbar$), matching the formula with $1/(1!)^2 = 1$. Along the adiabat, compressing $L \to L_0/2$ doubles the temperature ($T = 2T_0$) and quadruples the outward pressure ($-\mathcal{F} = 4(-\mathcal{F}_0)$), while sending $T \to T_0$ returns $L \to L_0$.
+      - kind: units
+        text: >-
+          $[LE/(\hbar c)] = \mathrm{m}\cdot\mathrm{J} / ((\mathrm{J\cdot s})\cdot(\mathrm{m/s})) = 1$, and $[\Delta/E] = 1$, so $\Omega$ and the argument of $\ln$ are dimensionless; $[\mathcal{F}] = \mathrm{J/m} = \mathrm{N}$ (force in 1D).
+      - kind: result
+        text: >-
+          (a) $\Omega(E, L, N) = \frac{1}{(N!)^2}(2LE/(\hbar c))^N (N\Delta/E)$. (b) $S(E, L, N) = N\kB[\ln(2LE/(N^2\hbar c)) + 2]$ (extensive); $E = N\kB T$. (c) $\mathcal{F} = -N\kB T/L$, $\mu = -T(S/N - 2\kB)$, satisfying $E = TS + \mathcal{F}L + \mu N$. (d) Adiabatic path $L(T, T_0, L_0) = L_0 T_0/T$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Exam 1, Problem 3 (Ultra-relativistic Gas in One Dimension)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/1a5203153fc7d5edb1cbc2772afa6ca0_MIT8_044S13_E1_b.pdf'
+      verified: '2026-12-04'
+      adapted: true
+
+  - id: W-9.1-c2
+    stars: 2
+    objectives: [OBJ-9.1-1, OBJ-9.1-2, OBJ-9.1-5, OBJ-9.1-7]
+    prompt: >-
+      Classical harmonic oscillators in $2N$-dimensional phase space. Consider $N$ identical, distinguishable classical harmonic oscillators on fixed lattice sites with negligible (but non-zero) coupling. In the microcanonical ensemble at total energy $E$, the system lies on the constant-energy surface
+      $\sum_{i=1}^N \left(\dfrac{p_i^2}{2m} + \dfrac{m\omega^2 q_i^2}{2}\right) = E$.
+      (Mathematical fact: the volume of an $\alpha$-dimensional ball of radius $R$ is $\dfrac{\pi^{\alpha/2}}{(\alpha/2)!}\,R^\alpha$.)
+      (a) Find the phase-space volume enclosed, $\Phi(E)$, by changing variables to $x_i = p_i/\sqrt{2m}$ ($1 \le i \le N$) and $x_i = \sqrt{m\omega^2/2}\,q_{i-N}$ ($N + 1 \le i \le 2N$). Compute the volume of the resulting $2N$-dimensional ball in $x$-space and multiply by the Jacobian back to $(p, q)$-space.
+      (b) Using phase-space cell area $h = 2\pi\hbar$ per oscillator so $\Sigma(E, N) = \Phi(E)/h^N$ is dimensionless, apply Stirling's approximation to derive the entropy $S(E, N)$. Explain why $S(E, N)$ is already extensive without dividing by an extra Gibbs factor $1/N!$, and show that it matches the high-temperature limit ($q \gg n$) of lesson 9.1's quantum Einstein solid with $\varepsilon = \hbar\omega$.
+      (c) Differentiate $S(E, N)$ to find $T$, invert for $E(N, T)$, and check thermodynamic stability by computing $S_{EE}$ and the heat capacity $C$.
+      (d) Find the exact microcanonical joint probability density $p(p_1, q_1)$ for the momentum $p_1$ and position $q_1$ of *one* oscillator (for finite $N \ge 2$), verify its normalisation, take the large-$N$ limit at fixed $E/N = \kB T$, and describe the shape and contours of $p(p_1, q_1)$ in the $(p_1, q_1)$ plane.
+    answer: >-
+      (a) $V_x(E) = \dfrac{\pi^N}{N!}E^N$; Jacobian $(2/\omega)^N$ (mass $m$ cancels), so $\Phi(E) = \dfrac{1}{N!}\left(\dfrac{2\pi E}{\omega}\right)^N$. (b) $\Sigma(E, N) = \dfrac{1}{N!}\left(\dfrac{E}{\hbar\omega}\right)^N$, giving $S(E, N) = N\kB\left[\ln\!\left(\dfrac{E}{N\hbar\omega}\right) + 1\right]$; already extensive because the $2N$-ball volume supplies $1/N!$ and oscillators sit on distinguishable sites, matching the quantum Einstein solid's high-$T$ limit identically. (c) $1/T = N\kB/E \implies E = N\kB T$; $S_{EE} = -N\kB/E^2 < 0$ and $C = N\kB > 0$ (concave and stable). (d) Finite $N$: $p(p_1, q_1) = \dfrac{(N - 1)\omega}{2\pi E}\left(1 - \dfrac{\epsilon_1}{E}\right)^{N - 2}$ for $\epsilon_1 = \dfrac{p_1^2}{2m} + \dfrac{m\omega^2 q_1^2}{2} \le E$ ($0$ outside). Large $N$: $p(p_1, q_1) = \dfrac{\omega}{2\pi\kB T}\exp\!\left[-\dfrac{1}{\kB T}\left(\dfrac{p_1^2}{2m} + \dfrac{m\omega^2 q_1^2}{2}\right)\right]$ — a 2D Gaussian peaked at $(0, 0)$ with concentric elliptical contours and widths $\sigma_p = \sqrt{m\kB T}$, $\sigma_q = \sqrt{\kB T/(m\omega^2)}$.
+    solution:
+      - kind: given
+        text: >-
+          $N$ classical harmonic oscillators of mass $m$ and angular frequency $\omega$ with $\sum_{i=1}^N [p_i^2/(2m) + m\omega^2 q_i^2/2] = E$; transformation $x_i = p_i/\sqrt{2m}$ ($1 \le i \le N$) and $x_{N+i} = \sqrt{m\omega^2/2}\,q_i$ ($1 \le i \le N$); $h = 2\pi\hbar$.
+      - kind: law
+        text: >-
+          Volume of $2N$-ball of radius $R$: $V_{2N}(R) = \dfrac{\pi^N}{N!}R^{2N}$; microcanonical entropy $S = \kB\ln\Sigma(E, N)$ (identical to $\kB\ln[\omega_N(E)\Delta/h^N]$ to $O(N)$); slopes $1/T = (\partial S/\partial E)_N$, curvature $S_{EE} = -1/(T^2 C)$; microcanonical single-oscillator density $p(p_1, q_1) = \omega_{N-1}(E - \epsilon_1)/\omega_N(E)$ with $\omega_N(E) = \partial\Phi_N/\partial E$.
+      - kind: manipulation
+        text: >-
+          (a) In $x$-coordinates the enclosed region is $\sum_{i=1}^{2N} x_i^2 \le E$, a $2N$-dimensional ball of radius $R = \sqrt{E}$, whose volume is $V_x(E) = \dfrac{\pi^N}{N!}(\sqrt{E})^{2N} = \dfrac{\pi^N}{N!}E^N$.
+          Invert the coordinate map for each oscillator $i = 1, \dots, N$: $p_i = \sqrt{2m}\,x_i$ and $q_i = \sqrt{\dfrac{2}{m\omega^2}}\,x_{N+i}$. The pair area element is $\mathrm{d}p_i\,\mathrm{d}q_i = \sqrt{2m}\sqrt{\dfrac{2}{m\omega^2}}\,\mathrm{d}x_i\,\mathrm{d}x_{N+i} = \dfrac{2}{\omega}\,\mathrm{d}x_i\,\mathrm{d}x_{N+i}$ (the mass $m$ cancels identically!). Across all $N$ oscillators the Jacobian is $(2/\omega)^N$, so $\Phi_N(E) = \left(\dfrac{2}{\omega}\right)^N \dfrac{\pi^N}{N!}E^N = \dfrac{1}{N!}\left(\dfrac{2\pi E}{\omega}\right)^N$.
+      - kind: manipulation
+        text: >-
+          (b) Dividing by $h^N = (2\pi\hbar)^N$ gives $\Sigma(E, N) = \dfrac{\Phi_N(E)}{h^N} = \dfrac{1}{N!}\left(\dfrac{E}{\hbar\omega}\right)^N$. (Using a thin energy shell $\Omega = (\partial\Sigma/\partial E)\Delta = \Sigma\cdot(N\Delta/E)$ adds only $\kB\ln(N\Delta/E) = O(\ln N)$, negligible compared to $O(N)$.)
+          Applying Stirling's approximation $\ln(N!) \approx N\ln N - N$ gives $S(E, N) = \kB\big[N\ln(E/(\hbar\omega)) - N\ln N + N\big] = N\kB\left[\ln\!\left(\dfrac{E}{N\hbar\omega}\right) + 1\right]$.
+          Extensivity: scaling $(E, N) \to (\lambda E, \lambda N)$ leaves $E/N$ unchanged and scales $S$ by $\lambda$. No extra Gibbs $1/N!$ is divided out because oscillators sit on distinguishable lattice sites (unlike gas atoms roaming a shared volume $V$); the $1/N!$ from the $2N$-ball geometry already ensures extensivity.
+          Comparison with lesson 9.1's quantum Einstein solid ($q = E/(\hbar\omega)$, $n = N$): as $q/n \to \infty$, $(q + n)\ln(q + n) - q\ln q - n\ln n = q\ln(1 + n/q) + n\ln(1 + q/n) \approx q(n/q) + n\ln(q/n) = n\big[\ln(E/(n\hbar\omega)) + 1\big]$, matching $S(E, N)$ term for term including the $+1$!
+      - kind: manipulation
+        text: >-
+          (c) Slope: $\dfrac{1}{T} = \left(\dfrac{\partial S}{\partial E}\right)_N = \dfrac{N\kB}{E} \implies E(N, T) = N\kB T$ (classical equipartition: $\tfrac{1}{2}\kB T$ kinetic plus $\tfrac{1}{2}\kB T$ potential per oscillator).
+          Curvature: $S_{EE} = \left(\dfrac{\partial^2 S}{\partial E^2}\right)_N = -\dfrac{N\kB}{E^2} < 0$, so $S$ is strictly concave and $C = -1/(T^2 S_{EE}) = E^2/(N\kB T^2) = N\kB > 0$ (thermally stable).
+      - kind: manipulation
+        text: >-
+          (d) Let $\epsilon_1 = \dfrac{p_1^2}{2m} + \dfrac{m\omega^2 q_1^2}{2}$ be oscillator 1's energy. Differentiating $\Phi_N(E)$ gives the density of states $\omega_N(E) = \dfrac{\partial\Phi_N}{\partial E} = \dfrac{1}{(N - 1)!}\left(\dfrac{2\pi}{\omega}\right)^N E^{N - 1}$. In the microcanonical shell of thickness $\Delta$, all phase-space points have equal weight, so the marginal probability density of $(p_1, q_1)$ is proportional to the phase-space shell volume available to the remaining $N - 1$ oscillators at energy $E - \epsilon_1$:
+          $p(p_1, q_1) = \dfrac{\omega_{N-1}(E - \epsilon_1)\,\Delta}{\omega_N(E)\,\Delta} = \dfrac{\frac{1}{(N - 2)!}(2\pi/\omega)^{N - 1}(E - \epsilon_1)^{N - 2}}{\frac{1}{(N - 1)!}(2\pi/\omega)^N E^{N - 1}} = \dfrac{(N - 1)\omega}{2\pi E}\left(1 - \dfrac{\epsilon_1}{E}\right)^{N - 2}$ for $0 \le \epsilon_1 \le E$, and $0$ for $\epsilon_1 > E$.
+          Normalisation check: since the area of the ellipse $\epsilon_1 \le \epsilon$ is $\Phi_1(\epsilon) = (2\pi/\omega)\epsilon$, the phase-space area element is $\mathrm{d}p_1\,\mathrm{d}q_1 = (2\pi/\omega)\,\mathrm{d}\epsilon_1$, giving $\iint_{\epsilon_1 \le E} p(p_1, q_1)\,\mathrm{d}p_1\,\mathrm{d}q_1 = (N - 1)\int_0^1 (1 - u)^{N - 2}\,\mathrm{d}u = 1$ identically for every $N \ge 2$.
+          Large-$N$ limit at fixed $E/N = \kB T$: $(N - 1)/E = ((N - 1)/N)/(\kB T) \to 1/(\kB T)$, and $(1 - \epsilon_1/(N\kB T))^{N - 2} \to \exp(-\epsilon_1/(\kB T))$, yielding the canonical Boltzmann distribution $p(p_1, q_1) = \dfrac{\omega}{2\pi\kB T}\exp\!\left[-\dfrac{1}{\kB T}\left(\dfrac{p_1^2}{2m} + \dfrac{m\omega^2 q_1^2}{2}\right)\right]$.
+      - kind: formula
+        text: >-
+          $\Phi(E) = \dfrac{1}{N!}\left(\dfrac{2\pi E}{\omega}\right)^N \qquad S(E, N) = N\kB\left[\ln\!\left(\dfrac{E}{N\hbar\omega}\right) + 1\right] \qquad p(p_1, q_1) \xrightarrow{N \to \infty} \dfrac{\omega}{2\pi\kB T}\exp\!\left(-\dfrac{p_1^2}{2m\kB T} - \dfrac{m\omega^2 q_1^2}{2\kB T}\right)$
+      - kind: reasoning
+        text: >-
+          In the $(p_1, q_1)$ plane, $p(p_1, q_1)$ is a smooth bell-shaped 2D Gaussian centred at the origin $(0, 0)$ with peak height $\omega/(2\pi\kB T)$. Its level curves are concentric ellipses of constant energy $\epsilon_1$ with characteristic semi-axes $\sigma_p = \sqrt{m\kB T}$ and $\sigma_q = \sqrt{\kB T/(m\omega^2)}$; for finite $N$, the density drops cleanly to zero on and outside the boundary ellipse $\epsilon_1 = E$. Physically, the other $N - 1$ oscillators serve as a thermal reservoir whose slope $1/T = \partial S_{\mathrm{rest}}/\partial E$ produces the Boltzmann factor $\exp(-\epsilon_1/(\kB T))$ (module 11).
+      - kind: limit
+        text: >-
+          Check $N = 1$ in part (a): $\Phi_1(E) = 2\pi E/\omega$, matching the area $\pi a_p a_q = \pi\sqrt{2mE}\sqrt{2E/(m\omega^2)}$ of a single harmonic oscillator's phase-space ellipse. Check the low-$T$ limit of $S(E, N)$: as $\kB T/(\hbar\omega) \to 0$, the classical formula plunges to $-\infty$ (just like Sackur–Tetrode), marking where quantum energy discreteness becomes essential and the quantum Einstein solid takes over. Check $\langle\epsilon_1\rangle$ for exact finite $N$: $(N - 1)E\int_0^1 u(1 - u)^{N - 2}\,\mathrm{d}u = E/N$, exact for every $N \ge 2$.
+      - kind: units
+        text: >-
+          $[2\pi E/\omega] = \mathrm{J}/\mathrm{s}^{-1} = \mathrm{J\cdot s} = [p_i q_i] = [h]$, so $[\Phi(E)] = (\mathrm{J\cdot s})^N$ and $E/(N\hbar\omega)$ is dimensionless; $[p(p_1, q_1)] = [\omega/(\kB T)] = (\mathrm{J\cdot s})^{-1} = [\mathrm{d}p_1\,\mathrm{d}q_1]^{-1}$, as required for a 2D probability density.
+      - kind: result
+        text: >-
+          (a) $\Phi(E) = \frac{1}{N!}(2\pi E/\omega)^N$. (b) $S(E, N) = N\kB[\ln(E/(N\hbar\omega)) + 1]$, already extensive and matching the high-$T$ quantum Einstein solid. (c) $E = N\kB T$, $S_{EE} = -N\kB/E^2 < 0$, $C = N\kB > 0$. (d) Exact $p(p_1, q_1) = \frac{(N - 1)\omega}{2\pi E}(1 - \epsilon_1/E)^{N - 2}$ ($\epsilon_1 \le E$), converging as $N \to \infty$ to the 2D elliptical Gaussian $\frac{\omega}{2\pi\kB T}\exp(-\epsilon_1/(\kB T))$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 4, Problem 6 (Classical Harmonic Oscillators)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/f7b8910bfe299d327f60ae36e856718c_MIT8_044S13_ps4.pdf'
+      verified: '2026-12-04'
+      adapted: true
