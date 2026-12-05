@@ -1,0 +1,480 @@
+# Module 12 review problems (exam-level, 25 points each, 13 open points in part d,
+# 7-step solution ending in result and containing limit, 4-item rubric summing to 13).
+#   Q-12-bagrut-1: Everything from ln Z: the two-level system and Schottky anomaly
+#   Q-12-bagrut-2: The ideal paramagnet, Curie's law, and magnetic refrigeration
+#   Q-12-bagrut-3: The entropy dome and negative temperatures
+#   Q-12-bagrut-4: The quantum harmonic oscillator, freeze-out, and Sackur-Tetrode
+# Every number is verified with the constants in src/physics/partition.ts.
+lang: en
+chapter: 12
+lesson: '12.1'
+questions:
+  - id: Q-12-bagrut-1
+    type: bagrut
+    title: >-
+      Everything from $\ln Z$: the two-level system and Schottky anomaly
+    prompt: >-
+      A canonical two-level system has two non-degenerate energy levels, $E_0 = 0$ and $E_1 = \Delta > 0$, in thermal contact with a heat bath at temperature $T$ ($\beta = 1/(\kB T)$). Its partition function is $Z(\beta) = 1 + e^{-\beta\Delta}$. Where numbers are needed, set $x = \Delta/(\kB T) = 2.00$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-1, OBJ-12.1-2]
+        prompt: >-
+          Compute the dimensionless mean energy $U/\Delta$ at $\Delta = 2.00\,\kB T$.
+        answer: 0.1192
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $U = -\partial(\ln Z)/\partial\beta = \Delta/(e^x + 1)$, so at $x = 2.00$, $U/\Delta = 1/(e^2 + 1) = 1/8.3891 = 0.1192$.
+        wrongFeedback: >-
+          Differentiate $-\ln(1 + e^{-\beta\Delta})$ with respect to $\beta$ to get $U/\Delta = 1/(e^x + 1)$, then substitute $x = 2.00$.
+        commonWrong:
+          - value: 0.1353
+            feedback: >-
+              That is the unnormalized Boltzmann factor $e^{-2} = 0.1353$. Divide by $Z = 1 + e^{-2} = 1.1353$ to get $U/\Delta = 0.1192$.
+          - value: 0.881
+            feedback: >-
+              That is the ground-state probability $P_0 = 1/(1 + e^{-2}) = 0.8808$, whereas $U/\Delta = P_1 = 0.1192$.
+          - value: 0.5
+            feedback: >-
+              $U/\Delta = 0.5$ is the $T \to \infty$ limit. At $x = 2.00$ only $11.9\%$ of the weight is in the upper level.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-3]
+        prompt: >-
+          Compute the dimensionless heat capacity $C/\kB$ of this two-level system at $\Delta = 2.00\,\kB T$.
+        answer: 0.42
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $C/\kB = [x/(2\cosh(x/2))]^2 = [2/(2\cosh 1)]^2 = 1/\cosh^2(1) = 1/2.3811 = 0.420$, just below the Schottky peak ($0.439\,\kB$ at $x \approx 2.40$).
+        wrongFeedback: >-
+          Use $C = \sigma_E^2/(\kB T^2)$ with $\sigma_E^2 = \partial^2(\ln Z)/\partial\beta^2 = \Delta^2 e^x/(e^x + 1)^2$, giving $C/\kB = [x/(2\cosh(x/2))]^2$ at $x = 2.00$.
+        commonWrong:
+          - value: 0.105
+            feedback: >-
+              You computed the dimensionless variance $\sigma_E^2/\Delta^2 = P_1(1 - P_1) = 0.1050$ and forgot to multiply by $x^2 = 4$, which gives $C/\kB = 0.420$.
+          - value: 0.439
+            feedback: >-
+              $0.439\,\kB$ is the maximum height of the Schottky peak at $x \approx 2.40$. At $x = 2.00$, $C/\kB = 1/\cosh^2(1) = 0.420$.
+          - value: 1
+            feedback: >-
+              $C/\kB = 1$ is classical equipartition for a harmonic oscillator, which does not apply to a bounded two-level system.
+            misconception: MC-dulong-petit-always
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-12.1-4]
+        prompt: >-
+          Which statement accurately describes the logical status of the formula $F = -\kB T\ln Z$?
+        choices:
+          - text: >-
+              It is a theorem: $F = U - TS$ is already defined in thermodynamics, so identifying $F_Z = -\kB T\ln Z$ with $F$ requires proving that $S_Z = -\partial F_Z/\partial T = \kB(\ln Z + \beta U)$ obeys Clausius ($\mathrm{d}S_Z = \dbar Q/T$) and equals the Gibbs entropy $-\kB\sum_s P_s\ln P_s$.
+            correct: true
+            feedback: >-
+              Right. Two independent definitions of $F$ cannot both be definitions — showing that $F_Z$ reproduces the thermodynamic entropy (Clausius) and the microscopic counting entropy (Gibbs) is the theorem that links the canonical ensemble to thermodynamics.
+          - text: >-
+              It is the statistical-mechanics definition of Helmholtz free energy, so nothing needs to be checked once it is written down.
+            feedback: >-
+              Thermodynamics already defines $F = U - TS$ with $S = -(\partial F/\partial T)_V$. Treating $F_Z = -\kB T\ln Z$ as a mere definition skips the essential proof that $S_Z$ equals thermodynamic entropy.
+            misconception: MC-free-energy-formula-definition
+          - text: >-
+              It is a high-temperature approximation valid only when $Z \gg 1$.
+            feedback: >-
+              $F = -\kB T\ln Z$ is an exact identity at every temperature $T > 0$, even when $Z \approx 1$ at $T \to 0^+$.
+          - text: >-
+              Because $Z$ is only a normalization constant, $F = -\kB T\ln Z$ holds only up to an unknown temperature-dependent function.
+            feedback: >-
+              No unknown temperature-dependent function can exist: $S_Z = -\partial F_Z/\partial T$ matches $-\kB\sum_s P_s\ln P_s$ identically at every $T$.
+            misconception: MC-z-just-normalization
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-12.1-1, OBJ-12.1-2, OBJ-12.1-3, OBJ-12.1-4]
+        prompt: >-
+          Starting solely from $Z(\beta) = 1 + e^{-\beta\Delta}$, derive closed-form expressions for $U$, $\sigma_E^2$, $C$, $F_Z = -\kB T\ln Z$, and $S_Z = -\partial F_Z/\partial T$ in terms of $x = \beta\Delta$. Prove that $S_Z$ satisfies both checks of the free-energy theorem at fixed $\Delta$: (i) $\mathrm{d}S_Z = \mathrm{d}U/T = \dbar Q/T$ (Clausius) and (ii) $S_Z = -\kB(P_0\ln P_0 + P_1\ln P_1)$ (Gibbs). Evaluate $F/(\kB T)$ and $S/\kB$ at $x = 2.00$, check both limits $T \to 0^+$ and $T \to \infty$, and verify units.
+        solution:
+          - kind: law
+            text: >-
+              Canonical identities from $\ln Z(\beta)$: $U = -\partial(\ln Z)/\partial\beta$, $\sigma_E^2 = \partial^2(\ln Z)/\partial\beta^2 = \kB T^2 C$, $F_Z = -\kB T\ln Z$, and $S_Z = -(\partial F_Z/\partial T)_\Delta = \kB(\ln Z + \beta U)$.
+          - kind: manipulation
+            text: >-
+              With $\ln Z = \ln(1 + e^{-\beta\Delta})$: $U = -\partial(\ln Z)/\partial\beta = \Delta e^{-\beta\Delta}/(1 + e^{-\beta\Delta}) = \Delta/(e^x + 1)$. Differentiating again gives $\sigma_E^2 = \Delta^2 e^x/(e^x + 1)^2 = \Delta^2/[2\cosh(x/2)]^2$, so $C = \sigma_E^2/(\kB T^2) = \kB[x/(2\cosh(x/2))]^2$. For $F_Z = -\kB T\ln(1 + e^{-x})$, differentiating with respect to $T$ at fixed $\Delta$ yields $S_Z = \kB\ln(1 + e^{-x}) + \kB T(\partial\ln Z/\partial\beta)(\mathrm{d}\beta/\mathrm{d}T) = \kB(\ln Z + \beta U)$ because $\mathrm{d}\beta/\mathrm{d}T = -1/(\kB T^2)$. Check (i) Clausius at fixed $\Delta$: $\mathrm{d}S_Z = \kB[(\partial\ln Z/\partial\beta)\,\mathrm{d}\beta + U\,\mathrm{d}\beta + \beta\,\mathrm{d}U] = \kB(-U\,\mathrm{d}\beta + U\,\mathrm{d}\beta + \beta\,\mathrm{d}U) = \mathrm{d}U/T = \dbar Q/T$ (no work when $\Delta$ is fixed). Check (ii) Gibbs: with $P_s = e^{-\beta E_s}/Z$, $-\kB\sum_s P_s\ln P_s = -\kB\sum_s P_s(-\beta E_s - \ln Z) = \kB(\beta U + \ln Z) = S_Z$ identically.
+          - kind: formula
+            text: >-
+              $U = \frac{\Delta}{e^x + 1} \qquad C = \kB\left(\frac{x}{2\cosh(x/2)}\right)^{\!2} \qquad F = -\kB T\ln(1 + e^{-x}) \qquad S = \kB\left[\ln(1 + e^{-x}) + \frac{x}{e^x + 1}\right]$
+          - kind: substitution
+            text: >-
+              At $x = 2.00$: $e^{-2} = 0.13534$, $\ln Z = \ln(1.13534) = 0.12693$, so $F/(\kB T) = -0.1269$; $U/\Delta = 0.11920$, $C/\kB = 0.4200$, and $S/\kB = 0.12693 + 2(0.11920) = 0.3653$. Check with Gibbs directly: $P_0 = 0.88080$, $P_1 = 0.11920$, giving $-P_0\ln P_0 - P_1\ln P_1 = 0.11180 + 0.25354 = 0.3653$ (identical).
+          - kind: limit
+            text: >-
+              As $T \to 0^+$ ($x \to \infty$): $Z \to 1$, $U \approx \Delta e^{-x} \to 0$, $C \approx \kB x^2 e^{-x} \to 0$ (exponential freeze-out), $F \to 0$, $S \approx \kB x e^{-x} \to 0$ (unique ground state). As $T \to \infty$ ($x \to 0$): $Z \to 2$, $U \to \Delta/2$, $\sigma_E^2 \to \Delta^2/4$, $C \approx \kB x^2/4 \propto T^{-2} \to 0$ (bounded spectrum saturates), $S \to \kB\ln 2$, and $F \to -\kB T\ln 2$.
+          - kind: units
+            text: >-
+              $x = \Delta/(\kB T)$ and $Z$ are dimensionless; $[U] = [\Delta] = \mathrm{J}$, $[\sigma_E^2] = \mathrm{J}^2$, $[F] = [\kB T] = \mathrm{J}$, and $[C] = [S] = [\kB] = \mathrm{J/K}$.
+          - kind: result
+            text: >-
+              All five thermodynamic quantities follow from $\ln Z = \ln(1 + e^{-\beta\Delta})$; $S_Z = \kB(\ln Z + \beta U)$ passes both the Clausius and Gibbs checks, proving $F = -\kB T\ln Z$ as a theorem; at $x = 2.00$, $F/(\kB T) = -0.1269$ and $S/\kB = 0.3653$.
+        rubric:
+          - text: >-
+              Derives exact expressions for $U$, $\sigma_E^2$, $C$, $F$, and $S$ from $\ln Z = \ln(1 + e^{-\beta\Delta})$.
+            weight: 4
+          - text: >-
+              Proves both the Clausius check ($\mathrm{d}S_Z = \mathrm{d}U/T$) and exact equality with the Gibbs entropy $-\kB\sum_s P_s\ln P_s$.
+            weight: 3
+          - text: >-
+              Evaluates $F/(\kB T) = -0.1269$ and $S/\kB = 0.3653$ at $x = 2.00$ accurately.
+            weight: 3
+          - text: >-
+              Verifies both limits ($T \to 0^+$ and $T \to \infty$) for $U, C, F, S$ and confirms dimensional consistency.
+            weight: 3
+
+  - id: Q-12-bagrut-2
+    type: bagrut
+    title: >-
+      The ideal paramagnet, Curie's law, and magnetic refrigeration
+    prompt: >-
+      An ideal spin-$1/2$ paramagnet consists of $N$ independent, distinguishable Bohr-magneton moments ($\mu = \mu_{\mathrm{B}} = 9.274 \times 10^{-24}\,\mathrm{J/T}$) fixed on crystal sites in an external magnetic field $B$. Each moment has two states with energies $-\mu B$ (aligned) and $+\mu B$ (anti-aligned). With $x = \mu B/(\kB T)$, we have $\mu_{\mathrm{B}}/\kB = 0.6717\,\mathrm{K/T}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-6]
+        prompt: >-
+          In a field $B = 1.00\,\mathrm{T}$, find the temperature $T$ (in kelvin) at which the paramagnet reaches $90\%$ of full saturation ($M = 0.90\,N\mu$).
+        answer: 0.456
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          From $M/(N\mu) = \tanh x = 0.90$, $x = \tfrac{1}{2}\ln(1.90/0.10) = 1.4722$, so $T = (\mu_{\mathrm{B}} B/\kB)/x = 0.6717/1.4722 = 0.456\,\mathrm{K}$.
+        wrongFeedback: >-
+          Solve $\tanh(\mu_{\mathrm{B}} B/(\kB T)) = 0.90$ using $\mathrm{arctanh}(0.90) = \tfrac{1}{2}\ln 19 = 1.4722$ and $\mu_{\mathrm{B}} B/\kB = 0.6717\,\mathrm{K}$.
+        commonWrong:
+          - value: 0.746
+            feedback: >-
+              You used Curie's law $M/(N\mu) = x = 0.90$ instead of $\tanh x = 0.90$. At $90\%$ saturation, Curie's law overestimates the temperature by over $60\%$.
+            misconception: MC-curie-always-valid
+          - value: 0.913
+            feedback: >-
+              The argument of $\tanh$ is $\mu B/(\kB T)$, not $2\mu B/(\kB T)$. Dividing by $2$ gives $0.456\,\mathrm{K}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-6]
+        prompt: >-
+          Compute the dimensionless fractional magnetization $M/(N\mu)$ at $T = 1.00\,\mathrm{K}$ in $B = 1.00\,\mathrm{T}$.
+        answer: 0.586
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          At $B = 1.00\,\mathrm{T}$ and $T = 1.00\,\mathrm{K}$, $x = 0.6717$ and $M/(N\mu) = \tanh(0.6717) = 0.5861$. Notice that Curie's law ($0.672$) already overshoots by $15\%$.
+        wrongFeedback: >-
+          Evaluate $\tanh x$ at $x = \mu_{\mathrm{B}} B/(\kB T) = 0.6717$.
+        commonWrong:
+          - value: 0.672
+            feedback: >-
+              That is Curie's linear approximation $M/(N\mu) \approx x = 0.672$, which overshoots the exact value $\tanh(0.6717) = 0.586$ by $15\%$ because $x$ is no longer tiny.
+            misconception: MC-curie-always-valid
+          - value: 0.872
+            feedback: >-
+              You evaluated $\tanh(2x) = \tanh(1.343) = 0.872$. Because the spin levels are $\pm\mu B$, the partition function is $2\cosh(\mu B/(\kB T))$ and $M/(N\mu) = \tanh(\mu B/(\kB T)) = 0.586$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-12.1-6]
+        prompt: >-
+          The paramagnet is thermally insulated at $T_i = 1.00\,\mathrm{K}$ in $B_i = 1.00\,\mathrm{T}$, and the magnetic field is lowered reversibly and adiabatically to $B_f = 0.50\,\mathrm{T}$. What happens to the temperature $T$ and magnetization $M$?
+        choices:
+          - text: >-
+              $T$ drops to $0.50\,\mathrm{K}$ and $M$ stays unchanged at $0.586\,N\mu$: constant $S(x)$ holds $x = \mu B/(\kB T)$ fixed, keeping $T \propto B$ and $M = N\mu\tanh x$ constant.
+            correct: true
+            feedback: >-
+              Right. Because $S = N\kB[\ln(2\cosh x) - x\tanh x]$ is a strictly monotonic function of $x = \mu B/(\kB T)$ alone, a reversible adiabatic process keeps $x$ constant: halving $B$ halves $T$ while leaving spin populations and $M$ unchanged.
+          - text: >-
+              $T$ stays at $1.00\,\mathrm{K}$ while $M$ drops by half, following Curie's law $M \propto B/T$.
+            feedback: >-
+              Dropping $B$ at constant $T$ is an **isothermal** process (requiring heat absorption to increase $S$), not an adiabatic one. In an insulated sample, $S$ stays fixed so $T$ drops with $B$.
+            misconception: MC-curie-always-valid
+          - text: >-
+              $T$ rises to $2.00\,\mathrm{K}$ while $M$ drops to $0$, because reducing $B$ releases magnetic energy into heat.
+            feedback: >-
+              In a reversible adiabatic demagnetization ($Q = 0$, $\mathrm{d}S = 0$), lowering $B$ shrinks the Zeeman splitting $2\mu B$ while keeping the spin populations (and hence $x = \mu B/(\kB T)$) fixed — raising $U = -MB$ via magnetic work $\dbar W_{\mathrm{on}} = -M\,\mathrm{d}B > 0$ from the field source while cooling the sample to $T_f = T_i(B_f/B_i) = 0.50\,\mathrm{K}$.
+          - text: >-
+              $T$ drops to $0.50\,\mathrm{K}$ and $M$ doubles to $1.17\,N\mu$.
+            feedback: >-
+              First, $M$ can never exceed $N\mu$; second, because both $B$ and $T$ halve together, the ratio $x = \mu B/(\kB T)$ — and therefore $M = N\mu\tanh x$ — stays strictly constant.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-12.1-2, OBJ-12.1-3, OBJ-12.1-6]
+        prompt: >-
+          Starting from the single-spin partition function $z = e^{\beta\mu B} + e^{-\beta\mu B} = 2\cosh x$ (with $x = \beta\mu B$), derive $Z_N = z^N$, internal energy $U$, magnetization $M = -U/B = \kB T\,\partial(\ln Z_N)/\partial B$, energy variance $\sigma_E^2$, relative energy fluctuation $\sigma_E/|U|$, and entropy $S(x)$. Show how Curie's law emerges for $x \ll 1$, prove that adiabatic demagnetization obeys $T_f = T_i(B_f/B_i)$, check both limits $x \ll 1$ and $x \gg 1$, and verify units.
+        solution:
+          - kind: law
+            text: >-
+              Independent distinguishable lattice spins: $Z_N = z^N$ so $\ln Z_N = N\ln(2\cosh x)$; canonical relations $U = -\partial(\ln Z_N)/\partial\beta$, $\sigma_E^2 = \partial^2(\ln Z_N)/\partial\beta^2$, $M = \kB T\,\partial(\ln Z_N)/\partial B$, and $S = \kB(\ln Z_N + \beta U)$.
+          - kind: manipulation
+            text: >-
+              Differentiating $\ln Z_N = N\ln[2\cosh(\beta\mu B)]$: $U = -N\mu B\tanh x$, so $M = \kB T(N\beta\mu\tanh x) = N\mu\tanh x = -U/B$. Differentiating again with respect to $\beta$: $\sigma_E^2 = N(\mu B)^2\,\mathrm{sech}^2 x$, giving $\sigma_E = \sqrt{N}\,\mu B\,\mathrm{sech}\,x$ and relative fluctuation $\sigma_E/|U| = \mathrm{sech}\,x/(\sqrt{N}\tanh x) = 1/(\sqrt{N}\sinh x) \propto N^{-1/2}$. Entropy: $S = \kB[N\ln(2\cosh x) - N x\tanh x] = N\kB[\ln(2\cosh x) - x\tanh x]$. Because $\mathrm{d}S/\mathrm{d}x = -N\kB x\,\mathrm{sech}^2 x < 0$ for all $x > 0$, $S(x)$ is strictly decreasing; thus a reversible adiabatic process ($\mathrm{d}S = 0$) keeps $x = \mu B/(\kB T)$ constant, yielding $B_f/T_f = B_i/T_i$, or $T_f = T_i(B_f/B_i)$.
+          - kind: formula
+            text: >-
+              $M = N\mu\tanh x \qquad \frac{\sigma_E}{|U|} = \frac{1}{\sqrt{N}\sinh x} \qquad S = N\kB[\ln(2\cosh x) - x\tanh x] \qquad T_f = T_i\frac{B_f}{B_i}$
+          - kind: substitution
+            text: >-
+              At $B = 1.00\,\mathrm{T}$, $T = 1.00\,\mathrm{K}$ ($x = 0.6717$): $M/(N\mu) = \tanh(0.6717) = 0.5861$ (Curie gives $0.6717$, $+15\%$ error); for $N = 10^{20}$ spins, $\sigma_E/|U| = 1/(10^{10}\sinh 0.6717) = 1.38 \times 10^{-10}$; halving $B$ adiabatically from $1.00\,\mathrm{T}$ to $0.50\,\mathrm{T}$ cools the spins from $1.00\,\mathrm{K}$ to $0.50\,\mathrm{K}$.
+          - kind: limit
+            text: >-
+              Weak-field / high-$T$ limit ($x \ll 1$): $\tanh x \approx x - \tfrac{1}{3}x^3$ recovers Curie's law $M \approx N\mu^2 B/(\kB T)$, $U \approx -N(\mu B)^2/(\kB T)$, $S \to N\kB\ln 2$, and $C_B \approx N\kB x^2 \to 0$. Strong-field / low-$T$ limit ($x \gg 1$): $\tanh x \to 1$ gives saturation $M \to N\mu$, $U \to -N\mu B$, $S \approx N\kB(2x + 1)e^{-2x} \to 0$, and $\sigma_E/|U| \approx 2e^{-x}/\sqrt{N} \to 0$ (all spins frozen into the aligned ground state).
+          - kind: units
+            text: >-
+              $[\mu B] = (\mathrm{J/T})\cdot\mathrm{T} = \mathrm{J}$, so $x = \mu B/(\kB T)$ is dimensionless; $[M] = [N\mu] = \mathrm{J/T} = \mathrm{A\cdot m^2}$, $[S] = \mathrm{J/K}$, and $\sigma_E/|U|$ is dimensionless.
+          - kind: result
+            text: >-
+              $M = N\mu\tanh x$ smoothly bridges Curie's law ($x \ll 1$) and saturation $N\mu$ ($x \gg 1$); relative energy fluctuations scale as $1/(\sqrt{N}\sinh x)$; and because $S$ depends only on $x = \mu B/(\kB T)$, reversible adiabatic demagnetization cools linearly as $T_f = T_i(B_f/B_i)$.
+        rubric:
+          - text: >-
+              Derives $Z_N = (2\cosh x)^N$, $U = -N\mu B\tanh x$, $M = N\mu\tanh x$, and $S(x)$ cleanly.
+            weight: 4
+          - text: >-
+              Derives $\sigma_E^2$ and $\sigma_E/|U| = 1/(\sqrt{N}\sinh x)$, highlighting the $N^{-1/2}$ thermodynamic-limit scaling.
+            weight: 3
+          - text: >-
+              Proves $T_f = T_i(B_f/B_i)$ from the strict monotonicity of $S(x)$ at constant entropy.
+            weight: 3
+          - text: >-
+              Checks both the Curie ($x \ll 1$) and saturation ($x \gg 1$) limits plus dimensional consistency.
+            weight: 3
+
+  - id: Q-12-bagrut-3
+    type: bagrut
+    title: >-
+      The entropy dome and negative temperatures
+    prompt: >-
+      An isolated spin-$1/2$ paramagnet of $N = 100$ Bohr-magneton spins ($\mu = \mu_{\mathrm{B}} = 9.274 \times 10^{-24}\,\mathrm{J/T}$) sits in a magnetic field $B = 1.00\,\mathrm{T}$. Each flipped (anti-aligned) spin raises the total energy by $\Delta = 2\mu B$, so a macrostate with $n$ reversed spins has energy $U = \mu B(2n - N)$ and multiplicity $\Omega(n) = \binom{N}{n}$. Here $2\mu_{\mathrm{B}} B/\kB = 1.3434\,\mathrm{K}$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-7]
+        prompt: >-
+          Suppose $n = 85$ of the $100$ spins are reversed (anti-aligned). Using the Stirling formula $\beta = \dfrac{1}{2\mu B}\ln\dfrac{N - n}{n}$, compute the spin temperature $T$ in kelvin (include the sign).
+        answer: -0.775
+        unit: K
+        tolerance: 0.03
+        correctFeedback: >-
+          With $(N - n)/n = 15/85 = 3/17$, $\ln(3/17) = -1.7346$, so $T = (2\mu_{\mathrm{B}} B/\kB)/\ln(3/17) = 1.3434/(-1.7346) = -0.775\,\mathrm{K}$ (the exact central-difference value on the discrete $N = 100$ dome is $-0.786\,\mathrm{K}$).
+        wrongFeedback: >-
+          Evaluate $T = (2\mu_{\mathrm{B}} B/\kB)/\ln[(N - n)/n]$ with $N = 100$, $n = 85$, and $2\mu_{\mathrm{B}} B/\kB = 1.3434\,\mathrm{K}$.
+        commonWrong:
+          - value: 0.775
+            feedback: >-
+              Sign flipped: $n = 85 > 50$ lies on the falling side of the entropy dome where $\partial S/\partial U < 0$, so $T = -0.775\,\mathrm{K}$ ($+0.775\,\mathrm{K}$ is for $n = 15$).
+            misconception: MC-negative-t-colder
+          - value: -0.387
+            feedback: >-
+              Flipping one spin costs $2\mu B$, not $\mu B$; using $2\mu_{\mathrm{B}} B/\kB = 1.3434\,\mathrm{K}$ gives $-0.775\,\mathrm{K}$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-7]
+        prompt: >-
+          Using the same Stirling relation in $B = 1.00\,\mathrm{T}$, what fraction $n/N$ of the spins are reversed when the spin system is at $T = -1.60\,\mathrm{K}$?
+        answer: 0.698
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          Solving $n/(N - n) = e^{-2\mu B/(\kB T)} = e^{+1.3434/1.60} = e^{0.8396} = 2.316$ gives $n/N = 2.316/(1 + 2.316) = 0.698$: almost $70\%$ of the spins are in the upper energy state.
+        wrongFeedback: >-
+          Invert $\ln[(N - n)/n] = 2\mu_{\mathrm{B}} B/(\kB T)$ to get $n/N = 1/(1 + e^{2\mu_{\mathrm{B}} B/(\kB T)})$ and substitute $T = -1.60\,\mathrm{K}$.
+        commonWrong:
+          - value: 0.302
+            feedback: >-
+              You dropped the minus sign on $T$: $0.302$ is the reversed fraction at $T = +1.60\,\mathrm{K}$. At $T = -1.60\,\mathrm{K}$ the population is inverted, so $n/N = 1 - 0.302 = 0.698$.
+            misconception: MC-negative-t-colder
+          - value: 0.5
+            feedback: >-
+              $n/N = 0.5$ corresponds to $\beta = 0$ ($T = \pm\infty$). At finite negative temperature $T = -1.60\,\mathrm{K}$, more than half the spins are reversed ($n/N = 0.698$).
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-12.1-7]
+        prompt: >-
+          The inverted spin system from part (a) ($T_1 \approx -0.78\,\mathrm{K}$) is placed in thermal contact with an Einstein solid at $T_2 = +1344\,\mathrm{K}$. Which way does energy spontaneously flow, and what happens to the entropies $S_1$ and $S_2$ on the first quantum transferred?
+        choices:
+          - text: >-
+              Energy flows **out of** the $-0.78\,\mathrm{K}$ spins and **into** the $+1344\,\mathrm{K}$ solid; **both** $S_1$ and $S_2$ increase.
+            correct: true
+            feedback: >-
+              Right. Because $\beta_1 < 0 < \beta_2$, releasing one quantum from the spins ($\mathrm{d}U_1 < 0$) moves the spins **up** their entropy dome ($\mathrm{d}S_1 = \kB\beta_1\,\mathrm{d}U_1 > 0$) while warming the solid ($\mathrm{d}S_2 = -\kB\beta_2\,\mathrm{d}U_1 > 0$). Negative $T$ heats even a $1344\,\mathrm{K}$ solid!
+          - text: >-
+              Energy flows from the $+1344\,\mathrm{K}$ solid into the $-0.78\,\mathrm{K}$ spins, because $-0.78\,\mathrm{K}$ is colder than $0\,\mathrm{K}$.
+            feedback: >-
+              If energy entered the inverted spins, they would climb toward $n = 100$ where $\Omega(n)$ **drops** sharply, decreasing both $S_1$ and $S_2$ and violating the second law.
+            misconception: MC-negative-t-colder
+          - text: >-
+              Energy flows out of the spins into the solid, with $S_1$ decreasing and $S_2$ increasing by more.
+            feedback: >-
+              On the inverted half of the dome ($n > N/2$), losing energy brings $n$ closer to $N/2$, so $S_1$ **increases** too! Both subsystems gain entropy.
+          - text: >-
+              No energy flows until an external field reduces the spin temperature to $+1344\,\mathrm{K}$.
+            feedback: >-
+              Thermal contact alone immediately drives energy from the negative-$T$ spins into the solid, because $\beta_1 \ne \beta_2$.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-12.1-7]
+        prompt: >-
+          From $S(n) = \kB\ln\binom{N}{n}$ and $U(n) = \mu B(2n - N)$, use Stirling's approximation to derive $\beta(n) = (1/\kB)\,\partial S/\partial U = \dfrac{1}{2\mu B}\ln\dfrac{N - n}{n}$. Derive the heat-flow direction criterion $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$ for two isolated bodies in thermal contact, deduce the complete hotness ordering from coldest to hottest across $T = \pm\infty$, explain why an upper bound on energy is necessary for $T < 0$, check the limits $n \to 0^+$, $n = N/2$, and $n \to N^-$, and verify units.
+        solution:
+          - kind: law
+            text: >-
+              Microcanonical entropy $S = \kB\ln\Omega(U)$, inverse temperature $\beta = (1/\kB)\,\partial S/\partial U = 1/(\kB T)$, and second law for an isolated composite system $\mathrm{d}S_{\mathrm{tot}} = \mathrm{d}S_1 + \mathrm{d}S_2 \ge 0$ with $\mathrm{d}U_2 = -\mathrm{d}U_1$.
+          - kind: manipulation
+            text: >-
+              Applying Stirling's formula $\ln m! \approx m\ln m - m$ to $\ln\binom{N}{n} = \ln N! - \ln n! - \ln(N - n)!$ yields $S(n)/\kB \approx N\ln N - n\ln n - (N - n)\ln(N - n)$. Differentiating with respect to $n$ gives $\partial(S/\kB)/\partial n = -\ln n - 1 + \ln(N - n) + 1 = \ln[(N - n)/n]$. Since $\mathrm{d}U = 2\mu B\,\mathrm{d}n$, we obtain $\beta = (1/\kB)(\partial S/\partial n)/(\mathrm{d}U/\mathrm{d}n) = \dfrac{1}{2\mu B}\ln\dfrac{N - n}{n}$. For two bodies in thermal contact ($\mathrm{d}U_1 + \mathrm{d}U_2 = 0$), $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$: energy spontaneously leaves body $1$ ($\mathrm{d}U_1 < 0$) whenever $\beta_1 < \beta_2$. Thus hotness increases monotonically as $\beta$ **decreases** from $+\infty$ through $0$ to $-\infty$, giving the true ordering $+0\,\mathrm{K} \to +300\,\mathrm{K} \to +\infty = -\infty \to -300\,\mathrm{K} \to -0\,\mathrm{K}$. Negative $\beta$ requires $\partial S/\partial U < 0$, which is possible only if the energy spectrum is bounded above so $\Omega(U)$ can peak and fall; kinetic energy and harmonic oscillators are unbounded above and stay at $\beta > 0$.
+          - kind: formula
+            text: >-
+              $\beta = \frac{1}{2\mu B}\ln\frac{N - n}{n} \qquad \frac{\mathrm{d}S_{\mathrm{tot}}}{\kB} = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$
+          - kind: substitution
+            text: >-
+              For $N = 100$, $B = 1.00\,\mathrm{T}$: at $n = 15$, $\beta = +\ln(85/15)/(2\mu_{\mathrm{B}} B)$ gives $T = +0.775\,\mathrm{K}$; at $n = 50$, $\beta = 0$ ($T = \pm\infty$); at $n = 85$, $\beta = -\ln(85/15)/(2\mu_{\mathrm{B}} B)$ gives $T = -0.775\,\mathrm{K}$, which has $\beta_1 < 0 < \beta_2$ against any positive-$T$ bath and therefore transfers heat to every positive-$T$ body.
+          - kind: limit
+            text: >-
+              As $n \to 0^+$ (ground state, $U \to -N\mu B$): $\ln[(N - n)/n] \to +\infty$, so $\beta \to +\infty$ and $T \to 0^+$. At $n = N/2$ ($U = 0$, peak of dome): $\ln 1 = 0$, so $\beta = 0$ and $T$ passes smoothly through $\pm\infty$. As $n \to N^-$ (fully inverted ceiling, $U \to +N\mu B$): $\ln[(N - n)/n] \to -\infty$, so $\beta \to -\infty$ and $T \to 0^-$ (the hottest possible state).
+          - kind: units
+            text: >-
+              $(N - n)/n$ is dimensionless; $[2\mu B] = \mathrm{J}$, so $[\beta] = \mathrm{J}^{-1}$ and $[T] = [1/(\kB\beta)] = \mathrm{K}$; $[(\beta_1 - \beta_2)\,\mathrm{d}U_1] = \mathrm{J}^{-1}\cdot\mathrm{J} = 1$, matching $[\mathrm{d}S_{\mathrm{tot}}/\kB]$.
+          - kind: result
+            text: >-
+              $\beta = \frac{1}{2\mu B}\ln\frac{N - n}{n}$ crosses zero at $n = N/2$ and turns negative for $n > N/2$; because heat flows from smaller $\beta$ to larger $\beta$, negative temperatures are strictly hotter than $T = \pm\infty$ and require a bounded energy spectrum.
+        rubric:
+          - text: >-
+              Applies Stirling's approximation to $S(n) = \kB\ln\binom{N}{n}$ and derives $\beta = \frac{1}{2\mu B}\ln\frac{N - n}{n}$.
+            weight: 4
+          - text: >-
+              Derives $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$ and deduces the full ordering $+0 \to +\infty = -\infty \to -0\,\mathrm{K}$.
+            weight: 3
+          - text: >-
+              Explains why a bounded energy spectrum is required for $T < 0$ (and why gases/oscillators cannot reach $T < 0$).
+            weight: 3
+          - text: >-
+              Checks the three limits ($n \to 0^+$, $n = N/2$, $n \to N^-$) and dimensional consistency.
+            weight: 3
+
+  - id: Q-12-bagrut-4
+    type: bagrut
+    title: >-
+      The quantum harmonic oscillator, freeze-out, and Sackur–Tetrode
+    prompt: >-
+      A one-dimensional quantum harmonic oscillator has discrete equally spaced energy levels $E_n = \hbar\omega(n + \tfrac{1}{2})$ for $n = 0, 1, 2, \ldots$, with dimensionless ratio $x = \hbar\omega/(\kB T)$. Summing the geometric series gives $z(\beta) = e^{-x/2}/(1 - e^{-x})$, $U = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$, and $C = \kB[x/(2\sinh(x/2))]^2$.
+    parts:
+      - label: a
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-8]
+        prompt: >-
+          For molecular nitrogen $\mathrm{N_2}$, the vibrational spacing is $\hbar\omega/\kB = 3353\,\mathrm{K}$. Compute the dimensionless vibrational heat capacity $C/\kB$ of $\mathrm{N_2}$ at $T = 1000\,\mathrm{K}$.
+        answer: 0.422
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          At $T = 1000\,\mathrm{K}$, $x = 3353/1000 = 3.353$ and $2\sinh(1.6765) = 5.1598$, so $C/\kB = (3.353/5.1598)^2 = 0.422$: even at $1000\,\mathrm{K}$, $\mathrm{N_2}$ vibration has awakened to only $42\%$ of its classical value $\kB$.
+        wrongFeedback: >-
+          Compute $x = 3353/1000 = 3.353$ and evaluate $C/\kB = [x/(2\sinh(x/2))]^2$.
+        commonWrong:
+          - value: 1
+            feedback: >-
+              $C/\kB = 1$ is classical equipartition, which requires $T \gg 3353\,\mathrm{K}$. At $1000\,\mathrm{K}$, quantum freeze-out still suppresses $C/\kB$ to $0.422$.
+            misconception: MC-dulong-petit-always
+          - value: 0.393
+            feedback: >-
+              You used the asymptotic approximation $x^2 e^{-x} = 0.393$, which drops the $(1 - e^{-x})^{-2}$ factor. At $x = 3.353$, the exact formula gives $0.422$.
+      - label: b
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-8]
+        prompt: >-
+          In Module 01's Einstein solid with quantum $\varepsilon/\kB = 72.43\,\mathrm{K}$, each oscillator holds mean energy $u = 0.10\,\varepsilon$ above its ground state. Invert $u = \varepsilon/(e^{\varepsilon/(\kB T)} - 1)$ to find the exact temperature $T$ in kelvin.
+        answer: 30.2
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $T = \varepsilon/[\kB\ln(1 + \varepsilon/u)] = 72.43/\ln(11) = 72.43/2.3979 = 30.2\,\mathrm{K}$ — matching Module 01's microcanonical Einstein-solid slope identically.
+        wrongFeedback: >-
+          Solve $u = \varepsilon/(e^{\varepsilon/(\kB T)} - 1)$ for $T = (\varepsilon/\kB)/\ln(1 + \varepsilon/u)$ with $\varepsilon/\kB = 72.43\,\mathrm{K}$ and $\varepsilon/u = 10$.
+        commonWrong:
+          - value: 7.24
+            feedback: >-
+              You applied classical equipartition $u = \kB T$, giving $T = 0.10 \times 72.43 = 7.24\,\mathrm{K}$. Deep in the quantum regime ($u \ll \varepsilon$), classical equipartition underestimates $T$ by more than a factor of $4$.
+            misconception: MC-dulong-petit-always
+          - value: 72.4
+            feedback: >-
+              $72.4\,\mathrm{K}$ is $\varepsilon/\kB$, where $u = \varepsilon/(e - 1) = 0.582\,\varepsilon$, not $0.10\,\varepsilon$.
+      - label: c
+        type: mc
+        points: 4
+        objectives: [OBJ-12.1-8]
+        prompt: >-
+          Why does the Dulong–Petit law ($C_V = 3N\kB$ for a solid of $N$ atoms, modeled as $3N$ independent harmonic oscillators) fail at low temperatures?
+        choices:
+          - text: >-
+              Because $C_V = 3N\kB$ is only the high-temperature limit ($\kB T \gg \hbar\omega$) of the quantum oscillator; when $\kB T \ll \hbar\omega$, thermal fluctuations rarely supply $\hbar\omega$, so vibrational modes freeze into their ground states and $C_V \to 0$ exponentially.
+            correct: true
+            feedback: >-
+              Right. Discreteness of the energy levels sets a threshold $\hbar\omega$: below $\kB T \sim \hbar\omega$, oscillators cannot absorb small energy increments and $C_V$ collapses to $0$.
+          - text: >-
+              Dulong–Petit never actually fails; $C_V = 3N\kB$ holds all the way to $T = 0\,\mathrm{K}$ for any ideal harmonic crystal.
+            feedback: >-
+              Even an ideal harmonic crystal has $C_V = 3N\kB[x/(2\sinh(x/2))]^2 \to 0$ as $T \to 0^+$. Constant $3N\kB$ is a purely classical artifact that violates the third law of thermodynamics.
+            misconception: MC-dulong-petit-always
+          - text: >-
+              Because at low temperature the zero-point energy $\tfrac{1}{2}\hbar\omega$ becomes negative and cancels the thermal energy.
+            feedback: >-
+              The zero-point energy $+\tfrac{1}{2}\hbar\omega$ is positive and independent of $T$, so it contributes $0$ to $C_V = \partial U/\partial T$ at every temperature.
+          - text: >-
+              Because the Gibbs $1/N!$ factor reduces the heat capacity of a crystal at low temperature.
+            feedback: >-
+              First, atoms fixed on crystal lattice sites are distinguishable (no $1/N!$); second, $\ln N!$ is independent of $T$ and never affects $C_V$ anyway.
+      - label: d
+        type: open
+        points: 13
+        objectives: [OBJ-12.1-2, OBJ-12.1-8]
+        prompt: >-
+          Starting from $z(\beta) = \sum_{n=0}^{\infty} e^{-\beta\hbar\omega(n + 1/2)}$, sum the geometric series to obtain $z = e^{-x/2}/(1 - e^{-x})$, and derive $U = -\partial(\ln z)/\partial\beta$ and $C = \kB\beta^2\,\partial^2(\ln z)/\partial\beta^2$. Expand $U$ to order $O(x)$ in the high-temperature limit ($x \ll 1$) to recover classical equipartition plus the leading quantum correction $(\hbar\omega)^2/(12\kB T)$, obtain the low-temperature freeze-out scaling ($x \gg 1$) of $U$ and $C$, explain why the zero-point energy shifts $U$ and $F$ but cancels identically out of $C$ and $S$, and verify units.
+        solution:
+          - kind: law
+            text: >-
+              Geometric series $\sum_{n=0}^{\infty} r^n = 1/(1 - r)$ for $|r| < 1$, plus canonical identities $U = -\partial(\ln z)/\partial\beta$, $C = \kB\beta^2\,\partial^2(\ln z)/\partial\beta^2$, $F = -\kB T\ln z$, and $S = \kB(\ln z + \beta U)$.
+          - kind: manipulation
+            text: >-
+              Factoring out $e^{-x/2}$ (with $x = \beta\hbar\omega > 0$) gives $z = e^{-x/2}\sum_{n=0}^{\infty} (e^{-x})^n = e^{-x/2}/(1 - e^{-x})$, so $\ln z = -\tfrac{1}{2}\beta\hbar\omega - \ln(1 - e^{-\beta\hbar\omega})$. First derivative: $U = -\partial(\ln z)/\partial\beta = \tfrac{1}{2}\hbar\omega + \hbar\omega e^{-x}/(1 - e^{-x}) = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$. Second derivative: $\partial^2(\ln z)/\partial\beta^2 = -\partial U/\partial\beta = (\hbar\omega)^2 e^x/(e^x - 1)^2 = (\hbar\omega)^2/[2\sinh(x/2)]^2$, yielding $C = \kB[x/(2\sinh(x/2))]^2$. The zero-point term $-\tfrac{1}{2}\beta\hbar\omega$ in $\ln z$ is linear in $\beta$, so it adds $+\tfrac{1}{2}\hbar\omega$ to $U$ and $F = -\kB T\ln z$, vanishes from the second derivative $C$, and cancels in $S/\kB = \ln z + \beta U$ (giving $S = \kB[x/(e^x - 1) - \ln(1 - e^{-x})]$).
+          - kind: formula
+            text: >-
+              $z = \frac{e^{-x/2}}{1 - e^{-x}} \qquad U = \hbar\omega\left(\frac{1}{2} + \frac{1}{e^x - 1}\right) \qquad C = \kB\left(\frac{x}{2\sinh(x/2)}\right)^{\!2}$
+          - kind: substitution
+            text: >-
+              High-$T$ expansion ($x \ll 1$): using $x/(e^x - 1) = 1 - \tfrac{1}{2}x + \tfrac{1}{12}x^2 + O(x^4)$, we find $\tfrac{1}{2} + 1/(e^x - 1) = 1/x + x/12 + O(x^3)$ — the $-\tfrac{1}{2}$ cancels the zero-point $+\tfrac{1}{2}$! Multiplying by $\hbar\omega$ gives $U = \kB T + (\hbar\omega)^2/(12\kB T) + O(x^3\hbar\omega)$, and differentiating gives $C = \kB[1 - x^2/12 + O(x^4)]$. At $x = 1$, this high-$T$ approximation already predicts $U/(\hbar\omega) \approx 1 + 1/12 = 1.083$ vs the exact $1.082$, and $C/\kB \approx 11/12 = 0.917$ vs the exact $0.921$.
+          - kind: limit
+            text: >-
+              High-$T$ limit ($x \to 0$): $U \to \kB T$ (equipartition: $\tfrac{1}{2}\kB T$ kinetic plus $\tfrac{1}{2}\kB T$ potential) and $C \to \kB$ (giving $3N\kB$, Dulong–Petit, for $3N$ crystal modes). Low-$T$ limit ($x \gg 1$): $e^x - 1 \approx e^x$, so $U \approx \tfrac{1}{2}\hbar\omega + \hbar\omega e^{-x} \to \tfrac{1}{2}\hbar\omega$ (zero-point energy only) and $C \approx \kB x^2 e^{-x} \to 0$ exponentially (freeze-out).
+          - kind: units
+            text: >-
+              $[\hbar\omega] = (\mathrm{J\cdot s})\cdot\mathrm{s}^{-1} = \mathrm{J}$, so $x = \hbar\omega/(\kB T)$ and $z$ are dimensionless; $[U] = [(\hbar\omega)^2/(\kB T)] = \mathrm{J}^2/\mathrm{J} = \mathrm{J}$, and $[C] = [\kB] = \mathrm{J/K}$.
+          - kind: result
+            text: >-
+              $z = e^{-x/2}/(1 - e^{-x})$ gives $U = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$ and $C = \kB[x/(2\sinh(x/2))]^2$, smoothly uniting classical equipartition $U = \kB T + (\hbar\omega)^2/(12\kB T)$ ($x \ll 1$) with exponential freeze-out $C \approx \kB x^2 e^{-x}$ ($x \gg 1$), while zero-point energy drops out of both $C$ and $S$.
+        rubric:
+          - text: >-
+              Sums the geometric series for $z$ and derives exact formulas for $U$ and $C$ from $\ln z$.
+            weight: 4
+          - text: >-
+              Carries out the high-$T$ expansion to obtain $U = \kB T + (\hbar\omega)^2/(12\kB T)$ (showing cancellation of $\pm\tfrac{1}{2}$) and the low-$T$ freeze-out $C \approx \kB x^2 e^{-x}$.
+            weight: 4
+          - text: >-
+              Explains clearly why zero-point energy shifts $U$ and $F$ but cancels out of $C$ and $S$.
+            weight: 3
+          - text: >-
+              Checks both temperature limits and dimensional consistency cleanly.
+            weight: 2

@@ -1,0 +1,480 @@
+# שאלות החזרה של מודול 12 (ברמת בחינה, 25 נקודות כל אחת, 13 נקודות פתוחות בסעיף ד,
+# פתרון בן 7 שלבים המסתיים ב-result וכולל limit, ומחוון בן 4 סעיפים שסכומם 13).
+#   Q-12-bagrut-1: הכול מתוך ln Z: המערכת הדו-רמתית ואנומליית שוטקי
+#   Q-12-bagrut-2: הפרמגנט האידיאלי, חוק קירי וקירור מגנטי
+#   Q-12-bagrut-3: כיפת האנטרופיה וטמפרטורות שליליות
+#   Q-12-bagrut-4: המתנד ההרמוני הקוונטי, קפיאה וסאקור–טטרודה
+# כל מספר אומת בעזרת הקבועים ב-src/physics/partition.ts.
+lang: he
+chapter: 12
+lesson: '12.1'
+questions:
+  - id: Q-12-bagrut-1
+    type: bagrut
+    title: >-
+      הכול מתוך $\ln Z$: המערכת הדו-רמתית ואנומליית שוטקי
+    prompt: >-
+      למערכת קנונית דו-רמתית שתי רמות אנרגיה לא מנוונות, $E_0 = 0$ ו-$E_1 = \Delta > 0$, במגע תרמי עם אמבט חום בטמפרטורה $T$ ($\beta = 1/(\kB T)$). פונקציית החלוקה שלה היא $Z(\beta) = 1 + e^{-\beta\Delta}$. כאשר נדרשים מספרים, הציבו $x = \Delta/(\kB T) = 2.00$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-1, OBJ-12.1-2]
+        prompt: >-
+          חשבו את האנרגיה הממוצעת חסרת הממדים $U/\Delta$ כאשר $\Delta = 2.00\,\kB T$.
+        answer: 0.1192
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $U = -\partial(\ln Z)/\partial\beta = \Delta/(e^x + 1)$, ולכן ב-$x = 2.00$, $U/\Delta = 1/(e^2 + 1) = 1/8.3891 = 0.1192$.
+        wrongFeedback: >-
+          גזרו את $-\ln(1 + e^{-\beta\Delta})$ לפי $\beta$ לקבלת $U/\Delta = 1/(e^x + 1)$, ואז הציבו $x = 2.00$.
+        commonWrong:
+          - value: 0.1353
+            feedback: >-
+              זהו גורם בולצמן הלא מנורמל $e^{-2} = 0.1353$. חלקו ב-$Z = 1 + e^{-2} = 1.1353$ כדי לקבל $U/\Delta = 0.1192$.
+          - value: 0.881
+            feedback: >-
+              זו הסתברות מצב היסוד $P_0 = 1/(1 + e^{-2}) = 0.8808$, ואילו $U/\Delta = P_1 = 0.1192$.
+          - value: 0.5
+            feedback: >-
+              $U/\Delta = 0.5$ הוא הגבול $T \to \infty$. ב-$x = 2.00$ רק $11.9\%$ מן המשקל נמצא ברמה העליונה.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-3]
+        prompt: >-
+          חשבו את קיבול החום חסר הממדים $C/\kB$ של מערכת דו-רמתית זו כאשר $\Delta = 2.00\,\kB T$.
+        answer: 0.42
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          $C/\kB = [x/(2\cosh(x/2))]^2 = [2/(2\cosh 1)]^2 = 1/\cosh^2(1) = 1/2.3811 = 0.420$, מעט מתחת לשיא שוטקי ($0.439\,\kB$ ב-$x \approx 2.40$).
+        wrongFeedback: >-
+          השתמשו ב-$C = \sigma_E^2/(\kB T^2)$ עם $\sigma_E^2 = \partial^2(\ln Z)/\partial\beta^2 = \Delta^2 e^x/(e^x + 1)^2$, לקבלת $C/\kB = [x/(2\cosh(x/2))]^2$ ב-$x = 2.00$.
+        commonWrong:
+          - value: 0.105
+            feedback: >-
+              חישבתם את השונות חסרת הממדים $\sigma_E^2/\Delta^2 = P_1(1 - P_1) = 0.1050$ ושכחתם לכפול ב-$x^2 = 4$, הנותן $C/\kB = 0.420$.
+          - value: 0.439
+            feedback: >-
+              $0.439\,\kB$ הוא הגובה המרבי של שיא שוטקי ב-$x \approx 2.40$. ב-$x = 2.00$, $C/\kB = 1/\cosh^2(1) = 0.420$.
+          - value: 1
+            feedback: >-
+              $C/\kB = 1$ היא חלוקת האנרגיה השווה הקלאסית למתנד הרמוני, שאינה חלה על מערכת דו-רמתית חסומה.
+            misconception: MC-dulong-petit-always
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-12.1-4]
+        prompt: >-
+          איזו טענה מתארת במדויק את המעמד הלוגי של הנוסחה $F = -\kB T\ln Z$?
+        choices:
+          - text: >-
+              זהו משפט: $F = U - TS$ כבר מוגדרת בתרמודינמיקה, ולכן זיהוי $F_Z = -\kB T\ln Z$ עם $F$ דורש להוכיח ש-$S_Z = -\partial F_Z/\partial T = \kB(\ln Z + \beta U)$ מקיימת את יחס קלאוזיוס ($\mathrm{d}S_Z = \dbar Q/T$) ושווה לאנטרופיית גיבס $-\kB\sum_s P_s\ln P_s$.
+            correct: true
+            feedback: >-
+              נכון. שתי הגדרות עצמאיות של $F$ אינן יכולות להיות שתיהן הגדרות — ההוכחה ש-$F_Z$ משחזרת הן את האנטרופיה התרמודינמית (קלאוזיוס) והן את אנטרופיית הספירה המיקרוסקופית (גיבס) היא המשפט המקשר את הצבר הקנוני לתרמודינמיקה.
+          - text: >-
+              זוהי ההגדרה של האנרגיה החופשית של הלמהולץ במכניקה סטטיסטית, כך שאין צורך לבדוק דבר לאחר שכותבים אותה.
+            feedback: >-
+              התרמודינמיקה כבר מגדירה $F = U - TS$ עם $S = -(\partial F/\partial T)_V$. התייחסות אל $F_Z = -\kB T\ln Z$ כאל הגדרה בלבד מדלגת על ההוכחה החיונית ש-$S_Z$ שווה לאנטרופיה התרמודינמית.
+            misconception: MC-free-energy-formula-definition
+          - text: >-
+              זהו קירוב לטמפרטורה גבוהה התקף רק כאשר $Z \gg 1$.
+            feedback: >-
+              $F = -\kB T\ln Z$ היא זהות מדויקת בכל טמפרטורה $T > 0$, גם כאשר $Z \approx 1$ בגבול $T \to 0^+$.
+          - text: >-
+              משום ש-$Z$ היא רק קבוע נרמול, $F = -\kB T\ln Z$ מתקיים רק עד כדי פונקציה לא ידועה התלויה בטמפרטורה.
+            feedback: >-
+              לא תיתכן פונקציה לא ידועה התלויה בטמפרטורה: $S_Z = -\partial F_Z/\partial T$ מתלכדת זהותית עם $-\kB\sum_s P_s\ln P_s$ בכל $T$.
+            misconception: MC-z-just-normalization
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-12.1-1, OBJ-12.1-2, OBJ-12.1-3, OBJ-12.1-4]
+        prompt: >-
+          החל אך ורק מ-$Z(\beta) = 1 + e^{-\beta\Delta}$, גזרו ביטויים סגורים עבור $U$, $\sigma_E^2$, $C$, $F_Z = -\kB T\ln Z$ ו-$S_Z = -\partial F_Z/\partial T$ באמצעות $x = \beta\Delta$. הוכיחו ש-$S_Z$ מקיימת את שתי הבדיקות של משפט האנרגיה החופשית ב-$\Delta$ קבוע: ⁦(i)⁩ $\mathrm{d}S_Z = \mathrm{d}U/T = \dbar Q/T$ (קלאוזיוס) ו-⁦(ii)⁩ $S_Z = -\kB(P_0\ln P_0 + P_1\ln P_1)$ (גיבס). חשבו את $F/(\kB T)$ ואת $S/\kB$ ב-$x = 2.00$, בדקו את שני הגבולות $T \to 0^+$ ו-$T \to \infty$, ואמתו יחידות.
+        solution:
+          - kind: law
+            text: >-
+              זהויות קנוניות מתוך $\ln Z(\beta)$: $U = -\partial(\ln Z)/\partial\beta$, $\sigma_E^2 = \partial^2(\ln Z)/\partial\beta^2 = \kB T^2 C$, $F_Z = -\kB T\ln Z$ ו-$S_Z = -(\partial F_Z/\partial T)_\Delta = \kB(\ln Z + \beta U)$.
+          - kind: manipulation
+            text: >-
+              עבור $\ln Z = \ln(1 + e^{-\beta\Delta})$: $U = -\partial(\ln Z)/\partial\beta = \Delta e^{-\beta\Delta}/(1 + e^{-\beta\Delta}) = \Delta/(e^x + 1)$. גזירה נוספת נותנת $\sigma_E^2 = \Delta^2 e^x/(e^x + 1)^2 = \Delta^2/[2\cosh(x/2)]^2$, ולכן $C = \sigma_E^2/(\kB T^2) = \kB[x/(2\cosh(x/2))]^2$. עבור $F_Z = -\kB T\ln(1 + e^{-x})$, גזירה לפי $T$ ב-$\Delta$ קבוע נותנת $S_Z = \kB\ln(1 + e^{-x}) + \kB T(\partial\ln Z/\partial\beta)(\mathrm{d}\beta/\mathrm{d}T) = \kB(\ln Z + \beta U)$ משום ש-$\mathrm{d}\beta/\mathrm{d}T = -1/(\kB T^2)$. בדיקה ⁦(i)⁩ קלאוזיוס ב-$\Delta$ קבוע: $\mathrm{d}S_Z = \kB[(\partial\ln Z/\partial\beta)\,\mathrm{d}\beta + U\,\mathrm{d}\beta + \beta\,\mathrm{d}U] = \kB(-U\,\mathrm{d}\beta + U\,\mathrm{d}\beta + \beta\,\mathrm{d}U) = \mathrm{d}U/T = \dbar Q/T$ (אין עבודה כאשר $\Delta$ קבוע). בדיקה ⁦(ii)⁩ גיבס: עם $P_s = e^{-\beta E_s}/Z$, מתקיים $-\kB\sum_s P_s\ln P_s = -\kB\sum_s P_s(-\beta E_s - \ln Z) = \kB(\beta U + \ln Z) = S_Z$ זהותית.
+          - kind: formula
+            text: >-
+              $U = \frac{\Delta}{e^x + 1} \qquad C = \kB\left(\frac{x}{2\cosh(x/2)}\right)^{\!2} \qquad F = -\kB T\ln(1 + e^{-x}) \qquad S = \kB\left[\ln(1 + e^{-x}) + \frac{x}{e^x + 1}\right]$
+          - kind: substitution
+            text: >-
+              ב-$x = 2.00$: $e^{-2} = 0.13534$, $\ln Z = \ln(1.13534) = 0.12693$, ולכן $F/(\kB T) = -0.1269$; $U/\Delta = 0.11920$, $C/\kB = 0.4200$ ו-$S/\kB = 0.12693 + 2(0.11920) = 0.3653$. בדיקה ישירה לפי גיבס: $P_0 = 0.88080$, $P_1 = 0.11920$, ומתקבל $-P_0\ln P_0 - P_1\ln P_1 = 0.11180 + 0.25354 = 0.3653$ (זהה).
+          - kind: limit
+            text: >-
+              כאשר $T \to 0^+$ ($x \to \infty$): $Z \to 1$, $U \approx \Delta e^{-x} \to 0$, $C \approx \kB x^2 e^{-x} \to 0$ (קפיאה מעריכית), $F \to 0$, $S \approx \kB x e^{-x} \to 0$ (מצב יסוד יחיד). כאשר $T \to \infty$ ($x \to 0$): $Z \to 2$, $U \to \Delta/2$, $\sigma_E^2 \to \Delta^2/4$, $C \approx \kB x^2/4 \propto T^{-2} \to 0$ (הספקטרום החסום מגיע לרוויה), $S \to \kB\ln 2$, ו-$F \to -\kB T\ln 2$.
+          - kind: units
+            text: >-
+              $x = \Delta/(\kB T)$ ו-$Z$ חסרי ממדים; $[U] = [\Delta] = \mathrm{J}$, $[\sigma_E^2] = \mathrm{J}^2$, $[F] = [\kB T] = \mathrm{J}$, ו-$[C] = [S] = [\kB] = \mathrm{J/K}$.
+          - kind: result
+            text: >-
+              כל חמשת הגדלים התרמודינמיים נובעים מ-$\ln Z = \ln(1 + e^{-\beta\Delta})$; $S_Z = \kB(\ln Z + \beta U)$ עוברת הן את בדיקת קלאוזיוס והן את בדיקת גיבס, ומוכיחה את $F = -\kB T\ln Z$ כמשפט; ב-$x = 2.00$ מתקבלים $F/(\kB T) = -0.1269$ ו-$S/\kB = 0.3653$.
+        rubric:
+          - text: >-
+              גזירת ביטויים מדויקים עבור $U$, $\sigma_E^2$, $C$, $F$ ו-$S$ מתוך $\ln Z = \ln(1 + e^{-\beta\Delta})$.
+            weight: 4
+          - text: >-
+              הוכחת בדיקת קלאוזיוס ($\mathrm{d}S_Z = \mathrm{d}U/T$) ושוויון מדויק לאנטרופיית גיבס $-\kB\sum_s P_s\ln P_s$.
+            weight: 3
+          - text: >-
+              חישוב מדויק של $F/(\kB T) = -0.1269$ ושל $S/\kB = 0.3653$ ב-$x = 2.00$.
+            weight: 3
+          - text: >-
+              בדיקת שני הגבולות ($T \to 0^+$ ו-$T \to \infty$) עבור $U, C, F, S$ ואימות עקביות ממדית.
+            weight: 3
+
+  - id: Q-12-bagrut-2
+    type: bagrut
+    title: >-
+      הפרמגנט האידיאלי, חוק קירי וקירור מגנטי
+    prompt: >-
+      פרמגנט ספין-$1/2$ אידיאלי מורכב מ-$N$ מומנטים בלתי תלויים הניתנים להבחנה בגודל מגנטון בוהר ($\mu = \mu_{\mathrm{B}} = 9.274 \times 10^{-24}\,\mathrm{J/T}$), המקובעים באתרי סריג גבישי בשדה מגנטי חיצוני $B$. לכל מומנט שני מצבים באנרגיות $-\mu B$ (מיושר עם השדה) ו-$+\mu B$ (הפוך לשדה). עם $x = \mu B/(\kB T)$, מתקיים $\mu_{\mathrm{B}}/\kB = 0.6717\,\mathrm{K/T}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-6]
+        prompt: >-
+          בשדה $B = 1.00\,\mathrm{T}$, מצאו את הטמפרטורה $T$ (בקלווין) שבה הפרמגנט מגיע ל-$90\%$ מרוויה מלאה ($M = 0.90\,N\mu$).
+        answer: 0.456
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          מתוך $M/(N\mu) = \tanh x = 0.90$ מתקבל $x = \tfrac{1}{2}\ln(1.90/0.10) = 1.4722$, ולכן $T = (\mu_{\mathrm{B}} B/\kB)/x = 0.6717/1.4722 = 0.456\,\mathrm{K}$.
+        wrongFeedback: >-
+          פתרו את $\tanh(\mu_{\mathrm{B}} B/(\kB T)) = 0.90$ בעזרת $\mathrm{arctanh}(0.90) = \tfrac{1}{2}\ln 19 = 1.4722$ ו-$\mu_{\mathrm{B}} B/\kB = 0.6717\,\mathrm{K}$.
+        commonWrong:
+          - value: 0.746
+            feedback: >-
+              השתמשתם בחוק קירי $M/(N\mu) = x = 0.90$ במקום ב-$\tanh x = 0.90$. ב-$90\%$ רוויה, חוק קירי מעריך ביתר את הטמפרטורה ביותר מ-$60\%$.
+            misconception: MC-curie-always-valid
+          - value: 0.913
+            feedback: >-
+              הארגומנט של $\tanh$ הוא $\mu B/(\kB T)$, לא $2\mu B/(\kB T)$. חלוקה ב-$2$ נותנת $0.456\,\mathrm{K}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-6]
+        prompt: >-
+          חשבו את המגנוט היחסי חסר הממדים $M/(N\mu)$ ב-$T = 1.00\,\mathrm{K}$ ובשדה $B = 1.00\,\mathrm{T}$.
+        answer: 0.586
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          ב-$B = 1.00\,\mathrm{T}$ וב-$T = 1.00\,\mathrm{K}$, מתקיים $x = 0.6717$ ו-$M/(N\mu) = \tanh(0.6717) = 0.5861$. שימו לב שחוק קירי ($0.672$) כבר מעריך ביתר ב-$15\%$.
+        wrongFeedback: >-
+          חשבו את $\tanh x$ עבור $x = \mu_{\mathrm{B}} B/(\kB T) = 0.6717$.
+        commonWrong:
+          - value: 0.672
+            feedback: >-
+              זהו הקירוב הליניארי של חוק קירי $M/(N\mu) \approx x = 0.672$, המעריך ביתר את הערך המדויק $\tanh(0.6717) = 0.586$ ב-$15\%$ משום ש-$x$ כבר אינו זעיר.
+            misconception: MC-curie-always-valid
+          - value: 0.872
+            feedback: >-
+              חישבתם את $\tanh(2x) = \tanh(1.343) = 0.872$. משום שרמות הספין הן $\pm\mu B$, פונקציית החלוקה היא $2\cosh(\mu B/(\kB T))$ ו-$M/(N\mu) = \tanh(\mu B/(\kB T)) = 0.586$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-12.1-6]
+        prompt: >-
+          הפרמגנט מבודד תרמית ב-$T_i = 1.00\,\mathrm{K}$ בשדה $B_i = 1.00\,\mathrm{T}$, והשדה המגנטי מונמך באופן הפיך ואדיאבטי אל $B_f = 0.50\,\mathrm{T}$. מה קורה לטמפרטורה $T$ ולמגנוט $M$?
+        choices:
+          - text: >-
+              $T$ יורדת ל-$0.50\,\mathrm{K}$ ו-$M$ נשאר ללא שינוי על $0.586\,N\mu$: $S(x)$ קבועה שומרת על $x = \mu B/(\kB T)$ קבוע, מה ששומר על $T \propto B$ ועל $M = N\mu\tanh x$ קבוע.
+            correct: true
+            feedback: >-
+              נכון. משום ש-$S = N\kB[\ln(2\cosh x) - x\tanh x]$ היא פונקציה מונוטונית ממש של $x = \mu B/(\kB T)$ בלבד, תהליך אדיאבטי הפיך שומר את $x$ קבוע: חציית $B$ חוצה את $T$ ומשאירה את אכלוס הספינים ואת $M$ ללא שינוי.
+          - text: >-
+              $T$ נשארת על $1.00\,\mathrm{K}$ ואילו $M$ יורד בחצי, לפי חוק קירי $M \propto B/T$.
+            feedback: >-
+              הורדת $B$ ב-$T$ קבועה היא תהליך **איזותרמי** (הדורש קליטת חום להגדלת $S$), ולא אדיאבטי. בדגימה מבודדת, $S$ נשמרת קבועה ולכן $T$ יורדת עם $B$.
+            misconception: MC-curie-always-valid
+          - text: >-
+              $T$ עולה ל-$2.00\,\mathrm{K}$ ואילו $M$ יורד ל-$0$, משום שהקטנת $B$ משחררת אנרגיה מגנטית לחום.
+            feedback: >-
+              בדמגנטיזציה אדיאבטית הפיכה ($Q = 0$, $\mathrm{d}S = 0$), הנמכת $B$ מקטינה את פיצול זימן $2\mu B$ תוך שמירה על אכלוס הספינים (ומכאן על $x = \mu B/(\kB T)$) קבוע — מעלה את $U = -MB$ באמצעות עבודה מגנטית $\dbar W_{\mathrm{on}} = -M\,\mathrm{d}B > 0$ ממקור השדה, ובה בעת מקררת את הדגימה ל-$T_f = T_i(B_f/B_i) = 0.50\,\mathrm{K}$.
+          - text: >-
+              $T$ יורדת ל-$0.50\,\mathrm{K}$ ו-$M$ מוכפל ל-$1.17\,N\mu$.
+            feedback: >-
+              ראשית, $M$ לעולם אינו יכול לעלות על $N\mu$; שנית, מכיוון ש-$B$ ו-$T$ נחצים יחד, היחס $x = \mu B/(\kB T)$ — ולכן גם $M = N\mu\tanh x$ — נשאר קבוע לחלוטין.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-12.1-2, OBJ-12.1-3, OBJ-12.1-6]
+        prompt: >-
+          החל מפונקציית החלוקה של ספין יחיד $z = e^{\beta\mu B} + e^{-\beta\mu B} = 2\cosh x$ (עם $x = \beta\mu B$), גזרו את $Z_N = z^N$, האנרגיה הפנימית $U$, המגנוט $M = -U/B = \kB T\,\partial(\ln Z_N)/\partial B$, שונות האנרגיה $\sigma_E^2$, תנודת האנרגיה היחסית $\sigma_E/|U|$ והאנטרופיה $S(x)$. הראו כיצד מתקבל חוק קירי עבור $x \ll 1$, הוכיחו שדמגנטיזציה אדיאבטית מצייתת ל-$T_f = T_i(B_f/B_i)$, בדקו את שני הגבולות $x \ll 1$ ו-$x \gg 1$, ואמתו יחידות.
+        solution:
+          - kind: law
+            text: >-
+              ספינים בלתי תלויים הניתנים להבחנה על סריג: $Z_N = z^N$ ולכן $\ln Z_N = N\ln(2\cosh x)$; יחסים קנוניים $U = -\partial(\ln Z_N)/\partial\beta$, $\sigma_E^2 = \partial^2(\ln Z_N)/\partial\beta^2$, $M = \kB T\,\partial(\ln Z_N)/\partial B$ ו-$S = \kB(\ln Z_N + \beta U)$.
+          - kind: manipulation
+            text: >-
+              גזירת $\ln Z_N = N\ln[2\cosh(\beta\mu B)]$: $U = -N\mu B\tanh x$, ולכן $M = \kB T(N\beta\mu\tanh x) = N\mu\tanh x = -U/B$. גזירה נוספת לפי $\beta$: $\sigma_E^2 = N(\mu B)^2\,\mathrm{sech}^2 x$, הנותנת $\sigma_E = \sqrt{N}\,\mu B\,\mathrm{sech}\,x$ ותנודה יחסית $\sigma_E/|U| = \mathrm{sech}\,x/(\sqrt{N}\tanh x) = 1/(\sqrt{N}\sinh x) \propto N^{-1/2}$. אנטרופיה: $S = \kB[N\ln(2\cosh x) - N x\tanh x] = N\kB[\ln(2\cosh x) - x\tanh x]$. משום ש-$\mathrm{d}S/\mathrm{d}x = -N\kB x\,\mathrm{sech}^2 x < 0$ לכל $x > 0$, הפונקציה $S(x)$ יורדת ממש; לפיכך תהליך אדיאבטי הפיך ($\mathrm{d}S = 0$) שומר את $x = \mu B/(\kB T)$ קבוע, ומכאן $B_f/T_f = B_i/T_i$, או $T_f = T_i(B_f/B_i)$.
+          - kind: formula
+            text: >-
+              $M = N\mu\tanh x \qquad \frac{\sigma_E}{|U|} = \frac{1}{\sqrt{N}\sinh x} \qquad S = N\kB[\ln(2\cosh x) - x\tanh x] \qquad T_f = T_i\frac{B_f}{B_i}$
+          - kind: substitution
+            text: >-
+              ב-$B = 1.00\,\mathrm{T}$, $T = 1.00\,\mathrm{K}$ ($x = 0.6717$): $M/(N\mu) = \tanh(0.6717) = 0.5861$ (חוק קירי נותן $0.6717$, שגיאה של $+15\%$); עבור $N = 10^{20}$ ספינים, $\sigma_E/|U| = 1/(10^{10}\sinh 0.6717) = 1.38 \times 10^{-10}$; חציית $B$ באופן אדיאבטי מ-$1.00\,\mathrm{T}$ אל $0.50\,\mathrm{T}$ מקררת את הספינים מ-$1.00\,\mathrm{K}$ אל $0.50\,\mathrm{K}$.
+          - kind: limit
+            text: >-
+              גבול שדה חלש / $T$ גבוהה ($x \ll 1$): $\tanh x \approx x - \tfrac{1}{3}x^3$ משחזר את חוק קירי $M \approx N\mu^2 B/(\kB T)$, $U \approx -N(\mu B)^2/(\kB T)$, $S \to N\kB\ln 2$ ו-$C_B \approx N\kB x^2 \to 0$. גבול שדה חזק / $T$ נמוכה ($x \gg 1$): $\tanh x \to 1$ נותן רוויה $M \to N\mu$, $U \to -N\mu B$, $S \approx N\kB(2x + 1)e^{-2x} \to 0$ ו-$\sigma_E/|U| \approx 2e^{-x}/\sqrt{N} \to 0$ (כל הספינים קפואים במצב היסוד המיושר).
+          - kind: units
+            text: >-
+              $[\mu B] = (\mathrm{J/T})\cdot\mathrm{T} = \mathrm{J}$, ולכן $x = \mu B/(\kB T)$ חסר ממדים; $[M] = [N\mu] = \mathrm{J/T} = \mathrm{A\cdot m^2}$, $[S] = \mathrm{J/K}$, ו-$\sigma_E/|U|$ חסר ממדים.
+          - kind: result
+            text: >-
+              $M = N\mu\tanh x$ מגשר בצורה חלקה בין חוק קירי ($x \ll 1$) לבין רוויה $N\mu$ ($x \gg 1$); תנודות האנרגיה היחסיות מתנהגות כמו $1/(\sqrt{N}\sinh x)$; ומשום ש-$S$ תלויה ב-$x = \mu B/(\kB T)$ בלבד, דמגנטיזציה אדיאבטית הפיכה מקררת באופן ליניארי לפי $T_f = T_i(B_f/B_i)$.
+        rubric:
+          - text: >-
+              גזירה נקייה של $Z_N = (2\cosh x)^N$, $U = -N\mu B\tanh x$, $M = N\mu\tanh x$ ו-$S(x)$.
+            weight: 4
+          - text: >-
+              גזירת $\sigma_E^2$ ו-$\sigma_E/|U| = 1/(\sqrt{N}\sinh x)$, תוך הדגשת קנה המידה $N^{-1/2}$ של הגבול התרמודינמי.
+            weight: 3
+          - text: >-
+              הוכחת $T_f = T_i(B_f/B_i)$ מתוך היותה של $S(x)$ יורדת ממש באנטרופיה קבועה.
+            weight: 3
+          - text: >-
+              בדיקת גבול קירי ($x \ll 1$) וגבול הרוויה ($x \gg 1$) וכן עקביות ממדית.
+            weight: 3
+
+  - id: Q-12-bagrut-3
+    type: bagrut
+    title: >-
+      כיפת האנטרופיה וטמפרטורות שליליות
+    prompt: >-
+      פרמגנט ספין-$1/2$ מבודד בן $N = 100$ ספינים בגודל מגנטון בוהר ($\mu = \mu_{\mathrm{B}} = 9.274 \times 10^{-24}\,\mathrm{J/T}$) נמצא בשדה מגנטי $B = 1.00\,\mathrm{T}$. כל ספין הפוך (מנוגד לשדה) מעלה את האנרגיה הכוללת ב-$\Delta = 2\mu B$, כך שלמאקרו-מצב עם $n$ ספינים הפוכים יש אנרגיה $U = \mu B(2n - N)$ וריבוי מצבים $\Omega(n) = \binom{N}{n}$. כאן $2\mu_{\mathrm{B}} B/\kB = 1.3434\,\mathrm{K}$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-7]
+        prompt: >-
+          נניח כי $n = 85$ מתוך $100$ הספינים הפוכים (מנוגדים לשדה). באמצעות נוסחת סטירלינג $\beta = \dfrac{1}{2\mu B}\ln\dfrac{N - n}{n}$, חשבו את טמפרטורת הספינים $T$ בקלווין (כולל סימן).
+        answer: -0.775
+        unit: K
+        tolerance: 0.03
+        correctFeedback: >-
+          עם $(N - n)/n = 15/85 = 3/17$, מתקיים $\ln(3/17) = -1.7346$, ולכן $T = (2\mu_{\mathrm{B}} B/\kB)/\ln(3/17) = 1.3434/(-1.7346) = -0.775\,\mathrm{K}$ (הערך המדויק בהפרש מרכזי על הכיפה הבדידה של $N = 100$ הוא $-0.786\,\mathrm{K}$).
+        wrongFeedback: >-
+          חשבו את $T = (2\mu_{\mathrm{B}} B/\kB)/\ln[(N - n)/n]$ עם $N = 100$, $n = 85$ ו-$2\mu_{\mathrm{B}} B/\kB = 1.3434\,\mathrm{K}$.
+        commonWrong:
+          - value: 0.775
+            feedback: >-
+              הסימן הפוך: $n = 85 > 50$ נמצא בצד היורד של כיפת האנטרופיה שבו $\partial S/\partial U < 0$, ולכן $T = -0.775\,\mathrm{K}$ ($+0.775\,\mathrm{K}$ מתאים ל-$n = 15$).
+            misconception: MC-negative-t-colder
+          - value: -0.387
+            feedback: >-
+              הפיכת ספין אחד עולה $2\mu B$, לא $\mu B$; שימוש ב-$2\mu_{\mathrm{B}} B/\kB = 1.3434\,\mathrm{K}$ נותן $-0.775\,\mathrm{K}$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-7]
+        prompt: >-
+          באמצעות אותו יחס סטירלינג בשדה $B = 1.00\,\mathrm{T}$, איזה שבר $n/N$ מן הספינים הפוך כאשר מערכת הספינים נמצאת ב-$T = -1.60\,\mathrm{K}$?
+        answer: 0.698
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          פתרון $n/(N - n) = e^{-2\mu B/(\kB T)} = e^{+1.3434/1.60} = e^{0.8396} = 2.316$ נותן $n/N = 2.316/(1 + 2.316) = 0.698$: כמעט $70\%$ מן הספינים נמצאים במצב האנרגיה העליון.
+        wrongFeedback: >-
+          הפכו את $\ln[(N - n)/n] = 2\mu_{\mathrm{B}} B/(\kB T)$ לקבלת $n/N = 1/(1 + e^{2\mu_{\mathrm{B}} B/(\kB T)})$ והציבו $T = -1.60\,\mathrm{K}$.
+        commonWrong:
+          - value: 0.302
+            feedback: >-
+              השמטתם את סימן המינוס של $T$: הערך $0.302$ הוא השבר ההפוך ב-$T = +1.60\,\mathrm{K}$. ב-$T = -1.60\,\mathrm{K}$ יש היפוך אוכלוסיות, ולכן $n/N = 1 - 0.302 = 0.698$.
+            misconception: MC-negative-t-colder
+          - value: 0.5
+            feedback: >-
+              $n/N = 0.5$ מתאים ל-$\beta = 0$ ($T = \pm\infty$). בטמפרטורה שלילית סופית $T = -1.60\,\mathrm{K}$, יותר ממחצית הספינים הפוכים ($n/N = 0.698$).
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-12.1-7]
+        prompt: >-
+          מערכת הספינים ההפוכה מסעיף (א) ($T_1 \approx -0.78\,\mathrm{K}$) מובאת למגע תרמי עם מוצק איינשטיין ב-$T_2 = +1344\,\mathrm{K}$. לאיזה כיוון זורמת אנרגיה באופן ספונטני, ומה קורה לאנטרופיות $S_1$ ו-$S_2$ בקוונט הראשון המועבר?
+        choices:
+          - text: >-
+              אנרגיה זורמת **מתוך** הספינים ב-$-0.78\,\mathrm{K}$ **אל תוך** המוצק ב-$+1344\,\mathrm{K}$; **גם** $S_1$ **וגם** $S_2$ גדלות.
+            correct: true
+            feedback: >-
+              נכון. משום ש-$\beta_1 < 0 < \beta_2$, שחרור קוונט אחד מן הספינים ($\mathrm{d}U_1 < 0$) מעלה את הספינים **מעלה** על כיפת האנטרופיה שלהם ($\mathrm{d}S_1 = \kB\beta_1\,\mathrm{d}U_1 > 0$) ובה בעת מחמם את המוצק ($\mathrm{d}S_2 = -\kB\beta_2\,\mathrm{d}U_1 > 0$). טמפרטורה שלילית מחממת אפילו מוצק ב-$1344\,\mathrm{K}$!
+          - text: >-
+              אנרגיה זורמת מן המוצק ב-$+1344\,\mathrm{K}$ אל הספינים ב-$-0.78\,\mathrm{K}$, משום ש-$-0.78\,\mathrm{K}$ קר יותר מ-$0\,\mathrm{K}$.
+            feedback: >-
+              אילו נכנסה אנרגיה לספינים ההפוכים, הם היו מטפסים לעבר $n = 100$ שם $\Omega(n)$ **צונח** בחדות, ומקטינים הן את $S_1$ והן את $S_2$ תוך הפרת החוק השני.
+            misconception: MC-negative-t-colder
+          - text: >-
+              אנרגיה זורמת מן הספינים אל המוצק, כאשר $S_1$ קטנה ו-$S_2$ גדלה ביותר מכך.
+            feedback: >-
+              בחצי ההפוך של הכיפה ($n > N/2$), איבוד אנרגיה מקרב את $n$ אל $N/2$, ולכן גם $S_1$ **גדלה**! שתי תת-המערכות צוברות אנטרופיה.
+          - text: >-
+              אין זרימת אנרגיה עד ששדה חיצוני מנמיך את טמפרטורת הספינים ל-$+1344\,\mathrm{K}$.
+            feedback: >-
+              מגע תרמי לבדו מניע מיד אנרגיה מן הספינים בעלי $T < 0$ אל המוצק, משום ש-$\beta_1 \ne \beta_2$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-12.1-7]
+        prompt: >-
+          מתוך $S(n) = \kB\ln\binom{N}{n}$ ו-$U(n) = \mu B(2n - N)$, השתמשו בקירוב סטירלינג כדי לגזור את $\beta(n) = (1/\kB)\,\partial S/\partial U = \dfrac{1}{2\mu B}\ln\dfrac{N - n}{n}$. גזרו את קריטריון כיוון זרימת החום $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$ עבור שני גופים מבודדים במגע תרמי, הסיקו את הסדר המלא של מידת החום מן הקר ביותר אל החם ביותר דרך $T = \pm\infty$, הסבירו מדוע חסם עליון על האנרגיה הכרחי עבור $T < 0$, בדקו את הגבולות $n \to 0^+$, $n = N/2$ ו-$n \to N^-$, ואמתו יחידות.
+        solution:
+          - kind: law
+            text: >-
+              אנטרופיה מיקרו-קנונית $S = \kB\ln\Omega(U)$, טמפרטורה הופכית $\beta = (1/\kB)\,\partial S/\partial U = 1/(\kB T)$, והחוק השני עבור מערכת מורכבת מבודדת $\mathrm{d}S_{\mathrm{tot}} = \mathrm{d}S_1 + \mathrm{d}S_2 \ge 0$ עם $\mathrm{d}U_2 = -\mathrm{d}U_1$.
+          - kind: manipulation
+            text: >-
+              יישום נוסחת סטירלינג $\ln m! \approx m\ln m - m$ על $\ln\binom{N}{n} = \ln N! - \ln n! - \ln(N - n)!$ נותן $S(n)/\kB \approx N\ln N - n\ln n - (N - n)\ln(N - n)$. גזירה לפי $n$ נותנת $\partial(S/\kB)/\partial n = -\ln n - 1 + \ln(N - n) + 1 = \ln[(N - n)/n]$. מכיוון ש-$\mathrm{d}U = 2\mu B\,\mathrm{d}n$, מקבלים $\beta = (1/\kB)(\partial S/\partial n)/(\mathrm{d}U/\mathrm{d}n) = \dfrac{1}{2\mu B}\ln\dfrac{N - n}{n}$. עבור שני גופים במגע תרמי ($\mathrm{d}U_1 + \mathrm{d}U_2 = 0$), מתקיים $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$: אנרגיה עוזבת באופן ספונטני את גוף $1$ ($\mathrm{d}U_1 < 0$) בכל פעם ש-$\beta_1 < \beta_2$. לכן מידת החום עולה מונוטונית כאשר $\beta$ **יורד** מ-$+\infty$ דרך $0$ אל $-\infty$, מה שנותן את הסדר האמיתי $+0\,\mathrm{K} \to +300\,\mathrm{K} \to +\infty = -\infty \to -300\,\mathrm{K} \to -0\,\mathrm{K}$. ערך $\beta$ שלילי דורש $\partial S/\partial U < 0$, דבר האפשרי רק אם ספקטרום האנרגיה חסום מלמעלה כך שריבוי המצבים $\Omega(U)$ יכול להגיע לשיא ואז לרדת; אנרגיה קינטית ומתנדים הרמוניים אינם חסומים מלמעלה ונשארים ב-$\beta > 0$.
+          - kind: formula
+            text: >-
+              $\beta = \frac{1}{2\mu B}\ln\frac{N - n}{n} \qquad \frac{\mathrm{d}S_{\mathrm{tot}}}{\kB} = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$
+          - kind: substitution
+            text: >-
+              עבור $N = 100$, $B = 1.00\,\mathrm{T}$: ב-$n = 15$, $\beta = +\ln(85/15)/(2\mu_{\mathrm{B}} B)$ נותן $T = +0.775\,\mathrm{K}$; ב-$n = 50$, $\beta = 0$ ($T = \pm\infty$); ב-$n = 85$, $\beta = -\ln(85/15)/(2\mu_{\mathrm{B}} B)$ נותן $T = -0.775\,\mathrm{K}$, המקיים $\beta_1 < 0 < \beta_2$ מול כל אמבט בטמפרטורה חיובית ולכן מעביר חום לכל גוף בעל $T > 0$.
+          - kind: limit
+            text: >-
+              כאשר $n \to 0^+$ (מצב היסוד, $U \to -N\mu B$): $\ln[(N - n)/n] \to +\infty$, ולכן $\beta \to +\infty$ ו-$T \to 0^+$. ב-$n = N/2$ ($U = 0$, פסגת הכיפה): $\ln 1 = 0$, ולכן $\beta = 0$ ו-$T$ עוברת בצורה חלקה דרך $\pm\infty$. כאשר $n \to N^-$ (תקרת ההיפוך המלא, $U \to +N\mu B$): $\ln[(N - n)/n] \to -\infty$, ולכן $\beta \to -\infty$ ו-$T \to 0^-$ (המצב החם ביותר האפשרי).
+          - kind: units
+            text: >-
+              $(N - n)/n$ חסר ממדים; $[2\mu B] = \mathrm{J}$, ולכן $[\beta] = \mathrm{J}^{-1}$ ו-$[T] = [1/(\kB\beta)] = \mathrm{K}$; $[(\beta_1 - \beta_2)\,\mathrm{d}U_1] = \mathrm{J}^{-1}\cdot\mathrm{J} = 1$, בהתאמה ל-$[\mathrm{d}S_{\mathrm{tot}}/\kB]$.
+          - kind: result
+            text: >-
+              $\beta = \frac{1}{2\mu B}\ln\frac{N - n}{n}$ חוצה אפס ב-$n = N/2$ והופך לשלילי עבור $n > N/2$; משום שחום זורם מ-$\beta$ קטן יותר אל $\beta$ גדול יותר, טמפרטורות שליליות חמות ממש מ-$T = \pm\infty$ ודורשות ספקטרום אנרגיה חסום.
+        rubric:
+          - text: >-
+              יישום קירוב סטירלינג על $S(n) = \kB\ln\binom{N}{n}$ וגזירת $\beta = \frac{1}{2\mu B}\ln\frac{N - n}{n}$.
+            weight: 4
+          - text: >-
+              גזירת $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$ והסקת הסדר המלא $+0 \to +\infty = -\infty \to -0\,\mathrm{K}$.
+            weight: 3
+          - text: >-
+              הסבר מדוע נדרש ספקטרום אנרגיה חסום עבור $T < 0$ (ומדוע גזים ומתנדים אינם יכולים להגיע ל-$T < 0$).
+            weight: 3
+          - text: >-
+              בדיקת שלושת הגבולות ($n \to 0^+$, $n = N/2$, $n \to N^-$) ועקביות ממדית.
+            weight: 3
+
+  - id: Q-12-bagrut-4
+    type: bagrut
+    title: >-
+      המתנד ההרמוני הקוונטי, קפיאה וסאקור–טטרודה
+    prompt: >-
+      למתנד הרמוני קוונטי חד-ממדי יש רמות אנרגיה בדידות שוות-מרווח $E_n = \hbar\omega(n + \tfrac{1}{2})$ עבור $n = 0, 1, 2, \ldots$, עם היחס חסר הממדים $x = \hbar\omega/(\kB T)$. סיכום הטור ההנדסי נותן $z(\beta) = e^{-x/2}/(1 - e^{-x})$, $U = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$ ו-$C = \kB[x/(2\sinh(x/2))]^2$.
+    parts:
+      - label: א
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-8]
+        prompt: >-
+          עבור חנקן מולקולרי $\mathrm{N_2}$, מרווח התנודה הוא $\hbar\omega/\kB = 3353\,\mathrm{K}$. חשבו את קיבול החום התנודתי חסר הממדים $C/\kB$ של $\mathrm{N_2}$ ב-$T = 1000\,\mathrm{K}$.
+        answer: 0.422
+        unit: '1'
+        tolerance: 0.02
+        correctFeedback: >-
+          ב-$T = 1000\,\mathrm{K}$, מתקיים $x = 3353/1000 = 3.353$ ו-$2\sinh(1.6765) = 5.1598$, ולכן $C/\kB = (3.353/5.1598)^2 = 0.422$: אפילו ב-$1000\,\mathrm{K}$, תנודת $\mathrm{N_2}$ התעוררה ל-$42\%$ בלבד מערכה הקלאסי $\kB$.
+        wrongFeedback: >-
+          חשבו את $x = 3353/1000 = 3.353$ והעריכו את $C/\kB = [x/(2\sinh(x/2))]^2$.
+        commonWrong:
+          - value: 1
+            feedback: >-
+              $C/\kB = 1$ היא חלוקת האנרגיה השווה הקלאסית, הדורשת $T \gg 3353\,\mathrm{K}$. ב-$1000\,\mathrm{K}$, קפיאה קוונטית עדיין מדכאת את $C/\kB$ ל-$0.422$.
+            misconception: MC-dulong-petit-always
+          - value: 0.393
+            feedback: >-
+              השתמשתם בקירוב האסימפטוטי $x^2 e^{-x} = 0.393$, המשמיט את הגורם $(1 - e^{-x})^{-2}$. ב-$x = 3.353$, הנוסחה המדויקת נותנת $0.422$.
+      - label: ב
+        type: numeric
+        points: 4
+        objectives: [OBJ-12.1-8]
+        prompt: >-
+          במוצק איינשטיין של מודול 01 עם קוונט $\varepsilon/\kB = 72.43\,\mathrm{K}$, כל מתנד מחזיק אנרגיה ממוצעת $u = 0.10\,\varepsilon$ מעל מצב היסוד שלו. הפכו את $u = \varepsilon/(e^{\varepsilon/(\kB T)} - 1)$ כדי למצוא את הטמפרטורה המדויקת $T$ בקלווין.
+        answer: 30.2
+        unit: K
+        tolerance: 0.02
+        correctFeedback: >-
+          $T = \varepsilon/[\kB\ln(1 + \varepsilon/u)] = 72.43/\ln(11) = 72.43/2.3979 = 30.2\,\mathrm{K}$ — בהתאמה זהה לשיפוע המיקרו-קנוני של מוצק איינשטיין במודול 01.
+        wrongFeedback: >-
+          פתרו את $u = \varepsilon/(e^{\varepsilon/(\kB T)} - 1)$ עבור $T = (\varepsilon/\kB)/\ln(1 + \varepsilon/u)$ עם $\varepsilon/\kB = 72.43\,\mathrm{K}$ ו-$\varepsilon/u = 10$.
+        commonWrong:
+          - value: 7.24
+            feedback: >-
+              הפעלתם את חלוקת האנרגיה השווה הקלאסית $u = \kB T$, שנותנת $T = 0.10 \times 72.43 = 7.24\,\mathrm{K}$. עמוק בתחום הקוונטי ($u \ll \varepsilon$), חלוקה שווה קלאסית מעריכה בחסר את $T$ ביותר מפי $4$.
+            misconception: MC-dulong-petit-always
+          - value: 72.4
+            feedback: >-
+              $72.4\,\mathrm{K}$ הוא $\varepsilon/\kB$, שבו $u = \varepsilon/(e - 1) = 0.582\,\varepsilon$, לא $0.10\,\varepsilon$.
+      - label: ג
+        type: mc
+        points: 4
+        objectives: [OBJ-12.1-8]
+        prompt: >-
+          מדוע חוק דולונג–פטי ($C_V = 3N\kB$ עבור מוצק בן $N$ אטומים, הממודל כ-$3N$ מתנדים הרמוניים בלתי תלויים) נכשל בטמפרטורות נמוכות?
+        choices:
+          - text: >-
+              משום ש-$C_V = 3N\kB$ הוא רק גבול הטמפרטורה הגבוהה ($\kB T \gg \hbar\omega$) של המתנד הקוונטי; כאשר $\kB T \ll \hbar\omega$, תנודות תרמיות כמעט אינן מספקות $\hbar\omega$, ולכן אופני התנודה עוברים קפיאה במצב היסוד ו-$C_V \to 0$ מעריכית.
+            correct: true
+            feedback: >-
+              נכון. בדידות רמות האנרגיה קובעת סף $\hbar\omega$: מתחת ל-$\kB T \sim \hbar\omega$, מתנדים אינם יכולים לקלוט תוספות אנרגיה קטנות ו-$C_V$ קורס ל-$0$.
+          - text: >-
+              חוק דולונג–פטי אינו נכשל למעשה לעולם; $C_V = 3N\kB$ מתקיים עד $T = 0\,\mathrm{K}$ עבור כל גביש הרמוני אידיאלי.
+            feedback: >-
+              אפילו לגביש הרמוני אידיאלי מתקיים $C_V = 3N\kB[x/(2\sinh(x/2))]^2 \to 0$ כאשר $T \to 0^+$. הערך הקבוע $3N\kB$ הוא תוצר קלאסי טהור המפר את החוק השלישי של התרמודינמיקה.
+            misconception: MC-dulong-petit-always
+          - text: >-
+              משום שבטמפרטורה נמוכה אנרגיית נקודת האפס $\tfrac{1}{2}\hbar\omega$ נעשית שלילית ומבטלת את האנרגיה התרמית.
+            feedback: >-
+              אנרגיית נקודת האפס $+\tfrac{1}{2}\hbar\omega$ היא חיובית ואינה תלויה ב-$T$, ולכן תרומתה ל-$C_V = \partial U/\partial T$ היא $0$ בכל טמפרטורה.
+          - text: >-
+              משום שגורם גיבס $1/N!$ מקטין את קיבול החום של גביש בטמפרטורה נמוכה.
+            feedback: >-
+              ראשית, אטומים המקובעים באתרי סריג גבישי ניתנים להבחנה (אין $1/N!$); שנית, $\ln N!$ אינו תלוי ב-$T$ וממילא אינו משפיע לעולם על $C_V$.
+      - label: ד
+        type: open
+        points: 13
+        objectives: [OBJ-12.1-2, OBJ-12.1-8]
+        prompt: >-
+          החל מ-$z(\beta) = \sum_{n=0}^{\infty} e^{-\beta\hbar\omega(n + 1/2)}$, סכמו את הטור ההנדסי לקבלת $z = e^{-x/2}/(1 - e^{-x})$, וגזרו את $U = -\partial(\ln z)/\partial\beta$ ואת $C = \kB\beta^2\,\partial^2(\ln z)/\partial\beta^2$. פתחו את $U$ עד סדר $O(x)$ בגבול הטמפרטורה הגבוהה ($x \ll 1$) כדי לשחזר את חלוקת האנרגיה השווה הקלאסית בתוספת התיקון הקוונטי המוביל $(\hbar\omega)^2/(12\kB T)$, קבלו את התנהגות הקפיאה בטמפרטורה נמוכה ($x \gg 1$) של $U$ ושל $C$, הסבירו מדוע אנרגיית נקודת האפס מזיזה את $U$ ואת $F$ אך מצטמצמת זהותית מתוך $C$ ו-$S$, ואמתו יחידות.
+        solution:
+          - kind: law
+            text: >-
+              טור הנדסי $\sum_{n=0}^{\infty} r^n = 1/(1 - r)$ עבור $|r| < 1$, וכן הזהויות הקנוניות $U = -\partial(\ln z)/\partial\beta$, $C = \kB\beta^2\,\partial^2(\ln z)/\partial\beta^2$, $F = -\kB T\ln z$ ו-$S = \kB(\ln z + \beta U)$.
+          - kind: manipulation
+            text: >-
+              הוצאת הגורם $e^{-x/2}$ (עם $x = \beta\hbar\omega > 0$) נותנת $z = e^{-x/2}\sum_{n=0}^{\infty} (e^{-x})^n = e^{-x/2}/(1 - e^{-x})$, ולכן $\ln z = -\tfrac{1}{2}\beta\hbar\omega - \ln(1 - e^{-\beta\hbar\omega})$. נגזרת ראשונה: $U = -\partial(\ln z)/\partial\beta = \tfrac{1}{2}\hbar\omega + \hbar\omega e^{-x}/(1 - e^{-x}) = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$. נגזרת שנייה: $\partial^2(\ln z)/\partial\beta^2 = -\partial U/\partial\beta = (\hbar\omega)^2 e^x/(e^x - 1)^2 = (\hbar\omega)^2/[2\sinh(x/2)]^2$, ומתקבל $C = \kB[x/(2\sinh(x/2))]^2$. איבר נקודת האפס $-\tfrac{1}{2}\beta\hbar\omega$ ב-$\ln z$ הוא ליניארי ב-$\beta$, ולכן הוא מוסיף $+\tfrac{1}{2}\hbar\omega$ אל $U$ ואל $F = -\kB T\ln z$, נעלם מהנגזרת השנייה $C$, ומתבטל ב-$S/\kB = \ln z + \beta U$ (מה שנותן $S = \kB[x/(e^x - 1) - \ln(1 - e^{-x})]$).
+          - kind: formula
+            text: >-
+              $z = \frac{e^{-x/2}}{1 - e^{-x}} \qquad U = \hbar\omega\left(\frac{1}{2} + \frac{1}{e^x - 1}\right) \qquad C = \kB\left(\frac{x}{2\sinh(x/2)}\right)^{\!2}$
+          - kind: substitution
+            text: >-
+              פיתוח ל-$T$ גבוהה ($x \ll 1$): בעזרת $x/(e^x - 1) = 1 - \tfrac{1}{2}x + \tfrac{1}{12}x^2 + O(x^4)$ מוצאים $\tfrac{1}{2} + 1/(e^x - 1) = 1/x + x/12 + O(x^3)$ — האיבר $-\tfrac{1}{2}$ מבטל את $+\tfrac{1}{2}$ של נקודת האפס! כפל ב-$\hbar\omega$ נותן $U = \kB T + (\hbar\omega)^2/(12\kB T) + O(x^3\hbar\omega)$, וגזירה נותנת $C = \kB[1 - x^2/12 + O(x^4)]$. ב-$x = 1$, קירוב זה לטמפרטורה גבוהה כבר מנבא $U/(\hbar\omega) \approx 1 + 1/12 = 1.083$ לעומת הערך המדויק $1.082$, ו-$C/\kB \approx 11/12 = 0.917$ לעומת הערך המדויק $0.921$.
+          - kind: limit
+            text: >-
+              גבול $T$ גבוהה ($x \to 0$): $U \to \kB T$ (חלוקת האנרגיה השווה: $\tfrac{1}{2}\kB T$ קינטית ועוד $\tfrac{1}{2}\kB T$ פוטנציאלית) ו-$C \to \kB$ (הנותן $3N\kB$, חוק דולונג–פטי, עבור $3N$ אופני גביש). גבול $T$ נמוכה ($x \gg 1$): $e^x - 1 \approx e^x$, ולכן $U \approx \tfrac{1}{2}\hbar\omega + \hbar\omega e^{-x} \to \tfrac{1}{2}\hbar\omega$ (אנרגיית נקודת האפס בלבד) ו-$C \approx \kB x^2 e^{-x} \to 0$ מעריכית (קפיאה).
+          - kind: units
+            text: >-
+              $[\hbar\omega] = (\mathrm{J\cdot s})\cdot\mathrm{s}^{-1} = \mathrm{J}$, ולכן $x = \hbar\omega/(\kB T)$ ו-$z$ חסרי ממדים; $[U] = [(\hbar\omega)^2/(\kB T)] = \mathrm{J}^2/\mathrm{J} = \mathrm{J}$, ו-$[C] = [\kB] = \mathrm{J/K}$.
+          - kind: result
+            text: >-
+              $z = e^{-x/2}/(1 - e^{-x})$ נותנת $U = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$ ו-$C = \kB[x/(2\sinh(x/2))]^2$, ומאחדת בצורה חלקה בין חלוקת האנרגיה השווה הקלאסית $U = \kB T + (\hbar\omega)^2/(12\kB T)$ ($x \ll 1$) לבין קפיאה מעריכית $C \approx \kB x^2 e^{-x}$ ($x \gg 1$), בעוד אנרגיית נקודת האפס מתבטלת הן מ-$C$ והן מ-$S$.
+        rubric:
+          - text: >-
+              סיכום הטור ההנדסי עבור $z$ וגזירת נוסחאות מדויקות עבור $U$ ועבור $C$ מתוך $\ln z$.
+            weight: 4
+          - text: >-
+              ביצוע הפיתוח לטמפרטורה גבוהה לקבלת $U = \kB T + (\hbar\omega)^2/(12\kB T)$ (תוך הצגת הביטול של $\pm\tfrac{1}{2}$) והקפיאה בטמפרטורה נמוכה $C \approx \kB x^2 e^{-x}$.
+            weight: 4
+          - text: >-
+              הסבר ברור מדוע אנרגיית נקודת האפס מזיזה את $U$ ואת $F$ אך מתבטלת מתוך $C$ ו-$S$.
+            weight: 3
+          - text: >-
+              בדיקה נקייה של שני גבולות הטמפרטורה ושל עקביות ממדית.
+            weight: 2

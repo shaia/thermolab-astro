@@ -1,0 +1,529 @@
+# Lesson 12.1 workbook: partition functions, free energy, fluctuations, numerical differentiation,
+# paramagnetism, negative temperatures, the quantum harmonic oscillator, and Sackur-Tetrode.
+# Every numerical value is verified against src/physics/partition.ts
+# (K_B = 1.380649e-23 J/K, PLANCK_H = 6.62607015e-34 J s, MU_B = 9.2740100783e-24 J/T,
+# EPSILON_REF = 1e-21 J, ARGON_MASS = 39.948 u, EPS = 2^-52).
+# Challenges: MIT 8.044 Statistical Physics I (Spring 2013) Exam 2 Problem 2 and
+# Problem Set 8 Problem 3, downloaded and read on 2026-12-05.
+lang: en
+lesson: '12.1'
+practice:
+  - id: W-12.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-1, OBJ-12.1-2]
+    prompt: >-
+      Why the normalization $Z(\beta)$ knows everything. A canonical system with discrete microstates $s$ of energy $E_s$ has Boltzmann probabilities $P_s = e^{-\beta E_s}/Z(\beta)$, where $\beta = 1/(\kB T)$ and $Z(\beta) = \sum_s e^{-\beta E_s}$.
+      (a) Differentiating $\ln Z(\beta)$ directly with respect to $\beta$, prove that $U = \langle E \rangle = -\partial\ln Z/\partial\beta$ and that the energy variance obeys $\sigma_E^2 = \langle E^2 \rangle - \langle E \rangle^2 = \partial^2\ln Z/\partial\beta^2$.
+      (b) Using the chain rule between $\beta$ and $T$, prove that $\sigma_E^2 = \kB T^2 C_V$, where $C_V = (\partial U/\partial T)_V$, and state what this identity guarantees about the sign of $C_V$ in the canonical ensemble.
+      (c) Measure energy from the ground state ($E_0 = 0$) and evaluate the Boltzmann weight $e^{-\beta E_s}$ for levels at $E_s = 5\kB T$ and $E_s = 10\kB T$. Which energy levels actually matter in the partition sum?
+      (d) A classmate remarks: "Since $Z = \sum_s e^{-\beta E_s}$ just normalizes the probabilities so they sum to $1$, it is merely a normalization constant with no physical content." Refute this claim precisely.
+    answer: >-
+      (a) $-\partial\ln Z/\partial\beta = Z^{-1}\sum_s E_s e^{-\beta E_s} = \langle E \rangle = U$, and $\partial^2\ln Z/\partial\beta^2 = -\partial U/\partial\beta = \langle E^2 \rangle - \langle E \rangle^2 = \sigma_E^2$. (b) Since $\mathrm{d}\beta/\mathrm{d}T = -1/(\kB T^2)$, $\sigma_E^2 = -\partial U/\partial\beta = \kB T^2(\partial U/\partial T)_V = \kB T^2 C_V \ge 0$, guaranteeing $C_V \ge 0$. (c) $e^{-5} = 0.0067$ and $e^{-10} = 4.5 \times 10^{-5}$; only levels within a few $\kB T$ of the ground state contribute appreciably. (d) $Z$ is a constant only at a single fixed $\beta$; as a function $Z(\beta, V, B)$, its $\beta$-derivatives generate every cumulant of the energy distribution and its parameter derivatives generate generalized forces and the entire thermodynamics of the system.
+    solution:
+      - kind: law
+        text: >-
+          Canonical distribution $P_s = e^{-\beta E_s}/Z(\beta)$ with partition function $Z(\beta) = \sum_s e^{-\beta E_s}$ and $\beta = 1/(\kB T)$; expectation values satisfy $\langle f(E) \rangle = \sum_s P_s f(E_s)$ and $\sum_s P_s = 1$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiate $Z(\beta)$ once with respect to $\beta$ at fixed energy levels: $\partial Z/\partial\beta = -\sum_s E_s e^{-\beta E_s}$. Dividing by $-Z$ gives $-\partial\ln Z/\partial\beta = -(1/Z)(\partial Z/\partial\beta) = \sum_s (e^{-\beta E_s}/Z) E_s = \sum_s P_s E_s = \langle E \rangle = U$. Differentiating a second time using the quotient rule on $U = Z^{-1}\sum_s E_s e^{-\beta E_s}$ gives $\partial^2\ln Z/\partial\beta^2 = -\partial U/\partial\beta = -Z^{-1}\sum_s (-E_s^2 e^{-\beta E_s}) + Z^{-2}(\partial Z/\partial\beta)\sum_s E_s e^{-\beta E_s} = \langle E^2 \rangle - \langle E \rangle^2 = \sigma_E^2$.
+      - kind: manipulation
+        text: >-
+          (b) Because $\beta = (\kB T)^{-1}$, we have $\mathrm{d}\beta/\mathrm{d}T = -1/(\kB T^2)$, so $\mathrm{d}T/\mathrm{d}\beta = -\kB T^2$. Applying the chain rule at fixed levels (fixed $V$ or $B$) gives $\sigma_E^2 = -\partial U/\partial\beta = -(\partial U/\partial T)_V(\mathrm{d}T/\mathrm{d}\beta) = \kB T^2 C_V$. Because a variance $\sigma_E^2 = \langle (E - U)^2 \rangle$ is a sum of non-negative terms, $C_V = \sigma_E^2/(\kB T^2) \ge 0$ always holds in the canonical ensemble, with $C_V = 0$ only if a single energy value is populated.
+      - kind: formula
+        text: >-
+          $U = -\dfrac{\partial\ln Z}{\partial\beta} \qquad \sigma_E^2 = \dfrac{\partial^2\ln Z}{\partial\beta^2} = \kB T^2 C_V \ge 0$
+      - kind: substitution
+        text: >-
+          (c) Measuring energy from $E_0 = 0$ (weight $e^0 = 1$): at $E_s = 5\kB T$, the Boltzmann factor is $e^{-5} = 0.00674 \approx 0.0067$ (below $0.7\%$ of the ground-state weight); at $E_s = 10\kB T$, it drops to $e^{-10} = 4.54 \times 10^{-5} \approx 4.5 \times 10^{-5}$. Levels well above a few $\kB T$ are exponentially suppressed and contribute negligibly to $Z$, $U$, and $C_V$ unless their degeneracy grows rapidly enough to compensate.
+      - kind: reasoning
+        text: >-
+          (d) The classmate confuses a single number $Z(\beta_0)$ with the function $Z(\beta, V, B)$. At one frozen temperature $\beta_0$, $Z(\beta_0)$ indeed serves as the normalization denominator (though even then $-\kB T_0\ln Z(\beta_0) = F$ is the free energy). Varying $\beta$ probes how rapidly the normalization must adjust as the thermal window $\kB T$ widens: $-\partial\ln Z/\partial\beta$ extracts the mean energy, $\partial^2\ln Z/\partial\beta^2$ extracts the variance, and higher derivatives generate all higher cumulants of $E$. Likewise, derivatives with respect to external parameters such as $V$ or $B$ yield pressure and magnetization. Thus the single function $Z(\beta, V, B)$ encodes all equilibrium thermodynamics.
+      - kind: limit
+        text: >-
+          As $T \to 0$ ($\beta \to \infty$), every level with $E_s > E_0$ has $e^{-\beta(E_s - E_0)} \to 0$, so only the ground state survives, $\sigma_E^2 \to 0$, and $C_V \to 0$. At high temperature ($\beta \to 0$) for a finite spectrum of $M$ states, $e^{-\beta E_s} \to 1$, so $Z \to M$ (the effective count of accessible states).
+      - kind: result
+        text: >-
+          (a) $U = -\partial\ln Z/\partial\beta$ and $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2$. (b) $\sigma_E^2 = \kB T^2 C_V$, which guarantees $C_V \ge 0$. (c) $e^{-5} = 0.0067$ and $e^{-10} = 4.5 \times 10^{-5}$, so only levels within a few $\kB T$ of the ground state matter. (d) $Z$ is not a mere constant: as a function of $\beta$ and external parameters, $\ln Z$ is the generating function of all energy cumulants and thermodynamic potentials.
+
+  - id: W-12.1-02
+    level: basic
+    objectives: [OBJ-12.1-1, OBJ-12.1-2, OBJ-12.1-4]
+    prompt: >-
+      Everything from one sum for a two-level system. A single two-level system has non-degenerate energy levels $E_0 = 0$ and $E_1 = \Delta > 0$ in thermal contact with a bath at temperature $T$. Define the dimensionless ratio $x = \Delta/(\kB T) = \beta\Delta$.
+      (a) Write the partition function $z(x)$ and $\ln z(x)$, and derive closed-form expressions in terms of $x$ and $\kB T$ (or $\kB$) for the mean energy $U$, Helmholtz free energy $F$, entropy $S$, and heat capacity $C$.
+      (b) Evaluate $\ln z$, $U/(\kB T)$, $F/(\kB T)$, $S/\kB$, and $C/\kB$ to four decimal places at $\Delta = 2\kB T$ ($x = 2$).
+      (c) Verify numerically at $x = 2$ that $U - TS = F$.
+      (d) Compute the occupation probabilities $p_0$ and $p_1$ at $x = 2$ and verify numerically that the Gibbs entropy $S_{\mathrm{Gibbs}} = -\kB(p_0\ln p_0 + p_1\ln p_1)$ agrees identically with $S$ from $\ln z$.
+    answer: >-
+      (a) $z = 1 + e^{-x}$, $\ln z = \ln(1 + e^{-x})$, $U = \Delta/(e^x + 1)$, $F = -\kB T\ln(1 + e^{-x})$, $S = \kB[\ln(1 + e^{-x}) + x/(e^x + 1)]$, $C = \kB[x/(2\cosh(x/2))]^2$. (b) At $x = 2$: $\ln z = 0.1269$, $U/(\kB T) = 0.2384$, $F/(\kB T) = -0.1269$, $S/\kB = 0.3653$, $C/\kB = 0.4200$. (c) $(U - TS)/(\kB T) = 0.2384 - 0.3653 = -0.1269 = F/(\kB T)$. (d) $p_0 = 0.8808$, $p_1 = 0.1192$; $S_{\mathrm{Gibbs}}/\kB = 0.1118 + 0.2535 = 0.3653 = S/\kB$.
+    solution:
+      - kind: given
+        text: >-
+          Two non-degenerate levels $E_0 = 0$ and $E_1 = \Delta > 0$; $x = \beta\Delta = \Delta/(\kB T)$; numerical evaluation at $x = 2$ ($\Delta = 2\kB T$).
+      - kind: law
+        text: >-
+          Partition function $z = \sum_s e^{-\beta E_s}$; $U = -\partial\ln z/\partial\beta$; $F = -\kB T\ln z$; $S = (U - F)/T = \kB(\ln z + \beta U)$; $C = \sigma_E^2/(\kB T^2) = \kB\beta^2(\partial^2\ln z/\partial\beta^2)$; Gibbs entropy $S_{\mathrm{Gibbs}} = -\kB\sum_s p_s\ln p_s$.
+      - kind: manipulation
+        text: >-
+          (a) Summing over the two states gives $z = 1 + e^{-\beta\Delta} = 1 + e^{-x}$ and $\ln z = \ln(1 + e^{-x})$. Differentiating with respect to $\beta$: $U = -\partial\ln z/\partial\beta = \Delta e^{-x}/(1 + e^{-x}) = \Delta/(e^x + 1)$. Immediately $F = -\kB T\ln(1 + e^{-x})$ and $S = \kB(\ln z + \beta U) = \kB[\ln(1 + e^{-x}) + x/(e^x + 1)]$. Differentiating $U$ with respect to $\beta$ gives $\sigma_E^2 = -\partial U/\partial\beta = \Delta^2 e^x/(e^x + 1)^2 = \Delta^2/[4\cosh^2(x/2)]$, so $C = \sigma_E^2/(\kB T^2) = \kB[x/(2\cosh(x/2))]^2$.
+      - kind: formula
+        text: >-
+          $\ln z = \ln(1 + e^{-x}) \qquad U = \dfrac{\Delta}{e^x + 1} \qquad F = -\kB T\ln(1 + e^{-x}) \qquad S = \kB\!\left[\ln(1 + e^{-x}) + \dfrac{x}{e^x + 1}\right] \qquad C = \kB\!\left(\dfrac{x}{2\cosh(x/2)}\right)^2$
+      - kind: limit
+        text: >-
+          As $x \to \infty$ ($T \to 0$): $z \to 1$, $\ln z \to 0$, $U \to 0$, $F \to 0$, $S \to 0$, and $C \approx \kB x^2 e^{-x} \to 0$ (ground-state freeze-out). As $x \to 0$ ($\kB T \gg \Delta$): $z \to 2$, $U \to \Delta/2$, $S \to \kB\ln 2$, $F \to -\kB T\ln 2$, and $C \approx \tfrac{1}{4}\kB x^2 \to 0$ (both levels equally populated).
+      - kind: units
+        text: >-
+          $x = \Delta/(\kB T)$ and $\ln z$ are dimensionless; $[U] = [F] = [\Delta] = [\kB T] = \mathrm{J}$; $[S] = [C] = [\kB] = \mathrm{J/K}$.
+      - kind: substitution
+        text: >-
+          (b) At $x = 2$: $e^{-2} = 0.135335$ and $e^2 = 7.389056$. Thus $z = 1.135335$, $\ln z = \ln(1.135335) = 0.126928 \approx 0.1269$, and $F/(\kB T) = -\ln z = -0.1269$. Next, $U/(\kB T) = x/(e^x + 1) = 2/8.389056 = 0.238406 \approx 0.2384$. Then $S/\kB = \ln z + U/(\kB T) = 0.126928 + 0.238406 = 0.365334 \approx 0.3653$. For heat capacity, $2\cosh(1) = e + e^{-1} = 3.086161$, so $C/\kB = (2/3.086161)^2 = (0.648054)^2 = 0.419974 \approx 0.4200$.
+          (c) Checking the Legendre identity: $(U - TS)/(\kB T) = 0.2384 - 0.3653 = -0.1269 = F/(\kB T)$ (to full precision: $0.238406 - 0.365334 = -0.126928$).
+          (d) The Boltzmann probabilities are $p_0 = 1/z = 1/1.135335 = 0.880797 \approx 0.8808$ and $p_1 = e^{-2}/z = 0.119203 \approx 0.1192$. Evaluating Gibbs entropy: $-p_0\ln p_0 = -0.880797(-0.126928) = 0.111798$ and $-p_1\ln p_1 = -0.119203(-2.126928) = 0.253536$, summing to $S_{\mathrm{Gibbs}}/\kB = 0.111798 + 0.253536 = 0.365334 \approx 0.3653 = S/\kB$.
+      - kind: result
+        text: >-
+          (a) Exact expressions in $x = \Delta/(\kB T)$ derived above. (b) At $x = 2$: $\ln z = 0.1269$, $U = 0.2384\,\kB T$, $F = -0.1269\,\kB T$, $S = 0.3653\,\kB$, $C = 0.4200\,\kB$. (c) $U - TS = (0.2384 - 0.3653)\,\kB T = -0.1269\,\kB T = F$. (d) $p_0 = 0.8808$, $p_1 = 0.1192$, giving $S_{\mathrm{Gibbs}} = 0.3653\,\kB = S$.
+
+  - id: W-12.1-03
+    level: basic
+    objectives: [OBJ-12.1-2, OBJ-12.1-6]
+    prompt: >-
+      Ideal spin-$1/2$ paramagnet: from Curie's law to saturation. Consider $N$ non-interacting, distinguishable magnetic moments of magnitude $\mu = \mu_{\mathrm{B}} = 9.2740 \times 10^{-24}\,\mathrm{J/T}$ fixed at crystal sites in a magnetic field $B$, with single-spin energy levels $-\mu B$ (aligned) and $+\mu B$ (anti-aligned). Let $x = \mu B/(\kB T)$.
+      (a) Derive the $N$-spin partition function $Z_N = (2\cosh x)^N$, the internal energy $U$, and the magnetization $M = N\mu\tanh x$.
+      (b) Extract the high-temperature Curie limit ($x \ll 1$) and the low-temperature saturation limit ($x \gg 1$).
+      (c) For $B = 1.00\,\mathrm{T}$, compute $x$, the exact fractional magnetization $M/(N\mu) = \tanh x$, and the Curie-law prediction $M_{\mathrm{Curie}}/(N\mu) = x$ at $T = 300\,\mathrm{K}$, $150\,\mathrm{K}$, $10\,\mathrm{K}$, $1.0\,\mathrm{K}$, and $0.30\,\mathrm{K}$. Comment on where Curie's law breaks down.
+      (d) At $B = 1.00\,\mathrm{T}$, find the temperature $T$ at which the paramagnet reaches $90\%$ of saturation ($M/(N\mu) = 0.90$).
+    answer: >-
+      (a) $Z_N = (2\cosh x)^N$, $U = -N\mu B\tanh x$, $M = N\mu\tanh x$. (b) Curie limit ($x \ll 1$): $M \approx N\mu^2 B/(\kB T)$; saturation ($x \gg 1$): $M \to N\mu$. (c) At $B = 1.00\,\mathrm{T}$ ($\mu_{\mathrm{B}}B/\kB = 0.6717\,\mathrm{K}$): $T = 300\,\mathrm{K}$: $0.00224$ vs $0.00224$; $150\,\mathrm{K}$: $0.00448$ vs $0.00448$; $10\,\mathrm{K}$: $0.0671$ vs $0.0672$; $1.0\,\mathrm{K}$: $0.586$ vs $0.672$; $0.30\,\mathrm{K}$: $0.978$ vs $2.239$ (unphysical $> 1$). (d) $T = 0.456\,\mathrm{K}$.
+    solution:
+      - kind: given
+        text: >-
+          $N$ independent distinguishable spin-$1/2$ moments with $\mu = \mu_{\mathrm{B}} = 9.2740 \times 10^{-24}\,\mathrm{J/T}$, $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$, $B = 1.00\,\mathrm{T}$, levels $\mp\mu B$, $x = \beta\mu B = \mu B/(\kB T)$.
+      - kind: law
+        text: >-
+          Independent distinguishable subsystems factorize: $Z_N = z^N$. Thermodynamic relations $U = -\partial\ln Z_N/\partial\beta$, $U = -MB$ (equivalently $M = \kB T(\partial\ln Z_N/\partial B)_T$).
+      - kind: manipulation
+        text: >-
+          (a) For one spin, $z = e^{+\beta\mu B} + e^{-\beta\mu B} = 2\cosh(\beta\mu B) = 2\cosh x$. Because the $N$ spins are fixed at distinct lattice sites and non-interacting, $Z_N = z^N = (2\cosh x)^N$ and $\ln Z_N = N\ln(2\cosh x)$. Differentiating with respect to $\beta$: $U = -\partial\ln Z_N/\partial\beta = -N\mu B\tanh x$. Since $U = -MB$, we obtain $M = -U/B = N\mu\tanh x$ (which agrees with $\kB T(\partial\ln Z_N/\partial B)_T = N\kB T(\tanh x)(\mu/(\kB T)) = N\mu\tanh x$).
+      - kind: formula
+        text: >-
+          $Z_N = (2\cosh x)^N \qquad U = -N\mu B\tanh x \qquad M = N\mu\tanh x \qquad x = \dfrac{\mu B}{\kB T}$
+      - kind: limit
+        text: >-
+          (b) High temperature ($x \ll 1$, i.e. $\kB T \gg \mu B$): $\tanh x = x - \tfrac{1}{3}x^3 + O(x^5) \approx x$, giving Curie's law $M_{\mathrm{Curie}} = N\mu x = N\mu^2 B/(\kB T) \propto B/T$ (linear in $B/T$, with fractional error $\approx \tfrac{1}{3}x^2$). Low temperature ($x \gg 1$, i.e. $\kB T \ll \mu B$): $\tanh x = (1 - e^{-2x})/(1 + e^{-2x}) \approx 1 - 2e^{-2x} \to 1$, so $M \to N\mu$ (complete alignment; no spin can align more than $100\%$).
+      - kind: units
+        text: >-
+          $[\mu B/\kB] = (\mathrm{J/T})\cdot\mathrm{T}/(\mathrm{J/K}) = \mathrm{K}$, so $x$ is dimensionless; $[M] = [N\mu] = \mathrm{J/T} = \mathrm{A\cdot m^2}$; $[U] = [MB] = \mathrm{J}$.
+      - kind: substitution
+        text: >-
+          (c) The magnetic temperature scale at $B = 1.00\,\mathrm{T}$ is $\mu_{\mathrm{B}} B/\kB = (9.2740 \times 10^{-24})/(1.380649 \times 10^{-23}) = 0.67171\,\mathrm{K}$, so $x = 0.67171\,\mathrm{K}/T$.
+          At $T = 300\,\mathrm{K}$: $x = 2.239 \times 10^{-3}$, $\tanh x = 2.239 \times 10^{-3}$ (Curie agrees to $< 0.0002\%$).
+          At $T = 150\,\mathrm{K}$: $x = 4.478 \times 10^{-3}$, $\tanh x = 4.478 \times 10^{-3}$ (Curie agrees to $< 0.001\%$).
+          At $T = 10\,\mathrm{K}$: $x = 0.06717$, $\tanh x = 0.06707 \approx 0.0671$ (Curie $0.0672$ overshoots by $0.15\%$).
+          At $T = 1.0\,\mathrm{K}$: $x = 0.6717$, $\tanh x = 0.5861 \approx 0.586$ (Curie $0.672$ overshoots by $15\%$).
+          At $T = 0.30\,\mathrm{K}$: $x = 2.239$, $\tanh x = 0.9775 \approx 0.978$, while Curie predicts $2.239 > 1$, violating the physical bound $|M| \le N\mu$. Curie's law is accurate only when $\kB T \gg \mu B$ ($T \gg 0.67\,\mathrm{K}$ at $1\,\mathrm{T}$).
+          (d) Setting $\tanh x = 0.90$ gives $(e^{2x} - 1)/(e^{2x} + 1) = 0.90$, so $e^{2x} = 1.90/0.10 = 19$ and $x = \tfrac{1}{2}\ln 19 = 1.4722$. Hence $T = 0.67171\,\mathrm{K} / 1.4722 = 0.4563\,\mathrm{K} \approx 0.456\,\mathrm{K}$.
+      - kind: result
+        text: >-
+          (a) $Z_N = (2\cosh x)^N$, $U = -N\mu B\tanh x$, $M = N\mu\tanh x$. (b) $M \approx N\mu^2 B/(\kB T)$ for $x \ll 1$ and $M \to N\mu$ for $x \gg 1$. (c) $M/(N\mu)$ vs Curie at $300, 150, 10, 1.0, 0.30\,\mathrm{K}$: $(0.00224, 0.00224)$, $(0.00448, 0.00448)$, $(0.0671, 0.0672)$, $(0.586, 0.672)$, $(0.978, 2.239)$; Curie fails once $\kB T \lesssim \mu B$. (d) $90\%$ saturation at $1.00\,\mathrm{T}$ requires $T = 0.456\,\mathrm{K}$.
+
+  - id: W-12.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-4]
+    prompt: >-
+      Theorem, not definition: proving $F = -\kB T\ln Z$ and testing energy-zero shifts. Both the thermodynamic Helmholtz free energy $F \equiv U - TS$ and the canonical partition function $Z(\beta) \equiv \sum_s e^{-\beta E_s}$ are already independently defined. Define the candidate function $F_Z \equiv -\kB T\ln Z$ and its temperature derivative $S_Z \equiv -(\partial F_Z/\partial T)_V$.
+      (a) Express $S_Z$ in terms of $\ln Z$, $U$, and $T$, and prove Check 1 (Clausius): at fixed energy levels (no work done, $\dbar Q = \mathrm{d}U$), $\mathrm{d}S_Z = \dbar Q/T$ identically.
+      (b) Prove Check 2 (Gibbs entropy and $T \to 0$ limit): substitute $P_s = e^{-\beta E_s}/Z$ into $S_{\mathrm{Gibbs}} = -\kB\sum_s P_s\ln P_s$ to show $S_Z = S_{\mathrm{Gibbs}}$ identically (fixing the integration constant), and evaluate the limit of $S_Z$ as $T \to 0$ for a ground state of degeneracy $g_0$. Why does this classify $F = -\kB T\ln Z$ as a bridge theorem rather than a definition?
+      (c) Suppose every energy level is shifted upward by the same constant $E_0$: $E_s' = E_s + E_0$. Determine the exact transformation of $Z$, $\ln Z$, $P_s$, $U$, $F$, $S$, and $C_V$, and explain physically why each quantity either shifts or remains invariant.
+    answer: >-
+      (a) $S_Z = \kB\ln Z + U/T$, so $U - TS_Z = F_Z$; differentiating at fixed levels cancels $\pm\kB U\,\mathrm{d}\beta$ and yields $\mathrm{d}S_Z = \mathrm{d}U/T = \dbar Q/T$. (b) $-\kB\sum_s P_s(-\beta E_s - \ln Z) = U/T + \kB\ln Z = S_Z$, which approaches $\kB\ln g_0$ as $T \to 0$; because $F$ and $Z$ have independent definitions, $F = -\kB T\ln Z$ is a proved theorem linking statistical mechanics to thermodynamics. (c) $Z' = e^{-\beta E_0}Z$, $\ln Z' = \ln Z - \beta E_0$, $U' = U + E_0$, $F' = F + E_0$, while $P_s' = P_s$, $S' = S$, and $C_V' = C_V$ are strictly invariant.
+    solution:
+      - kind: law
+        text: >-
+          Thermodynamic Helmholtz free energy $F = U - TS$ with $S = -(\partial F/\partial T)_V$ and Clausius relation $\mathrm{d}S = \dbar Q/T$ at fixed external parameters; canonical partition function $Z = \sum_s e^{-\beta E_s}$ with $P_s = e^{-\beta E_s}/Z$, $U = -\partial\ln Z/\partial\beta$, and Gibbs entropy $S_{\mathrm{Gibbs}} = -\kB\sum_s P_s\ln P_s$.
+      - kind: manipulation
+        text: >-
+          (a) Differentiating $F_Z = -\kB T\ln Z$ at fixed energy levels (fixed $V$) gives $S_Z = -(\partial F_Z/\partial T)_V = \kB\ln Z + \kB T(\partial\ln Z/\partial T)_V$. Using $\partial/\partial T = -(\kB T^2)^{-1}\partial/\partial\beta$, the second term is $-(1/T)(\partial\ln Z/\partial\beta) = U/T$. Hence $S_Z = \kB\ln Z + U/T$, which rearranges immediately to $U - TS_Z = -\kB T\ln Z = F_Z$. Now take the differential of $S_Z$ at fixed energy levels (where $\mathrm{d}U = \dbar Q$): $\mathrm{d}S_Z = \kB(\partial\ln Z/\partial\beta)\,\mathrm{d}\beta + \mathrm{d}U/T + U\,\mathrm{d}(1/T) = -\kB U\,\mathrm{d}\beta + \mathrm{d}U/T + \kB U\,\mathrm{d}\beta = \mathrm{d}U/T = \dbar Q/T$.
+      - kind: manipulation
+        text: >-
+          (b) Because Check 1 uses differentials, it determines $S_Z$ only up to a temperature-independent constant. To fix that constant, evaluate the microscopic Gibbs entropy on the canonical weights $P_s = e^{-\beta E_s}/Z$: $\ln P_s = -\beta E_s - \ln Z$, so $S_{\mathrm{Gibbs}} = -\kB\sum_s P_s(-\beta E_s - \ln Z) = \kB\beta\sum_s P_s E_s + \kB\ln Z\sum_s P_s = U/T + \kB\ln Z = S_Z$ identically! As $T \to 0$ ($\beta \to \infty$), if the lowest energy $E_0$ has degeneracy $g_0$, then $Z = g_0 e^{-\beta E_0}[1 + O(e^{-\beta\Delta})]$, so $\ln Z \to \ln g_0 - \beta E_0$ and $U \to E_0$; the $\mp\beta E_0$ terms cancel and $S_Z \to \kB\ln g_0$ (vanishing for a non-degenerate ground state $g_0 = 1$).
+      - kind: reasoning
+        text: >-
+          Because $F \equiv U - TS$ is defined inside thermodynamics and $Z \equiv \sum_s e^{-\beta E_s}$ is defined inside probability theory, you cannot simply declare $F = -\kB T\ln Z$ by fiat. Verifying both the Clausius differential relation and the exact match to $S_{\mathrm{Gibbs}}$ (with the right $T \to 0$ constant $\kB\ln g_0$) proves that $-\kB T\ln Z$ equals the thermodynamic Helmholtz free energy — a bridge theorem connecting the two frameworks.
+      - kind: manipulation
+        text: >-
+          (c) Shifting every level by $+E_0$ gives $Z' = \sum_s e^{-\beta(E_s + E_0)} = e^{-\beta E_0}Z$, so $\ln Z' = \ln Z - \beta E_0$. Then $P_s' = e^{-\beta(E_s + E_0)}/(e^{-\beta E_0}Z) = P_s$. Differentiating $\ln Z'$: $U' = -\partial(\ln Z - \beta E_0)/\partial\beta = U + E_0$, and $F' = -\kB T(\ln Z - \beta E_0) = F + E_0$. For entropy, $S' = \kB(\ln Z - \beta E_0) + (U + E_0)/T = S$ (the shift cancels!). For heat capacity, $C_V' = (\partial(U + E_0)/\partial T)_V = C_V$. Physically, choosing the zero of energy is an arbitrary reference convention: absolute energies $U$ and $F$ must shift together by $+E_0$, whereas probabilities, entropy, and heat capacity are physical observables independent of that reference.
+      - kind: formula
+        text: >-
+          $S_Z = \kB\ln Z + \dfrac{U}{T} = -\kB\sum_s P_s\ln P_s \qquad \mathrm{d}S_Z = \dfrac{\dbar Q}{T} \qquad (Z', U', F', S', C_V') = (e^{-\beta E_0}Z,\; U + E_0,\; F + E_0,\; S,\; C_V)$
+      - kind: limit
+        text: >-
+          Even if $E_0 \ne 0$ (such as the harmonic oscillator's zero-point energy $\tfrac{1}{2}\hbar\omega$), $S_Z = \kB(\ln g_0 - \beta E_0) + \beta\kB E_0 \to \kB\ln g_0$ as $T \to 0$: the zero-point energy shifts $U$ and $F$ equally and drops out of $S$ and $C_V$ completely.
+      - kind: result
+        text: >-
+          (a) $S_Z = \kB\ln Z + U/T$ satisfies $U - TS_Z = F_Z$ and $\mathrm{d}S_Z = \dbar Q/T$ at fixed levels. (b) $S_Z = S_{\mathrm{Gibbs}}$ identically, reducing to $\kB\ln g_0$ as $T \to 0$; thus $F = -\kB T\ln Z$ is a proved theorem, not a definition. (c) Shifting all levels by $+E_0$ multiplies $Z$ by $e^{-\beta E_0}$ and adds $E_0$ to $U$ and $F$, while leaving $P_s$, $S$, and $C_V$ strictly invariant.
+
+  - id: W-12.1-05
+    level: mid
+    objectives: [OBJ-12.1-5]
+    prompt: >-
+      Controlled numerical differentiation of $\ln Z$ and the truncation–roundoff trade-off. Suppose you have a numerical routine that evaluates $f(\beta) = \ln Z(\beta)$ in IEEE 754 float64 arithmetic (machine epsilon $\epsilon = 2^{-52} \approx 2.22 \times 10^{-16}$) and you want to reconstruct $U = -f'(\beta)$ and $C = \kB\beta^2 f''(\beta)$ without symbolic derivatives.
+      (a) Using Taylor expansions of $f(\beta \pm h)$, derive the central first-difference approximation to $U$ and the central second-difference approximation to $\sigma_E^2 = f''(\beta)$, and prove that both have leading truncation error $O(h^2)$.
+      (b) Model the total numerical error as $E(h) = A h^2 + B\epsilon/h^k$, where $k = 1$ for $U$ and $k = 2$ for $C$. Minimize $E(h)$ with respect to $h$ to derive the scaling of the optimal steps $h_1$ and $h_2$. Taking $f$ to vary smoothly on the scale $\beta$, evaluate $h_1/\beta \sim \epsilon^{1/3}$ and $h_2/\beta \sim \epsilon^{1/4}$ numerically in float64, along with the best achievable relative accuracy for each.
+      (c) Suppose someone sets a single tiny step $h = 10^{-8}\beta$ for both derivatives. Estimate the roundoff error in $U$ and in $C$, and explain why $C$ blows up into pure noise at $h = 10^{-8}\beta$ while $U$ is still accurate to roughly eight digits.
+      (d) In the truncation-dominated regime, you halve $h$ four times from $h = \beta/10$ down to $h = \beta/160$ ($h/\beta = 1/10, 1/20, 1/40, 1/80, 1/160$). By what factor does the error shrink at each halving, by what total factor does it shrink across the full sweep, and why is this entire sweep safely above both roundoff walls?
+    answer: >-
+      (a) $U_h = -[f(\beta + h) - f(\beta - h)]/(2h) = U - \tfrac{1}{6}f'''(\beta)h^2 + O(h^4)$ and $\sigma_{E,h}^2 = [f(\beta + h) - 2f(\beta) + f(\beta - h)]/h^2 = \sigma_E^2 + \tfrac{1}{12}f^{(4)}(\beta)h^2 + O(h^4)$, both $O(h^2)$. (b) $h_{\mathrm{opt}} = [kB\epsilon/(2A)]^{1/(k+2)}$: $h_1 \sim \epsilon^{1/3}\beta \approx 6.1 \times 10^{-6}\beta$ (error $\sim \epsilon^{2/3} \approx 4 \times 10^{-11}$) and $h_2 \sim \epsilon^{1/4}\beta \approx 1.2 \times 10^{-4}\beta$ (error $\sim \epsilon^{1/2} \approx 1.5 \times 10^{-8}$). (c) At $h/\beta = 10^{-8}$, roundoff is $\sim \epsilon/10^{-8} \approx 2 \times 10^{-8}$ for $U$, but $\sim \epsilon/10^{-16} \approx 2$ ($O(1)$ noise) for $C$ because dividing a double subtraction by $h^2$ hits catastrophic cancellation $20\times$ earlier. (d) Each halving reduces the error by $4$, the four halvings reduce it by $4^4 = 256$, and $h/\beta \ge 1/160 = 6.25 \times 10^{-3} \gg 1.2 \times 10^{-4}$ stays well above both roundoff walls.
+    solution:
+      - kind: given
+        text: >-
+          Smooth function $f(\beta) = \ln Z(\beta)$ evaluated in float64 with machine epsilon $\epsilon = 2^{-52} = 2.2204 \times 10^{-16}$; error model $E(h) = A h^2 + B\epsilon/h^k$ with $k = 1$ ($U$) and $k = 2$ ($C$); test step $h = 10^{-8}\beta$ and halving sweep $h/\beta = 1/10 \to 1/160$.
+      - kind: law
+        text: >-
+          Taylor expansion about $\beta$: $f(\beta \pm h) = f \pm h f' + \tfrac{1}{2}h^2 f'' \pm \tfrac{1}{6}h^3 f''' + \tfrac{1}{24}h^4 f^{(4)} \pm O(h^5)$. Floating-point evaluation perturbs each value of $f$ by $O(\epsilon|f|)$.
+      - kind: manipulation
+        text: >-
+          (a) Subtracting $f(\beta - h)$ from $f(\beta + h)$ cancels all even powers of $h$: $f(\beta + h) - f(\beta - h) = 2h f'(\beta) + \tfrac{1}{3}h^3 f'''(\beta) + O(h^5)$, so $U_h = -[f(\beta + h) - f(\beta - h)]/(2h) = -f'(\beta) - \tfrac{1}{6}f'''(\beta)h^2 + O(h^4)$. Adding $f(\beta + h) + f(\beta - h) - 2f(\beta)$ cancels all odd powers and the $h^0$ term: $f(\beta + h) - 2f(\beta) + f(\beta - h) = h^2 f''(\beta) + \tfrac{1}{12}h^4 f^{(4)}(\beta) + O(h^6)$, so $\sigma_{E,h}^2 = [f(\beta + h) - 2f(\beta) + f(\beta - h)]/h^2 = f''(\beta) + \tfrac{1}{12}f^{(4)}(\beta)h^2 + O(h^4)$. Both stencils are second-order accurate, $O(h^2)$.
+      - kind: manipulation
+        text: >-
+          (b) Differentiating $E(h) = A h^2 + B\epsilon h^{-k}$ and setting $E'(h) = 0$ gives $2A h - k B\epsilon h^{-(k+1)} = 0 \implies h^{k+2} = k B\epsilon/(2A)$, so $h_{\mathrm{opt}} = [kB/(2A)]^{1/(k+2)}\epsilon^{1/(k+2)}$. Because $f(\beta)$ varies on the scale $\beta$, $A \sim |f|/\beta^{k+2}$ and $B \sim |f|$ (so $B/A \sim \beta^{k+2}$), yielding $h_1 \sim \epsilon^{1/3}\beta$ for $k = 1$ and $h_2 \sim \epsilon^{1/4}\beta$ for $k = 2$. Plugging $h_{\mathrm{opt}}$ back into $E(h)$ gives minimum relative error $\sim (h_{\mathrm{opt}}/\beta)^2 \sim \epsilon^{2/(k+2)}$, namely $\epsilon^{2/3}$ for $U$ and $\epsilon^{1/2}$ for $C$.
+      - kind: formula
+        text: >-
+          $U_h = -\dfrac{f(\beta + h) - f(\beta - h)}{2h} \qquad \sigma_{E,h}^2 = \dfrac{f(\beta + h) - 2f(\beta) + f(\beta - h)}{h^2} \qquad h_1 \sim \epsilon^{1/3}\beta \qquad h_2 \sim \epsilon^{1/4}\beta$
+      - kind: substitution
+        text: >-
+          (b) With $\epsilon = 2.2204 \times 10^{-16}$: $\epsilon^{1/3} = 6.055 \times 10^{-6} \approx 6 \times 10^{-6}$, giving $h_1 \approx 6 \times 10^{-6}\beta$ and minimum relative error $\epsilon^{2/3} \approx 3.7 \times 10^{-11}$ (about $10$ digits). For the second derivative: $\epsilon^{1/4} = 2^{-13} = 1.221 \times 10^{-4} \approx 1.2 \times 10^{-4}$, giving $h_2 \approx 1.2 \times 10^{-4}\beta$ and minimum relative error $\epsilon^{1/2} = 2^{-26} \approx 1.5 \times 10^{-8}$ (about $8$ digits).
+          (c) At $h/\beta = 10^{-8}$, truncation error $(h/\beta)^2 = 10^{-16}$ is negligible, while relative roundoff error is $\sim \epsilon/(h/\beta) \approx 2.2 \times 10^{-16}/10^{-8} = 2.2 \times 10^{-8}$ for $U$ (still $\sim 8$ accurate digits), but $\sim \epsilon/(h/\beta)^2 \approx 2.2 \times 10^{-16}/10^{-16} \approx 2.2$ for $C$ — over $100\%$ error!
+      - kind: reasoning
+        text: >-
+          (c)–(d) Subtracting nearly equal numbers wipes out leading significant digits, and the second difference divides that lost precision by $h^2$ instead of $h$, so its roundoff wall climbs with slope $-2$ on a log–log error plot and sits roughly $20\times$ larger in $h$ than $U$'s wall. In the sweep from $\beta/10$ to $\beta/160$, each halving multiplies $h^2$ by $(1/2)^2 = 1/4$, shrinking truncation error by a factor of $4$; four halvings shrink it by $4^4 = 16^2 = 256$ (log–log slope $+2$). Even the smallest step $h/\beta = 1/160 = 6.25 \times 10^{-3}$ is more than $50\times$ larger than $h_2/\beta \approx 1.2 \times 10^{-4}$ and $1000\times$ larger than $h_1/\beta \approx 6 \times 10^{-6}$, so roundoff is negligible across the whole sweep.
+      - kind: limit
+        text: >-
+          As $\epsilon \to 0$ (arbitrary-precision arithmetic), both $h_1$ and $h_2$ go to $0$ and the $O(h^2)$ error can be made arbitrarily small. In fixed precision, pushing $h \to 0$ eventually makes $f(\beta \pm h)$ identical to $f(\beta)$ in float64, causing $U_h$ and $C_h$ to collapse abruptly to $0$ or explode to garbage.
+      - kind: units
+        text: >-
+          $[h] = [\beta] = \mathrm{J}^{-1}$; $\epsilon$ and $h/\beta$ are dimensionless; $[f'(\beta)] = \mathrm{J} = [U]$ and $[f''(\beta)] = \mathrm{J}^2 = [\sigma_E^2]$.
+      - kind: result
+        text: >-
+          (a) Both central stencils are $O(h^2)$. (b) $h_1 \sim \epsilon^{1/3}\beta \approx 6 \times 10^{-6}\beta$ (best error $\sim 4 \times 10^{-11}$) and $h_2 \sim \epsilon^{1/4}\beta \approx 1.2 \times 10^{-4}\beta$ (best error $\sim 1.5 \times 10^{-8}$). (c) At $h = 10^{-8}\beta$, $U$ retains $\sim 8$ digits ($\epsilon/10^{-8} \approx 2 \times 10^{-8}$) while $C$ blows up ($\epsilon/10^{-16} \approx 2$). (d) Error drops by $4$ per halving and $256$ from $\beta/10$ to $\beta/160$, safely above both roundoff walls.
+
+  - id: W-12.1-06
+    level: mid
+    objectives: [OBJ-12.1-3, OBJ-12.1-6]
+    prompt: >-
+      Factorization, the Schottky anomaly, and $N^{-1/2}$ fluctuations. An ideal spin-$1/2$ paramagnet of $N$ independent moments $\mu$ in field $B$ has $Z_N = (2\cosh x)^N$, where $x = \mu B/(\kB T)$ and the single-spin level gap is $\Delta = 2\mu B$.
+      (a) Derive the constant-field heat capacity $C_B = N\kB\,x^2/\cosh^2 x$ from $\ln Z_N$.
+      (b) Locate the peak of $C_B(T)$ (the Schottky anomaly): show that the peak occurs where $\tanh x = 1/x$, verify numerically that $x_* \approx 1.200$, express the peak temperature $\kB T_{\mathrm{peak}}$ in units of $\mu B$ and of $\Delta$, and prove that at the peak $C_{\max} = N\kB(x_*^2 - 1) \approx 0.439\,N\kB$.
+      (c) Derive the relative energy fluctuation $\sigma_E/|U| = (\sqrt{N}\sinh x)^{-1}$ from $\sigma_E^2 = \partial^2\ln Z_N/\partial\beta^2$.
+      (d) For $\mu = \mu_{\mathrm{B}}$ at $T = 1.00\,\mathrm{K}$ and $B = 1.00\,\mathrm{T}$, show that $\sigma_E/|U| = 1.382/\sqrt{N}$ and evaluate this ratio for $N = 10$, $10^3$, $10^6$, and $10^{20}$.
+    answer: >-
+      (a) $C_B = N\kB\,x^2/\cosh^2 x$. (b) Peak condition $\tanh x = 1/x$ gives $x_* = 1.200$, $\kB T_{\mathrm{peak}} = 0.834\,\mu B = 0.417\,\Delta$, and $C_{\max} = N\kB(x_*^2 - 1) = 0.439\,N\kB$. (c) $\sigma_E/|U| = (\sqrt{N}\sinh x)^{-1}$. (d) At $1.00\,\mathrm{K}, 1.00\,\mathrm{T}$ ($x = 0.6717$, $\sinh x = 0.7234$), $\sigma_E/|U| = 1.382/\sqrt{N}$, giving $43.7\%$ ($N = 10$), $4.37\%$ ($10^3$), $0.138\%$ ($10^6$), and $1.38 \times 10^{-10}$ ($10^{20}$).
+    solution:
+      - kind: given
+        text: >-
+          Ideal spin-$1/2$ paramagnet of $N$ independent moments $\mu$ in field $B$, $\ln Z_N = N\ln(2\cosh x)$ with $x = \beta\mu B = \mu B/(\kB T)$ and $\Delta = 2\mu B$; numerical point $\mu = \mu_{\mathrm{B}}$, $T = 1.00\,\mathrm{K}$, $B = 1.00\,\mathrm{T}$.
+      - kind: law
+        text: >-
+          $U = -\partial\ln Z_N/\partial\beta$, $\sigma_E^2 = \partial^2\ln Z_N/\partial\beta^2 = \kB T^2 C_B$; independence makes $\ln Z_N$, $U$, and $\sigma_E^2$ extensive (proportional to $N$), so $\sigma_E \propto \sqrt{N}$.
+      - kind: manipulation
+        text: >-
+          (a) First derivative: $U = -\partial[N\ln(2\cosh(\beta\mu B))]/\partial\beta = -N\mu B\tanh x$. Second derivative: $\sigma_E^2 = -\partial U/\partial\beta = N(\mu B)^2/\cosh^2 x$. Dividing by $\kB T^2$ and using $\mu B/(\kB T) = x$ gives $C_B = \sigma_E^2/(\kB T^2) = N\kB\,x^2/\cosh^2 x$.
+          (b) To maximize $g(x) = x^2/\cosh^2 x$ for $x > 0$, set $g'(x) = (2x/\cosh^2 x)(1 - x\tanh x) = 0$, which gives $x\tanh x = 1$, i.e. $\tanh x = 1/x$. At this root $x_*$, the identity $1/\cosh^2 x_* = 1 - \tanh^2 x_* = 1 - 1/x_*^2$ simplifies the peak height to $C_{\max}/(N\kB) = x_*^2(1 - 1/x_*^2) = x_*^2 - 1$.
+          (c) Taking the ratio of $\sigma_E = \sqrt{N}\,\mu B/\cosh x$ to $|U| = N\mu B\tanh x = N\mu B\sinh x/\cosh x$ cancels $\mu B/\cosh x$ and leaves $\sigma_E/|U| = (\sqrt{N}\sinh x)^{-1}$.
+      - kind: formula
+        text: >-
+          $C_B = N\kB\dfrac{x^2}{\cosh^2 x} \qquad \tanh x_* = \dfrac{1}{x_*} \qquad C_{\max} = N\kB(x_*^2 - 1) \qquad \dfrac{\sigma_E}{|U|} = \dfrac{1}{\sqrt{N}\sinh x}$
+      - kind: limit
+        text: >-
+          As $T \to 0$ ($x \to \infty$), $C_B \approx 4N\kB x^2 e^{-2x} \to 0$ (exponential freeze-out) and $\sigma_E/|U| \approx 2e^{-x}/\sqrt{N} \to 0$ (all spins locked into the ground state). As $T \to \infty$ ($x \to 0$), $C_B \approx N\kB x^2 \to 0$ (bounded spectrum saturated) while $|U| \to 0$ faster than $\sigma_E \to \sqrt{N}\mu B$, so $\sigma_E/|U| \approx 1/(\sqrt{N}x)$ diverges at fixed $N$ because the mean energy itself passes through zero (relative to the scale $N\mu B$, however, $\sigma_E/(N\mu B) \le 1/\sqrt{N}$ always shrinks as $N^{-1/2}$).
+      - kind: units
+        text: >-
+          $x$ and $\sigma_E/|U|$ are dimensionless; $[C_B] = [N\kB] = \mathrm{J/K}$.
+      - kind: substitution
+        text: >-
+          (b) Checking $x = 1.200$: $\tanh(1.200) = 0.83365$ while $1/1.200 = 0.83333$; one Newton step gives $x_* = 1.1997 \approx 1.200$. Thus $\kB T_{\mathrm{peak}} = \mu B/x_* = 0.8336\,\mu B \approx 0.834\,\mu B = 0.417\,\Delta$ (since $\Delta = 2\mu B$), and $C_{\max}/(N\kB) = (1.1997)^2 - 1 = 0.4392 \approx 0.439$.
+          (d) At $T = 1.00\,\mathrm{K}$ and $B = 1.00\,\mathrm{T}$: $x = \mu_{\mathrm{B}} B/(\kB T) = 0.67171$, so $e^x = 1.9576$, $e^{-x} = 0.5108$, $\sinh x = 0.72338$, and $1/\sinh x = 1.3824 \approx 1.382$. Evaluating $\sigma_E/|U| = 1.3824/\sqrt{N}$:
+          $N = 10$: $0.4372$ ($43.7\%$);
+          $N = 10^3$: $0.04372$ ($4.37\%$);
+          $N = 10^6$: $1.382 \times 10^{-3}$ ($0.138\%$);
+          $N = 10^{20}$: $1.382 \times 10^{-10}$ (parts in $10^{10}$).
+      - kind: result
+        text: >-
+          (a) $C_B = N\kB\,x^2/\cosh^2 x$. (b) $\tanh x_* = 1/x_*$ gives $x_* = 1.200$, $\kB T_{\mathrm{peak}} = 0.834\,\mu B = 0.417\,\Delta$, and $C_{\max} = 0.439\,N\kB$. (c) $\sigma_E/|U| = (\sqrt{N}\sinh x)^{-1}$. (d) At $1.00\,\mathrm{K}, 1.00\,\mathrm{T}$, $\sigma_E/|U| = 1.382/\sqrt{N}$, dropping from $43.7\%$ at $N = 10$ to $1.38 \times 10^{-10}$ at $N = 10^{20}$.
+
+  - id: W-12.1-07
+    level: mid
+    objectives: [OBJ-12.1-6]
+    prompt: >-
+      Adiabatic demagnetization (magnetic refrigeration). An ideal spin-$1/2$ paramagnet of $N$ independent moments $\mu$ in an applied magnetic field $B$ has $Z_N = (2\cosh x)^N$, where $x = \mu B/(\kB T)$.
+      (a) Derive the entropy $S(T, B) = N\kB[\ln(2\cosh x) - x\tanh x]$ from $F = -\kB T\ln Z_N$ and $U = -\partial\ln Z_N/\partial\beta$, and show that $S$ is a strictly decreasing function of the single variable $x = \mu B/(\kB T)$.
+      (b) Using part (a), prove that during a reversible adiabatic reduction of the magnetic field from $B_i$ to $B_f$ ($\dbar Q = 0$), the temperature scales linearly with the field: $T_f = T_i(B_f/B_i)$, while the magnetization $M$ stays constant.
+      (c) A paramagnetic salt is precooled by liquid helium to $T_i = 1.00\,\mathrm{K}$ in a superconducting solenoid at $B_i = 5.00\,\mathrm{T}$, thermally isolated, and reversibly demagnetized to $B_f = 0.050\,\mathrm{T}$. Compute the final temperature $T_f$.
+      (d) The ideal relation $T_f = T_i(B_f/B_i)$ appears to predict $T_f = 0\,\mathrm{K}$ if you simply turn off the solenoid ($B_f \to 0$). Identify the physical interaction neglected in the ideal-paramagnet model that prevents a real salt from ever reaching absolute zero, and explain how it sets a positive floor on $T_f$.
+    answer: >-
+      (a) $S(T, B) = N\kB[\ln(2\cosh x) - x\tanh x]$, with $\mathrm{d}S/\mathrm{d}x = -N\kB x/\cosh^2 x < 0$ for $x > 0$. (b) Reversible adiabatic means $\mathrm{d}S = 0$; since $S$ depends strictly monotonically on $x$, $x_f = x_i \implies B_f/T_f = B_i/T_i \implies T_f = T_i(B_f/B_i)$, and $M = N\mu\tanh x$ stays constant. (c) $T_f = 1.00\,\mathrm{K} \times (0.050/5.00) = 0.010\,\mathrm{K} = 10\,\mathrm{mK}$. (d) Spin–spin dipolar (and exchange/hyperfine) interactions create a nonzero local internal field $B_{\mathrm{int}}$, so $B_{\mathrm{eff}} = \sqrt{B_{\mathrm{ext}}^2 + B_{\mathrm{int}}^2} \ge B_{\mathrm{int}}$ caps the cooling at $T_{\min} \approx T_i(B_{\mathrm{int}}/B_i) > 0$.
+    solution:
+      - kind: given
+        text: >-
+          Ideal spin-$1/2$ paramagnet with $\ln Z_N = N\ln(2\cosh x)$, $x = \mu B/(\kB T)$; reversible adiabatic ramp from $T_i = 1.00\,\mathrm{K}$, $B_i = 5.00\,\mathrm{T}$ to $B_f = 0.050\,\mathrm{T}$.
+      - kind: law
+        text: >-
+          Helmholtz free energy $F = -\kB T\ln Z_N$, internal energy $U = -\partial\ln Z_N/\partial\beta$, entropy $S = (U - F)/T$; for any reversible adiabatic process, $\dbar Q = 0 \implies \mathrm{d}S = 0$.
+      - kind: manipulation
+        text: >-
+          (a) We have $F = -N\kB T\ln(2\cosh x)$ and $U = -N\mu B\tanh x = -N\kB T\,x\tanh x$. Substituting into $S = (U - F)/T$ gives $S(T, B) = N\kB[\ln(2\cosh x) - x\tanh x]$ (which matches $-(\partial F/\partial T)_B$ directly). Notice that $T$ and $B$ enter $S$ only through the dimensionless combination $x = \mu B/(\kB T)$. Differentiating with respect to $x$: $\mathrm{d}S/\mathrm{d}x = N\kB(\tanh x - \tanh x - x/\cosh^2 x) = -N\kB x/\cosh^2 x < 0$ for all $x > 0$, so $S(x)$ is strictly decreasing (one-to-one) on $x \ge 0$.
+          (b) Because $S$ is constant along a reversible adiabat ($\mathrm{d}S = 0$) and $S(x)$ is one-to-one, $x$ must remain fixed: $x_f = x_i$, meaning $\mu B_f/(\kB T_f) = \mu B_i/(\kB T_i)$. Cancelling $\mu/\kB$ yields $T_f = T_i(B_f/B_i)$. Since $M = N\mu\tanh x$ also depends only on $x$, the magnetization and the spin-level populations $p_{\uparrow}, p_{\downarrow}$ stay frozen throughout the ramp.
+      - kind: formula
+        text: >-
+          $S(T, B) = N\kB\big[\ln(2\cosh x) - x\tanh x\big] \qquad \dfrac{\mathrm{d}S}{\mathrm{d}x} = -\dfrac{N\kB x}{\cosh^2 x} < 0 \qquad T_f = T_i\dfrac{B_f}{B_i}$
+      - kind: substitution
+        text: >-
+          (c) With $T_i = 1.00\,\mathrm{K}$, $B_i = 5.00\,\mathrm{T}$, and $B_f = 0.050\,\mathrm{T}$: $T_f = (1.00\,\mathrm{K})(0.050\,\mathrm{T}/5.00\,\mathrm{T}) = 0.0100\,\mathrm{K} = 10\,\mathrm{mK}$ (a hundredfold drop in temperature, independent of $\mu$ for a pure ideal spin-$1/2$ system).
+      - kind: reasoning
+        text: >-
+          (d) Physically, keeping the spin populations fixed while shrinking the Zeeman gap $2\mu B$ forces the spin temperature $T$ to shrink in proportion so the ratio $2\mu B/(\kB T)$ stays unchanged; meanwhile the spin system absorbs heat from the crystal lattice and cools the whole salt. In a real paramagnetic salt, however, neighboring magnetic moments exert magnetic dipole–dipole (and exchange or hyperfine) interactions on one another, creating a residual local internal field $B_{\mathrm{int}}$ (typically $10^{-3}$ to $10^{-2}\,\mathrm{T}$ for electronic moments). Even when the external solenoid field $B_{\mathrm{ext}} \to 0$, the effective field acting on each spin never drops below $B_{\mathrm{eff}} = \sqrt{B_{\mathrm{ext}}^2 + B_{\mathrm{int}}^2} \ge B_{\mathrm{int}}$. Hence the final temperature floors out at $T_{\min} \approx T_i(B_{\mathrm{int}}/B_i) > 0$, respecting the third law of thermodynamics.
+      - kind: limit
+        text: >-
+          At $x \to 0$ ($B \to 0$ at fixed $T > 0$), $S \to N\kB\ln 2$ (fully disordered spins); at $x \to \infty$ (strong field or $T \to 0$), $S \approx N\kB(1 + 2x)e^{-2x} \to 0$ (spins fully aligned). If the ramp stops at $B_f = B_i$, $T_f = T_i$ as required.
+      - kind: units
+        text: >-
+          $[S] = [N\kB] = \mathrm{J/K}$; $[B_f/B_i]$ is dimensionless so $[T_f] = [T_i] = \mathrm{K}$.
+      - kind: result
+        text: >-
+          (a) $S = N\kB[\ln(2\cosh x) - x\tanh x]$, strictly decreasing in $x$. (b) Reversible adiabatic demagnetization keeps $x$ and $M$ constant, giving $T_f = T_i(B_f/B_i)$. (c) $T_f = 10\,\mathrm{mK}$. (d) Internal dipolar and spin–spin interactions create a nonzero local field $B_{\mathrm{int}}$, stopping cooling at $T_{\min} \approx T_i(B_{\mathrm{int}}/B_i) > 0$.
+
+  - id: W-12.1-08
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-7]
+    prompt: >-
+      The entropy dome, negative temperatures, and spin–solid contact. Consider an isolated spin-$1/2$ system of $N = 100$ fixed Bohr magnetons ($\mu = \mu_{\mathrm{B}}$) in a magnetic field $B = 1.00\,\mathrm{T}$ (flip quantum $\Delta = 2\mu_{\mathrm{B}} B$, with $\Delta/\kB = 1.343\,\mathrm{K}$). Let $n$ be the number of anti-aligned (high-energy, $+\mu B$) spins, so $U(n) = (2n - N)\mu B$.
+      (a) Write the microcanonical entropy $S(n) = \kB\ln\binom{N}{n}$ and use Stirling's approximation to derive $\beta = (1/\kB)(\partial S/\partial U) = \dfrac{1}{2\mu B}\ln\!\left(\dfrac{N - n}{n}\right)$. Describe the shape of the $S(U)$ dome and track how $\beta$ and $T = 1/(\kB\beta)$ behave as $n$ increases from $0$ to $N$.
+      (b) Evaluate $T$ at $n = 10$, $n = 50$, and $n = 85$ (comparing Stirling's formula with the exact finite-$N$ central difference on $\ln\binom{100}{n}$).
+      (c) Bring the inverted spin system ($n = 85$, exact finite-$N$ temperature $T_1 = -0.79\,\mathrm{K}$) into thermal contact with a hot Einstein solid whose quantum equals $\Delta$ and which sits at $T_2 = +1344\,\mathrm{K}$ ($1000$ quanta per oscillator). Using $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$, prove which way energy flows and determine how many quanta leave the spins before equilibrium is reached at $k^* = 50$.
+      (d) Explain why an ordinary ideal gas or harmonic oscillator can never have a negative temperature, state the two conditions required to realize $T < 0$ in the laboratory, and briefly recall Purcell and Pound's (1951) experiment on LiF nuclear spins.
+    answer: >-
+      (a) $S(U)$ is a symmetric dome peaking at $n = N/2$ ($U = 0$); $\beta = \frac{1}{2\mu B}\ln[(N - n)/n]$ falls monotonically from $+\infty$ through $0$ to $-\infty$, so $T$ rises from $+0$ to $+\infty$, jumps to $-\infty$, and warms toward $-0$. (b) Stirling gives $T = +0.61\,\mathrm{K}$ ($n = 10$), $\pm\infty$ ($n = 50$), and $-0.77\,\mathrm{K}$ ($n = 85$); exact discrete central differences on $\ln\binom{100}{n}$ give $+0.62\,\mathrm{K}$, $\pm\infty$, and $-0.79\,\mathrm{K}$. (c) Since $\beta_1 < 0 < \beta_2$, $\beta_1 - \beta_2 < 0$ forces $\mathrm{d}U_1 < 0$: the inverted spins always heat the positive-$T$ solid, sending $85 - 50 = 35$ quanta into the $1344\,\mathrm{K}$ solid to settle at $k^* = 50$. (d) Unbounded spectra have monotonically rising $S(U)$ ($\beta > 0$ always); $T < 0$ requires an upper energy bound and thermal isolation from unbounded modes on the measurement timescale, as Purcell and Pound (1951) achieved by rapidly reversing the magnetic field on LiF nuclear spins.
+    solution:
+      - kind: given
+        text: >-
+          $N = 100$ fixed spins with $\mu = \mu_{\mathrm{B}}$ in $B = 1.00\,\mathrm{T}$, flip energy $\Delta = 2\mu_{\mathrm{B}} B$ with $\Delta/\kB = 2(0.67171\,\mathrm{K}) = 1.3434\,\mathrm{K}$; states $n = 10, 50, 85$; contact with an Einstein solid at $T_2 = 1344\,\mathrm{K}$ ($q/N_{\mathrm{osc}} = 1000$).
+      - kind: law
+        text: >-
+          Microcanonical entropy $S = \kB\ln\Omega$; fundamental temperature definition $\beta \equiv 1/(\kB T) = (1/\kB)(\partial S/\partial U)_B$; second law for isolated thermal contact ($\mathrm{d}U_2 = -\mathrm{d}U_1$): $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$.
+      - kind: manipulation
+        text: >-
+          (a) Choosing $n$ flipped spins out of $N$ gives $\Omega(n) = \binom{N}{n} = N!/[n!(N - n)!]$ and $S(n) = \kB\ln\binom{N}{n}$. Applying Stirling's approximation $\ln m! \approx m\ln m - m$ yields $S(n)/\kB \approx N\ln N - n\ln n - (N - n)\ln(N - n)$. Since $\mathrm{d}U = 2\mu B\,\mathrm{d}n$, we differentiate with respect to $n$: $\beta = \dfrac{1}{2\mu B}\dfrac{\partial(S/\kB)}{\partial n} = \dfrac{1}{2\mu B}[-\ln n - 1 + \ln(N - n) + 1] = \dfrac{1}{2\mu B}\ln\!\left(\dfrac{N - n}{n}\right)$.
+          Because $\binom{N}{n} = \binom{N}{N - n}$, $S(U)$ forms a symmetric dome spanning $[-N\mu B, +N\mu B]$ that peaks at $n = N/2$ ($U = 0$). As $n$ increases from $0$ to $N$, the slope $\beta$ decreases smoothly and monotonically from $+\infty$ (at $n = 0$), crosses $0$ at the peak ($n = N/2$), and becomes negative down to $-\infty$ (at $n = N$). Thus $\beta$ orders cold-to-hot continuously without any jump, whereas $T = 1/(\kB\beta)$ runs $+0 \to +\infty$, flips sign at the peak to $-\infty$, and climbs to $-0$.
+      - kind: formula
+        text: >-
+          $S(n) = \kB\ln\binom{N}{n} \qquad \beta = \dfrac{1}{2\mu B}\ln\!\left(\dfrac{N - n}{n}\right) \qquad \dfrac{\mathrm{d}S_{\mathrm{tot}}}{\kB} = (\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$
+      - kind: substitution
+        text: >-
+          (b) Using Stirling's formula $T = (\Delta/\kB)/\ln[(N - n)/n]$ with $\Delta/\kB = 1.3434\,\mathrm{K}$:
+          at $n = 10$: $T = 1.3434/\ln(90/10) = 1.3434/2.1972 = +0.611\,\mathrm{K}$;
+          at $n = 50$: $\ln(50/50) = 0 \implies \beta = 0$, $T = \pm\infty$;
+          at $n = 85$: $T = 1.3434/\ln(15/85) = 1.3434/(-1.7346) = -0.774\,\mathrm{K}$.
+          Using the exact discrete central difference $\beta_{\mathrm{exact}}[n] = [\ln\binom{100}{n+1} - \ln\binom{100}{n-1}]/(2\Delta) = \tfrac{1}{2\Delta}\ln\frac{(101 - n)(100 - n)}{(n + 1)n}$ for finite $N = 100$:
+          at $n = 10$: $\tfrac{1}{2}\ln(91 \times 90 / (11 \times 10)) = 2.1551 \implies T = +0.623\,\mathrm{K} \approx +0.62\,\mathrm{K}$;
+          at $n = 50$: $\tfrac{1}{2}\ln(51 \times 50 / (51 \times 50)) = 0 \implies T = \pm\infty$;
+          at $n = 85$: $\tfrac{1}{2}\ln(16 \times 15 / (86 \times 85)) = -1.7082 \implies T = -0.786\,\mathrm{K} \approx -0.79\,\mathrm{K}$.
+      - kind: reasoning
+        text: >-
+          (c) For the inverted spin system $\beta_1 = 1/(\kB \cdot (-0.79\,\mathrm{K})) < 0$, while for the $1344\,\mathrm{K}$ solid $\beta_2 = 1/(\kB \cdot 1344\,\mathrm{K}) > 0$ (small, since $\Delta\beta_2 \approx 10^{-3}$, but strictly positive). Therefore $\beta_1 - \beta_2 < 0$ unconditionally — regardless of how hot the positive-$T$ solid is. The second law $(\beta_1 - \beta_2)\,\mathrm{d}U_1 \ge 0$ forces $\mathrm{d}U_1 < 0$: heat flows out of the $-0.79\,\mathrm{K}$ spins and into the $+1344\,\mathrm{K}$ solid. Because the spins sit on the downward-sloping side of their entropy dome, losing energy increases $S_{\mathrm{spins}}$ while gaining energy also increases $S_{\mathrm{solid}}$. Equilibrium occurs when $\beta_{\mathrm{spins}} = \beta_{\mathrm{solid}}$, i.e. $\ln[(100 - k^*)/k^*] \approx 10^{-3}$, giving $k^* = 100/(1 + e^{0.001}) = 49.975 \approx 50$: the spins dump $85 - 50 = 35$ quanta into the hot solid. Thus negative temperatures are hotter than $T = +\infty$, never colder than $0\,\mathrm{K}$.
+      - kind: reasoning
+        text: >-
+          (d) In an ideal gas ($E = \sum p_i^2/(2m)$) or harmonic oscillator ($E_n = \hbar\omega(n + \tfrac{1}{2})$), energy has no upper bound: adding energy always opens more states, so $\partial S/\partial U > 0$ everywhere and $Z = \sum e^{-\beta E_s}$ diverges for $\beta \le 0$. Realizing $T < 0$ requires two conditions: (1) a subsystem with an upper bound on its energy spectrum (such as magnetic spins in a field) so $S(U)$ turns over, and (2) strong thermal isolation of that bounded subsystem from unbounded kinetic or lattice modes over the observation time, while internal equilibration within the subsystem is fast. In 1951, Purcell and Pound realized this in a LiF crystal by reversing the external magnetic field faster than the nuclear spins could follow adiabatically, creating an inverted population ($T < 0$) that equilibrated internally in $\sim 10^{-5}\,\mathrm{s}$ while relaxing back to the positive-$T$ crystal lattice over several minutes.
+      - kind: limit
+        text: >-
+          If the solid were even hotter ($T_2 \to +\infty$, $\beta_2 \to 0^+$), the inverted spins would still cool down only to $\beta_1 \to 0^+$ ($k^* \to 50$), transferring $35$ quanta. Only contact with an even more inverted spin system ($\beta_2 < \beta_1 < 0$, i.e. $-0.79\,\mathrm{K} < T_2 < 0$) could send heat into the $n = 85$ spins.
+      - kind: result
+        text: >-
+          (a) $S = \kB\ln\binom{N}{n}$ forms a symmetric dome peaking at $n = N/2$ with $\beta = \frac{1}{2\mu B}\ln[(N - n)/n]$ crossing $0$ to negative values. (b) $T = +0.61\,\mathrm{K}, \pm\infty, -0.77\,\mathrm{K}$ (Stirling) or $+0.62\,\mathrm{K}, \pm\infty, -0.79\,\mathrm{K}$ (exact discrete $N = 100$). (c) Because $\beta_1 < 0 < \beta_2$, the $-0.79\,\mathrm{K}$ spins heat the $+1344\,\mathrm{K}$ solid, sending $35$ quanta out to settle at $k^* = 50$. (d) Negative $T$ requires a bounded energy spectrum thermally isolated from unbounded modes, as demonstrated by Purcell and Pound (1951) with LiF nuclear spins.
+
+  - id: W-12.1-09
+    level: bagrut
+    objectives: [OBJ-12.1-2, OBJ-12.1-8]
+    prompt: >-
+      Quantum harmonic oscillator, equipartition, freeze-out, and re-reading Module 01's Einstein solid. A 1D quantum harmonic oscillator has energy levels $E_n = \hbar\omega(n + \tfrac{1}{2})$ ($n = 0, 1, 2, \dots$). Define $x = \hbar\omega/(\kB T) = \beta\hbar\omega$.
+      (a) Sum the geometric series for $z = \sum_{n=0}^{\infty} e^{-\beta E_n}$ to obtain $z = e^{-x/2}/(1 - e^{-x})$, and derive the mean energy $U = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$ and heat capacity $C = \kB[x/(2\sinh(x/2))]^2$.
+      (b) Expand $U$ for high temperature ($x \ll 1$) to prove $U = \kB T + (\hbar\omega)^2/(12\kB T) + O(x^4\kB T)$, recovering classical equipartition $U \to \kB T$, and expand $C$ for low temperature ($x \gg 1$) to show exponential freeze-out.
+      (c) Molecular nitrogen ($\mathrm{N_2}$) has vibrational temperature $\Theta_{\mathrm{vib}} = \hbar\omega/\kB = 3353\,\mathrm{K}$. Compute its vibrational heat capacity $C/\kB$ at $T = 300\,\mathrm{K}$, $1000\,\mathrm{K}$, and $3000\,\mathrm{K}$, and explain why room-temperature $\mathrm{N_2}$ behaves as having $f = 5$ degrees of freedom instead of $7$.
+      (d) Subtract the zero-point energy to write the excitation energy per oscillator $u \equiv U_{\mathrm{ex}} = U - \tfrac{1}{2}\hbar\omega$, and invert $u(T)$ to obtain $T = \hbar\omega/[\kB\ln(1 + \hbar\omega/u)]$. For an Einstein solid with reference quantum $\hbar\omega = 1.00 \times 10^{-21}\,\mathrm{J}$ ($\hbar\omega/\kB = 72.43\,\mathrm{K}$), compare the exact quantum temperature $T$ against the naive classical estimate $T_{\mathrm{cl}} = u/\kB$ at $u/(\hbar\omega) = 0.1$ quanta per oscillator and at $u/(\hbar\omega) = 8$ quanta per oscillator.
+    answer: >-
+      (a) $z = e^{-x/2}/(1 - e^{-x})$, $U = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$, $C = \kB[x/(2\sinh(x/2))]^2$. (b) High $T$: $U = \kB T + (\hbar\omega)^2/(12\kB T) + \cdots \to \kB T$; low $T$: $C \approx \kB x^2 e^{-x} \to 0$. (c) $\mathrm{N_2}$ vibrational $C/\kB$: $0.0017$ ($300\,\mathrm{K}$), $0.422$ ($1000\,\mathrm{K}$), $0.902$ ($3000\,\mathrm{K}$); at $300\,\mathrm{K}$ the vibrational mode is $99.8\%$ frozen out, leaving only $3$ translational $+$ $2$ rotational modes ($f = 5$). (d) $T = \hbar\omega/[\kB\ln(1 + \hbar\omega/u)]$; at $0.1$ quanta/osc: $30.2\,\mathrm{K}$ vs $7.2\,\mathrm{K}$; at $8$ quanta/osc: $615\,\mathrm{K}$ vs $579\,\mathrm{K}$.
+    solution:
+      - kind: given
+        text: >-
+          1D quantum harmonic oscillator $E_n = \hbar\omega(n + \tfrac{1}{2})$ ($n = 0, 1, 2, \dots$), $x = \beta\hbar\omega = \hbar\omega/(\kB T)$; $\mathrm{N_2}$ with $\Theta_{\mathrm{vib}} = \hbar\omega/\kB = 3353\,\mathrm{K}$ at $300, 1000, 3000\,\mathrm{K}$; Einstein solid with $\hbar\omega = 1.00 \times 10^{-21}\,\mathrm{J}$ ($\hbar\omega/\kB = 72.43\,\mathrm{K}$) at $0.1$ and $8$ quanta per oscillator.
+      - kind: law
+        text: >-
+          Geometric series $\sum_{n=0}^{\infty} r^n = 1/(1 - r)$ for $|r| < 1$; canonical relations $U = -\partial\ln z/\partial\beta$ and $C = (\partial U/\partial T)_V = \kB x^2(\partial^2\ln z/\partial x^2)$.
+      - kind: manipulation
+        text: >-
+          (a) Factor out the zero-point term: $z = e^{-x/2}\sum_{n=0}^{\infty}(e^{-x})^n = e^{-x/2}/(1 - e^{-x})$, so $\ln z = -\tfrac{1}{2}x - \ln(1 - e^{-x})$. Differentiating with respect to $\beta$: $U = -\hbar\omega\,\partial\ln z/\partial x = \hbar\omega[\tfrac{1}{2} + e^{-x}/(1 - e^{-x})] = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$. Differentiating $U$ with respect to $T$ via $\partial/\partial T = -(x/T)\partial/\partial x$: $C = \hbar\omega[e^x/(e^x - 1)^2](x/T) = \kB x^2 e^x/(e^x - 1)^2 = \kB[x/(e^{x/2} - e^{-x/2})]^2 = \kB[x/(2\sinh(x/2))]^2$.
+          (b) For $x \ll 1$, expand $e^x - 1 = x(1 + \tfrac{1}{2}x + \tfrac{1}{6}x^2 + O(x^3))$ and invert using $(1 + \delta)^{-1} = 1 - \delta + \delta^2 - \cdots$: $1/(e^x - 1) = x^{-1}[1 - (\tfrac{1}{2}x + \tfrac{1}{6}x^2) + \tfrac{1}{4}x^2 + O(x^3)] = x^{-1} - \tfrac{1}{2} + \tfrac{1}{12}x + O(x^2)$; moreover, since $\tfrac{1}{2} + (e^x - 1)^{-1} = \tfrac{1}{2}\coth(x/2)$ is odd in $x$, the $x^2$ term vanishes identically, leaving $x^{-1} + \tfrac{1}{12}x + O(x^3)$. Multiplying by $\hbar\omega = x\kB T$ cancels the $\pm\tfrac{1}{2}\hbar\omega$ terms identically, leaving $U = \kB T + (\hbar\omega)^2/(12\kB T) + O(x^4\kB T) \to \kB T$ (classical equipartition: $\tfrac{1}{2}\kB T$ kinetic $+$ $\tfrac{1}{2}\kB T$ potential). For $x \gg 1$, $2\sinh(x/2) \approx e^{x/2}$, so $C \approx \kB x^2 e^{-x} \to 0$ exponentially (quantum freeze-out).
+          (d) Setting $u = U - \tfrac{1}{2}\hbar\omega = \hbar\omega/(e^{\hbar\omega/(\kB T)} - 1)$ gives $e^{\hbar\omega/(\kB T)} = 1 + \hbar\omega/u$. Taking the logarithm and solving for $T$ gives $T = \hbar\omega/[\kB\ln(1 + \hbar\omega/u)]$, which matches the microcanonical Einstein-solid temperature from Module 01 and Module 08.
+      - kind: formula
+        text: >-
+          $z = \dfrac{e^{-x/2}}{1 - e^{-x}} \qquad U = \hbar\omega\!\left(\dfrac{1}{2} + \dfrac{1}{e^x - 1}\right) \qquad C = \kB\!\left(\dfrac{x}{2\sinh(x/2)}\right)^2 \qquad T = \dfrac{\hbar\omega}{\kB\ln(1 + \hbar\omega/u)}$
+      - kind: substitution
+        text: >-
+          (c) For $\mathrm{N_2}$ ($\Theta_{\mathrm{vib}} = 3353\,\mathrm{K}$):
+          at $T = 300\,\mathrm{K}$, $x = 3353/300 = 11.18$, $e^x = 7.14 \times 10^4$, so $C/\kB = x^2 e^x/(e^x - 1)^2 = 124.9/(7.14 \times 10^4) = 0.001749 \approx 0.0017$ (less than $0.2\%$ active — vibrations are frozen out, leaving only $3$ translational $+$ $2$ rotational modes, $f = 5$);
+          at $T = 1000\,\mathrm{K}$, $x = 3.353$, $e^x = 28.59$, so $C/\kB = (3.353)^2(28.59)/(27.59)^2 = 0.4223 \approx 0.422$;
+          at $T = 3000\,\mathrm{K}$, $x = 1.118$, $2\sinh(x/2) = 1.177$, so $C/\kB = (1.118/1.177)^2 = 0.9021 \approx 0.902$ (approaching the classical value $1$).
+          (d) For $\hbar\omega/\kB = 72.43\,\mathrm{K}$:
+          at $u/(\hbar\omega) = 0.1$: exact $T = 72.43/\ln(1 + 10) = 72.43/2.3979 = 30.21\,\mathrm{K} \approx 30.2\,\mathrm{K}$, versus classical $T_{\mathrm{cl}} = 0.1 \times 72.43 = 7.24\,\mathrm{K} \approx 7.2\,\mathrm{K}$ (off by more than $4\times$ because the solid is deep in the quantum freeze-out regime);
+          at $u/(\hbar\omega) = 8$: exact $T = 72.43/\ln(1 + 1/8) = 72.43/0.11778 = 614.9\,\mathrm{K} \approx 615\,\mathrm{K}$, versus classical $T_{\mathrm{cl}} = 8 \times 72.43 = 579.4\,\mathrm{K} \approx 579\,\mathrm{K}$.
+      - kind: limit
+        text: >-
+          Notice why $T = 615\,\mathrm{K}$ still exceeds $T_{\mathrm{cl}} = 579\,\mathrm{K}$ by $36\,\mathrm{K}$ even at $8$ quanta per oscillator: expanding $\ln(1 + \hbar\omega/u) \approx (\hbar\omega/u) - \tfrac{1}{2}(\hbar\omega/u)^2$ gives $T \approx (u + \tfrac{1}{2}\hbar\omega)/\kB = T_{\mathrm{cl}} + \tfrac{1}{2}(\hbar\omega/\kB) = 579.4 + 36.2 = 615.6\,\mathrm{K}$. The high-$T$ offset is precisely the zero-point energy $\tfrac{1}{2}\hbar\omega$.
+      - kind: units
+        text: >-
+          $x = \hbar\omega/(\kB T)$ and $\hbar\omega/u$ are dimensionless; $[U] = [\hbar\omega] = \mathrm{J}$; $[C] = [\kB] = \mathrm{J/K}$; $[\hbar\omega/\kB] = \mathrm{K} = [T]$.
+      - kind: result
+        text: >-
+          (a) $z = e^{-x/2}/(1 - e^{-x})$, $U = \hbar\omega[\tfrac{1}{2} + 1/(e^x - 1)]$, $C = \kB[x/(2\sinh(x/2))]^2$. (b) $U = \kB T + (\hbar\omega)^2/(12\kB T) + \cdots$ at high $T$; $C \approx \kB x^2 e^{-x} \to 0$ at low $T$. (c) $\mathrm{N_2}$ vibrational $C/\kB = 0.0017, 0.422, 0.902$ at $300, 1000, 3000\,\mathrm{K}$, explaining $f = 5$ at $300\,\mathrm{K}$. (d) $T = \hbar\omega/[\kB\ln(1 + \hbar\omega/u)]$ gives $30.2\,\mathrm{K}$ vs $7.2\,\mathrm{K}$ at $0.1$ quanta/osc and $615\,\mathrm{K}$ vs $579\,\mathrm{K}$ at $8$ quanta/osc.
+
+  - id: W-12.1-10
+    level: bagrut
+    objectives: [OBJ-12.1-4, OBJ-12.1-8]
+    prompt: >-
+      Ideal gas partition function, the Gibbs $1/N!$ factor, and Sackur–Tetrode. A dilute monatomic ideal gas of $N$ indistinguishable atoms of mass $m$ in a container of volume $V$ at temperature $T$ has semiclassical partition function $Z_N = (V/\lambda^3)^N/N!$, where the thermal de Broglie wavelength is $\lambda = h/\sqrt{2\pi m\kB T}$.
+      (a) Apply Stirling's approximation $\ln N! \approx N\ln N - N$ to $\ln Z_N$, and derive the internal energy $U = \tfrac{3}{2}N\kB T$, the pressure $P = -(\partial F/\partial V)_{T,N} = N\kB T/V$, and the Sackur–Tetrode entropy $S = N\kB[\ln(V/(N\lambda^3)) + 5/2]$.
+      (b) Evaluate $\lambda$, the dimensionless degeneracy ratio $V/(N\lambda^3)$, and the entropy per atom $S/(N\kB)$ for argon ($m = 39.948\,\mathrm{u} = 6.6335 \times 10^{-26}\,\mathrm{kg}$) at $T = 300\,\mathrm{K}$ and $P = 1.00\,\mathrm{bar} = 1.00 \times 10^5\,\mathrm{Pa}$. Verify that the dilute classical condition $V/(N\lambda^3) \gg 1$ holds comfortably.
+      (c) Suppose the Gibbs factor $1/N!$ is omitted, leaving $Z_N^{\mathrm{dist}} = (V/\lambda^3)^N$. Show that $U$ and $P$ are unaffected, but prove that the resulting entropy violates extensivity by $S^{\mathrm{dist}}(2N, 2V, T) - 2S^{\mathrm{dist}}(N, V, T) = 2N\kB\ln 2$, whereas the Sackur–Tetrode entropy is strictly extensive.
+    answer: >-
+      (a) $\ln Z_N = N[\ln(V/(N\lambda^3)) + 1]$, yielding $U = \tfrac{3}{2}N\kB T$, $P = N\kB T/V$, and $S = N\kB[\ln(V/(N\lambda^3)) + 5/2]$. (b) For Ar at $300\,\mathrm{K}, 1.00\,\mathrm{bar}$: $\lambda = 1.60 \times 10^{-11}\,\mathrm{m}$ ($1.595 \times 10^{-11}\,\mathrm{m}$), $V/(N\lambda^3) = 1.02 \times 10^7 \gg 1$, and $S/(N\kB) = 18.6$. (c) Without $1/N!$, $S^{\mathrm{dist}} = N\kB[\ln(V/\lambda^3) + 3/2]$ fails extensivity by $S^{\mathrm{dist}}(2N, 2V) - 2S^{\mathrm{dist}}(N, V) = 2N\kB\ln 2$; with $1/N!$, $V/N$ is intensive so $S(2N, 2V) = 2S(N, V)$.
+    solution:
+      - kind: given
+        text: >-
+          $Z_N = (V/\lambda^3)^N/N!$ with $\lambda = h/\sqrt{2\pi m\kB T} = h\sqrt{\beta/(2\pi m)}$; argon mass $m = 39.948\,\mathrm{u} = 6.6335 \times 10^{-26}\,\mathrm{kg}$, $T = 300\,\mathrm{K}$, $P = 1.00 \times 10^5\,\mathrm{Pa}$, $h = 6.62607 \times 10^{-34}\,\mathrm{J\cdot s}$, $\kB = 1.380649 \times 10^{-23}\,\mathrm{J/K}$.
+      - kind: law
+        text: >-
+          Stirling's approximation $\ln N! \approx N\ln N - N$; canonical relations $U = -(\partial\ln Z_N/\partial\beta)_{V,N}$, $F = -\kB T\ln Z_N$, $P = -(\partial F/\partial V)_{T,N}$, and $S = (U - F)/T = -(\partial F/\partial T)_{V,N}$.
+      - kind: manipulation
+        text: >-
+          (a) Taking the logarithm and applying Stirling gives $\ln Z_N = N\ln(V/\lambda^3) - (N\ln N - N) = N[\ln(V/(N\lambda^3)) + 1]$. Because $\lambda \propto \beta^{1/2}$, $\ln(\lambda^{-3}) = -\tfrac{3}{2}\ln\beta + \mathrm{const}$ (independent of $\beta$ and $V$), so $U = -(\partial\ln Z_N/\partial\beta)_{V,N} = \tfrac{3}{2}N/\beta = \tfrac{3}{2}N\kB T$. From $F = -\kB T\ln Z_N = -N\kB T[\ln(V/(N\lambda^3)) + 1]$, differentiating with respect to $V$ gives $P = -(\partial F/\partial V)_{T,N} = N\kB T/V$ (the ideal-gas equation of state). Finally, $S = (U - F)/T = \tfrac{3}{2}N\kB + N\kB[\ln(V/(N\lambda^3)) + 1] = N\kB[\ln(V/(N\lambda^3)) + \tfrac{5}{2}]$ (agreeing identically with $-(\partial F/\partial T)_{V,N}$).
+          (c) Dropping $1/N!$ replaces $\ln Z_N$ by $\ln Z_N^{\mathrm{dist}} = N\ln(V/\lambda^3)$, which differs only by a $(T, V)$-independent term $\ln N!$. Hence its $\beta$- and $V$-derivatives are untouched ($U = \tfrac{3}{2}N\kB T$ and $P = N\kB T/V$ still hold), while $S^{\mathrm{dist}}(N, V, T) = N\kB[\ln(V/\lambda^3) + \tfrac{3}{2}]$. Doubling the system $(N, V) \to (2N, 2V)$ at fixed $T$ gives $S^{\mathrm{dist}}(2N, 2V, T) - 2S^{\mathrm{dist}}(N, V, T) = 2N\kB[\ln(2V/\lambda^3) - \ln(V/\lambda^3)] = 2N\kB\ln 2 \ne 0$ (the Gibbs paradox: removing a partition between two identical gases would falsely create entropy!). With $1/N!$, $V/N$ is unchanged under $(N, V) \to (2N, 2V)$, so $S(2N, 2V, T) = 2S(N, V, T)$ identically.
+      - kind: formula
+        text: >-
+          $U = \dfrac{3}{2}N\kB T \qquad P = \dfrac{N\kB T}{V} \qquad S = N\kB\!\left[\ln\!\left(\dfrac{V}{N\lambda^3}\right) + \dfrac{5}{2}\right] \qquad S^{\mathrm{dist}}(2N, 2V) - 2S^{\mathrm{dist}}(N, V) = 2N\kB\ln 2$
+      - kind: substitution
+        text: >-
+          (b) For argon at $T = 300\,\mathrm{K}$ and $P = 1.00 \times 10^5\,\mathrm{Pa}$:
+          $2\pi m\kB T = 2\pi(6.6335 \times 10^{-26})(1.380649 \times 10^{-23})(300) = 1.7264 \times 10^{-45}\,\mathrm{kg^2\,m^2\,s^{-2}}$, so $\sqrt{2\pi m\kB T} = 4.1549 \times 10^{-23}\,\mathrm{kg\cdot m/s}$.
+          Thus $\lambda = (6.62607 \times 10^{-34})/(4.1549 \times 10^{-23}) = 1.595 \times 10^{-11}\,\mathrm{m} \approx 1.60 \times 10^{-11}\,\mathrm{m}$, and $\lambda^3 = 4.056 \times 10^{-33}\,\mathrm{m}^3$.
+          From the ideal gas law, the volume per atom is $V/N = \kB T/P = (1.380649 \times 10^{-23})(300)/(1.00 \times 10^5) = 4.142 \times 10^{-26}\,\mathrm{m}^3$.
+          The dimensionless ratio is $V/(N\lambda^3) = (4.142 \times 10^{-26})/(4.056 \times 10^{-33}) = 1.021 \times 10^7 \approx 1.02 \times 10^7 \gg 1$ (mean spacing $(V/N)^{1/3} = 217\,\lambda$, deeply classical!).
+          Therefore $S/(N\kB) = \ln(1.021 \times 10^7) + 2.5 = 16.14 + 2.50 = 18.64 \approx 18.6$.
+      - kind: limit
+        text: >-
+          If you cool the gas at fixed density $N/V$ toward $T \to 0$, $\lambda \propto T^{-1/2} \to \infty$, so $V/(N\lambda^3)$ eventually falls below $1$ and the Sackur–Tetrode formula would turn negative. That breakdown marks where atomic wavepackets overlap ($\lambda \sim (V/N)^{1/3}$) and the semiclassical $Z_N = (V/\lambda^3)^N/N!$ approximation must be replaced by quantum Bose–Einstein or Fermi–Dirac statistics.
+      - kind: units
+        text: >-
+          $[\lambda] = (\mathrm{J\cdot s})/\sqrt{\mathrm{kg\cdot J}} = \mathrm{m}$; $[V/(N\lambda^3)] = \mathrm{m}^3/\mathrm{m}^3 = 1$ (dimensionless); $[S] = [N\kB] = \mathrm{J/K}$; $[P] = [N\kB T/V] = \mathrm{J/m^3} = \mathrm{Pa}$.
+      - kind: result
+        text: >-
+          (a) $U = \tfrac{3}{2}N\kB T$, $P = N\kB T/V$, $S = N\kB[\ln(V/(N\lambda^3)) + 5/2]$. (b) For Ar at $300\,\mathrm{K}, 1.00\,\mathrm{bar}$: $\lambda = 1.60 \times 10^{-11}\,\mathrm{m}$, $V/(N\lambda^3) = 1.02 \times 10^7 \gg 1$, $S/(N\kB) = 18.6$. (c) Omitting $1/N!$ leaves $U$ and $P$ unchanged but breaks extensivity by $S^{\mathrm{dist}}(2N, 2V) - 2S^{\mathrm{dist}}(N, V) = 2N\kB\ln 2$.
+
+challenge:
+  - id: W-12.1-c1
+    stars: 1
+    objectives: [OBJ-12.1-2, OBJ-12.1-4, OBJ-12.1-6]
+    prompt: >-
+      Crystal field splitting and impurity spreading pressure. A solid crystal of volume $V$ contains $N$ similar impurity atoms fixed at random lattice sites (because they cannot move, they are distinguishable). Each impurity has angular momentum $L = 1$ with three states $m = -1, 0, +1$, degenerate in free space. The electric fields of neighboring host atoms split these levels so that $m = 0$ has energy $0$ (non-degenerate) and $m = \pm 1$ have energy $\Delta > 0$ (degeneracy $2$).
+      (a) Write the $N$-impurity partition function $Z_N(T, V)$ and derive the impurity contribution to the internal energy $U(T, N)$.
+      (b) Without doing any calculation, state the impurity contribution to the entropy in the two limits $T \to 0$ and $\kB T \gg \Delta$, and justify both physically.
+      (c) Derive the impurity contribution to the heat capacity $C_V(T, N)$, and determine its asymptotic behavior for both $\kB T \ll \Delta$ and $\kB T \gg \Delta$.
+      (d) The crystal field splitting increases when the crystal is compressed; for modest compressions, $\mathrm{d}\Delta/\mathrm{d}V = -\gamma(\Delta/V)$, where $\gamma > 0$ is a dimensionless constant. Using $F = -\kB T\ln Z_N$ and $P = -(\partial F/\partial V)_{T,N}$, derive the spreading pressure $P(T, N)$ exerted on the host lattice by the impurities, express it in terms of $U(T, N)$, and check its units and temperature limits.
+    answer: >-
+      (a) $Z_N = (1 + 2e^{-\beta\Delta})^N$ and $U(T, N) = \dfrac{2N\Delta}{e^{\Delta/(\kB T)} + 2}$. (b) $S(T \to 0) = 0$ (unique $m = 0$ ground state) and $S(\kB T \gg \Delta) = N\kB\ln 3$ (all $3$ states per impurity equally probable). (c) $C_V(T, N) = N\kB\!\left(\dfrac{\Delta}{\kB T}\right)^2\dfrac{2e^{\Delta/(\kB T)}}{(e^{\Delta/(\kB T)} + 2)^2}$, showing a Schottky-like peak with low-$T$ exponential freeze-out $2N\kB(\Delta/(\kB T))^2 e^{-\Delta/(\kB T)}$ and high-$T$ tail $\tfrac{2}{9}N\kB(\Delta/(\kB T))^2 \to 0$. (d) $P(T, N) = \gamma\,U(T, N)/V = \dfrac{2\gamma N\Delta}{V(e^{\Delta/(\kB T)} + 2)}$ (units $[\Delta/V] = \mathrm{J\,m^{-3}} = \mathrm{Pa}$).
+    solution:
+      - kind: given
+        text: >-
+          $N$ fixed (distinguishable) $L = 1$ impurities in volume $V$; single-impurity spectrum $E(m = 0) = 0$ ($g_0 = 1$) and $E(m = \pm 1) = \Delta > 0$ ($g_1 = 2$); volume dependence $\mathrm{d}\Delta/\mathrm{d}V = -\gamma(\Delta/V)$ with $\gamma > 0$.
+      - kind: law
+        text: >-
+          Distinguishable non-interacting subsystems obey $Z_N = z^N$; canonical relations $U = -(\partial\ln Z_N/\partial\beta)_{V,N}$, $C_V = (\partial U/\partial T)_{V,N}$, $F = -\kB T\ln Z_N$, and $P = -(\partial F/\partial V)_{T,N}$; Boltzmann entropy $S = \kB\ln\Omega$.
+      - kind: manipulation
+        text: >-
+          (a) For one impurity atom, summing over the three $m$-states gives $z = 1 \cdot e^0 + 2 \cdot e^{-\beta\Delta} = 1 + 2e^{-\beta\Delta}$. Because the $N$ impurities sit at fixed lattice sites, $Z_N = z^N = (1 + 2e^{-\beta\Delta})^N$ and $\ln Z_N = N\ln(1 + 2e^{-\beta\Delta})$. Differentiating with respect to $\beta$: $U(T, N) = -\partial\ln Z_N/\partial\beta = N\dfrac{2\Delta e^{-\beta\Delta}}{1 + 2e^{-\beta\Delta}} = \dfrac{2N\Delta}{e^{\Delta/(\kB T)} + 2}$.
+      - kind: reasoning
+        text: >-
+          (b) At $T \to 0$, thermal fluctuations vanish and every impurity settles into its unique non-degenerate $m = 0$ ground state; there is only $\Omega_0 = 1^N = 1$ accessible microstate, so $S(T \to 0) = \kB\ln 1 = 0$. When $\kB T \gg \Delta$, the energy splitting $\Delta$ is negligible compared to thermal energy, so all $3$ states ($m = -1, 0, +1$) per impurity are populated with equal probability $1/3$; the multiplicity is $\Omega_\infty = 3^N$, giving $S(\kB T \gg \Delta) = \kB\ln(3^N) = N\kB\ln 3$.
+      - kind: manipulation
+        text: >-
+          (c) Let $x = \Delta/(\kB T)$, so $U = 2N\Delta/(e^x + 2)$ and $\partial x/\partial T = -\Delta/(\kB T^2) = -x/T$. Differentiating: $C_V = (\partial U/\partial x)(\partial x/\partial T) = \left[-\dfrac{2N\Delta e^x}{(e^x + 2)^2}\right]\left(-\dfrac{\Delta}{\kB T^2}\right) = N\kB\!\left(\dfrac{\Delta}{\kB T}\right)^2\dfrac{2e^{\Delta/(\kB T)}}{(e^{\Delta/(\kB T)} + 2)^2}$.
+          (d) The impurity Helmholtz free energy is $F(T, V, N) = -\kB T\ln Z_N = -N\kB T\ln(1 + 2e^{-\Delta/(\kB T)})$. Only $\Delta(V)$ depends on volume, so $P(T, N) = -(\partial F/\partial V)_{T,N} = N\kB T\dfrac{2e^{-\Delta/(\kB T)}}{1 + 2e^{-\Delta/(\kB T)}}\left(-\dfrac{1}{\kB T}\dfrac{\mathrm{d}\Delta}{\mathrm{d}V}\right) = -\dfrac{2N}{e^{\Delta/(\kB T)} + 2}\dfrac{\mathrm{d}\Delta}{\mathrm{d}V}$. Substituting $\mathrm{d}\Delta/\mathrm{d}V = -\gamma\Delta/V$ yields $P(T, N) = \dfrac{2\gamma N\Delta}{V(e^{\Delta/(\kB T)} + 2)} = \gamma\dfrac{U(T, N)}{V}$.
+      - kind: formula
+        text: >-
+          $Z_N = \left(1 + 2e^{-\beta\Delta}\right)^N \qquad U = \dfrac{2N\Delta}{e^x + 2} \qquad C_V = N\kB x^2\dfrac{2e^x}{(e^x + 2)^2} \qquad P = \gamma\dfrac{U}{V} = \dfrac{2\gamma N\Delta}{V(e^x + 2)}$
+      - kind: limit
+        text: >-
+          Low $T$ ($x = \Delta/(\kB T) \gg 1$): $e^x + 2 \approx e^x$, so $U \approx 2N\Delta e^{-x} \to 0$, $C_V \approx 2N\kB(\Delta/(\kB T))^2 e^{-\Delta/(\kB T)} \to 0$ (exponential freeze-out with prefactor $2$ from the twofold excited degeneracy), and $P \to 0$ (ground-state atoms have $E = 0$ independent of $V$, exerting no pressure). High $T$ ($x \ll 1$): $e^x \to 1$, so $U \to \tfrac{2}{3}N\Delta$ (two of three equal states carry $\Delta$), $C_V \approx \tfrac{2}{9}N\kB(\Delta/(\kB T))^2 \to 0$ (bounded spectrum saturates), and $P \to \tfrac{2}{3}\gamma N\Delta/V$. Between the two zeros, $C_V$ forms a single Schottky-like peak near $x \approx 2.65$ ($\kB T \approx 0.38\,\Delta$, $C_{\max} \approx 0.76\,N\kB$). Physically, $P > 0$ because compressing the crystal raises $\Delta$, so thermally excited impurities push the lattice outward to lower their energy.
+      - kind: units
+        text: >-
+          From $\mathrm{d}\Delta/\mathrm{d}V = -\gamma\Delta/V$, $\gamma$ is dimensionless; $[U/V] = [\Delta/V] = \mathrm{J\,m^{-3}} = \mathrm{N\cdot m\cdot m^{-3}} = \mathrm{N\,m^{-2}} = \mathrm{Pa}$, matching pressure; $[C_V] = [N\kB] = \mathrm{J/K}$.
+      - kind: result
+        text: >-
+          (a) $Z_N = (1 + 2e^{-\beta\Delta})^N$ and $U = 2N\Delta/(e^{\Delta/(\kB T)} + 2)$. (b) $S(T \to 0) = 0$ and $S(\kB T \gg \Delta) = N\kB\ln 3$. (c) $C_V = N\kB(\Delta/(\kB T))^2\cdot 2e^{\Delta/(\kB T)}/(e^{\Delta/(\kB T)} + 2)^2$, with low-$T$ exponential freeze-out $2N\kB x^2 e^{-x}$ and high-$T$ tail $\tfrac{2}{9}N\kB x^2$. (d) $P = \gamma U/V = 2\gamma N\Delta/[V(e^{\Delta/(\kB T)} + 2)]$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Exam 2, Problem 2 (Crystal Field Splitting)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/a0aad59229abbc229e88c1232ed233e3_MIT8_044S13_E2.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-12.1-c2
+    stars: 2
+    objectives: [OBJ-12.1-4, OBJ-12.1-6, OBJ-12.1-8]
+    prompt: >-
+      Adiabatic cooling of a neutral atom trap. A dilute gas of $N$ indistinguishable classical non-interacting atoms of mass $m$ is confined in a 3D neutral-atom trap by the linear radial potential $V(r) = a r$, where $r = (x^2 + y^2 + z^2)^{1/2}$ and $a > 0$ is a tunable trap stiffness parameter. The gas is in thermal equilibrium at temperature $T$.
+      (a) Evaluate the single-particle classical partition function $Z_1(T, a) = \dfrac{1}{h^3}\int \mathrm{d}^3p\,e^{-p^2/(2m\kB T)}\int \mathrm{d}^3r\,e^{-ar/(\kB T)}$ in spherical coordinates ($\mathrm{d}^3r = r^2\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\phi$, solid angle $4\pi$). Express $Z_1$ in the form $Z_1 = A\,T^\alpha a^{-\eta}$, giving the prefactor $A$ and exponents $\alpha$ and $\eta$, and verify that $Z_1$ is dimensionless.
+      (b) Using $Z_N = Z_1^N/N!$, $F = -\kB T\ln Z_N$, and Stirling's approximation, derive the internal energy $U$ (explaining the kinetic and potential contributions) and the entropy $S$ in terms of $N$, $\kB$, and $Z_1(T, a)$ with no derivatives remaining.
+      (c) The gas is cooled by lowering the trap parameter $a$ reversibly from $a_0$ to $a$ while thermally isolated ($\dbar Q = 0$). Find $T(a)$ in terms of $T_0$, $a_0$, and $a$, verify its limiting behavior, and compare it with reversible adiabatic expansion of an ideal gas in a rigid box.
+    answer: >-
+      (a) $Z_1 = A\,T^{9/2}a^{-3}$ with $\alpha = 9/2$, $\eta = 3$, and $A = 8\pi(2\pi m)^{3/2}\kB^{9/2}/h^3$. (b) $U = \tfrac{9}{2}N\kB T$ ($\tfrac{3}{2}N\kB T$ kinetic $+$ $3N\kB T$ potential from the linear 3D trap) and $S = N\kB\!\left[\ln\!\left(\dfrac{Z_1(T, a)}{N}\right) + \dfrac{11}{2}\right]$. (c) Constant $S$ requires $Z_1(T, a) = \mathrm{const} \implies T^{9/2}a^{-3} = \mathrm{const} \implies T(a) = T_0(a/a_0)^{2/3}$.
+    solution:
+      - kind: given
+        text: >-
+          $N$ indistinguishable classical non-interacting atoms of mass $m$ in a 3D potential $V(r) = a r$ ($a > 0$) at equilibrium temperature $T$; reversible adiabatic lowering of $a$ from $a_0$ (at $T_0$) to $a$.
+      - kind: law
+        text: >-
+          Semiclassical single-particle partition function $Z_1 = h^{-3}\int \mathrm{d}^3p\,\mathrm{d}^3r\,e^{-\beta H(\mathbf{r}, \mathbf{p})}$ with $H = p^2/(2m) + ar$; indistinguishable non-interacting gas $Z_N = Z_1^N/N!$; $F = -\kB T\ln Z_N$, $U = -\partial\ln Z_N/\partial\beta$, $S = -(\partial F/\partial T)_{a,N} = (U - F)/T$; reversible adiabatic process satisfies $\mathrm{d}S = 0$.
+      - kind: manipulation
+        text: >-
+          (a) Because $H(\mathbf{r}, \mathbf{p}) = p^2/(2m) + ar$ separates into momentum and position pieces, $Z_1$ factors cleanly. The momentum integral is three identical 1D Gaussians: $h^{-3}\big(\int_{-\infty}^{\infty} e^{-\beta p_x^2/(2m)}\,\mathrm{d}p_x\big)^3 = h^{-3}(2\pi m\kB T)^{3/2} = \lambda^{-3}$. The spatial integral in spherical coordinates is $4\pi\int_0^{\infty} r^2 e^{-\beta a r}\,\mathrm{d}r$. Setting $u = \beta a r$ ($\mathrm{d}r = \mathrm{d}u/(\beta a)$) and using $\int_0^{\infty} u^2 e^{-u}\,\mathrm{d}u = 2! = 2$ gives $4\pi\cdot 2/(\beta a)^3 = 8\pi(\kB T/a)^3$. Multiplying the two factors gives $Z_1(T, a) = \left(\dfrac{2\pi m\kB T}{h^2}\right)^{3/2}\cdot 8\pi\left(\dfrac{\kB T}{a}\right)^3 = 8\pi\left(\dfrac{2\pi m}{h^2}\right)^{3/2}\kB^{9/2}\,T^{9/2}a^{-3}$. Thus $\alpha = 9/2$, $\eta = 3$, and $A = 8\pi(2\pi m)^{3/2}\kB^{9/2}/h^3$.
+      - kind: manipulation
+        text: >-
+          (b) With $Z_N = Z_1^N/N!$ and Stirling's $\ln N! \approx N\ln N - N$: $\ln Z_N = N\ln Z_1 - N\ln N + N = N[\ln(Z_1(T, a)/N) + 1]$, so $F = -N\kB T[\ln(Z_1(T, a)/N) + 1]$. Because $Z_1 \propto T^{9/2}$ at fixed $a$, we have $(\partial\ln Z_1/\partial T)_a = 9/(2T)$. Therefore $U = \kB T^2(\partial\ln Z_N/\partial T)_a = N\kB T^2(9/(2T)) = \tfrac{9}{2}N\kB T$. Computing entropy via $S = (U - F)/T$ (equivalently $-(\partial F/\partial T)_{a,N} = N\kB[\ln(Z_1/N) + 1 + T(\partial\ln Z_1/\partial T)_a]$) gives $S = N\kB\!\left[\ln\!\left(\dfrac{Z_1(T, a)}{N}\right) + \dfrac{11}{2}\right]$.
+      - kind: manipulation
+        text: >-
+          (c) In a reversible adiabatic lowering of $a$ ($\dbar Q = 0$), the entropy $S$ and atom number $N$ remain constant. Because $S$ depends on $(T, a)$ solely through $Z_1(T, a)/N$, holding $S$ fixed forces $Z_1(T, a) = Z_1(T_0, a_0)$. Substituting $Z_1 = A\,T^{9/2}a^{-3}$ gives $T^{9/2}a^{-3} = T_0^{9/2}a_0^{-3}$, so $(T/T_0)^{9/2} = (a/a_0)^3$, and raising both sides to the $2/9$ power yields $T(a) = T_0(a/a_0)^{2/3}$.
+      - kind: formula
+        text: >-
+          $Z_1 = \dfrac{8\pi(2\pi m)^{3/2}\kB^{9/2}}{h^3}\,T^{9/2}a^{-3} \qquad U = \dfrac{9}{2}N\kB T \qquad S = N\kB\!\left[\ln\!\left(\dfrac{Z_1(T, a)}{N}\right) + \dfrac{11}{2}\right] \qquad T(a) = T_0\!\left(\dfrac{a}{a_0}\right)^{2/3}$
+      - kind: reasoning
+        text: >-
+          The internal energy $U = \tfrac{9}{2}N\kB T$ splits cleanly into $\tfrac{3}{2}N\kB T$ of translational kinetic energy (three quadratic momentum terms, $\tfrac{1}{2}\kB T$ each) plus $3N\kB T$ of potential energy (by generalized equipartition for a linear potential $V \propto r^1$ in 3D, $\langle ar \rangle = \kB T\,\int_0^{\infty} u^3 e^{-u}\,\mathrm{d}u / \int_0^{\infty} u^2 e^{-u}\,\mathrm{d}u = (3!/2!)\kB T = 3\kB T$). That extra $3N\kB T$ raises the Sackur–Tetrode additive constant from $5/2$ (rigid box) to $11/2 = 5/2 + 3$ (linear trap).
+      - kind: limit
+        text: >-
+          At $a = a_0$, $T(a_0) = T_0$. Weakening the trap ($a \to 0$) lowers $T \to 0$ as $a^{2/3}$ because the expanding cloud does work against the weakening potential (in reality, classical statistics breaks down once $Z_1/N \sim 1$ and quantum degeneracy sets in). Compare with a 3D ideal gas in a box of volume $V$: there $Z_1 = V/\lambda^3 \propto T^{3/2}V$, so constant $S$ requires $T^{3/2}V = \mathrm{const} \implies T \propto V^{-2/3}$. In the linear trap, the spatial integral $8\pi(\kB T/a)^3$ acts as a temperature-dependent effective trap volume $V_{\mathrm{eff}} \propto (T/a)^3$; keeping $T^{3/2}V_{\mathrm{eff}} \propto T^{9/2}a^{-3}$ constant is the exact same phase-space volume conservation, giving $V_{\mathrm{eff}} \propto a^{-1}$ and $T \propto V_{\mathrm{eff}}^{-2/3} \propto a^{2/3}$.
+      - kind: units
+        text: >-
+          $[a] = [V(r)/r] = \mathrm{J\,m^{-1}}$, so $[\kB T/a] = \mathrm{m}$ and $[(\kB T/a)^3] = \mathrm{m^3}$; $[\lambda^{-3}] = [(m\kB T)^{3/2}/h^3] = \mathrm{m^{-3}}$. Hence $[Z_1] = \mathrm{m^{-3}}\cdot\mathrm{m^3} = 1$ (dimensionless), $[U] = [N\kB T] = \mathrm{J}$, $[S] = [N\kB] = \mathrm{J/K}$, and $[T(a)] = [T_0] = \mathrm{K}$.
+      - kind: result
+        text: >-
+          (a) $Z_1 = A\,T^{9/2}a^{-3}$ with $\alpha = 9/2$, $\eta = 3$, and $A = 8\pi(2\pi m)^{3/2}\kB^{9/2}/h^3$ (dimensionless). (b) $U = \tfrac{9}{2}N\kB T$ and $S = N\kB[\ln(Z_1(T, a)/N) + 11/2]$. (c) Reversible adiabatic weakening of the trap cools the gas as $T(a) = T_0(a/a_0)^{2/3}$.
+    source:
+      name: 'MIT 8.044 Statistical Physics I (OpenCourseWare)'
+      year: 2013
+      problem: 'Problem Set 8, Problem 3 (Neutral Atom Trap)'
+      url: 'https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/e4738e6ad4244bd9b5ac0440238658b6_MIT8_044S13_ps8.pdf'
+      verified: '2026-12-05'
+      adapted: true

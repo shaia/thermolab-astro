@@ -1,0 +1,567 @@
+---
+lang: en
+id: '12.1'
+chapter: 12
+order: 1
+title: 'Everything from one sum: partition functions'
+subtitle: A normalization constant that turns out to hold every thermodynamic quantity; numerical differentiation and its roundoff wall; the ideal paramagnet, the entropy dome and negative temperatures; and the quantum harmonic oscillator recovering equipartition and freeze-out
+minutes: 60
+objectives:
+  - id: OBJ-12.1-1
+    text: Compute Z = Σ exp(−E_s / k_B T) for a system with given levels, and explain why the normalization determines everything — derivatives of ln Z with respect to β are the cumulants of the energy distribution.
+  - id: OBJ-12.1-2
+    text: Derive U = −∂(ln Z)/∂β and apply it analytically and numerically to the two-level system, the paramagnet, and the harmonic oscillator.
+  - id: OBJ-12.1-3
+    text: Prove Var(E) = ∂²(ln Z)/∂β² = k_B T² C_V, and show that the relative energy fluctuation of N independent subsystems scales as N^(−1/2).
+  - id: OBJ-12.1-4
+    text: Derive F = −k_B T ln Z by checking it against F = U − TS and S = −(∂F/∂T)_V, and classify it as a theorem connecting the canonical ensemble to thermodynamics rather than a definition.
+  - id: OBJ-12.1-5
+    text: Reconstruct U(T), S(T), F(T), and C_V(T) from Z by controlled numerical differentiation; state and verify the stencil order, and explain the truncation–roundoff trade-off in choosing the step.
+  - id: OBJ-12.1-6
+    text: Use Z_N = z^N for independent distinguishable subsystems to solve the ideal paramagnet — M = Nμ tanh(μB / k_B T), the Curie limit M = Nμ²B / (k_B T), saturation M → Nμ, and the Schottky peak.
+  - id: OBJ-12.1-7
+    text: Read the paramagnet S(U) dome — β = (1/k_B) ∂S/∂U crosses zero at the peak and turns negative beyond it — and predict that an inverted population gives heat to any positive-temperature body, so negative temperature is hotter than T = ∞, not colder than absolute zero.
+  - id: OBJ-12.1-8
+    text: Recover equipartition, U → k_B T, as the high-temperature limit of the quantum harmonic oscillator, predict exponential freeze-out of C_V when k_B T ≪ ħω, and derive the Sackur–Tetrode ideal-gas entropy with the Gibbs 1/N! factor.
+prerequisites: ['0.1', '1.1', '4.1', '5.1']
+figures: [fig-12-1a, fig-12-1b]
+---
+
+import PartitionMachine from '~/sims/PartitionMachine.astro';
+import ParamagnetDome from '~/sims/ParamagnetDome.astro';
+import Lab from '~/components/Lab.astro';
+import LessonLink from '~/components/LessonLink.astro';
+
+<Spread
+  fig="fig-12-1a"
+  n="12.1a"
+  caption="The partition-function machine, computed live from the ported library. Reconstruct view: mean energy $U$, entropy $S$, free energy $F$, and heat capacity $C$ of a two-level system, an ideal paramagnet, or a quantum harmonic oscillator recovered purely from central differences of $\ln Z(\beta)$ against the exact closed forms. Step trade-off view: relative error of $U$ and $C$ versus the relative step $h/\beta$ on a log–log scale, showing $O(h^2)$ truncation convergence meeting the floating-point roundoff wall ($\epsilon/h$ for $U$, $\epsilon/h^2$ for $C$). Freeze-out view: occupation probabilities $P_n$ of the harmonic ladder $E_n = \hbar\omega(n + \tfrac{1}{2})$ alongside $C/\kB$, dropping off the equipartition plateau $C = \kB$ as $\kB T/\hbar\omega$ falls below unity."
+  figure={PartitionMachine}
+  figureProps={{ view: 'reconstruct' }}
+>
+
+<Hook title="The number you divide by">
+
+When a system sits in <Term id="thermal-contact">thermal contact</Term> with a large heat bath at <Term id="temperature">temperature</Term> $T$, the canonical <Term id="ensemble">ensemble</Term> assigns <Term id="microstate">microstate</Term> $s$ of energy $E_s$ the probability $P_s = e^{-\beta E_s}/Z$, where $\beta = 1/(\kB T)$ and
+
+$$
+Z(\beta) = \sum_s e^{-\beta E_s}
+$$
+
+is whatever number makes those probabilities add up to one. At first sight $Z$ looks like pure bookkeeping — a normalization constant you divide by and forget.
+
+Now do something that looks pointless with it: take its logarithm, and differentiate with respect to $\beta$. Hand a computer nothing except a black-box function returning the single number $\ln Z(T)$ at three neighbouring temperatures. Nothing in that routine knows the energy levels, the probabilities, or the microscopic model — yet out pop the exact mean energy $U$, the exact <Term id="entropy">entropy</Term> $S$, the exact Helmholtz free energy $F$, and the exact <Term id="heat-capacity">heat capacity</Term> $C_V$.
+
+**The puzzle:** $Z$ was introduced as the number you divide by. Why does it contain the mean energy, the energy fluctuations, the heat capacity, the entropy, and the free energy of the entire system? The answer takes three lines of calculus and makes $Z$ the central machine of equilibrium statistical mechanics.
+
+</Hook>
+
+<Predict
+  id="pred-12-1"
+  prompt="An isolated paramagnet of 100 spin-1/2 moments is prepared with 85 moments reversed against the field, giving it a negative temperature T = −0.79 K. It is placed in thermal contact with an Einstein solid of 200 oscillators at T = 1344 K. Which way does heat flow?"
+  choices={[
+    'From the 1344 K solid into the −0.79 K paramagnet, because −0.79 K is colder than 1344 K.',
+    'From the −0.79 K paramagnet into the 1344 K solid, because β₁ < 0 < β₂ makes any negative temperature hotter than every positive temperature.',
+    'No heat flows, because a negative-temperature system cannot exchange energy with a positive-temperature body.',
+    'From the solid into the paramagnet until the paramagnet warms to 0 K, where heat flow stops.',
+  ]}
+  answer={1}
+>
+
+Commit to an answer before scrolling. Most readers get the direction backwards until they read the slope of the entropy dome in spread 12.1b.
+
+</Predict>
+
+<Explore title="One machine, three systems">
+
+<Step fig="fig-12-1a" set={{ view: 'reconstruct' }} id="explore-reconstruct">
+
+Start in the **reconstruct** view of figure 12.1a. The smooth black curves are exact closed forms computed level by level; the blue dots come from differentiating $\ln Z$ numerically at three nearby temperatures without ever seeing a single probability $P_s$. Shrink the step $h/\beta$ and watch $U$, $S$, and $C$ settle onto the exact curves, while $F = -\kB T\ln Z$ needs no derivative at all and sits on its curve from the start. Switch between the two-level system, the paramagnet, and the harmonic oscillator: one single routine solves all three.
+
+</Step>
+
+<Step fig="fig-12-1a" set={{ view: 'step-tradeoff' }} id="explore-step">
+
+Switch to the **step trade-off** view. Halving the relative step $h/\beta$ at first divides the error by four — classic second-order convergence. Keep shrinking $h/\beta$ past $10^{-5}$ for $U$, or past $10^{-4}$ for $C$, and watch the error turn around and *grow*. The second derivative $C$ hits the wall first and blows up catastrophically by $10^{-8}$.
+
+</Step>
+
+<Step fig="fig-12-1a" set={{ view: 'freeze-out' }} id="explore-freeze">
+
+Now switch to the **freeze-out** view for a quantum harmonic oscillator of spacing $\hbar\omega$. When $\kB T \gg \hbar\omega$, dozens of levels are occupied and the heat capacity sits flat on the classical equipartition plateau $C = \kB$. Cool the oscillator below $\kB T \sim \hbar\omega$: the bar chart collapses onto the ground state $n = 0$ and the heat capacity plunges exponentially toward zero.
+
+</Step>
+
+<Lab notebook="12-partition-functions" />
+
+</Explore>
+
+<Explain title="One sum generates everything" id="generating-function">
+
+<Step fig="fig-12-1a" set={{ view: 'reconstruct' }} id="mean-energy">
+
+**System, boundary, and sign convention.** Consider a system with a fixed list of energy levels $E_s$ (fixed volume or fixed magnetic field, so no work is done: $\dbar\Won = 0$ in <LessonLink id="5.1" anchor="sign-convention">lesson 5.1's first law</LessonLink> $\mathrm{d}U = \dbar Q + \dbar\Won$), in thermal contact with an infinite bath at temperature $T$. Where those quantum levels come from is taken as an input here; a degenerate level holding $g$ microstates is counted $g$ times in the sum.
+
+Because every exponent $\beta E_s$ is a ratio of two energies, $Z(\beta)$ is dimensionless. A level $5\,\kB T$ above the ground state carries a weight $e^{-5} = 0.0067$ (occupied less than once in a hundred), and one $10\,\kB T$ up carries $e^{-10} = 4.5 \times 10^{-5}$: at any temperature only levels within a few $\kB T$ of the ground state contribute, so $Z$ counts roughly how many microstates are thermally accessible.
+
+Differentiating $Z(\beta) = \sum_s e^{-\beta E_s}$ term by term brings down $-E_s$ from each exponential, and dividing by $Z$ turns the weighted sum into the canonical average:
+
+$$
+-\frac{1}{Z}\frac{\partial Z}{\partial\beta} = \sum_s E_s\,\frac{e^{-\beta E_s}}{Z} = \sum_s E_s P_s = \langle E \rangle = U
+$$
+
+<Formula tex="Z(\beta) = \sum_s e^{-\beta E_s} \qquad P_s = \frac{e^{-\beta E_s}}{Z} \qquad U = -\frac{\partial\ln Z}{\partial\beta}" label="The partition function, canonical probabilities, and mean energy from one derivative of ln Z" />
+
+The logarithm is not decoration: $\partial\ln Z/\partial\beta = (\partial Z/\partial\beta)/Z$ is what supplies the denominator $Z$ automatically. For a two-level system with energies $0$ and $\Delta$, $Z = 1 + e^{-\beta\Delta}$ immediately yields
+
+$$
+U = -\frac{\partial}{\partial\beta}\ln\left(1 + e^{-\beta\Delta}\right) = \frac{\Delta\,e^{-\beta\Delta}}{1 + e^{-\beta\Delta}} = \frac{\Delta}{e^{\beta\Delta} + 1}
+$$
+
+without writing down a single probability.
+
+</Step>
+
+<Step fig="fig-12-1a" set={{ view: 'reconstruct' }} id="fluctuations-cv">
+
+**The second derivative: fluctuations and heat capacity.** Differentiate once more using the quotient rule on $U = -(\partial Z/\partial\beta)/Z$:
+
+$$
+\frac{\partial^2\ln Z}{\partial\beta^2} = \frac{1}{Z}\frac{\partial^2 Z}{\partial\beta^2} - \left(\frac{1}{Z}\frac{\partial Z}{\partial\beta}\right)^2 = \langle E^2 \rangle - \langle E \rangle^2 = \sigma_E^2
+$$
+
+The second derivative is the <Term id="variance">variance</Term> of the system's canonical energy. Because it is also $-\partial U/\partial\beta$, converting from $\beta$ to $T$ via $\mathrm{d}\beta/\mathrm{d}T = -1/(\kB T^2)$ links energy <Term id="fluctuation">fluctuations</Term> directly to the fixed-level heat capacity $C_V = (\partial U/\partial T)_{V,N}$:
+
+<Formula tex="\sigma_E^2 = \langle E^2 \rangle - \langle E \rangle^2 = \frac{\partial^2\ln Z}{\partial\beta^2} = \kB T^2\,C_V" label="Energy variance and heat capacity from the second derivative of ln Z" />
+
+Two consequences follow in three lines. First, $C_V \ge 0$ for *every* system in canonical equilibrium, because a variance cannot be negative. Second, a macroscopic *response* — how much heat it takes to warm the system — is fixed by how much its energy *fluctuates* spontaneously at equilibrium, an idea that returns in <LessonLink id="15.1" anchor="identities">lesson 15.1</LessonLink> and in our later study of fluctuations and transport.
+
+This solves the puzzle of the hook. The normalization $Z(\beta)$ is not one static number but a *function* of $\beta$. Taking its logarithm produces the <Term id="generating-function">generating function</Term> of the canonical energy distribution: successive derivatives of $\ln Z(\beta)$ yield, up to alternating signs, every <Term id="cumulant">cumulant</Term> — mean, variance, skewness, and beyond.
+
+</Step>
+
+<Step fig="fig-12-1a" set={{ view: 'reconstruct' }} id="free-energy-theorem">
+
+**The free energy — a theorem, not a definition.** In macroscopic thermodynamics, the Helmholtz free energy is already defined as the Legendre transform $F \equiv U - TS$, with $S = -(\partial F/\partial T)_{V,N}$ and no mention of microstates. Now test the statistical candidate $F_Z \equiv -\kB T\ln Z$. Using $\partial\ln Z/\partial T = (\partial\ln Z/\partial\beta)(\mathrm{d}\beta/\mathrm{d}T) = U/(\kB T^2)$,
+
+$$
+-\frac{\partial F_Z}{\partial T} = \kB\ln Z + \kB T\,\frac{U}{\kB T^2} = \frac{U - F_Z}{T} \equiv S_Z
+$$
+
+So $F_Z = U - T S_Z$ automatically has the Legendre structure. That alone is not a proof, because $S_Z$ has so far only been named; we must prove that $S_Z$ is the *thermodynamic* entropy. Two checks settle it:
+
+1. **It obeys Clausius.** Writing $S_Z = \kB(\ln Z + \beta U)$ at fixed levels gives
+
+$$
+\mathrm{d}S_Z = \kB\left(\frac{\partial\ln Z}{\partial\beta}\,\mathrm{d}\beta + U\,\mathrm{d}\beta + \beta\,\mathrm{d}U\right) = \kB\beta\,\mathrm{d}U = \frac{\dbar Q}{T}
+$$
+
+because the first two terms cancel ($\partial\ln Z/\partial\beta = -U$) and $\mathrm{d}U = \dbar Q$ when no work is done. That matches the Clausius definition $\mathrm{d}S = \dbar Q_{\mathrm{rev}}/T$ up to an additive constant.
+
+2. **It counts microstates.** Substituting $\ln P_s = -\beta E_s - \ln Z$ into $-\kB\sum_s P_s\ln P_s$ gives $\kB(\beta U + \ln Z) = S_Z$, the <Term id="gibbs-entropy">Gibbs entropy</Term>. When all $\Omega$ accessible microstates are equally probable ($P_s = 1/\Omega$), this reduces to $\kB\ln\Omega$ — fixing the additive constant as well. As $T \to 0$, the system settles into its $g_0$ ground microstates and $S_Z \to \kB\ln g_0$.
+
+<Formula tex="F = -\kB T\ln Z \qquad S = -\left(\frac{\partial F}{\partial T}\right)_{V,N} = \kB\left(\ln Z + \beta U\right) = -\kB\sum_s P_s\ln P_s" label="Helmholtz free energy and thermodynamic entropy as theorems of the canonical ensemble" />
+
+<Note kind="note">
+
+**Epistemic status: theorem, not definition.** Writing $F \equiv -\kB T\ln Z$ as a definition would skip the entire bridge between statistical mechanics and thermodynamics. Because $F = U - TS$ is already defined macroscopically, $F = -\kB T\ln Z$ is a **theorem** — and the payoff is immense: once levels are allowed to depend on $V$ and $N$, $\ln Z$ yields the complete fundamental relation $F(T, V, N)$, pressure and chemical potential included.
+
+</Note>
+
+</Step>
+
+</Explain>
+
+<Explain title="Numerical reconstruction and the step trade-off" id="step-tradeoff">
+
+<Step fig="fig-12-1a" set={{ view: 'step-tradeoff' }} id="stencil-order">
+
+**The machine in code.** Given only a callback returning $\ln Z(T)$, our library differentiates in $\beta$ with symmetric central differences at a relative step $h = r\beta$:
+
+<Formula tex="U \approx -\frac{\ln Z(\beta + h) - \ln Z(\beta - h)}{2h} \qquad \sigma_E^2 \approx \frac{\ln Z(\beta + h) - 2\ln Z(\beta) + \ln Z(\beta - h)}{h^2}" label="Second-order central-difference stencils in β; optimal steps balance O(h²) truncation against O(ε/h) and O(ε/h²) roundoff" />
+
+and then sets $C = \sigma_E^2/(\kB T^2)$, $F = -\kB T\ln Z$, and $S = \kB(\ln Z + \beta U)$. Across a thousand temperatures from $0.1$ to $10$ times the level gap ($\varepsilon = 10^{-21}\,\mathrm{J}$, $\varepsilon/\kB = 72.4\,\mathrm{K}$), the reconstructed $U$ agrees with the closed form to $6 \times 10^{-10}$ for the two-level system, $7 \times 10^{-9}$ for a paramagnet of $10^4$ moments, and $8 \times 10^{-11}$ for the harmonic oscillator, with $S$ accurate to $2 \times 10^{-7}$. Likewise, computing $F_Z = -\kB T\ln Z$ and $U - TS$ independently from explicit level probabilities $P_n$ at $20$, $72.4$, and $300\,\mathrm{K}$ agrees to $2 \times 10^{-16}$, confirming the Gibbs-entropy bridge numerically to the last bit.
+
+**Why the step cannot be too small.** Both central stencils are second order: their Taylor truncation error shrinks as $O(h^2)$. On the oscillator at $\kB T = \hbar\omega$, halving $h$ from $\beta/10$ to $\beta/160$ divides the error of $U$ by $4.02, 4.00, 4.00, 4.00$, giving a log–log fitted slope of $2.002 \pm 0.001$ for both $U$ and $C$.
+
+Keep shrinking $h$, however, and the trend reverses:
+
+| Relative step $h/\beta$ | $10^{-3}$ | $10^{-4}$ | $10^{-5}$ | $10^{-6}$ | $10^{-7}$ | $10^{-8}$ | $10^{-9}$ |
+|---|---|---|---|---|---|---|---|
+| Error in $U$ | $3 \times 10^{-7}$ | $3 \times 10^{-9}$ | $3 \times 10^{-11}$ | — | $5 \times 10^{-10}$ | — | $10^{-7}$ |
+| Error in $C$ | — | $7 \times 10^{-9}$ | — | $3 \times 10^{-4}$ | — | $400\%$ | — |
+
+The culprit is floating-point **roundoff cancellation**. As $h \to 0$, $\ln Z(\beta + h)$ and $\ln Z(\beta - h)$ agree in more and more of their sixteen decimal digits, leaving only garbage digits in their difference. Dividing that noise by $h$ makes the roundoff error of $U$ grow as $\epsilon/h$, while dividing by $h^2$ makes the roundoff error of $C$ explode as $\epsilon/h^2$ (where $\epsilon \approx 2.2 \times 10^{-16}$ is float64 machine precision). Balancing truncation against roundoff fixes the optimal steps:
+
+$$
+\frac{h_U}{\beta} \sim \epsilon^{1/3} \approx 6 \times 10^{-6} \qquad \frac{h_C}{\beta} \sim \epsilon^{1/4} \approx 1.2 \times 10^{-4}
+$$
+
+Those are the defaults in figure 12.1a. In the far cold or hot tails where $C$ is exponentially small, $\ln Z$ barely curves and even the optimal stencil loses precision — there, summing $\langle E^2\rangle - \langle E\rangle^2$ over levels (which never subtracts nearly equal values of $\ln Z$) is the better tool.
+
+</Step>
+
+</Explain>
+
+<Explain title="Harmonic oscillator, equipartition, and freeze-out" id="freeze-out">
+
+<Step fig="fig-12-1a" set={{ view: 'freeze-out' }} id="oscillator-limits">
+
+**The quantum harmonic ladder.** A single quantum harmonic oscillator — and one oscillator of <LessonLink id="1.1">lesson 1.1</LessonLink>'s <Term id="einstein-solid">Einstein solid</Term> — has infinitely many equally spaced levels $E_n = \hbar\omega(n + \tfrac{1}{2})$ for $n = 0, 1, 2, \ldots$, separated by one <Term id="energy-quantum">energy quantum</Term> $\hbar\omega$. Setting $x = \hbar\omega/(\kB T)$, the partition function is an exact geometric series, and differentiating $\ln z$ once and twice gives $U$ and $C$:
+
+<Formula tex="z = \frac{e^{-x/2}}{1 - e^{-x}} \qquad U = \hbar\omega\left(\frac{1}{2} + \frac{1}{e^x - 1}\right) \qquad C = \kB\left(\frac{x}{2\sinh(x/2)}\right)^2 \qquad x = \frac{\hbar\omega}{\kB T}" label="Quantum harmonic oscillator: partition function, mean energy with zero-point term, and Einstein heat capacity" />
+
+The constant $\tfrac{1}{2}\hbar\omega$ is the <Term id="zero-point-energy">zero-point energy</Term>. Removing it multiplies every Boltzmann factor by $e^{x/2}$, which adds $\tfrac{1}{2}\beta\hbar\omega$ to $\ln z$: $U$ and $F$ both shift down by $\tfrac{1}{2}\hbar\omega$, while $S = (U - F)/T$ and $C = \partial U/\partial T$ are completely untouched.
+
+**Two limits — and where equipartition comes from.**
+
+- **Hot limit ($\kB T \gg \hbar\omega$, $x \ll 1$).** Expanding $e^x - 1 = x + \tfrac{1}{2}x^2 + \tfrac{1}{6}x^3 + \cdots$ gives $U = \kB T + (\hbar\omega)^2/(12\,\kB T) + \cdots \to \kB T$ and $C \to \kB$. That recovers <Term id="equipartition">equipartition</Term> ($\tfrac{1}{2}\kB T$ each for kinetic and potential energy) as a *high-temperature approximation* of a partition function, with fractional error $\approx x^2/12$ in $U$. Numerically, the thermal energy above the ground state divided by $\kB T$ is $0.9950$ at $\kB T = 100\,\hbar\omega$, $0.951$ at $10\,\hbar\omega$, and $0.582$ at $\hbar\omega$.
+- **Cold limit ($\kB T \ll \hbar\omega$, $x \gg 1$).** Now $e^x \gg 1$, so the oscillator sits locked in its ground state $n = 0$ and
+
+$$
+C \approx \kB\left(\frac{\hbar\omega}{\kB T}\right)^2 e^{-\hbar\omega/(\kB T)}
+$$
+
+drops exponentially to zero: at $\kB T/\hbar\omega = 10, 1, 0.2, 0.1$, $C/\kB = 0.9992, 0.921, 0.171, 0.0045$. The mode cannot absorb tiny sips of heat because its smallest allowed bite is a full quantum $\hbar\omega$, which the cold bath almost never supplies. The degree of freedom has undergone <Term id="freeze-out">freeze-out</Term>.
+
+**Solids, air, and re-reading lesson 1.1.** A crystal of $N$ atoms has $3N$ vibrational modes. Giving each $\kB$ yields the <Term id="dulong-petit-law">Dulong–Petit law</Term> $C_V = 3N\kB$, which works at room temperature for many solids and fails for *every* solid when cold because its modes freeze out. The same freeze-out explains why room-temperature air ($\mathrm{N_2}$, vibrational quantum $\hbar\omega/\kB = 3353\,\mathrm{K}$) has $C_V = \tfrac{5}{2}N\kB$ rather than $\tfrac{7}{2}N\kB$: its vibrational mode contributes only $0.0017\,\kB$ at $300\,\mathrm{K}$, thawing to $0.422\,\kB$ at $1000\,\mathrm{K}$ and $0.90\,\kB$ at $3000\,\mathrm{K}$.
+
+It also upgrades <LessonLink id="1.1">lesson 1.1</LessonLink>'s Einstein-solid thermometer. Lesson 1.1 read temperature from equipartition, $T_{\mathrm{eq}} = U/(n\kB)$, and warned that it breaks down when cold. Inverting the oscillator's thermal energy $U(T)$ above the ground state gives the exact thermometer:
+
+$$
+T = \frac{\hbar\omega}{\kB\ln\big(1 + n\hbar\omega/U\big)}
+$$
+
+which agrees with the thermodynamic-limit (Stirling) microcanonical slope of $S(U)$ to $10^{-14}$. At $8$ quanta per oscillator ($\varepsilon/\kB = 72.4\,\mathrm{K}$), equipartition reads $579\,\mathrm{K}$ against the exact $615\,\mathrm{K}$ (off by the half-quantum shift $36\,\mathrm{K}$); at $0.1$ quanta per oscillator, equipartition reads $7.2\,\mathrm{K}$ against the exact $30.2\,\mathrm{K}$ — four times too cold.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-12-1b"
+  n="12.1b"
+  caption="The ideal spin-1/2 paramagnet, its microcanonical entropy dome, and spin–solid contact, computed live from the ported library. Curie view: magnetization $M/(N\mu) = \tanh(\mu B/\kB T)$ (solid) against Curie's law $M/(N\mu) = \mu B/\kB T$ (dashed) and saturation at $1$ (dotted), paired with the Schottky heat-capacity peak $C/(N\kB) = x^2/\cosh^2 x$. Dome view: exact microcanonical entropy $S/\kB = \ln\binom{N}{n}$ for $N = 100$ moments across $U = \mu B(2n - N)$ with its sliding tangent and inverse-temperature curve $\beta = (1/\kB)\,\partial S/\partial U$ crossing zero at the peak into negative temperature. Contact view: total log-multiplicity $\ln\Omega_{\mathrm{tot}}$ of $N = 100$ spins (started inverted at $n$ reversed moments) touching an Einstein solid of $200$ oscillators, showing spontaneous heat transfer from spins to solid at every positive solid temperature."
+  figure={ParamagnetDome}
+  figureProps={{ view: 'curie' }}
+>
+
+<Explain title="Factorization and the ideal paramagnet" id="paramagnet">
+
+<Step fig="fig-12-1b" set={{ view: 'curie' }} id="factorization-step">
+
+**Independent subsystems factorize.** Suppose a system consists of $N$ independent, *distinguishable* subsystems — for instance, magnetic atoms pinned to labelled crystal lattice sites — each with single-part partition function $z$. Because a global microstate is a list $(s_1, \ldots, s_N)$ with total energy $E = E_{s_1} + \cdots + E_{s_N}$, the exponential of a sum splits into a product of sums:
+
+<Formula tex="Z_N = z^N \qquad \ln Z_N = N\ln z \qquad \frac{\sigma_E}{|U|} = \frac{\sigma_1}{\sqrt{N}\,|u_1|} \propto N^{-1/2}" label="Factorization for N independent distinguishable subsystems and the inverse-square-root law for energy fluctuations" />
+
+Because $\ln Z_N = N\ln z$, every quantity derived from it — $U$, $S$, $F$, $C$, and the variance $\sigma_E^2$ — is <Term id="extensive">extensive</Term>. The <Term id="standard-deviation">standard deviation</Term> $\sigma_E = \sqrt{N}\,\sigma_1$ grows only as $\sqrt{N}$, so the relative energy fluctuation $\sigma_E/|U|$ shrinks as $N^{-1/2}$, reproducing <LessonLink id="4.1" anchor="derive">lesson 4.1</LessonLink>'s $N^{-1/2}$ law straight from $\partial^2\ln Z/\partial\beta^2$. For the paramagnet below at $1\,\mathrm{K}$ and $1\,\mathrm{T}$, numerical differentiation measures $\sigma_E/|U| = 0.437$ at $N = 10$, $0.0437$ at $N = 1000$, and $0.00138$ at $N = 10^6$ — a fitted exponent of $-0.5000000$.
+
+**The ideal spin-$1/2$ paramagnet.** A <Term id="paramagnet">paramagnet</Term> carries permanent, non-interacting moments $\mu$ in an external field $B$, each with energy $-\mu B$ (aligned) or $+\mu B$ (reversed). With $x = \mu B/(\kB T)$, <Term id="factorization">factorization</Term> gives $\ln Z_N = N\ln(2\cosh x)$, mean energy $U = -N\mu B\tanh x = -MB$, <Term id="magnetization">magnetization</Term> $M$, and heat capacity $C$:
+
+<Formula tex="z = 2\cosh x \qquad M = N\mu\tanh x \qquad C = N\kB\,\frac{x^2}{\cosh^2 x} \qquad x = \frac{\mu B}{\kB T}" label="Ideal spin-1/2 paramagnet: single-spin sum, magnetization (Curie law to saturation), and Schottky heat capacity" />
+
+Two physical regimes appear in the **Curie** view of figure 12.1b:
+
+- **Weak field or high temperature ($\mu B \ll \kB T$).** Since $\tanh x \approx x$, $M \approx N\mu^2 B/(\kB T)$ — <Term id="curie-law">Curie's law</Term>. Halving $T$ doubles $M$: for electron moments ($\mu = 9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}}$) in $B = 1\,\mathrm{T}$ ($\mu B/\kB = 0.672\,\mathrm{K}$), $M/(N\mu)$ rises from $0.00224$ at $300\,\mathrm{K}$ to $0.00448$ at $150\,\mathrm{K}$ (ratio $1.99999$).
+- **Strong field or low temperature ($\mu B \gg \kB T$).** Since $\tanh x \to 1$, $M \to N\mu$ — <Term id="magnetic-saturation">magnetic saturation</Term>. At $1\,\mathrm{K}$ in $1\,\mathrm{T}$, the true $M/(N\mu) = 0.586$ while Curie's law predicts $0.672$ ($15\%$ too high); at $0.3\,\mathrm{K}$, $M/(N\mu) = 0.978$ while Curie's law nonsensically predicts $2.24$.
+
+The heat capacity $C = N\kB x^2/\cosh^2 x$ vanishes both when cold (every spin locked aligned) and when hot (spins already split 50–50), peaking at $0.44\,\kB$ per spin near $\kB T \approx 0.83\,\mu B = 0.42\,\Delta$ — the <Term id="schottky-anomaly">Schottky anomaly</Term>, an experimental fingerprint of hidden two-level gaps in a solid. And because the paramagnet's entropy $S = N\kB[\ln(2\cosh x) - x\tanh x]$ depends *only* on the ratio $B/T$, magnetizing a salt at low temperature, isolating it, and ramping $B$ down at constant $S$ lowers $T$ in direct proportion to $B$ — **magnetic refrigeration** into the millikelvin regime. The same two-level partition sum also governs lattice vacancy fractions $e^{-E_{\mathrm{v}}/(\kB T)}/(1 + e^{-E_{\mathrm{v}}/(\kB T)})$ and chemical isomer ratios $[B]/[A] = e^{-\Delta/(\kB T)}$.
+
+</Step>
+
+</Explain>
+
+<Explain title="The entropy dome and negative temperature" id="negative-temperature">
+
+<Step fig="fig-12-1b" set={{ view: 'dome' }} id="entropy-dome">
+
+**Counting an isolated paramagnet.** Now disconnect the bath and examine an <Term id="isolated-system">isolated system</Term> of $N$ spins at fixed energy. When $n$ spins point against the field and $N - n$ along it, the energy runs across a *bounded* band from $-N\mu B$ to $+N\mu B$, and the number of microstates is the <Term id="binomial-coefficient">binomial coefficient</Term> $\Omega = \binom{N}{n}$. Applying <Term id="stirling-approximation">Stirling's approximation</Term> to $S = \kB\ln\binom{N}{n}$ yields the thermodynamic inverse temperature $\beta = (1/\kB)\,\partial S/\partial U$:
+
+<Formula tex="U = \mu B\,(2n - N) \qquad S = \kB\ln\binom{N}{n} \qquad \beta = \frac{1}{\kB}\frac{\partial S}{\partial U} \approx \frac{1}{2\mu B}\ln\frac{N - n}{n}" label="Microcanonical paramagnet: bounded energy band, entropy dome, and inverse temperature crossing zero at the peak" />
+
+Slide along the **dome** view of figure 12.1b for $N = 100$ moments ($\mu B/\kB = 0.672\,\mathrm{K}$). The entropy rises from $0$ at $n = 0$ to a peak of $66.78\,\kB$ at $n = 50$ ($U = 0$, compared with Stirling's leading term $N\ln 2 = 69.31\,\kB$) and falls symmetrically back to $0$ at $n = 100$. Its exact discrete central-difference slope $\beta$ (which agrees closely with Stirling's continuous formula, e.g. $-0.79\,\mathrm{K}$ vs $-0.77\,\mathrm{K}$ at $n = 85$) tracks three distinct regimes:
+
+| Moments reversed $n$ | $10$ | $30$ | $49$ | $50$ | $51$ | $70$ | $85$ |
+|---|---|---|---|---|---|---|---|
+| Temperature $T$ ($\mathrm{K}$) | $0.62$ | $1.60$ | $33.9$ | $\pm\infty$ | $-33.9$ | $-1.60$ | $-0.79$ |
+
+- For $n < N/2$, adding energy opens more microstates: $\beta > 0$ and $T > 0$, matching the canonical Boltzmann ratio $n/(N - n) = e^{-2\beta\mu B}$.
+- At $n = N/2$, the dome is flat: $\beta = 0$, meaning $T = \pm\infty$.
+- For $n > N/2$ — a <Term id="population-inversion">population inversion</Term> with more spins pointing against the field than along it — adding energy *removes* microstates ($\partial S/\partial U < 0$), so $\beta < 0$ and the system has a <Term id="negative-temperature">negative temperature</Term>. This can happen *only* when the energy spectrum has an upper bound; a gas or harmonic oscillator has no ceiling and never reaches $T < 0$.
+
+</Step>
+
+<Step fig="fig-12-1b" set={{ view: 'contact' }} id="spin-solid-contact">
+
+**Which way does heat flow?** Temperature exists to tell us which way <Term id="heat">heat</Term> flows. Place body 1 (the paramagnet) in thermal contact with any body 2, the pair isolated ($\mathrm{d}U_2 = -\mathrm{d}U_1$). The second law requires total entropy to increase:
+
+<Formula tex="\frac{\mathrm{d}S_{\mathrm{tot}}}{\kB} = (\beta_1 - \beta_2)\,\mathrm{d}U_1 > 0 \qquad +0\,\mathrm{K} \to +300\,\mathrm{K} \to \pm\infty \to -300\,\mathrm{K} \to -0\,\mathrm{K}" label="Direction of spontaneous heat flow (smaller β to larger β) and the true cold-to-hot ordering of temperature" />
+
+Spontaneous heat flow moves energy *out* of the smaller $\beta$ and *into* the larger $\beta$. For an inverted paramagnet ($\beta_1 < 0$) touching *any* ordinary body at *any* positive temperature ($\beta_2 > 0$), we have $\beta_1 - \beta_2 < 0$, so $\mathrm{d}S_{\mathrm{tot}} > 0$ demands $\mathrm{d}U_1 < 0$. **Every negative temperature is hotter than $T = \pm\infty$, and hotter than every positive temperature.** Hotness is ordered smoothly by $-\beta$ increasing from $-\infty$ to $+\infty$; the variable $T = 1/(\kB\beta)$ merely has an awkward jump from $+\infty$ to $-\infty$ at the harmless peak of the dome.
+
+Switch to the **contact** view of figure 12.1b. Start the $100$-spin paramagnet at $n = 85$ reversed moments ($T = -0.79\,\mathrm{K}$) and touch it to an Einstein solid of $200$ oscillators whose quantum is one spin flip ($2\mu B$). Exact microcanonical counting of every split of the total quanta finds that the most probable equilibrium leaves the paramagnet with $22, 36, 48$, and $50$ reversed moments when the solid starts at $0.56, 1.94, 14.1$, and $1344\,\mathrm{K}$: in every single case, $63, 49, 37$, or $35$ quanta leave the spins and heat the solid. Moving one quantum from spins to solid raises $\ln\Omega_{\mathrm{tot}}$ by $1.7$ to $4.0$; moving it the other way lowers $\ln\Omega_{\mathrm{tot}}$.
+
+**Your prediction gets its answer here.** Heat flows *from* the $-0.79\,\mathrm{K}$ paramagnet *into* the $1344\,\mathrm{K}$ solid (choice 2). Even a solid more than a thousand times larger in temperature magnitude absorbs energy from the inverted spins, because $\beta_1 < 0 < \beta_2$ puts the spins above $+\infty$ on the hotness scale. This also explains why heating with a positive-$T$ bath can never invert a two-level population: a bath with $\beta > 0$ can only pull the system toward $\beta > 0$.
+
+</Step>
+
+</Explain>
+
+<Explain title="Advanced: the ideal gas, the Gibbs factor, and real negative temperatures" id="advanced-ideal-gas">
+
+<Step fig="fig-12-1b" set={{ view: 'contact' }} id="model-spec">
+
+**The model, specified** in the course's <LessonLink id="0.1" anchor="model-spec">seven fields</LessonLink>:
+
+- **System:** discrete-level model systems with fixed spectra — a two-level gap $\Delta$, $N$ independent spin-$1/2$ moments $\mu$ in field $B$, a harmonic ladder $E_n = \hbar\omega(n + \tfrac{1}{2})$, plus the semiclassical ideal gas below.
+- **Dynamics:** none; exact canonical averages and microcanonical counts, with no sampling.
+- **Boundary:** thermal contact with an infinite bath at $T$ at fixed levels ($\dbar\Won = 0$), or an isolated spin–solid pair for the dome and contact views.
+- **Ensemble:** canonical $P_s = e^{-\beta E_s}/Z$ throughout the core; exact microcanonical $\Omega(U)$ for the isolated paramagnet and spin–solid contact.
+- **Ignored:** interactions between moments or atoms, anharmonicities, level shifts beyond linear Zeeman splitting, and quantum exchange degeneracy.
+- **Valid when:** the spectrum is fixed and known, subsystems are independent ($Z_N = z^N$), and (for the gas below) $V/(N\lambda^3) \gg 1$.
+- **Failure modes:** interacting moments that order cooperatively (<LessonLink id="15.1" anchor="model">lesson 15.1</LessonLink>'s <Term id="ising-model">Ising model</Term>), dense cold quantum gases where $N\lambda^3 \sim V$, and real solids whose phonon spectrum spans many frequencies.
+
+Everything we verified numerically confirms that our differentiation stencils and closed forms agree for these model spectra; none of it proves that a real salt's moments are independent or that a real crystal is harmonic — those remain questions for experiment.
+
+</Step>
+
+<Step fig="fig-12-1b" set={{ view: 'curie' }} id="ideal-gas-sackur">
+
+**Safe to skip on a first pass.** Nothing in the core exercises depends on this section, but it closes two major open threads: the ideal-gas entropy and how real negative temperatures are built.
+
+**Monatomic ideal gas and the Gibbs $1/N!$ factor.** A particle of mass $m$ in a box of volume $V$ has closely spaced translational levels — one state per cell of volume $h^3$ in phase space (derived later in quantum gases). Integrating $e^{-\beta p^2/(2m)}$ over position and momentum gives the single-particle partition function $z = V/\lambda^3$, where $\lambda = h/\sqrt{2\pi m\kB T}$ is the <Term id="thermal-wavelength">thermal wavelength</Term> ($1.6 \times 10^{-11}\,\mathrm{m}$ for argon at $300\,\mathrm{K}$). Differentiating $\ln z = \ln V + \tfrac{3}{2}\ln T + \mathrm{const}$ gives $U = \tfrac{3}{2}\kB T$ immediately.
+
+For $N$ *identical* gas particles, however, molecules do not sit on labelled lattice sites: permuting two identical particles does not produce a new microstate, so $z^N$ overcounts by $N!$. Dividing by $N!$ — the <Term id="gibbs-factor">Gibbs factor</Term> — cures the non-extensivity (the Gibbs paradox, where dropping $1/N!$ overshoots $S$ by $2N\kB\ln 2$ when two equal samples are joined) and yields the **Sackur–Tetrode equation**:
+
+<Formula tex="z = \frac{V}{\lambda^3} \qquad \lambda = \frac{h}{\sqrt{2\pi m\kB T}} \qquad Z_N = \frac{z^N}{N!} \qquad S = N\kB\left[\ln\left(\frac{V}{N\lambda^3}\right) + \frac{5}{2}\right]" label="Monatomic ideal gas: thermal wavelength, Gibbs 1/N! factor, and the Sackur–Tetrode entropy" />
+
+For argon at $300\,\mathrm{K}$ and $1\,\mathrm{bar}$, $V/(N\lambda^3) = 1.0 \times 10^7$ and $S = 18.6\,N\kB$. The condition $V/(N\lambda^3) \gg 1$ marks the classical dilute regime where particles rarely compete for the same quantum state; once $N\lambda^3$ approaches $V$ (ultracold gases or electrons in metals), full quantum statistics take over.
+
+**Negative temperatures in the laboratory.** You cannot reach $T < 0$ by heating, but you can reach it by reversing the magnetic field faster than the spins can follow. In 1951, Purcell and Pound did exactly that with lithium nuclear spins in a $\mathrm{LiF}$ crystal: immediately after rapid field reversal, the nuclear spins sat at negative temperature and relaxed back through $\pm\infty$ over minutes as they leaked energy into the crystal lattice. Every laser operates on the same principle: its active levels are pumped into a population inversion ($T < 0$), and laser light is the energy flowing out of them. Two caveats keep this honest: the spins have a well-defined temperature only because they equilibrate *among themselves* far faster than with the lattice, and only bounded-energy degrees of freedom can reach $T < 0$ — the crystal's unbounded lattice vibrations remain at positive temperature throughout.
+
+<Note kind="warn">
+
+**Open question in the literature.** Whether negative temperatures are genuine thermodynamic temperatures was actively debated into the 2010s. The dispute turns on whether a small isolated system's entropy should count states *at* energy $U$ (Boltzmann's surface entropy $\kB\ln\Omega(U)$, used here) or all states *up to* $U$ (the volume entropy, which never decreases and therefore never produces $T < 0$). In the inverted region the heat-flow argument of step 6 favors $\kB\ln\Omega(U)$, and experiments with ultracold atoms in optical lattices have kept the discussion empirical.
+
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-12-1-1" title="Everything from one sum">
+
+A two-level system with level energies $0$ and $\Delta$ sits in contact with a bath at temperature $T$ such that $\Delta = 2\,\kB T$.
+
+(a) Compute $Z$ and $\ln Z$.
+
+(b) Use derivatives of $\ln Z$ to find $U$, $F$, $S$, and $C$.
+
+(c) Verify explicitly that $U - TS = F$.
+
+<Solution>
+
+**Given:** energies $E_0 = 0$, $E_1 = \Delta$; dimensionless ratio $x = \beta\Delta = \Delta/(\kB T) = 2$.
+
+**General law:** $Z = \sum_s e^{-\beta E_s}$, $U = -\partial\ln Z/\partial\beta$, $F = -\kB T\ln Z$, $S = \kB(\ln Z + \beta U)$, $C = (\partial^2\ln Z/\partial\beta^2)/(\kB T^2)$.
+
+**Symbolic result:**
+
+$$
+Z = 1 + e^{-x} \qquad U = \frac{\Delta}{e^x + 1} \qquad F = -\kB T\ln\left(1 + e^{-x}\right) \qquad \frac{C}{\kB} = \frac{x^2 e^x}{\left(e^x + 1\right)^2}
+$$
+
+**Limit check:** as $x \to \infty$ ($T \to 0$), $Z \to 1$, $\ln Z \to 0$, $U \to 0$, $S \to 0$, and $C \to 0$ (frozen in the ground state). As $x \to 0$ ($T \to \infty$), $Z \to 2$, $U \to \Delta/2$, $S \to \kB\ln 2$, and $C \to 0$ (both levels equally populated).
+
+**Units:** $x$ and $Z$ are dimensionless; $U$ and $F$ carry units of energy ($\Delta$ or $\kB T$); $S$ and $C$ carry units of $\kB$ ($\mathrm{J\,K^{-1}}$).
+
+**Substitution:** with $x = 2$, $e^{-2} = 0.1353$, so $Z = 1.1353$ and $\ln Z = 0.1269$. Then $U = \Delta/(e^2 + 1) = 0.1192\,\Delta = 0.2384\,\kB T$; $F = -0.1269\,\kB T$; $S/\kB = 0.1269 + 2(0.1192) = 0.3653 \approx 0.365$; $C/\kB = 4 e^2/(e^2 + 1)^2 = 0.420$. Check: $U - TS = (0.2384 - 0.3653)\,\kB T = -0.1269\,\kB T = F$.
+
+**Result:** (a) $Z = 1.1353$, $\ln Z = 0.1269$. (b) $U = 0.1192\,\Delta$, $F = -0.1269\,\kB T$, $S = 0.365\,\kB$, $C = 0.420\,\kB$. (c) $U - TS = -0.1269\,\kB T = F$ identically.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-2" title="Aligning electron moments">
+
+An ideal spin-$1/2$ paramagnet of independent electron moments ($\mu = 9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}}$) sits in a magnetic field $B = 1.00\,\mathrm{T}$.
+
+(a) What fraction $M/(N\mu)$ of saturation magnetization is reached at $T = 300\,\mathrm{K}$?
+
+(b) How cold must the salt be to reach $90\%$ of saturation?
+
+<Solution>
+
+**Given:** $\mu = 9.274 \times 10^{-24}\,\mathrm{J\,T^{-1}}$, $B = 1.00\,\mathrm{T}$, $\kB = 1.38065 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ (so $\mu B/\kB = 0.6717\,\mathrm{K}$); $T_1 = 300\,\mathrm{K}$; target $M/(N\mu) = 0.90$.
+
+**General law:** $M/(N\mu) = \tanh(\mu B/(\kB T))$.
+
+**Symbolic result:**
+
+$$
+\frac{M}{N\mu} = \tanh x \qquad x = \frac{\mu B}{\kB T} \qquad T = \frac{\mu B}{\kB\,\mathrm{artanh}\big(M/(N\mu)\big)}
+$$
+
+**Limit check:** as $T \to \infty$, $x \to 0$ and $M/(N\mu) \approx x \to 0$ (Curie's law); as $M/(N\mu) \to 1$, $\mathrm{artanh} \to \infty$ so $T \to 0$ (perfect alignment requires absolute zero).
+
+**Units:** $[\mu B/\kB] = (\mathrm{J\,T^{-1}})(\mathrm{T})/(\mathrm{J\,K^{-1}}) = \mathrm{K}$; $x$ and $M/(N\mu)$ are dimensionless.
+
+**Substitution:** (a) At $300\,\mathrm{K}$, $x = 0.6717/300 = 0.00224$, so $\tanh x = 0.00224$. (b) $\tanh x = 0.90$ gives $x = \tfrac{1}{2}\ln(1.90/0.10) = 1.4722$, hence $T = 0.6717/1.4722 = 0.456\,\mathrm{K} \approx 0.46\,\mathrm{K}$.
+
+**Result:** (a) $M/(N\mu) = 0.00224$ (about two moments in a thousand, net). (b) $T = 0.46\,\mathrm{K}$; aligning electron moments in $1\,\mathrm{T}$ takes a fraction of a kelvin.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-3" title="Why air has five, not seven">
+
+The vibrational mode of a nitrogen molecule ($\mathrm{N_2}$) has characteristic temperature $\Theta_{\mathrm{v}} = \hbar\omega/\kB = 3353\,\mathrm{K}$.
+
+(a) Compute its vibrational contribution to the heat capacity $C_V$ per molecule at $300\,\mathrm{K}$ and at $1000\,\mathrm{K}$.
+
+(b) Explain why room-temperature air behaves as $C_V = \tfrac{5}{2}N\kB$ instead of $\tfrac{7}{2}N\kB$.
+
+<Solution>
+
+**Given:** $\Theta_{\mathrm{v}} = \hbar\omega/\kB = 3353\,\mathrm{K}$; $T_1 = 300\,\mathrm{K}$, $T_2 = 1000\,\mathrm{K}$.
+
+**General law:** harmonic-oscillator heat capacity $C/\kB = x^2 e^x/(e^x - 1)^2 = [x/(2\sinh(x/2))]^2$ with $x = \Theta_{\mathrm{v}}/T$.
+
+**Symbolic result:**
+
+$$
+\frac{C}{\kB} = \frac{x^2 e^x}{\left(e^x - 1\right)^2} \qquad x = \frac{\Theta_{\mathrm{v}}}{T}
+$$
+
+**Limit check:** for $T \gg \Theta_{\mathrm{v}}$ ($x \to 0$), $e^x - 1 \approx x$ gives $C \to \kB$ (equipartition: two quadratic terms, lifting a diatomic gas from $\tfrac{5}{2}\kB$ to $\tfrac{7}{2}\kB$). For $T \ll \Theta_{\mathrm{v}}$ ($x \to \infty$), $C/\kB \approx x^2 e^{-x} \to 0$ exponentially (freeze-out).
+
+**Units:** $\Theta_{\mathrm{v}}$ and $T$ are in kelvin, so $x$ and $C/\kB$ are dimensionless.
+
+**Substitution:** at $300\,\mathrm{K}$, $x = 3353/300 = 11.18$, giving $C/\kB = 11.18^2 e^{-11.18}/(1 - e^{-11.18})^2 = 0.0017$. At $1000\,\mathrm{K}$, $x = 3.353$, giving $C/\kB = 3.353^2 e^{3.353}/(e^{3.353} - 1)^2 = 0.422$.
+
+**Result:** (a) $C = 0.0017\,\kB$ at $300\,\mathrm{K}$ and $C = 0.422\,\kB$ at $1000\,\mathrm{K}$. (b) At $300\,\mathrm{K}$, $\kB T$ is eleven times smaller than the vibrational quantum $\hbar\omega$, so the vibration is frozen in its ground state and only three translations plus two rotations contribute ($\tfrac{5}{2}\kB$ per molecule).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-4" title="Which way does the heat go?">
+
+A crystal's paramagnetic electronic moments are prepared with $85\%$ of them reversed against the magnetic field, giving the spin subsystem a temperature of $T_1 = -0.79\,\mathrm{K}$. It is placed in thermal contact with a copper block at $T_2 = 300\,\mathrm{K}$.
+
+(a) Which way does heat flow?
+
+(b) Does the direction change if the copper block is cooled to $T_2 = 3\,\mathrm{K}$?
+
+<Solution>
+
+**Given:** spin subsystem at $T_1 = -0.79\,\mathrm{K}$; copper block at $T_2 = 300\,\mathrm{K}$ and at $T_2 = 3\,\mathrm{K}$.
+
+**General law:** for an isolated pair in thermal contact ($\mathrm{d}U_2 = -\mathrm{d}U_1$), the second law demands $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 > 0$, where $\beta = 1/(\kB T)$.
+
+**Symbolic result:**
+
+$$
+\beta_1 < 0 < \beta_2 \implies \beta_1 - \beta_2 < 0 \implies \mathrm{d}U_1 < 0, \quad \mathrm{d}U_2 > 0
+$$
+
+**Limit check:** if instead both temperatures were positive with $T_1 < T_2$, then $\beta_1 > \beta_2 > 0$, forcing $\mathrm{d}U_1 > 0$ (ordinary cold-from-hot flow). If $T_1 = \pm\infty$ ($\beta_1 = 0$), heat still flows out of body 1 into any finite positive $T_2$ ($\beta_2 > 0$).
+
+**Units:** $[\beta] = \mathrm{J^{-1}}$, $[\beta\,\mathrm{d}U] = 1$, matching dimensionless $S/\kB$.
+
+**Substitution:** $\kB\beta_1 = 1/(-0.79\,\mathrm{K}) = -1.27\,\mathrm{K^{-1}} < 0$. For copper at $300\,\mathrm{K}$, $\kB\beta_2 = +0.00333\,\mathrm{K^{-1}} > 0$; at $3\,\mathrm{K}$, $\kB\beta_2 = +0.333\,\mathrm{K^{-1}} > 0$. In both cases $\beta_1 - \beta_2 < 0$.
+
+**Result:** (a) Heat flows from the spin subsystem into the $300\,\mathrm{K}$ copper block: the inverted spins relax back toward alignment and warm the copper. (b) No — the direction is identical at $3\,\mathrm{K}$ (and at every positive temperature), because negative temperature is hotter than all positive temperatures.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-5" title="A zero-point question">
+
+A quantum harmonic oscillator of energy quantum $\hbar\omega$ is in equilibrium with a bath at $\kB T = \hbar\omega$.
+
+(a) Find its mean energy $U$ both with the zero-point energy $\tfrac{1}{2}\hbar\omega$ included and with the zero of energy shifted to the ground state.
+
+(b) Which of $U$, $F$, $S$, and $C$ change under that shift?
+
+<Solution>
+
+**Given:** $E_n = \hbar\omega(n + \tfrac{1}{2})$ versus $E_n^{(0)} = n\hbar\omega$; $x = \hbar\omega/(\kB T) = 1$.
+
+**General law:** $z = \sum_n e^{-\beta E_n}$; shifting every level by a constant $-E_0$ multiplies $z$ by $e^{+\beta E_0}$, so $\ln z^{(0)} = \ln z + \beta E_0$.
+
+**Symbolic result:**
+
+$$
+U = \hbar\omega\left(\frac{1}{2} + \frac{1}{e^x - 1}\right) \qquad U^{(0)} = U - \frac{1}{2}\hbar\omega \qquad F^{(0)} = F - \frac{1}{2}\hbar\omega \qquad S^{(0)} = S \qquad C^{(0)} = C
+$$
+
+**Limit check:** as $x \to \infty$ ($T \to 0$), $U \to \tfrac{1}{2}\hbar\omega$ while $U^{(0)} \to 0$; as $x \to 0$ ($T \to \infty$), $U \approx \kB T$ and $U^{(0)} \approx \kB T - \tfrac{1}{2}\hbar\omega$ differ by the same fixed half-quantum offset.
+
+**Units:** $\hbar\omega$ has units of joules; $x = \hbar\omega/(\kB T)$ is dimensionless.
+
+**Substitution:** at $x = 1$, $1/(e - 1) = 1/1.7183 = 0.5820$, so $U = (0.500 + 0.582)\,\hbar\omega = 1.082\,\hbar\omega$ and $U^{(0)} = 0.582\,\hbar\omega$.
+
+**Result:** (a) $U = 1.082\,\hbar\omega$ with zero-point energy, $0.582\,\hbar\omega$ without. (b) $U$ and $F$ each decrease by $\tfrac{1}{2}\hbar\omega$; $S = (U - F)/T$ and $C = \partial U/\partial T$ are strictly unchanged.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-12-1-6" title="How steady is a macroscopic magnet?">
+
+For the ideal spin-$1/2$ paramagnet of electron moments at $T = 1.00\,\mathrm{K}$ in $B = 1.00\,\mathrm{T}$ ($x = \mu B/(\kB T) = 0.6717$), derive the relative energy fluctuation $\sigma_E/|U|$ as a function of $N$ and evaluate it for a macroscopic sample of $N = 10^{20}$ moments.
+
+<Solution>
+
+**Given:** $x = 0.6717$, $N = 10^{20}$ independent distinguishable spin-$1/2$ moments.
+
+**General law:** $U = -N\mu B\tanh x$, $\sigma_E^2 = \kB T^2 C = N(\mu B)^2/\cosh^2 x$.
+
+**Symbolic result:**
+
+$$
+\frac{\sigma_E}{|U|} = \frac{\sqrt{N}\,\mu B/\cosh x}{N\mu B\tanh x} = \frac{1}{\sqrt{N}\,\sinh x}
+$$
+
+**Limit check:** as $N \to \infty$, $\sigma_E/|U| \to 0$ as $N^{-1/2}$ (macroscopic sharpness). As $T \to 0$ ($x \to \infty$), $\sinh x \to \infty$ and $\sigma_E/|U| \to 0$ (all spins frozen aligned). As $T \to \infty$ ($x \to 0$), $|U| \to 0$ while $\sigma_E \to \sqrt{N}\,\mu B$, so the relative fluctuation about zero mean diverges.
+
+**Units:** $\mu B$ cancels completely; $\sinh x$, $N$, and $\sigma_E/|U|$ are dimensionless.
+
+**Substitution:** $\sinh(0.6717) = 0.7234$, so $1/\sinh x = 1.382$, giving $\sigma_E/|U| = 1.382/\sqrt{N}$. For $N = 10^{20}$, $\sqrt{N} = 10^{10}$ and $\sigma_E/|U| = 1.382 \times 10^{-10} \approx 1.38 \times 10^{-10}$.
+
+**Result:** $\sigma_E/|U| = 1.382/\sqrt{N}$, which is $1.38 \times 10^{-10}$ for $10^{20}$ moments — the total energy is sharp to roughly a part in ten billion even while each individual spin flips freely between $-\mu B$ and $+\mu B$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="Questions on the lesson"
+  ids={['Q-12.1-lnz-derivative', 'Q-12.1-two-level-u-numeric', 'Q-12.1-fluctuation-cv', 'Q-12.1-free-energy-theorem', 'Q-12.1-step-roundoff', 'Q-12.1-curie-halve-t', 'Q-12.1-negative-t-heat-flow', 'Q-12.1-n2-freeze-out']}
+/>
+
+<Summary title="What we learned">
+
+- **$\ln Z(\beta)$ is a generating function:** $Z = \sum_s e^{-\beta E_s}$ is not just a normalization constant; its derivatives generate the cumulants of energy, $U = -\partial\ln Z/\partial\beta$ and $\sigma_E^2 = \partial^2\ln Z/\partial\beta^2 = \kB T^2 C_V$ (forcing $C_V \ge 0$).
+- **$F = -\kB T\ln Z$ is a theorem, not a definition:** it bridges statistical mechanics to thermodynamics because its implied entropy $S = -(\partial F/\partial T)_{V,N} = \kB(\ln Z + \beta U)$ satisfies Clausius ($\mathrm{d}S = \dbar Q/T$) and equals the Gibbs entropy $-\kB\sum_s P_s\ln P_s$.
+- **Numerical differentiation has a floor:** central differences converge as $O(h^2)$ until floating-point cancellation ($\epsilon/h$ for $U$, $\epsilon/h^2$ for $C$) wins; the optimal step is $h \sim \epsilon^{1/3}\beta$ for $U$ and $\epsilon^{1/4}\beta$ for $C$.
+- **Factorization and the paramagnet:** for $N$ independent distinguishable subsystems, $Z_N = z^N$, making $U, S, F, C$ extensive and $\sigma_E/|U| \propto N^{-1/2}$. A spin-$1/2$ paramagnet gives $M = N\mu\tanh(\mu B/\kB T)$ (Curie's law $M \propto B/T$ in weak fields, saturation $M \to N\mu$ in strong fields) and the Schottky peak in $C$.
+- **Negative temperature is hotter than infinity:** past the peak of a bounded-spectrum entropy dome $\partial S/\partial U < 0$, so $\beta < 0$. Because heat flows from smaller $\beta$ to larger $\beta$, an inverted spin system transfers heat to *every* positive-temperature body it touches.
+- **Harmonic oscillator, equipartition, and freeze-out:** $z = e^{-x/2}/(1 - e^{-x})$ recovers classical equipartition ($U \to \kB T$, $C \to \kB$) when $\kB T \gg \hbar\omega$ and predicts exponential freeze-out ($C \to 0$) when $\kB T \ll \hbar\omega$, explaining why Dulong–Petit fails at low $T$ and why $\mathrm{N_2}$ vibrations are frozen at $300\,\mathrm{K}$.
+- **Ideal gas and Gibbs $1/N!$ (advanced):** identical particles require $Z_N = (V/\lambda^3)^N/N!$ to restore extensive Sackur–Tetrode entropy $S = N\kB[\ln(V/(N\lambda^3)) + 5/2]$.
+
+<Revisit id="pred-12-1" />
+
+</Summary>
+
+</Page>

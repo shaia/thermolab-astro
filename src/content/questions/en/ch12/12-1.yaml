@@ -1,0 +1,850 @@
+# Lesson 12.1 check questions (32 questions, 4 per objective OBJ-12.1-1..OBJ-12.1-8).
+# Includes the 8 inline questions referenced by 12-1-partition-functions.mdx and catches
+# every misconception in src/content/misconceptions/12-1.yaml at least twice.
+# Every number is verified with the constants in src/physics/partition.ts.
+lang: en
+chapter: 12
+lesson: '12.1'
+questions:
+  # ---------------------------------------------------------------- OBJ-12.1-1: Z as generating function
+  - id: Q-12.1-lnz-derivative
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      For a canonical system with partition function $Z(\beta) = \sum_s e^{-\beta E_s}$, what does $-\partial(\ln Z)/\partial\beta$ give, and why do we differentiate $\ln Z$ rather than $Z$ itself?
+    choices:
+      - text: >-
+          It gives the mean energy $U = \langle E\rangle$; differentiating $\ln Z$ inserts the $1/Z$ factor that turns Boltzmann weights $e^{-\beta E_s}$ into normalized probabilities $P_s = e^{-\beta E_s}/Z$.
+        correct: true
+        feedback: >-
+          Right. By the chain rule, $-\partial(\ln Z)/\partial\beta = -(1/Z)\,\partial Z/\partial\beta = \sum_s E_s e^{-\beta E_s}/Z = \sum_s P_s E_s = U$. Differentiating $Z$ alone gives $-ZU$, missing the normalization $1/Z$.
+      - text: >-
+          Neither derivative gives a thermodynamic observable; $Z$ is only a normalization constant, so $U$ must still be computed by listing every $P_s$ separately.
+        feedback: >-
+          Because $Z(\beta)$ is a function of $\beta$, differentiating $\ln Z$ automatically brings down powers of $E_s$ weighted by $P_s$. One scalar function $\ln Z(\beta)$ generates $U$, $\sigma_E^2$, $C_V$, $F$, and $S$.
+        misconception: MC-z-just-normalization
+      - text: >-
+          Differentiating $Z$ directly gives $U$, while differentiating $\ln Z$ gives the entropy $S$.
+        feedback: >-
+          $-\partial Z/\partial\beta = \sum_s E_s e^{-\beta E_s} = Z U$, not $U$. Dividing by $Z$ — which is what $\partial(\ln Z)/\partial\beta$ does — is what produces $U$; entropy is $S = \kB(\ln Z + \beta U)$.
+      - text: >-
+          It gives the ground-state energy $E_0$, and taking $\ln$ only prevents floating-point overflow without changing the physics.
+        feedback: >-
+          Although storing $\ln Z$ does prevent overflow for large $N$, the logarithm is essential mathematically: without it, $\partial Z/\partial\beta$ lacks the $1/Z$ denominator and does not equal $-\langle E\rangle$.
+
+  - id: Q-12.1-z-accessible-states
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      A system has $M$ total microstates and a ground state of degeneracy $g_0$ placed at energy $E_0 = 0$. What does the numerical value of $Z(\beta) = \sum_s e^{-\beta E_s}$ represent in the two limits $T \to 0^+$ and $T \to \infty$?
+    choices:
+      - text: >-
+          $Z$ counts the effective number of thermally accessible microstates: $Z \to g_0$ as $T \to 0^+$ and $Z \to M$ as $T \to \infty$.
+        correct: true
+        feedback: >-
+          Right. Every ground microstate contributes $e^0 = 1$ at all $T$; excited states contribute $e^{-\beta E_s}$, which vanishes as $T \to 0^+$ and approaches $1$ as $T \to \infty$, so $Z$ smoothly interpolates from $g_0$ to $M$.
+      - text: >-
+          $Z$ has no physical meaning of its own; it is purely an arbitrary normalization factor that reveals nothing about accessible states.
+        feedback: >-
+          When measured from $E_0 = 0$, $Z$ directly counts the Boltzmann-weighted number of thermally accessible microstates, and its dependence on $\beta$ encodes every equilibrium property of the system.
+        misconception: MC-z-just-normalization
+      - text: >-
+          $Z \to 0$ as $T \to 0^+$ and $Z \to 1$ as $T \to \infty$, because probabilities must sum to $1$.
+        feedback: >-
+          Probabilities $P_s = e^{-\beta E_s}/Z$ sum to $1$ at every temperature precisely because we divide by $Z$. With $E_0 = 0$, each ground state contributes $1$ to $Z$, so $Z \ge g_0 \ge 1$ everywhere.
+      - text: >-
+          $Z = 1$ at every temperature whenever the system is in thermal equilibrium.
+        feedback: >-
+          $Z = 1$ holds only at $T \to 0^+$ for a non-degenerate ground state at $E_0 = 0$. As $T$ rises, excited states add positive Boltzmann weights $e^{-\beta E_s}$ and $Z$ grows toward $M$.
+
+  - id: Q-12.1-irrelevant-levels
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      A system has a non-degenerate ground state at $E_0 = 0$ and non-degenerate excited states at $E_1 = 5\,\kB T$ and $E_2 = 10\,\kB T$. How large are their contributions to $Z = \sum_s e^{-\beta E_s}$ relative to the ground state?
+    choices:
+      - text: >-
+          $e^{-5} \approx 6.7 \times 10^{-3}$ (under $1\%$) and $e^{-10} \approx 4.5 \times 10^{-5}$: levels many $\kB T$ above the ground state are thermally irrelevant unless their degeneracy is enormous.
+        correct: true
+        feedback: >-
+          Right. Exponential suppression makes levels at $5\,\kB T$ barely contribute and levels at $10\,\kB T$ negligible — that is why room-temperature chemistry can ignore nuclear excitations and why truncating a sum at $30\,\kB T$ reaches machine precision.
+      - text: >-
+          $1/5 = 0.20$ and $1/10 = 0.10$, because Boltzmann weights decay inversely with $E_s/(\kB T)$.
+        feedback: >-
+          Boltzmann weights decay **exponentially** as $e^{-E_s/(\kB T)}$, not as a power law $1/x$. At $x = 10$, $e^{-10} = 4.5 \times 10^{-5}$, more than two thousand times smaller than $0.10$.
+      - text: >-
+          Nearly $1$ each, because every finite energy level is occupied once $T > 0$.
+        feedback: >-
+          Occupied with nonzero probability is not the same as equally occupied: at $10\,\kB T$ the probability is suppressed by a factor of $e^{10} \approx 22000$ relative to the ground state.
+      - text: >-
+          Larger than the ground state's weight, because higher levels carry more energy.
+        feedback: >-
+          Higher energy **reduces** the Boltzmann factor $e^{-\beta E_s}$ at positive temperature ($\beta > 0$). The ground state always carries the largest weight per microstate.
+
+  - id: Q-12.1-three-level-z-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-12.1-1]
+    prompt: >-
+      A molecule has three non-degenerate energy levels at $E_0 = 0$, $E_1 = \Delta$, and $E_2 = 2\Delta$. Compute its partition function $Z$ at temperature $\kB T = \Delta$.
+    answer: 1.503
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      At $\beta\Delta = 1$, $Z = e^0 + e^{-1} + e^{-2} = 1 + 0.3679 + 0.1353 = 1.503$: roughly one and a half states are thermally accessible.
+    wrongFeedback: >-
+      Evaluate $Z = \sum_{s=0}^{2} e^{-E_s/(\kB T)} = 1 + e^{-1} + e^{-2}$.
+    commonWrong:
+      - value: 0.503
+        feedback: >-
+          You omitted the ground state: $E_0 = 0$ contributes $e^0 = 1$, not $0$, giving $Z = 1 + 0.3679 + 0.1353 = 1.503$.
+      - value: 1.368
+        feedback: >-
+          You included only $E_0$ and $E_1$. Adding the third level $e^{-2} = 0.1353$ gives $Z = 1.503$.
+      - value: 3
+        feedback: >-
+          $Z = 3$ is the infinite-temperature limit ($T \to \infty$). At $\kB T = \Delta$ the excited states are suppressed by $e^{-1}$ and $e^{-2}$, giving $Z = 1.503$.
+
+  # ---------------------------------------------------------------- OBJ-12.1-2: U = -d(ln Z)/d(beta)
+  - id: Q-12.1-two-level-u-numeric
+    type: numeric
+    level: basic
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      A two-level system has energies $E_0 = 0$ and $E_1 = \Delta$, at temperature such that $\Delta = 2\,\kB T$. Using $U = -\partial(\ln Z)/\partial\beta$, compute the dimensionless mean energy $U/\Delta$.
+    answer: 0.1192
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $Z = 1 + e^{-\beta\Delta}$, so $U = -\partial(\ln Z)/\partial\beta = \Delta/(e^{\beta\Delta} + 1)$. At $\beta\Delta = 2$, $U/\Delta = 1/(e^2 + 1) = 1/8.3891 = 0.1192$.
+    wrongFeedback: >-
+      From $Z = 1 + e^{-\beta\Delta}$, differentiate $-\ln Z$ with respect to $\beta$ to obtain $U/\Delta = e^{-\beta\Delta}/(1 + e^{-\beta\Delta}) = 1/(e^{\beta\Delta} + 1)$ and substitute $\beta\Delta = 2$.
+    commonWrong:
+      - value: 0.1353
+        feedback: >-
+          That is the unnormalized Boltzmann factor $e^{-2} = 0.1353$. You must divide by $Z = 1 + e^{-2} = 1.1353$ to get $U/\Delta = 0.1192$.
+      - value: 0.5
+        feedback: >-
+          $U/\Delta = 0.5$ is the $T \to \infty$ limit where both levels are equally populated. At $\Delta = 2\,\kB T$ the upper level is Boltzmann-suppressed, giving $0.1192$.
+      - value: 0.881
+        feedback: >-
+          That is the **ground-state** occupation probability $P_0 = 1/(1 + e^{-2}) = 0.8808$. Since $E_0 = 0$, $U/\Delta$ equals the **excited-state** probability $P_1 = 1 - P_0 = 0.1192$.
+
+  - id: Q-12.1-harmonic-u-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      A quantum harmonic oscillator has energy levels $E_n = \hbar\omega(n + \tfrac{1}{2})$ for $n = 0, 1, 2, \ldots$. Compute its dimensionless mean energy $U/(\hbar\omega)$ at $\kB T = \hbar\omega$ (including the zero-point energy).
+    answer: 1.082
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      From $z = e^{-x/2}/(1 - e^{-x})$, $U/(\hbar\omega) = \tfrac{1}{2} + 1/(e^x - 1)$. At $x = 1$, $1/(e - 1) = 0.5820$, so $U/(\hbar\omega) = 0.5 + 0.5820 = 1.082$.
+    wrongFeedback: >-
+      Evaluate $U/(\hbar\omega) = \tfrac{1}{2} + 1/(e^x - 1)$ at $x = \hbar\omega/(\kB T) = 1$.
+    commonWrong:
+      - value: 0.582
+        feedback: >-
+          That is only the thermal excitation energy $1/(e - 1) = 0.582$ above the ground state. Including the zero-point energy $\tfrac{1}{2}\hbar\omega$ gives $1.082$.
+      - value: 1
+        feedback: >-
+          $U/(\hbar\omega) = 1$ is classical equipartition $U = \kB T$. Quantum discreteness plus zero-point energy pushes the exact mean energy to $1.082\,\hbar\omega$ at $x = 1$ (about $8\%$ above $\kB T$).
+      - value: 1.5
+        feedback: >-
+          You added $\tfrac{1}{2}\hbar\omega$ to classical $\kB T$. At $x = 1$, the thermal part is $1/(e - 1) = 0.582\,\hbar\omega$, not $1.00\,\hbar\omega$, so $U/(\hbar\omega) = 1.082$.
+
+  - id: Q-12.1-paramagnet-energy-sign
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-2]
+    prompt: >-
+      An ideal paramagnet of $N$ independent spin-$1/2$ moments $\mu$ in a field $B > 0$ has single-spin levels $\pm\mu B$ and partition function $Z_N = [2\cosh(\beta\mu B)]^N$. What does $U = -\partial(\ln Z_N)/\partial\beta$ yield, and what is the sign of $U$ at any finite positive temperature?
+    choices:
+      - text: >-
+          $U = -N\mu B\tanh(\beta\mu B) < 0$: the aligned state ($-\mu B$) always outweighs the anti-aligned state ($+\mu B$) at $T > 0$, so $U$ is negative and rises toward $0$ as $T \to \infty$.
+        correct: true
+        feedback: >-
+          Right. $\ln Z_N = N\ln[2\cosh(\beta\mu B)]$, so $-\partial(\ln Z_N)/\partial\beta = -N\mu B\tanh(\beta\mu B)$. It starts at $-N\mu B$ at $T \to 0^+$ and approaches $0^-$ as $T \to \infty$.
+      - text: >-
+          $U = +N\mu B\tanh(\beta\mu B) > 0$, because thermodynamic internal energy is always positive.
+        feedback: >-
+          Energy has an arbitrary zero, and here the symmetric choice $\pm\mu B$ puts the ground state at $-N\mu B < 0$. The minus sign in $U = -\partial(\ln Z)/\partial\beta$ gives $U < 0$ for all $T > 0$.
+      - text: >-
+          $U = -N\mu B\sinh(\beta\mu B)$, which grows unboundedly negative as $T \to 0^+$.
+        feedback: >-
+          Differentiating $\ln(\cosh x)$ gives $\sinh x/\cosh x = \tanh x$, not $\sinh x$. The energy is bounded below by $-N\mu B$ when every spin aligns with the field.
+      - text: >-
+          $U = -N\mu B/\cosh(\beta\mu B)$, which vanishes as $T \to 0^+$.
+        feedback: >-
+          As $T \to 0^+$ ($x \to \infty$), all $N$ spins fall into the $-\mu B$ ground state, so $U \to -N\mu B$, matching $-N\mu B\tanh x$.
+
+  - id: Q-12.1-energy-zero-shift
+    type: multi
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-2, OBJ-12.1-4]
+    prompt: >-
+      Every energy level $E_s$ of a canonical system is shifted upward by the same constant $E_0$ (for example, including the zero-point energy $\tfrac{1}{2}\hbar\omega$ in a harmonic oscillator). Select **all** quantities that remain **completely unchanged** at every temperature $T$.
+    choices:
+      - text: >-
+          Level occupation probabilities $P_s$
+        correct: true
+        feedback: >-
+          $Z \to e^{-\beta E_0} Z$ and $e^{-\beta(E_s + E_0)} = e^{-\beta E_0} e^{-\beta E_s}$, so the common factor $e^{-\beta E_0}$ cancels identically in $P_s = e^{-\beta E_s}/Z$.
+      - text: >-
+          Entropy $S$
+        correct: true
+        feedback: >-
+          Since every $P_s$ is unchanged, $S = -\kB\sum_s P_s\ln P_s$ is completely unchanged (equivalently, $\ln Z$ drops by $\beta E_0$ while $\beta U$ rises by $\beta E_0$, cancelling in $S/\kB = \ln Z + \beta U$).
+      - text: >-
+          Heat capacity $C_V$ and energy variance $\sigma_E^2$
+        correct: true
+        feedback: >-
+          Adding a constant $-\beta E_0$ to $\ln Z$ vanishes on the second derivative $\partial^2(\ln Z)/\partial\beta^2 = \sigma_E^2 = \kB T^2 C_V$.
+      - text: >-
+          Mean energy $U$
+        feedback: >-
+          $U = -\partial(\ln Z - \beta E_0)/\partial\beta$ shifts upward by $+E_0$ at every temperature.
+      - text: >-
+          Helmholtz free energy $F$
+        feedback: >-
+          $F = -\kB T\ln(e^{-\beta E_0} Z) = F_{\mathrm{old}} + E_0$ shifts upward by the same constant $+E_0$ as $U$.
+
+  # ---------------------------------------------------------------- OBJ-12.1-3: Fluctuation-response & N^(-1/2)
+  - id: Q-12.1-fluctuation-cv
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-3]
+    prompt: >-
+      What physical quantity equals the second derivative $\partial^2(\ln Z)/\partial\beta^2$, and what general constraint does this identity enforce on every canonical equilibrium system?
+    choices:
+      - text: >-
+          It equals the energy variance $\sigma_E^2 = \langle E^2\rangle - \langle E\rangle^2 = \kB T^2 C_V$, which guarantees $C_V \ge 0$ because a variance can never be negative.
+        correct: true
+        feedback: >-
+          Right. Differentiating $-\partial(\ln Z)/\partial\beta = \langle E\rangle$ once more gives $\partial^2(\ln Z)/\partial\beta^2 = \langle (E - \langle E\rangle)^2\rangle = \sigma_E^2$, and by the chain rule $-\partial U/\partial\beta = \kB T^2(\partial U/\partial T) = \kB T^2 C_V$, forcing $C_V \ge 0$.
+      - text: >-
+          It is merely the curvature of a normalization constant and has no physical connection to $C_V$ or energy fluctuations.
+        feedback: >-
+          The second cumulant of $\ln Z(\beta)$ is the fluctuation-response theorem $\sigma_E^2 = \kB T^2 C_V$: equilibrium fluctuations in energy directly measure the system's macroscopic heat capacity.
+        misconception: MC-z-just-normalization
+      - text: >-
+          It equals $-\kB T^2 C_V$, which implies that $C_V$ can be negative whenever $\ln Z(\beta)$ is convex.
+        feedback: >-
+          Check the sign: $U = -\partial(\ln Z)/\partial\beta$, so $\partial^2(\ln Z)/\partial\beta^2 = -\partial U/\partial\beta = +\kB T^2(\partial U/\partial T) = +\kB T^2 C_V \ge 0$.
+      - text: >-
+          It equals the raw mean squared energy $\langle E^2\rangle$, so it depends on where the zero of energy is placed.
+        feedback: >-
+          Differentiating the $1/Z$ factor subtracts $\langle E\rangle^2$, yielding the **centered** variance $\langle E^2\rangle - \langle E\rangle^2$, which is strictly invariant under shifting all energies by a constant.
+
+  - id: Q-12.1-fluctuation-scaling-n
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-3]
+    prompt: >-
+      A paramagnet of $N_1 = 10^4$ independent spins at fixed $T$ and $B$ is enlarged to $N_2 = 10^6$ identical independent spins at the same $T$ and $B$. How do the absolute energy spread $\sigma_E$ and the relative energy spread $\sigma_E/|U|$ change?
+    choices:
+      - text: >-
+          $\sigma_E$ increases by a factor of $10$, while $\sigma_E/|U|$ decreases by a factor of $10$ (scaling as $N^{-1/2}$).
+        correct: true
+        feedback: >-
+          Right. Because $\ln Z_N = N\ln z$, both $U$ and $\sigma_E^2$ are proportional to $N$: $\sigma_E \propto \sqrt{N}$ grows by $\sqrt{100} = 10$, while $\sigma_E/|U| \propto 1/\sqrt{N}$ shrinks by $10$.
+      - text: >-
+          Both $\sigma_E$ and $\sigma_E/|U|$ decrease by a factor of $10$ as the system grows more macroscopic.
+        feedback: >-
+          Only the **relative** spread shrinks. The absolute spread $\sigma_E = \sqrt{N}\,\sigma_1$ grows as $\sqrt{N}$ because variances of independent subsystems add.
+      - text: >-
+          $\sigma_E$ increases by a factor of $100$, so $\sigma_E/|U|$ stays unchanged.
+        feedback: >-
+          The **variance** $\sigma_E^2$ scales with $N$ (a factor of $100$), not the standard deviation $\sigma_E$. Taking the square root gives $\sigma_E \propto \sqrt{N}$ (a factor of $10$).
+      - text: >-
+          $\sigma_E$ stays unchanged because $T$ and $B$ are fixed, while $\sigma_E/|U|$ drops by a factor of $100$.
+        feedback: >-
+          Each spin adds an independent variance $\sigma_1^2$ to the total variance $\sigma_E^2 = N\sigma_1^2$, so $\sigma_E$ grows by $\sqrt{100} = 10$ and $\sigma_E/|U|$ drops by $10$, not $100$.
+
+  - id: Q-12.1-paramagnet-rel-fluct-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-12.1-3, OBJ-12.1-6]
+    prompt: >-
+      An ideal spin-$1/2$ paramagnet contains $N = 10^{20}$ Bohr-magneton moments ($\mu = \mu_{\mathrm{B}} = 9.274 \times 10^{-24}\,\mathrm{J/T}$) in a field $B = 1.00\,\mathrm{T}$ at $T = 1.00\,\mathrm{K}$. Using $\sigma_E/|U| = 1/(\sqrt{N}\sinh x)$ with $x = \mu B/(\kB T)$, compute the relative energy fluctuation $\sigma_E/|U|$ in units of $10^{-10}$ (for example, enter `1.38` for $1.38 \times 10^{-10}$).
+    answer: 1.38
+    unit: 10^-10
+    tolerance: 0.03
+    correctFeedback: >-
+      Here $x = \mu_{\mathrm{B}} B/(\kB T) = 0.6717$, $\sinh(0.6717) = 0.7234$, and $\sqrt{N} = 10^{10}$, so $\sigma_E/|U| = 1/(10^{10} \times 0.7234) = 1.38 \times 10^{-10}$. That is why canonical and microcanonical predictions coincide for macroscopic bodies.
+    wrongFeedback: >-
+      Compute $x = \mu_{\mathrm{B}} B/(\kB T) = 0.6717$, evaluate $1/\sinh x$, and divide by $\sqrt{N} = 10^{10}$ (expressing the result in units of $10^{-10}$).
+    commonWrong:
+      - value: 1
+        feedback: >-
+          That is $1/\sqrt{N}$ alone. The single-spin factor $\mathrm{sech}\,x/\tanh x = 1/\sinh x = 1.382$ multiplies $1/\sqrt{N}$, giving $1.38 \times 10^{-10}$.
+      - value: 1.49
+        feedback: >-
+          You replaced $\sinh x$ by its small-$x$ linear approximation $x = 0.6717$ ($1/0.6717 = 1.49$). At $x = 0.6717$, $\sinh x = 0.7234$, giving $1.38 \times 10^{-10}$.
+      - value: 1.71
+        feedback: >-
+          You used $1/\tanh x = 1.71$ instead of $\mathrm{sech}\,x/\tanh x = 1/\sinh x = 1.38$.
+
+  - id: Q-12.1-zero-cv-variance
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-3]
+    prompt: >-
+      As $T \to 0^+$, a two-level system with a non-degenerate ground state has $C_V \to 0$. What does the fluctuation-response relation $\sigma_E^2 = \kB T^2 C_V$ imply about its energy fluctuations in this limit?
+    choices:
+      - text: >-
+          The energy variance vanishes ($\sigma_E \to 0$) because the system occupies the single ground state with probability $P_0 \to 1$, leaving no excited states thermally accessible to fluctuate into.
+        correct: true
+        feedback: >-
+          Right. Both factors $T^2$ and $C_V$ go to zero: a frozen system has no energy fluctuations, and conversely, having no accessible excited states to absorb energy is why $C_V$ vanishes.
+      - text: >-
+          The energy variance diverges as $1/T^2$ in order to keep $C_V$ nonzero.
+        feedback: >-
+          In fact $C_V$ itself vanishes exponentially as $x^2 e^{-x}$, so $\sigma_E^2 = \Delta^2 P_1(1 - P_1) \approx \Delta^2 e^{-\Delta/(\kB T)} \to 0$ exponentially fast.
+      - text: >-
+          The system still fluctuates equally between $0$ and $\Delta$, so $\sigma_E \to \Delta/2$ while $C_V \to 0$.
+        feedback: >-
+          Equal occupation ($P_0 = P_1 = \tfrac{1}{2}$, $\sigma_E = \Delta/2$) happens at $T \to \infty$, not $T \to 0^+$ (and at $T \to \infty$, $C_V = \sigma_E^2/(\kB T^2) \to 0$ because of the $1/T^2$ denominator!).
+      - text: >-
+          The fluctuation-response relation breaks down whenever $C_V$ approaches $0$.
+        feedback: >-
+          $\sigma_E^2 = \kB T^2 C_V$ is an exact identity at every $T > 0$; both sides vanish together in the cold limit.
+
+  # ---------------------------------------------------------------- OBJ-12.1-4: F = -k_B T ln Z as a theorem
+  - id: Q-12.1-free-energy-theorem
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-4]
+    prompt: >-
+      Why is $F = -\kB T\ln Z$ a **theorem** bridging statistical mechanics and thermodynamics, rather than a definition of the Helmholtz free energy?
+    choices:
+      - text: >-
+          Because $F$ is already defined thermodynamically as $U - TS$; proving $F_Z = -\kB T\ln Z$ equals $F$ requires verifying that $S_Z = -\partial F_Z/\partial T = \kB(\ln Z + \beta U)$ both obeys the Clausius relation $\mathrm{d}S_Z = \dbar Q/T$ and equals the Gibbs counting entropy $-\kB\sum_s P_s\ln P_s$.
+        correct: true
+        feedback: >-
+          Right. You cannot define the same physical quantity twice. Once $F = U - TS$ is fixed in thermodynamics, showing that $-\kB T\ln Z$ reproduces the same $S$ — matching both Clausius and Gibbs — is a nontrivial theorem.
+      - text: >-
+          It is in fact a definition: statistical mechanics defines $F \equiv -\kB T\ln Z$ directly, with nothing further to check.
+        feedback: >-
+          $F$ already has a macroscopic thermodynamic definition ($F = U - TS$, with $S = -(\partial F/\partial T)_V$). Calling $F_Z = -\kB T\ln Z$ a definition skips the proof that $S_Z$ really is the thermodynamic entropy.
+        misconception: MC-free-energy-formula-definition
+      - text: >-
+          It is a definition that applies only to an ideal gas, whereas $F = U - TS$ must be used for quantum systems.
+        feedback: >-
+          $F = -\kB T\ln Z$ is a **theorem**, and it holds for every canonical system — classical or quantum, ideal or interacting.
+        misconception: MC-free-energy-formula-definition
+      - text: >-
+          Because $Z$ is only a normalization constant, $F = -\kB T\ln Z$ is just a high-temperature approximation.
+        feedback: >-
+          The relation $F = -\kB T\ln Z$ is exact at every temperature, not an approximation, precisely because $\ln Z(\beta)$ encodes the full energy and entropy structure of the ensemble.
+        misconception: MC-z-just-normalization
+
+  - id: Q-12.1-two-level-s-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-12.1-4]
+    prompt: >-
+      For the two-level system ($E_0 = 0$, $E_1 = \Delta$) at $\Delta = 2\,\kB T$, we have $Z = 1 + e^{-2} = 1.1353$ and $U/\Delta = 0.1192$. Compute the dimensionless entropy $S/\kB = \ln Z + \beta U$.
+    answer: 0.365
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      $\ln Z = \ln(1.1353) = 0.1269$ and $\beta U = 2(0.1192) = 0.2384$, so $S/\kB = 0.1269 + 0.2384 = 0.3653$ — which matches the Gibbs sum $-P_0\ln P_0 - P_1\ln P_1$ identically.
+    wrongFeedback: >-
+      Evaluate $S/\kB = \ln(1 + e^{-2}) + 2/(e^2 + 1)$ (equivalently, $-P_0\ln P_0 - P_1\ln P_1$ with $P_1 = 0.1192$ and $P_0 = 0.8808$).
+    commonWrong:
+      - value: 0.127
+        feedback: >-
+          That is $\ln Z = -F/(\kB T)$ alone. Adding $\beta U = 0.2384$ gives $S/\kB = (U - F)/(\kB T) = 0.365$.
+      - value: 0.238
+        feedback: >-
+          That is only the $\beta U$ term. Don't forget to add $\ln Z = 0.1269$ to get $S/\kB = 0.365$.
+      - value: 0.693
+        feedback: >-
+          $\ln 2 = 0.693$ is the infinite-temperature entropy of two equally likely levels. At $\Delta = 2\,\kB T$, $P_0 = 88.1\%$ so the entropy is smaller: $0.365\,\kB$.
+
+  - id: Q-12.1-gibbs-entropy-zero-t
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-4]
+    prompt: >-
+      A canonical system has a ground state of degeneracy $g_0$ at $E_0 = 0$ and a positive gap $\Delta > 0$ to the first excited state. What does the Gibbs entropy $S = -\kB\sum_s P_s\ln P_s$ approach as $T \to 0^+$?
+    choices:
+      - text: >-
+          $S \to \kB\ln g_0$, because each of the $g_0$ ground microstates carries probability $1/g_0$ while all excited states carry probability $0$ (giving $S \to 0$ when $g_0 = 1$).
+        correct: true
+        feedback: >-
+          Right. With $g_0$ equally likely ground microstates, $-\kB \sum_{s=1}^{g_0} (1/g_0)\ln(1/g_0) = \kB\ln g_0$, and unpopulated states contribute $\lim_{p \to 0^+} (-p\ln p) = 0$.
+      - text: >-
+          $S \to 0$ regardless of $g_0$, because $T = 0$ always forces the entropy of every system to vanish.
+        feedback: >-
+          If the ground state is $g_0$-fold degenerate, the canonical distribution spreads equally over those $g_0$ microstates even at $T \to 0^+$, leaving a residual entropy $\kB\ln g_0$.
+      - text: >-
+          $S \to -\infty$, because $\ln P_s \to -\infty$ for the unpopulated excited states.
+        feedback: >-
+          $P_s$ goes to $0$ exponentially faster than $\ln P_s$ diverges, so $P_s\ln P_s \to 0$ for every unpopulated state.
+      - text: >-
+          $S \to \kB\ln M$, where $M$ is the total number of microstates in the entire spectrum.
+        feedback: >-
+          $\kB\ln M$ is the **high-temperature** limit ($T \to \infty$), when every microstate is equally probable. At $T \to 0^+$ only the $g_0$ ground microstates survive.
+
+  - id: Q-12.1-f-check-u-minus-ts
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-4]
+    prompt: >-
+      Given an explicit list of energy levels $\{E_s\}$, a script computes $F_Z = -\kB T\ln Z$ on one path, and independently sums $U = \sum_s P_s E_s$, $S_G = -\kB\sum_s P_s\ln P_s$, and $F_{\mathrm{dir}} = U - T S_G$ on another. How do $F_Z$ and $F_{\mathrm{dir}}$ compare?
+    choices:
+      - text: >-
+          They agree algebraically to machine precision at **every** temperature and for **every** spectrum, because substituting $P_s = e^{-\beta E_s}/Z$ into $S_G$ yields $T S_G = U + \kB T\ln Z$.
+        correct: true
+        feedback: >-
+          Right. $-\kB\sum_s P_s(-\beta E_s - \ln Z) = \kB(\beta U + \ln Z)$, so $U - T S_G = -\kB T\ln Z$ is an exact identity even for a single two-level atom — no $N \to \infty$ limit is needed.
+      - text: >-
+          They agree only because $S_G$ is defined as $(U - F_Z)/T$; checking $F_Z = U - T S_G$ is circular and proves nothing.
+        feedback: >-
+          $S_G = -\kB\sum_s P_s\ln P_s$ is the independent Gibbs-Shannon counting entropy of the probability distribution, not defined from $F_Z$. Its agreement with $S_Z = -\partial F_Z/\partial T$ is a genuine theorem.
+        misconception: MC-free-energy-formula-definition
+      - text: >-
+          They agree only in the thermodynamic limit $N \to \infty$, differing by $O(1/N)$ for a small system.
+        feedback: >-
+          Equivalence between canonical and **microcanonical** ensembles requires large $N$, but the canonical identity $-\kB T\ln Z = U - T S_G$ holds exactly for any $N \ge 1$.
+      - text: >-
+          They agree only for equally spaced spectra such as the harmonic oscillator.
+        feedback: >-
+          The derivation uses only $P_s = e^{-\beta E_s}/Z$ and $\sum_s P_s = 1$; it makes zero assumptions about the level spacing.
+
+  # ---------------------------------------------------------------- OBJ-12.1-5: Numerical differentiation & step trade-off
+  - id: Q-12.1-step-roundoff
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-5]
+    prompt: >-
+      When reconstructing $U = -\partial(\ln Z)/\partial\beta$ and $C = \kB\beta^2\,\partial^2(\ln Z)/\partial\beta^2$ from $\ln Z(\beta)$ using central finite differences in IEEE double precision, what happens to the errors in $U$ and $C$ as the relative step $h/\beta$ shrinks from $10^{-4}$ down to $10^{-8}$?
+    choices:
+      - text: >-
+          Truncation error drops as $O(h^2)$ at first, then floating-point cancellation takes over and errors explode — hitting $C$ first and far harder because its second difference divides by $h^2$ (roundoff $\sim \epsilon/h^2$ vs $\epsilon/h$ for $U$).
+        correct: true
+        feedback: >-
+          Right. At $h/\beta = 10^{-8}$, $\epsilon/(h/\beta)^2 \sim 2 \times 10^{-16}/10^{-16} \sim O(1)$, so $C$ loses almost all significant digits (reaching hundreds of percent error) while $U$ is still far more accurate.
+      - text: >-
+          Both errors shrink monotonically by a factor of $10^8$, because central differences have $O(h^2)$ error for every $h > 0$.
+        feedback: >-
+          $O(h^2)$ describes truncation error in exact arithmetic only. In floating-point arithmetic, subtracting nearly equal values of $\ln Z$ amplifies roundoff by $1/h$ for $U$ and $1/h^2$ for $C$.
+        misconception: MC-smaller-step-always-better
+      - text: >-
+          Both errors drop to machine epsilon $\epsilon \approx 2.2 \times 10^{-16}$ and stay flat at $h/\beta = 10^{-8}$.
+        feedback: >-
+          Roundoff does not stay flat at $\epsilon$: dividing a difference of order $\epsilon$ by $h$ or $h^2$ makes the error **grow** steeply as $h$ shrinks past the optimal step.
+        misconception: MC-smaller-step-always-better
+      - text: >-
+          $U$ breaks down before $C$ because the first derivative divides by $2h$ while the second derivative averages three points.
+        feedback: >-
+          Dividing by $h^2$ amplifies roundoff much faster than dividing by $2h$: at $h/\beta = 10^{-8}$, $1/h^2$ is $10^8$ times larger than $1/h$, so $C$ hits the roundoff wall long before $U$.
+
+  - id: Q-12.1-central-diff-halving
+    type: numeric
+    level: mid
+    objectives: [OBJ-12.1-5]
+    prompt: >-
+      Well above the roundoff wall (in the truncation-dominated regime), a central-difference estimate of $U = -\partial(\ln Z)/\partial\beta$ has relative error $8.0 \times 10^{-5}$ at step $h_1$. If you halve the step to $h_2 = h_1/2$, what is the new relative error in units of $10^{-5}$?
+    answer: 2
+    unit: 10^-5
+    tolerance: 0.05
+    correctFeedback: >-
+      Central differences have $O(h^2)$ truncation error, so halving $h$ divides the error by $2^2 = 4$: $8.0 \times 10^{-5} / 4 = 2.0 \times 10^{-5}$.
+    wrongFeedback: >-
+      A central difference is second-order: its truncation error scales as $h^2$, so reducing $h$ by a factor of $2$ reduces the error by $2^2 = 4$.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          Dividing by $2$ applies to a first-order (forward or backward) difference. A central difference is $O(h^2)$, so halving $h$ cuts the error by $4$, to $2.0 \times 10^{-5}$.
+      - value: 1
+        feedback: >-
+          Dividing by $8$ would be $O(h^3)$. The leading odd-order term cancels in a central difference, leaving $O(h^2)$ (factor of $4$).
+      - value: 16
+        feedback: >-
+          In the truncation-dominated regime, halving $h$ reduces the error by $4$ rather than increasing it.
+
+  - id: Q-12.1-optimal-step-ratio
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-5]
+    prompt: >-
+      In double precision ($\epsilon \approx 2.2 \times 10^{-16}$), the roundoff-optimal relative step is $h_1/\beta \sim \epsilon^{1/3} \approx 6 \times 10^{-6}$ for $U$ and $h_2/\beta \sim \epsilon^{1/4} \approx 1.2 \times 10^{-4}$ for $C$. Why must the optimal step for $C$ be roughly $20$ times **larger** than for $U$?
+    choices:
+      - text: >-
+          Both central stencils have $O(h^2)$ truncation error, but roundoff scales as $\epsilon/h$ for $U$ and $\epsilon/h^2$ for $C$; balancing $h^2 \sim \epsilon/h^2$ places the minimum at $h \sim \epsilon^{1/4} \gg \epsilon^{1/3}$.
+        correct: true
+        feedback: >-
+          Right. Minimizing $A h^2 + B \epsilon/h$ gives $h_1 \propto \epsilon^{1/3}$, while minimizing $A' h^2 + B' \epsilon/h^2$ gives $h_2 \propto \epsilon^{1/4}$. Because $\epsilon \ll 1$, $\epsilon^{1/4}$ is about $20$ times larger than $\epsilon^{1/3}$.
+      - text: >-
+          A larger step is never better; using $h_2 = \epsilon^{1/3}\beta$ for $C$ always produces higher accuracy than $\epsilon^{1/4}\beta$.
+        feedback: >-
+          At $h_2/\beta = \epsilon^{1/3} \approx 6 \times 10^{-6}$, the second-derivative roundoff is $\epsilon/\epsilon^{2/3} = \epsilon^{1/3} \approx 6 \times 10^{-6}$, whereas at $\epsilon^{1/4}$ the total error is only $\sim \epsilon^{1/2} \approx 1.5 \times 10^{-8}$ — hundreds of times smaller!
+        misconception: MC-smaller-step-always-better
+      - text: >-
+          Because $C$ is always smaller than $U$, so its truncation error is negligible.
+        feedback: >-
+          The step scaling comes from the **power of $h$** in the denominator ($1/h^2$ vs $1/h$), not from the relative magnitudes of $C$ and $U$.
+      - text: >-
+          Because evaluating $\ln Z$ three times instead of twice increases the roundoff by a factor of $3/2$.
+        feedback: >-
+          A factor of $3/2$ changes the optimal step by only $\sim 10\%$, not a factor of $20$; the factor of $20$ comes from changing the exponent from $\epsilon^{1/3}$ to $\epsilon^{1/4}$.
+
+  - id: Q-12.1-tail-level-sums
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-5]
+    prompt: >-
+      Deep in the cold tail of a two-level system ($\Delta \gg \kB T$), $\ln Z = \ln(1 + e^{-x}) \approx e^{-x}$ is tiny. Why do direct level sums (`levelSums`) remain accurate long after finite-difference differentiation of $\ln Z$ loses all precision?
+    choices:
+      - text: >-
+          Direct level sums evaluate $P_1 \approx e^{-x}$ without subtracting nearly equal $O(1)$ numbers, whereas differentiating $\ln Z$ suffers catastrophic cancellation once $e^{-x}$ approaches machine epsilon $\epsilon \approx 2.2 \times 10^{-16}$.
+        correct: true
+        feedback: >-
+          Right. Shifted log-sum-exp keeps $P_1$ accurate all the way down to $e^{-700} \approx 10^{-304}$, whereas `ln(1 + e^-x)` rounds to `0` once $x \gtrsim 37$ ($e^{-37} < \epsilon$) unless computed with `log1p`, and even then finite differences amplify cancellation in the second derivative.
+      - text: >-
+          Finite differences fail in the cold tail only because $h$ was too large; shrinking $h/\beta$ to $10^{-12}$ restores full accuracy.
+        feedback: >-
+          Shrinking $h$ to $10^{-12}\beta$ makes catastrophic cancellation vastly **worse**, blowing up the second difference by $10^{24}$.
+        misconception: MC-smaller-step-always-better
+      - text: >-
+          Because direct level sums use arbitrary-precision exact fractions instead of floating-point numbers.
+        feedback: >-
+          Both algorithms use standard 64-bit IEEE floating-point numbers; the difference is algebraic structure (avoiding cancellation of tiny excited weights against the ground state).
+      - text: >-
+          Because $\ln Z$ ceases to be differentiable when $\Delta > 30\,\kB T$.
+        feedback: >-
+          Analytically, $\ln(1 + e^{-\beta\Delta})$ is infinitely smooth for all $\beta > 0$. The loss of accuracy is purely numerical cancellation in finite-precision arithmetic.
+
+  # ---------------------------------------------------------------- OBJ-12.1-6: Ideal paramagnet, Curie, Schottky
+  - id: Q-12.1-curie-halve-t
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-6]
+    prompt: >-
+      An ideal spin-$1/2$ paramagnet sits in a fixed magnetic field $B$, and its temperature $T$ is halved. How does its magnetization $M = N\mu\tanh(\mu B/(\kB T))$ respond in the weak-field regime ($\mu B \ll \kB T$) compared to the strong-field regime ($\mu B \gg \kB T$)?
+    choices:
+      - text: >-
+          In the weak-field regime $M$ nearly doubles (Curie's law $M \approx N\mu^2 B/(\kB T)$); in the strong-field regime $M$ barely changes because the moments are already close to saturation $N\mu$.
+        correct: true
+        feedback: >-
+          Right. For $x = \mu B/(\kB T) \ll 1$, $\tanh x \approx x \propto 1/T$, so halving $T$ doubles $M$. For $x \gg 1$, $\tanh x \approx 1 - 2e^{-2x}$ is already pinned near $1$, so halving $T$ can barely align any more spins.
+      - text: >-
+          $M$ doubles in both regimes, because Curie's law $M \propto B/T$ is the exact equation of state of an ideal paramagnet.
+        feedback: >-
+          Curie's law is only the small-$x$ linear tangent to $\tanh x$. Once $\mu B \gtrsim \kB T$, $M$ cannot exceed $N\mu$ (every spin aligned), so doubling $M$ becomes physically impossible.
+        misconception: MC-curie-always-valid
+      - text: >-
+          In the strong-field regime $M$ more than doubles, because large $\mu B/(\kB T)$ amplifies Curie's law.
+        feedback: >-
+          The opposite happens: $\tanh x < x$ for every $x > 0$, so the true magnetization always bends **below** Curie's line and levels off at $N\mu$.
+        misconception: MC-curie-always-valid
+      - text: >-
+          $M$ stays unchanged in both regimes because the magnetic field $B$ was held constant.
+        feedback: >-
+          Magnetization depends on the dimensionless ratio $x = \mu B/(\kB T)$: lowering $T$ reduces thermal agitation and increases alignment whenever the spins are not yet saturated.
+
+  - id: Q-12.1-paramagnet-90pct-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-12.1-6]
+    prompt: >-
+      An ideal spin-$1/2$ paramagnet of Bohr-magneton moments ($\mu = \mu_{\mathrm{B}} = 9.274 \times 10^{-24}\,\mathrm{J/T}$) is placed in a field $B = 1.00\,\mathrm{T}$. At what temperature $T$ (in kelvin) does its magnetization reach $90\%$ of full saturation ($M = 0.90\,N\mu$)?
+    answer: 0.456
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      Setting $\tanh x = 0.90$ gives $x = \tfrac{1}{2}\ln(1.90/0.10) = \tfrac{1}{2}\ln 19 = 1.4722$. With $\mu_{\mathrm{B}} B/\kB = 0.6717\,\mathrm{K}$, $T = 0.6717 / 1.4722 = 0.456\,\mathrm{K}$.
+    wrongFeedback: >-
+      Solve $\tanh(\mu_{\mathrm{B}} B/(\kB T)) = 0.90$ for $T$ using $\mathrm{arctanh}(0.90) = \tfrac{1}{2}\ln(19) = 1.4722$ and $\mu_{\mathrm{B}}/\kB = 0.6717\,\mathrm{K/T}$.
+    commonWrong:
+      - value: 0.746
+        feedback: >-
+          You used Curie's law $M/(N\mu) = x = 0.90$, giving $T = 0.6717/0.90 = 0.746\,\mathrm{K}$. At $90\%$ saturation Curie's law fails badly: $\tanh(0.90) = 0.716$, not $0.90$; you must cool to $0.456\,\mathrm{K}$.
+        misconception: MC-curie-always-valid
+      - value: 0.913
+        feedback: >-
+          Check the factor of $2$: the single-spin levels are $\pm\mu B$ (splitting $2\mu B$), so the argument of $\tanh$ is $\mu B/(\kB T)$, not $2\mu B/(\kB T)$. That gives $0.456\,\mathrm{K}$.
+      - value: 0.672
+        feedback: >-
+          $T = 0.672\,\mathrm{K}$ sets $x = 1$, which gives $\tanh(1) = 0.762$ ($76\%$ saturation), not $90\%$.
+
+  - id: Q-12.1-schottky-peak
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-6]
+    prompt: >-
+      The heat capacity per spin of an ideal paramagnet, $C_B/N = \kB x^2/\cosh^2 x$ (with $x = \mu B/(\kB T)$), rises to a Schottky peak of $0.439\,\kB$ near $\kB T \approx 0.83\,\mu B$ and then falls back to $0$ at high temperature. Why does $C_B \to 0$ as $T \to \infty$ as well as as $T \to 0^+$?
+    choices:
+      - text: >-
+          At low $T$ the bath lacks energy $2\mu B$ to flip spins; at high $T$ both levels are already nearly $50/50$ populated, so raising $T$ further cannot store any more energy in the bounded two-level spectrum.
+        correct: true
+        feedback: >-
+          Right. Energy absorption peaks when $\kB T$ matches the level gap (giving the Schottky anomaly) and vanishes at both ends: frozen out when cold, saturated at $U \to 0$ when hot.
+      - text: >-
+          It only drops at low $T$; at high $T$, equipartition forces $C_B/N$ to flatten at $\kB$ rather than dropping to $0$.
+        feedback: >-
+          Equipartition requires an unbounded continuous (or infinite ladder) degree of freedom. A bounded two-level system cannot absorb unlimited energy, so $U \to 0$ and $C_B = \partial U/\partial T \to 0$ as $T^{-2}$.
+        misconception: MC-dulong-petit-always
+      - text: >-
+          At high $T$ the magnetic field ceases to interact with the spins, so no heat can enter the sample.
+        feedback: >-
+          The energy gap $2\mu B$ is unchanged; the spins simply approach equal occupation ($P_+ \approx P_- \approx \tfrac{1}{2}$), leaving no room for $U$ to rise further with $T$.
+      - text: >-
+          The high-$T$ fall is only an artifact of setting $N = 1$; for macroscopic $N$, $C_B$ approaches a nonzero constant.
+        feedback: >-
+          For $N$ independent spins, $C_B(T) = N c_1(T)$ has the exact same shape at every $N$, vanishing as $N\kB(\mu B/(\kB T))^2 \to 0$ at high $T$.
+
+  - id: Q-12.1-magnetic-cooling
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-6]
+    prompt: >-
+      The entropy of an ideal spin-$1/2$ paramagnet is $S = N\kB[\ln(2\cosh x) - x\tanh x]$, which depends on $B$ and $T$ only through the ratio $x = \mu B/(\kB T)$. An insulated paramagnet begins at $B_i = 4.0\,\mathrm{T}$ and $T_i = 2.0\,\mathrm{K}$, and the field is lowered reversibly and adiabatically (constant $S$) to $B_f = 0.50\,\mathrm{T}$. What is the final temperature $T_f$?
+    choices:
+      - text: >-
+          $T_f = 0.25\,\mathrm{K}$, because constant $S(x)$ holds $x = \mu B/(\kB T)$ fixed, so $T_f = T_i (B_f/B_i) = 2.0 \times (0.50/4.0) = 0.25\,\mathrm{K}$.
+        correct: true
+        feedback: >-
+          Right. This is adiabatic demagnetization (magnetic refrigeration): lowering $B$ shrinks the level spacing, and keeping the level populations (hence $S$) constant forces $T$ down in direct proportion to $B$.
+      - text: >-
+          $T_f = 16.0\,\mathrm{K}$, because reducing $B$ lets aligned spins flip upward and warm the sample.
+        feedback: >-
+          Keeping $S$ constant keeps the fraction of aligned spins fixed (not decreasing), so $B/T$ stays constant and lowering $B$ **cools** the spins rather than warming them.
+      - text: >-
+          $T_f = 2.0\,\mathrm{K}$, because with no moving piston and $Q = 0$, the temperature cannot change.
+        feedback: >-
+          Changing $B$ does magnetic work on the spins ($\dbar W_{\mathrm{on}} = -M\,\mathrm{d}B$, shifting the Zeeman levels $\pm\mu B$); with $Q = 0$, constant $S(x)$ holds $x = \mu B/(\kB T)$ fixed, so lowering $B$ cools the spins linearly as $T \propto B$.
+      - text: >-
+          $T_f = 0.71\,\mathrm{K}$, because $T$ scales as $\sqrt{B}$ during adiabatic demagnetization.
+        feedback: >-
+          $S$ is a strictly monotonic function of $x = \mu B/(\kB T)$ alone, so constant $S$ enforces constant $B/T$ — linear scaling $T \propto B$, not $\sqrt{B}$.
+
+  # ---------------------------------------------------------------- OBJ-12.1-7: Entropy dome & negative temperatures
+  - id: Q-12.1-negative-t-heat-flow
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-7]
+    prompt: >-
+      An inverted spin system prepared at $T_1 = -0.79\,\mathrm{K}$ is placed in thermal contact with a copper block at $T_2 = 300\,\mathrm{K}$. Which way does heat spontaneously flow, and why?
+    choices:
+      - text: >-
+          Heat flows **from** the $-0.79\,\mathrm{K}$ spins **into** the $300\,\mathrm{K}$ copper, because $\mathrm{d}S_{\mathrm{tot}}/\kB = (\beta_1 - \beta_2)\,\mathrm{d}U_1 > 0$ and $\beta_1 < 0 < \beta_2$ forces $\mathrm{d}U_1 < 0$.
+        correct: true
+        feedback: >-
+          Right. Losing energy pushes the inverted spins back toward the peak of their entropy dome ($\mathrm{d}S_1 > 0$), while gaining that energy raises the copper's entropy ($\mathrm{d}S_2 > 0$). Both entropies increase, so negative $T$ is hotter than every positive $T$.
+      - text: >-
+          Heat flows from the $300\,\mathrm{K}$ copper into the $-0.79\,\mathrm{K}$ spins, because $-0.79\,\mathrm{K}$ is colder than $0\,\mathrm{K}$ and far colder than $300\,\mathrm{K}$.
+        feedback: >-
+          Hotness is ordered by $-\beta = -(1/\kB)\,\partial S/\partial U$, not by the numerical value of $T$. Because $\beta_1 < 0 < \beta_2$, heat leaves the negative-$T$ system and enters the $300\,\mathrm{K}$ copper.
+        misconception: MC-negative-t-colder
+      - text: >-
+          No heat can flow, because systems with opposite signs of $T$ cannot exchange energy.
+        feedback: >-
+          They can and do exchange energy vigorously: the second law drives energy out of the inverted spins until their population drops below $50\%$ and both bodies settle at a common positive $T$.
+      - text: >-
+          Heat flows into the spins so that they warm smoothly across $T = 0\,\mathrm{K}$ toward $+300\,\mathrm{K}$.
+        feedback: >-
+          An inverted spin system never crosses $T = 0\,\mathrm{K}$ as it cools toward equilibrium: its $\beta$ increases smoothly through $\beta = 0$ ($T = \pm\infty$) from negative $\beta$ to positive $\beta$.
+
+  - id: Q-12.1-bounded-spectrum-req
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-7]
+    prompt: >-
+      Why can a spin-$1/2$ paramagnet sustain negative absolute temperatures, whereas a monatomic gas or a collection of harmonic oscillators cannot?
+    choices:
+      - text: >-
+          Negative temperature requires an upper bound on the energy spectrum so that multiplicity $\Omega(U)$ peaks and then falls ($\partial S/\partial U < 0$); kinetic energy and harmonic-oscillator ladders are unbounded above, so $S(U)$ grows monotonically forever.
+        correct: true
+        feedback: >-
+          Right. Only when a system has a maximum possible energy (like all $N$ spins anti-aligned at $+N\mu B$) can adding more energy reduce the number of available microstates and turn $\beta = (1/\kB)\,\partial S/\partial U$ negative.
+      - text: >-
+          Because magnetic fields can cool spins below absolute zero, whereas translational motion stops completely at $0\,\mathrm{K}$.
+        feedback: >-
+          Negative temperature is **not** below absolute zero — it sits on the high-energy side past $T = \pm\infty$, prepared by population inversion (for example, flipping the magnetic field faster than the spins can follow).
+        misconception: MC-negative-t-colder
+      - text: >-
+          Because spin energies are discrete whereas harmonic-oscillator energies are continuous.
+        feedback: >-
+          Quantum harmonic-oscillator levels $E_n = \hbar\omega(n + \tfrac{1}{2})$ are discrete too, yet they still cannot reach $T < 0$ because $n$ has no upper bound.
+      - text: >-
+          Because a gas can do mechanical work $P\,\mathrm{d}V$, whereas spins sit at fixed volume.
+        feedback: >-
+          Fixed volume does not create negative temperatures: a fixed-volume gas or Einstein solid still has unbounded energy and strictly positive $\partial S/\partial U > 0$ everywhere.
+
+  - id: Q-12.1-hotness-ordering
+    type: mc
+    level: mid
+    qualitative: true
+    objectives: [OBJ-12.1-7]
+    prompt: >-
+      Four bodies have temperatures $T_A = +300\,\mathrm{K}$, $T_B = -300\,\mathrm{K}$, $T_C = +1\,\mathrm{K}$, and $T_D = -1\,\mathrm{K}$. Ordered from **coldest to hottest** (so heat flows spontaneously from any later body to any earlier one), what is the correct sequence?
+    choices:
+      - text: >-
+          $+1\,\mathrm{K} \to +300\,\mathrm{K} \to -300\,\mathrm{K} \to -1\,\mathrm{K}$
+        correct: true
+        feedback: >-
+          Right. Ordering from coldest to hottest means ordering by **decreasing** $\beta = 1/(\kB T)$: $+1 \to +\tfrac{1}{300} \to 0 \to -\tfrac{1}{300} \to -1$ (in $\mathrm{K}^{-1}/\kB$). Thus $-1\,\mathrm{K}$ is hotter than $-300\,\mathrm{K}$, and both are hotter than $+300\,\mathrm{K}$.
+      - text: >-
+          $-300\,\mathrm{K} \to -1\,\mathrm{K} \to +1\,\mathrm{K} \to +300\,\mathrm{K}$
+        feedback: >-
+          That orders the numbers on the $T$ axis, treating negative $T$ as colder than $0\,\mathrm{K}$. Because hotness increases as $\beta = 1/(\kB T)$ decreases smoothly through $\beta = 0$ (where $T$ jumps from $+\infty$ to $-\infty$), all negative temperatures lie above $+\infty$ and are hotter than all positive ones.
+        misconception: MC-negative-t-colder
+      - text: >-
+          $+1\,\mathrm{K} \to +300\,\mathrm{K} \to -1\,\mathrm{K} \to -300\,\mathrm{K}$
+        feedback: >-
+          You correctly put negative temperatures above positive ones, but reversed the two negative values: $\beta(-1\,\mathrm{K}) < \beta(-300\,\mathrm{K}) < 0$, so $-1\,\mathrm{K}$ is closer to full inversion and hotter than $-300\,\mathrm{K}$.
+      - text: >-
+          $-1\,\mathrm{K} \to -300\,\mathrm{K} \to +300\,\mathrm{K} \to +1\,\mathrm{K}$
+        feedback: >-
+          That runs strictly from **hottest to coldest** (increasing $\beta$), the exact reverse of what was asked.
+
+  - id: Q-12.1-microcanonical-beta-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-12.1-7]
+    prompt: >-
+      An isolated paramagnet of $N = 100$ Bohr-magneton spins ($\mu = \mu_{\mathrm{B}} = 9.274 \times 10^{-24}\,\mathrm{J/T}$) in a field $B = 1.00\,\mathrm{T}$ has $n = 80$ spins reversed (anti-aligned with the field). Using the Stirling slope $\beta = \dfrac{1}{2\mu B}\ln\dfrac{N - n}{n}$, compute its temperature $T$ in kelvin (include the sign).
+    answer: -0.969
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      Here $(N - n)/n = 20/80 = 1/4$, $\ln(1/4) = -1.3863$, and $2\mu_{\mathrm{B}} B/\kB = 1.3434\,\mathrm{K}$, giving $T = 1.3434/(-1.3863) = -0.969\,\mathrm{K}$. Because more than half the spins are reversed, $T < 0$.
+    wrongFeedback: >-
+      Evaluate $T = (2\mu_{\mathrm{B}} B/\kB)/\ln[(N - n)/n]$ with $2\mu_{\mathrm{B}} B/\kB = 1.3434\,\mathrm{K}$ and $(N - n)/n = 20/80 = 0.25$.
+    commonWrong:
+      - value: 0.969
+        feedback: >-
+          Check the sign: $n = 80 > N/2$ is an inverted population on the falling side of the entropy dome, so $\ln(20/80) < 0$ and $T = -0.969\,\mathrm{K}$ ($+0.969\,\mathrm{K}$ corresponds to $n = 20$).
+        misconception: MC-negative-t-colder
+      - value: -0.485
+        feedback: >-
+          Flipping one spin changes its energy from $-\mu B$ to $+\mu B$, a step of $2\mu B$ (not $\mu B$). Using $2\mu B$ gives $-0.969\,\mathrm{K}$.
+
+  # ---------------------------------------------------------------- OBJ-12.1-8: Harmonic oscillator, freeze-out, Sackur-Tetrode
+  - id: Q-12.1-n2-freeze-out
+    type: mc
+    level: basic
+    qualitative: true
+    objectives: [OBJ-12.1-8]
+    prompt: >-
+      The vibrational quantum of an $\mathrm{N_2}$ molecule has $\hbar\omega/\kB = 3353\,\mathrm{K}$. At room temperature ($300\,\mathrm{K}$), why does vibration contribute only $0.0017\,\kB$ per molecule to $C_V$ instead of the classical equipartition value $\kB$?
+    choices:
+      - text: >-
+          Because $\kB T \ll \hbar\omega$ ($x = 11.2$), thermal collisions can almost never supply a full quantum $\hbar\omega$, so the mode freezes into its ground state and $C_V/\kB \approx x^2 e^{-x} \approx 0.0017 \ll 1$.
+        correct: true
+        feedback: >-
+          Right. Equipartition ($\kB$ per vibrational mode, or $3N\kB$ for a solid) is only the high-temperature limit $\kB T \gg \hbar\omega$ of the quantum harmonic oscillator; when cold, discrete energy gaps freeze the mode out exponentially.
+      - text: >-
+          Classical equipartition still gives $\kB$ to vibration at $300\,\mathrm{K}$; the missing heat capacity is simply hidden inside molecular rotation.
+        feedback: >-
+          Rotation is a separate degree of freedom (already contributing $\kB$ at $300\,\mathrm{K}$ to make $C_V = \tfrac{5}{2}\kB$ for $\mathrm{N_2}$). The vibrational mode itself is genuinely frozen out until $T \gtrsim 1000\,\mathrm{K}$.
+        misconception: MC-dulong-petit-always
+      - text: >-
+          A vibrational mode contributes $\kB$ at every temperature above $0\,\mathrm{K}$; $0.0017\,\kB$ is an error from treating $\mathrm{N_2}$ as an ideal gas.
+        feedback: >-
+          Even an exact ideal gas of quantum harmonic oscillators has $C_V/\kB = [x/(2\sinh(x/2))]^2 = 0.00175$ at $x = 3353/300$: freeze-out is a direct consequence of quantized energy levels, not non-ideality.
+        misconception: MC-dulong-petit-always
+      - text: >-
+          Because the zero-point energy $\tfrac{1}{2}\hbar\omega$ already uses up almost all of the vibrational heat capacity.
+        feedback: >-
+          Zero-point energy is a constant independent of $T$, so its derivative with respect to $T$ is identically $0$. Freeze-out is caused by the gap $\hbar\omega$ between $n = 0$ and $n = 1$, not by the zero-point offset.
+
+  - id: Q-12.1-oscillator-cv-numeric
+    type: numeric
+    level: mid
+    objectives: [OBJ-12.1-8]
+    prompt: >-
+      Compute the dimensionless heat capacity $C/\kB = [x/(2\sinh(x/2))]^2$ of a single quantum harmonic oscillator at $\kB T = \hbar\omega$ (so $x = 1$).
+    answer: 0.921
+    unit: '1'
+    tolerance: 0.02
+    correctFeedback: >-
+      At $x = 1$, $2\sinh(0.5) = e^{0.5} - e^{-0.5} = 1.0422$, so $C/\kB = (1/1.0422)^2 = 0.921$ — already $92\%$ of the classical equipartition limit $\kB$.
+    wrongFeedback: >-
+      Substitute $x = 1$ into $C/\kB = [x/(2\sinh(x/2))]^2$, with $2\sinh(0.5) = e^{0.5} - e^{-0.5} = 1.0422$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $C/\kB = 1$ is the classical equipartition / Dulong–Petit limit ($x \to 0$). At $x = 1$, quantum level spacing still trims $C$ by $8\%$, to $0.921\,\kB$.
+        misconception: MC-dulong-petit-always
+      - value: 0.368
+        feedback: >-
+          You evaluated the low-$T$ asymptotic formula $x^2 e^{-x} = e^{-1} = 0.368$. That approximation requires $x \gg 1$; at $x = 1$ the exact formula gives $0.921$.
+      - value: 0.197
+        feedback: >-
+          You used $\cosh$ (two-level Schottky formula $[x/(2\cosh(x/2))]^2 = 0.197$) instead of $\sinh$ (harmonic oscillator). Because an oscillator has infinitely many levels above $n = 1$, its heat capacity at $x = 1$ is $0.921\,\kB$.
+
+  - id: Q-12.1-einstein-thermometer-numeric
+    type: numeric
+    level: bagrut
+    objectives: [OBJ-12.1-8]
+    prompt: >-
+      In Module 01's Einstein solid with oscillator quantum $\varepsilon/\kB = 72.43\,\mathrm{K}$, each oscillator holds mean energy $u = 0.10\,\varepsilon$ above the ground state. Using the exact oscillator inversion $T = \dfrac{\varepsilon}{\kB\ln(1 + \varepsilon/u)}$, compute the temperature $T$ in kelvin.
+    answer: 30.2
+    unit: K
+    tolerance: 0.02
+    correctFeedback: >-
+      With $\varepsilon/u = 10$, $\ln(1 + 10) = \ln 11 = 2.3979$, so $T = 72.43 / 2.3979 = 30.2\,\mathrm{K}$ — over four times hotter than classical equipartition predicts.
+    wrongFeedback: >-
+      Evaluate $T = 72.43\,\mathrm{K} / \ln(1 + 10)$ using $\ln 11 = 2.3979$.
+    commonWrong:
+      - value: 7.24
+        feedback: >-
+          You used classical equipartition $u = \kB T$, giving $T = 0.10 \times 72.43 = 7.24\,\mathrm{K}$. In the cold quantum regime ($u \ll \varepsilon$), holding $0.10$ quanta per oscillator requires $T = 30.2\,\mathrm{K}$.
+        misconception: MC-dulong-petit-always
+      - value: 72.4
+        feedback: >-
+          $72.4\,\mathrm{K}$ is the Einstein temperature $\varepsilon/\kB$, corresponding to $u = \varepsilon/(e - 1) = 0.582\,\varepsilon$, not $0.10\,\varepsilon$.
+
+  - id: Q-12.1-gibbs-factorial
+    type: mc
+    level: bagrut
+    qualitative: true
+    objectives: [OBJ-12.1-8]
+    prompt: >-
+      For a monatomic ideal gas of $N$ identical atoms in volume $V$ with single-atom partition function $z_1 = V/\lambda^3$, what goes wrong if you omit the Gibbs $1/N!$ factor and use $Z_N = z_1^N$ instead of $Z_N = z_1^N/N!$?
+    choices:
+      - text: >-
+          Entropy fails to be extensive: removing a partition between two identical boxes of $(N, V, T)$ yields a spurious mixing entropy $+2N\kB\ln 2$, which the $1/N!$ factor removes to give the extensive Sackur–Tetrode formula $S = N\kB[\ln(V/(N\lambda^3)) + \tfrac{5}{2}]$.
+        correct: true
+        feedback: >-
+          Right. Without $1/N!$, $S$ contains $N\kB\ln V$ instead of $N\kB\ln(V/N)$, so doubling both $N$ and $V$ adds an unphysical $+2N\kB\ln 2$. Subtracting $\ln N! \approx N\ln N - N$ replaces $V$ by $V/N$ and adds $+N$ (turning $\tfrac{3}{2}$ into $\tfrac{5}{2}$).
+      - text: >-
+          Both the internal energy $U$ and the pressure $P$ change by a factor of $N!$, violating $PV = N\kB T$.
+        feedback: >-
+          Because $\ln N!$ depends on neither $\beta$ nor $V$, omitting $1/N!$ leaves $U = -\partial(\ln Z_N)/\partial\beta = \tfrac{3}{2}N\kB T$ and $P = \kB T\,\partial(\ln Z_N)/\partial V = N\kB T/V$ completely untouched — only $F$ and $S$ catch the error!
+      - text: >-
+          The $1/N!$ factor is needed for distinguishable spins fixed on a crystal lattice, not for identical gas atoms in a box.
+        feedback: >-
+          It is the exact reverse: lattice sites label and distinguish spins ($Z_N = z^N$), whereas identical atoms moving in the same box have $N!$ permutations of the same physical state and require $1/N!$.
+      - text: >-
+          Leaving out $1/N!$ makes the ideal-gas heat capacity $C_V$ depend on temperature.
+        feedback: >-
+          $\ln N!$ is independent of $T$, so $C_V = \tfrac{3}{2}N\kB$ is unaffected; the defect is non-extensivity of $S$ and $F$ (the Gibbs paradox).
