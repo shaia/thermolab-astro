@@ -158,7 +158,7 @@ const en = {
   home: {
     kicker: 'Thermal physics · undergraduate · English and Hebrew',
     sub: 'A living textbook of thermodynamics and statistical mechanics: every law derived, then checked against a simulation you can run and question.',
-    note: 'This is a pilot of one module on the new platform. The full course lives at the original site.',
+    note: (done: number, total: number) => `${done} of ${total} modules are live here; the rest are on their way.`,
     open: 'Open the book',
     practice: 'Practice',
     test: 'Module test',
@@ -294,7 +294,7 @@ const he: Strings = {
   home: {
     kicker: 'פיזיקה תרמית · תואר ראשון · עברית ואנגלית',
     sub: 'ספר לימוד חי בתרמודינמיקה ובמכניקה סטטיסטית: כל חוק נגזר, ואחר כך נבדק מול סימולציה שאפשר להריץ ולבחון.',
-    note: 'זהו פיילוט של מודול אחד בפלטפורמה החדשה. הקורס המלא נמצא באתר המקורי.',
+    note: (done, total) => `${done} מתוך ${total} מודולים זמינים כאן; השאר בדרך.`,
     open: 'פתחו את הספר',
     practice: 'תרגול',
     test: 'מבחן מודול',
