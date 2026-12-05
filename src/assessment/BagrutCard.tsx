@@ -59,7 +59,7 @@ export default function BagrutCard({ q, lang, lesson = null, kind = 'practice', 
           <span class="chip">{t.review}</span>
           <span class="chip">{t.points(total)}</span>
         </div>
-        <h3>{q.title}</h3>
+        <h3 dangerouslySetInnerHTML={{ __html: q.title }} />
         <div class="q-prompt" dangerouslySetInnerHTML={{ __html: q.prompt }} />
         {q.diagram && (
           <figure class="bagrut-diagram">
